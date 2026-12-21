@@ -6,6 +6,7 @@ A specialist research pass on isometric game design, fictional weapon moves, and
 - [Room and encounter prototypes](isometric-rooms-002.md)
 - [Weapon timings, enemy tells, and readable contacts](isometric-weapons-002.md)
 - [Fictional Protocols: magic without a second combat system](isometric-magic-002.md)
+- [Independent comparisons and decision gates](isometric-followup-002.md)
 
 ## Order I'd prototype
 
@@ -19,3 +20,5 @@ Physical iPhone verification remains required. Projected geometry, CPU simulatio
 
 - **05:52–06:00 UTC:** Parallel primary-source study; fixed-screen movement, pointer cancellation, fictional combat tempo and a one-slot spell pilot. Ran simulated phone projections, checked authored weapon and enemy timings, and tested the direct-lock path.
 - **06:00–06:03 UTC:** Cross-reviewed the red ring against the actual Lantern Ray arena threat and narrowed its radius below the inner warning boundary. Published an interim reference index. More research and synthesis were still in progress at this checkpoint.
+
+- **06:03–06:04 and 06:09–06:11 UTC:** Cross-checked zoom hysteresis, combat timing/edge sensitivity and spell anchor vs. economy in actual project fixtures with explicit limits. Published the additional checkpoint; research was still in progress.
