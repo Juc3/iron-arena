@@ -1,3 +1,4 @@
+import {samplePraetorMotion} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
 import {sampleForgeAction} from './forge-actions.js';
 // Authored phase landmarks; one simulation drives both camera representations.
@@ -254,6 +255,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
 
  const v=Array(7).fill(0),vo=Array(7).fill(0),vf=Array(6).fill(0),vfo=Array(6).fill(0);
  const leadPhase=[0,0,0],pairedPhase=[0,0,0];
+ const performancePose=new Float32Array(7);
  // First-person finger sleeves are in the same prop frame and use the same
  // attachment stations as the world solver. The forearms are staged only.
  const eyeHands=[right,left].map((arm,k)=>{
@@ -401,7 +403,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0}={}){
+ function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,authoredMotion=true}={}){
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -457,11 +459,21 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const [x,y,z,rx,ry,rz,twist]=v;
   if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0]);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
+  // Sample the body acting against the authoritative animation phase. Carry
+  // the same chest correction into the prop and solve both wrists afterward.
+  let correctionX=!staged&&!reduced&&Number.isFinite(leanX)?leanX:0;
+  let correctionZ=!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0;
+  if(authoredMotion&&!reduced&&(!staged||preview)&&samplePraetorMotion(poseFrame,performancePose)){
+   const pitch=clamp(performancePose[0]*.68,-.095,.095),bank=clamp(performancePose[1]*.72,-.06,.06);
+   rig.torso.rotation.x+=pitch;rig.torso.rotation.z+=bank;
+   rig.head.rotation.x+=performancePose[3]*.66;rig.head.rotation.z+=performancePose[4]*.66;
+   correctionX+=pitch;correctionZ+=bank;
+  }
   // Descendant world transforms are resolved on demand by the IK queries.
   // Do not traverse all visible prop/GLB surfaces again before the renderer.
   root.updateWorldMatrix(true,false);
   stance.set(Number.isFinite(stanceX)?stanceX:0,Number.isFinite(stanceY)?stanceY:0,Number.isFinite(stanceZ)?stanceZ:0);
-  setChassisLean(!staged&&!reduced&&Number.isFinite(leanX)?leanX:0,!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0);
+  setChassisLean(correctionX,correctionZ);
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
