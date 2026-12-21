@@ -318,6 +318,42 @@ try{
  assert(state().opponents.targets.every(t=>!t.group.visible));
  els.get('cast').events.click();frame(23);assert.equal(state().annex.charges,1);assert.equal(state().annex.phase,'marked');
  assert.equal(state().combatant.hp,100);assert.equal(state().lab.mob,null);
+
+ // Endless is selected through the actual Practice menu. Let a real player
+ // attack resolve against a 1 HP fixture, then exercise the fixed-step queue.
+ const visibleMachines=()=>state().opponents.targets.filter(t=>t.group.visible);
+ els.get('practice').events.click();els.get('mode-endless').events.click();frame(2);
+ assert.equal(state().practice.mode,'endless');
+ assert.equal(state().practice.endless.round,1);assert.equal(visibleMachines().length,1);
+ const firstMachine=state().lab.mob;
+ const player=state().state;
+ firstMachine.actor.hp=1;firstMachine.grace=100;
+ player.x=firstMachine.target.x;player.z=firstMachine.target.z-1.55;
+ state().combatant.hp=67;
+ down('KeyJ');up('KeyJ');
+ for(let i=0;i<70&&state().lab.mob;i++)frame(1);
+ assert.equal(firstMachine.actor.hp,0,'real player attack defeats the one-HP machine');
+ assert.equal(state().lab.mob,null);assert.equal(state().locked,null);assert.equal(visibleMachines().length,0);
+ assert.equal(state().practice.endless.round,1);
+ player.stamina=42;
+ const respawnWait=state().practice.endless.wait;
+ els.get('practice').events.click();frame(60);
+ assert.equal(state().practice.endless.wait,respawnWait,'paused time cannot respawn');
+ assert.equal(visibleMachines().length,0);
+ els.get('practiceClose').events.click();frame(28);
+ assert.equal(state().practice.endless.round,2);assert.equal(visibleMachines().length,1);
+ assert.notEqual(state().lab.mob.id,firstMachine.id);
+ assert.equal(state().combatant.hp,67);assert(player.stamina<60,'new machine never refills reserve');
+ assert.equal(state().state,player,'spawning a new round keeps the same player state');
+ state().combatant.hp=0;frame(8);
+ assert.equal(state().practice.endless.round,2);assert.equal(els.get('retryEndless').hidden,false);
+ els.get('retryEndless').events.click();frame(2);
+ assert.equal(state().practice.endless.round,1);assert.equal(state().combatant.hp,100);
+ assert.equal(visibleMachines().length,1);assert.equal(els.get('retryEndless').hidden,true);
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame(40);
+ assert.equal(state().lab.mob,null);assert.equal(visibleMachines().length,0,'leaving cancels the Endless queue');
+ console.log('PASS Endless: real defeat, pause-safe replacement, preserved HP/reserve, one machine, retry and leave.');
+
  let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
  const lastFrame=rendered,x=state().state.x;frame(70);
  assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);
