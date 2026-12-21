@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import * as T from './dist/vendor/three.module.min.js';
-import {makeRobot} from './dist/robot.js';
+import fs from 'node:fs';
+import {loadRoster} from './dist/roster-assets.js';
+import {makeFoundryHero} from './dist/roster-runtime.js';
 import {buildFootIK,makeGait} from './dist/foot-gait.js';
 import {createState,step,ROLL,TOP_SPEED} from './dist/motion.js';
 import {targetBearing} from './dist/lock.js';
 import {motionCues,MAX_BLUR_PIXELS} from './dist/motion-lens.js';
-const robot=makeRobot(T),world=new T.Group(),actor=new T.Group();
+const assets=await loadRoster(()=>{},async u=>{const b=fs.readFileSync(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);});
+const robot=makeFoundryHero(T,assets.praetor),world=new T.Group(),actor=new T.Group();
 world.add(actor);actor.add(robot.group);
 const solve=buildFootIK(T,robot.rig);assert(solve);
 const answer=[],dt=1/60,tip=new T.Vector3();

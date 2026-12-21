@@ -1,10 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
-import {makeRobot} from './robot.js';
 import {ROLL,createState,step,rollPose} from './motion.js';
 import {runAudit} from './audit-core.js';
 import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget} from './lock.js';
-import {makeEnemies} from './enemies.js';
+import {loadRoster} from './roster-assets.js';
+import {makeFoundryHero,makeFoundryMobs} from './roster-runtime.js';
 import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
 import {viewFov,requestView,firstAimPitch,firstFrame} from './view-mode.js';
@@ -14,6 +14,14 @@ import {makeMotionLens,motionCues} from './motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
 const by=id=>document.getElementById(id);
 const canvas=by('view'), loading=by('loading');
+const loadingLabel=by('loadDetail'),loadingMeter=by('loadProgress'),reload=by('retryLoad');
+reload.addEventListener('click',()=>location.reload());
+let roster;
+try{roster=await loadRoster((loaded,total)=>{
+ loadingMeter.value=loaded;loadingLabel.textContent='LOADING MACHINE '+loaded+' / '+total;
+});}
+catch(err){loadingLabel.textContent=err.message;loadingMeter.hidden=true;reload.hidden=false;throw err;}
+
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
 let renderer;
@@ -38,7 +46,7 @@ for(const p of sky.presets){const o=document.createElement('option');o.value=p.i
 function changeSky(id){const p=sky.setPreset(id);skySelect.value=p.id;by('skyDescription').textContent=p.description;}
 changeSky(sky.presets[0].id);
 skySelect.addEventListener('change',()=>changeSky(skySelect.value));
-const arena=makeArena(T,world),hero=makeRobot(T),actor=new T.Group(),body=new T.Group();
+const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new T.Group(),body=new T.Group();
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
  transparent:true,depthWrite:false, uniforms:{},
@@ -67,7 +75,7 @@ for(const [x,z,yaw] of [[-13,14,.16],[-17,7,.58],[-6,18,-.16]]){
  const beam=new T.Mesh(beamGeo,mistMaterial);
  beam.position.set(x,6,z);beam.rotation.set(-.19,yaw,-.28);haze.add(beam);
 }
-const opponents=makeEnemies(T,world);
+const opponents=makeFoundryMobs(T,world,roster);
 const armor=applyArmorMaterials(T,[hero.group,...opponents.targets.map(t=>t.group)],{touch});
 const gait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
@@ -79,7 +87,7 @@ lockRing.visible=false;lockRing.renderOrder=20;world.add(lockRing);
 let locked=null;
 const lockBtn=by('lock'), switchBtn=by('cycle'), viewBtn=by('viewMode');
 function setLock(value){
- locked=value||null;lockRing.visible=!!locked;
+ locked=value||null;lockRing.visible=!!locked;if(locked)drillTargets.add(locked.id);
  lockBtn.setAttribute('aria-pressed',String(!!locked));lockBtn.textContent=locked?'LOCKED':'LOCK';
  lockBtn.setAttribute('aria-label',locked?'Unlock '+locked.name:'Lock camera onto a target');
  switchBtn.hidden=!locked;
@@ -88,20 +96,21 @@ function toggleLock(){if(locked){setLock(null);return;}const visibleCone=Math.at
  if(choice){setLock(choice);turned=true;}else{lockHintUntil=elapsed+2.25;}}
 function changeTarget(direction=1){if(!locked)return;setLock(cycleTarget(opponents.targets,locked,state,direction));}
 let lockHintUntil=0;
+let drillCenter=false,drillDodge=false;const drillTargets=new Set();const drillIndex=by('drillIndex'),drillDots=by('drillState');
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll');
 let state=createState(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
 let perspective='third',queuedView=null,viewSnap=false,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
 const rollAxis=new T.Vector3();
-let modelIndex=-1,modelYaw=.52,modelPitch=.12;
+let modelIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode='auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
 const profiles={third:{scale:touch?.78:.92,tuned:0,frames:[]},first:{scale:touch?.78:.92,tuned:0,frames:[]}};
 const dtFixed=1/60, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
 function size(){const w=innerWidth,h=innerHeight;const target=mode==='detail'?Math.min(devicePixelRatio,1.55):mode==='steady'?.72:Math.min(devicePixelRatio,1.32)*profiles[perspective].scale;
  scale=Math.max(.63,target);if(w!==lastW||h!==lastH||scale!==lastScale){renderer.setPixelRatio(scale);renderer.setSize(w,h,false);lastW=w;lastH=h;lastScale=scale;}
- camera.aspect=w/h;camera.fov=viewFov(perspective,camera.aspect);camera.updateProjectionMatrix(); sky.setMode(mode); haze.visible=mode!=='steady';
+ camera.aspect=w/h;camera.fov=viewFov(perspective,camera.aspect);camera.updateProjectionMatrix(); sky.setMode(mode);shadowAt=0; haze.visible=mode!=='steady';
 }
 addEventListener('resize',size,{passive:true});window.visualViewport?.addEventListener('resize',size,{passive:true});size();
 // A radial dead zone removes resting-thumb drift without losing analog pacing.
@@ -186,9 +195,9 @@ function advance(){
  for(const t of opponents.targets)clearTargetOverlap(state,oldX,oldZ,t);
  if(locked)state.heading=targetBearing(state.x,state.z,locked);
  gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null);
- rollQueued=false;if(state.rolls>previous)rolled=true;if(state.move>.32)moved=true;
+ rollQueued=false;if(state.rolls>previous){rolled=true;if(locked)drillDodge=true;}if(state.move>.32)moved=true;if(Math.hypot(state.x,state.z)<3.1)drillCenter=true;
 }
-function restart(){state=createState();idleDirector.reset();gait.reset(state);prevYaw=0;bob=0;yaw=0;pitch=.136;queuedView=null;firstElevation=0;viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
+function restart(){state=createState();idleDirector.reset();gait.reset(state);drillCenter=false;drillDodge=false;drillTargets.clear();prevYaw=0;bob=0;yaw=0;pitch=.136;queuedView=null;firstElevation=0;viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
 function auditLine(name,value,ok=true){
  const line=document.createElement('div');line.className='result';const label=document.createElement('span'),data=document.createElement('b');
  label.textContent=name;data.textContent=value;if(!ok)data.className='warn';line.append(label,data);return line;
@@ -206,7 +215,7 @@ function paintAudit(){
 }
 function chooseModel(n){
  modelIndex=(n+6)%6;modelYaw=.52;modelPitch=.12;
- by('modelName').textContent=modelIndex===0?'Aurelian · Hero':opponents.targets[modelIndex-1].name;
+ by('modelName').textContent=modelIndex===0?'Praetor Vane · Hero':opponents.targets[modelIndex-1].name;
  viewSnap=true;
 }
 function toggleModels(){
@@ -250,6 +259,8 @@ function render(now){
   if(old!==activeProfile.scale)size();
  }
  if(!by('report').open&&modelIndex<0){patrolTime+=dt;opponents.update(patrolTime);}
+ if(elapsed>=shadowAt){shadowAt=elapsed+.55;const t=modelIndex>0?opponents.targets[modelIndex-1]:state;opponents.shadowBudget(t.x,t.z,mode);
+ const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=j<max;}
  accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}
  const r=state.rollTime===null?null:rollPose(state.rollTime);
  if(!r&&queuedView){applyPerspective(queuedView);queuedView=null;viewBtn.removeAttribute('title');}
@@ -276,8 +287,8 @@ function render(now){
  firstElevation+=(targetPitch-firstElevation)*(1-Math.exp(-dt*13));
  let frame=first?firstFrame({x:state.x,z:state.z,yaw,elevation:firstElevation}):lockFrame({x:viewX,z:viewZ,yaw,pitch,portrait:camera.aspect<.89,locked:!!locked},locked??undefined);
  if(modelIndex>=0){
-  const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z, center=t?Math.max(.72,t.height*.82):1.14;
-  const range=innerWidth/innerHeight<.89?3.20:2.94,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
+  const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z, center=t?Math.max(.72,t.height*.77):1.14;
+  const range=t?.id==='lanternray'?6.4:innerWidth/innerHeight<.89?3.95:3.37,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
   frame={camera:[x+Math.sin(ang)*range,center+.28+modelPitch*range,z+Math.cos(ang)*range],aim:[x,center,z]};
  }else{frame.camera[1]+=bob;frame.aim[1]+=bob;}
  tmp.fromArray(frame.camera);
@@ -291,8 +302,13 @@ function render(now){
   lockRing.scale.setScalar(Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
  }
  const label=r?(r.u<.16?'COIL':r.u<.76?'DODGE':'RECOVER'):state.move>.17?'IN MOTION':'AT REST';
- const hint=locked?locked.name+' · Circle, roll, or tap Next.':elapsed<lockHintUntil?'Face a nearby target, then tap Lock.':'Face a moving target and tap Lock.';
+ const checks=[drillCenter,drillTargets.size>=3,drillDodge],i=checks.findIndex(v=>!v);
+ const task=i===0?'Reach the floor compass.':i===1?'Lock three different machines · '+Math.min(3,drillTargets.size)+'/3':i===2?'Dodge while locked onto a machine.':'Shift complete. Keep practicing.';
+ const hint=elapsed<lockHintUntil?'Face a nearby target, then tap Lock.':locked?locked.name+' · '+task:task;
+ const tag=i<0?'SHIFT COMPLETE':'DRILL 0'+(i+1)+' / 03';
+ const dots=checks.map((b,j)=>b?'◆':j===i?'◈':'◇').join('   ');
  if(status.textContent!==label)status.textContent=label;if(goal.textContent!==hint)goal.textContent=hint;
+ if(drillIndex.textContent!==tag)drillIndex.textContent=tag;if(drillDots.textContent!==dots)drillDots.textContent=dots;
  const bar='scaleX('+(Math.round(state.stamina)/100)+')';
  if(track.style.transform!==bar)track.style.transform=bar;
  const ready=String(!r&&state.stamina>=25);if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;

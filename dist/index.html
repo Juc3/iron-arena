@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e11"><title>Iron Arena · The Proving Ring</title>
+<meta name="theme-color" content="#100e11"><title>Iron Arena · The Foundry</title>
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" aria-label="Iron Arena training game">
 <canvas id="view" aria-label="3D training arena"></canvas><div class="grade" aria-hidden="true"></div>
 <header id="hud">
-<div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE PROVING RING <i> / </i> FIRST PLAYABLE</small></div></div>
+<div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE FOUNDRY <i> / </i> TRAINING SHIFT</small></div></div>
 <div id="metrics"><span><i></i>TRAINING</span><span id="status">AT REST</span></div>
 <div id="tools"><button id="models" aria-label="Open close-up model viewer">MODELS</button><button id="viewMode" aria-label="Switch to first-person view" aria-pressed="false">3RD</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock camera onto training target" aria-pressed="false">LOCK</button><button id="quality" title="Change graphics quality" aria-label="Change graphics quality">AUTO</button><button id="audit" aria-label="Open self-audit panel">AUDIT</button></div>
 </header>
 <div id="weatherPicker"><label for="sky">SKY / WEATHER</label><select id="sky" aria-describedby="skyDescription"></select><span id="skyDescription" class="sr-only"></span></div>
-<div id="objective"><span>01 / LOCOMOTION</span><span id="goal">Face a target and tap Lock.</span></div>
+<div id="objective"><span id="drillIndex">DRILL 01 / 03</span><span id="goal">Reach the floor compass.</span><span id="drillState">◈ &#160; ◇ &#160; ◇</span></div>
 <div id="stamina"><span>HYDRAULIC RESERVE</span><div class="track"><b></b></div></div>
 <div id="reticle" aria-hidden="true">+</div>
 <div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small>Drag to inspect the armor</small></div><button id="modelNext" aria-label="Next model">›</button></div>
@@ -19,6 +19,6 @@
 <div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · DRAG RIGHT TO LOOK</div>
 <div id="controls" aria-label="Touch controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
 <button id="roll" aria-label="Dodge roll"><b>◈</b><span>ROLL</span></button></div>
-<div id="loading" role="status"><p>IRON ARENA</p><small>OPENING THE PROVING RING…</small></div>
+<div id="loading" role="status"><p>THE FOUNDRY</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Foundry</button></div>
 <dialog id="report"><div class="report-head"><div><small>DIAGNOSTICS</small><h2>Self-audit</h2></div><button id="close" aria-label="Close self-audit">×</button></div><div id="results"></div><div class="motion-options"><button id="bobOpt" aria-pressed="true">Bob on</button><button id="blurOpt" aria-pressed="true">Blur on</button></div><small class="note">Frame rates reflect this browser session, not a device guarantee.</small><button id="reset">Reset to the training mark</button></dialog>
 </main><script type="module" src="./game.js"></script></body></html>

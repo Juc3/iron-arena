@@ -3,15 +3,16 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import * as T from '../dist/vendor/three.module.min.js';
-import {makeRobot} from '../dist/robot.js';
-import {makeEnemies} from '../dist/enemies.js';
+import {loadRoster} from '../dist/roster-assets.js';
+import {makeFoundryHero,makeFoundryMobs} from '../dist/roster-runtime.js';
 
 const output = process.argv[2] || '/tmp/iron-mesh-review.json';
 const world = new T.Scene();
-const hero = makeRobot(T);
+const assets=await loadRoster(()=>{},async u=>{const b=fs.readFileSync(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);});
+const hero = makeFoundryHero(T,assets.praetor);
 hero.pose({time:.8,phase:0,move:0,grounded:true});
 world.add(hero.group);
-const enemy = makeEnemies(T,world);
+const enemy = makeFoundryMobs(T,world,assets);
 enemy.update(0);
 const armor = await import('../dist/armor-materials.js').catch(e=>{ if(e.code==='ERR_MODULE_NOT_FOUND')return null; throw e; });
 if(armor) armor.applyArmorMaterials(T,[hero.group,...enemy.targets.map(t=>t.group)],{loadTextures:false});
@@ -52,10 +53,10 @@ function extract(root,id,name,rot=0){
  if(!parts.length)throw Error('No geometry for '+id);
  return {id,name,parts};
 }
-const models=[extract(hero.group,'hero-front','AURELIAN-04  /  FRONT',-.32),extract(hero.group,'hero-rear','AURELIAN-04  /  REAR',Math.PI+.33)];
+const models=[extract(hero.group,'hero-front','PRAETOR VANE  /  FRONT',-.32),extract(hero.group,'hero-rear','PRAETOR VANE  /  REAR',Math.PI+.33)];
 for(const t of enemy.targets){
  // Rig faces drift around PI toward the ring entrance; show the actual front in a 3/4 view.
- models.push(extract(t.group,t.id,t.name.toUpperCase(),Math.PI+(t.x>0?.20:-.20)));
+ models.push(extract(t.group,t.id,t.name.toUpperCase(),t.id==='lanternray'?1.19:t.x>0?-.30:.30));
 }
 const summary=models.map(m=>[m.name,m.parts.length,m.parts.reduce((sum,p)=>sum+p.faces.length,0)]);
 fs.writeFileSync(output,JSON.stringify({models,summary,materialDir:fileURLToPath(new URL("../dist/art-materials/", import.meta.url))}));

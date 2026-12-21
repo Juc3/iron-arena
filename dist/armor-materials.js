@@ -4,6 +4,7 @@ export const MATERIAL_MAP_EDGE=512;
 /** Batch-level shared maps. UV projection is baked once and moves with rigid panels. */
 function uvForMesh(T,mesh,type){
  let geo=mesh.geometry;
+ if(geo.getAttribute('uv')?.count===geo.getAttribute('position')?.count&&geo.getAttribute('uv')?.count>0)return true;
  if(geo.index){geo=geo.toNonIndexed();mesh.geometry=geo;}
  const p=geo.getAttribute('position'),n=geo.getAttribute('normal');
  if(!p||!n||p.count%3)return false;
