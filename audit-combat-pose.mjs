@@ -55,7 +55,7 @@ for(const id of ids){
  for(const pace of [0,.48,.91])for(const heading of [0,.91,2.60])for(const step of stages){
   const frame=step?{move,...step}:null;
   hero.group.rotation.y=heading;hero.group.position.set(-.3,.12,.5);
-  hero.pose({time:.25,phase:1.8,move:pace});pose.draw({frame,time:.25,move:pace});
+  hero.pose({time:.25,phase:1.8,move:pace,strideBalance:!frame});pose.draw({frame,time:.25,move:pace});
   scene.updateMatrixWorld(true);
   const [main,secondary]=hero.group.children.slice(-2);
   const leadRig=id==='aegis'?left:right,leadGrip=id==='aegis'?leftGrip:rightGrip;
@@ -130,7 +130,7 @@ for(const id of ids)for(const pace of [0,.45,.9])for(const stride of [0,1,2.1,3.
  const ticks=Math.ceil(WEAPONS[id].duration*60)+6;
  for(let tick=0;tick<ticks;tick++){
   const frame=advanceCombat(fighter,1/60);
-  hero.pose({move:pace,phase:stride+tick*.17});pose.draw({frame,move:pace,time:tick/60});
+  hero.pose({move:pace,phase:stride+tick*.17,strideBalance:!frame});pose.draw({frame,move:pace,time:tick/60});
   scene.updateMatrixWorld(true);
   const pair=hero.group.children.slice(-2);
   for(const a of hero.rig.legs){
@@ -255,7 +255,7 @@ for(const id of ids){
  for(const {pace,step,variant,weight,reaction} of [...baseline,...denseAnvil,...broad]){
   const frame=step?{move:WEAPONS[id],...step}:null;
   const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
-  hero.pose({move:pace,phase:2.4,time:.61});
+  hero.pose({move:pace,phase:2.4,time:.61,strideBalance:false});
   hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
   pose.draw({frame,move:pace,time:.61,variant,weight,reaction,leanX,leanZ});
   checkSpatial(hero.group,false,id,{pace,step,variant,weight,reaction});
@@ -297,7 +297,7 @@ for(const [id,moves] of Object.entries(FORGE_MOVES)){
    const groundBlend=phase==='windup'?ease:phase==='recovery'?1-ease:1;
    const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
    for(const pace of [0,.8]){
-    hero.pose({move:pace,phase:2.4,time:.61});
+    hero.pose({move:pace,phase:2.4,time:.61,strideBalance:false});
     sampleForgeStance(frame,stance);
     const stanceX=stance.x,stanceZ=stance.z;
     hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;actionGait.data.move=pace;
