@@ -32,7 +32,7 @@ const vertexCount=m=>m.geometry.index?m.geometry.getAttribute('position').count:
 function weldNormals(g,count){
  const p=g.getAttribute('position'),n=g.getAttribute('normal'),map=new Map(),bins=[];
  for(let i=0;i<count;i++){
-  const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>Math.round(v*100000)).join('/');
+  const k=Math.round(p.getX(i)*1e5)+'/'+Math.round(p.getY(i)*1e5)+'/'+Math.round(p.getZ(i)*1e5);
   let a=map.get(k);if(!a){a=[0,0,0];map.set(k,a);}
   a[0]+=n.getX(i);a[1]+=n.getY(i);a[2]+=n.getZ(i);bins.push(a);
  }
@@ -47,8 +47,11 @@ function merge(T,parts){
  for(let k=0;k<parts.length;k++){
   const g=parts[k].geometry,p=g.getAttribute('position'),normal=g.getAttribute('normal'),nVerts=vertexCount(parts[k]),bins=weldNormals(g,nVerts);
   for(let i=0;i<nVerts;i++){
-   const o=(v+i)*3,[a,b,c]=bins[i],n=Math.hypot(a,b,c);x.set([p.getX(i),p.getY(i),p.getZ(i)],o);
-   if(n>1e-8)ns.set([a/n,b/n,c/n],o);else ns.set([normal.getX(i),normal.getY(i),normal.getZ(i)],o);
+   const o=(v+i)*3,[a,b,c]=bins[i],n=Math.hypot(a,b,c);
+   // Assign directly rather than allocating two temporary arrays per vertex.
+   x[o]=p.getX(i);x[o+1]=p.getY(i);x[o+2]=p.getZ(i);
+   if(n>1e-8){ns[o]=a/n;ns[o+1]=b/n;ns[o+2]=c/n;}
+   else{ns[o]=normal.getX(i);ns[o+1]=normal.getY(i);ns[o+2]=normal.getZ(i);}
    ids[v+i]=k;
   }
   if(g.index){for(let i=0;i<g.index.count;i++)idx[j++]=v+g.index.getX(i);}

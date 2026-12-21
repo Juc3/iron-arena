@@ -1,6 +1,6 @@
 # Iron Arena — The Proving Ring
 
-**Latest 0.0.2 graphics pass:** Open **Debug → Visuals** for Borderlands-inspired **Cel-Shaded · Ink & Brass**, the darker **Foundry Midnight** preset, and the **Lamp effects** comparison. See the [changelog](CHANGELOG.md) and [visual research](research/foundry-night-and-ink-002.md).
+**Latest 0.0.2 pass:** Open **Debug → Visuals → Cel-Shaded · Ink & Brass** for Praetor’s original comic armor and bold outer ink. **Foundry Midnight** adds a restrained armor rim, and enemy warning edges are easier to separate from the red lock ring. See the [changelog](CHANGELOG.md) and [isometric field study](research/isometric-field-study-002.md).
 
 **Current version: 0.0.2 · Isometric Foundry**
 

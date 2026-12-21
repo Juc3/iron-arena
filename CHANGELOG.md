@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+
+## 2026-12-21 — Isometric Field Study (0.0.2)
+
+- **Cel-Shaded · Ink & Brass:** Praetor’s raked crown, asymmetric shoulder guards and reshaped calf plates sit on the existing rig. A true exterior ink contour follows the animated armor through gameplay and inspection, with one additional draw and no fullscreen pass. Other art presets retain their original geometry.
+- **Foundry Midnight:** a restrained edge lift helps read the hero’s helmet and armor without raising the sky, floor or cue brightness. Enemy foot warnings use a dark keyline and pale core; the red lock ring, danger footprints, attacks, and hit timings remain intact.
+- **Dodge:** a late tap can queue during the end of a normal attack and commits at the first eligible tick. The Roll button shows when it is ready, committed, queueable or queued. Touch cancellation clears the queued dodge; calibrated Rail & Pike timing is unchanged.
+- [Research, exact checks and held experiments](research/isometric-field-study-002.md). Desktop Chromium verified selected phone-size WebGL frames and mobile-layout control tests; real iPhone performance is not yet measured.
+
 ## 2026-12-21 — Foundry Midnight & Ink (0.0.2)
 
 - Rebuilt **Cel-Shaded · Ink & Brass** with original comic-book contour ink, hard shadow bands and surface hatching.
