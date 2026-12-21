@@ -2,7 +2,7 @@ const MATERIAL_ROOT=new URL('./art-materials/',import.meta.url);
 export const ARMOR_MAPS=Object.freeze(['ceramic','alloy']);
 export const MATERIAL_MAP_EDGE=512;
 /** Batch-level shared maps. UV projection is baked once and moves with rigid panels. */
-function uvForMesh(T,mesh,type){
+export function uvForMesh(T,mesh,type){
  let geo=mesh.geometry;
  if(geo.getAttribute('uv')?.count===geo.getAttribute('position')?.count&&geo.getAttribute('uv')?.count>0)return true;
  if(geo.index){geo=geo.toNonIndexed();mesh.geometry=geo;}

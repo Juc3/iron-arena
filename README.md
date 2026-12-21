@@ -1,15 +1,15 @@
 # Iron Arena — The Proving Ring
 
-**Current version: 0.0.1 · First playable**
+**Current version: 0.0.1 · Art Styles Lab**
 
 Original robot and procedural Roman arena. Training only: movement, orbit camera and committed dodge; five nonattacking practice machines; no combat, progression or copy of commercial character assets. The one-ring scope is intentional.
 
 ## Play and verify
-- The private HTTPS preview opens on iPhone Safari; landscape is preferable but portrait is supported.
+- This branch is the GitHub build. Serve `dist/` over HTTPS to open it on iPhone Safari; landscape gives the arena more room, and portrait remains supported.
 - Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame a nearby practice target and Next to switch. Use a direction to pick the roll; with no direction it goes where the robot faces.
 - Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto a target, V to switch view, and R to reset.
-- AUDIT shows movement contract checks, live frame statistics, drawing cost and current roll count.
-- AUTO adapts render scale; STEADY reduces resolution and disables decorative light shafts; DETAIL lifts resolution on higher-DPI devices.
+- **Debug** holds art style, character geometry, weather, graphics quality, perspective, camera effects, model inspection, and the self-audit. Movement, Roll, Lock, Next, and Practice are still on the game screen.
+- In **Debug**, Graphics Quality **Auto** adapts render scale, **Steady** reduces resolution and disables decorative light shafts, and **Detail** lifts resolution on higher-DPI devices. Character geometry is a separate setting.
 - The game requires a WebGL 2 browser. Run `npm test` for deterministic simulation and build smoke checks. The browser entry is `dist/index.html`; serve `dist` from HTTP(S), not a file URL.
 
 ## Rendering
@@ -21,6 +21,14 @@ The supplied image informed three.js, separately articulated mech parts, third-p
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Art Styles Lab — 0.0.1
+
+- All six character models have an optional **exactly 2×** mesh tier: 65,920 → 131,840 total triangles, with the same 211 authored primitive slots. Added 53 shallow inset relief panels with beveled edges; remaining extra triangles refine tessellation without changing the original surface silhouette. See the [model-by-model counts and changes](CHANGELOG.md).
+- **Debug → Character geometry** switches between Original and High detail without resetting movement, lock, or the drill. Original loads first so normal startup doesn't download the extra 5.76 MiB. The optional assets are fetched on demand. A failed download keeps the original meshes and can be retried.
+- **Debug → Art style:** Original Foundry, **Cobalt Noir** (blued steel / slate), **Ivory Monument** (pale stone / brass), and **Ember Graphic** (matte carbon / crimson). These change robot finishes, arena materials, and lighting without adding render passes. The ten original weather presets stay independent.
+- **Debug** also holds perspective, quality, weather, camera bob, motion blur, model inspection, reset, and performance checks. Art, weather, quality, and camera preferences are saved where local browser storage is available. Move, look, roll and lock, target cycling, and practice remain gameplay controls.
+- `npm run build:detail` regenerates the six GLBs; `npm test` checks the actual asset hierarchy and geometry, gameplay and style switching. Keep WebGL 2 as the iPhone baseline; physical Safari performance remains a separate test. [Awesome iOS](https://github.com/vsouza/awesome-ios#games) is a catalog of native tools, not a drop-in replacement for the browser renderer.
 
 ### Training Shift — separate private 0.0.1 preview
 

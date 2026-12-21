@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e11"><title>Iron Arena · Training Shift</title>
+<meta name="theme-color" content="#100e11"><title>Iron Arena · Art Styles Lab</title>
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" aria-label="Iron Arena training game">
 <canvas id="view" aria-label="3D training arena"></canvas><div class="grade" aria-hidden="true"></div>
 <header id="hud">
-<div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE FOUNDRY <i> / </i> TRAINING SHIFT</small></div></div>
+<div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE FOUNDRY <i> / </i> ART LAB</small></div></div>
 <div id="metrics"><span><i></i>TRAINING</span><span id="status">AT REST</span></div>
-<div id="tools"><button id="models" aria-label="Open close-up model viewer">MODELS</button><button id="viewMode" aria-label="Switch to first-person view" aria-pressed="false">3RD</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock camera onto training target" aria-pressed="false">LOCK</button><button id="quality" title="Change graphics quality" aria-label="Change graphics quality">AUTO</button><button id="audit" aria-label="Open self-audit panel">AUDIT</button></div>
+<div id="tools"><button id="modelExit" aria-label="Exit model viewer" hidden>EXIT MODEL</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock camera onto training target" aria-pressed="false">LOCK</button><button id="audit" aria-label="Open debug menu" aria-haspopup="dialog">DEBUG</button></div>
 </header>
-<div id="fieldTools"><div id="weatherPicker"><label for="sky">SKY / WEATHER</label><select id="sky" aria-describedby="skyDescription"></select><span id="skyDescription" class="sr-only"></span></div><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
+<div id="fieldTools"><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
 <div id="objective"><span id="drillIndex">CIRCUIT 01 / 04</span><span id="goal">Follow the amber marks to the floor compass.</span><span id="drillState">◇ &#160; ◇ &#160; ◇ &#160; ◇</span></div>
 <div id="practiceLive" role="status" aria-atomic="true" class="sr-only"></div>
 <div id="stamina" role="meter" aria-label="Hydraulic reserve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span>HYDRAULIC RESERVE</span><div class="track"><b></b></div></div>
@@ -31,5 +31,24 @@
 <p class="note">While locked, swipe toward a nearby machine or tap Next. Restarting preserves your camera, sky, and graphics options.</p>
 <button id="dock">Return to dock</button>
 </dialog>
-<dialog id="report"><div class="report-head"><div><small>DIAGNOSTICS</small><h2>Self-audit</h2></div><button id="close" aria-label="Close self-audit">×</button></div><div id="results"></div><div class="motion-options"><button id="bobOpt" aria-pressed="true">Bob on</button><button id="blurOpt" aria-pressed="true">Blur on</button></div><small class="note">Frame rates reflect this browser session, not a device guarantee.</small><button id="reset">Reset to the training mark</button></dialog>
+<dialog id="report" aria-labelledby="debugTitle">
+<div class="report-head"><div><small>IRON ARENA / 0.0.1</small><h2 id="debugTitle">Debug menu</h2></div><button id="close" aria-label="Close debug menu">×</button></div>
+<section class="debugSection" aria-labelledby="lookTitle">
+<h3 id="lookTitle">Art & rendering</h3>
+<label for="artStyle">Art style</label><select id="artStyle" aria-describedby="styleDescription"></select>
+<p id="styleDescription" class="note debugFull"></p>
+<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Original</option><option value="detail">High detail (about 2×)</option></select>
+<p id="meshStatus" role="status" class="note debugFull"></p>
+<label for="sky">Sky / weather</label><select id="sky" aria-describedby="skyDescription"></select>
+<p id="skyDescription" class="note debugFull"></p>
+<label for="quality">Graphics quality</label><select id="quality"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
+</section>
+<section class="debugSection" aria-labelledby="cameraTitle">
+<h3 id="cameraTitle">Camera & motion</h3>
+<label for="viewMode">Perspective</label><select id="viewMode"><option value="third">Third person</option><option value="first">First person</option></select>
+<span>Camera effects</span><div class="motion-options"><button id="bobOpt" aria-pressed="true">Bob on</button><button id="blurOpt" aria-pressed="true">Blur on</button></div>
+</section>
+<div class="debugActions"><button id="models">Inspect models</button><button id="reset">Reset to dock</button></div>
+<details id="diagnostics"><summary>Self-audit & performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
+</dialog>
 </main><script type="module" src="./game.js"></script></body></html>

@@ -93,3 +93,23 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 @media(max-height:460px){
  #fieldTools{top:calc(max(8px,env(safe-area-inset-top)) + 49px)}
 }
+
+/* The field HUD keeps play actions. All rendering and view settings live here. */
+#modelExit[hidden]{display:none}
+#tools #audit,#tools #modelExit{min-height:44px;padding-inline:10px}
+#report{width:min(92vw,490px);max-height:calc(100% - max(24px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom)));background:#18221ff5;border-color:#859889;border-radius:14px;padding:16px}
+#report::backdrop{background:#090f0d83}
+#report .report-head{border-bottom:1px solid #9da8914d;padding-bottom:10px}
+#report .report-head small{font-weight:700;font-size:10px;letter-spacing:.15em}
+.debugSection{display:grid;grid-template-columns:minmax(82px,.72fr) minmax(0,1.28fr);align-items:center;gap:7px 9px;margin:8px 0 15px}
+.debugSection h3{grid-column:1/-1;margin:6px 0 1px;font:600 16px/1.2 Georgia;color:#dfd1a7}
+.debugSection :is(label,span){font-size:12px;color:var(--ivory)}
+.debugSection select{width:100%;min-width:0;min-height:44px;border:1px solid #869987;border-radius:6px;background:#26372e;color:#f0efdb;padding:0 6px;font:650 13px system-ui;touch-action:manipulation}
+.debugSection select:focus-visible,#diagnostics summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.debugFull{grid-column:1/-1;margin:-1px 0 1px;min-height:1em;font-size:11px;line-height:1.35}
+.debugSection .motion-options{margin:0;gap:4px}
+.debugSection .motion-options button{padding:0 6px;flex:1}
+.debugActions{display:flex;gap:8px;margin:3px 0 12px}
+.debugActions button,#report #reset{flex:1; min-height:44px;margin:0;padding:0 6px;display:block}
+#diagnostics summary{min-height:44px;align-content:center;cursor:pointer;font-weight:700;border-top:1px solid #9da8914d}
+.result b{white-space:normal;text-align:right}

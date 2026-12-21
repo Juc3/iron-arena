@@ -194,7 +194,8 @@ const files=await scan(root),reports=[],hashes=new Set();
 let failed=0;
 for(const id of IDS){
  try{
-  const candidates=files.filter(f=>filenameMatches(f,id));
+  // The alternate detail tier is independently audited by detail-audit.mjs.
+  const candidates=files.filter(f=>!/[\\/]roster[\\/]detail[\\/]/i.test(f)&&filenameMatches(f,id));
   const mobile=candidates.filter(f=>!/(?:master|desktop|cinematic)/i.test(basename(f)));
   assert.equal(mobile.length,1,`Expected exactly one mobile GLB for ${id}; found ${mobile.length}`);
   const file=mobile[0],data=await readFile(file);
