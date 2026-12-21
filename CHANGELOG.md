@@ -130,3 +130,7 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - Corrected weapon working faces, added distinct hit effects for both sides, and articulated ten enemy attack silhouettes around their hardware.
 - Seated coliseum masonry and rubble, improved stone maps and perimeter lighting, and added a vertical, persistent camera zoom slider.
 - Preserved the live arena and release; see [detailed notes](research/endless-and-ink-002.md).
+- Promoted the former High meshes to Standard and added a lazy Ultra tier with exactly twice as many triangles.
+- Added a portrait/landscape touch layout editor with individual move, resize, save and reset for 17 controls.
+- Rebalanced standing, walking, running, strafing and stops around planted support. Dodge and strike timing are unchanged.
+- Added distinct lower weapon ready holds with grip-constrained, gait-synced carry motion and a blend that leaves the active contact poses untouched.
