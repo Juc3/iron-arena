@@ -3,7 +3,9 @@ import {makeArena} from './arena.js';
 import {makeRobot} from './robot.js';
 import {ROLL,createState,step,rollPose} from './motion.js';
 import {runAudit} from './audit-core.js';
-import {TRAINING_TARGET as targetPos,targetBearing,easeHeading,lockFrame,clearTargetOverlap} from './lock.js';
+import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget} from './lock.js';
+import {makeEnemies} from './enemies.js';
+import {installIOSGraphics} from './ios-graphics.js';
 const by=id=>document.getElementById(id);
 const canvas=by('view'), loading=by('loading');
 const motionAudit=runAudit();
@@ -38,6 +40,7 @@ Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:
 sun.shadow.normalBias=.07;sun.shadow.bias=-.00025;sun.shadow.radius=3;
 world.add(sun,sun.target,new T.HemisphereLight(0xb1bad6,0x655044,1.72));
 const rim=new T.DirectionalLight(0x91bedb,.70);rim.position.set(14,7,-16);world.add(rim);
+const graphics=installIOSGraphics(T,world,renderer,{sun,rim,touch});
 const arena=makeArena(T,world),hero=makeRobot(T),actor=new T.Group(),body=new T.Group();
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
@@ -67,32 +70,25 @@ for(const [x,z,yaw] of [[-13,14,.16],[-17,7,.58],[-6,18,-.16]]){
  const beam=new T.Mesh(beamGeo,mistMaterial);
  beam.position.set(x,6,z);beam.rotation.set(-.19,yaw,-.28);haze.add(beam);
 }
-// A single inert training beacon, not an enemy.
-const target=new T.Group(), targetRing=new T.Group();
-target.position.set(targetPos.x,0,targetPos.z);world.add(target);target.add(targetRing);
-const targetMetal=new T.MeshStandardMaterial({color:0x775f47,metalness:.67,roughness:.34}),
-  targetAmber=new T.MeshStandardMaterial({color:0xdd9b48,emissive:0xba6c2c,emissiveIntensity:.65,metalness:.46,roughness:.28}),
-  targetTeal=new T.MeshStandardMaterial({color:0x8ae6e1,emissive:0x44cfc0,emissiveIntensity:.85,metalness:.26,roughness:.22});
-function targetPart(geo,mat,y,parent=target){const mesh=new T.Mesh(geo,mat);mesh.position.y=y;mesh.castShadow=true;parent.add(mesh);return mesh;}
-targetPart(new T.CylinderGeometry(.68,.79,.13,8),targetMetal,.075);
-targetPart(new T.CylinderGeometry(.46,.56,.11,8),targetAmber,.18);
-targetPart(new T.CylinderGeometry(.15,.26,1.20,8),targetMetal,.81);
-targetPart(new T.CylinderGeometry(.33,.19,.23,8),targetAmber,1.50);
-const targetCore=targetPart(new T.OctahedronGeometry(.33),targetTeal,1.95);
-const targetOrbit=targetPart(new T.TorusGeometry(.58,.021,7,34),targetTeal,1.95,targetRing);
-targetOrbit.castShadow=false;targetRing.visible=false;
-let locked=false;
+const opponents=makeEnemies(T,world);
+const lockRing=new T.Mesh(new T.RingGeometry(.40,.435,4,1,Math.PI/4),new T.MeshBasicMaterial({color:0xd3f9ef,transparent:true,opacity:.94,depthTest:false,toneMapped:false}));
+lockRing.visible=false;lockRing.renderOrder=20;world.add(lockRing);
+let locked=null;
+const lockBtn=by('lock'), switchBtn=by('cycle');
 function setLock(value){
- locked=value;targetRing.visible=value;
- const toggle=by('lock');toggle.setAttribute('aria-pressed',String(value));toggle.textContent=value?'LOCKED':'LOCK';
- toggle.setAttribute('aria-label',value?'Unlock training target camera':'Lock camera onto training target');
+ locked=value||null;lockRing.visible=!!locked;
+ lockBtn.setAttribute('aria-pressed',String(!!locked));lockBtn.textContent=locked?'LOCKED':'LOCK';
+ lockBtn.setAttribute('aria-label',locked?'Unlock '+locked.name:'Lock camera onto a target');
+ switchBtn.hidden=!locked;
 }
-function toggleLock(){if(locked){setLock(false);return;}if(Math.hypot(state.x-targetPos.x,state.z-targetPos.z)<=targetPos.range){setLock(true);turned=true;}else{lockHintUntil=elapsed+2.25;}}
+function toggleLock(){if(locked){setLock(null);return;}const choice=acquireTarget(opponents.targets,state,yaw,innerWidth/innerHeight<.89);
+ if(choice){setLock(choice);turned=true;}else{lockHintUntil=elapsed+2.25;}}
+function changeTarget(direction=1){if(!locked)return;setLock(cycleTarget(opponents.targets,locked,state,direction));}
 let lockHintUntil=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll');
 let state=createState(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
-let accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
+let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
 let mode='auto',scale=1,autoScale=touch?.78:.92,qualityAt=0,frames=[],lastAudit=0;
 const dtFixed=1/60, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
@@ -164,7 +160,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 });
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF']);
 addEventListener('keydown',e=>{if(by('report').open||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
- e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)rollQueued=true;if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();});
+ e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)rollQueued=true;if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearInput(){keys.clear();clearStick();clearLook();clearRoll();rollQueued=false;}
 addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);document.addEventListener('visibilitychange',clearInput);
@@ -174,13 +170,13 @@ function advance(){
  let sx=stickX+(key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0);
  let sz=stickZ+(key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0);
  if(!locked&&(keys.has('KeyQ')||keys.has('KeyE'))){yaw+=(keys.has('KeyQ')?1:-1)*dtFixed*1.64;turned=true;}
- if(locked&&Math.hypot(state.x-targetPos.x,state.z-targetPos.z)>targetPos.range+1.6)setLock(false);
- const bearing=locked?targetBearing(state.x,state.z):yaw;
+ if(locked&&Math.hypot(state.x-locked.x,state.z-locked.z)>(locked.range??13)+1.6)setLock(null);
+ const bearing=locked?targetBearing(state.x,state.z,locked):yaw;
  if(locked)yaw=easeHeading(yaw,bearing,dtFixed);
  const forwardX=Math.sin(bearing),forwardZ=Math.cos(bearing),previous=state.rolls,oldX=state.x,oldZ=state.z;
  step(state,{x:sz*forwardX-sx*forwardZ,z:sz*forwardZ+sx*forwardX,roll:rollQueued},dtFixed,arena.radius-.63);
- clearTargetOverlap(state,oldX,oldZ);
- if(locked&&state.rollTime===null)state.heading=easeHeading(state.heading,targetBearing(state.x,state.z),dtFixed);
+ for(const t of opponents.targets)clearTargetOverlap(state,oldX,oldZ,t);
+ if(locked&&state.rollTime===null)state.heading=easeHeading(state.heading,targetBearing(state.x,state.z,locked),dtFixed);
  rollQueued=false;if(state.rolls>previous)rolled=true;if(state.move>.32)moved=true;
 }
 function restart(){state=createState();yaw=0;pitch=.136;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
@@ -194,11 +190,13 @@ function frameStats(){
 }
 function paintAudit(){
  let info=renderer.info.render,f=frameStats();
- const items=[auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
+ const g=graphics.stats();
+ const items=[auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
 }
-by('lock').addEventListener('click',toggleLock);
+lockBtn.addEventListener('click',toggleLock);
+switchBtn.addEventListener('click',()=>changeTarget());
 by('quality').addEventListener('click',()=>{mode=mode==='auto'?'steady':mode==='steady'?'detail':'auto';by('quality').textContent=mode.toUpperCase();size();});
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
@@ -212,6 +210,7 @@ function render(now){
   qualityAt=elapsed;let old=autoScale,f=frameStats();if(f.p95>32)autoScale=Math.max(.65,autoScale-.08);else if(f.p95<20)autoScale=Math.min(touch?.89:.99,autoScale+.04);
   if(old!==autoScale)size();
  }
+ if(!by('report').open){patrolTime+=dt;opponents.update(patrolTime);}
  accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}
  const r=state.rollTime===null?null:rollPose(state.rollTime);
  actor.position.set(state.x,r?.lift||0,state.z);actor.rotation.y=state.heading;
@@ -219,21 +218,24 @@ function render(now){
  hero.pose({phase:state.phase,move:state.move,roll:r?.u??null,time:elapsed,grounded:true});
  contact.position.x=state.x;contact.position.z=state.z;
  const follow=1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
- const frame=lockFrame({x:viewX,z:viewZ,yaw,pitch,portrait:innerWidth/innerHeight<.89,locked});
+ const frame=lockFrame({x:viewX,z:viewZ,yaw,pitch,portrait:innerWidth/innerHeight<.89,locked:!!locked},locked??undefined);
  tmp.fromArray(frame.camera);
  const lim=arena.radius+2.6,d=Math.hypot(tmp.x,tmp.z);
  if(d>lim){tmp.x*=lim/d;tmp.z*=lim/d;}
  camera.position.lerp(tmp,1-Math.exp(-dt*13));aim.fromArray(frame.aim);camera.lookAt(aim);
- targetCore.rotation.y=elapsed*.76;targetCore.position.y=1.95+Math.sin(elapsed*2)*.07;
- targetRing.quaternion.copy(camera.quaternion);
- if(locked){targetRing.position.set(0,1.95,0);targetOrbit.position.y=0;}
- if(!loading.hidden)loading.hidden=true;
- status.textContent=r?(r.u<.16?'COIL':r.u<.76?'DODGE':'RECOVER'):state.move>.17?'IN MOTION':'AT REST';
- goal.textContent=elapsed<lockHintUntil?'Move closer to the training beacon to lock on.':locked?'Locked on. Circle and roll around the beacon.':rolled&&moved&&turned?'Circuit complete. Keep training or open Audit.':rolled?'Now drag to turn the camera.':moved?'Roll with direction, or roll straight ahead.':'Find your footing. Move, turn, then roll.';
- track.style.transform='scaleX('+state.stamina/100+')';
- rollButton.dataset.ready=String(!r&&state.stamina>=25);
+ if(locked){
+  lockRing.position.set(locked.x,locked.height,locked.z);lockRing.quaternion.copy(camera.quaternion);
+  lockRing.scale.setScalar(Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
+ }
+ const label=r?(r.u<.16?'COIL':r.u<.76?'DODGE':'RECOVER'):state.move>.17?'IN MOTION':'AT REST';
+ const hint=locked?locked.name+' · Circle, roll, or tap Next.':elapsed<lockHintUntil?'Face a nearby target, then tap Lock.':'Face a moving target and tap Lock.';
+ if(status.textContent!==label)status.textContent=label;if(goal.textContent!==hint)goal.textContent=hint;
+ const bar='scaleX('+(Math.round(state.stamina)/100)+')';
+ if(track.style.transform!==bar)track.style.transform=bar;
+ const ready=String(!r&&state.stamina>=25);if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  renderer.render(world,camera);
+ if(!loading.hidden)loading.hidden=true;
  if(by('report').open&&now-lastAudit>850){lastAudit=now;paintAudit();}
 }
 camera.position.set(.3,3.1,2.35);requestAnimationFrame(render);

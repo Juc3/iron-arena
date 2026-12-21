@@ -18,6 +18,7 @@ export function makeArena(T, scene) {
    const [c,g]=canvas(), [b,h]=canvas();
    const size=c.width;
    const a=g.createImageData(size,size), z=h.createImageData(size,size);
+   const heights=new Float32Array(size*size);
    const hash=(x,y)=>{ let n=Math.imul((x|0)+153,3735928559)^Math.imul((y|0)+713,1103515245); n=Math.imul(n^(n>>>15),1923337); return((n^(n>>>12))>>>0)/4294967296; };
    function noise(x,y,f) {
      const xx=x/f, yy=y/f, ix=Math.floor(xx),iy=Math.floor(yy);
@@ -27,28 +28,39 @@ export function makeArena(T, scene) {
    }
    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
     const p=(y*size+x)*4, low=noise(x,y,32), mid=noise(x,y,8), grit=hash(x,y);
-    const band=Math.sin((y+18*low)*.135)*5;
-    const hair=mid<.22&&grit<.36 ? -17 : 0;
-    const val=(low-.5)*40+(mid-.5)*21+(grit-.5)*12+(floor?0:band)+hair;
-    for(let i=0;i<3;i++){a.data[p+i]=base[i]+val;z.data[p+i]=135+val*1.6;}
-    a.data[p+3]=z.data[p+3]=255;
+    const broad=noise(x,y,64), pores=Math.pow(Math.max(0,(.34-noise(x,y,4))/.34),2);
+    const band=Math.sin(y*Math.PI/16 + low*2.7) * (floor?1.1:4.2);
+    const fissure=Math.max(0,1-Math.abs(mid-.19)*31)*(broad<.48?1:.3);
+    const tone=(broad-.5)*23+(low-.5)*20+(mid-.5)*18+(grit-.5)*(floor?19:10)+band-11*fissure-26*pores;
+    heights[y*size+x]=(low-.5)*1.4+(mid-.5)*1.1+(grit-.5)*(floor?.17:.09)+band*.065-.33*fissure-.7*pores;
+    for(let i=0;i<3;i++)a.data[p+i]=base[i]+tone+((broad-.5)*[11,2,-8][i]);
+    a.data[p+3]=255;
+   }
+   const at=(x,y)=>heights[((y+size)%size)*size+(x+size)%size];
+   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const p=(y*size+x)*4, dx=(at(x-1,y)-at(x+1,y))*.72, dy=(at(x,y+1)-at(x,y-1))*.72;
+    const len=Math.hypot(dx,dy,1);
+    z.data[p]=128+127*dx/len;z.data[p+1]=128+127*dy/len;
+    z.data[p+2]=128+127/len;z.data[p+3]=255;
    }
    g.putImageData(a,0,0);h.putImageData(z,0,0);
    return [wrap(c),wrap(b,false)];
  }
- const [stoneTex,stoneBump]=rockMaps([152,124,94]);
- const [sandTex,sandBump]=rockMaps([121,90,61],true);
- const [stoneGris,stoneGrisBump]=rockMaps([101,92,79]);
+ const [stoneTex,stoneBump]=rockMaps([182,161,137]);
+ const [sandTex,sandBump]=rockMaps([131,108,86],true);
+ const [stoneGris,stoneGrisBump]=rockMaps([123,128,127]);
  sandTex.repeat.set(10,10); sandBump.repeat.copy(sandTex.repeat);
  const material=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.8,...extra});
- const stone=material(0xffe0ba,{map:stoneTex,bumpMap:stoneBump,bumpScale:.075});
- const edge=material(0xd4baa1,{map:stoneTex,bumpMap:stoneBump,bumpScale:.055});
- const grey=material(0xd8d0bb,{map:stoneGris,bumpMap:stoneGrisBump,bumpScale:.048});
- const sand=material(0xe3c29d,{map:sandTex,bumpMap:sandBump,bumpScale:.42,roughness:.96});
- const iron=material(0x373231,{metalness:.72,roughness:.46});
- const patina=material(0x886343,{metalness:.63,roughness:.5});
- const trim=material(0x4b5145,{metalness:.52,roughness:.7});
- const gold=material(0xb8884e,{metalness:.57,roughness:.49});
+ const pbr=(map,normalMap,normalPower)=>({map,normalMap,normalScale:new T.Vector2(normalPower,normalPower)});
+ const stone=material(0xf0e7d4,{...pbr(stoneTex,stoneBump,.78),roughness:.78});
+ const edge=material(0xe7deca,{...pbr(stoneTex,stoneBump,.45),roughness:.7});
+ const grey=material(0xaeb9c3,{...pbr(stoneGris,stoneGrisBump,.66),roughness:.83});
+ const sand=material(0xe3d4c0,{...pbr(sandTex,sandBump,.52),roughness:.95});
+ const archMat=stone.clone();archMat.vertexColors=true;
+ const iron=material(0x434f59,{normalMap:stoneGrisBump,normalScale:new T.Vector2(.14,.14),metalness:.68,roughness:.47});
+ const patina=material(0xb78752,{normalMap:stoneGrisBump,normalScale:new T.Vector2(.19,.19),metalness:.49,roughness:.53});
+ const trim=material(0x647674,{metalness:.43,roughness:.65});
+ const gold=material(0xd4ac65,{metalness:.52,roughness:.45});
  const ember=material(0xff9b3b,{emissive:0xf45c14,emissiveIntensity:2.15,roughness:.63});
  const [clothCanvas, cg]=canvas(128);
  cg.fillStyle='#621e26';cg.fillRect(0,0,128,128);
@@ -130,6 +142,23 @@ export function makeArena(T, scene) {
    const lo=Math.PI*i/11+.007, hi=Math.PI*(i+1)/11-.007;
    voussoirs.push([wedge(lowerInside,lowerOutside,lo,hi,1.15),wedge(upperInside,upperOutside,lo,hi,.89)]);
  }
+ // Merge the carved stones of each whole arch into one reusable draw per tier.
+ function archGeometry(level, damaged=false){
+   const bins={position:[],normal:[],uv:[],color:[]};
+   for(let j=0;j<voussoirs.length;j++){
+     const src=voussoirs[j][level];
+     if(!damaged||j<4||j>8){
+       const tint=j===5?1.08:.86+(j%5)*.045;
+       for(const k of ['position','normal','uv'])bins[k].push(...src.attributes[k].array);
+       for(let i=0;i<src.attributes.position.count;i++)bins.color.push(tint,tint*.988,tint*.965);
+     }
+     if(damaged)src.dispose();
+   }
+   const g=new T.BufferGeometry();
+   for(const k of Object.keys(bins))g.setAttribute(k,new T.Float32BufferAttribute(bins[k],k==='uv'?2:3));
+   g.computeBoundingSphere();return g;
+ }
+ const archLower=archGeometry(0),archUpper=archGeometry(1),archBroken=archGeometry(1,true);
  for(let i=0;i<bays;i++){
    const t=i*dtheta, wallY=1.46;
    // Keep the distant silhouette uneven; this is a ruin rather than a perfect starting asset.
@@ -141,6 +170,9 @@ export function makeArena(T, scene) {
    at(box,stone,t,0,6.90,R,5.79,.24,1.2);
    at(box,grey,t,0,7.065,R,5.78,.11,1.51);
    at(box,stone,t,0,6.35,R+.13,5.72,.42,.98);
+   // Dentil carving and continuous fascia express the size of the colonnade.
+   for(let j=-5;j<=5;j++)at(box,edge,t,j*.49,6.51,R-.62,.19,.13,.22,.94+rand()*.12,0,'r');
+   at(box,grey,t,0,6.78,R-.59,5.65,.055,.1,.78,0,'r');
    // Stacked foundations and corner piers facing the court.
    for(const s of [-1,1]){
     const x=s*2.34;
@@ -152,7 +184,9 @@ export function makeArena(T, scene) {
     at(box,stone,t,x,5.52,R+.06,1.05,1.54,1.05,.93);
     at(box,stone,t,x,6.20,R+.08,1.05,.27,1.03,.93);
    }
-   for(let v=0;v<11;v++)at(voussoirs[v][0],v===5?edge:stone,t,0,4.40,R,1,1,1,.86+rand()*.23);
+   at(archLower,archMat,t,0,4.40,R,1,1,1,.89+rand()*.22);
+   // Deep inner return walls darken the galleries and frame the distant sky.
+   for(const sign of [-1,1])at(box,grey,t,sign*2.01,3.55,R+1.09,.47,4.55,1.28,.76,0,'r');
    // Heritage columns sit inside each bay boundary and separate the structural rhythm.
    const tx=R*Math.tan(dtheta/2);
    at(box,grey,t,tx,1.72,R-.43,1.18,.48,1.49,.95);
@@ -167,7 +201,7 @@ export function makeArena(T, scene) {
      for(let j=0;j<5;j++)at(box,j===4?edge:stone,t,s*2.24,7.2+j*.36,upperR,1.20,.35,1.08,.86+rand()*.24);
      at(box,stone,t,s*2.24,9.41,upperR,.97,1.07,.87,.92);
     }
-    for(let v=0;v<11;v++)if(!broken||v<4||v>8)at(voussoirs[v][1],v===5?edge:stone,t,0,8.72,upperR,1,1,1,.84+rand()*.31);
+    at(broken?archBroken:archUpper,archMat,t,0,8.72,upperR,1,1,1,.88+rand()*.21);
     if(!broken){
       at(box,stone,t,0,10.95,upperR,5.86,.41,1.05,.98);
       at(box,edge,t,0,11.22,upperR,5.89,.19,1.23,1.04);
@@ -235,7 +269,7 @@ export function makeArena(T, scene) {
  const soft=mc.createRadialGradient(32,32,0,32,32,32);
  soft.addColorStop(0,'#ffdabf');soft.addColorStop(.2,'#fff1dacc');soft.addColorStop(1,'#ffbb8400');
  mc.fillStyle=soft;mc.fillRect(0,0,64,64);
- const pts=[], moved=[], phases=[];
+ const pts=[], phases=[];
  for(let i=0;i<78;i++){
     const a=TAU*rand(), d=Math.sqrt(rand())*19.2;
     pts.push(Math.cos(a)*d,.6+rand()*6.7,Math.sin(a)*d);

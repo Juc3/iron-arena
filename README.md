@@ -6,8 +6,8 @@ Original robot and procedural Roman arena. Training only: movement, orbit camera
 
 ## Play and verify
 - The private HTTPS preview opens on iPhone Safari; landscape is preferable but portrait is supported.
-- Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame the training beacon automatically. Use a direction to pick the roll; with no direction it goes where the robot faces.
-- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto the beacon, R to reset.
+- Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame a nearby practice target and Next to switch. Use a direction to pick the roll; with no direction it goes where the robot faces.
+- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto a target, R to reset.
 - AUDIT shows movement contract checks, live frame statistics, drawing cost and current roll count.
 - AUTO adapts render scale; STEADY reduces resolution and disables decorative light shafts; DETAIL lifts resolution on higher-DPI devices.
 - The game requires a WebGL 2 browser. Run `npm test` for deterministic simulation and build smoke checks. The browser entry is `dist/index.html`; serve `dist` from HTTP(S), not a file URL.
@@ -21,6 +21,14 @@ The supplied image informed three.js, separately articulated mech parts, third-p
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Unreleased improvements on 0.0.1
+
+- Rebuilt the hero silhouette with articulated titanium and ceramic plates, visible gaps and layered cooling fins. Added carved arena depth, normal-mapped surfaces, and warm/cool lighting separation with a one-time procedural environment reflection probe when supported. Arena draw batches decreased from 52 to 33.
+- Added five different non-attacking patrol targets: Aegis Guard, Basalt Scarab, Ivory Pilgrim, Copper Triarch, and Azure Wisp. Lock picks a target in front; Next or Q/E cycles left/right between targets. Lock drops out of range rather than jumping to a different target.
+- Kept every target noncombatant: independent patrol paths, no attack inputs, hit reactions, weapons, or damage.
+- Added [two original relic art studies](assets/weapon-art/README.md): high-detail masters, mobile GLBs and the Blender generation script. Artwork is import-ready but excluded from the playable download; no equip behavior.
+- Re-ran movement, touch, camera and integrated simulated checks. Patrol positions and bounds were tested across sampled timelines; physical iPhone GPU performance still needs a playtest.
 
 ### 0.0.1 — First playable · December 20, 2026 (US Central)
 

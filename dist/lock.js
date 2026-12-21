@@ -25,3 +25,23 @@ export function clearTargetOverlap(state,oldX,oldZ,target=TRAINING_TARGET){
  const toward=state.vx*nx+state.vz*nz;
  if(toward<0){state.vx-=toward*nx;state.vz-=toward*nz;}
 }
+const wrapA=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI;
+export function acquireTarget(targets,state,yaw,portrait=false){
+ const cone=portrait?.48:.82;
+ let choice=null,best=Infinity;
+ for(const t of targets){const d=Math.hypot(state.x-t.x,state.z-t.z),a=Math.abs(wrapA(targetBearing(state.x,state.z,t)-yaw));
+  if(d>(t.range??13)||a>cone)continue;
+  const score=a+.013*d;if(score<best){best=score;choice=t;}}
+ return choice;
+}
+export function cycleTarget(targets,active,state,direction=1){
+ if(!active)return null;
+ const from=targetBearing(state.x,state.z,active);let choice=active,best=Infinity;
+ for(const t of targets){if(t===active||Math.hypot(state.x-t.x,state.z-t.z)>(t.range??13)+1)continue;
+  const b=targetBearing(state.x,state.z,t);
+  const delta=((direction*(from-b))%TAU+TAU)%TAU;
+  // Collinear targets are valid, but never steal an adjacent distinct target.
+  const score=delta<.012?TAU+.001*Math.hypot(state.x-t.x,state.z-t.z):delta;
+  if(score<best){best=score;choice=t;}}
+ return choice;
+}
