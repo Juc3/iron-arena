@@ -1,18 +1,27 @@
-// A diagonal orthographic view, with optional yaw and screen-relative ground input.
+// A diagonal orthographic view, with optional yaw and elevation and screen-relative ground input.
 export const ISO_YAW = Math.PI / 4;
 export const ISO_ELEVATION = Math.atan(Math.SQRT1_2);
+export const ISO_ELEVATION_MIN = 29 * Math.PI / 180;
+export const ISO_ELEVATION_MAX = 60 * Math.PI / 180;
+export const clampIsoElevation=value=>Number.isFinite(value)?Math.max(ISO_ELEVATION_MIN,Math.min(ISO_ELEVATION_MAX,value)):ISO_ELEVATION;
+export function isoOrbitGesture(yaw,elevation,dx,dy,width){
+ const angle=yaw-dx*((2*Math.PI)/Math.max(370,width*.92));
+ return {yaw:Math.atan2(Math.sin(angle),Math.cos(angle)),elevation:clampIsoElevation(elevation-dy*(Math.PI/550))};
+}
 export const ISO_DISTANCE = 18;
 export const ISO_NEAR = 4;
 export const ISO_FAR = 122;
 const s=Math.sin(ISO_YAW), c=Math.cos(ISO_YAW);
-const rise=Math.sin(ISO_ELEVATION), run=Math.cos(ISO_ELEVATION);
+const defaultRise=Math.sin(ISO_ELEVATION), defaultRun=Math.cos(ISO_ELEVATION);
 export function isoAxes(sx,sz,yaw=ISO_YAW){
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  return {x:sx*-cy+sz*sy,z:sx*sy+sz*cy};
 }
 export const normalizeIsoZoom=value=>Number.isFinite(Number(value))&&value!==null&&value!==""?Math.max(80,Math.min(145,Math.round(Number(value)))):100;
-export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false,zoom=100}){
+export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,elevation=ISO_ELEVATION,holdCenter=false,zoom=100}){
  const a=Math.max(.23,aspect), height=1.0;
+ elevation=clampIsoElevation(elevation);
+ const rise=elevation===ISO_ELEVATION?defaultRise:Math.sin(elevation),run=elevation===ISO_ELEVATION?defaultRun:Math.cos(elevation);
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const dx=(target?.x??x)-x,dz=(target?.z??z)-z;
  const targetDistance=Math.hypot(dx,dz);
@@ -33,10 +42,11 @@ export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false,zoom=10
  const distance=Math.max(ISO_DISTANCE,ISO_NEAR+depthReach+1.25);
  const far=Math.max(ISO_FAR,distance+depthReach+22);
  return {camera:[centerX-sy*run*distance,height+rise*distance,centerZ-cy*run*distance],
-  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight,yaw,distance,far};
+  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight,yaw,elevation,distance,far};
 }
 export function isoScreen(frame,{x,y=0,z}){
- const yaw=frame.yaw??ISO_YAW;
+ const yaw=frame.yaw??ISO_YAW, elevation=frame.elevation??ISO_ELEVATION;
+ const rise=elevation===ISO_ELEVATION?defaultRise:Math.sin(elevation),run=elevation===ISO_ELEVATION?defaultRun:Math.cos(elevation);
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const rx=x-frame.aim[0],ry=y-frame.aim[1],rz=z-frame.aim[2];
  const forward=rx*sy+rz*cy;
@@ -62,7 +72,7 @@ export function isoSwipe(targets,state,frame,active,direction){
   if(t===active||Math.hypot(t.x-state.x,t.z-state.z)>(t.range??13)+1)continue;
   const p=isoScreen(frame,{x:t.x,y:t.height*.7,z:t.z});
   const dx=(p.x-start.x)*direction;
-  if(dx<.04||Math.abs(p.x)>.98||Math.abs(p.y)>.93||p.depth<ISO_NEAR)continue;
+  if(dx<.04||Math.abs(p.x)>.98||Math.abs(p.y)>.93||p.depth<ISO_NEAR||p.depth>(frame.far??ISO_FAR))continue;
   const score=dx+Math.abs(p.y-start.y)*.36;
   if(score<best){best=score;chosen=t;}
  }
@@ -108,6 +118,7 @@ export function isoTap(targets,state,frame,rect,clientX,clientY){
  if(!frame||rect.width<=0||rect.height<=0)return null;
  const x=clientX-rect.left,y=clientY-rect.top;
  if(x<0||x>rect.width||y<0||y>rect.height)return null;
+ const elevation=frame.elevation??ISO_ELEVATION;
  const px=rect.width/(2*frame.halfWidth),py=rect.height/(2*frame.halfHeight);
  let best=null,bestScore=Infinity;
  for(const target of targets){
@@ -116,7 +127,7 @@ export function isoTap(targets,state,frame,rect,clientX,clientY){
   if(anchor.depth<ISO_NEAR||anchor.depth>(frame.far??ISO_FAR))continue;
   const sx=(anchor.x+1)*rect.width*.5,sy=(1-anchor.y)*rect.height*.5;
   const width=Math.max(22,px*target.radius*(target.id==='lanternray'?1.58:1.08));
-  const height=Math.max(22,py*(target.radius*.64+target.height*.49));
+  const height=Math.max(22,py*(target.radius*1.1*Math.sin(elevation)+target.height*.6*Math.cos(elevation)));
   if(sx+width<0||sx-width>rect.width||sy+height<0||sy-height>rect.height)continue;
   const dx=(x-sx)/width,dy=(y-sy)/height,d=dx*dx+dy*dy;
   if(d>1)continue;
