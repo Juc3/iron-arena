@@ -2,22 +2,22 @@
 const VOICE=Object.freeze({
  rivet:[835,1320,.10],anvil:[318,710,.17],survey:[1066,1625,.09],weavers:[930,1760,.085],aegis:[445,886,.14],impact:[390,755,.11]
 });
-export function makeWeaponSound(host){
- let ctx=null,enabled=false,serial=0;
+export function makeWeaponSound(host,onChange=()=>{}){
+ let ctx=null,desired=false,serial=0;
+ const state=()=>!desired?'off':ctx?.state==='running'?'on':'resume';
  const AudioClass=host?.AudioContext??host?.webkitAudioContext;
  async function setEnabled(value){
-  const attempt=++serial;enabled=false;
-  if(!value)return false;
-  if(!AudioClass)return false;
+  const attempt=++serial;desired=!!value&&!!AudioClass;
+  if(!desired){onChange(state());return false;}
   try{
-   ctx??=new AudioClass();
+   if(!ctx){ctx=new AudioClass();ctx.addEventListener?.('statechange',()=>onChange(state()));}
    if(ctx.state!=='running')await ctx.resume();
-   if(attempt===serial)enabled=ctx.state==='running';
   }catch{}
-  return enabled;
+  if(attempt===serial)onChange(state());
+  return state()==='on';
  }
  function hit(id){
-  if(!enabled||ctx.state!=='running')return;
+  if(state()!=='on')return;
   const [base,upper,hold]=VOICE[id]??VOICE.impact,t=ctx.currentTime;
   try{
    for(const [freq,shape,volume] of [[base,'triangle',.035],[upper,'sine',.030]]){
@@ -29,5 +29,5 @@ export function makeWeaponSound(host){
    }
   }catch{}
  }
- return {setEnabled,hit,get enabled(){return enabled;},supported:!!AudioClass};
+ return {setEnabled,hit,get state(){return state();},get enabled(){return state()==='on';},supported:!!AudioClass};
 }

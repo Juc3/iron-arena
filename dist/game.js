@@ -104,12 +104,18 @@ for(const [x,z,yaw] of [[-13,14,.16],[-17,7,.58],[-6,18,-.16]]){
 }
 const opponents=makeFoundryMobs(T,world,roster);
 const mobPose=makeCombatMobs(T,world,opponents,createArmament);
-const contactFX=makeCombatFX(T,world),weaponSound=makeWeaponSound(window);
-const soundButton=by('weaponSound');
+const contactFX=makeCombatFX(T,world),soundButton=by('weaponSound');
+let soundPending=false,soundRequest=0;
+const weaponSound=makeWeaponSound(window,state=>{
+ soundButton.textContent=state==='on'?'Impact sound on':state==='resume'?'Resume impact sound':'Impact sound off';
+ soundButton.setAttribute('aria-pressed',String(state==='on'));
+});
 soundButton.disabled=!weaponSound.supported;
 soundButton.addEventListener('click',async()=>{
- const enabled=await weaponSound.setEnabled(!weaponSound.enabled);
- soundButton.textContent=enabled?'Impact sound on':'Impact sound off';soundButton.setAttribute('aria-pressed',String(enabled));
+ const serial=++soundRequest;
+ const next=!soundPending&&weaponSound.state!=='on';soundPending=next;
+ await weaponSound.setEnabled(next);
+ if(serial===soundRequest)soundPending=false;
 });
 const combatant=createCombatant('praetor');
 const combatInput=makeInputBuffer();
@@ -694,7 +700,7 @@ function render(now){
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
  sky.update(elapsed,eye,state);
- contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0});
+ contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
  lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);
  totalDraws=renderer.info.render.calls;
  if(!loading.hidden)loading.hidden=true;

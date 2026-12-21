@@ -31,7 +31,9 @@ for(const name of ['Opponent contact','Praetor contact']){
  assert(group.getObjectByName('Contact chips').visible);
  assert(group.getObjectByName('Local contact smoke').visible);
 }
-fx.draw(.01,{reduced:true});
+const eye=new T.OrthographicCamera();eye.rotation.set(.4,.7,0);
+fx.draw(.01,{reduced:true,camera:eye});
+assert(world.getObjectByName('Local contact arc').quaternion.angleTo(eye.quaternion)<1e-6);
 assert(!world.getObjectByName('Contact chips').visible&&!world.getObjectByName('Local contact smoke').visible);
 assert(world.getObjectByName('Local contact arc').visible);
 fx.clear();assert(!world.getObjectByName('Local contact arc').visible);
@@ -48,4 +50,9 @@ audio.hit('anvil');assert.equal(instances,0);assert.equal(tones,0);
 assert(await audio.setEnabled(true));audio.hit('anvil');assert.equal(tones,2);
 assert(!(await audio.setEnabled(false)));audio.hit('anvil');assert.equal(tones,2);
 assert.equal(await makeWeaponSound({}).setEnabled(true),false);
+let resume;
+class Delayed extends AudioMock{resume(){return new Promise(resolve=>{resume=()=>{this.state='running';resolve();};});}}
+const toggle=makeWeaponSound({AudioContext:Delayed});
+const pending=toggle.setEnabled(true);
+await toggle.setEnabled(false);resume();assert.equal(await pending,false);assert.equal(toggle.state,'off');
 console.log('PASS five armory records/volumetric animated mechanisms, two bounded contact lanes, reduced-motion and clear, and opt-in audio contract.');

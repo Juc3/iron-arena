@@ -42,7 +42,7 @@ export function makeCombatFX(T,world){
   lane.sparkMat.color.setHex(style.color);lane.ringMat.color.setHex(style.color);
   lane.sparks.count=style.count;lane.particles.setDrawRange(0,style.puffs);
  }
- function draw(dt,{reduced=false,visible=true}={}){
+ function draw(dt,{reduced=false,visible=true,camera=null}={}){
   for(const lane of lanes){
    const {style,ring,sparks,smoke,center,out,positions}=lane;
    lane.since+=Math.max(0,Math.min(dt,.067));
@@ -54,7 +54,8 @@ export function makeCombatFX(T,world){
    const op=(1-u)*(1-u);
    if(ring.visible){
     ring.position.copy(center).addScaledVector(out,reduced?0:u*.16);
-    ring.rotation.set(0,Math.atan2(out.x,out.z),0);
+    if(reduced&&camera)ring.quaternion.copy(camera.quaternion);
+    else ring.rotation.set(0,Math.atan2(out.x,out.z),0);
     ring.scale.setScalar(reduced?.86:.62+u*.95);lane.ringMat.opacity=.52*op;
    }
    if(sparks.visible){
