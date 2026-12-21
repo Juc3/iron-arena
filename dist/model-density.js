@@ -8,7 +8,7 @@ function meshes(root){
 /* Snapshot object references before rig construction moves the hero's meshes.
  * The swap is geometry-only: models, pivots, materials, AI and colliders stay put.
  */
-export function makeModelDensity(roster,{load=progress=>loadRoster(progress,undefined,true)}={}){
+export function makeModelDensity(roster,{tier='classic',load=progress=>loadRoster(progress,undefined,tier==='standard'?'ultra':true)}={}){
  const live=ROSTER_IDS.flatMap(id=>meshes(roster[id]).map(mesh=>({id,mesh})));
  let bases=null, detailed=null,inflight,current='base',wanted='base';
  const total=()=>live.reduce((n,{mesh})=>n+triangleCount(mesh.geometry),0);
