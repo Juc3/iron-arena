@@ -62,7 +62,7 @@ const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(pre
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
 let renderer,graphicsPaused=false,gameplayReady=false;
-try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,stencil:true,powerPreference:'high-performance'});}
+try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
 canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault();graphicsPaused=true;gameplayReady=false;traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
@@ -352,7 +352,7 @@ function setWeapon(id){
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch,deferUpload:true});
 let surfaceUploadAt=0;
-styles=makeArtStyles(T,{arena,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim});
+styles=makeArtStyles(T,{arena,exterior:horizon,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim,layers:[sky,screenWeather,contactFX,nightFx]});
 for(const prop of pendingStyledProps)styles.registerProp(prop);
 pendingStyledProps.length=0;
 const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArmamentDetail);
@@ -361,7 +361,7 @@ styles.registerProp(hero.group);
 const comic=makeComicHero(T,hero);
 for(const part of comic.groups)styles.registerProp(part);
 const silhouette=makeCharacterInkOutline(T,hero.group,hero.casters);
-const canStencilInk=renderer.getContextAttributes?.()?.stencil??true;world.add(silhouette.stamp,silhouette.mesh);
+world.add(silhouette.mesh);
 let comicOn=false;
 let totalDraws=0;
 const styleSelect=by('artStyle');
@@ -1191,7 +1191,8 @@ function render(now){
  }
  sky.update(visualTime,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
- silhouette.update(canStencilInk&&comicOn&&hero.group.visible&&!comparing,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
+ silhouette.update(comicOn&&hero.group.visible&&!comparing,innerWidth,innerHeight,1.05);
+ silhouette.renderMask(renderer,eye);
  renderer.render(world,eye);
  if(r)traceDodge(firstDodge,'submitted',performance.now());
  const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});
