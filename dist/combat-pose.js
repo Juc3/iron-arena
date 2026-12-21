@@ -1,6 +1,6 @@
 import {samplePraetorMotion} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
-import {sampleForgeAction} from './forge-actions.js';
+import {sampleForgeAction,forgeContactTwist} from './forge-actions.js';
 // Authored phase landmarks; one simulation drives both camera representations.
 // Angles describe stylized fictional robot poses, not real weapon technique.
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -254,7 +254,11 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
 
  const v=Array(7).fill(0),vo=Array(7).fill(0),vf=Array(6).fill(0),vfo=Array(6).fill(0);
- const leadPhase=[0,0,0],pairedPhase=[0,0,0];
+ const leadPhase=[0,0,0],pairedPhase=[0,0,0],propShaft=new T.Vector3(0,1,0),contactQ=new T.Quaternion();
+ const indexContact=(object,frame,offhand=false)=>{
+  const angle=forgeContactTwist(frame,offhand);
+  if(angle)object.quaternion.multiply(contactQ.setFromAxisAngle(propShaft,angle));
+ };
  const performancePose=new Float32Array(7);
  // First-person finger sleeves are in the same prop frame and use the same
  // attachment stations as the world solver. The forearms are staged only.
@@ -439,7 +443,12 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    const main=shield?left:right,other=shield?right:left;
    // Keep the paired crescent volumes in distinct screen-space lanes. The
    // arcs still overlap in time; the rigid prop never passes through its twin.
-   eye(main,(equipped==='weavers'?pairedEyeLane(x):x)*spread,y+sway+settle*.009,z+impact*.013,rx+impact*.027,ry,rz,scale);
+   // Retain a little blade in the archived narrow camera while the new
+   // shortened pommel leaves the viewport. This never shifts field poses.
+   const u=clamp(poseFrame?.phaseProgress??0,0,1);
+   const eyeInset=aspect<.65&&poseFrame?.move?.action==='rivet-sweep'?
+    .085*(poseFrame.phase==='windup'?ease(u):poseFrame.phase==='active'?1-ease(clamp(u*3,0,1)):0):0;
+   eye(main,(equipped==='weavers'?pairedEyeLane(x):x)*spread-eyeInset,y+sway+settle*.009,z+impact*.013,rx+impact*.027,ry,rz,scale);
    seatEyeGrip(eyeHands[shield?1:0],main,equipped);
    other.pivot.visible=equipped==='weavers'||equipped==='anvil'||equipped==='survey';
    main.pivot.visible=true;
@@ -477,6 +486,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
+  indexContact(mounts[0],poseFrame);
   if(tiltGrip)mounts[0].quaternion.premultiply(chassisLean);
   const carryLoad=equipped==='anvil'?.48:equipped==='aegis'?.65:equipped==='survey'?.73:1;
   const stepSettle=frame||reduced||staged?0:Math.sin(time*(move>.2?7:2))*(.004+move*.010)*carryLoad;
@@ -505,6 +515,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
    sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
+   indexContact(mounts[1],poseFrame,true);
    if(tiltGrip)mounts[1].quaternion.premultiply(chassisLean);
    worldGrip(off.set(-vo[0]-.02,vo[1]-.027-stepSettle*.7+settle*.015,vo[2]-impact*.013));
    socketOffset(otherOffset,other,mounts[1],equipped);
