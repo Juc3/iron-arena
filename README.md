@@ -120,3 +120,7 @@ Add a dated entry here with each new release. Keep older entries and tag release
 - Added independent iPhone touch inputs: floating movement stick, look drag, and Roll. Added Lock to keep the robot and a single training beacon framed.
 - Added Auto, Steady, and Detail graphics modes plus an in-game self-audit with frame-rate sampling.
 - Checked movement, touch cancellation and simultaneous inputs, and 42 camera framing cases. Integration smoke test uses real Three.js geometry with a mocked renderer and DOM; physical iPhone graphics and performance remain unverified.
+
+## Current test builds
+
+See the [changelog](CHANGELOG.md#december-21-2026-test-build-log) for the Praetor Motion Lab, the animation overhaul, and the Endless & Ink working branch. Experimental code is kept out of main until it is ready for a release decision.
