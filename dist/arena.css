@@ -208,7 +208,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #retryRail,#retryEndless{margin-right:6px;min-height:44px;padding:0 7px}
 #retryRail[hidden],#retryEndless[hidden]{display:none}
 
-#orbit{position:absolute;z-index:2;left:max(15px,env(safe-area-inset-left));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 9px);min-width:57px;min-height:48px;pointer-events:auto;touch-action:none;padding:3px 5px;display:grid;place-content:center;gap:2px;border-radius:9px;background:#182821e8;border-color:#9fbda8;color:#e9dfb9;cursor:ew-resize}
+#orbit{position:absolute;z-index:2;left:max(15px,env(safe-area-inset-left));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 9px);min-width:57px;min-height:48px;pointer-events:auto;touch-action:none;padding:3px 5px;display:grid;place-content:center;gap:2px;border-radius:9px;background:#182821e8;border-color:#9fbda8;color:#e9dfb9;cursor:move}
 #orbit b{font:400 18px Georgia;line-height:1}
 #orbit span{font-size:9px;letter-spacing:.06em}
 #orbit.held{background:#355547;border-color:#cce1b5}
