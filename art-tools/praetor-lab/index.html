@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Praetor | Iron Arena Motion Lab</title>
+<link rel="stylesheet" href="pilot.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="pilot.js"></script>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">IRON ARENA / MOTION LAB</p>
+<h1>Praetor</h1>
+<p class="intro">One rebuilt chassis. One full-body attack.</p>
+</header>
+<section class="lab" aria-label="Praetor motion inspection">
+<div id="stage" class="stage" aria-busy="true">
+<canvas id="viewport" aria-label="3D Praetor preview"></canvas>
+<div class="scene-head"><span id="mode-label">ARENA VIEW</span><span id="phase">Loading model</span></div>
+<span class="hint">Drag to orbit</span>
+</div>
+<div class="controls">
+<div class="compare" aria-label="Model comparison"><button disabled id="original" aria-pressed="false">Current mesh</button><button disabled id="pilot" aria-pressed="true">Rebuilt mesh</button></div>
+<div class="timeline">
+<label for="scrub">Attack timeline</label><output id="time" for="scrub">0.00 s</output>
+<input disabled id="scrub" type="range" min="0" max="1000" step="1" value="0">
+</div>
+<div class="buttons">
+<button id="replay" disabled>Replay</button><button id="play" disabled>Play</button><button id="rotate" disabled>Rotate 45°</button><button id="zoom" disabled aria-pressed="false">Close inspect</button>
+</div>
+</div>
+</section>
+<p class="note" id="status" role="status">Loading the model…</p>
+<p class="note">Scrub to check when the feet plant and whether the grip stays seated through the swing. This pilot isolates the asset from the live build.</p>
+</main>
+</body></html>
