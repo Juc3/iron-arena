@@ -8,10 +8,10 @@ const neutral=(foot,root)=>{
 };
 export function makeGait(){
  const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0}));
- const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0};
+ const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0};
  function reset(root){
   for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.age=0;f.plant++;}
-  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.next=1;g.support=g.load=g.lateral=g.forward=0;
+  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
  }
  function step(root,dt,dx,dz,rolling=false){
   if(rolling){g.valid=false;g.active=null;g.impulse=0;return;}
@@ -56,6 +56,14 @@ export function makeGait(){
   const desired=C(speed/TOP_SPEED,0,1);
   g.lateral+=((g.dx*c-g.dz*s)*desired-g.lateral)*a;
   g.forward+=((g.dx*s+g.dz*c)*desired-g.forward)*a;
+  // Bias toward the foot accepting weight, not into the joystick. Keep the
+  // correction small so running can remain dynamically outside a planted sole.
+  const carry=g.active?smooth(Math.sin(Math.PI*u))*.73:0;
+  const lf=feet[0],rf=feet[1],leftShare=.5+carry*(g.active?.side??0)*.5;
+  const px=lf.x*leftShare+rf.x*(1-leftShare)-root.x;
+  const pz=lf.z*leftShare+rf.z*(1-leftShare)-root.z;
+  g.plantX+=(C(px*c-pz*s,-.28,.28)-g.plantX)*a;
+  g.plantZ+=(C(px*s+pz*c-.032,-.32,.32)-g.plantZ)*a;
  }
  return {data:g,step,reset};
 }
@@ -120,13 +128,13 @@ export function applyGroundedArt(rig,g,idle=null){
  const idleBank=i*(v?.[5]??0)*side;
  const idlePitch=i*(v?.[3]??0);
  const h=rig.hips,t=rig.torso?.rotation,head=rig.head?.rotation;
- h.position.x+=p*.024+s*.014+idleBank*.21;
- h.position.z+=f*.021-load*.013+idlePitch*.17;
- h.rotation.x+=f*.044-load*.031+idlePitch*.28;
+ h.position.x+=C(g.plantX*.19+p*.018-s*.010,-.044,.044)+idleBank*.21;
+ h.position.z+=C(g.plantZ*.19+f*.006-load*.012,-.038,.028)-idlePitch*.15;
+ h.rotation.x+=f*.013-load*.016-idlePitch*.18;
  h.rotation.y+=p*.073;
  h.rotation.z-=p*.054+s*.053-idleBank*.28;
- if(t){t.x+=f*.062+load*.054;t.y-=p*.148;t.z+=p*.086-s*.025;}
- if(head){head.x-=f*.059+load*.041;head.y+=p*.042;head.z+=s*.052-p*.019;}
+ if(t){t.x+=f*.021+load*.025;t.y-=p*.148;t.z+=p*.086-s*.025;}
+ if(head){head.x-=f*.022+load*.018;head.y+=p*.042;head.z+=s*.052-p*.019;}
  for(const limb of rig.legs??[]){
   const k=limb.s,a=limb.shoulder?.rotation,e=limb.elbow?.rotation;
   if(a){
