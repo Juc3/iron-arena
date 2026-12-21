@@ -115,3 +115,10 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - **Training Shift:** south-facing dock, marked approach, distinct held target locks and completed locked-roll check; dodge timing, free floor, deterministic reset, visible recovery feedback, contrast and WebGL recovery fixes. [Souls design study](research/souls-design-study.md).
 - **The Foundry:** original six-model Blender roster, Roman Foundry court, ten weather presets, first-/third-person movement and model inspection.
 - **Art & Motion Lab and first playable:** layered armor, planted footwork, 256 idle variants, optional motion effects, touch controls, and the core roll and lock audits. See the [full release history](README.md#release-history).
+
+## 0.0.2 animation test (separate build)
+
+- Added new load, contact and recovery motion to all 15 player attacks and all 10 enemy attacks.
+- Updated directional gait, idle weight transfer, dodge catch and enemy locomotion.
+- Added a private Die Drop comparison that pairs the current rig and Blender pilot under the same camera and timing. No damage or rules change in the comparison.
+- No version bump, arena geometry change, hit-window change or live release promotion. See [audit and reproducibility notes](research/praetor-animation-overhaul-002.md).
