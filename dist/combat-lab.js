@@ -1,5 +1,6 @@
 // Encounter decisions for the opt-in, single-machine Foundry test.
 import {step} from './motion.js';
+import {stepDrive,resetForgeBody} from './forge-physics.js';
 import {ENEMY_MOVES, inAttackFootprint, selectEnemyMove} from './combat-core.js';
 
 export const FIXED_COMBAT_IDS=Object.freeze(['rook','kilnback','loomstalker','trunnion','ray']);
@@ -53,7 +54,7 @@ export function chooseMove(id,distance,serial,allowFallback=false){
 }
 export function steerMachine(encounter,player,dt,radius){
  const t=encounter.target,dx=player.x-t.x,dz=player.z-t.z,d=Math.hypot(dx,dz);
- if(d<.005)return;
+ if(d<.005){if(encounter.body)resetForgeBody(encounter.body);return;}
  const near=t.radius+.11;
  const ranges=ENEMY_MOVES[encounter.id];
  const move=ranges[encounter.serial%ranges.length];
@@ -61,7 +62,21 @@ export function steerMachine(encounter,player,dt,radius){
  const desirable=Math.max(near+.05,move.minRange+.20,move.range*.88);
  const drift=d>desirable+.04?Math.min(d-desirable,dt*encounter.speed)
      :d<desirable-.12?Math.max(d-desirable,-dt*encounter.speed*.72):0;
- t.x+=dx/d*drift;t.z+=dz/d*drift;
- if(Math.hypot(t.x,t.z)>radius){const factor=radius/Math.hypot(t.x,t.z);t.x*=factor;t.z*=factor;}
- encounter.travel+=Math.abs(drift);
+ const x=t.x,z=t.z,body=encounter.body;
+ if(body){
+  const speed=drift/dt;
+  stepDrive(body,dx/d*speed,dz/d*speed,dt);
+  // Keep the controller inside its certified stopping lane. Side momentum
+  // can turn smoothly, but never coast through a requested stop line.
+  const nx=dx/d,nz=dz/d,radial=(body.vx*nx+body.vz*nz)*dt,
+   gap=d-desirable,advance=Math.min(Math.max(radial,Math.min(0,gap)),Math.max(0,gap));
+  const side=drift===0?0:Math.max(-dt*encounter.speed*.40,Math.min(dt*encounter.speed*.40,(body.vx*nz-body.vz*nx)*dt));
+  t.x+=nx*advance+nz*side;t.z+=nz*advance-nx*side;
+ }else{t.x+=dx/d*drift;t.z+=dz/d*drift;}
+ const length=Math.hypot(t.x,t.z);
+ if(length>radius){
+  const factor=radius/length;t.x*=factor;t.z*=factor;
+  if(body){const nx=t.x/radius,nz=t.z/radius,v=body.vx*nx+body.vz*nz;if(v>0){body.vx-=nx*v;body.vz-=nz*v;}}
+ }
+ encounter.travel+=Math.hypot(t.x-x,t.z-z);
 }

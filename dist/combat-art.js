@@ -121,7 +121,16 @@ function createTemplate(T,id){
   // and giving the head separate mass from every viewing angle.
   // The cap ends just behind the supporting hand, not through the chest
   // at full recoil. Both hand socket coordinates are untouched.
-  grip(-.334,.14,'brass');
+  // Two separate grip sleeves over an inset ignition rod. Preserve the
+  // anchor centers but leave an open service waist between the gauntlets.
+  const sleeve='base';
+  loft(sleeve,'ink',[[0,-.334,0,.041,.040],[0,-.286,0,.041,.040],[0,-.261,0,.049,.045],
+    [0,-.239,0,.046,.043],[0,-.223,0,.037,.036],[0,-.214,0,.028,.028],
+    [0,-.035,0,.028,.028],[0,-.025,0,.037,.035],[0,-.014,0,.048,.044],
+    [0,.022,0,.048,.044],[0,.051,0,.041,.039],[0,.14,0,.041,.040]],shell,10);
+  for(const y of [-.268,-.243,.006,.028,.085])tube(sleeve,'tape',.048,.010,0,y,0,shell,{},.048,10);
+  for(const y of [-.334,.14])tube(sleeve,'brass',.063,.033,0,y,0,metal,{},.057,10);
+  jewel(sleeve,'steel',.054,0,-.359,0,metal,{sy:.62});
   loft('base','steel',[[0,.13,0,.046,.047],[0,.49,0,.047,.051],[0,.64,0,.071,.060],[0,.76,0,.092,.080]]);
   for(const y of [.17,.55,.665])tube('base','brass',.063,.037,0,y,0,metal,{},.067,10);
   tube('base','graphite',.129,.34,-.013,.817,0,shell,xrod,.135,8);

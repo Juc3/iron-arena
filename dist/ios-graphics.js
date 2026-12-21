@@ -128,8 +128,9 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
       localBounce: gateBounce !== null,
       postPasses: 0
     }),
-    dispose() {
-      if (gateBounce) {world.remove(gateBounce,gateBounce.target);gateBounce=null;}
+    invalidateGPU() {
+      // The generated cube's texels are not CPU-backed after a loss. Keep
+      // direct/rim/hemisphere lighting rather than regenerate HDR on recovery.
       if (!probe) return;
       if (world.environment === probe.texture) {
         world.environment = previousEnvironment;
@@ -138,6 +139,10 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
       probe.dispose();
       probe = null;
       ibl = 'hemisphere';
+    },
+    dispose() {
+      if (gateBounce) {world.remove(gateBounce,gateBounce.target);gateBounce=null;}
+      this.invalidateGPU();
     }
   };
 }

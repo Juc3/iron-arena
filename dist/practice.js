@@ -52,6 +52,6 @@ export function practiceHud(p){
 }
 export function rollPhaseLabel(s){
  const t=s.rollTime;
- return t===null?(s.stamina>=25?'Ready':'Low reserve'):t<ROLL.activeStart?'Coil':t<ROLL.activeEnd?'Dodge':'Recover';
+ return t===null?(s.stamina>=25?'Ready':'Low reserve'):t<(s.rollSpec?.activeStart??ROLL.activeStart)?'Coil':t<(s.rollSpec?.activeEnd??ROLL.activeEnd)?'Dodge':'Recover';
 }
 export function swipeDirection(dx,dy){return Math.abs(dx)>=56&&Math.abs(dx)>=Math.abs(dy)*1.8?Math.sign(dx):0;}

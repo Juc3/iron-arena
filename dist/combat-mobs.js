@@ -1,6 +1,7 @@
 // Original machine silhouettes and fixed-commitment display.
 // See research/foundry-combat-design.md: show gather/commit/settle on a machine
 // part, and never rely on the floor cue alone in first person.
+import {sampleMachineMotion} from './forge-machines.js';
 const PI = Math.PI, STEPS = 128;
 const SHAPES = Object.freeze({
   bellrook: {arm:'rook', socket:'head', anchor:[0,-.09,.36], pivot:[0,0,0], scale:.83, h:2.30, color:0xfad384},
@@ -132,7 +133,8 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     state=target?cache(target):null;
     if(state)state.prop.visible=true;
   }
-  function draw({target,frame,active=true,visible=true,camera=null,reduced=false}={}){
+  const motion={load:0,drive:0,settle:1,power:0,body:0};
+  function draw({target,frame,active=true,visible=true,camera=null,reduced=false,weight=null,bodyId=null}={}){
     setTarget(active?target:null);
     const s=state;
     if(!s)return;
@@ -140,17 +142,22 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     const move=frame?.move;
     const windup=frame?.phase==='windup', hit=frame?.phase==='active', recover=frame?.phase==='recovery';
     const u=clamp(Number.isFinite(frame?.phaseProgress)?frame.phaseProgress:windup?frame.t/move.windup:hit?(frame.t-move.windup)/move.active:recover?(frame.t-move.windup-move.active)/move.recovery:0);
-    if(!move||!visible){home(s);stencil.visible=halo.visible=false;return;}
-    const load=windup?smooth(u):hit?1-smooth(u*2):0;
-    const release=hit?smooth(.32+u*2.4):recover?1:0, settle=recover?1-smooth(u):1;
-    const [rx,ry,rz,dy,dz]=bend(target.id,move.pose,load,release,settle);
+    if(!visible||!move&&!weight){home(s);stencil.visible=halo.visible=false;return;}
+    const sprung=weight&&!reduced;
+    if(!move){motion.load=motion.drive=motion.power=motion.body=0;motion.settle=1;}
+    else sampleMachineMotion(bodyId,frame,motion);
+    const {load,drive:release,settle}=motion;
+    const angles=bend(target.id,move?.pose,load,release,settle);
+    const rx=angles[0]+(sprung?weight.forward.value*.64:0),
+     ry=angles[1],rz=angles[2]+(reduced?0:motion.body)+(sprung?weight.side.value*.55:0),
+     dy=angles[3]+(sprung?weight.impact.value:0),dz=angles[4];
     q.setFromEuler(euler.set(rx,ry,rz));
     pivot.fromArray(s.spec.pivot);
     for(const p of s.parts){
       if(target.id==='lanternray' && p.n===s.prop.parent){
         // Bank the rotor-supported frame as a unit without touching its patrol root;
         // the lens counter-pitches for the sweep and folds with the frame otherwise.
-        const fold=move.pose==='fold';
+        const fold=move?.pose==='fold';
         p.n.quaternion.copy(p.q).multiply(q.setFromEuler(euler.set(rx*(fold?.48:-.37),ry*.25,rz*-.35)));
         p.n.position.copy(p.p);
         continue;
@@ -170,29 +177,30 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       // Part travel is visual-only: the painted footprint stays fixed at commit.
       switch(target.id){
         case 'bellrook':
-          if(move.pose==='sweep'){y=-.27*l+.33*r;z=.14*l-.18*r;}
+          if(move?.pose==='sweep'){y=-.27*l+.33*r;z=.14*l-.18*r;}
           else{x=-.29*l+.45*r;shiftZ=-.035*l+.055*r;}
           break;
         case 'kilnback':
-          if(move.pose==='slam'){x=.13*l-.21*r;shiftY=.07*l-.07*r;}
+          if(move?.pose==='slam'){x=.13*l-.21*r;shiftY=.07*l-.07*r;}
           else{x=-.42*l-.14*r;shiftY=.03*l;shiftZ=.06*r;}
           break;
         case 'loomstalker':
-          if(move.pose==='paired'){y=side*(.37*l-.21*r);shiftZ=.07*r;}
+          if(move?.pose==='paired'){y=side*(.37*l-.21*r);shiftZ=.07*r;}
           else{y=-side*(.10*l+.11*r);shiftZ=-.10*l+.17*r;}
           break;
         case 'trunnion':
-          if(move.pose==='rail')shiftZ=-.18*l+.25*r;
+          if(move?.pose==='rail')shiftZ=-.18*l+.25*r;
           else{x=-.17*l+.38*r;shiftZ=.08*r;}
           break;
         case 'lanternray':
-          z=move.pose==='fold'?.33*l-.45*r:-.48*l+.66*r;
+          z=move?.pose==='fold'?.33*l-.45*r:-.48*l+.66*r;
           break;
       }
       n.position.copy(p).add(original.set(0,shiftY,shiftZ));
       n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(x,y,z)));
     }
 
+    if(!move){stencil.visible=halo.visible=false;return;}
     if(drawnMove!==move){drawnMove=move;rebuild(move);}
     stencil.visible=windup||hit;
     if(stencil.visible){

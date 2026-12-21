@@ -156,7 +156,7 @@ console.log('Combat pose: 5 real GLB/prop variants, 240 sampled camera poses, '+
 // Actual GLB/prop vertex containment, not screen-pixel overlap. A small
 // inset avoids counting shared seam/contact surfaces as hard penetration.
 // Intentional finger/sleeve embrace is omitted only near its authored grip.
-const collisionCache=new WeakMap();
+const collisionCache=new WeakMap(),collisionBounds=new WeakMap();
 const rayDir=new T.Vector3(.996123,.05941,.06021).normalize();
 const rayProbe=new T.Ray(new T.Vector3(),rayDir),hitPoint=new T.Vector3();
 function intersectVolume(geometry,point){
@@ -181,25 +181,29 @@ function intersectVolume(geometry,point){
  }
  return crossings.length%2!==0;
 }
-function holdNode(o,predicate){
- for(let n=o;n&&n!==hero.group;n=n.parent)if(predicate(n))return n;
+function holdNode(o,stop,predicate){
+ for(let n=o;n&&n!==stop;n=n.parent)if(predicate(n))return n;
  return null;
 }
 const spatialPhases=[null,...['windup','active','recovery'].flatMap(phase=>[0,.25,.50,.75,1].map(phaseProgress=>({phase,phaseProgress})))];
 const localPoint=new T.Vector3(),propPoint=new T.Vector3(),bodyPoint=new T.Vector3();
+const baseline=[0,.8].flatMap(pace=>spatialPhases.map(step=>({pace,step,variant:0,weight:0,reaction:0})));
+const stress=process.env.IRON_FORGE_MESH_STRESS==='1';
+const loads=stress?[[0,0],[-1,-1],[-1,1],[1,-1],[1,1]]:[[0,0],[-1,-1],[1,1]];
+const phaseSteps=stress?Array.from({length:15},(_,i)=>.54+i*.36/14):[.60,.66,.715,.745,.775,.84,.90];
 let spatialSamples=0;
-for(const id of ids){
- pose.equip(id);
- for(const pace of [0,.8])for(const step of spatialPhases){
-  const frame=step?{move:WEAPONS[id],...step}:null;
-  hero.pose({move:pace,phase:2.4,time:.61});pose.draw({frame,move:pace,time:.61});
+function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction}){
   scene.updateMatrixWorld(true);
   const geometry=[];const pieces=[];
-  hero.group.traverseVisible(n=>{
+  assembly.traverseVisible(n=>{
    if(!n.isMesh)return;
-   const prop=holdNode(n,o=>o.userData.armamentId),hand=holdNode(n,o=>o.name.startsWith('combat-grip-'));
-   n.geometry.computeBoundingBox();
-   const data={n,prop,hand,box:n.geometry.boundingBox.clone().expandByScalar(-.007),inv:n.matrixWorld.clone().invert()};
+   const prop=holdNode(n,assembly,o=>o.userData.armamentId),
+    hand=holdNode(n,assembly,o=>o.name.startsWith(first?'view-grip-':'combat-grip-'));
+   if(!collisionBounds.has(n.geometry)){
+    if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+    collisionBounds.set(n.geometry,n.geometry.boundingBox.clone().expandByScalar(-.007));
+   }
+   const data={n,prop,hand,box:collisionBounds.get(n.geometry),inv:n.matrixWorld.clone().invert()};
    geometry.push(data);if(prop)pieces.push(data);
   });
   const roots=new Map();
@@ -218,11 +222,45 @@ for(const id of ids){
      const intentionalGrip=b.hand&&radial<.066&&(Math.abs(axial)<.069||(gripY!==0&&Math.abs(axial-gripY)<.069));
      if(intentionalGrip)continue;
      bodyPoint.copy(localPoint).applyMatrix4(b.inv);
-     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(`${id} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace}: ${a.n.name} enters ${b.n.name}`);
+     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(`${first?'viewmodel':'world'} ${id} variant ${variant} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace} (weight ${weight}, reaction ${reaction}): ${a.n.name} enters ${b.n.name}`);
     }
    }
   }
+}
+for(const id of ids){
+ pose.equip(id);
+ const denseAnvil=id==='anvil'?[0,.8].flatMap(pace=>[0,1,2].flatMap(variant=>loads.flatMap(([weight,reaction])=>
+  phaseSteps.map(phaseProgress=>({pace,step:{phase:'active',phaseProgress},variant,weight,reaction}))))):[];
+ const broad=stress&&id!=='anvil'?[0,.8].flatMap(pace=>[0,1,2].flatMap(variant=>
+  ['windup','active','recovery'].flatMap((phase,i)=>[.12,.29,.48,.65,.81,.94].map((phaseProgress,j)=>({
+   pace,step:{phase,phaseProgress},variant,weight:j%2?-1:1,reaction:i%2?-1:1
+  }))))):[];
+ for(const {pace,step,variant,weight,reaction} of [...baseline,...denseAnvil,...broad]){
+  const frame=step?{move:WEAPONS[id],...step}:null;
+  const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
+  hero.pose({move:pace,phase:2.4,time:.61});
+  hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
+  pose.draw({frame,move:pace,time:.61,variant,weight,reaction,leanX,leanZ});
+  checkSpatial(hero.group,false,id,{pace,step,variant,weight,reaction});
   spatialSamples++;
  }
 }
-console.log('Actual mesh containment: '+spatialSamples+' idle/strike poses × visible hard surfaces and paired prop; no sampled penetration beyond authored grip contacts.');
+let archivedSamples=0;
+for(const id of ids){
+ pose.equip(id);
+ const phases=id==='weavers'?[null,...['windup','active','recovery'].flatMap(phase=>
+  (phase==='active'?[.15,.25,.35,.45,.55,.65,.75,.85,.95]:[0,.5,1]).map(phaseProgress=>({phase,phaseProgress})))]:[null,...['windup','active','recovery'].map(phase=>({phase,phaseProgress:.5}))];
+ for(const aspect of [390/844,932/430]){
+  camera.aspect=aspect;camera.fov=viewFov('first',aspect);camera.updateProjectionMatrix();
+  for(const variant of [0,1,2])for(const step of phases){
+   const reaction=variant===2?-.8:.8,weight=variant===1?.8:-.8,pace=.6;
+   const frame=step?{move:WEAPONS[id],...step}:null;
+   pose.draw({frame,first:true,time:.61,move:pace,variant,reaction,weight});
+   checkSpatial(pose.viewmodel,true,id,{pace,step,variant,weight,reaction});archivedSamples++;
+   const projected=inspect(pose.viewmodel);
+   assert(projected.maxDepth<-.10 && projected.art>10,`${id} variant ${variant} archived prop clipping viewport or camera near plane`);
+   if(!step)assert.equal(projected.center,0,id+' archived idle sightline');
+  }
+ }
+}
+console.log('Actual mesh containment: '+spatialSamples+' world and '+archivedSamples+' archived first-person idle/strike poses; no sampled penetration beyond authored grip contacts.');

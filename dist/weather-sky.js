@@ -110,9 +110,9 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
  uniforms.sun={value:new T.Vector3()};
  const skyUniforms={horizon:uniforms.horizon,zenith:uniforms.zenith,high:uniforms.high,sun:uniforms.sun,available:{value:0},panorama:{value:null}};
  const dome=new T.Mesh(new T.SphereGeometry(83,32,16),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,uniforms:skyUniforms,vertexShader:VERT,fragmentShader:DOME
+  side:T.BackSide,depthWrite:false,depthTest:false,uniforms:skyUniforms,vertexShader:VERT,fragmentShader:DOME
  }));
- dome.frustumCulled=false;dome.renderOrder=50;world.add(dome);
+ dome.frustumCulled=false;dome.renderOrder=-100;world.add(dome);
  const enabled=!!renderer.isWebGLRenderer && typeof renderer.setRenderTarget==='function';
  const panoScene=new T.Scene(),panoCam=new T.Camera();
  const panoGeo=new T.PlaneGeometry(2,2),panoMat=new T.ShaderMaterial({uniforms,vertexShader:QUAD,fragmentShader:VOLUME,depthWrite:false,depthTest:false,toneMapped:false});
@@ -152,11 +152,12 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
   skyUniforms.available.value=0;bolt.visible=false;dirty=true;
   return p;
  }
- function update(elapsed,camera,player){
+ function update(elapsed,camera,player,{deferRefresh=false,fogDepthScale=1}={}){
   dome.position.copy(camera.position);particles.position.set(player.x,0,player.z);
+  if(fogFallback?.isFogExp2)fogFallback.density=current.fogDensity*fogDepthScale;
   fx.time.value=reduced.matches?0:elapsed;
   bolt.visible=!reduced.matches&&current.kind==='storm'&&(elapsed%17.73)>10.56&&(elapsed%17.73)<10.70;
-  if(!good||!target||(!dirty&&(elapsed<nextAt||reduced.matches)))return;
+  if(!good||!target||deferRefresh||(!dirty&&(elapsed<nextAt||reduced.matches)))return;
   const old=renderer.getRenderTarget(),debug=!validated?renderer.debug:null;
   const onError=debug?.onShaderError;let shaderFailed=false;
   if(debug)debug.onShaderError=()=>{shaderFailed=true;};
@@ -167,5 +168,5 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
   finally{if(debug)debug.onShaderError=onError;renderer.setRenderTarget(old);}
  }
  setMode(quality);setPreset(current.id);
- return {presets,setPreset,setMode,update,stats:()=>({mode:quality,preset:current.id,cloudBudget:SKY_QUALITY[quality],volumeTarget:!!target&&good,renders,passesPerRefresh:1})};
+ return {presets,setPreset,setMode,update,invalidateGPU(){dirty=true;skyUniforms.available.value=0;},stats:()=>({mode:quality,preset:current.id,cloudBudget:SKY_QUALITY[quality],volumeTarget:!!target&&good,renders,passesPerRefresh:1})};
 }

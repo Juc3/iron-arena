@@ -55,3 +55,11 @@ export function makeMotionLens(T,renderer){
  }
  return {draw,extraPasses:()=>calls};
 }
+
+// The isometric floor never changes framebuffer or recompiles the full world
+// for a dodge. Use a cheap opacity-only DOM accent with a clear center.
+export function isoRollAccent({rolling,rollPhase,enabled,reduced,steady,hardCut=false}){
+ if(!rolling||!enabled||reduced||steady||hardCut)return 0;
+ const u=clip((rollPhase-.13)/.54,0,1);
+ return Math.sin(Math.PI*u)**2;
+}

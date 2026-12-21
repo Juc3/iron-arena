@@ -3,6 +3,7 @@ export const ISO_YAW = Math.PI / 4;
 export const ISO_ELEVATION = Math.atan(Math.SQRT1_2);
 export const ISO_DISTANCE = 18;
 export const ISO_NEAR = 4;
+export const ISO_FAR = 122;
 const s=Math.sin(ISO_YAW), c=Math.cos(ISO_YAW);
 const rise=Math.sin(ISO_ELEVATION), run=Math.cos(ISO_ELEVATION);
 export function isoAxes(sx,sz,yaw=ISO_YAW){
@@ -13,8 +14,8 @@ export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false}){
  const a=Math.max(.23,aspect), height=1.0;
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const dx=(target?.x??x)-x,dz=(target?.z??z)-z;
- const distance=Math.hypot(dx,dz);
- const pair=!!target&&distance<16;
+ const targetDistance=Math.hypot(dx,dz);
+ const pair=!!target&&targetDistance<16;
  const centerX=x+(pair&&!holdCenter?dx*.37:0),centerZ=z+(pair&&!holdCenter?dz*.37:0);
  const right=pair?Math.abs(dx*-cy+dz*sy):0;
  const up=pair?Math.abs((dx*sy+dz*cy)*rise):0;
@@ -22,8 +23,14 @@ export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false}){
  // When orbiting on the player instead of the pair midpoint, fit the full offset.
  const fit=holdCenter?1:.64;
  const halfHeight=Math.max(6.8,4.8/a,(right*fit+2)/a,up*fit+2.65);
- return {camera:[centerX-sy*run*ISO_DISTANCE,height+rise*ISO_DISTANCE,centerZ-cy*run*ISO_DISTANCE],
-  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight,yaw};
+ // A portrait locked view can grow taller than the old fixed near plane
+ // allowed. Retreat along the orthographic axis (no change to screen x/y)
+ // so the foreground and distant floor continue past every viewport edge.
+ const depthReach=halfHeight*run/rise;
+ const distance=Math.max(ISO_DISTANCE,ISO_NEAR+depthReach+1.25);
+ const far=Math.max(ISO_FAR,distance+depthReach+22);
+ return {camera:[centerX-sy*run*distance,height+rise*distance,centerZ-cy*run*distance],
+  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight,yaw,distance,far};
 }
 export function isoScreen(frame,{x,y=0,z}){
  const yaw=frame.yaw??ISO_YAW;
@@ -31,14 +38,14 @@ export function isoScreen(frame,{x,y=0,z}){
  const rx=x-frame.aim[0],ry=y-frame.aim[1],rz=z-frame.aim[2];
  const forward=rx*sy+rz*cy;
  return {x:(rx*-cy+rz*sy)/frame.halfWidth,y:(forward*rise+ry*run)/frame.halfHeight,
-  depth:ISO_DISTANCE+forward*run-ry*rise};
+  depth:(frame.distance??ISO_DISTANCE)+forward*run-ry*rise};
 }
 export function isoLock(targets,state,frame,{soleFallback=false}={}){
  let best=null,score=Infinity;
  for(const t of targets){
   const d=Math.hypot(state.x-t.x,state.z-t.z);if(d>(t.range??13))continue;
   const p=isoScreen(frame,{x:t.x,y:t.height*.7,z:t.z});
-  if(!(soleFallback&&targets.length===1)&&(Math.abs(p.x)>.97||Math.abs(p.y)>.93||p.depth<ISO_NEAR))continue;
+  if(!(soleFallback&&targets.length===1)&&(Math.abs(p.x)>.97||Math.abs(p.y)>.93||p.depth<ISO_NEAR||p.depth>(frame.far??ISO_FAR)))continue;
   const rank=d+.35*Math.hypot(p.x,p.y);
   if(rank<score){score=rank;best=t;}
  }
@@ -103,7 +110,7 @@ export function isoTap(targets,state,frame,rect,clientX,clientY){
  for(const target of targets){
   if(target.group?.visible===false)continue;
   const anchor=isoScreen(frame,{x:target.x,y:target.height*.58,z:target.z});
-  if(anchor.depth<ISO_NEAR||anchor.depth>122)continue;
+  if(anchor.depth<ISO_NEAR||anchor.depth>(frame.far??ISO_FAR))continue;
   const sx=(anchor.x+1)*rect.width*.5,sy=(1-anchor.y)*rect.height*.5;
   const width=Math.max(22,px*target.radius*(target.id==='lanternray'?1.58:1.08));
   const height=Math.max(22,py*(target.radius*.64+target.height*.49));

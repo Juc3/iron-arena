@@ -82,7 +82,7 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
     let type='masonry';
     if(side==='armor')type=mat.metalness>=.37?'metal':'plate';
     else if(mat.metalness>=.25)type='metal';
-    else if(obj.geometry?.type==='CircleGeometry'||obj.geometry?.type==='RingGeometry'&&obj.geometry.parameters.outerRadius>11)type='floor';
+    else if(obj.geometry?.userData?.arenaSurface==='floor'||obj.geometry?.type==='CircleGeometry'||obj.geometry?.type==='RingGeometry'&&obj.geometry.parameters.outerRadius>11)type='floor';
     else if(mat.color.r>mat.color.g*1.65&&mat.color.g>mat.color.b*1.5)type='wood';
     base.type=type;
     materials.set(mat,base);cel.add(mat);

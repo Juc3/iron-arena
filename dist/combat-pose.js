@@ -1,3 +1,4 @@
+import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
 // Authored phase landmarks; one simulation drives both camera representations.
 // Angles describe stylized fictional robot poses, not real weapon technique.
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -78,22 +79,17 @@ export function combatPosePhase(frame){
 
 export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  const viewmodel=new T.Group();viewmodel.name='first-person-combat';viewmodel.visible=false;
- // The separate camera pass clears world depth, then uses normal self-occlusion.
- // Camera-space surfaces ignore distance fog for a consistent silhouette.
- const bronze=new T.MeshStandardMaterial({color:0x633729,roughness:.59,metalness:.31,emissive:0x2b1609,emissiveIntensity:.34,depthTest:true,depthWrite:true,fog:false});
- const joint=new T.MeshStandardMaterial({color:0x19272d,roughness:.53,metalness:.34,emissive:0x0d1c21,emissiveIntensity:.6,depthTest:true,depthWrite:true,fog:false});
- const seam=new T.MeshBasicMaterial({color:0x81e8d7,depthTest:true,depthWrite:true,fog:false});
- for(const k of [bronze,joint,seam]){k.transparent=false;k.depthTest=true;k.depthWrite=true;}
- const plateGeo=new T.BoxGeometry(.19,.22,.24),boneGeo=new T.CylinderGeometry(.073,.093,.45,7),seamGeo=new T.BoxGeometry(.08,.018,.027);
- const arm=(s)=>{
-  const pivot=new T.Group();viewmodel.add(pivot);
-  const pad=new T.Mesh(plateGeo,bronze);pad.position.set(0,-.12,.112);pad.rotation.x=-.49;pad.renderOrder=50;pivot.add(pad);
-  const bone=new T.Mesh(boneGeo,joint);bone.position.set(.042*s,-.23,.20);bone.rotation.set(-.65,0,.13*s);bone.renderOrder=49;pivot.add(bone);
-  const strip=new T.Mesh(seamGeo,seam);strip.position.set(0,-.015,.23);strip.renderOrder=51;pivot.add(strip);
-  const payload=new T.Group();pivot.add(payload);
-  return {pivot,payload};
+ // The first-person presentation uses the same authored contact stations
+ // as world IK, including an outboard cuff anchored to each articulated glove.
+ const bronze=new T.MeshStandardMaterial({color:0x633729,roughness:.59,metalness:.31,emissive:0x2b1609,emissiveIntensity:.34,fog:false});
+ const joint=new T.MeshStandardMaterial({color:0x19272d,roughness:.53,metalness:.34,emissive:0x0d1c21,emissiveIntensity:.6,fog:false});
+ const seam=new T.MeshBasicMaterial({color:0x81e8d7,fog:false});
+ const plateGeo=new T.BoxGeometry(.147,.116,.122),boneGeo=new T.CylinderGeometry(.077,.062,.262,7),seamGeo=new T.BoxGeometry(.092,.016,.022);
+ const arm=()=>{
+  const pivot=new T.Group(),payload=new T.Group();
+  pivot.add(payload);viewmodel.add(pivot);return {pivot,payload};
  };
- const right=arm(1),left=arm(-1);
+ const right=arm(),left=arm();
  const root=rig.hips.parent;
  const mounts=[new T.Group(),new T.Group()];for(const m of mounts)root.add(m);
  const R=rig.legs.find(a=>a.s===1),L=rig.legs.find(a=>a.s===-1);
@@ -161,7 +157,59 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114);
  }
 
- const v=Array(7).fill(0),vf=Array(6).fill(0);
+ const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),chassisPivot=new T.Vector3();
+ let tiltGrip=false;
+ function setChassisLean(leanX,leanZ){
+  // The supplied deltas are only those already applied to the current torso.
+  // They do not replace the procedural twist or the GLB locomotion pose.
+  tiltGrip=Math.abs(leanX)+Math.abs(leanZ)>1e-7;
+  if(!tiltGrip)return;
+  const torso=rig.torso,hips=rig.hips;
+  unlean.set(torso.rotation.x-leanX,torso.rotation.y,torso.rotation.z-leanZ,torso.rotation.order);
+  chassisLean.copy(torso.quaternion).multiply(leanInv.setFromEuler(unlean).invert());
+  // The chassis tilt shifts the whole loaded assembly, preserving distance
+  // to moving chest armor without sending either hand off its fixed sleeve.
+  chassisLean.premultiply(hips.quaternion).multiply(leanInv.copy(hips.quaternion).invert());
+  chassisPivot.copy(torso.position).applyQuaternion(hips.quaternion).add(hips.position);
+ }
+ function worldGrip(point){
+  if(tiltGrip)point.sub(chassisPivot).applyQuaternion(chassisLean).add(chassisPivot);
+  return point.applyMatrix4(root.matrixWorld);
+ }
+
+ const v=Array(7).fill(0),vo=Array(7).fill(0),vf=Array(6).fill(0),vfo=Array(6).fill(0);
+ const leadPhase=[0,0,0],pairedPhase=[0,0,0];
+ // First-person finger sleeves are in the same prop frame and use the same
+ // attachment stations as the world solver. The forearms are staged only.
+ const eyeHands=[right,left].map((arm,k)=>{
+  const shell=new T.Group();shell.name=k===0?'view-grip-R':'view-grip-L';
+  for(const [geo,mat] of visualShell){
+   const skin=mat.clone();skin.fog=false;
+   const mesh=new T.Mesh(geo,skin);mesh.renderOrder=54;shell.add(mesh);
+  }
+  const elbow=new T.Mesh(boneGeo,joint);elbow.name='View braced elbow';
+  elbow.position.set(.019,-.057,.247);elbow.rotation.set(Math.PI*.35,0,.11);elbow.renderOrder=52;shell.add(elbow);
+  const plate=new T.Mesh(plateGeo,bronze);plate.name='View palm-side cuff';
+  plate.position.set(.012,-.045,.196);plate.rotation.x=.20;plate.renderOrder=53;shell.add(plate);
+  const status=new T.Mesh(seamGeo,seam);status.name='View wrist status';
+  status.position.set(0,-.097,.230);status.rotation.x=.21;status.renderOrder=54;shell.add(status);
+  arm.payload.add(shell);
+  return shell;
+ });
+ function seatEyeGrip(hand,owner,id,station=0){
+  if(hand.parent!==owner.payload)owner.payload.add(hand);
+  const side=hand===eyeHands[0]?1:-1;
+  hand.position.set(0,station,0);
+  const axis=along.set(id==='aegis'?1:0,id==='aegis'?0:1,0);
+  if(id==='aegis')palmFace.set(0,.49,-.872);
+  else if(id==='anvil'||id==='survey')palmFace.set(side*.85,0,-.525);
+  else palmFace.set(0,0,-1);
+  sideward.crossVectors(axis,palmFace).normalize();
+  palmFace.crossVectors(sideward,axis).normalize();
+  hand.quaternion.setFromRotationMatrix(basis.makeBasis(sideward,axis,palmFace));
+  hand.scale.set(side,1,1);
+  hand.visible=true;
+ }
  function prepFirst(object){
   object.traverse(mesh=>{
    if(!mesh.isMesh)return;
@@ -195,7 +243,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  function orient(joint,destination,offset){
   joint.parent.worldToLocal(local.copy(destination));local.sub(joint.position).normalize();
   rest.copy(offset).normalize();joint.quaternion.setFromUnitVectors(rest,local);
-  joint.updateWorldMatrix(false,true);
+  joint.updateWorldMatrix(false,false);
  }
  function aimArm(armRig,target,s,palmBack=null){
   if(!armRig)return target;
@@ -253,8 +301,9 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;armed(a);
  }
  function sampled(data,phase,buffer){const [i,j,u]=phase;for(let k=0;k<buffer.length;k++)buffer[k]=mix(data[i][k],data[j][k],u);}
+ const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,reduced=false}={}){
+ function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0}={}){
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -263,8 +312,10 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    source.visible=true;cuff.visible=false;
   }
   if(!visible||rolling)return;
-  const poseFrame=staged?null:frame;
-  const phase=combatPosePhase(poseFrame);
+  const poseFrame=staged&&!preview?null:frame;
+  const phase=forgeSwingBlend(equipped,poseFrame,variant,false,leadPhase)??combatPosePhase(poseFrame);
+  const settle=!reduced&&(!staged||preview)&&Number.isFinite(weight)?clamp(weight,-1,1):0;
+  const impact=!reduced&&!staged&&Number.isFinite(reaction)?clamp(reaction,-1,1):0;
   if(poseArmamentDetail){
    const propPhase=poseFrame?.phase??'idle',progress=poseFrame?.phaseProgress??0;
    poseArmamentDetail(entry.a,propPhase,progress,reduced);
@@ -277,6 +328,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(first&&!staged){
    if(!viewmodel.visible)return;
    sampled(eyePoses[equipped],phase,vf);
+   applyForgeSwing(equipped,poseFrame,vf,variant,true);
    const aspect=viewmodel.parent?.aspect??1.4;
    const fov=viewmodel.parent?.fov??55;
    const h=Math.tan(fov*Math.PI/360)*Math.min(aspect,1.32);
@@ -284,30 +336,43 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    const scale=clamp(.62*spread,.37,.73);
    const sway=!frame&&!reduced?Math.sin(time*(move>.1?7:1.45))*(move>.1?.009:.004):0;
    const [x,y,z,rx,ry,rz]=vf,shield=equipped==='aegis';
+   for(const hand of eyeHands)hand.visible=false;
    const main=shield?left:right,other=shield?right:left;
-   eye(main,x*spread,y+sway,z,rx,ry,rz,scale);
+   // Keep the paired crescent volumes in distinct screen-space lanes. The
+   // arcs still overlap in time; the rigid prop never passes through its twin.
+   eye(main,(equipped==='weavers'?pairedEyeLane(x):x)*spread,y+sway+settle*.009,z+impact*.013,rx+impact*.027,ry,rz,scale);
+   seatEyeGrip(eyeHands[shield?1:0],main,equipped);
    other.pivot.visible=equipped==='weavers'||equipped==='anvil'||equipped==='survey';
    main.pivot.visible=true;
-   if(equipped==='weavers')eye(other,-x*spread,y-.027-sway,z-.02,rx-.05,-ry,-rz,scale);
+   if(equipped==='weavers'){
+    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
+    sampled(eyePoses[equipped],secondary,vfo);
+    applyForgeSwing(equipped,poseFrame,vfo,variant,true,true);
+    eye(other,-pairedEyeLane(vfo[0])*spread,vfo[1]-.027-sway+settle*.009,vfo[2]-.02+impact*.013,vfo[3]-.05+impact*.027,-vfo[4],-vfo[5],scale);
+    seatEyeGrip(eyeHands[1],other,equipped);
+   }
    else if(other.pivot.visible){
-    // Attach support gauntlet to the actual viewmodel geometry, not a screen guess.
-    main.pivot.updateMatrix();
-    goal.set(0,GRIP_OFFSETS[equipped],0).applyMatrix4(main.pivot.matrix);
-    eye(other,goal.x,goal.y,goal.z,-.26,2.33,-.26,scale*.87);
+    // The support gauntlet and cuff are attached to the same solid assembly.
+    seatEyeGrip(eyeHands[1],main,equipped,GRIP_OFFSETS[equipped]);
    }
    return;
   }
   sampled(heroPoses[equipped],phase,v);
+  applyForgeSwing(equipped,poseFrame,v,variant);
   const [x,y,z,rx,ry,rz,twist]=v;
-  if(!staged){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
-  root.updateWorldMatrix(true,true);
+  if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
+  // Descendant world transforms are resolved on demand by the IK queries.
+  // Do not traverse all visible prop/GLB surfaces again before the renderer.
+  root.updateWorldMatrix(true,false);
+   setChassisLean(!staged&&!reduced&&Number.isFinite(leanX)?leanX:0,!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0);
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
-  mounts[0].rotation.set(rx,ry,rz,'YXZ');
+  mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
+  if(tiltGrip)mounts[0].quaternion.premultiply(chassisLean);
   const carryLoad=equipped==='anvil'?.48:equipped==='aegis'?.65:equipped==='survey'?.73:1;
   const stepSettle=frame||reduced||staged?0:Math.sin(time*(move>.2?7:2))*(.004+move*.010)*carryLoad;
   // Load settles into the shoulders; both hands keep the same handle offset.
-  goal.set(x,y+stepSettle,z-Math.abs(stepSettle)*.33).applyMatrix4(root.matrixWorld);
+  worldGrip(goal.set(x,y+stepSettle+settle*.015,z-Math.abs(stepSettle)*.33-impact*.013));
   socketOffset(leadOffset,main,mounts[0],equipped);
   if(twoHands){
    // Project the two palm backs into their overlapping reach spheres.
@@ -328,9 +393,12 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   braceGrip(main,mounts[0],equipped);
   if(twoHands)braceGrip(other,mounts[0],equipped,GRIP_OFFSETS[equipped]);
   if(!twoHands&&equipped==='weavers'){
-   const delayed=frame&&frame.phase==='active'?.045:0;
-   mounts[1].rotation.set(rx-.10,-ry,-rz,'YXZ');
-   off.set(-x-.02,y-.027-stepSettle*.7,z-delayed).applyMatrix4(root.matrixWorld);
+   const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
+   sampled(heroPoses[equipped],secondary,vo);
+   applyForgeSwing(equipped,poseFrame,vo,variant,false,true);
+   mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
+   if(tiltGrip)mounts[1].quaternion.premultiply(chassisLean);
+   worldGrip(off.set(-vo[0]-.02,vo[1]-.027-stepSettle*.7+settle*.015,vo[2]-impact*.013));
    socketOffset(otherOffset,other,mounts[1],equipped);
    wristTarget.copy(off).add(otherOffset);aimArm(other,wristTarget,other.s,otherOffset);
    off.copy(wristTarget).sub(otherOffset);root.worldToLocal(off);

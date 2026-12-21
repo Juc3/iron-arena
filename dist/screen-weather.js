@@ -10,6 +10,7 @@ export const SCREEN_WEATHER_OPTIONS=Object.freeze([
  Object.freeze({id:'snow',label:'Windblown Snow',description:'Two depths of soft flakes with a light sideways gust.'}),
  Object.freeze({id:'embers',label:'Furnace Updraft',description:'Sparse gold embers rise along the edges, with no ambient flashes.'})
 ]);
+export const SCREEN_WEATHER_INTENSITY=Object.freeze({min:0,max:200,default:100});
 const options=new Map(SCREEN_WEATHER_OPTIONS.map(option=>[option.id,option]));
 const effectCounts={rain:105,mist:8,snow:61,embers:33};
 const scaleFor={steady:.52,auto:.66,detail:.79};
@@ -60,7 +61,7 @@ function makeSprite(canvas,id,near){
 }
 export function makeScreenWeather(canvas){
  let id='off',ctx, w=1,h=1,quality='',since=0,time=0,reducedBefore=null,dirty=true,draws=0;
- let visibleBefore=false;
+ let visibleBefore=false,intensity=SCREEN_WEATHER_INTENSITY.default,strengthDirty=false;
  const sprites=new Map();
  function hide(){if(canvas&&!canvas.hidden)canvas.hidden=true;visibleBefore=false;}
  hide();
@@ -70,13 +71,21 @@ export function makeScreenWeather(canvas){
   if(id==='off')hide();
   return chosen;
  }
+ function setIntensity(percent){
+  const value=typeof percent==='string'&&percent.trim()?Number(percent):percent;
+  if(!Number.isFinite(value))return intensity;
+  const next=Math.round(clamp(value,SCREEN_WEATHER_INTENSITY.min,SCREEN_WEATHER_INTENSITY.max));
+  if(next!==intensity){intensity=next;strengthDirty=true;}
+  if(!intensity)hide();
+  return intensity;
+ }
  function resize(width,height){
   const ww=Number.isFinite(width)?Math.max(1,width):1,hh=Number.isFinite(height)?Math.max(1,height):1;
   if(ww===w&&hh===h)return;
   w=ww;h=hh;dirty=true;
  }
  function draw(dt,{reduced=false,visible=true,quality:qualityNext='auto'}={}){
-  if(!canvas||id==='off'||!visible){hide();return;}
+  if(!canvas||id==='off'||!intensity||!visible){hide();return;}
   if(ctx===undefined){try{ctx=canvas.getContext('2d',{alpha:true});}catch{ctx=null;}}
   if(!ctx){hide();return;}
   if(!visibleBefore||reduced!==reducedBefore||quality!==qualityNext){
@@ -85,7 +94,9 @@ export function makeScreenWeather(canvas){
   const elapsed=clamp(Number.isFinite(dt)?dt:0,0,.067);
   if(!reduced){time=mod(time+elapsed,4096);since+=elapsed;}
   const budget=screenWeatherBudget(w,h,quality);
-  if(!dirty&&(reduced||since+1e-6<1/budget.rate))return;
+  // A user edit may repaint a paused snapshot; automatic motion still uses
+  // the original cadence, and a static impression redraws only on changes.
+  if(!dirty&&(reduced?!strengthDirty:since+1e-6<1/budget.rate&&!(strengthDirty&&elapsed===0)))return;
   since=mod(since,1/budget.rate);
   let pair=sprites.get(id);
   if(!pair){pair=[makeSprite(canvas,id,false),makeSprite(canvas,id,true)];sprites.set(id,pair);}
@@ -93,11 +104,13 @@ export function makeScreenWeather(canvas){
   if(canvas.height!==budget.height)canvas.height=budget.height;
   ctx.setTransform(budget.width/w,0,0,budget.height/h,0,0);
   ctx.globalAlpha=1;ctx.clearRect(0,0,w,h);
-  if(reduced){paintStatic();dirty=false;draws++;return;}
+  if(reduced){paintStatic();dirty=strengthDirty=false;draws++;return;}
   const area=clamp(w*h/360000,.64,1), tier=quality==='steady'?.71:quality==='detail'?1:.89;
   const n=Math.max(4,Math.round(effectCounts[id]*area*tier));
-  for(let i=0;i<n;i++)paint(i,n,pair);
-  ctx.globalAlpha=1;dirty=false;draws++;
+  const strength=intensity*.01, edgeBoost=Math.max(0,strength-1);
+  const opacityGain=strength*(.82+.18*strength); // 100% unchanged, 200% up to 2.36×
+  for(let i=0;i<n;i++)paint(i,n,pair,opacityGain,edgeBoost);
+  ctx.globalAlpha=1;dirty=strengthDirty=false;draws++;
  }
  function mark(image,x,y,width,height,alpha){
   if(!image||alpha<.006)return;
@@ -109,11 +122,15 @@ export function makeScreenWeather(canvas){
   // bright drops stuck in the playfield.
   const color=palette[id][1];
   const g=ctx.createRadialGradient(w*.5,h*.48,Math.min(w,h)*.15,w*.5,h*.48,Math.max(w,h)*.61);
-  g.addColorStop(0,`rgba(${color},0)`);g.addColorStop(.63,`rgba(${color},.007)`);g.addColorStop(1,`rgba(${color},${id==='mist'?.084:.043})`);
+  // Never brighten the Reduce Motion edge beyond the original safe maximum.
+  const amount=Math.min(1,intensity*.01);
+  g.addColorStop(0,`rgba(${color},0)`);
+  g.addColorStop(.63,`rgba(${color},${.007*amount})`);
+  g.addColorStop(1,`rgba(${color},${(id==='mist'?.084:.043)*amount})`);
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   ctx.globalAlpha=1;
  }
- function paint(i,n,pair){
+ function paint(i,n,pair,opacityGain,edgeBoost){
   const [a,b,c,d,e]=seeds[i];
   const near=i===0||d>.68?1:0;
   let x,y,ww,hh,alpha;
@@ -143,9 +160,13 @@ export function makeScreenWeather(canvas){
    alpha=.125*(.65+e*.38)/Math.max(1,n*.17);
   }
   const edge=weatherEdgeWeight(x/w,y/h);
-  // Mist shapes are large; cap their alpha even near edge and keep strongest
-  // plate at the far ends. Particle cores almost disappear over the fighters.
-  mark(pair[near],x,y,ww,hh,alpha*(id==='mist'?.10+edge*.9:edge));
+  // No extra marks or backing pixels. Only the already visible edge strokes
+  // grow; the quiet center never gets the extra coverage. Broad mist stays
+  // fixed in size and is capped separately to keep warnings legible.
+  const spread=id==='mist'?1:1+.22*edgeBoost*edge;
+  const fade=id==='mist'?.10+edge*.9:edge;
+  const cap=(id==='mist'?.23:.81)*fade;
+  mark(pair[near],x,y,ww*spread,hh*spread,Math.min(cap,alpha*opacityGain*fade));
  }
- return {set,resize,draw,stats:()=>({id,draws,available:ctx!==null,static:reducedBefore===true})};
+ return {set,setIntensity,resize,draw,stats:()=>({id,intensity,draws,available:ctx!==null,static:reducedBefore===true})};
 }

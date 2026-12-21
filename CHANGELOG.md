@@ -1,5 +1,16 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Weight, Motion & Outer Foundry (0.0.2)
+
+- Added **15 procedural swing paths**, three per weapon, with type-specific timing, two-hand/paired-grip constraints, and a **Play swing** cycle in the Armory. Preserved the existing gameplay contact windows, reach, cost, and damage.
+- Added 60 Hz mass and inertia for six chassis and five weapon assemblies: approach/braking, constrained recoil, free-contact yielding, and weight-dependent contact fragments. Updated all ten machine attack tells without moving committed danger footprints.
+- Added procedural **forward, lateral, and backward dodges** in regular play. Each direction has its own travel envelope and cadence. The two calibrated roll drills, invulnerability, and reserve cost remain unchanged.
+- Removed the first-dodge half-float blur pass in the isometric runtime. A lightweight, optional peripheral accent replaces it. Slow foreground frames no longer discard the roll input; if WebGL restores, play resumes without replaying stale taps.
+- Cleaned up Debug into **Combat**, **Visuals**, and **System**. Added a saved **0–200% screen weather intensity** slider, with the same particle budget and protected center.
+- Added a continuous scenic exterior with rail remnants, ash fields, workshops and distant ruins. Dynamic orthographic depth keeps the floor visible at extreme fits. Same playable arena, no new collisions or shadow passes.
+- [Swing research and audit](research/forge-swings-002.md) · [Weight model](research/forge-physics-002.md) · [Dodge, startup and exterior](research/forge-field-002.md)
+
+
 ## 2026-12-21 — Ink & Brass, orbit, weather, and Practice (0.0.2)
 
 - Added **Cel-Shaded · Ink & Brass** and four optional **Screen weather** effects to Debug. Existing looks and world weather remain available; atmospheric layers stay away from the primary action.

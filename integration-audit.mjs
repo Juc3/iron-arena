@@ -10,9 +10,12 @@ import {createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnne
 import {makeWeaponSound} from './dist/weapon-sound.js';
 import {makeCombatMobs} from './dist/combat-mobs.js';
 import {makeCombatPose} from './dist/combat-pose.js';
+import * as ForgePhysics from './dist/forge-physics.js';
+import {FORGE_SWINGS,getForgeSwingId} from './dist/forge-swings.js';
 import {WEAPONS,ENEMY_MOVES,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant} from './dist/combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './dist/combat-lab.js';
 import {makeArena} from './dist/arena.js';
+import {makeArenaHorizon} from './dist/arena-horizon.js';
 import {loadRoster as importRoster} from './dist/roster-assets.js';
 import {makeFoundryHero,makeFoundryMobs} from './dist/roster-runtime.js';
 const loadRoster=(fn,reader,detail=false)=>importRoster(fn,async url=>{const b=await fs.promises.readFile(url);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);},detail);
@@ -26,9 +29,10 @@ import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,iso
 import {viewFov,firstAimPitch,firstFrame} from './dist/view-mode.js';
 import {applyArmorMaterials} from './dist/armor-materials.js';
 import {makeGait,buildFootIK} from './dist/foot-gait.js';
-import {makeMotionLens,motionCues} from './dist/motion-lens.js';
+import {motionCues,isoRollAccent} from './dist/motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './dist/hero-idles.js';
-import {ROLL,createState,step,rollPose} from './dist/motion.js';
+import {ROLL,DIRECTIONAL_ROLLS,createState,step,rollPose} from './dist/motion.js';
+import {applyForgeDodgeRig,forgeDodgeLift} from './dist/forge-dodge-rig.js';
 import {runAudit} from './dist/audit-core.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './dist/practice.js';
 import {nearbyLock} from './dist/proximity-lock.js';
@@ -43,13 +47,13 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0,worldEye=null;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={...ForgePhysics,FORGE_SWINGS,getForgeSwingId,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeArenaHorizon,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,perspective,presentedIso,cameraYaw,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,perspective,presentedIso,cameraYaw,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion});')(...Object.values(globals));
  let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
  const canvas=els.get('view'),stick=els.get('stick');
@@ -57,7 +61,34 @@ try{
  const point=t=>{const p=isoScreen(state().presentedIso,{x:t.x,y:t.height*.58,z:t.z});return [(p.x+1)*195,(1-p.y)*422];};
  const tapTarget=(t,id=11)=>{const e=pointer(id,...point(t));canvas.events.pointerdown(e);canvas.events.pointerup(e);};
  
- frame(4);assert.equal(els.get('loading').hidden,true);assert.equal(els.get('objective').hidden,false);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
+ frame(4);assert.equal(els.get('loading').hidden,true);
+ // Fresh character: each screen direction is reachable without a lock and
+ // actual scene controls consume one deterministic profile.
+ for(const [key,dir] of [['KeyW','forward'],['KeyD','right'],['KeyS','back'],['KeyA','left']]){
+  assert.equal(els.get('debugPaneCombat').hidden,false);
+ assert.equal(els.get('debugPaneVisuals').hidden,true);
+ els.get('debugVisuals').events.click();
+ assert.equal(els.get('debugPaneCombat').hidden,true);
+ assert.equal(els.get('debugPaneVisuals').hidden,false);
+ assert.equal(els.get('debugVisuals')['aria-pressed'],'true');
+ els.get('screenWeatherIntensity').value='175';els.get('screenWeatherIntensity').events.input();
+ assert.equal(els.get('screenWeatherLevel').textContent,'175%');
+ assert.equal(els.get('screenWeatherIntensity')['aria-valuetext'],'175 percent');
+ els.get('screenWeatherIntensity').events.change();
+ els.get('debugSystem').events.click();assert.equal(els.get('debugPaneSystem').hidden,false);assert.equal(els.get('debugPaneVisuals').hidden,true);
+ els.get('debugCombat').events.click();assert.equal(els.get('debugPaneCombat').hidden,false);assert.equal(els.get('debugPaneSystem').hidden,true);
+ els.get('reset').events.click();frame(2);
+  const x=state().state.x,z=state().state.z;
+  events.keydown({code:key,target:null,preventDefault(){},repeat:false});
+  events.keydown({code:'Space',target:null,preventDefault(){},repeat:false});
+  frame(3);
+  assert.equal(state().state.rollDirection,dir);
+  assert.equal(els.get('view').dataset.rollDirection,dir);
+  events.keyup({code:key});events.keyup({code:'Space'});
+  frame(44);
+  assert(Math.abs(Math.hypot(state().state.x-x,state().state.z-z)-DIRECTIONAL_ROLLS[dir][0].distance)<.005);
+ }
+ els.get('reset').events.click();frame(2);assert.equal(els.get('objective').hidden,false);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
  assert.equal(state().state.z,-7);assert.equal(state().practice.mode,'combat');
  assert(state().opponents.targets.every(t=>!t.group.visible));
  assert.equal(state().perspective,'iso');assert(worldEye.isOrthographicCamera);assert(state().actor.visible);
@@ -87,8 +118,23 @@ try{
  
  els.get('audit').events.click();assert.equal(els.get('recordName').textContent,'Rivet Edge');
  els.get('inspectWeapon').events.click();frame(2);assert.equal(state().armoryIndex,0);assert(worldEye.isPerspectiveCamera);
+ const labBefore=state().combatant.hp;
+ const previewMoves=[];
+ for(let i=0;i<3;i++){
+  assert.equal(els.get('playSwing').disabled,false);
+  els.get('playSwing').events.click();frame(6);
+  assert.equal(state().armoryMotion.frame?.move.id,'rivet');
+  assert.equal(state().armoryMotion.variant,i);
+  assert(els.get('playSwing').disabled);
+  assert.equal(state().lab.heroFrame,null);
+  previewMoves.push(els.get('modelHint').textContent);
+  frame(50);assert.equal(state().armoryMotion.frame,null);
+ }
+ assert.equal(state().combatant.hp,labBefore);assert.equal(new Set(previewMoves).size,3);
  els.get('modelNext').events.click();frame(2);assert.equal(els.get('modelName').textContent,'Anvil Driver');assert.equal(state().lab.weapon,'rivet');
- els.get('modelExit').events.click();assert(els.get('report').open);assert.equal(state().armoryIndex,-1);
+ els.get('playSwing').events.click();frame(12);
+ assert.equal(state().armoryMotion.frame?.move.id,'anvil');
+ els.get('modelExit').events.click();assert(els.get('report').open);assert.equal(state().armoryIndex,-1);assert.equal(state().armoryMotion.frame,null);assert(els.get('playSwing').hidden);
  els.get('close').events.click();frame(2);assert(worldEye.isOrthographicCamera);assert.equal(state().locked,enemy);
  const atLock={...state().state};down('KeyD');frame(13);up('KeyD');frame(2);
  const right=isoAxes(1,0),dx=state().state.x-atLock.x,dz=state().state.z-atLock.z;

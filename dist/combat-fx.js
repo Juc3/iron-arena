@@ -1,4 +1,5 @@
 // Local visual confirmation from validated simulation contact, never from a button press.
+import {ARMAMENT_PHYSICS} from './forge-physics.js';
 export const IMPACT_STYLES=Object.freeze({
  rivet:{color:0xffdfad,count:6,duration:.21,spread:.78,reach:.39,ring:false,puffs:0},
  anvil:{color:0xffb15e,count:8,duration:.32,spread:1.17,reach:.20,ring:true,puffs:3},
@@ -33,11 +34,13 @@ export function makeCombatFX(T,world){
   sparks.name='Contact chips';ring.name='Local contact arc';smoke.name='Local contact smoke';
   for(const object of [sparks,ring,smoke]){object.visible=false;object.frustumCulled=false;group.add(object);}
   world.add(group);
-  return {sparks,ring,smoke,sparkMat,ringMat,positions,particles,smokeMat,center:new T.Vector3(),out:new T.Vector3(),since:Infinity,style:IMPACT_STYLES.impact};
+  return {sparks,ring,smoke,sparkMat,ringMat,positions,particles,smokeMat,center:new T.Vector3(),out:new T.Vector3(),since:Infinity,load:.25,spin:.40,style:IMPACT_STYLES.impact};
  }
  function emit(x,y,z,yaw,type='impact',side='foe'){
   if(![x,y,z,yaw].every(Number.isFinite))return;
   const lane=lanes[side==='player'?1:0],style=IMPACT_STYLES[type]??IMPACT_STYLES.impact;
+  const body=Object.hasOwn(ARMAMENT_PHYSICS,type)?ARMAMENT_PHYSICS[type]:null;
+  lane.load=body?.mass??.30;lane.spin=body?.inertia??.45;
   lane.style=style;lane.since=0;lane.center.set(x,y,z);lane.out.set(Math.sin(yaw),0,Math.cos(yaw));
   lane.sparkMat.color.setHex(style.color);lane.ringMat.color.setHex(style.color);
   lane.sparks.count=style.count;lane.particles.setDrawRange(0,style.puffs);
@@ -60,10 +63,13 @@ export function makeCombatFX(T,world){
    }
    if(sparks.visible){
     const drift=lane.since,fade=1-u*.7;lane.sparkMat.opacity=.78*op;
+    const drag=1.9-lane.load*.92;
+    const loft=-Math.expm1(-drift*drag)/drag;
+    const drop=(1.03+lane.load*1.18)*drift*drift;
     for(let i=0;i<style.count;i++){
      const [x,y,z]=cuts[i];
-     pose.position.set(center.x+(x*style.spread+out.x*style.reach)*drift,center.y+y*drift-drift*drift*1.28,center.z+(z*style.spread+out.z*style.reach)*drift);
-     pose.rotation.set(u*2.4+i,0,i*.62);
+     pose.position.set(center.x+(x*style.spread+out.x*style.reach)*loft,center.y+y*loft-drop,center.z+(z*style.spread+out.z*style.reach)*loft);
+     pose.rotation.set(u*(3.1-lane.spin*1.28)+i,0,i*.62);
      pose.scale.set(fade*.51,fade*(1.12+i*.09),fade*.55);pose.updateMatrix();sparks.setMatrixAt(i,pose.matrix);
     }
     sparks.instanceMatrix.needsUpdate=true;

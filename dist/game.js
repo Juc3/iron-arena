@@ -1,6 +1,8 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
-import {ROLL,step,rollPose} from './motion.js';
+import {makeArenaHorizon} from './arena-horizon.js';
+import {ROLL,DIRECTIONAL_ROLLS,step,rollPose} from './motion.js';
+import {applyForgeDodgeRig,forgeDodgeLift} from './forge-dodge-rig.js';
 import {runAudit} from './audit-core.js';
 import {targetBearing,easeHeading,clearTargetOverlap,cycleTarget} from './lock.js';
 import {nearbyLock} from './proximity-lock.js';
@@ -13,7 +15,7 @@ import {viewFov} from './view-mode.js';
 import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK} from './foot-gait.js';
-import {makeMotionLens,motionCues} from './motion-lens.js';
+import {motionCues,isoRollAccent} from './motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './practice.js';
 import {ART_STYLES,makeArtStyles} from './art-styles.js';
@@ -21,6 +23,8 @@ import {makeModelDensity} from './model-density.js';
 import {createArmament,ARMAMENT_ART,poseArmamentDetail} from './combat-art.js';
 import {ARMORY_RECORDS} from './armory-records.js';
 import {makeCombatPose} from './combat-pose.js';
+import {FORGE_SWINGS,getForgeSwingId} from './forge-swings.js';
+import {FORGE_DT,createForgeBody,resetForgeBody,armamentPhysics,createForgeSpring,stepDampedSpring,createChassisWeight,resetChassisWeight,stepChassisWeight,impulseChassisWeight,separateBodies} from './forge-physics.js';
 import {makeCombatMobs} from './combat-mobs.js';
 import {makeCombatFX} from './combat-fx.js';
 import {makeWeaponSound} from './weapon-sound.js';
@@ -30,7 +34,7 @@ import {makeInputBuffer,clearBuffer,bufferTick} from './combat-input.js';
 import {WEAPONS, ENEMY_MOVES, createCombatant, startAttack, advanceCombat, resolveHit, cancelAttack, resetCombatant} from './combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './combat-lab.js';
 const by=id=>document.getElementById(id);
-const canvas=by('view'), loading=by('loading');
+const canvas=by('view'), loading=by('loading'), rollAccent=by('rollAccent');
 const loadingLabel=by('loadDetail'),loadingMeter=by('loadProgress'),reload=by('retryLoad');
 reload.addEventListener('click',()=>location.reload());
 let roster;
@@ -46,16 +50,24 @@ try{const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');if(saved&&typeof
 const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(prefKey,JSON.stringify(preferences));}catch{}};
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
-let renderer,graphicsPaused=false;
+let renderer,graphicsPaused=false,gameplayReady=false;
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
 canvas.addEventListener('webglcontextlost',e=>{
- e.preventDefault();graphicsPaused=true;clearInput();accum=0;
+ e.preventDefault();graphicsPaused=true;gameplayReady=false;clearInput();accum=0;
  screenWeather.draw(0,{visible:false});
  if(practiceDialog.open)practiceDialog.close();if(by('report').open)by('report').close();
  loading.hidden=false;loadingMeter.hidden=true;reload.hidden=false;
  loadingLabel.textContent='Graphics paused by this device. Reload to return to the arena.';
  reload.focus?.();
+});
+canvas.addEventListener('webglcontextrestored',()=>{
+ if(!graphicsPaused)return;
+ // Three restores its GPU caches before this handler (registered first).
+ // Restart the rendering clock, never replay stale touches or apply catch-up.
+ graphicsPaused=false;clearInput();accum=0;prev=performance.now();viewSnap=true;
+ sky.invalidateGPU?.();graphics.invalidateGPU?.();
+ reload.hidden=true;loadingLabel.textContent='RESTORING THE ARENA…';
 });
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.21;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -73,6 +85,17 @@ const graphics=installIOSGraphics(T,world,renderer,{sun,rim,touch});
 const sky=makeWeatherSky(T,world,renderer,{sun,rim,touch});
 const skySelect=by('sky');
 const screenWeather=makeScreenWeather(by('screenWeatherCanvas')),screenWeatherSelect=by('screenWeatherStyle');
+const screenWeatherIntensity=by('screenWeatherIntensity'),screenWeatherLevel=by('screenWeatherLevel');
+function setScreenIntensity(value,save=false){
+ const n=screenWeather.setIntensity(value);
+ screenWeatherIntensity.value=String(n);screenWeatherLevel.value=String(n)+'%';screenWeatherLevel.textContent=String(n)+'%';
+ screenWeatherIntensity.setAttribute('aria-valuetext',n+' percent');
+ if(save)remember('screenWeatherIntensity',n);
+}
+setScreenIntensity(preferences.screenWeatherIntensity??100);
+screenWeatherIntensity.addEventListener('input',()=>setScreenIntensity(Number(screenWeatherIntensity.value)));
+screenWeatherIntensity.addEventListener('change',()=>setScreenIntensity(Number(screenWeatherIntensity.value),true));
+
 for(const p of SCREEN_WEATHER_OPTIONS){const o=document.createElement('option');o.value=p.id;o.textContent=p.label;screenWeatherSelect.append(o);}
 function setScreenWeather(id){
  const p=screenWeather.set(id);screenWeatherSelect.value=p.id;by('screenWeatherDescription').textContent=p.description;remember('screenWeather',p.id);
@@ -85,6 +108,7 @@ function changeSky(id){const p=sky.setPreset(id);styles?.apply();skySelect.value
 changeSky(preferences.sky||sky.presets[0].id);
 skySelect.addEventListener('change',()=>changeSky(skySelect.value));
 const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new T.Group(),body=new T.Group();
+const horizon=makeArenaHorizon(T,arena.group);
 const cutaway=installIsoCutaway(arena);
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
@@ -132,10 +156,14 @@ soundButton.addEventListener('click',async()=>{
  if(serial===soundRequest)soundPending=false;
 });
 const combatant=createCombatant('praetor');
+const heroDrive=createForgeBody(),heroWeight=createChassisWeight(),gripWeight=createForgeSpring();
+const swingCounts=Object.fromEntries(Object.keys(WEAPONS).map(id=>[id,0]));
+const armoryMotion={frame:null,clock:0,variant:0,next:0,spring:createForgeSpring()};
+const playSwing=by('playSwing');
 const annex=createAnnexCast(),annexMarker=makeAnnexMarker(T,world),castButton=by('cast'),castNote=by('castNote'),castCount=by('castCount');
 const combatInput=makeInputBuffer();
 let railPriorWeapon=null;
-const lab={drill:null,weapon:'rivet',mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0};
+const lab={drill:null,weapon:'rivet',mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0,variant:0};
 const equip=by('equipWeapon'), enemyType=by('enemyType'), attack=by('attack'), combatCue=by('combatCue');
 const weaponTips={rivet:'Balanced one-handed sweep',anvil:'Slow, heavy two-handed overhead',survey:'Long two-handed line',weavers:'Quick paired sweep at close range',aegis:'Short shield bash · no guard'};
 const escapeTips={nod:'Leave the front arc',sweep:'Leave the arc',slam:'Step off the ring',vent:'Leave the marked area',paired:'Leave the arc',thrust:'Step off the line',rail:'Leave the rails',brace:'Leave the marked area',fold:'Leave the marked area'};
@@ -153,7 +181,7 @@ const armoryIds=Object.keys(WEAPONS);
 function updateArmoryRecord(id){
  const art=ARMORY_RECORDS[id],spec=WEAPONS[id];
  by('recordArchive').textContent=art.archive;by('recordName').textContent=spec.name;by('recordStory').textContent=art.story;
- by('recordStats').textContent=art.handling+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach';
+ by('recordStats').textContent=art.handling+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach · '+armamentPhysics(id).mass.toFixed(2)+' relative load · '+FORGE_SWINGS[id].length+' swing paths';
  by('recordParts').replaceChildren(...art.parts.map(([name,description])=>{
   const row=document.createElement('div'),key=document.createElement('dt'),detail=document.createElement('dd');
   key.textContent=name;detail.textContent=description;row.append(key,detail);return row;
@@ -162,7 +190,7 @@ function updateArmoryRecord(id){
 function setWeapon(id){
  if(!WEAPONS[id])return;
  cancelAttack(combatant);lab.heroFrame=null;attackQueued=false;clearBuffer(combatInput);lab.weapon=id;equip.value=id;
- weaponPose.equip(id);updateArmoryRecord(id);
+ weaponPose.equip(id);gripWeight.value=gripWeight.velocity=0;updateArmoryRecord(id);
  by('equipNote').textContent=weaponTips[id]+' · '+WEAPONS[id].cost+' reserve';
  attack.setAttribute('aria-label','Attack with '+WEAPONS[id].name);
 }
@@ -202,7 +230,6 @@ meshSelect.addEventListener('change',async()=>{
 });
 const gait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
-const lens=makeMotionLens(T,renderer);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false};
 const lockRingPaint=new T.ShaderMaterial({
@@ -253,7 +280,7 @@ const EMPTY=Object.freeze([]);
 const fixedBounds=()=>arena.radius-.63;
 const drillIndex=by('drillIndex'),drillDots=by('drillState'),objective=by('objective'),practiceLive=by('practiceLive');
 const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),reserveMeter=by('stamina');
-const isPaused=()=>graphicsPaused||by('report').open||practiceDialog.open||modelIndex>=0;
+const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll'),orbitButton=by('orbit');
 let cameraYaw=ISO_YAW,orbitID=null,orbitStart=0,orbitBase=ISO_YAW,orbitMoved=false,cameraManual=false;
@@ -261,12 +288,12 @@ let state=spawnPractice(), stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=
 let attackQueued=false,attackID=null;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
 const perspective='iso';
-let viewSnap=true,bob=0,observedP95=Infinity,fxStatsAt=0;
+let viewSnap=true,bob=0;
 const rollAxis=new T.Vector3();
 let modelIndex=-1,armoryIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode=['auto','steady','detail'].includes(preferences.quality)?preferences.quality:'auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
 const activeProfile={scale:touch?.78:.92,tuned:0,frames:[],hitches:0};
-const dtFixed=1/60, tmp=new T.Vector3();
+const dtFixed=FORGE_DT, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
 let lookStartX=0,lookStartY=0,lookLock=null,tapHit=null,tapAt=0,floatingTap=false;
 const TAP_SLOP=10,TAP_TIMEOUT=450;
@@ -336,12 +363,18 @@ orbitButton.addEventListener('keydown',e=>{
 stick.addEventListener('pointerdown',e=>startStick(e,stick));
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickID)dragStick(e);});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(type,e=>{if(e.pointerId===stickID)clearStick();});
-rollButton.addEventListener('click',e=>{if(e.detail===0)rollQueued=true;});
+rollButton.addEventListener('click',e=>{if(e.detail===0&&!isPaused())rollQueued=true;});
 rollButton.addEventListener('pointerdown',e=>{
- if(rollID!==null||e.button>0)return;
- rollID=e.pointerId;rollButton.setPointerCapture(e.pointerId);rollButton.classList.add('held');rollQueued=true;e.preventDefault();
+ if(rollID!==null||e.button>0||isPaused())return;
+ rollID=e.pointerId;rollQueued=true;rollButton.classList.add('held');
+ try{rollButton.setPointerCapture(e.pointerId);}catch{clearRoll();}
+ e.preventDefault();
 });
-for(const type of ['pointerup','pointercancel','lostpointercapture'])rollButton.addEventListener(type,e=>{if(e.pointerId===rollID)clearRoll();});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])rollButton.addEventListener(type,e=>{
+ if(e.pointerId!==rollID)return;
+ if(type==='pointercancel')rollQueued=false;
+ clearRoll();
+});
 function pickTap(e){
  if(!presentedIso||isPaused()||orbitMoved||state.rollTime!==null||(combatMode()&&!combatant.hp))return null;
  return isoTap(fieldTargets(),state,presentedIso,canvas.getBoundingClientRect(),e.clientX,e.clientY);
@@ -397,7 +430,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
  clearLook();
 });
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF','KeyJ','KeyC']);
-addEventListener('keydown',e=>{if(graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
+addEventListener('keydown',e=>{if(!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
  e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)rollQueued=true;if(e.code==='KeyJ'&&!e.repeat)attackQueued=true;if(e.code==='KeyC'&&!e.repeat&&practice.mode==='annex')castAction();if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearAttackInput(){
@@ -420,7 +453,8 @@ castButton.addEventListener('click',castAction);
 function clearCombat(){
  contactFX.clear();mobPose.setTarget(null);opponents.presentCombat(null,0,0,0,0,null,0,0);
  lab.drill=null;lab.mob=null;lab.heroFrame=null;lab.mobFrame=null;lab.event='';lab.notice=0;lab.mark='';lab.checks=lab.deferrals=lab.hits=lab.dodges=0;
- resetCombatant(combatant);
+ resetCombatant(combatant);resetForgeBody(heroDrive);resetChassisWeight(heroWeight);gripWeight.value=gripWeight.velocity=0;
+ for(const id of Object.keys(swingCounts))swingCounts[id]=0;lab.variant=0;
 }
 function announceCombat(text){
  lab.event=text;lab.notice=1.25;
@@ -431,7 +465,7 @@ function paintCombat(){
  by('clearEnemy').disabled=!mob&&inLab;
  const phase=lab.heroFrame?.phase??'idle',enemyPhase=lab.mobFrame?.phase??'idle';
  const dataset=canvas.dataset;
- for(const [key,value] of [['mode',practice.mode],['weapon',lab.weapon],['enemy',mob?.id??''],['phase',phase],['enemyPhase',enemyPhase],['perspective',perspective]]){
+ for(const [key,value] of [['mode',practice.mode],['weapon',lab.weapon],['enemy',mob?.id??''],['phase',phase],['enemyPhase',enemyPhase],['perspective',perspective],['rollDirection',state.rollTime===null?'':state.rollDirection??'drill']]){
   if(dataset[key]!==value)dataset[key]=value;
  }
  if(!inLab)return;
@@ -471,6 +505,7 @@ function startDuel(id,rehearsal=false){
  // Respawning is possible after either defeat. Keep camera preferences, not momentum.
  state.vx=state.vz=0;state.move=0;state.heading=targetBearing(state.x,state.z,target);state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
  lab.mob={id,target,targets:[target],collider:{x:pt.x,z:pt.z,radius:id==='rook'?Math.max(1.38,target.radius):target.radius},actor:createCombatant(id,HP[id]),serial:id==='kilnback'?1:0,speed:speeds[id],travel:0,
+  body:createForgeBody(id),weight:createChassisWeight(),
   heading:normalizedBearing(pt.x,pt.z,state.x,state.z),check:0,seek:0,grace:1.1,age:0};
  mobPose.setTarget(target);shadowAt=0;viewSnap=true;
  announceCombat(target.name+(pt.reposition?' · Staged at the dock':' · Deployed'));
@@ -482,9 +517,10 @@ function beginPlayerAttack(heading){
  if(state.stamina<spec.cost){announceCombat('Low reserve · Step back and recover');return;}
  if(startAttack(combatant,spec,heading)){
   state.heading=heading;state.stamina-=spec.cost;
+  lab.variant=lab.drill?0:swingCounts[lab.weapon]++%FORGE_SWINGS[lab.weapon].length;
  }
 }
-function stepDuel(oldX,oldZ){
+function stepDuel(oldX,oldZ,wasRolling){
  lab.notice=Math.max(0,lab.notice-dtFixed);
  const m=lab.mob,drill=lab.drill;
  lab.heroFrame=advanceCombat(combatant,dtFixed);
@@ -494,9 +530,21 @@ function stepDuel(oldX,oldZ){
   m.heading=easeHeading(m.heading,normalizedBearing(m.target.x,m.target.z,state.x,state.z),dtFixed*.69);
   steerMachine(m,state,dtFixed,fixedBounds()-m.collider.radius-.12);
  }
+ const limit=fixedBounds(), machineLimit=limit-m.collider.radius-.12;
+ // Active attacks, scripted benchmarks, and dodge paths retain the solid
+ // collider. Mass can share incidental contact only before either attack commits.
+ if(!drill&&!m.actor.attack&&!combatant.attack&&!lab.heroFrame?.canHit&&!wasRolling&&state.rollTime===null&&!state.iFrames){
+  m.body.x=m.target.x;m.body.z=m.target.z;
+  const push=separateBodies(state,m.body,m.collider.radius,{
+   massA:heroDrive.profile.mass+armamentPhysics(lab.weapon).mass,massB:m.body.profile.mass,
+   boundaryA:limit,boundaryB:machineLimit,maxCorrection:.085,
+   fallbackX:Math.sin(state.heading+Math.PI),fallbackZ:Math.cos(state.heading+Math.PI)
+  });
+  if(push>0){m.travel+=Math.hypot(m.target.x-m.body.x,m.target.z-m.body.z);m.target.x=m.body.x;m.target.z=m.body.z;}
+ }
  m.collider.x=m.target.x;m.collider.z=m.target.z;
  clearTargetOverlap(state,oldX,oldZ,m.collider);
- const limit=fixedBounds(),abs=Math.hypot(state.x,state.z);
+ const abs=Math.hypot(state.x,state.z);
  if(abs>limit){state.x*=limit/abs;state.z*=limit/abs;}
  if(drill?.attack)startAttack(m.actor,RAIL_DRILL.move,m.heading);
  if(!m.actor.attack&&!drill){
@@ -508,7 +556,7 @@ function stepDuel(oldX,oldZ){
    m.check=.24;
    for(const candidate of chooseMove(m.id,d,m.serial,m.seek>4)){
     lab.checks++;if(!canWalkClear(candidate,facing,m.collider,state,fixedBounds())){lab.deferrals++;continue;}
-    if(startAttack(m.actor,candidate,facing)){m.heading=facing;m.serial++;m.seek=0;break;}
+    if(startAttack(m.actor,candidate,facing)){resetForgeBody(m.body);m.heading=facing;m.serial++;m.seek=0;break;}
    }
   }
  }
@@ -518,6 +566,11 @@ function stepDuel(oldX,oldZ){
   lab.hits++;const t=m.target,yaw=lab.heroFrame.yaw,d=Math.max(.34,Math.min(.82,m.collider.radius*.57));
   contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe');
   weaponSound.hit(lab.weapon);
+  if(!drill){
+   const load=armamentPhysics(lab.weapon);
+   impulseChassisWeight(m.weight,m.id,.32+load.mass*.72);
+   gripWeight.velocity=Math.max(-1.2,gripWeight.velocity-(.22+load.inertia*.72));
+  }
   if(!drill)announceCombat(lab.heroFrame.move.name+' · '+hit.damage+' integrity');
   if(hit.defeated){lab.mobFrame=null;setLock(null);return;}
  }
@@ -530,7 +583,7 @@ function stepDuel(oldX,oldZ){
  if(result){
   if(result.dodged)lab.dodges++;const yaw=lab.mobFrame.yaw;
   contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':'impact','player');
-  if(!result.dodged)weaponSound.hit('impact');
+  if(!result.dodged){weaponSound.hit('impact');impulseChassisWeight(heroWeight,'praetor',Math.min(1,.30+m.body.profile.mass*.22));}
   announceCombat(result.dodged?'Dodged · Reposition before the next windup':lab.mobFrame.move.name+' · −'+result.damage+' integrity');
   if(result.defeated){cancelAttack(m.actor);lab.mobFrame=null;lab.heroFrame=null;setLock(null);clearInput();}
  }
@@ -558,19 +611,34 @@ function advance(){
   beginPlayerAttack(bearing);
  }
  const swing=inLab?combatant.attack:null,canMove=!inLab||combatant.hp>0;
- const freedom=canMove?(swing?(lab.heroFrame?.phase==='recovery'?.38:.12):1):0;
+ // Full ordinary walk clearance and roll timing stay identical. Only the
+ // already-committed attack movement allowance changes modestly with load.
+ const commitment=swing&&!lab.drill?1-armamentPhysics(lab.weapon).mass*.21:1;
+ const freedom=canMove?(swing?(lab.heroFrame?.phase==='recovery'?.38:.12)*commitment:1):0;
  const previous=state.rolls,oldX=state.x,oldZ=state.z,wasRolling=state.rollTime!==null;
  const reserve=state.stamina;
- step(state,{x:axes.x*freedom,z:axes.z*freedom,roll:rollQueued&&!swing&&canMove,faceYaw:locked?bearing:swing?.yaw},dtFixed,arena.radius-.63);
+ const directionalRoll=practice.mode!=='rail'&&practice.mode!=='timing';
+ step(state,{x:axes.x*freedom,z:axes.z*freedom,roll:rollQueued&&!swing&&canMove,
+  directionalRoll,rollReferenceYaw:locked?bearing:(presentedIso?.yaw??cameraYaw),faceYaw:locked?bearing:swing?.yaw},dtFixed,arena.radius-.63);
  if(swing)state.stamina=reserve;
  if(practice.mode==='annex')stepAnnexCast(annex,{x:state.x,z:state.z,rolling:state.rollTime!==null});
- if(inLab)stepDuel(oldX,oldZ);
+ if(inLab)stepDuel(oldX,oldZ,wasRolling);
  else for(const t of fieldTargets())clearTargetOverlap(state,oldX,oldZ,t);
  if(locked)state.heading=targetBearing(state.x,state.z,locked);
  if(inLab){
   const limit=fixedBounds(),d=Math.hypot(state.x,state.z);if(d>limit){state.x*=limit/d;state.z*=limit/d;}
  }
  attackQueued=false;
+ if(inLab){
+  const load=armamentPhysics(lab.weapon), grounded=state.rollTime===null&&!wasRolling;
+  heroDrive.ax=grounded?(state.vx-heroDrive.vx)/dtFixed:0;heroDrive.az=grounded?(state.vz-heroDrive.vz)/dtFixed:0;
+  heroDrive.vx=state.vx;heroDrive.vz=state.vz;
+  stepChassisWeight(heroWeight,heroDrive,state.heading,dtFixed,grounded&&canMove);
+  if(lab.mob)stepChassisWeight(lab.mob.weight,lab.mob.body,lab.mob.heading,dtFixed,!lab.mobFrame);
+  const lean=(heroWeight.forward.value*.65+heroWeight.side.value*.35);
+  const heldTorque=torqueForSwing(lab.heroFrame);
+  stepDampedSpring(gripWeight,(lean*.30+heldTorque)*load.inertia,dtFixed,load.springHz,load.maxDeflection);
+ }
  gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null);
  rollQueued=false;const started=state.rolls>previous;if(started)rolled=true;if(state.move>.32)moved=true;
  if(!inLab)stepPractice(practice,{x:state.x,z:state.z,lock:locked?.id??null,started,finished:wasRolling&&state.rollTime===null});
@@ -599,7 +667,8 @@ function frameStats(){
 function paintAudit(){
  let f=frameStats();
  const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats();
- const items=[auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',WEAPONS[lab.weapon].name),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(activeProfile.hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Training rolls · this session',String(state.rolls))];
+ const items=[auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Roll rendering','Single scene pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',WEAPONS[lab.weapon].name),auditLine('Procedural swings',Object.values(FORGE_SWINGS).reduce((n,a)=>n+a.length,0)+' paths, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
+ auditLine('Roll commitment',ROLL.duration.toFixed(2)+' s · drill '+ROLL.distance.toFixed(2)+' m'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Outer Foundry',horizon.audit.batches+' scenery batches · no colliders'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(activeProfile.hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Training rolls · this session',String(state.rolls))];
  if(practice.mode==='combat')items.push(auditLine('Route checks / deferrals',lab.checks+' / '+lab.deferrals),auditLine('Attack contacts / protected rolls',lab.hits+' / '+lab.dodges));
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
@@ -610,15 +679,53 @@ function chooseModel(n){
  by('modelJob').textContent=modelIndex===0?'Articulated hydraulic frame with split armor and rear cooling.':opponents.targets[modelIndex-1].job;
  viewSnap=true;
 }
+function torqueForSwing(frame){
+ const u=frame?.phaseProgress??0;
+ return frame?.phase==='windup'?-.065*Math.sin(Math.PI*u):
+  frame?.phase==='active'?.092*Math.sin(Math.PI*u):frame?.phase==='recovery'?.028*Math.sin(Math.PI*u):0;
+}
+function resetArmoryMotion(){
+ armoryMotion.frame=null;armoryMotion.clock=0;armoryMotion.variant=0;armoryMotion.next=0;
+ armoryMotion.spring.value=armoryMotion.spring.velocity=0;
+ playSwing.disabled=false;playSwing.textContent='Play swing';
+}
+function advanceArmoryMotion(dt){
+ const f=armoryMotion.frame,id=armoryIds[armoryIndex],p=armamentPhysics(id);
+ if(!f){stepDampedSpring(armoryMotion.spring,0,dt,p.springHz,p.maxDeflection);return;}
+ armoryMotion.clock+=dt;
+ // Isolated preview only: never enters combat state, debug inputs or damage.
+ const t=Math.min(f.move.duration,armoryMotion.clock);
+ const {windup,active,recovery}=f.move;
+ f.t=t;
+ if(t<windup){f.phase='windup';f.phaseProgress=t/windup;}
+ else if(t<windup+active){f.phase='active';f.phaseProgress=(t-windup)/active;}
+ else{f.phase='recovery';f.phaseProgress=(t-windup-active)/recovery;}
+ stepDampedSpring(armoryMotion.spring,torqueForSwing(f)*p.inertia,dt,p.springHz,p.maxDeflection);
+ if(t>=f.move.duration){
+  armoryMotion.frame=null;playSwing.disabled=false;playSwing.textContent='Next swing';
+ }
+}
+playSwing.addEventListener('click',()=>{
+ if(armoryIndex<0||armoryMotion.frame)return;
+ const id=armoryIds[armoryIndex],variant=armoryMotion.next++%FORGE_SWINGS[id].length;
+ armoryMotion.variant=variant;armoryMotion.clock=0;
+ armoryMotion.frame={move:WEAPONS[id],phase:'windup',phaseProgress:0,t:0};
+ const label=getForgeSwingId(id,variant);
+ playSwing.disabled=true;playSwing.textContent='Playing';
+ by('modelHint').textContent=label+' · '+(variant+1)+' / '+FORGE_SWINGS[id].length;
+ practiceLive.textContent=label+' preview.';
+});
 function chooseArmory(index){
+ resetArmoryMotion();
  armoryIndex=(index+armoryIds.length)%armoryIds.length;
  const id=armoryIds[armoryIndex],spec=WEAPONS[id];
  weaponPose.equip(id);by('modelName').textContent=spec.name;
  by('modelJob').textContent=ARMORY_RECORDS[id].handling;
+ by('modelHint').textContent='Drag to orbit · three swing previews';
 }
 function toggleModels(){
  if(modelIndex>=0){
-  const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;
+  const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;resetArmoryMotion();
   if(wasArmory)weaponPose.equip(lab.weapon);
   by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;
   if(wasArmory&&!by('report').open){by('report').showModal();by('inspectWeapon').focus?.();}
@@ -628,6 +735,7 @@ function toggleModels(){
  clearInput();presentedIso=null;bob=0;
 }
 function inspectionLabels(isArmory){
+ playSwing.hidden=!isArmory;
  by('modelHint').textContent=isArmory?'Drag to orbit · arrows preview other weapons':'Drag to inspect the armor';
  by('modelExit').textContent=isArmory?'EXIT ARMORY':'EXIT MODEL';
  by('modelExit').setAttribute('aria-label',isArmory?'Exit weapon inspector':'Exit model viewer');
@@ -645,7 +753,7 @@ for(const [id,delta] of [['modelPrev',-1],['modelNext',1]])by(id).addEventListen
  else if(modelIndex>=0)chooseModel(modelIndex+delta);
 });
 for(const k of ['bob','blur']){
- const opt=by(k+'Opt'), sync=()=>{opt.textContent=(k==='bob'?'Bob ':'Blur ')+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));};
+ const opt=by(k+'Opt'), sync=()=>{opt.textContent=(k==='bob'?'Camera bob ':'Roll accent ')+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));};
  sync();opt.addEventListener('click',()=>{toggles[k]=!toggles[k];remember(k,toggles[k]);sync();});
 }
 lockBtn.addEventListener('click',toggleLock);
@@ -657,6 +765,17 @@ qualitySelect.addEventListener('change',()=>{
  mode=value;remember('quality',mode);
  activeProfile.frames.length=0;activeProfile.hitches=0;activeProfile.tuned=elapsed;size();
 });
+const debugSections=['Combat','Visuals','System'];
+function chooseDebugSection(active){
+ for(const name of debugSections){
+  by('debug'+name).setAttribute('aria-pressed',String(name===active));
+  by('debugPane'+name).hidden=name!==active;
+ }
+ by('report').scrollTop=0;
+ if(active==='System'&&by('diagnostics').open)paintAudit();
+}
+for(const name of debugSections)by('debug'+name).addEventListener('click',()=>chooseDebugSection(name));
+chooseDebugSection('Combat');
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});
@@ -677,8 +796,8 @@ function render(now){
  requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;
  const ms=now-prev;prev=now;
  const frames=activeProfile.frames;
- const stalled=ms>125&&practice.mode==='timing'&&practice.beat<3;
- if(stalled){rollQueued=false;attackQueued=false;clearBuffer(combatInput);accum=0;}
+ // Drop excess wall time after a slow foreground frame, not its input.
+ // Timing scores only cues actually painted, so it can keep running at low FPS.
  const dt=Math.min(.062,Math.max(0,ms/1000));elapsed+=dt;
  if(ms>100)activeProfile.hitches++;
  if(ms>3&&ms<240){frames.push(ms);if(frames.length>160)frames.shift();}
@@ -687,10 +806,11 @@ function render(now){
   if(old!==activeProfile.scale)size();
  }
  const inLab=combatMode();
- if(!isPaused()&&!stalled){patrolTime+=dt;if(!inLab&&practice.mode!=='annex')opponents.update(patrolTime);}
+ if(!isPaused()){patrolTime+=dt;if(!inLab&&practice.mode!=='annex')opponents.update(patrolTime);}
  const selected=modelIndex>0?opponents.targets[modelIndex-1]:null;
  for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
- if(!isPaused()&&!stalled){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
+ if(!isPaused()){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
+ if(armoryIndex>=0&&!by('report').open)advanceArmoryMotion(dt);
  if(inLab){
   const m=lab.mob;
   const y=m?.id==='ray'?.11*Math.sin(m.age*2.1):0;
@@ -698,33 +818,46 @@ function render(now){
  }
  if(elapsed>=shadowAt){shadowAt=elapsed+.55;const t=modelIndex>0?opponents.targets[modelIndex-1]:state;opponents.shadowBudget(t.x,t.z,mode);
  const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=j<max;}
- const r=state.rollTime===null?null:rollPose(state.rollTime);
- actor.position.set(state.x,r?.lift||0,state.z);
+ const r=state.rollTime===null?null:rollPose(state.rollTime,state.rollSpec);
+ actor.position.set(state.x,(r?.lift??0)+forgeDodgeLift(r),state.z);
  actor.visible=modelIndex<0||modelIndex===0;
  const actualHeading=lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading);
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
  const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&gait.data.move<.045&&!gait.data.active});
+ let leanX=0,leanZ=0;
  if(actor.visible){
-  const staged=modelIndex>=0,move=staged?0:(solveFeet?gait.data.move:state.move);
+  const staged=modelIndex>=0,move=staged||r?0:(solveFeet?gait.data.move:state.move);
   hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true});
-  if(!r&&!staged){applyIdleArt(hero.rig,idlePose);solveFeet?.(gait.data,actualHeading);}
+  if(r)applyForgeDodgeRig(hero.rig,r);
+  if(!r&&!staged){
+   applyIdleArt(hero.rig,idlePose);solveFeet?.(gait.data,actualHeading);
+   if(inLab&&combatant.hp&&!reduce.matches){
+    // The grip assembly and both hands receive the same pivot correction
+    // as the torso so chassis recoil does not sweep armor across a handle.
+    leanX=Math.max(-.052,Math.min(.052,heroWeight.forward.value*.54-heroWeight.impact.value*.65));
+    leanZ=Math.max(-.055,Math.min(.055,heroWeight.side.value*.57));
+    hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
+   }
+  }
  }
- weaponPose.draw({frame:lab.heroFrame,first:false,rolling:!!r,visible:inLab||armoryIndex>=0,time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0});
+ const inArmory=armoryIndex>=0,motionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
+ weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
+  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
+  leanX,leanZ,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  contact.position.x=state.x;contact.position.z=state.z;
  const follow=viewSnap?1:1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
  const isometric=modelIndex<0,eye=isometric?isoCamera:camera;
- if(elapsed>=fxStatsAt){fxStatsAt=elapsed+.58;observedP95=frames.length>12?(frameStats()?.p95??Infinity):Infinity;}
  const hardCut=viewSnap||isPaused()||document.hidden;
- const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw:ISO_YAW,previousYaw:ISO_YAW,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:toggles.blur,healthy:observedP95<26,hardCut});
+ const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw:ISO_YAW,previousYaw:ISO_YAW,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:false,healthy:false,hardCut});
  bob=hardCut||reduce.matches||!toggles.bob?0:bob+(cue.bob-bob)*(1-Math.exp(-dt*18));
  if(isometric){
   const iso=isoView();cutaway(iso,state,isoTarget());
   iso.camera[1]+=bob;iso.aim[1]+=bob;
   eye.position.fromArray(iso.camera);aim.fromArray(iso.aim);eye.lookAt(aim);
-  if(eye.top!==iso.halfHeight||eye.right!==iso.halfWidth){
-   Object.assign(eye,{left:-iso.halfWidth,right:iso.halfWidth,top:iso.halfHeight,bottom:-iso.halfHeight});
+  if(eye.top!==iso.halfHeight||eye.right!==iso.halfWidth||eye.far!==iso.far){
+   Object.assign(eye,{left:-iso.halfWidth,right:iso.halfWidth,top:iso.halfHeight,bottom:-iso.halfHeight,far:iso.far});
    eye.updateProjectionMatrix();
   }
   presentedIso=iso;
@@ -739,7 +872,7 @@ function render(now){
  viewSnap=false;
  if(inLab){
   const m=lab.mob,visibleTarget=modelIndex>=0?selected:m?.target;
-  mobPose.draw({target:visibleTarget??null,frame:modelIndex<0?lab.mobFrame:null,time:elapsed,active:!!visibleTarget,camera:eye,reduced:reduce.matches});
+  mobPose.draw({target:visibleTarget??null,frame:modelIndex<0?lab.mobFrame:null,time:elapsed,active:!!visibleTarget,camera:eye,reduced:reduce.matches,weight:modelIndex<0&&m?.actor.hp?m.weight:null,bodyId:m?.id});
  }
  lockRing.visible=!!locked&&modelIndex<0;
  if(locked&&modelIndex<0){
@@ -783,12 +916,15 @@ function render(now){
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
- sky.update(elapsed,eye,state);
+ sky.update(elapsed,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
- lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);
+ renderer.render(world,eye);
+ const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});
+ const opacity=String(Math.round(14*accent)/100);
+ if(rollAccent.style.opacity!==opacity)rollAccent.style.opacity=opacity;
  screenWeather.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:!graphicsPaused&&modelIndex<0,quality:mode});
  totalDraws=renderer.info.render.calls;
- if(!loading.hidden)loading.hidden=true;
+ if(!gameplayReady){gameplayReady=true;accum=0;loading.hidden=true;}
  if(by('report').open&&by('diagnostics').open&&now-lastAudit>850){lastAudit=now;paintAudit();}
 }
 camera.position.set(.3,3.1,-12);requestAnimationFrame(render);

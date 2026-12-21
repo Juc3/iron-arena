@@ -51,8 +51,8 @@ try {
     // compositing so interaction/phase checks are not called visual validation.
     const src=readFileSync('dist/game.js','utf8');
     let source=src
-      .replace('sky.update(elapsed,eye,state);','if(!loading.hidden)sky.update(elapsed,eye,state);')
-      .replace('lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);', 'if(!loading.hidden||window.qaForceComposite){lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);window.qaForceComposite=false;}');
+      .replace(/sky\.update\(elapsed,eye,state,\{[^;]+\);/, m => 'if(!loading.hidden)'+m)
+      .replace('renderer.render(world,eye);', 'if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;}');
     assert.notEqual(source,src);
     if(process.env.CAPTURE_QA)source=source.replace("powerPreference:'high-performance'", "preserveDrawingBuffer:true,powerPreference:'high-performance'");
     await page.route('**/game.js', r => r.fulfill({contentType:'text/javascript',body:source}));
@@ -98,7 +98,16 @@ try {
   assert.equal(await page.locator('#lock').getAttribute('aria-pressed'),'false','empty floor cannot lock');
   await tap('audit');
   assert(await page.locator('#report').isVisible());
+  await tap('debugSystem');
   await select('quality','steady');
+  await tap('debugVisuals');
+  await select('screenWeatherStyle','rain');
+  const intensity=page.locator('#screenWeatherIntensity');
+  await intensity.focus();await intensity.press('End');
+  assert.equal(await page.locator('#screenWeatherLevel').textContent(),'200%');
+  assert.equal(await intensity.getAttribute('aria-valuetext'),'200 percent');
+  await select('screenWeatherStyle','off');
+  await tap('debugCombat');
   const weapons = ['rivet','anvil','survey','weavers','aegis'];
   const mobs = ['rook','kilnback','loomstalker','trunnion','ray'];
   const mobHeights={rook:1.91,kilnback:1.34,loomstalker:1.52,trunnion:.92,ray:1.46};
@@ -262,7 +271,11 @@ try {
     }
     assert(!intersects(dimensions.stamina,dimensions.objective), 'stamina overlaps objective at ' + layout);
     await tap('audit');
-    assert(await page.locator('#report').evaluate(e => e.scrollWidth <= e.clientWidth+2),'debug dialog should not scroll horizontally');
+    for(const tab of ['debugCombat','debugVisuals','debugSystem']){
+      await tap(tab);
+      assert(await page.locator('#report').evaluate(e => e.scrollWidth <= e.clientWidth+2),'debug '+tab+' does not scroll horizontally');
+    }
+    await tap('debugCombat');
     await tap('close');
     checked.push(layout+' Attack / Roll / Lock targets and Debug bounds');
     if(override)await override.evaluate(e=>e.remove());
@@ -278,6 +291,7 @@ try {
   await tap('close');
   checked.push('Weapon dossier and paused preview retain current equipment');
   await tap('audit');
+  await tap('debugVisuals');
   await tap('models');
   assert(await page.locator('#modelExit').isVisible(),'Model inspection remains available');
   await tap('modelExit');

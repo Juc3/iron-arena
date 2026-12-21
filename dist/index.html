@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" data-camera="iso" aria-label="Iron Arena training game">
-<canvas id="view" aria-label="3D training arena"></canvas><canvas id="screenWeatherCanvas" aria-hidden="true" hidden></canvas><div class="grade" aria-hidden="true"></div>
+<canvas id="view" aria-label="3D training arena"></canvas><canvas id="screenWeatherCanvas" aria-hidden="true" hidden></canvas><div class="grade" aria-hidden="true"></div><div id="rollAccent" aria-hidden="true"></div>
 <header id="hud">
 <div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE FOUNDRY <i> / </i> ISOMETRIC</small></div></div>
 <div id="metrics"><span><i></i><span id="activityLabel">COMBAT LAB</span></span><span id="status">AT REST</span></div>
@@ -21,7 +21,7 @@
 </aside>
 <div id="practiceLive" role="status" aria-atomic="true" class="sr-only"></div>
 <div id="stamina" role="meter" aria-label="Hydraulic reserve; dodge costs 25" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span><span class="reserve-long">HYDRAULIC </span>RESERVE</span><div class="track"><b></b></div></div>
-<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small id="modelHint">Drag to inspect the armor</small></div><button id="modelNext" aria-label="Next model">›</button></div>
+<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small id="modelHint">Drag to inspect the armor</small><button id="playSwing" type="button" aria-describedby="modelHint" hidden>Play swing</button></div><button id="modelNext" aria-label="Next model">›</button></div>
 <div id="help">WASD <span>Move</span> &nbsp; Click machine <span>Lock on</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; J <span>Attack</span> &nbsp; R <span>Reset</span></div>
 <div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · TAP MACHINE TO LOCK</div>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
@@ -46,6 +46,12 @@
 </dialog>
 <dialog id="report" aria-labelledby="debugTitle">
 <div class="report-head"><div><small>IRON ARENA / 0.0.2</small><h2 id="debugTitle">Debug menu</h2></div><button id="close" aria-label="Close debug menu">×</button></div>
+<div class="debugNav" role="group" aria-label="Debug sections">
+<button id="debugCombat" type="button" aria-pressed="true" aria-controls="debugPaneCombat">Combat</button>
+<button id="debugVisuals" type="button" aria-pressed="false" aria-controls="debugPaneVisuals">Visuals</button>
+<button id="debugSystem" type="button" aria-pressed="false" aria-controls="debugPaneSystem">System</button>
+</div>
+<div class="debugPane" id="debugPaneCombat">
 <section class="debugSection" aria-labelledby="combatTitle">
 <h3 id="combatTitle">Combat bench</h3>
 <label for="equipWeapon">Player weapon</label><select id="equipWeapon" aria-describedby="equipNote"></select>
@@ -64,24 +70,45 @@
 <div class="debugActions debugFull"><button id="spawnEnemy">Spawn machine</button><button id="clearEnemy">Clear floor</button></div>
 <p id="spawnNote" class="note debugFull">One machine at a time. If there’s no room ahead, the duel starts at the dock.</p>
 </section>
+</div>
+<div class="debugPane" id="debugPaneVisuals" hidden>
 <section class="debugSection" aria-labelledby="lookTitle">
-<h3 id="lookTitle">Art & rendering</h3>
+<h3 id="lookTitle">Art &amp; characters</h3>
 <label for="artStyle">Art style</label><select id="artStyle" aria-describedby="styleDescription"></select>
 <p id="styleDescription" class="note debugFull"></p>
 <label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Original</option><option value="detail">High detail (about 2×)</option></select>
 <p id="meshStatus" role="status" class="note debugFull"></p>
-<label for="sky">Sky / weather</label><select id="sky" aria-describedby="skyDescription"></select>
+<div class="debugActions debugFull"><button id="models">Inspect models</button></div>
+</section>
+<section class="debugSection" aria-labelledby="weatherTitle">
+<h3 id="weatherTitle">Atmosphere</h3>
+<label for="sky">World sky</label><select id="sky" aria-describedby="skyDescription"></select>
 <p id="skyDescription" class="note debugFull"></p>
 <label for="screenWeatherStyle">Screen weather</label><select id="screenWeatherStyle" aria-describedby="screenWeatherDescription"></select>
 <p id="screenWeatherDescription" class="note debugFull"></p>
-<label for="quality">Graphics quality</label><select id="quality"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
+<div class="debugIntensity debugFull">
+ <label for="screenWeatherIntensity">Screen weather intensity</label>
+ <output id="screenWeatherLevel" for="screenWeatherIntensity" aria-hidden="true">100%</output>
+ <input id="screenWeatherIntensity" type="range" min="0" max="200" step="5" value="100" aria-describedby="screenWeatherIntensityNote">
+ <small id="screenWeatherIntensityNote" class="note">100% is the original look. This only affects screen weather.</small>
+</div>
 </section>
 <section class="debugSection" aria-labelledby="cameraTitle">
 <h3 id="cameraTitle">Camera & motion</h3>
-<span>Gameplay camera</span><span>Fixed isometric top-down</span>
-<span>Camera effects</span><div class="motion-options"><button id="bobOpt" aria-pressed="true">Bob on</button><button id="blurOpt" aria-pressed="true">Blur on</button></div>
+<div class="motion-options debugFull"><button id="bobOpt" aria-pressed="true">Camera bob on</button><button id="blurOpt" aria-pressed="true">Roll accent on</button></div>
 </section>
-<div class="debugActions"><button id="models">Inspect models</button><button id="reset">Reset to dock</button></div>
-<details id="diagnostics"><summary>Self-audit & performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
+</div>
+<div class="debugPane" id="debugPaneSystem" hidden>
+<section class="debugSection" aria-labelledby="systemTitle">
+<h3 id="systemTitle">Performance</h3>
+<label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
+<p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
+</section>
+<details id="diagnostics"><summary>Self-audit &amp; performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
+<section class="debugSection" aria-labelledby="sessionTitle">
+<h3 id="sessionTitle">Session</h3>
+<div class="debugActions debugFull"><button id="reset">Reset to dock</button></div>
+</section>
+</div>
 </dialog>
 </main><script type="module" src="./game.js"></script></body></html>

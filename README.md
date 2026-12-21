@@ -2,15 +2,16 @@
 
 **Current version: 0.0.2 · Isometric Foundry**
 
-Original robot action prototype in the established Roman-industrial Foundry, now built around a fixed diagonal orthographic camera. Combat Lab starts on an empty floor. Equip one of five original weapon families, practice a swing, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.
+Original robot action prototype in the established Roman-industrial Foundry, now built around an orbitable orthographic camera with a diagonal default. Combat Lab starts on an empty floor. Equip one of five original weapon families, practice a swing, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.
 
 ## Play and verify
 - iPhone: open [Isometric Foundry](https://iron-arena-isometric.freshbunch13.chatgpt.site) in Safari. The hosted build is owner-only. Portrait and landscape are supported. No installation or TestFlight is required.
-- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand** lets you orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
+- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand → Play swing** shows all three paths per weapon as you replay. Orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
 - **Debug → Enemy machine → Spawn machine** starts one fresh duel. Pick **Clear floor** to remove it, or use **Practice** to return to Circuit, Dodge timing, or noncombat Free floor. Spawn stages at the dock if no safe space is visible ahead.
 - Touch: use the left thumb to move in screen directions and tap Attack or Roll on the right. Hold **Camera** and slide horizontally to orbit; release to keep the angle. Enemies in the Combat Lab and Rail drill are automatically selected within 5 m. Tap an enemy to select it manually; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock** to stay unlocked until you leave the immediate encounter. Selecting never attacks. **Next** remains available in multi-target Practice.
+- The foundry’s usable boundary is unchanged. Beyond its walls, rail remnants, ash fields, workshops, hoists and distant ruins now fill the view at the arena edge.
 - Desktop: WASD/arrows, click a machine (or F) to lock, Q/E to cycle when locked, J to attack, Space to roll, and R to reset. **Debug → Inspect models** still has a rotatable close-up.
-- Debug also holds **Ink & Brass** cel shading, character geometry, independent **Screen weather**, graphics quality, camera effects, model inspection, and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
+- **Debug → Visuals** contains **Ink & Brass** cel shading, character geometry, model inspection, camera effects and independent **Screen weather** with a 0–200% slider (100% is the original look). **System** holds graphics quality, session reset and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
 - Requires WebGL 2. Run `npm test` for deterministic checks and mock-DOM integration; serve `dist/` over HTTP(S) rather than opening `index.html` directly. Optional browser suite: `npm run test:browser` with Playwright and a supported browser installed (`PLAYWRIGHT_ROOT`, `BROWSER_BINARY`, and `BROWSER_ENGINE` can override defaults).
 
 The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree/versions/0.0.2-perspective) is archived separately.
@@ -21,6 +22,8 @@ The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
+[Procedural swings](research/forge-swings-002.md), [weight physics](research/forge-physics-002.md), and [dodge, startup, and exterior notes](research/forge-field-002.md) explain the implementation and verification limits.
+
 [Visual and practice notes](research/visuals-and-practice-002.md) document cel shading, weather layering, revised grip clearance, orbit and the two new drills.
 
 [Foundry Armory art and QA](research/weapon-art-depth-002.md) documents the five rebuilt props, their physical-looking hand poses and local feedback.
@@ -34,6 +37,14 @@ The supplied image informed three.js, separately articulated mech parts, third-p
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Weight, Motion & Outer Foundry — 0.0.2 (2026-12-21)
+
+- Fifteen procedural player swing paths with fixed primary/support grips; ten machine actions have revised motor tells, recoil and settling. Added game-relative weight on player, machines and props, with soft contact responses and zero changes to base damage/range.
+- Armory inspection now plays each weapon’s three styles in-place, without spending reserve or engaging enemies.
+- Directional dodge profiles change reach, speed and visible tuck, while Rail & Pike and Dodge Timing keep their original calibrated roll. First-roll framebuffer switching and repeated slow-frame input loss were removed; Reduce Motion still disables extra accent.
+- Organized Debug into Combat, Visuals, and System. Screen rain, mist, snow and embers can be intensified without increasing particle count.
+- Extended the existing colosseum into a continuous scenic exterior. It does not expand the playable boundary or add shadows or collisions.
 
 ### Foundry Combat Lab — 0.0.2
 

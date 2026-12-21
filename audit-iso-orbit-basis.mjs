@@ -21,7 +21,7 @@ for(const [width,height] of [[320,568],[390,844],[568,320],[844,390]])
    const direction=j*Math.PI/4,target={x:hero.x+Math.sin(direction)*12.65,z:hero.z+Math.cos(direction)*12.65,height:1.91,radius:.9,range:13};
    for(const holdCenter of [false,true]){
     const frame=isoFrame({...hero,aspect:width/height,target,yaw,holdCenter});
-    const camera=new OrthographicCamera(-frame.halfWidth,frame.halfWidth,frame.halfHeight,-frame.halfHeight,ISO_NEAR,122);
+    const camera=new OrthographicCamera(-frame.halfWidth,frame.halfWidth,frame.halfHeight,-frame.halfHeight,ISO_NEAR,frame.far);
     camera.position.fromArray(frame.camera);camera.lookAt(new Vector3(...frame.aim));camera.updateMatrixWorld();
     if(holdCenter)assert.deepEqual(frame.aim,[hero.x,1,hero.z]);
     const tapPoint={...target,y:target.height*.58};const aim=isoScreen(frame,tapPoint);
