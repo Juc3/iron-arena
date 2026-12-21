@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { OrthographicCamera,Vector3 } from './dist/vendor/three.module.min.js';
-import { ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoScreen,isoTap } from './dist/isometric.js';
+import { ISO_YAW,ISO_NEAR,ISO_ELEVATION,ISO_ELEVATION_MIN,ISO_ELEVATION_MAX,isoOrbitGesture,isoLock,isoAxes,isoFrame,isoScreen,isoTap } from './dist/isometric.js';
 
 const close=(actual,expected)=>assert(Math.abs(actual-expected)<1e-10,`${actual} != ${expected}`);
 const hero={x:2,z:-3}, screen={left:11,top:13,width:320,height:568};
@@ -41,3 +41,33 @@ for(const [width,height] of [[320,568],[390,844],[568,320],[844,390]])
   }
  }
 console.log(`PASS: ${probes} Three.js/dynamic-yaw projection probes, centered and combined framing, screen-aligned movement, tap target and legacy projection.`);
+
+// Hold-drag axes stay independent: vertical input changes tilt, not yaw or zoom.
+const flat=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,0,500,390);
+const steep=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,0,-500,390);
+const side=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,80,0,390);
+assert.equal(flat.elevation,ISO_ELEVATION_MIN);
+assert.equal(steep.elevation,ISO_ELEVATION_MAX);
+close(flat.yaw,ISO_YAW);close(steep.yaw,ISO_YAW);
+assert.equal(side.elevation,ISO_ELEVATION);assert.notEqual(side.yaw,ISO_YAW);
+let tiltProbes=0;
+for(const aspect of [.23,320/568,2.2])for(const elevation of [flat.elevation,ISO_ELEVATION,steep.elevation])
+ for(const yaw of [0,ISO_YAW,3])for(const zoom of [80,100,145])for(const holdCenter of [false,true]){
+  const target={x:hero.x+7,z:hero.z-5,height:2.4,radius:.8};
+  const frame=isoFrame({...hero,aspect,elevation,yaw,zoom,holdCenter,target});
+  const camera=new OrthographicCamera(-frame.halfWidth,frame.halfWidth,frame.halfHeight,-frame.halfHeight,ISO_NEAR,frame.far);
+  camera.position.fromArray(frame.camera);camera.lookAt(new Vector3(...frame.aim));camera.updateMatrixWorld();
+  const body={...target,y:target.height*.58}, screenPos=isoScreen(frame,body);
+  const actual=new Vector3(body.x,body.y,body.z).project(camera);
+  close(screenPos.x,actual.x);close(screenPos.y,actual.y);
+  assert.equal(isoLock([target],hero,frame),target);
+  assert.equal(isoTap([target],hero,frame,screen,screen.left+(1+actual.x)*screen.width/2,screen.top+(1-actual.y)*screen.height/2)?.target,target);
+  for(const edgeY of [-1,1]){
+   const groundForward=(edgeY*frame.halfHeight+frame.aim[1]*Math.cos(elevation))/Math.sin(elevation);
+   const point={x:frame.aim[0]+groundForward*Math.sin(yaw),y:0,z:frame.aim[2]+groundForward*Math.cos(yaw)};
+   const p=isoScreen(frame,point);
+   close(p.y,edgeY);assert(p.depth>ISO_NEAR&&p.depth<frame.far);
+  }
+  tiltProbes++;
+ }
+console.log(`PASS: ${tiltProbes} variable-pitch projections, floor margins, target locks, taps, and independent gesture axes.`);
