@@ -85,7 +85,7 @@
 <h3 id="lookTitle">Art &amp; characters</h3>
 <label for="artStyle">Art style</label><select id="artStyle" aria-describedby="styleDescription"></select>
 <p id="styleDescription" class="note debugFull"></p>
-<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Original</option><option value="detail">High detail (about 2×)</option></select>
+<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Standard (former High)</option><option value="detail">Ultra (2× Standard)</option></select>
 <p id="meshStatus" role="status" class="note debugFull"></p>
 <div class="debugActions debugFull"><button id="models">Inspect models</button></div>
 </section>
@@ -122,6 +122,7 @@
 <label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
 <p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
 </section>
+<div class="debugActions debugFull"><button type="button" id="editTouchLayout" aria-haspopup="dialog">Edit touch layout</button></div>
 <details id="controlGuide"><summary>Controls</summary><p class="note">Touch: move with the left stick, tap a machine to lock on, hold Camera and drag to orbit. Keyboard: WASD to move, Space to roll, F to lock, Q/E to switch, J/K/L to attack, R to reset.</p></details>
 <details id="diagnostics"><summary>Self-audit &amp; performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
 <section class="debugSection" aria-labelledby="sessionTitle">
@@ -129,5 +130,17 @@
 <div class="debugActions debugFull"><button id="reset">Reset to dock</button></div>
 </section>
 </div>
+</dialog>
+<div id="touchLayoutSafe" aria-hidden="true"></div>
+<dialog id="touchLayoutEditor" aria-labelledby="touchLayoutTitle">
+ <header class="report-head"><div><small id="touchLayoutOrientation">Portrait</small><h2 id="touchLayoutTitle">Touch Layout</h2></div><button id="touchLayoutCancel" type="button">Cancel</button></header>
+ <div id="touchLayoutMap" aria-label="Safe-screen preview"></div>
+ <div class="touch-layout-tools">
+  <label for="touchLayoutControl">Control</label><select id="touchLayoutControl"></select>
+  <label for="touchLayoutSize">Size <output id="touchLayoutReadout" for="touchLayoutSize">52 px</output></label>
+  <input type="range" id="touchLayoutSize" min="44" max="126" step="1" value="52">
+ </div>
+ <p id="touchLayoutStatus" role="status"></p>
+ <footer><button id="touchLayoutReset" type="button">Reset this orientation</button><button id="touchLayoutSave" type="button">Save layout</button></footer>
 </dialog>
 </main><script type="module" src="./game.js"></script></body></html>
