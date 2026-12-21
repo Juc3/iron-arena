@@ -115,3 +115,8 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - **Training Shift:** south-facing dock, marked approach, distinct held target locks and completed locked-roll check; dodge timing, free floor, deterministic reset, visible recovery feedback, contrast and WebGL recovery fixes. [Souls design study](research/souls-design-study.md).
 - **The Foundry:** original six-model Blender roster, Roman Foundry court, ten weather presets, first-/third-person movement and model inspection.
 - **Art & Motion Lab and first playable:** layered armor, planted footwork, 256 idle variants, optional motion effects, touch controls, and the core roll and lock audits. See the [full release history](README.md#release-history).
+
+## Experimental branch: Praetor motion lab
+
+- Added an isolated Blender-authored Praetor with a sampled, full-body maul attack and an isometric inspection viewer. The original model is available as a static resting reference.
+- No live game changes. See [experiment notes and verification limits](research/praetor-blender-lab.md).
