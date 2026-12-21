@@ -24,8 +24,8 @@ export const FORGE_ACTION_POSES=Object.freeze({
   [.64,1.46,.34,.55,-.33,-.63,-.31],[.11,1.55,.65,1.20,.20,.64,.34],
   [.01,1.47,.55,1.07,.29,.78,.36],[.21,1.39,.47,.74,.18,.42,.18]),
  'rivet-cleave':action('rivet','elevated fall',
-  [.38,1.89,.36,-.19,.04,-.12,-.12],[.33,1.31,.67,1.61,.03,-.07,.13],
-  [.32,1.18,.58,1.82,.06,-.03,.11],[.31,1.31,.51,1.08,.02,-.18,.08]),
+  [.46,1.89,.37,-.16,.04,-.12,-.12],[.41,1.34,.65,1.61,.03,-.07,.13],
+  [.40,1.22,.57,1.82,.06,-.03,.11],[.31,1.31,.51,1.08,.02,-.18,.08]),
  'rivet-return':action('rivet','reverse rising traverse',
   [.14,1.34,.52,1.05,.20,.54,.24],[.54,1.62,.63,.84,-.23,-.61,-.29],
   [.57,1.66,.49,.56,-.36,-.66,-.31],[.51,1.47,.46,.52,-.20,-.37,-.11]),
@@ -41,14 +41,14 @@ export const FORGE_ACTION_POSES=Object.freeze({
   [.22,1.80,.54,.28,-.26,-.11,.04],[.24,1.58,.57,.66,-.30,-.12,.11]),
 
  'survey-thrust':action('survey','line extension',
-  [.48,1.48,.27,.95,-.86,-.08,.29],[.36,1.56,.64,1.38,-.73,-.09,.23],
-  [.38,1.55,.62,1.26,-.73,-.11,.22],[.44,1.47,.42,.89,-.84,-.11,.24]),
+  [.53,1.50,.32,1.30,-.49,-.09,.29],[.45,1.54,.53,1.30,-.49,-.09,.23],
+  [.45,1.54,.52,1.28,-.50,-.10,.22],[.44,1.47,.42,.89,-.84,-.11,.24]),
  'survey-rake':action('survey','wide cross lane',
   [.56,1.74,.34,.91,-1.22,-.43,.30],[.33,1.41,.615,1.31,-.34,.19,-.08],
   [.37,1.43,.64,1.23,-.26,.22,-.03],[.35,1.48,.41,.93,-.61,.04,.12],{holdLoad:.84}),
- 'survey-jab':action('survey','short rear-heel check',
-  [.43,1.48,.37,1.07,-.94,-.17,.28],[.34,1.56,.41,.43,-.99,.16,.09],
-  [.33,1.57,.39,.36,-.95,.20,.06],[.39,1.48,.38,.72,-.89,-.02,.17]),
+ 'survey-jab':action('survey','short point check',
+  [.48,1.48,.29,1.21,-.80,-.07,.28],[.39,1.50,.40,1.21,-.80,-.07,.09],
+  [.39,1.50,.38,1.18,-.81,-.04,.06],[.39,1.48,.38,.72,-.89,-.02,.17]),
 
  'weavers-cross':action('weavers','simultaneous inward arcs',
   [.61,1.51,.29,.33,-.53,-.73,-.20],[.21,1.55,.65,1.16,.23,.42,.15],
@@ -56,7 +56,7 @@ export const FORGE_ACTION_POSES=Object.freeze({
  'weavers-shear':action('weavers','opposed diagonals',
   [.46,1.77,.407,.20,-.25,-.37,-.13],[.30,1.35,.58,1.38,.12,.40,.15],
   [.35,1.29,.52,1.29,.17,.43,.11],[.40,1.36,.47,.88,.07,.04,.04],{
-   offLoad:Object.freeze([.49,1.30,.36,.89,-.37,-.42,.01]),
+   offLoad:Object.freeze([.57,1.42,.33,.89,-.37,-.42,.01]),
    offContact:Object.freeze([.30,1.68,.58,.86,.14,.29,.01]),
    offFollow:Object.freeze([.31,1.69,.48,.64,.20,.32,.01]),
    offSettle:Object.freeze([.40,1.55,.45,.70,.05,.08,.01])
@@ -71,8 +71,8 @@ export const FORGE_ACTION_POSES=Object.freeze({
   }),
 
  'aegis-shove':action('aegis','straight piston',
-  [-.35,1.47,.50,-.11,-.02,.10,.08],[-.22,1.56,.72,.16,.06,.04,-.20],
-  [-.23,1.44,.63,.22,.09,.03,-.10],[-.27,1.40,.59,.13,.12,.05,-.02]),
+  [-.38,1.46,.40,.11,.10,.07,.08],[-.36,1.44,.62,.11,.10,.07,-.20],
+  [-.36,1.42,.58,.16,.10,.07,-.10],[-.27,1.40,.59,.13,.12,.05,-.02]),
  'aegis-swipe':action('aegis','shield edge fan',
   [-.48,1.48,.44,-.11,-.30,.29,.18],[-.14,1.52,.64,.18,.33,-.25,-.34],
   [-.16,1.42,.60,.22,.36,-.35,-.29],[-.25,1.39,.56,.15,.25,-.07,-.15]),
@@ -138,3 +138,25 @@ export function sampleForgeAction(frame,pose,first=false,offhand=false){
  return true;
 }
 const eyeProjection=Object.freeze([.67,.43,-.85,-.83,.71,-1]);
+
+// Contact-plane adjustment in radians around the visible prop's grip axis.
+// Authored from each prop's mounted shape and incoming active arc. Do not
+// change simulation hit windows. Paired arcs have separate hand envelopes.
+const contactTwist=Object.freeze({
+ 'rivet-sweep':[.46], 'rivet-cleave':[.90],
+ 'weavers-cross':[.73,-.74], 'weavers-shear':[1.18,-.24],
+ 'weavers-double':[.42,-.84],
+});
+export function forgeContactTwist(frame,offhand=false){
+ const s=contactTwist[frame?.move?.action];if(!s)return 0;
+ const p=unitPhase(frame),peak=frame.move.hitWindows?(offhand?beatCenter(frame.move,1):beatCenter(frame.move,0)):oneWindow(frame.move);
+ let envelope=0;
+ const offShear=offhand&&frame.move.action==='weavers-shear',carry=offShear?0:.47;
+ if(frame.phase==='active'){
+  // Partial orientation on load, full indexing at the active contact,
+  // and continuous through linked active/recovery boundaries.
+  envelope=p<=peak?.22+.78*ease(p/peak):1-(1-carry)*ease((p-peak)/((offShear?.93:1)-peak));
+ }else if(frame.phase==='windup')envelope=.22*ease(p);
+ else if(frame.phase==='recovery')envelope=carry*(1-ease(p));
+ return envelope*(offhand?s[1]??s[0]:s[0]);
+}
