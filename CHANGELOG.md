@@ -134,3 +134,4 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - Added a portrait/landscape touch layout editor with individual move, resize, save and reset for 17 controls.
 - Rebalanced standing, walking, running, strafing and stops around planted support. Dodge and strike timing are unchanged.
 - Added distinct lower weapon ready holds with grip-constrained, gait-synced carry motion and a blend that leaves the active contact poses untouched.
+- In a follow-up, moved the ink onto the actual inside edge of the visible model and unified Ink & Brass across the scene, sky, weather, weapons and impact effects.
