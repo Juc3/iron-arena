@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import * as Three from './dist/vendor/three.module.min.js';
 import {createArmament,ARMAMENT_ART,poseArmamentDetail} from './dist/combat-art.js';
 import {ARMORY_RECORDS} from './dist/armory-records.js';
-import {makeInputBuffer,clearBuffer,bufferTick} from './dist/combat-input.js';
+import {makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue} from './dist/combat-input.js';
 import {makeCombatFX} from './dist/combat-fx.js';
 import {RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText} from './dist/rail-drill.js';
 import {createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker} from './dist/annex-cast.js';
@@ -56,7 +56,7 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0,worldEye=null;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
@@ -130,6 +130,21 @@ try{
  alternate.events.pointerdown(altTouch);frame(1);alternate.events.pointercancel(altTouch);
  for(let tick=0;tick<24;tick++){frame(1);assert.notEqual(canvas.dataset.attackMove,'rivet-cleave');}
  els.get('reset').events.click();frame(2);
+ // The actual Roll button reports the same states accepted by the buffer.
+ for(const cancelled of [false,true]){
+  els.get('reset').events.click();els.get('equipWeapon').value='weavers';els.get('equipWeapon').events.change();frame(2);
+  down('KeyL');up('KeyL');frame(2);
+  assert.equal(els.get('rollReadiness').textContent,'Committed');
+  while(state().combatant.attack&&state().combatant.attack.spec.duration-state().combatant.attack.elapsed>.10)frame(1);
+  assert.equal(els.get('rollReadiness').textContent,'Can queue');
+  const roll=els.get('roll'),touch=pointer(cancelled?108:107,350,780);
+  roll.events.pointerdown(touch);frame();assert.equal(els.get('rollReadiness').textContent,'Queued');
+  roll.events[cancelled?'pointercancel':'pointerup'](touch);
+  for(let i=0;i<12&&!state().state.rolls;i++)frame();
+  assert.equal(state().state.rolls,cancelled?0:1);
+  if(!cancelled)assert(state().combatant.cooldown>0,'dodge starts while attack cooldown remains');
+ }
+ els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(2);
  const firstYaw=state().cameraYaw,firstEye=worldEye.quaternion.clone();
  const orbit=els.get('orbit');
  orbit.events.pointerdown(pointer(25,32,560));orbit.events.pointermove(pointer(25,82,563));frame(3);

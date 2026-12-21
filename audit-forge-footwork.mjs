@@ -8,10 +8,12 @@ import {createCombatant,startAttack,advanceCombat} from './dist/combat-core.js';
 import {makeGait,buildFootIK} from './dist/foot-gait.js';
 import {loadRoster} from './dist/roster-assets.js';
 import {makeFoundryHero} from './dist/roster-runtime.js';
+import {makeComicHero} from './dist/comic-hero.js';
 
 const near=(a,b,error=1e-8)=>assert(Math.abs(a-b)<=error,`${a} != ${b}`);
 const specimen=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
 const hero=makeFoundryHero(T,specimen.praetor),solve=buildFootIK(T,hero.rig);
+const panels=makeComicHero(T,hero);panels.set(true);
 const ankle=new T.Vector3(), sole=new T.Vector3(), stance={x:0,z:0,crouch:0};
 const soleY=hero.rig.legs.map(leg=>{
  let y=Infinity;
@@ -21,7 +23,7 @@ const soleY=hero.rig.legs.map(leg=>{
  }
  return y;
 });
-let minSole=Infinity;
+let minSole=Infinity,minComic=Infinity;
 
 const profiles=new Set();
 let n=0,maxSlip=0,activeFrames=0,maxReachError=0;
@@ -63,6 +65,11 @@ for(const move of Object.values(FORGE_MOVES).flat()){
    leg.ankle.localToWorld(sole.set(0,soleY[i],0));minSole=Math.min(minSole,sole.y);
    maxReachError=Math.max(maxReachError,ankle.distanceTo(new T.Vector3(target.x,.163+target.y,target.z)));
   }
+  hero.group.updateWorldMatrix(true,true);
+  for(const part of panels.groups){
+   const vertices=part.geometry.getAttribute('position'),m=part.matrixWorld.elements;
+   for(let j=0;j<vertices.count;j++)minComic=Math.min(minComic,m[1]*vertices.getX(j)+m[5]*vertices.getY(j)+m[9]*vertices.getZ(j)+m[13]);
+  }
   returnEnd={x:f.x,z:f.z,yaw:f.yaw};
   values.push([f.x,f.y,f.z].map(n=>n.toFixed(3)).join(','));
   n++;
@@ -78,6 +85,7 @@ for(const move of Object.values(FORGE_MOVES).flat()){
 }
 assert.equal(profiles.size,15);
 assert(maxReachError<.019,'mechanical limbs must reach planted destinations, max '+maxReachError);
+assert(minComic>.012,'comic panels must stay above the floor '+minComic);
 assert(minSole>-.004,'armored sole penetrates floor '+minSole);
 const gait=makeGait();gait.reset({x:0,z:0,heading:0});const motion=makeForgeFootwork();
 const move=FORGE_MOVES.rivet[0],frame={move,t:0,phase:'windup'};
@@ -85,7 +93,7 @@ gait.data.move=.68;assert.equal(motion.sample(frame,gait.data,0),gait.data);
 gait.data.move=.02;assert.equal(motion.sample({...frame,t:.08},gait.data,0),gait.data,'movement delegated through whole attack');
 gait.data.active=gait.data.feet[0];motion.reset();assert.equal(motion.sample(frame,gait.data,0),gait.data);
 motion.reset();assert.equal(motion.sample({move:{...move,action:undefined},t:0,phase:'windup'},gait.data,0),gait.data,'legacy Rail retains its existing planted motion');
-console.log(`Forge footwork: 15 distinct moves, ${n} real foot IK poses, ${activeFrames} exact planted strike frames, max target drift ${maxSlip.toFixed(6)} m; max ankle error ${maxReachError.toFixed(6)} m. Running gait preserved.`);
+console.log(`Forge footwork: 15 distinct moves, ${n} real foot IK poses, ${activeFrames} exact planted strike frames, max target drift ${maxSlip.toFixed(6)} m; max ankle error ${maxReachError.toFixed(6)} m. Running gait preserved. Comic panels ≥${minComic.toFixed(3)} m above floor.`);
 
 
 // Beginning to strafe halfway through a braced attack must release the

@@ -39,7 +39,7 @@ import {makeCombatFX} from './combat-fx.js';
 import {makeWeaponSound} from './weapon-sound.js';
 import {RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText} from './rail-drill.js';
 import {createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker} from './annex-cast.js';
-import {makeInputBuffer,clearBuffer,bufferTick} from './combat-input.js';
+import {makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue} from './combat-input.js';
 import {WEAPONS, ENEMY_MOVES, createCombatant, startAttack, advanceCombat, resolveHit, cancelAttack, resetCombatant} from './combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './combat-lab.js';
 const by=id=>document.getElementById(id);
@@ -658,11 +658,8 @@ function advance(){
  const bearing=locked?targetBearing(state.x,state.z,locked):isoAim;
  const inLab=combatMode();
  if(inLab){
-  const swing=combatant.attack,remaining=swing?swing.spec.duration-swing.elapsed+swing.spec.cooldown:combatant.cooldown;
-  // Offensive recovery may still gate a new attack, not a defensive input.
-  // Do not interrupt a swing in flight or alter the calibrated Rail drill.
-  const dodgeRemaining=lab.drill?(remaining<.00001?0:remaining):(swing?Math.max(dtFixed*.1,swing.spec.duration-swing.elapsed):0);
-  const decision=bufferTick(combatInput,{attack:attackQueued,slot:attackSlot,roll:rollQueued,swing:remaining<.00001?0:remaining,rollSwing:dodgeRemaining,
+  const gates=combatInputGates(combatant,!!lab.drill);
+  const decision=bufferTick(combatInput,{attack:attackQueued,slot:attackSlot,roll:rollQueued,swing:gates.attack,rollSwing:gates.roll,
    rolling:state.rollTime===null?0:ROLL.duration-state.rollTime,dt:dtFixed});
   attackQueued=decision==='attack';rollQueued=decision==='roll';
   beginPlayerAttack(bearing);
@@ -956,7 +953,7 @@ function render(now){
   lockRingPaint.uniforms.pulse.value=reduce.matches?.42:.5+.5*Math.cos((elapsed-lockStartedAt)*Math.PI);
   lockRing.scale.setScalar(locked.radius*(locked.id==='lanternray'?1.08:1.16));
  }
- const readiness=inLab&&!combatant.hp?'Down':rollPhaseLabel(state),aPhase=lab.heroFrame?.phase;
+ const rollBase=rollPhaseLabel(state),readiness=inLab?combatRollCue(rollBase,combatant,!!lab.drill,combatInput):rollBase,aPhase=lab.heroFrame?.phase;
  const label=!combatant.hp&&inLab?'CHASSIS DOWN':r?readiness.toUpperCase():aPhase==='windup'?'WINDUP':aPhase==='active'?'STRIKE':aPhase==='recovery'?'RECOVERING':state.move>.17?'IN MOTION':'AT REST';
  const activityLabel=by('activityLabel'),activity=practice.mode==='rail'?'RAIL & PIKE':inLab?'COMBAT LAB':'TRAINING';
  if(activityLabel.textContent!==activity)activityLabel.textContent=activity;

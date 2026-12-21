@@ -28,9 +28,10 @@ void main(){
  gl_FragColor=vec4(inkColor,1.);
  #include <colorspace_fragment>
 }`;
-function weldNormals(g){
+const vertexCount=m=>m.geometry.index?m.geometry.getAttribute('position').count:Math.min(m.geometry.getAttribute('position').count,m.userData.inkHullVertexCount??Infinity);
+function weldNormals(g,count){
  const p=g.getAttribute('position'),n=g.getAttribute('normal'),map=new Map(),bins=[];
- for(let i=0;i<p.count;i++){
+ for(let i=0;i<count;i++){
   const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>Math.round(v*100000)).join('/');
   let a=map.get(k);if(!a){a=[0,0,0];map.set(k,a);}
   a[0]+=n.getX(i);a[1]+=n.getY(i);a[2]+=n.getZ(i);bins.push(a);
@@ -38,21 +39,21 @@ function weldNormals(g){
  return bins;
 }
 function merge(T,parts){
- const count=parts.reduce((n,m)=>n+m.geometry.getAttribute('position').count,0);
+ const count=parts.reduce((n,m)=>n+vertexCount(m),0);
  if(!count||count>MAX_VERTICES)return null;
- const corners=parts.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.getAttribute('position').count),0);
+ const corners=parts.reduce((n,m)=>n+(m.geometry.index?.count??vertexCount(m)),0);
  const x=new Float32Array(count*3),ns=new Float32Array(count*3),ids=new Float32Array(count),idx=new(count<65536?Uint16Array:Uint32Array)(corners);
  let v=0,j=0;
  for(let k=0;k<parts.length;k++){
-  const g=parts[k].geometry,p=g.getAttribute('position'),normal=g.getAttribute('normal'),bins=weldNormals(g);
-  for(let i=0;i<p.count;i++){
+  const g=parts[k].geometry,p=g.getAttribute('position'),normal=g.getAttribute('normal'),nVerts=vertexCount(parts[k]),bins=weldNormals(g,nVerts);
+  for(let i=0;i<nVerts;i++){
    const o=(v+i)*3,[a,b,c]=bins[i],n=Math.hypot(a,b,c);x.set([p.getX(i),p.getY(i),p.getZ(i)],o);
    if(n>1e-8)ns.set([a/n,b/n,c/n],o);else ns.set([normal.getX(i),normal.getY(i),normal.getZ(i)],o);
    ids[v+i]=k;
   }
   if(g.index){for(let i=0;i<g.index.count;i++)idx[j++]=v+g.index.getX(i);}
-  else for(let i=0;i<p.count;i++)idx[j++]=v+i;
-  v+=p.count;
+  else for(let i=0;i<nVerts;i++)idx[j++]=v+i;
+  v+=nVerts;
  }
  const g=new T.BufferGeometry();
  g.setAttribute('position',new T.BufferAttribute(x,3));g.setAttribute('inkNormal',new T.BufferAttribute(ns,3));
@@ -62,7 +63,16 @@ function isShown(m){for(let p=m;p;p=p.parent)if(!p.visible)return false;return t
 export function makeCharacterInkOutline(T,heroRoot,casterList=null){
  const parts=[];
  const add=m=>{if(m.isMesh&&!m.isSkinnedMesh&&!m.isInstancedMesh&&m.geometry?.getAttribute('position')&&m.geometry.getAttribute('normal')&&!parts.includes(m))parts.push(m);};
- casterList?.forEach(add);
+ // Plate geometry outlines the shape; witness marks and exposed small
+ // terminals remain painted detail. They must not fill articulated gaps.
+ const dims=new T.Vector3();
+ function isPrimaryShell(m){
+  if(!m.geometry||m.name.includes('witness_mark')||m.name.includes('bronze_terminals'))return false;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  m.geometry.boundingBox.getSize(dims);
+  return Math.min(dims.x,dims.y,dims.z)>=.035;
+ }
+ casterList?.filter(isPrimaryShell).forEach(add);
  heroRoot.traverse(m=>{if(m.userData.comicHeroPanel||(!casterList&&m.castShadow))add(m);});
  const valid=parts.length>0&&parts.length<=LIMIT;
  const data=new Float32Array(STRIDE*4*(valid?parts.length:1));

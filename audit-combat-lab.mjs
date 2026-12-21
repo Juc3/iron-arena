@@ -7,7 +7,7 @@ import {makeFoundryMobs} from './dist/roster-runtime.js';
 import {ENEMY_MOVES,inAttackFootprint} from './dist/combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,canWalkClear,spawnPoint,steerMachine,chooseMove} from './dist/combat-lab.js';
 
-const {makeInputBuffer,bufferTick,clearBuffer}=await import('./dist/combat-input.js');
+const {makeInputBuffer,bufferTick,clearBuffer,combatInputGates,combatRollCue}=await import('./dist/combat-input.js');
 const b=makeInputBuffer();
 assert.equal(bufferTick(b,{attack:true,swing:.24}),null);assert.equal(b.action,null);
 assert.equal(bufferTick(b,{roll:true,rolling:.08}),null);assert.equal(b.action,null);
@@ -30,6 +30,18 @@ for(const dt of [1/30,1/60,1/120]){
  assert.equal(bufferTick(b,{roll:true,swing:.19,rollSwing:.095,dt}),null);clearBuffer(b);
  assert.equal(bufferTick(b,{swing:.095,rollSwing:0,dt}),null,'cancelled dodge must never replay');
 }
+const makePhase=(remaining,cooldown=.14)=>({hp:100,cooldown,attack:{spec:{duration:1,cooldown},elapsed:1-remaining}});
+assert.equal(combatRollCue('Ready',makePhase(.25),false,b),'Committed');
+assert.equal(combatRollCue('Ready',makePhase(.09),false,b),'Can queue');
+assert.equal(combatRollCue('Ready',makePhase(.09),true,b),'Committed');
+assert.equal(combatRollCue('Dodge',makePhase(.25),false,b),'Dodge');
+assert.equal(combatRollCue('Low reserve',makePhase(.09),false,b),'Low reserve');
+assert.equal(combatRollCue('Ready',{hp:0},false,b),'Down');
+b.action='roll';assert.equal(combatRollCue('Ready',makePhase(.09),false,b),'Queued');clearBuffer(b);
+const recovered={hp:100,cooldown:.14,attack:null};
+assert.deepEqual(combatInputGates(recovered,false),{attack:.14,roll:0});
+assert.equal(combatRollCue('Ready',recovered,false,b),'Ready');
+assert.equal(combatRollCue('Ready',recovered,true,b),'Committed');
 console.log('Input buffer: late single action only, prioritizes dodge, expires and clears, no chained rolls.');
 
 const files=await loadRoster(()=>{},async url=>{

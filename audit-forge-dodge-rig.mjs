@@ -3,12 +3,14 @@ import {readFile} from 'node:fs/promises';
 import * as T from './dist/vendor/three.module.min.js';
 import {loadRoster} from './dist/roster-assets.js';
 import {makeFoundryHero} from './dist/roster-runtime.js';
+import {makeComicHero} from './dist/comic-hero.js';
 import {DIRECTIONAL_ROLLS,ROLL,rollPose} from './dist/motion.js';
 import {applyForgeDodgeRig,forgeDodgeLift} from './dist/forge-dodge-rig.js';
 
 const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
 const hero=makeFoundryHero(T,roster.praetor), actor=new T.Group(), body=new T.Group();
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);
+const panels=makeComicHero(T,hero);panels.set(true);
 const directions={forward:0,left:Math.PI/2,right:-Math.PI/2,back:Math.PI};
 const meshes=[];hero.group.traverse(o=>{
  if(o.isMesh)meshes.push([o,o.geometry.getAttribute('position')]);
