@@ -35,7 +35,7 @@ const makeModelDensity=(r,opts={})=>actualDensity(r,{...opts,load:fn=>loadRoster
 import {installIOSGraphics} from './dist/ios-graphics.js';
 import {makeWeatherSky} from './dist/weather-sky.js';
 import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './dist/screen-weather.js';
-import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen} from './dist/isometric.js';
+import {ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen} from './dist/isometric.js';
 import {viewFov,firstAimPitch,firstFrame} from './dist/view-mode.js';
 import {applyArmorMaterials} from './dist/armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './dist/foot-gait.js';
@@ -62,13 +62,13 @@ const auditedResolveHit=(frame,origin,...rest)=>{
  if(frame?.canHit)inspectEnemyHit?.(frame,origin,...rest);
  return resolveHit(frame,origin,...rest);
 };
-const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -160,6 +160,20 @@ try{
  assert.equal(state().cameraYaw,picked);assert(!orbit.captures.has(25));
  orbit.events.pointerdown(pointer(26,82,563));orbit.events.pointermove(pointer(26,32,560));orbit.events.pointerup(pointer(26,32,560));frame(3);
  assert(Math.abs(state().cameraYaw-firstYaw)<1e-12);
+ const pitch=state().cameraElevation, beforeTiltYaw=state().cameraYaw;
+ const oldHeight=state().presentedIso.halfHeight;
+ orbit.events.pointerdown(pointer(114,32,560));orbit.events.pointermove(pointer(114,32,485));frame(3);
+ const raised=state().cameraElevation;
+ assert(raised>pitch+.12);assert.equal(state().cameraYaw,beforeTiltYaw);
+ orbit.events.pointerup(pointer(114,32,485));frame(2);
+ assert.equal(state().cameraElevation,raised);assert.equal(state().presentedIso.elevation,raised);
+ assert.equal(state().presentedIso.halfHeight,oldHeight,'tilt does not change zoom');
+ const zoomControl=els.get('cameraZoom');
+ zoomControl.value='135';zoomControl.events.input();frame(3);
+ assert(state().presentedIso.halfHeight<oldHeight);assert.equal(state().cameraElevation,raised);
+ zoomControl.value='100';zoomControl.events.input();frame(2);
+ orbit.events.pointerdown(pointer(115,32,485));orbit.events.pointermove(pointer(115,32,560));orbit.events.pointerup(pointer(115,32,560));frame(3);
+ assert(Math.abs(state().cameraElevation-pitch)<1e-10);
  const angle=worldEye.quaternion.clone();
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();
  frame(2);assert.equal(state().lab.mob.id,'rook');assert.equal(state().lockSource,'auto');assert(els.get('objective').hidden);
@@ -346,14 +360,38 @@ try{
  assert.notEqual(state().lab.mob.id,firstMachine.id);
  assert.equal(state().combatant.hp,67);assert(player.stamina<60,'new machine never refills reserve');
  assert.equal(state().state,player,'spawning a new round keeps the same player state');
- state().combatant.hp=0;frame(8);
- assert.equal(state().practice.endless.round,2);assert.equal(els.get('retryEndless').hidden,false);
- els.get('retryEndless').events.click();frame(2);
- assert.equal(state().practice.endless.round,1);assert.equal(state().combatant.hp,100);
- assert.equal(visibleMachines().length,1);assert.equal(els.get('retryEndless').hidden,true);
- els.get('practice').events.click();els.get('mode-combat').events.click();frame(40);
- assert.equal(state().lab.mob,null);assert.equal(visibleMachines().length,0,'leaving cancels the Endless queue');
- console.log('PASS Endless: real defeat, pause-safe replacement, preserved HP/reserve, one machine, retry and leave.');
+
+ // A lethal machine hit returns both game modes to the empty main spawn
+ // on the same paint; a long frame can't run stale encounter work.
+ function assertDockAfterDeath(){
+  const live=state();
+  assert.equal(live.practice.mode,'combat');assert.equal(live.practice.endless,undefined);
+  assert.deepEqual([live.state.x,live.state.z],[0,-7]);assert.equal(live.lab.mob,null);
+  assert.equal(live.locked,null);assert.equal(live.lockRing.visible,false);
+  assert.equal(live.combatant.hp,100);assert.equal(live.state.stamina,100);
+  assert.equal(live.combatant.attack,null);assert.equal(live.state.rollTime,null);
+  assert.equal(visibleMachines().length,0);assert.equal(live.lab.weapon,'anvil');
+  assert.equal(live.sky.stats().preset,'distant-thunder');
+ }
+ for(const mode of ['endless','combat']){
+  if(mode==='combat'){
+   els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame(1);
+  }
+  els.get('equipWeapon').value='anvil';els.get('equipWeapon').events.change();
+  const e=state().lab.mob,p=state().state,playerCombat=state().combatant,move=ENEMY_MOVES[e.id][0];
+  assert.equal(state().practice.mode,mode);
+  e.target.x=0;e.target.z=-1;e.heading=0;
+  const reach=(Math.max(move.minRange,e.collider.radius)+move.range)/2;
+  p.x=0;p.z=e.target.z+reach;p.stamina=23;
+  playerCombat.hp=1;assert(startAttack(e.actor,move,0));
+  e.actor.attack.elapsed=move.windup+move.active*move.contactFrom-.001;
+  paint(61);assertDockAfterDeath();frame(90);assertDockAfterDeath();
+ }
+ // Also invalidate an already-pending wave if zero integrity is observed.
+ els.get('practice').events.click();els.get('mode-endless').events.click();frame(2);
+ state().lab.mob=null;state().practice.endless.wait=.2;state().combatant.hp=0;
+ frame(1);assertDockAfterDeath();frame(90);assertDockAfterDeath();
+ console.log('PASS Endless: real defeat, pause-safe next enemy, preserved reserves; lethal hits in both modes automatically clear the arena and return to dock.');
 
  let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
  const lastFrame=rendered,x=state().state.x;frame(70);
