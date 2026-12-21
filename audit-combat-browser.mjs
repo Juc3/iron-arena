@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { resolve, sep, extname } from 'node:path';
 import { stat, createReadStream, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import {ISO_YAW,isoFrame,isoScreen} from './dist/isometric.js';
 
 const require = createRequire(import.meta.url);
 const pw = process.env.PLAYWRIGHT_ROOT || 'playwright';
@@ -50,8 +51,8 @@ try {
     // compositing so interaction/phase checks are not called visual validation.
     const src=readFileSync('dist/game.js','utf8');
     let source=src
-      .replace('sky.update(elapsed,camera,state);','if(!loading.hidden)sky.update(elapsed,camera,state);')
-      .replace('lens.draw(world,camera,cue.blur,innerWidth,innerHeight,scale);', 'if(!loading.hidden||window.qaForceComposite){lens.draw(world,camera,cue.blur,innerWidth,innerHeight,scale);window.qaForceComposite=false;}');
+      .replace('sky.update(elapsed,eye,state);','if(!loading.hidden)sky.update(elapsed,eye,state);')
+      .replace('lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);', 'if(!loading.hidden||window.qaForceComposite){lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);window.qaForceComposite=false;}');
     assert.notEqual(source,src);
     if(process.env.CAPTURE_QA)source=source.replace("powerPreference:'high-performance'", "preserveDrawingBuffer:true,powerPreference:'high-performance'");
     await page.route('**/game.js', r => r.fulfill({contentType:'text/javascript',body:source}));
@@ -71,7 +72,7 @@ try {
     }
     await page.screenshot({path:resolve(process.env.CAPTURE_QA,engine+'-'+name+'.png'),animations:'disabled'});
   };
-  await capture('entry-third');
+  await capture('entry-isometric');
   const data = async key => page.locator('#view').evaluate((e, k) => e.dataset[k], key);
   const waitData = (key,value) => page.waitForFunction(([k,v]) => document.querySelector('#view').dataset[k] === v, [key,value]);
 
@@ -94,13 +95,21 @@ try {
   });
 
   await waitData('enemy', '');
-  await tap('lock');
   assert.equal(await page.locator('#lock').getAttribute('aria-pressed'),'false','empty floor cannot lock');
   await tap('audit');
   assert(await page.locator('#report').isVisible());
   await select('quality','steady');
   const weapons = ['rivet','anvil','survey','weavers','aegis'];
   const mobs = ['rook','kilnback','loomstalker','trunnion','ray'];
+  const mobHeights={rook:1.91,kilnback:1.34,loomstalker:1.52,trunnion:.92,ray:1.46};
+  async function tapSpawned(id){
+    const rect=await page.locator('#view').boundingBox();
+    const x=0,z=-7,target={x:4.7*Math.sin(ISO_YAW),z:z+4.7*Math.cos(ISO_YAW)};
+    const frame=isoFrame({x,z,aspect:rect.width/rect.height,target});
+    const p=isoScreen(frame,{...target,y:mobHeights[id]*.58});
+    await page.touchscreen.tap(rect.x+(1+p.x)*rect.width/2,rect.y+(1-p.y)*rect.height/2);
+  }
+
   const movesByMob={rook:['Bell Clapper','Bell Skirt'],kilnback:['Slag Stamp','Kiln Fan'],
     loomstalker:['Shuttle Shear','Spindle Line'],trunnion:['Guide Rail','Track Spade'],ray:['Prism Sweep','Lens Fold']};
   for (const id of ['equipWeapon','enemyType','spawnEnemy','clearEnemy']) {
@@ -133,10 +142,9 @@ try {
     await cdp.detach();
     checked.push('simultaneous Chromium movement + Attack and touch cancellation');
   }
-  for (const perspective of ['third','first']) {
+  for (const perspective of ['iso']) {
     for (const id of weapons) {
       await tap('audit');
-      await select('viewMode',perspective);
       await select('equipWeapon',id);
       await tap('close');
       assert.equal(await data('weapon'),id);
@@ -163,7 +171,7 @@ try {
     await tap('spawnEnemy');
     if (await page.locator('#report').isVisible()) await tap('close');
     await waitData('enemy',id);
-    await tap('lock');
+    await tapSpawned(id);
     await page.waitForFunction(() => document.querySelector('#lock').getAttribute('aria-pressed') === 'true');
     assert((await page.locator('#combatCue').textContent()).trim().length > 0);
     await page.waitForFunction(() => document.querySelector('#view').dataset.enemyPhase !== 'idle');
@@ -214,13 +222,12 @@ try {
   }
 
   await tap('audit');
-  await select('viewMode','third');
   await select('enemyType','ray');
   await tap('spawnEnemy');
   if (await page.locator('#report').isVisible()) await tap('close');
   await waitData('enemy','ray');
-  await waitData('perspective','third');
-  await tap('lock');
+  await waitData('perspective','iso');
+  await tapSpawned('ray');
   assert.equal(await page.locator('#lock').getAttribute('aria-pressed'),'true');
   await capture('locked-lantern-ray');
   for (const [width,height,cutout] of [[320,568],[390,844],[430,932],[568,320],[844,390],[390,844,true],[844,390,true]]) {
@@ -259,13 +266,12 @@ try {
     if(override)await override.evaluate(e=>e.remove());
   }
   await tap('audit');
-  await select('viewMode','first');
-  await tap('close');
-  await waitData('perspective','first');
-  assert(!(await page.locator('#objective').isVisible()),'First-person duel suppresses the redundant on-floor objective');
-  assert(await page.locator('#combatCue').isVisible(),'First-person cue remains visible');
-  checked.push('first-person cue stays visible with the redundant objective suppressed');
-  await capture('locked-lantern-ray-first');
+  await tap('models');
+  assert(await page.locator('#modelExit').isVisible(),'Model inspection remains available');
+  await tap('modelExit');
+  await waitData('perspective','iso');
+  assert(await page.locator('#combatCue').isVisible(),'Isometric cue remains visible after inspection');
+  checked.push('Isometric gameplay remains active after model inspection');
   assert.deepEqual(errors,[]);
   console.log('PASS',engine,process.env.UI_ONLY_QA==='1'?'first WebGL frame + UI/simulation':'unmodified continuous WebGL',checked.join('; '));
 } catch(error) {

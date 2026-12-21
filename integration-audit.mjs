@@ -17,7 +17,7 @@ import {makeModelDensity as actualDensity} from './dist/model-density.js';
 const makeModelDensity=r=>actualDensity(r,{load:fn=>loadRoster(fn,null,true)});
 import {installIOSGraphics} from './dist/ios-graphics.js';
 import {makeWeatherSky} from './dist/weather-sky.js';
-import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway} from './dist/isometric.js';
+import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen} from './dist/isometric.js';
 import {viewFov,firstAimPitch,firstFrame} from './dist/view-mode.js';
 import {applyArmorMaterials} from './dist/armor-materials.js';
 import {makeGait,buildFootIK} from './dist/foot-gait.js';
@@ -34,34 +34,51 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
  addEventListener(k,f){this.events[k]=f;},setPointerCapture(id){this.captures.add(id);},hasPointerCapture(id){return this.captures.has(id);},releasePointerCapture(id){this.captures.delete(id);},
  getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},querySelector(){return mock()},append(){},replaceChildren(){},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
 });
-const doc={getElementById(id){if(!els.has(id))els.set(id,mock());return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
+const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0,worldEye=null;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={createArmament,ARMAMENT_ART,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={createArmament,ARMAMENT_ART,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,perspective,presentedIso,lockRing,actor,gait,modelIndex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
  let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
+ const canvas=els.get('view'),stick=els.get('stick');
+ const pointer=(id,x,y,pointerType='touch')=>({pointerId:id,clientX:x,clientY:y,button:0,pointerType,preventDefault(){}});
+ const point=t=>{const p=isoScreen(state().presentedIso,{x:t.x,y:t.height*.58,z:t.z});return [(p.x+1)*195,(1-p.y)*422];};
+ const tapTarget=(t,id=11)=>{const e=pointer(id,...point(t));canvas.events.pointerdown(e);canvas.events.pointerup(e);};
+ 
  frame(4);assert.equal(els.get('loading').hidden,true);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
  assert.equal(state().state.z,-7);assert.equal(state().practice.mode,'combat');
  assert(state().opponents.targets.every(t=>!t.group.visible));
  assert.equal(state().perspective,'iso');assert(worldEye.isOrthographicCamera);assert(state().actor.visible);
  const angle=worldEye.quaternion.clone();
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();
- frame(2);assert.equal(state().lab.mob.id,'rook');els.get('lock').events.click();frame(2);assert.equal(state().locked.id,'bellrook');
+ frame(2);assert.equal(state().lab.mob.id,'rook');assert(els.get('lock').hidden);
+ const enemy=state().lab.mob.target, ee=pointer(18,...point(enemy));
+ canvas.events.pointerdown(ee);canvas.events.pointercancel(ee);assert.equal(state().locked,null);
+ canvas.events.pointerdown(ee);canvas.events.pointermove({...ee,clientX:ee.clientX+18});canvas.events.pointerup(ee);assert.equal(state().locked,null);
+ const moveTouch=pointer(23,59,726);
+ stick.events.pointerdown(moveTouch);
+ tapTarget(enemy);frame(2);assert.equal(state().locked.id,'bellrook');assert(stick.captures.has(23));assert(state().lockRing.visible);assert.equal(state().lockRing.rotation.x,-Math.PI/2);
+ assert.equal(state().lockRing.position.y,.034);assert.equal(state().lockRing.position.x,enemy.x);assert.equal(state().lockRing.position.z,enemy.z);
+ assert.equal(state().lab.heroFrame,null,'tap-to-lock did not queue an attack');
+ tapTarget(enemy);assert.equal(state().locked,enemy,'repeated tap is idempotent');
+ const empty=pointer(24,350,110);canvas.events.pointerdown(empty);canvas.events.pointerup(empty);assert.equal(state().locked,enemy,'empty tap preserves lock');
+ stick.events.pointercancel(moveTouch);assert(!stick.captures.has(23));
+ 
  const atLock={...state().state};down('KeyD');frame(13);up('KeyD');frame(2);
  const right=isoAxes(1,0),dx=state().state.x-atLock.x,dz=state().state.z-atLock.z;
  assert(dx*right.x+dz*right.z>.1,'right input should strafe toward screen-right while locked');
  assert(angle.angleTo(worldEye.quaternion)<1e-6,'lock and strafe should not rotate isometric view');
  down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.phase,'windup');
  els.get('audit').events.click();els.get('clearEnemy').events.click();
- els.get('models').events.click();frame(2);assert(worldEye.isPerspectiveCamera,'model viewer keeps its orbit camera');
+ frame(1);assert(!state().lockRing.visible);els.get('models').events.click();frame(2);assert(worldEye.isPerspectiveCamera,'model viewer keeps its orbit camera');
  els.get('modelExit').events.click();frame(2);assert(worldEye.isOrthographicCamera,'model exit restores isometric');
- els.get('viewMode').value='third';els.get('viewMode').events.change();down('KeyR');up('KeyR');frame(2);
+ down('KeyR');up('KeyR');frame(2);
  
  down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.phase,'windup');frame(60);
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame(2);
@@ -97,14 +114,12 @@ try{
  assert.equal(state().lab.mob.actor.hp,85);assert.equal(state().combatant.hp,100);
  frame(1);assert.equal(state().opponents.targets.filter(t=>t.group.visible).length,1);
  els.get('practice').events.click();els.get('mode-circuit').events.click();
- down('KeyW');frame(230);up('KeyW');frame(30);assert.equal(state().practice.stage,2);
+ down('KeyW');down('KeyD');frame(230);up('KeyW');up('KeyD');frame(30);assert.equal(state().practice.stage,2);
  els.get('lock').events.click();frame(27);assert.ok(state().locked);assert.equal(els.get('lock')['aria-pressed'],'true');assert.equal(state().opponents.targets.length,5);const initial=state().locked;els.get('cycle').events.click();frame(26);assert.notEqual(state().locked.id,initial.id);els.get('cycle').events.click();frame(26);assert.equal(state().practice.stage,3);
  const lockAfterCycle=state().locked;
  events.keydown({code:'Space',target:null,preventDefault(){},repeat:false});frame(2);assert.equal(state().state.rolls,1);assert.notEqual(state().state.rollTime,null);
- els.get('viewMode').value='first';els.get('viewMode').events.change();assert.equal(state().perspective,'third');assert.equal(state().queuedView,'first');assert.equal(state().practice.stage,3);frame(45);assert.equal(state().practice.stage,4);
- assert.equal(state().state.rollTime,null);assert.equal(state().perspective,'first');assert.equal(state().actor.visible,false);assert.equal(state().locked.id,lockAfterCycle.id);
- const after=state().state;
- els.get('viewMode').value='third';els.get('viewMode').events.change();frame(1);assert.equal(state().perspective,'third');assert.equal(state().actor.visible,true);assert.equal(state().locked.id,lockAfterCycle.id);assert.equal(state().state.x,after.x);
+ assert.equal(state().practice.stage,3);frame(45);assert.equal(state().practice.stage,4);
+ assert.equal(state().state.rollTime,null);assert.equal(state().perspective,'iso');assert.equal(state().actor.visible,true);assert.equal(state().locked.id,lockAfterCycle.id);
  els.get('models').events.click();frame(1);assert.equal(state().modelIndex,0);els.get('modelNext').events.click();frame(1);assert.equal(state().modelIndex,1);els.get('modelExit').events.click();assert.equal(state().modelIndex,-1);
  els.get('audit').events.click();assert(els.get('report').open);
  const oldPos=state().state.x,oldRolls=state().state.rolls,baseCount=state().density.stats().triangles;

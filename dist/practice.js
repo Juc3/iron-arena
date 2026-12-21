@@ -45,7 +45,7 @@ export function practiceHud(p){
  switch(p.stage){
   case 0:return ['CIRCUIT 01 / 04','Follow the cool floor marks to the compass.','◇  ◇  ◇  ◇',false];
   case 1:return ['CIRCUIT 02 / 04','Continue straight to the double sight line.','◆  ◇  ◇  ◇',false];
-  case 2:return ['CIRCUIT 03 / 04','Lock, hold, then tap Next. Register three machines.',p.targets.size+' / 3 registered',false];
+  case 2:return ['CIRCUIT 03 / 04','Tap and hold lock on three different machines.',p.targets.size+' / 3 registered',false];
   case 3:return ['CIRCUIT 04 / 04','Finish a roll without leaving your lock.','◆  ◆  ◆  ◇',false];
   default:return ['SHIFT COMPLETE','Circuit clear. Keep practicing or return to the dock.','◆  ◆  ◆  ◆',false];
  }

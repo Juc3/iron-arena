@@ -1,11 +1,11 @@
 # Iron Arena changelog
 
-## 0.0.2 · Isometric Foundry (separate edition)
+## 2026-12-21 — Isometric Foundry becomes the main build (0.0.2)
 
-- Default fixed orthographic top-down camera with screen-relative controls, locked-duel framing, and targeted foreground clipping.
-- Retained the original perspectives, model inspection, roster, weather and art presets, practice modes, and combat simulation.
-- This edition does not replace the main Foundry build.
-
+- Gameplay now uses the fixed orthographic top-down camera only, with screen-relative movement and masonry cutaway. Model inspection retains its rotatable close-up.
+- Tap or click a live enemy to lock on. The selection is a pulsing red-gradient ring on the floor under the machine, never a floating square. Reduce Motion makes the ring static. A repeat tap or empty tap doesn't clear it; tap a different target or use Unlock.
+- Preserved joystick drags and two-thumb input, the same Foundry, weapons, machines, and Practice modes. Direct selection doesn't start an attack; unlocked attacks use the character's movement/facing, and a committed swing keeps its sampled direction.
+- The original first-/third-person build is archived separately on [versions/0.0.2-perspective](https://github.com/Juc3/iron-arena/tree/versions/0.0.2-perspective).
 
 Current game version: **0.0.2**. Each new change goes here and in the README release history.
 

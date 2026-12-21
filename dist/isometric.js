@@ -86,3 +86,28 @@ export function installIsoCutaway(arena){
   cut.value=Math.max(ISO_NEAR,Math.min(hd,td)-1.5);
  };
 }
+
+// Project the machine's visible footprint in CSS pixels, not device pixels.
+// A 44 px minimum hit width/height helps touch; the actual closest body wins.
+export function isoTap(targets,state,frame,rect,clientX,clientY){
+ if(!frame||rect.width<=0||rect.height<=0)return null;
+ const x=clientX-rect.left,y=clientY-rect.top;
+ if(x<0||x>rect.width||y<0||y>rect.height)return null;
+ const px=rect.width/(2*frame.halfWidth),py=rect.height/(2*frame.halfHeight);
+ let best=null,bestScore=Infinity;
+ for(const target of targets){
+  if(target.group?.visible===false)continue;
+  const anchor=isoScreen(frame,{x:target.x,y:target.height*.58,z:target.z});
+  if(anchor.depth<ISO_NEAR||anchor.depth>122)continue;
+  const sx=(anchor.x+1)*rect.width*.5,sy=(1-anchor.y)*rect.height*.5;
+  const width=Math.max(22,px*target.radius*(target.id==='lanternray'?1.58:1.08));
+  const height=Math.max(22,py*(target.radius*.64+target.height*.49));
+  if(sx+width<0||sx-width>rect.width||sy+height<0||sy-height>rect.height)continue;
+  const dx=(x-sx)/width,dy=(y-sy)/height,d=dx*dx+dy*dy;
+  if(d>1)continue;
+  const inRange=Math.hypot(target.x-state.x,target.z-state.z)<=(target.range??13);
+  const score=d+anchor.depth*.0004;
+  if(score<bestScore){best={target,inRange};bestScore=score;}
+ }
+ return best;
+}
