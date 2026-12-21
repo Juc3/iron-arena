@@ -14,8 +14,9 @@ def bvh(nodes):
   f.extend(tuple(x+i for x in q.vertices) for q in o.data.loop_triangles)
  return BVHTree.FromPolygons(v,f,all_triangles=True)
 checks={k:[] for k in ['Helmet','Chest','Pelvis']}
-for frame in range(1,37):
- s.frame_set(frame);bpy.context.view_layer.update()
+for tick in range(71):
+ frame=1+tick/2
+ s.frame_set(int(frame),subframe=frame%1);bpy.context.view_layer.update()
  w=bvh(parts('Weapon'))
  for k in checks:
   o=w.overlap(bvh(parts(k)))
