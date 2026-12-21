@@ -109,6 +109,11 @@
 <section class="debugSection" aria-labelledby="cameraTitle">
 <h3 id="cameraTitle">Camera & motion</h3>
 <div class="motion-options debugFull"><button id="bobOpt" aria-pressed="true">Camera bob on</button><button id="blurOpt" aria-pressed="true">Roll accent on</button></div>
+<div class="zoom-option debugFull">
+ <div><label for="cameraZoom">Camera zoom</label><output id="cameraZoomValue" for="cameraZoom">100%</output>
+ <p id="cameraZoomNote" class="note">Up is closer. Lock-on keeps both fighters in frame.</p></div>
+ <input id="cameraZoom" type="range" min="80" max="145" step="1" value="100" orient="vertical" aria-orientation="vertical" aria-describedby="cameraZoomNote">
+</div>
 </section>
 </div>
 <div class="debugPane" id="debugPaneSystem" hidden>
