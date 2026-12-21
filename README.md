@@ -8,17 +8,21 @@ Original robot action prototype in the established Roman-industrial Foundry, now
 - iPhone: open [Isometric Foundry](https://iron-arena-isometric.freshbunch13.chatgpt.site) in Safari. The hosted build is owner-only. Portrait and landscape are supported. No installation or TestFlight is required.
 - **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand** lets you orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
 - **Debug → Enemy machine → Spawn machine** starts one fresh duel. Pick **Clear floor** to remove it, or use **Practice** to return to Circuit, Dodge timing, or noncombat Free floor. Spawn stages at the dock if no safe space is visible ahead.
-- Touch: use the left thumb to move in screen directions and tap Attack or Roll on the right. Tap an enemy to select it; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock**. Selecting never attacks. **Next** remains available in multi-target Practice.
+- Touch: use the left thumb to move in screen directions and tap Attack or Roll on the right. Hold **Camera** and slide horizontally to orbit; release to keep the angle. Enemies in the Combat Lab and Rail drill are automatically selected within 5 m. Tap an enemy to select it manually; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock** to stay unlocked until you leave the immediate encounter. Selecting never attacks. **Next** remains available in multi-target Practice.
 - Desktop: WASD/arrows, click a machine (or F) to lock, Q/E to cycle when locked, J to attack, Space to roll, and R to reset. **Debug → Inspect models** still has a rotatable close-up.
-- Debug also holds style, character geometry, weather, graphics quality, camera effects, model inspection, and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
+- Debug also holds **Ink & Brass** cel shading, character geometry, independent **Screen weather**, graphics quality, camera effects, model inspection, and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
 - Requires WebGL 2. Run `npm test` for deterministic checks and mock-DOM integration; serve `dist/` over HTTP(S) rather than opening `index.html` directly. Optional browser suite: `npm run test:browser` with Playwright and a supported browser installed (`PLAYWRIGHT_ROOT`, `BROWSER_BINARY`, and `BROWSER_ENGINE` can override defaults).
 
 The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree/versions/0.0.2-perspective) is archived separately.
+
+**Practice → Rail & Pike** teaches a non-damaging sidestep and recovery hit; **Calibration Annex** has a harmless, two-charge Cast exercise. Ordinary Combat Lab is unchanged.
 
 ## Rendering
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
+[Visual and practice notes](research/visuals-and-practice-002.md) document cel shading, weather layering, revised grip clearance, orbit and the two new drills.
+
 [Foundry Armory art and QA](research/weapon-art-depth-002.md) documents the five rebuilt props, their physical-looking hand poses and local feedback.
 
 [Isometric research and test matrix](research/isometric-research-002.md) collects the working camera, weapon and Protocol findings, including what is not in the current game.

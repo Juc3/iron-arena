@@ -1,31 +1,36 @@
-// A fixed diagonal orthographic view, with screen-relative ground input.
+// A diagonal orthographic view, with optional yaw and screen-relative ground input.
 export const ISO_YAW = Math.PI / 4;
 export const ISO_ELEVATION = Math.atan(Math.SQRT1_2);
 export const ISO_DISTANCE = 18;
 export const ISO_NEAR = 4;
 const s=Math.sin(ISO_YAW), c=Math.cos(ISO_YAW);
 const rise=Math.sin(ISO_ELEVATION), run=Math.cos(ISO_ELEVATION);
-const forwardX=s, forwardZ=c, rightX=-c, rightZ=s;
-export function isoAxes(sx,sz){
- return {x:sx*rightX+sz*forwardX,z:sx*rightZ+sz*forwardZ};
+export function isoAxes(sx,sz,yaw=ISO_YAW){
+ const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
+ return {x:sx*-cy+sz*sy,z:sx*sy+sz*cy};
 }
-export function isoFrame({x,z,aspect,target}){
+export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false}){
  const a=Math.max(.23,aspect), height=1.0;
+ const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const dx=(target?.x??x)-x,dz=(target?.z??z)-z;
  const distance=Math.hypot(dx,dz);
  const pair=!!target&&distance<16;
- const centerX=x+(pair?dx*.37:0),centerZ=z+(pair?dz*.37:0);
- const right=pair?Math.abs(dx*rightX+dz*rightZ):0;
- const up=pair?Math.abs((dx*forwardX+dz*forwardZ)*rise):0;
+ const centerX=x+(pair&&!holdCenter?dx*.37:0),centerZ=z+(pair&&!holdCenter?dz*.37:0);
+ const right=pair?Math.abs(dx*-cy+dz*sy):0;
+ const up=pair?Math.abs((dx*sy+dz*cy)*rise):0;
  // Use world-space height for wide displays and a minimum width for phones.
- const halfHeight=Math.max(6.8,4.8/a,(right*.64+2)/a,up*.64+2.65);
- return {camera:[centerX-forwardX*run*ISO_DISTANCE,height+rise*ISO_DISTANCE,centerZ-forwardZ*run*ISO_DISTANCE],
-  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight};
+ // When orbiting on the player instead of the pair midpoint, fit the full offset.
+ const fit=holdCenter?1:.64;
+ const halfHeight=Math.max(6.8,4.8/a,(right*fit+2)/a,up*fit+2.65);
+ return {camera:[centerX-sy*run*ISO_DISTANCE,height+rise*ISO_DISTANCE,centerZ-cy*run*ISO_DISTANCE],
+  aim:[centerX,height,centerZ],halfWidth:halfHeight*a,halfHeight,yaw};
 }
 export function isoScreen(frame,{x,y=0,z}){
+ const yaw=frame.yaw??ISO_YAW;
+ const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const rx=x-frame.aim[0],ry=y-frame.aim[1],rz=z-frame.aim[2];
- const forward=rx*forwardX+rz*forwardZ;
- return {x:(rx*rightX+rz*rightZ)/frame.halfWidth,y:(forward*rise+ry*run)/frame.halfHeight,
+ const forward=rx*sy+rz*cy;
+ return {x:(rx*-cy+rz*sy)/frame.halfWidth,y:(forward*rise+ry*run)/frame.halfHeight,
   depth:ISO_DISTANCE+forward*run-ry*rise};
 }
 export function isoLock(targets,state,frame,{soleFallback=false}={}){

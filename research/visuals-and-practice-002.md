@@ -1,0 +1,29 @@
+# Visual readability, orbit and teaching drills
+
+This 0.0.2 update keeps the original Foundry, source assets, weapons and simulation. New Debug styles and weather are selectable; the original appearance remains available.
+
+## Ink & Brass and screen weather
+
+**Cel-Shaded · Ink & Brass** adds banded directional lighting and inked grazing edges to the original 3D materials. It uses the same geometry, original light/shadow paths, and arena cutaway rather than paying for a fullscreen outline or an extra world pass. Original and previous palettes retain their materials when selected again. A matched browser WebGL render established that original and cel shading both compile and produce different light treatment with the same weapon/rig.
+
+**Slanting Rain**, **Veil Mist**, **Windblown Snow**, and **Furnace Updraft** are optional independent camera-space weather. The screen layer has paired depth impressions, soft cached particles, and the most prominent details at the margins. Sky/weather still controls the scene backdrop and lighting. This layer is not a screen refraction, spectral effect, volume simulation, weather service, or a second render of the world. Off skips the work, Reduce Motion uses a still treatment, and existing graphics quality caps the layer's resolution and cadence.
+
+[Blizzard's Diablo IV VFX design article](https://news.blizzard.com/en-us/article/23746639/diablo-iv-quarterly-updatedecember-2021) describes reserving strong effects for play information and ensuring atmospheric lighting does not hide combat. [Darksiders Genesis developers](https://www.unrealengine.com/developer-interviews/how-darksiders-genesis-successfully-reinvented-itself-as-a-co-op-isometric-action-game?lang=en-US) describe placing details where they read from the fixed view. [Epic's FX scalability guidance](https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-and-best-practices-for-niagara) supports bounded effects and culling as a design principle, not an Iron Arena engine dependency. For motion preferences, see [Apple's Motion guidance](https://developer.apple.com/design/human-interface-guidelines/motion) and [W3C's reduced motion technique](https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR40).
+
+Combat and Rail & Pike auto-lock eligible enemies within 5m. A small release margin avoids flicker at the threshold; manually selected targets are kept, and explicit Unlock prevents immediate reacquisition. Calibration and legacy lock practice keep their original selection behavior.
+
+A related change cuts the redundant lower objective out of an active duel while keeping the top move and dodge instructions, lock, and Practice entry notes. The [field research](isometric-research-002.md) shows that duplicate text could hide warning outlines in both narrow orientations. Style saturation or cinematic effects are not a way to fix a covered warning.
+
+## Orbit and revised grip clearance
+
+Hold **Camera**, slide left/right, then release. The view remains orthographic and the angle remains where you left it. The touch pointer is independent of the movement stick and other actions. The button also supports Left/Right arrow keys when it has focus. The selected machine is not lost because the camera is rotated, and movement and tap coordinates match the presented camera basis. The original starting view is unchanged. The rotating-view audit compared 2,048 projections with Three.js across eight angles and four viewport shapes.
+
+The weapon work corrects the actual rigid-shell problem, not just the target locations: the cuff now ends outside the handle and the fingers wrap the center; Survey gets a genuine separate forward handhold; Aegis rear hardware is recessed; Anvil rear cap is slightly relieved. The production pose audit includes 160 strict weapon-to-hard-body and paired-prop sampled cases, excluding intended glove contact, as well as 1,152 grip poses. No penetration was detected in those strict samples. Contact sockets, intent, and damage/timing are not silently inferred from the visual mesh. The new art alters no move timings, hit rules or dodge behavior. These sampled results do not establish that all continuous poses are collision-free on all view/render settings. Rig approach references: [Blender IK Solver](https://docs.blender.org/manual/en/dev/animation/constraints/tracking/ik_solver.html) and [Epic hand IK retargeting](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-hand-ik-retargeting-in-unreal-engine).
+
+## First playable recommendations
+
+**Practice → Rail & Pike** repeats one original Trunnion Guide Rail at a three-meter opening. Move sideways out of the fixed lane and return a Survey Pike hit during the real recovery. It uses the existing weapon and enemy move data. In this drill only, it grades a hit you would have taken rather than taking health or finishing the machine. Retry restages the same scenario, and leaving the exercise restores equipped gear. Normal Combat Lab retains its existing AI, health and timings.
+
+**Practice → Calibration Annex** introduces only a harmless self-centered CAST: two charges before an explicit reset, one brief interruptible commitment, and a stationary teal dashed field at the place you were standing when the cast committed. You can move while preparing it. Roll during windup cancels without charge. No hit, spell resource gain, auto-cast, casts on a lock tap, target mark, or spells in normal combat. This is the safe first lesson from the research, not a live implementation of Flux Pin.
+
+Local fixed-step and source tests are separate from human testing. Physical iPhone testing still needs two thumbs on the orbit button and joystick, a locked rainy duel, an actual clean Rail return hit, harmless CAST cancellation, fog/portrait/landscape, and quality-tier frame pacing.

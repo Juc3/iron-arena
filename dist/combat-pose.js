@@ -4,7 +4,7 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t*t*(3-2*t);
 const IDS=['rivet','anvil','survey','weavers','aegis'];
-const GRIP_OFFSETS={anvil:-.23,survey:-.25};
+const GRIP_OFFSETS={anvil:-.23,survey:.31};
 const HERO_SOCKET=Object.freeze([0,-.335,.042]);
 
 // Visual-only segmented gauntlet; +Y follows the prop handle and +Z is the
@@ -32,7 +32,7 @@ function makeGripShell(T){
  const part=(geo,x,y,z,rx=0,ry=0,rz=0)=>({geo,offset:new T.Vector3(x,y,z),angles:[rx,ry,rz]});
  const joint=new T.MeshStandardMaterial({color:0x252e34, roughness:.65,metalness:.28});
  const alloy=new T.MeshStandardMaterial({color:0x7d8585, roughness:.43,metalness:.62});
- const base=[part(new T.BoxGeometry(.113,.094,.040),0,0,.084),part(new T.CylinderGeometry(.032,.045,.047,8),-.061,-.031,.056,1.09,.16,-.31)];
+ const base=[part(new T.BoxGeometry(.113,.094,.040),0,0,.084),part(new T.CylinderGeometry(.033,.041,.052,8),0,-.003,.119,Math.PI/2),part(new T.CylinderGeometry(.032,.045,.047,8),-.061,-.031,.056,1.09,.16,-.31)];
  const armor=[part(new T.BoxGeometry(.096,.075,.013),0,-.002,.109)];
  // Three curled knuckle rows are camera-readable without individual tiny fingers.
  // Torus arcs lie across the handle; break the silhouette with plated segments.
@@ -49,11 +49,11 @@ function makeGripShell(T){
 // [hand lateral, height, reach, tool pitch, tool yaw, tool roll, torso twist].
 // Each pose is expressed in the hero's chassis space (+Z forward).
 const heroPoses={
- rivet:[[.36,1.20,.47,.54,.11,-.28,.04],[.51,1.35,.02,.25,-.45,-.8,-.26],[-.13,1.42,.59,1.13,.48,1.27,.30],[-.05,1.19,.54,.64,.31,.65,.16]],
- anvil:[[.14,1.22,.47,.91,.19,-.12,.02],[.22,1.83,.21,-.55,.08,-.29,-.10],[.16,1.20,.66,1.72,0,-.24,.10],[.22,1.02,.48,1.15,0,-.23,.06]],
- survey:[[.25,1.24,.48,1.27,.14,-.17,-.04],[.37,1.15,.15,1.37,0,-.17,-.17],[.23,1.24,.64,1.57,0,-.13,.10],[.24,1.21,.58,1.49,0,-.13,.06]],
- weavers:[[.43,1.18,.41,.69,.09,-.37,.01],[.47,1.34,.17,.22,-.40,-.7,-.23],[.04,1.27,.61,1.09,.27,.83,.15],[.18,1.17,.53,.74,.22,.38,.10]],
- aegis:[[-.27,1.30,.53,.08,.23,.16,.03],[-.39,1.38,.33,-.11,.32,.20,.14],[-.11,1.32,.64,.17,0,.06,-.18],[-.19,1.23,.56,.06,.01,.06,-.14]]
+ rivet:[[.42,1.42,.43,.55,.09,-.25,.04],[.59,1.50,.35,.43,-.19,-.46,-.22],[.09,1.57,.57,1.21,.24,.51,.23],[.22,1.45,.52,.91,.17,.41,.13]],
+ anvil:[[.19,1.44,.48,.60,-.16,-.17,.08],[.18,1.81,.48,.26,-.15,-.14,-.02],[.25,1.66,.63,1.36,-.53,-.07,.26],[.22,1.53,.57,.89,-.45,-.11,.16]],
+ survey:[[.40,1.42,.30,.84,-.86,-.10,.22],[.47,1.55,.30,.99,-.89,-.08,.27],[.38,1.56,.45,1.30,-.70,-.08,.25],[.44,1.47,.35,.77,-.79,-.09,.23]],
+ weavers:[[.43,1.43,.42,.70,.08,-.40,.03],[.55,1.50,.24,.32,-.37,-.6,-.18],[.28,1.52,.57,1.09,.19,.34,.12],[.36,1.44,.52,.77,.07,.21,.08]],
+ aegis:[[-.29,1.39,.55,.08,.14,.09,.05],[-.39,1.52,.52,-.09,-.11,.18,.10],[-.19,1.62,.62,.18,.04,.05,-.16],[-.26,1.48,.57,.10,.03,.05,-.09]]
 };
 // Screen-staged just outside the aim lane in both aspect families. First-person
 // is deliberately a separate presentation, not a camera planted inside the GLB.
@@ -102,8 +102,42 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  let equipped='rivet',entry;
  const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3();
  const gripLocal=new T.Vector3(...HERO_SOCKET),foreLength=gripLocal.length();
- const visualShell=makeGripShell(T),grips=new Map();
+ const visualShell=makeGripShell(T),grips=new Map(),forearms=new Map(),trimmed=new WeakMap();
+ // The source's resting fists are baked into the same indexed elbow meshes
+ // as the forearm. Swapping a shader or placing a second fist over them
+ // leaves hard fingers through the grip. Show a cuff-only view while armed,
+ // without touching the source mesh geometry used by the detail switch.
+ function cuffOnly(g){
+  if(trimmed.has(g))return trimmed.get(g);
+  const src=g.getAttribute('position'),idx=g.index,kept=[];
+  for(let i=0,n=idx?.count??src.count;i<n;i+=3){
+   const a=idx?idx.getX(i):i,b=idx?idx.getX(i+1):i+1,c=idx?idx.getX(i+2):i+2;
+   if(Math.max(src.getY(a),src.getY(b),src.getY(c))>-.288)kept.push(a,b,c);
+  }
+  // All retained primitives use one material. Share source attributes; the
+  // short derived index does not copy positions / normals / texture data.
+  const cuff=new T.BufferGeometry();
+  for(const [key,value] of Object.entries(g.attributes))cuff.setAttribute(key,value);
+  cuff.setIndex(kept);cuff.boundingBox=g.boundingBox;cuff.boundingSphere=g.boundingSphere;
+  trimmed.set(g,cuff);return cuff;
+ }
+ const armed=a=>{
+  for(const entry of forearms.get(a)){
+   const {source,cuff}=entry;
+   if(entry.current!==source.geometry){cuff.geometry=cuffOnly(source.geometry);entry.current=source.geometry;}
+   source.visible=false;cuff.visible=true;cuff.castShadow=source.castShadow;
+  }
+ };
+
  for(const a of rig.legs){
+  const pairs=[];
+  for(const source of [...a.elbow.children])if(source.isMesh&&/(graphite_chamber_and_bellows|titanium_load_frame)/.test(source.name)){
+   const cuff=new T.Mesh(source.geometry,source.material);cuff.name=source.name+' (armed cuff)';
+   cuff.position.copy(source.position);cuff.quaternion.copy(source.quaternion);cuff.scale.copy(source.scale);
+   cuff.receiveShadow=source.receiveShadow;cuff.visible=false;
+   a.elbow.add(cuff);pairs.push({source,cuff});
+  }
+  forearms.set(a,pairs);
   const socket=new T.Group();socket.name=a.s>0?'combat-grip-R':'combat-grip-L';socket.position.copy(gripLocal);
   socket.userData.boreRadius=.050;socket.visible=false;
   for(const [materialGeo,material] of visualShell){
@@ -115,6 +149,18 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   towardFore=new T.Vector3(),along=new T.Vector3(),palmFace=new T.Vector3(),gripBack=new T.Vector3(),sideward=new T.Vector3(),basis=new T.Matrix4();
 
  const supportAnchor=new T.Vector3(),mainAnchor=new T.Vector3(),supportDelta=new T.Vector3(),bound=new T.Vector3();
+ const leadOffset=new T.Vector3(),otherOffset=new T.Vector3(),wristTarget=new T.Vector3(),contactWorld=new T.Vector3();
+ function preferredPalm(out,a,id){
+  if(id==='aegis')return out.set(0,.49,-.872);
+  if(id==='anvil'||id==='survey')return out.set(a.s*.85,0,-.525);
+  return out.set(0,0,-1);
+ }
+ function socketOffset(out,a,holder,id){
+  // The arm ends at the back of the palm, not inside the handle bore.
+  // Work in the prop frame so each pose retains the same hand station.
+  return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114);
+ }
+
  const v=Array(7).fill(0),vf=Array(6).fill(0);
  function prepFirst(object){
   object.traverse(mesh=>{
@@ -151,7 +197,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   rest.copy(offset).normalize();joint.quaternion.setFromUnitVectors(rest,local);
   joint.updateWorldMatrix(false,true);
  }
- function aimArm(armRig,target,s){
+ function aimArm(armRig,target,s,palmBack=null){
   if(!armRig)return target;
   armRig.shoulder.getWorldPosition(start);axis.copy(target).sub(start);
   const length=axis.length();if(length<.0001)return target;
@@ -159,7 +205,14 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   axis.divideScalar(length);
   // Bend elbows slightly outward/downward in chassis space to stay off armor.
   const chassis=root.matrixWorld.elements;
-  bend.set(s*.76,-.64,-.26).transformDirection(root.matrixWorld);
+  if(equipped==='aegis')bend.set(s*.30,-.50,-.60);
+  else if(equipped==='survey')bend.set(s*.84,-.57,-.32);
+  else bend.set(s*.76,-.64,-.26);
+  bend.transformDirection(root.matrixWorld);
+  // Keep the forearm on the palm side of the sleeve. This shoulder-space
+  // pole correction prevents the inner cuff from folding across the heel
+  // when the strike sweeps or a support hand crosses the chassis center.
+  if(palmBack)bend.addScaledVector(palmBack,equipped==='aegis'?8:12);
   bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<.0001)bend.set(chassis[8],chassis[9],chassis[10]);
   bend.normalize();
   const proj=(upper*upper-foreLength*foreLength+d*d)/(2*d);
@@ -176,29 +229,28 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  // Rotate only the distal gauntlet, not the weapon, to wrap the sleeve.
  // The wrist-facing side follows the elbow; the forearm's established IK is
  // still authoritative for contact. Draw does not feed the gameplay solver.
- function braceGrip(a,mount,id){
+ function braceGrip(a,mount,id,station=0){
   const wrist=grips.get(a);
   if(!wrist)return;
   mount.updateWorldMatrix(true,false);
   mount.getWorldQuaternion(worldQ);
   along.set(id==='aegis'?1:0,id==='aegis'?0:1,0).applyQuaternion(worldQ).normalize();
-  a.elbow.getWorldPosition(towardFore);wrist.getWorldPosition(palmFace);
+  contactWorld.set(0,station,0);mount.localToWorld(contactWorld);
+  wrist.position.copy(a.elbow.worldToLocal(local.copy(contactWorld)));
+  a.elbow.getWorldPosition(towardFore);palmFace.copy(contactWorld);
   towardFore.sub(palmFace);
   palmFace.copy(towardFore).addScaledVector(along,-towardFore.dot(along));
   // A grip has a preferred palm side; only limited compliance comes from the
   // forearm. Blending a bounded projection avoids flipping when arm and
   // handle nearly align, while keeping the contact axis exactly seated.
-  if(id==='aegis')gripBack.set(0,.49,-.872);
-  else if(id==='anvil'||id==='survey')gripBack.set(a.s*.85,0,-.525);
-  else gripBack.set(0,0,-1);
-  gripBack.applyQuaternion(worldQ);
+  preferredPalm(gripBack,a,id).applyQuaternion(worldQ);
   palmFace.multiplyScalar(.58/Math.max(.27,palmFace.length())).add(gripBack).normalize();
   sideward.crossVectors(along,palmFace).normalize();palmFace.crossVectors(sideward,along).normalize();
   handQ.setFromRotationMatrix(basis.makeBasis(sideward,along,palmFace));
   a.elbow.getWorldQuaternion(inverseQ);
   wrist.quaternion.copy(inverseQ.invert().multiply(handQ));
   const sleeve=id==='aegis'?.87:1;
-  wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;
+  wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;armed(a);
  }
  function sampled(data,phase,buffer){const [i,j,u]=phase;for(let k=0;k<buffer.length;k++)buffer[k]=mix(data[i][k],data[j][k],u);}
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
@@ -207,6 +259,9 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
   for(const wrist of grips.values())wrist.visible=false;
+  for(const pairs of forearms.values())for(const {source,cuff} of pairs){
+   source.visible=true;cuff.visible=false;
+  }
   if(!visible||rolling)return;
   const poseFrame=staged?null:frame;
   const phase=combatPosePhase(poseFrame);
@@ -244,7 +299,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   }
   sampled(heroPoses[equipped],phase,v);
   const [x,y,z,rx,ry,rz,twist]=v;
-  if(frame&&!staged){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
+  if(!staged){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
   root.updateWorldMatrix(true,true);
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
@@ -253,26 +308,33 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const stepSettle=frame||reduced||staged?0:Math.sin(time*(move>.2?7:2))*(.004+move*.010)*carryLoad;
   // Load settles into the shoulders; both hands keep the same handle offset.
   goal.set(x,y+stepSettle,z-Math.abs(stepSettle)*.33).applyMatrix4(root.matrixWorld);
+  socketOffset(leadOffset,main,mounts[0],equipped);
   if(twoHands){
-   // Keep the authored rest-to-reach arc inside both wrists' shared workspace.
-   // Project the primary grip into the overlap of the two reach bounds.
-   supportDelta.set(0,GRIP_OFFSETS[equipped],0).applyQuaternion(mounts[0].quaternion).transformDirection(root.matrixWorld).multiplyScalar(-GRIP_OFFSETS[equipped]);
-   main.shoulder.getWorldPosition(mainAnchor);
-   other.shoulder.getWorldPosition(supportAnchor);supportAnchor.sub(supportDelta);
+   // Project the two palm backs into their overlapping reach spheres.
+   // The forearm terminates beside each sleeve; fingers attach to the
+   // sleeve center independently. Both directions stay in the same frame.
+   supportDelta.set(0,GRIP_OFFSETS[equipped],0).applyQuaternion(mounts[0].quaternion).transformDirection(root.matrixWorld).multiplyScalar(Math.abs(GRIP_OFFSETS[equipped]));
+   socketOffset(otherOffset,other,mounts[0],equipped);
+   main.shoulder.getWorldPosition(mainAnchor);mainAnchor.sub(leadOffset);
+   other.shoulder.getWorldPosition(supportAnchor);supportAnchor.sub(supportDelta).sub(otherOffset);
    for(let i=0;i<6;i++){
     limitReach(goal,mainAnchor,main.elbow.position.length()+foreLength-.021);
     limitReach(goal,supportAnchor,other.elbow.position.length()+foreLength-.021);
    }
   }
-  aimArm(main,goal,main.s);
-  if(twoHands){off.copy(goal).add(supportDelta);aimArm(other,off,other.s);}
+  wristTarget.copy(goal).add(leadOffset);aimArm(main,wristTarget,main.s,leadOffset);goal.copy(wristTarget).sub(leadOffset);
+  if(twoHands){wristTarget.copy(goal).add(supportDelta).add(otherOffset);aimArm(other,wristTarget,other.s,otherOffset);}
   root.worldToLocal(goal);mounts[0].position.copy(goal);
   braceGrip(main,mounts[0],equipped);
-  if(twoHands)braceGrip(other,mounts[0],equipped);
+  if(twoHands)braceGrip(other,mounts[0],equipped,GRIP_OFFSETS[equipped]);
   if(!twoHands&&equipped==='weavers'){
    const delayed=frame&&frame.phase==='active'?.045:0;
-   off.set(-x-.02,y-.027-stepSettle*.7,z-delayed).applyMatrix4(root.matrixWorld);aimArm(other,off,other.s);root.worldToLocal(off);
-   mounts[1].position.copy(off);mounts[1].rotation.set(rx-.10,-ry,-rz,'YXZ');
+   mounts[1].rotation.set(rx-.10,-ry,-rz,'YXZ');
+   off.set(-x-.02,y-.027-stepSettle*.7,z-delayed).applyMatrix4(root.matrixWorld);
+   socketOffset(otherOffset,other,mounts[1],equipped);
+   wristTarget.copy(off).add(otherOffset);aimArm(other,wristTarget,other.s,otherOffset);
+   off.copy(wristTarget).sub(otherOffset);root.worldToLocal(off);
+   mounts[1].position.copy(off);
    braceGrip(other,mounts[1],equipped);
   }
  }

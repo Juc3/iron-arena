@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {nearbyLock} from './dist/proximity-lock.js';
+const hero={x:0,z:0},near={x:5,z:0},far={x:5.02,z:0}, closer={x:3,z:0}, old={x:5.35,z:0};
+assert.equal(nearbyLock([far],hero,null,'none').target,null);
+assert.equal(nearbyLock([near],hero,null,'none').target,near);
+assert.equal(nearbyLock([near,closer],hero,null,'none').target,closer);
+assert.equal(nearbyLock([old,closer],hero,old,'auto').target,old);
+assert.equal(nearbyLock([closer],hero,near,'manual').target,near);
+assert(nearbyLock([closer],hero,null,'none',true).suppressed);
+assert.equal(nearbyLock([closer],hero,null,'none',true).target,null);
+assert(!nearbyLock([{x:5.41,z:0}],hero,null,'none',true).suppressed);
+assert.equal(nearbyLock([closer],hero,null,'none',false).target,closer);
+assert.equal(nearbyLock([],hero,old,'auto').target,null);
+console.log('PASS auto-lock radius, target stability, manual override, Unlock suppression, and reacquire.');

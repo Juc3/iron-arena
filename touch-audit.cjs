@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const file=fs.readFileSync('dist/game.js','utf8');
 const mock=()=>({style:{},classList:{add(){},remove(){}},events:{}, captures:new Set(), addEventListener(k,f){this.events[k]=f;}, setPointerCapture(id){this.captures.add(id)},hasPointerCapture(id){return this.captures.has(id)},releasePointerCapture(id){this.captures.delete(id)}, getBoundingClientRect(){return {left:20,top:687,width:78,height:78}}});
-const stick=mock(),knob=mock(),rollButton=mock(),canvas=mock();
-const ctx={stick,knob,rollButton,canvas,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
-vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned});',ctx);
+const stick=mock(),knob=mock(),rollButton=mock(),canvas=mock(),orbitButton=mock();
+const ctx={stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
+vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1;let cameraYaw=.785,orbitStart=0,orbitBase=.785,orbitID=null,orbitMoved=false,cameraManual=false,shadowAt=0;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned,cameraYaw,orbitMoved,orbitID});',ctx);
 const e=(pointerId,clientX,clientY,pointerType='touch')=>({pointerId,clientX,clientY,pointerType,button:0,preventDefault(){}});
 canvas.events.pointerdown(e(11,120,630));assert.equal(ctx.get().stickID,11);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.transform.includes('61px'));
 canvas.events.pointermove(e(11,121,629));assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().stickZ,0);
@@ -15,3 +15,12 @@ canvas.events.pointercancel(e(11,150,600));assert.equal(ctx.get().stickX,0);asse
 canvas.events.lostpointercapture(e(12,280,520));rollButton.events.pointerup(e(13,330,725));assert.equal(ctx.get().lookID,null);assert.equal(ctx.get().rollID,null);
 canvas.events.pointerdown(e(14,120,630,'mouse'));canvas.events.pointermove(e(14,121,630,'mouse'));assert.equal(ctx.get().lookID,14);assert.equal(ctx.get().stickID,null);assert.equal(ctx.get().yaw,0);
 console.log('PASS floating start, dead zone, analog clamp, fixed camera, move+look+roll, cancellation isolation.');
+
+const firstOrbit=ctx.get().cameraYaw;
+stick.events.pointerdown(e(19,58,724));orbitButton.events.pointerdown(e(20,34,540));
+orbitButton.events.pointermove(e(20,38,555));assert.equal(ctx.get().cameraYaw,firstOrbit);
+orbitButton.events.pointermove(e(20,75,560));assert(ctx.get().cameraYaw<firstOrbit);assert.equal(ctx.get().stickID,19);
+const chosen=ctx.get().cameraYaw;orbitButton.events.pointerup(e(20,75,560));assert.equal(ctx.get().cameraYaw,chosen);
+assert.equal(ctx.get().orbitID,null);assert.equal(ctx.get().stickID,19);
+stick.events.pointercancel(e(19,58,724));assert.equal(ctx.get().stickID,null);
+console.log('PASS camera button hold-drag, independent stick capture, release keeps view.');

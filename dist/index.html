@@ -4,13 +4,13 @@
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" data-camera="iso" aria-label="Iron Arena training game">
-<canvas id="view" aria-label="3D training arena"></canvas><div class="grade" aria-hidden="true"></div>
+<canvas id="view" aria-label="3D training arena"></canvas><canvas id="screenWeatherCanvas" aria-hidden="true" hidden></canvas><div class="grade" aria-hidden="true"></div>
 <header id="hud">
 <div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE FOUNDRY <i> / </i> ISOMETRIC</small></div></div>
 <div id="metrics"><span><i></i><span id="activityLabel">COMBAT LAB</span></span><span id="status">AT REST</span></div>
 <div id="tools"><button id="modelExit" aria-label="Exit model viewer" hidden>EXIT MODEL</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock onto a training target" aria-pressed="false">LOCK</button><button id="audit" aria-label="Open debug menu" aria-haspopup="dialog">DEBUG</button></div>
 </header>
-<div id="fieldTools"><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
+<div id="fieldTools"><button id="retryRail" hidden>RETRY DRILL</button><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
 <div id="objective"><span id="drillIndex">COMBAT LAB</span><span id="goal">Spawn a machine from Debug, or try your weapon on the empty floor.</span><span id="drillState"></span></div>
 <aside id="combatHud" aria-label="Combat status">
 <div id="combatVitals">
@@ -25,13 +25,18 @@
 <div id="help">WASD <span>Move</span> &nbsp; Click machine <span>Lock on</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; J <span>Attack</span> &nbsp; R <span>Reset</span></div>
 <div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · TAP MACHINE TO LOCK</div>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
-<button id="attack" aria-label="Attack with Rivet Edge"><b aria-hidden="true">⟐</b><span>ATTACK</span></button>
+<button id="orbit" aria-label="Rotate camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
+<span id="orbitHelp" class="sr-only">Hold and drag horizontally to rotate. Use left or right arrow keys while focused.</span>
+<button id="cast" aria-describedby="castNote" hidden><span>CAST</span><small id="castCount">2/2</small></button>
+<span id="castNote" class="sr-only"></span><button id="attack" aria-label="Attack with Rivet Edge"><b aria-hidden="true">⟐</b><span>ATTACK</span></button>
 <button id="roll" aria-label="Dodge roll" aria-describedby="rollReadiness"><b aria-hidden="true">◈</b><span>ROLL</span><small id="rollReadiness">Ready</small></button></div>
 <div id="loading" role="status"><p>THE FOUNDRY</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Foundry</button></div>
 <dialog id="practiceDialog" aria-labelledby="practiceTitle">
 <div class="report-head"><div><small>THE FOUNDRY</small><h2 id="practiceTitle">Practice station</h2></div><button id="practiceClose" aria-label="Close practice station">×</button></div>
 <div class="practiceMenu">
 <button id="mode-combat"><strong>Combat lab</strong><small>Switch to a clear floor for weapons and single-machine encounters.</small></button>
+<button id="mode-rail"><strong>Rail &amp; Pike</strong><small>Step off Guide Rail and answer with Survey Pike.</small></button>
+<button id="mode-annex"><strong>Calibration Annex</strong><small>Cast a harmless field and practice moving through it.</small></button>
 <button id="mode-circuit"><strong>Circuit</strong><small>Follow the marks, hold three locks, and finish one locked roll.</small></button>
 <button id="mode-timing"><strong>Dodge timing</strong><small>Three safe cues. Roll when the panel says ROLL NOW.</small></button>
 <button id="mode-free"><strong>Free floor</strong><small>Explore the ring without an objective.</small></button>
@@ -67,6 +72,8 @@
 <p id="meshStatus" role="status" class="note debugFull"></p>
 <label for="sky">Sky / weather</label><select id="sky" aria-describedby="skyDescription"></select>
 <p id="skyDescription" class="note debugFull"></p>
+<label for="screenWeatherStyle">Screen weather</label><select id="screenWeatherStyle" aria-describedby="screenWeatherDescription"></select>
+<p id="screenWeatherDescription" class="note debugFull"></p>
 <label for="quality">Graphics quality</label><select id="quality"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
 </section>
 <section class="debugSection" aria-labelledby="cameraTitle">

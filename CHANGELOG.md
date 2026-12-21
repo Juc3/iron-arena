@@ -1,5 +1,15 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Ink & Brass, orbit, weather, and Practice (0.0.2)
+
+- Added **Cel-Shaded · Ink & Brass** and four optional **Screen weather** effects to Debug. Existing looks and world weather remain available; atmospheric layers stay away from the primary action.
+- Added a 5 m automatic target lock for combat enemies without removing manual tap selection. Unlock takes priority until you back out; noncombat drills keep manual selection.
+- Added **Camera** hold-and-drag orbit with angle-aware movement, tap selection and foreground cutaway. The game is still orthographic and defaults to its original diagonal.
+- Reworked hand and cuff support, Survey’s separate forward grip, Aegis rear clearance, and Anvil rear cap. No combat balance change. Confirmed no hard-part weapon penetration in 160 sampled cases outside intended grip contact; device and between-sample testing remain open.
+- Cleared redundant active-combat objective text from the warning floor while retaining the top cue and Practice instructions.
+- Added non-damaging **Rail & Pike** and harmless two-charge **Calibration Annex** exercises. Normal combat behavior is unchanged; there are no usable combat spells.
+- [Visual and practice notes](research/visuals-and-practice-002.md)
+
 ## 2026-12-21 — Foundry Armory (0.0.2)
 
 - Rebuilt the five player weapons with modeled depth on all axes, beveled bodies, real gaps and connected visible hardware. Added hand-aligned grips, bilateral support where intended, and small phase-driven mechanical details.

@@ -171,6 +171,7 @@ try {
     await tap('spawnEnemy');
     if (await page.locator('#report').isVisible()) await tap('close');
     await waitData('enemy',id);
+    if (await page.locator('#lock').getAttribute('aria-pressed')==='true') await tap('lock');
     await tapSpawned(id);
     await page.waitForFunction(() => document.querySelector('#lock').getAttribute('aria-pressed') === 'true');
     assert((await page.locator('#combatCue').textContent()).trim().length > 0);
@@ -227,6 +228,7 @@ try {
   if (await page.locator('#report').isVisible()) await tap('close');
   await waitData('enemy','ray');
   await waitData('perspective','iso');
+  if (await page.locator('#lock').getAttribute('aria-pressed')==='true') await tap('lock');
   await tapSpawned('ray');
   assert.equal(await page.locator('#lock').getAttribute('aria-pressed'),'true');
   await capture('locked-lantern-ray');

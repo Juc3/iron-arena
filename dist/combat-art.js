@@ -5,7 +5,7 @@ import {mergeVertices} from './vendor/addons/utils/BufferGeometryUtils.js';
 export const ARMAMENT_ART = Object.freeze({
  rivet:        { name:'Rivet Edge',      grip:[0,0,0],   contact:[0,.94,0] },
  anvil:        { name:'Anvil Driver',    grip:[0,0,0],   support:[0,-.23,0], contact:[0,.94,0] },
- survey:       { name:'Survey Pike',     grip:[0,0,0],   support:[0,-.25,0], contact:[0,1.59,0] },
+ survey:       { name:'Survey Pike',     grip:[0,0,0],   support:[0,.31,0], contact:[0,1.59,0] },
  weavers:      { name:'Twin Weavers',    grip:[0,0,0],   contact:[.145,.59,0] },
  aegis:        { name:'Aegis Plate',     grip:[0,0,0],   contact:[0,.05,.18] },
  rook:         { name:'Bell Resonator', mount:'head',           offset:[0,-.06,.44] },
@@ -119,7 +119,9 @@ function createTemplate(T,id){
  case 'anvil': {
   // A stepped octagonal ram, its smaller center waist exposing a piston
   // and giving the head separate mass from every viewing angle.
-  grip(-.36,.14,'brass');
+  // The cap ends just behind the supporting hand, not through the chest
+  // at full recoil. Both hand socket coordinates are untouched.
+  grip(-.334,.14,'brass');
   loft('base','steel',[[0,.13,0,.046,.047],[0,.49,0,.047,.051],[0,.64,0,.071,.060],[0,.76,0,.092,.080]]);
   for(const y of [.17,.55,.665])tube('base','brass',.063,.037,0,y,0,metal,{},.067,10);
   tube('base','graphite',.129,.34,-.013,.817,0,shell,xrod,.135,8);
@@ -148,7 +150,13 @@ function createTemplate(T,id){
   grip(-.39,.138,'brass');
   loft('base','tide',[[0,.13,0,.034,.034],[0,.23,0,.044,.041],[0,.90,0,.036,.036],[0,1.01,0,.055,.053]],shell,8);
   tube('base','steel',.035,.17,0,-.481,0,metal,{},.044,8);
-  for(const y of [.24,.57,.913,1.001])tube('base','brass',.057,.043,0,y,0,metal,{},.064,10);
+  // Forward palm sleeve over the fixed shaft; shoulders retain it clear
+  // of the two actual contact points. The old .24 flange sat in the hand.
+  loft('base','ink',[[0,.230,0,.044,.043],[0,.247,0,.048,.046],[0,.310,0,.047,.046],
+   [0,.373,0,.048,.046],[0,.389,0,.043,.042]],shell,10);
+  for(const y of [.255,.281,.340,.365])tube('base','tape',.049,.009,0,y,0,shell,{},.049,10);
+  for(const y of [.218,.402])tube('base','brass',.055,.020,0,y,0,metal,{},.056,10);
+  for(const y of [.57,.913,1.001])tube('base','brass',.057,.043,0,y,0,metal,{},.064,10);
   tube('detail-sleeve','gunmetal',.054,.114,0,.825,0,metal,{},.052,8);
   tube('detail-sleeve','silver',.059,.013,0,.869,0,metal,{},.057,8);
   tube('detail-sleeve','bronze',.058,.013,0,.787,0,metal,{},.055,8);
@@ -196,9 +204,11 @@ function createTemplate(T,id){
   }
   panel('base','graphite',outline.map(([x,y])=>[x*.92,y*.92]),.047,.012,0,0,.032);
   for(const sign of [-1,1]){
-   curve('base','brass',[[sign*.099,-.28,.072],[sign*.153,-.12,-.026],[sign*.132,.12,-.059],[sign*.124,.277,.068]],.035);
+   // Recess the outer support rails into the plate's back. The round
+   // center handle still stands proud, but outer hardware clears the cuff.
+   curve('base','brass',[[sign*.099,-.28,.074],[sign*.153,-.12,.027],[sign*.132,.12,.024],[sign*.124,.277,.068]],.023);
    curve('base','gunmetal',[[sign*.13,-.25,.097],[sign*.26,-.165,.081],[sign*.28,.067,.079],[sign*.199,.266,.08]],.019);
-   for(const y of [-.125,.147])jewel('base','silver',.033,sign*.127,y,-.046,metal);
+   for(const y of [-.125,.147])jewel('base','silver',.027,sign*.127,y,.014,metal,{sz:.52});
    curve('base','silver',[[sign*.029,.035,.242],[sign*.144,.154,.214],[sign*.225,.237,.170]],.017);
    curve('base','cyan',[[sign*.071,-.19,.195],[sign*.141,-.11,.217],[sign*.217,-.019,.182]],.010,hot);
   }

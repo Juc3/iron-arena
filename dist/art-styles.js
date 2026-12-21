@@ -1,16 +1,31 @@
 /**
- * Switchable scene art direction. Styles work on existing shared material/light
- * uniforms only; no meshes, shader variants, texture requests or render passes.
+ * Switchable scene art direction. Palettes use the original meshes/materials;
+ * the cel preset adds a uniform-gated shader branch, not a render pass.
  * Sky keeps authority over the weather parameters and sun position.
  */
+import {makeCelMaterials} from './cel-materials.js';
+
 export const ART_STYLES = Object.freeze([
  Object.freeze({id:'original',label:'Original Foundry',description:'The natural stone, forged metal and ember palette from the training shift.'}),
  Object.freeze({id:'cobalt-noir',label:'Cobalt Noir',description:'Cold blued steel, slate masonry and crisp reflections. Warm furnace lights cut through the shadows.'}),
  Object.freeze({id:'ivory-monument',label:'Ivory Monument',description:'Pale marble and brushed brass; cool enamel armor reads like a restored museum piece.'}),
- Object.freeze({id:'ember-graphic',label:'Ember Graphic',description:'Matte carbon, crimson armor and ochre accents. Strong silhouettes with subdued specular detail.'})
+ Object.freeze({id:'ember-graphic',label:'Ember Graphic',description:'Matte carbon, crimson armor and ochre accents. Strong silhouettes with subdued specular detail.'}),
+ Object.freeze({id:'ink-and-brass',label:'Cel-Shaded · Ink & Brass',description:'Banded comic lighting, slate shadows and inked contours. Keeps weather and combat cues.'})
 ]);
 
 const looks={
+ 'ink-and-brass':{
+  surface:{
+   masonry:[0xb49c77,.36,.78,1.28,.10,.20,.01,.85],
+   floor:[0x617d8b,.45,.63,1.30,.10,.16,.01,.80],
+   wood:[0xa06044,.31,.72,1.27,.10,.21,.03,.78],
+   metal:[0xca9f54,.31,.82,1.68,.10,.24,.11,.82],
+   plate:[0xb84435,.34,1.21,1.50,.14,.21,.03,.73]
+  },
+  lighting:{exposure:1.04,environment:.66,sun:1.04,rim:.74,fill:.79,furnace:.84,shade:1.05},
+  color:{sun:[0xffd7a2,.30],rim:[0x94baf7,.36],fill:[0xb1c4ed,.25],ground:[0x79516c,.21]}
+ },
+
  'cobalt-noir':{
   surface:{
    masonry:[0x718ea6,.32,.38,.82,1.16,.68,.19,.84],
@@ -49,7 +64,7 @@ const looks={
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const groups=(input)=>Array.isArray(input)?input:input?[input.group??input]:[];
 export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
- const materials=new Map(), tracks=[];
+ const materials=new Map(), tracks=[],cel=makeCelMaterials(T);
  const tint=new T.Color(), tone=new T.Color(), hsl={h:0,s:0,l:0};
  let current=null, applied=null;
  function collect(root,side){
@@ -60,7 +75,7 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
     // Keep visor lighting, training indicators and the furnace coals unchanged.
     if(mat.emissive?.getHex() && mat.emissiveIntensity>0)continue;
     const base={
-     material:mat, color:mat.color.clone(), normalScale:mat.normalScale?.clone(),
+     material:mat, color:mat.color.clone(), normalScale:mat.normalScale?.clone(),bumpScale:mat.bumpScale,
      roughness:mat.roughness, metalness:mat.metalness, env:mat.envMapIntensity,
      ao:mat.aoMapIntensity
     };
@@ -70,7 +85,7 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
     else if(obj.geometry?.type==='CircleGeometry'||obj.geometry?.type==='RingGeometry'&&obj.geometry.parameters.outerRadius>11)type='floor';
     else if(mat.color.r>mat.color.g*1.65&&mat.color.g>mat.color.b*1.5)type='wood';
     base.type=type;
-    materials.set(mat,base);
+    materials.set(mat,base);cel.add(mat);
    }
   });
  }
@@ -118,6 +133,7 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
    m.color.copy(b.color);
    m.roughness=b.roughness;m.metalness=b.metalness;m.envMapIntensity=b.env;m.aoMapIntensity=b.ao;
    if(b.normalScale)m.normalScale.copy(b.normalScale);
+   if(b.bumpScale!==undefined)m.bumpScale=b.bumpScale;
    if(!look)continue;
    const [col,amount,saturation,roughness,normal,reflect,metal,metMix]=look.surface[b.type];
    b.color.getHSL(hsl);
@@ -126,14 +142,24 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
    m.metalness=T.MathUtils.lerp(b.metalness,metal,metMix);
    m.envMapIntensity=b.env*reflect;
    if(b.normalScale)m.normalScale.multiplyScalar(normal);
+   if(b.bumpScale!==undefined&&current?.id==='ink-and-brass')m.bumpScale=b.bumpScale*.10;
   }
  }
  function apply(){
   const style=current??ART_STYLES[0],look=looks[style.id];
-  if(applied!==style.id){applySurfaces(look);applied=style.id;}
+  if(applied!==style.id){cel.set(style.id==='ink-and-brass');applySurfaces(look);applied=style.id;}
   applyLights(look);
   return style;
  }
  function set(id){current=ART_STYLES.find(s=>s.id===id)??ART_STYLES[0];return apply();}
- return {set,apply,stats:()=>({style:current?.id??ART_STYLES[0].id,materials:materials.size,extraPasses:0})};
+ // Runtime props keep their authored PBR palette outside Ink & Brass. Register
+ // shared Standard materials only; emissives, transparency and cues are untouched.
+ function registerProp(root){root?.traverse?.(obj=>{
+  if(!obj.isMesh)return;
+  for(const mat of Array.isArray(obj.material)?obj.material:[obj.material]){
+   if(mat?.emissive?.getHex()&&mat.emissiveIntensity>0)continue;
+   cel.add(mat);
+  }
+ });}
+ return {set,apply,registerProp,stats:()=>({style:current?.id??ART_STYLES[0].id,materials:materials.size,extraPasses:0})};
 }

@@ -188,3 +188,30 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 
 .armoryButtons{display:grid;gap:6px}
 .armoryButtons button{min-height:44px}
+
+#screenWeatherCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:auto}
+#screenWeatherCanvas[hidden]{display:none}
+
+#objective[hidden]{display:none}
+
+#game[data-training="annex"] #controls{display:block;position:absolute;inset:0;pointer-events:none}
+#cast{position:absolute;right:max(15px,env(safe-area-inset-right));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 10px);min-width:62px;min-height:48px;pointer-events:auto;padding:5px 8px;display:grid;place-items:center;background:#233f45;border-radius:7px;border-color:#92c7c6;color:#e1ffef}
+#cast small{font:650 .69rem system-ui;color:#a3d5cb}
+#cast[hidden],.inspecting #cast{display:none}
+#cast[data-phase="windup"]{border-color:#f0d79e}
+#cast[data-phase="spent"]{background:#242724;color:#d7d9cd}
+.practicing-rail #objective[hidden]{display:none}
+@media (pointer:fine) and (min-width:671px){#cast{right:22px;bottom:94px}}
+
+#retryRail{margin-right:6px;min-height:44px;padding:0 7px}
+#retryRail[hidden]{display:none}
+
+#orbit{position:absolute;z-index:2;left:max(15px,env(safe-area-inset-left));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 9px);min-width:57px;min-height:48px;pointer-events:auto;touch-action:none;padding:3px 5px;display:grid;place-content:center;gap:2px;border-radius:9px;background:#182821e8;border-color:#9fbda8;color:#e9dfb9;cursor:ew-resize}
+#orbit b{font:400 18px Georgia;line-height:1}
+#orbit span{font-size:9px;letter-spacing:.06em}
+#orbit.held{background:#355547;border-color:#cce1b5}
+.inspecting #orbit{display:none}
+@media (pointer:fine) and (min-width:671px){#orbit{left:22px;bottom:42px}}
+@media (max-height:370px) and (orientation:landscape){#orbit{bottom:calc(max(33px,env(safe-area-inset-bottom) + 12px) + clamp(64px,14vw,86px) + 6px)}}
+
+#controls{display:block;position:absolute;inset:0;pointer-events:none}
