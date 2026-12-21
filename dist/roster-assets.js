@@ -2,7 +2,8 @@ import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js';
 export const ROSTER_IDS=Object.freeze(['praetor','kilnback','loomstalker','trunnion','bellrook','lanternray']);
 export const ROOT_PARTS=Object.freeze(['hips','torso','head','shoulder_L','elbow_L','thigh_L','knee_L','ankle_L','shoulder_R','elbow_R','thigh_R','knee_R','ankle_R']);
 export async function readRosterAsset(loader,id,reader=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();},detail=false){
- const file=new URL('./roster/'+(detail?'detail/':'')+id+'.glb',import.meta.url);
+ const folder=detail==='ultra'?'ultra/':detail===true||detail==='standard'||detail==='high'?'detail/':'';
+ const file=new URL('./roster/'+folder+id+'.glb',import.meta.url);
  try{
   const buffer=await reader(file);const g=await loader.parseAsync(buffer,new URL('.',file).href);
   if(!g.scene)throw Error('missing scene');
