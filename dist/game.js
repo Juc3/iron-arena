@@ -18,7 +18,7 @@ import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
 import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './screen-weather.js';
 import {viewFov} from './view-mode.js';
-import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
+import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './foot-gait.js';
 import {motionCues,isoRollAccent} from './motion-lens.js';
@@ -61,7 +61,7 @@ const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(pre
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
 let renderer,graphicsPaused=false,gameplayReady=false;
-try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
+try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,stencil:true,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
 canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault();graphicsPaused=true;gameplayReady=false;traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
@@ -359,13 +359,14 @@ const linkages=makeHeroLinkages(T,hero);
 styles.registerProp(hero.group);
 const comic=makeComicHero(T,hero);
 for(const part of comic.groups)styles.registerProp(part);
-const silhouette=makeCharacterInkOutline(T,hero.group,hero.casters);world.add(silhouette.mesh);
+const silhouette=makeCharacterInkOutline(T,hero.group,hero.casters);
+const canStencilInk=renderer.getContextAttributes?.()?.stencil??true;world.add(silhouette.stamp,silhouette.mesh);
 let comicOn=false;
 let totalDraws=0;
 const styleSelect=by('artStyle');
 for(const style of ART_STYLES){const o=document.createElement('option');o.value=style.id;o.textContent=style.label;styleSelect.append(o);}
 function setArtStyle(id){const style=styles.set(id);comicOn=style.id==='ink-and-brass';comic.set(comicOn);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);}
-setArtStyle(preferences.art);
+setArtStyle(preferences.art??'ink-and-brass');
 styleSelect.addEventListener('change',()=>setArtStyle(styleSelect.value));
 const meshSelect=by('meshLevel'),meshStatus=by('meshStatus');
 const formatCount=n=>n.toLocaleString('en-US');
@@ -427,7 +428,16 @@ function setLock(value,source=value?'manual':'reset'){
  switchBtn.hidden=!locked||combatMode();
 }
 const isoTarget=()=>locked??(combatMode()&&lab.mob?.actor.hp?lab.mob.target:null);
-const isoView=()=>isoFrame({x:orbitMoved?state.x:viewX,z:orbitMoved?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,holdCenter:cameraManual});
+let cameraZoom=normalizeIsoZoom(preferences.cameraZoom);
+const cameraZoomInput=by('cameraZoom'),cameraZoomValue=by('cameraZoomValue');
+function setCameraZoom(value){
+ cameraZoom=normalizeIsoZoom(value);cameraZoomInput.value=String(cameraZoom);
+ const label=cameraZoom+'%';cameraZoomValue.textContent=label;cameraZoomInput.setAttribute('aria-valuetext',label);
+}
+setCameraZoom(cameraZoom);
+cameraZoomInput.addEventListener('input',()=>setCameraZoom(cameraZoomInput.value));
+cameraZoomInput.addEventListener('change',()=>remember('cameraZoom',cameraZoom));
+const isoView=()=>isoFrame({x:orbitMoved?state.x:viewX,z:orbitMoved?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,holdCenter:cameraManual,zoom:cameraZoom});
 
 function toggleLock(){if(isPaused()||state.rollTime!==null||combatMode()&&!combatant.hp)return;if(locked){setLock(null,'manual');return;}const targets=fieldTargets();
  const choice=isoLock(targets,state,isoView(),{soleFallback:combatMode()});
@@ -435,7 +445,7 @@ function toggleLock(){if(isPaused()||state.rollTime!==null||combatMode()&&!comba
 function changeTarget(direction=1){if(!locked)return;setLock(cycleTarget(fieldTargets(),locked,state,direction));}
 let lockHintUntil=0,lockHint='',presentedIso=null;
 let practice=makePractice('combat'),lastMilestone='';
-const combatMode=()=>practice.mode==='combat'||practice.mode==='rail';
+const combatMode=()=>practice.mode==='combat'||practice.mode==='rail'||practice.mode==='endless';
 const fieldTargets=()=>practice.mode==='annex'?EMPTY:combatMode()?(lab.mob&&lab.mob.actor.hp>0?lab.mob.targets:EMPTY):opponents.targets;
 const EMPTY=Object.freeze([]);
 const fixedBounds=()=>arena.radius-.63;
@@ -665,11 +675,44 @@ function paintCombat(){
  else if(!mob&&lab.heroFrame?.move?.action)cue=lab.heroFrame.move.name+' · '+(phase==='active'?'Strike':phase==='recovery'?'Recovering':'Windup');
  else if(elapsed<lockHintUntil&&lockHint)cue=lockHint;
  if(lab.drill)cue=railDrillText(lab.drill);
+ if(practice.mode==='endless'&&!mob&&combatant.hp)cue='Next machine incoming';
  if(m?.hp===0)cue=mob.target.name+' down · Open Debug to respawn';
- if(!combatant.hp)cue='Praetor down · Open Debug to restart';
+ if(!combatant.hp)cue=practice.mode==='endless'?'Praetor down · Retry Endless':'Praetor down · Open Debug to restart';
  if(combatCue.textContent!==cue)combatCue.textContent=cue;
  if(combatCue.dataset.phase!==enemyPhase)combatCue.dataset.phase=enemyPhase;
  if(cue!==lab.mark){lab.mark=cue;practiceLive.textContent=cue;}
+}
+function deployMachine(id,target,pt,snap=true){
+ target.x=pt.x;target.z=pt.z;
+ lab.mob={id,target,targets:[target],collider:{x:pt.x,z:pt.z,radius:id==='rook'?Math.max(1.38,target.radius):target.radius},actor:createCombatant(id,HP[id]),serial:id==='kilnback'?1:0,speed:speeds[id],travel:0,
+  body:createForgeBody(id),weight:createChassisWeight(),
+  heading:normalizedBearing(pt.x,pt.z,state.x,state.z),check:0,seek:0,grace:1.1,age:0};
+ mobPose.setTarget(target);shadowAt=0;if(snap)viewSnap=true;
+}
+function spawnEndless(){
+ const run=practice.endless;
+ if(!run||lab.mob||!combatant.hp)return;
+ const previous=FIXED_COMBAT_IDS.indexOf(run.last);
+ const count=FIXED_COMBAT_IDS.length-(previous>=0?1:0);
+ const slot=Math.floor(Math.random()*count);
+ const id=FIXED_COMBAT_IDS[slot+(previous>=0&&slot>=previous?1:0)];
+ const target=opponents.targets.find(t=>t.id===MOB_IDS[id]);
+ if(!target)return;
+ let pt=spawnPoint(state,cameraYaw,fixedBounds());
+ if(pt.reposition){
+  // Use an inward lane at the boundary. Do not teleport or refill Praetor.
+  pt=spawnPoint(state,Math.atan2(-state.x,-state.z),fixedBounds());
+ }
+ if(pt.reposition)return;
+ deployMachine(id,target,pt,false);
+ run.round++;run.last=id;
+ announceCombat(target.name+' · Round '+run.round);
+}
+function advanceEndless(){
+ const run=practice.endless;
+ if(!run||lab.mob||!combatant.hp)return;
+ run.wait=Math.max(0,run.wait-dtFixed);
+ if(run.wait<=1e-8)spawnEndless();
 }
 function startDuel(id,rehearsal=false){
  const target=opponents.targets.find(t=>t.id===MOB_IDS[id]);
@@ -681,13 +724,9 @@ function startDuel(id,rehearsal=false){
  if(pt.reposition){
   state=spawnPractice();viewX=state.x;viewZ=state.z;
  }
- target.x=pt.x;target.z=pt.z;
  // Respawning is possible after either defeat. Keep camera preferences, not momentum.
- state.vx=state.vz=0;state.move=0;state.heading=targetBearing(state.x,state.z,target);state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
- lab.mob={id,target,targets:[target],collider:{x:pt.x,z:pt.z,radius:id==='rook'?Math.max(1.38,target.radius):target.radius},actor:createCombatant(id,HP[id]),serial:id==='kilnback'?1:0,speed:speeds[id],travel:0,
-  body:createForgeBody(id),weight:createChassisWeight(),
-  heading:normalizedBearing(pt.x,pt.z,state.x,state.z),check:0,seek:0,grace:1.1,age:0};
- mobPose.setTarget(target);shadowAt=0;viewSnap=true;
+ state.vx=state.vz=0;state.move=0;state.heading=targetBearing(state.x,state.z,pt);state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
+ deployMachine(id,target,pt);
  announceCombat(target.name+(pt.reposition?' · Staged at the dock':' · Deployed'));
  by('report').close();paintCombat();
 }
@@ -744,7 +783,7 @@ function stepDuel(oldX,oldZ,wasRolling){
  const hit=drill?.phase==='done'?null:resolveHit(lab.heroFrame,state,m.actor,m.target,{invulnerable:!!drill});
  if(hit){
   lab.hits++;const t=m.target,yaw=lab.heroFrame.yaw,d=Math.max(.34,Math.min(.82,m.collider.radius*.57));
-  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe');
+  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe',lab.heroFrame?.move?.action);
   weaponSound.hit(lab.weapon);
   if(!drill){
    const load=armamentPhysics(lab.weapon);
@@ -752,7 +791,15 @@ function stepDuel(oldX,oldZ,wasRolling){
    gripWeight.velocity=Math.max(-1.2,gripWeight.velocity-(.22+load.inertia*.72));
   }
   if(!drill)announceCombat(lab.heroFrame.move.name+' · '+hit.damage+' integrity');
-  if(hit.defeated){lab.mobFrame=null;setLock(null);return;}
+  if(hit.defeated){
+   lab.mobFrame=null;setLock(null);
+   if(practice.mode==='endless'){
+    m.target.group.visible=false;lab.mob=null;mobPose.setTarget(null);
+    opponents.presentCombat(null,0,0,0,0,null,0,0);
+    practice.endless.wait=.42;
+   }
+   return;
+  }
  }
  const result=resolveHit(lab.mobFrame,m.target,combatant,state,{invulnerable:!!drill||state.iFrames});
  if(drill){
@@ -762,7 +809,7 @@ function stepDuel(oldX,oldZ,wasRolling){
  }
  if(result){
   if(result.dodged)lab.dodges++;const yaw=lab.mobFrame.yaw;
-  contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':'impact','player');
+  contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':(lab.mobFrame?.move?.id??'impact'),'player');
   if(!result.dodged){weaponSound.hit('impact');impulseChassisWeight(heroWeight,'praetor',Math.min(1,.30+m.body.profile.mass*.22));}
   announceCombat(result.dodged?'Dodged · Reposition before the next windup':lab.mobFrame.move.name+' · −'+result.damage+' integrity');
   if(result.defeated){cancelAttack(m.actor);lab.mobFrame=null;lab.heroFrame=null;setLock(null);clearInput();}
@@ -770,6 +817,7 @@ function stepDuel(oldX,oldZ,wasRolling){
 }
 function advance(){
  if(isPaused())return;
+ if(practice.mode==='endless')advanceEndless();
  if(combatMode()&&combatant.hp&&state.rollTime===null&&!combatant.attack){
   const next=nearbyLock(fieldTargets(),state,locked,lockSource,autoLockSuppressed);
   autoLockSuppressed=next.suppressed;
@@ -836,6 +884,7 @@ function restart(mode=practice.mode){
  equip.disabled=mode==='rail';
  if(mode==='rail'){setWeapon(RAIL_DRILL.weapon);startDuel(RAIL_DRILL.enemy,true);}
  else if(restore)setWeapon(restore);
+ if(mode==='endless'){practice.endless={round:0,last:null,wait:0};spawnEndless();}
 }
 function auditLine(name,value,ok=true){
  const line=document.createElement('div');line.className='result';const label=document.createElement('span'),data=document.createElement('b');
@@ -964,7 +1013,8 @@ by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});
 by('practice').addEventListener('click',()=>{clearInput();practiceDialog.showModal();});
 by('practiceClose').addEventListener('click',()=>{practiceDialog.close();});
-for(const mode of ['combat','circuit','timing','free','annex','rail'])by('mode-'+mode).addEventListener('click',()=>{restart(mode);practiceDialog.close();});
+for(const mode of ['combat','circuit','timing','free','annex','rail','endless'])by('mode-'+mode).addEventListener('click',()=>{restart(mode);practiceDialog.close();});
+by('retryEndless').addEventListener('click',()=>{if(practice.mode==='endless'&&!combatant.hp)restart('endless');});
 by('retryRail').addEventListener('click',()=>{if(practice.mode==='rail')restart('rail');});
 by('dock').addEventListener('click',()=>{restart();practiceDialog.close();});
 by('reset').addEventListener('click',()=>{restart();by('report').close();});
@@ -991,8 +1041,8 @@ function render(now){
  const inLab=combatMode();
  if(!isPaused()){patrolTime+=dt;if(!inLab&&practice.mode!=='annex')opponents.update(patrolTime);}
  const selected=modelIndex>0?opponents.targets[modelIndex-1]:null;
- for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  if(!isPaused()){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
+ for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  const comparing=motionCompare.open;
  if(comparing&&!by('report').open)advanceComparison(dt);
  else if(armoryIndex>=0&&!by('report').open)advanceArmoryMotion(dt);
@@ -1091,10 +1141,11 @@ function render(now){
  }
  const rollBase=rollPhaseLabel(state),readiness=inLab?combatRollCue(rollBase,combatant,!!lab.drill,combatInput):rollBase,aPhase=lab.heroFrame?.phase;
  const label=!combatant.hp&&inLab?'CHASSIS DOWN':r?readiness.toUpperCase():aPhase==='windup'?'WINDUP':aPhase==='active'?'STRIKE':aPhase==='recovery'?'RECOVERING':state.move>.17?'IN MOTION':'AT REST';
- const activityLabel=by('activityLabel'),activity=practice.mode==='rail'?'RAIL & PIKE':inLab?'COMBAT LAB':'TRAINING';
+ const activityLabel=by('activityLabel'),activity=practice.mode==='endless'?'ENDLESS '+practice.endless.round:practice.mode==='rail'?'RAIL & PIKE':inLab?'COMBAT LAB':'TRAINING';
  if(activityLabel.textContent!==activity)activityLabel.textContent=activity;
  const [tag,task,dots,go]=inLab?['COMBAT LAB',lab.mob?(locked?'Stay mobile. Read the machine’s windup.':'Move within 5 m to lock, or tap the machine.'):'Try all three moves here, or spawn a machine in Debug.',WEAPONS[lab.weapon].name,false]:practice.mode==='annex'?['CALIBRATION ANNEX',annexCastStatus(annex),annex.charges+' / 2 charges',false]:practiceHud(practice);
  const annexActive=practice.mode==='annex';
+ by('retryEndless').hidden=practice.mode!=='endless'||combatant.hp>0;
  by('retryRail').hidden=practice.mode!=='rail';
  castButton.hidden=!annexActive;
  if(annexActive){
@@ -1138,7 +1189,7 @@ function render(now){
  }
  sky.update(visualTime,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
- silhouette.update(comicOn&&hero.group.visible&&!comparing,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
+ silhouette.update(canStencilInk&&comicOn&&hero.group.visible&&!comparing,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
  renderer.render(world,eye);
  if(r)traceDodge(firstDodge,'submitted',performance.now());
  const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});
