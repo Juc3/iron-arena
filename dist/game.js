@@ -179,9 +179,9 @@ const lockRingPaint=new T.ShaderMaterial({
 const lockRing=new T.Mesh(new T.RingGeometry(.932,1.043,64),lockRingPaint);
 lockRing.name='Grounded target lock ring';
 const lockEdge=new T.Mesh(new T.RingGeometry(.9,1.074,64),new T.MeshBasicMaterial({color:0x0c1517,transparent:true,opacity:.94,depthWrite:false,toneMapped:false}));
-lockEdge.position.z=-.002;lockEdge.renderOrder=22;lockRing.add(lockEdge);
+lockEdge.position.z=-.002;lockEdge.renderOrder=3;lockRing.add(lockEdge);
 lockRing.rotation.x=-Math.PI/2;
-lockRing.visible=false;lockRing.renderOrder=23;world.add(lockRing);
+lockRing.visible=false;lockRing.renderOrder=4;world.add(lockRing);
 let locked=null,lockStartedAt=0;
 const lockBtn=by('lock'), switchBtn=by('cycle');
 function setLock(value){
@@ -622,7 +622,7 @@ function render(now){
  if(locked&&modelIndex<0){
   lockRing.position.set(locked.x,.034,locked.z);
   lockRingPaint.uniforms.pulse.value=reduce.matches?.42:.5+.5*Math.cos((elapsed-lockStartedAt)*Math.PI);
-  lockRing.scale.setScalar(locked.radius*(locked.id==='lanternray'?1.31:1.16));
+  lockRing.scale.setScalar(locked.radius*(locked.id==='lanternray'?1.08:1.16));
  }
  const readiness=inLab&&!combatant.hp?'Down':rollPhaseLabel(state),aPhase=lab.heroFrame?.phase;
  const label=!combatant.hp&&inLab?'CHASSIS DOWN':r?readiness.toUpperCase():aPhase==='windup'?'WINDUP':aPhase==='active'?'STRIKE':aPhase==='recovery'?'RECOVERING':state.move>.17?'IN MOTION':'AT REST';

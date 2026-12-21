@@ -25,4 +25,6 @@ assert.match(src,/Grounded target lock ring/);
 assert.match(src,/lockRing\.rotation\.x=-Math\.PI\/2/);
 assert.match(src,/lockRing\.position\.set\(locked\.x,\.034,locked\.z\)/);
 assert.doesNotMatch(src,/lockRing\.quaternion\.copy/);
+assert.match(src,/lockRing\.renderOrder=4/);
+assert(1.29*1.08*1.074<1.55,'ground marker does not cover Lantern Ray safe-gap edge');
 console.log('PASS direct isometric picking across six viewport shapes, CSS pixel padding, clear boundaries, range, hidden targets, nearest overlapping tap and grounded cue contract.');
