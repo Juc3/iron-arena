@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as Three from './dist/vendor/three.module.min.js';
+import {installTouchLayout} from './dist/touch-layout.js';
 import {createArmament,ARMAMENT_ART,poseArmamentDetail} from './dist/combat-art.js';
 import {ARMORY_RECORDS} from './dist/armory-records.js';
 import {makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue} from './dist/combat-input.js';
@@ -30,7 +31,7 @@ import {makeFoundryHero,makeFoundryMobs} from './dist/roster-runtime.js';
 const loadRoster=(fn,reader,detail=false)=>importRoster(fn,async url=>{const b=await fs.promises.readFile(url);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);},detail);
 import {ART_STYLES,makeArtStyles} from './dist/art-styles.js';
 import {makeModelDensity as actualDensity} from './dist/model-density.js';
-const makeModelDensity=r=>actualDensity(r,{load:fn=>loadRoster(fn,null,true)});
+const makeModelDensity=(r,opts={})=>actualDensity(r,{...opts,load:fn=>loadRoster(fn,null,opts.tier==='standard'?'ultra':true)});
 import {installIOSGraphics} from './dist/ios-graphics.js';
 import {makeWeatherSky} from './dist/weather-sky.js';
 import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './dist/screen-weather.js';
@@ -61,7 +62,7 @@ const auditedResolveHit=(frame,origin,...rest)=>{
  if(frame?.canHit)inspectEnemyHit?.(frame,origin,...rest);
  return resolveHit(frame,origin,...rest);
 };
-const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
@@ -287,7 +288,7 @@ try{
  els.get('models').events.click();frame(1);assert.equal(state().modelIndex,0);els.get('modelNext').events.click();frame(1);assert.equal(state().modelIndex,1);els.get('modelExit').events.click();assert.equal(state().modelIndex,-1);
  els.get('audit').events.click();assert(els.get('report').open);
  const oldPos=state().state.x,oldRolls=state().state.rolls,baseCount=state().density.stats().triangles;
- assert.equal(baseCount,65920);assert.equal(state().density.stats().cached,false);
+ assert.equal(baseCount,131840);assert.equal(state().density.stats().cached,false);
  const swapped=[];
  for(const id of ['cobalt-noir','ivory-monument','ember-graphic','ink-and-brass','original']){
   els.get('artStyle').value=id;els.get('artStyle').events.change();assert.equal(state().styles.stats().style,id);swapped.push(els.get('styleDescription').textContent);
