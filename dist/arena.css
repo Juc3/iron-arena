@@ -171,3 +171,20 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
  #controls #roll{position:absolute;right:22px;bottom:38px;min-width:68px;min-height:48px;pointer-events:auto;display:grid;place-content:center;gap:1px}
  #controls #roll b{display:none}
 }
+
+/* Quiet, opt-in provenance; read it with the fight paused. */
+#armoryRecord{border:1px solid #97b39a50;background:#101d18;border-radius:8px;padding:0 12px 10px;color:#e3e8d8}
+#armoryRecord:not([open]){padding-bottom:0}
+#armoryRecord summary{min-height:44px;align-content:center;cursor:pointer;padding-block:4px;font:650 .85rem/1.35 system-ui;color:#e3d1a1}
+#armoryRecord summary:focus-visible{outline:2px solid #e9ca86;outline-offset:2px}
+#armoryRecord #recordName{display:block;font:650 1.25rem Georgia,serif;margin:4px 0}
+#armoryRecord p,#armoryRecord dl{font-size:.875rem;line-height:1.5;margin:6px 0 10px}
+#armoryRecord .recordArchive{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#a9c2b0}
+#recordStats{color:#c8d9ba;border-top:1px solid #446151;padding-top:7px}
+#recordParts div{display:grid;gap:1px;margin:6px 0}
+#recordParts dt{font-weight:650;color:#e8d9a3}
+#recordParts dd{margin:0;color:#c9d9cb}
+#inspectWeapon{min-height:44px;padding:0 10px;width:100%}
+
+.armoryButtons{display:grid;gap:6px}
+.armoryButtons button{min-height:44px}

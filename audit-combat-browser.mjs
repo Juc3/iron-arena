@@ -265,6 +265,16 @@ try {
     checked.push(layout+' Attack / Roll / Lock targets and Debug bounds');
     if(override)await override.evaluate(e=>e.remove());
   }
+  const equipped=await data('weapon');
+  await tap('audit');
+  await page.locator('#armoryRecord summary').tap();
+  await tap('inspectWeapon');
+  assert(await page.locator('#modelExit').isVisible(),'Armory inspection is available');
+  await tap('modelNext');
+  assert.equal(await data('weapon'),equipped,'Previewing does not change equipped weapon');
+  await tap('modelExit');
+  await tap('close');
+  checked.push('Weapon dossier and paused preview retain current equipment');
   await tap('audit');
   await tap('models');
   assert(await page.locator('#modelExit').isVisible(),'Model inspection remains available');

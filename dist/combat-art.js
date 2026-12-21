@@ -18,9 +18,17 @@ const ALIAS={bellrook:'rook',lanternray:'ray'};
 const PAL={
  ink:0x292c32, steel:0x8a9ba5, edge:0xb8d4da, bronze:0x967442,
  amber:0xe59342, red:0x632925, bone:0xd1bb8f, cyan:0x74dbed, violet:0xbbabf3,
- purple:0x52427c, moss:0x60736a, enamel:0x254659, orange:0xd8964f, tape:0x3a3e45
+ purple:0x625796, moss:0x60736a, enamel:0x254659, orange:0xd8964f, tape:0x3a3e45,
+ silver:0xb3cdd0, gunmetal:0x435668, graphite:0x303c4a, ruby:0xa44136, brass:0xc59a58, tide:0x427d87
 };
 const cache=new WeakMap();
+const animatedSections={
+ rivet:['detail-ferrule'],
+ anvil:['detail-die-left','detail-die-right'],
+ survey:['detail-sleeve'],
+ weavers:['detail-pressure-rails'],
+ aegis:['detail-lens']
+};
 function shape(T,pts,depth,bevel){
  const sh=new T.Shape();sh.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)sh.lineTo(...pts[i]);sh.closePath();
  return new T.ExtrudeGeometry(sh,{depth,steps:1,curveSegments:1,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel*.65,bevelSegments:1}).translate(0,0,-depth*.5);
@@ -55,72 +63,150 @@ function createTemplate(T,id){
  const jewel=(s,c,r,x,y,z,role=hot,rot={})=>draw(s,role,c,new T.IcosahedronGeometry(r,0),x,y,z,rot);
  const rib=(s,c,x,y,z,width=.065)=>box(s,c,width,.015,.021,x,y,z,metal);
  const zrod={rx:Math.PI/2}, xrod={rz:Math.PI/2};
- function grip(y0,y1){
+ // Lofts change both width and thickness from ring to ring. Using a 3D
+ // section (rather than stacked flat faces) makes the taper read in profile.
+ function loft(s,c,rings,role=metal,profile=8){
+  const pos=[],vertices=rings.map(([x,y,z,w,d,phase=0])=>Array.from({length:profile},(_,i)=>{
+   const a=(i/profile+.5/profile)*Math.PI*2+phase;
+   return [x+Math.cos(a)*w,y,z+Math.sin(a)*d];
+  }));
+  const tri=(a,b,c)=>pos.push(...a,...b,...c);
+  for(let j=0;j<vertices.length-1;j++)for(let i=0;i<profile;i++){
+   const k=(i+1)%profile,u=vertices[j],v=vertices[j+1];
+   tri(u[i],v[i],v[k]);tri(u[i],v[k],u[k]);
+  }
+  const first=vertices[0],last=vertices.at(-1);
+  for(let i=0;i<profile;i++){
+   const j=(i+1)%profile;
+   tri(rings[0].slice(0,3),first[i],first[j]);
+   tri(rings.at(-1).slice(0,3),last[j],last[i]);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  draw(s,role,c,g);
+ }
+ function curve(s,c,pts,r,role=metal){
+  const path=new T.CatmullRomCurve3(pts.map(a=>new T.Vector3(...a)));
+  draw(s,role,c,new T.TubeGeometry(path,12,r,7,false));
+ }
+ function grip(y0,y1,finish='bronze'){
   const s='base',mid=(y0+y1)*.5;
-  tube(s,'ink',.049,y1-y0,0,mid,0,shell);
-  for(let i=1;i<9;i++)tube(s,'tape',.051,.016,0,y0+(y1-y0)*i/9,0,shell,{rz:.07});
-  for(const y of [y0,y1])tube(s,'bronze',.061,.036,0,y,0);
+  loft(s,'ink',[[0,y0,0,.043,.042],[0,y0+.045,0,.051,.047],[0,mid,0,.048,.045],[0,y1-.037,0,.052,.047],[0,y1,0,.041,.039]],shell,10);
+  for(let i=1;i<7;i++)tube(s,'tape',.051,.014,0,y0+(y1-y0)*i/7,0,shell,{rz:.10},.051,8);
+  for(const y of [y0,y1])tube(s,finish,.063,.033,0,y,0,metal,{},.057,10);
+  jewel(s,'steel',.054,0,y0-.025,0,metal,{sy:.62});
  }
  switch(id){
  case 'rivet': {
-  grip(-.19,.117);
-  panel('base','bronze',[[-.19,.12],[.16,.12],[.183,.19],[.068,.177],[.054,.224],[-.054,.224],[-.09,.177],[-.2,.179]],.083,.011,0,0,0,metal);
-  panel('base','edge',[[-.059,.195],[.073,.203],[.076,.747],[.051,.875],[-.043,.97],[-.084,.814],[-.085,.279]],.046,.012,0,0,0,metal);
-  panel('base','ink',[[-.051,.236],[.043,.22],[.047,.741],[.023,.845],[-.02,.898],[-.05,.761]],.069,.006);
-  for(const z of [-.037,.037])panel('base','cyan',[[-.017,.269],[.02,.253],[.023,.731],[.012,.793],[-.016,.754]],.006,0,0,0,z,hot);
-  for(const z of [-.052,.052])for(const x of [-.114,.108])jewel('base','steel',.021,x,.148,z,metal,{sz:.35});
-  for(const z of [-.038,.038])for(let i=0;i<5;i++)jewel('base','bronze',.022,-.033,.29+i*.121,z,metal,{sz:.44});
+  // One cool-steel cutting plane and a blunt raised backbone. The ridge
+  // rounds over into the edge rather than flattening in the third dimension.
+  grip(-.19,.115);
+  for(const sign of [-1,1])curve('base','brass',[[0,.134,0],[sign*.135,.13,0],[sign*.183,.157,sign*.032],[sign*.176,.205,sign*.063]],.026);
+  loft('base','edge',[[0,.145,0,.052,.047],[-.012,.22,0,.084,.060],[-.009,.37,0,.094,.055],
+    [.006,.65,0,.091,.045],[.034,.818,0,.080,.034],[.014,.911,0,.052,.023],[-.035,.97,0,.006,.005]],metal,6);
+  loft('base','gunmetal',[[-.037,.23,0,.029,.061],[-.044,.32,0,.036,.068],[-.036,.64,0,.033,.056],
+    [.003,.831,0,.023,.036],[-.024,.912,0,.009,.014]],shell,6);
+  for(const side of [-1,1]){
+   curve('base','cyan',[[-.028,.271,side*.060],[-.022,.49,side*.054],[-.005,.705,side*.044],
+    [.026,.81,side*.027]],.007,hot);
+   for(const [x,y,z] of [[-.051,.29,.063],[-.044,.46,.061],[-.034,.625,.054]])jewel('base','brass',.021,x,y,side*z,metal,{sz:.48});
+  }
+  tube('base','gunmetal',.063,.091,0,.20,0,metal,{},.065,8);
+  tube('detail-ferrule','bronze',.072,.039,0,.182,0,metal,{},.075,8);
+  for(const z of [-.073,.073])jewel('detail-ferrule','silver',.025,0,.183,z,metal,{sz:.43});
   break;
  }
  case 'anvil': {
-  grip(-.36,.14);tube('base','steel',.045,.67,0,.49,0);tube('base','bronze',.076,.095,0,.59,0);
-  panel('base','ink',[[-.39,.702],[-.30,.62],[.22,.64],[.35,.72],[.33,.945],[.24,1.025],[-.31,1.02],[-.40,.91]],.24,.025);
-  const cheek=[[-.31,.735],[-.235,.675],[.194,.677],[.284,.744],[.270,.914],[.196,.978],[-.25,.978],[-.325,.898]];
-  for(const z of [-.133,.133]){
-   panel('base','red',cheek,.033,.014,0,0,z);
-   for(let i=0;i<5;i++)box('base',i===4?'amber':'bronze',.044,.169,.029,-.22+i*.1,.823,z*1.20,i===4?hot:metal,{rz:-.29});
-   for(const x of [-.228,.206])for(const y of [.722,.929])jewel('base','steel',.025,x,y,z*1.20,metal,{sz:.42});
+  // A stepped octagonal ram, its smaller center waist exposing a piston
+  // and giving the head separate mass from every viewing angle.
+  grip(-.36,.14,'brass');
+  loft('base','steel',[[0,.13,0,.046,.047],[0,.49,0,.047,.051],[0,.64,0,.071,.060],[0,.76,0,.092,.080]]);
+  for(const y of [.17,.55,.665])tube('base','brass',.063,.037,0,y,0,metal,{},.067,10);
+  tube('base','graphite',.129,.34,-.013,.817,0,shell,xrod,.135,8);
+  tube('base','bronze',.146,.078,0,.821,0,metal,xrod,.146,8);
+  for(const sign of [-1,1]){
+   tube('base','ruby',.198,.159,sign*.213,.817,0,shell,xrod,.183,8);
+   tube('base','gunmetal',.143,.103,sign*.143,.817,0,metal,xrod,.152,8);
+   const die=sign<0?'detail-die-left':'detail-die-right';
+   tube('base','edge',.163,.056,sign*.306,.817,0,metal,xrod,.178,8);
+   tube(die,'steel',.126,.062,sign*.351,.817,0,metal,xrod,.149,8);
+   tube(die,'gunmetal',.069,.014,sign*.381,.817,0,metal,xrod,.069,8);
+   tube(die,'amber',.043,.013,sign*.390,.817,0,hot,xrod,.043,8);
+   for(const z of [-.105,.105]){
+    // Return line joins the high collar on the waist to the paired housing.
+    curve('base','bronze',[[sign*.032,.943,z*.68],[sign*.12,.982,z],[sign*.242,.968,z]],.018);
+    jewel('base','steel',.026,sign*.229,.795,z*1.67,metal,{sz:.48});
+   }
   }
-  for(const x of [-.354,.310]){
-   box('base','steel',.078,.185,.274,x,.819,0,metal,{rz:x>0?.055:-.055});
-   for(const z of [-.076,0,.076])box('base','ink',.013,.083,.028,x+(x>0?.04:-.04),.819,z,shell,{rz:x>0?.055:-.055});
-  }
-  for(const y of [.15,.47,.65])tube('base','bronze',.062,.044,0,y,0);
+  // Yoke cap roots the long handle into the common center, leaving both
+  // side gaps open. Its dark V-rib is distinct from the steel impact dies.
+  loft('base','gunmetal',[[0,.735,0,.092,.087],[0,.831,0,.114,.096],[0,.95,0,.103,.121],[0,1.002,0,.058,.086]],shell,6);
   break;
  }
  case 'survey': {
-  grip(-.39,.138);tube('base','enamel',.042,.919,0,.591,0,shell);tube('base','steel',.035,.208,0,-.5,0);
-  for(const y of [.242,.578,.922,1.041])tube('base','bronze',.056,.061,0,y,0);
-  panel('base','edge',[[0,1.60],[-.139,1.27],[-.098,1.089],[-.039,1.176],[0,1.109],[.043,1.177],[.107,1.097],[.147,1.266]],.054,.014,0,0,0,metal);
-  panel('base','ink',[[0,1.52],[-.068,1.276],[0,1.178],[.075,1.274]],.082,.008);
-  for(const z of [-.044,.044])panel('base','cyan',[[0,1.478],[-.025,1.276],[0,1.21],[.028,1.276]],.005,0,0,0,z,hot);
+  // Faceted survey spike over four radial fins, not a planar spearhead.
+  grip(-.39,.138,'brass');
+  loft('base','tide',[[0,.13,0,.034,.034],[0,.23,0,.044,.041],[0,.90,0,.036,.036],[0,1.01,0,.055,.053]],shell,8);
+  tube('base','steel',.035,.17,0,-.481,0,metal,{},.044,8);
+  for(const y of [.24,.57,.913,1.001])tube('base','brass',.057,.043,0,y,0,metal,{},.064,10);
+  tube('detail-sleeve','gunmetal',.054,.114,0,.825,0,metal,{},.052,8);
+  tube('detail-sleeve','silver',.059,.013,0,.869,0,metal,{},.057,8);
+  tube('detail-sleeve','bronze',.058,.013,0,.787,0,metal,{},.055,8);
+  loft('base','silver',[[0,.977,0,.060,.051],[0,1.077,0,.076,.069],[0,1.218,0,.077,.074],[0,1.369,0,.047,.044],[0,1.58,0,.007,.007]],metal,4);
+  const fin=[[.038,1.058],[.113,1.11],[.152,1.248],[.112,1.333],[.016,1.468],[.048,1.241]];
+  for(const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+   draw('base',metal,'edge',shape(T,fin,.029,.011),0,0,0,{ry:angle});
+   draw('base',hot,'cyan',shape(T,[[.051,1.144],[.078,1.187],[.086,1.272],[.064,1.3],[.057,1.213]],.007,0),Math.sin(angle)*.04,0,Math.cos(angle)*.04,{ry:angle});
+  }
   break;
  }
  case 'weavers': {
-  grip(-.142,.113);
-  panel('base','edge',[[-.052,.11],[.08,.105],[.111,.218],[.224,.32],[.266,.493],[.215,.646],[.136,.68],[.178,.591],[.157,.459],[.075,.389],[-.008,.351],[-.076,.245]],.042,.012,0,0,0,metal);
-  panel('base','purple',[[-.038,.121],[.041,.155],[.067,.257],[.169,.341],[.214,.452],[.194,.556],[.155,.455],[.064,.39],[-.019,.343],[-.049,.265]],.067,.007);
-  for(const z of [-.036,.036])panel('base','violet',[[.024,.213],[.061,.267],[.168,.363],[.197,.448],[.148,.394],[.059,.334],[.022,.285]],.005,0,0,0,z,hot);
-  panel('base','bronze',[[-.154,.113],[-.09,.056],[.11,.088],[.173,.151],[.136,.181],[-.103,.152]],.06,.012,0,0,0,metal);
+  // A spring-coupled, hollow crescent. The front and rear rails part
+  // around a visible hollow and meet at the sculpted silver working tip.
+  grip(-.142,.113,'brass');
+  tube('base','gunmetal',.087,.066,0,.153,0,metal,{},.104,8);
+  for(const sign of [-1,1]){
+   loft('base',sign===1?'silver':'edge',[[0,.13,sign*.037,.058,.034],[.027,.21,sign*.051,.055,.036],
+    [.122,.314,sign*.051,.041,.028],[.218,.396,sign*.041,.038,.025],
+    [.236,.493,sign*.025,.035,.026],[.195,.596,sign*.015,.027,.019],[.136,.675,0,.008,.005]],metal,6);
+   curve('detail-pressure-rails','purple',[[.005,.16,sign*.067],[.057,.267,sign*.084],[.157,.351,sign*.079],[.211,.443,sign*.063],[.198,.532,sign*.049]],.022,shell);
+   curve('detail-pressure-rails','violet',[[.037,.242,sign*.102],[.131,.329,sign*.101],[.205,.406,sign*.084],[.217,.497,sign*.069]],.008,hot);
+  }
+  curve('base','brass',[[-.121,.13,0],[-.074,.161,.045],[.006,.174,.039],[.106,.16,0]],.025);
+  for(const [x,y] of [[.033,.233],[.224,.468],[.169,.607]]){
+   tube('base','brass',.033,.133,x,y,0,metal,zrod,.033,8);
+   for(const z of [-.073,.073])jewel('base','steel',.021,x,y,z,metal,{sz:.52});
+  }
   break;
  }
  case 'aegis': {
-  const plate=[[-.346,.278],[-.168,.403],[.21,.365],[.345,.213],[.293,-.169],[.115,-.322],[-.114,-.342],[-.313,-.178]];
-  panel('base','bronze',plate,.073,.02,0,.022,.081,metal);
-  panel('base','enamel',plate.map(([x,y])=>[x*.9,y*.87]),.07,.014,0,.022,.119);
-  for(const s of [-1,1]){
-   panel('base','steel',[[s*.086,.29],[s*.254,.23],[s*.219,-.116],[s*.051,-.231],[s*.081,-.075]],.036,.009,0,.022,.16,metal);
-   box('base','ink',.032,.38,.071,s*.126,.018,.024,shell,{rz:s*.19});
-   for(const y of [-.133,.22])jewel('base','bone',.024,s*.241,y,.172,metal,{sz:.28});
+  // Concentric profile rings give this face a domed front, tucked rim
+  // and chamfered back. Wheels/rails behind it remain visible in profile.
+  const outline=[[-.346,.278],[-.168,.403],[.21,.365],[.345,.213],[.293,-.169],[.115,-.322],[-.114,-.342],[-.313,-.178]];
+  const surfaces=[[.94,.036,metal,'bronze'],[1.04,.078,metal,'bronze'],[1.035,.128,metal,'edge'],
+   [.91,.176,metal,'silver'],[.70,.204,shell,'enamel'],[.35,.234,shell,'tide'],[.008,.251,shell,'gunmetal']];
+  for(let j=0;j<surfaces.length-1;j++){
+   const pos=[],[s0,z0,role,color]=surfaces[j],[s1,z1]=surfaces[j+1];
+   for(let i=0;i<outline.length;i++){
+    const k=(i+1)%outline.length,p=outline[i],q=outline[k];
+    const v=[p[0]*s0,p[1]*s0,z0],w=[q[0]*s0,q[1]*s0,z0],x=[p[0]*s1,p[1]*s1,z1],y=[q[0]*s1,q[1]*s1,z1];
+    pos.push(...v,...x,...y,...v,...y,...w);
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();draw('base',role,color,g);
   }
-  tube('base','bronze',.049,.205,0,.018,.015,metal,xrod);
-  for(const s of [-1,1]){
-   box('base','steel',.054,.184,.042,s*.126,.019,-.014,metal,{rz:s*.19});
-   for(const y of [-.11,.142])jewel('base','bronze',.023,s*.121,y,-.031,metal,{sz:.42});
+  panel('base','graphite',outline.map(([x,y])=>[x*.92,y*.92]),.047,.012,0,0,.032);
+  for(const sign of [-1,1]){
+   curve('base','brass',[[sign*.099,-.28,.072],[sign*.153,-.12,-.026],[sign*.132,.12,-.059],[sign*.124,.277,.068]],.035);
+   curve('base','gunmetal',[[sign*.13,-.25,.097],[sign*.26,-.165,.081],[sign*.28,.067,.079],[sign*.199,.266,.08]],.019);
+   for(const y of [-.125,.147])jewel('base','silver',.033,sign*.127,y,-.046,metal);
+   curve('base','silver',[[sign*.029,.035,.242],[sign*.144,.154,.214],[sign*.225,.237,.170]],.017);
+   curve('base','cyan',[[sign*.071,-.19,.195],[sign*.141,-.11,.217],[sign*.217,-.019,.182]],.010,hot);
   }
-  box('base','cyan',.105,.014,.014,0,.16,-.012,hot);
-  loop('base','steel',.102,.014,0,.026,.188);
-  jewel('base','cyan',.076,0,.026,.187,hot,{sz:.31});
+  tube('base','ink',.040,.192,0,0,0,shell,xrod,.040,10);
+  for(const x of [-.10,.10])tube('base','bronze',.056,.048,x,0,0,metal,xrod,.056,8);
+  tube('base','gunmetal',.125,.043,0,.024,.25,metal,zrod,.111,12);
+  tube('detail-lens','edge',.088,.046,0,.024,.283,metal,zrod,.078,10);
+  jewel('detail-lens','cyan',.060,0,.024,.306,hot,{sz:.50});
   break;
  }
  case 'rook': {
@@ -196,6 +282,9 @@ function createTemplate(T,id){
   if(id==='loomstalker')node.position.set(name==='actuator'?-.169:.169,0,.175);
   root.add(node);groups.set(name,node);
  }
+ for(const name of animatedSections[id]??[]){
+  const node=new T.Group();node.name=name;root.add(node);groups.set(name,node);
+ }
  for(const {section,role,p,n,rgb} of sections.values()){
   const draft=new T.BufferGeometry();
   draft.setAttribute('position',new T.Float32BufferAttribute(p,3));
@@ -227,3 +316,22 @@ export function createArmament(THREE,requestedId,{mirror=false}={}){
  return prop;
 }
 
+
+// Only the visible housing details move. Never animate contact/grip sockets
+// here; the gameplay pose owns those. All values return exactly to neutral.
+export function poseArmamentDetail(prop,phase,phaseProgress,reduced=false){
+ const id=prop?.userData.armamentId;if(!id||!animatedSections[id])return;
+ const t=Number.isFinite(phaseProgress)?Math.max(0,Math.min(1,phaseProgress)):0;
+ const ease=t*t*(3-2*t);
+ const travel=reduced?0:phase==='windup'?.70*ease:
+   phase==='active'?.70+.30*ease:phase==='recovery'?1-ease:0;
+ switch(id){
+ case 'rivet': prop.getObjectByName('detail-ferrule').position.y=.051*travel;break;
+ case 'anvil':
+  prop.getObjectByName('detail-die-left').position.x=.035*travel;
+  prop.getObjectByName('detail-die-right').position.x=travel===0?0:-.035*travel;break;
+ case 'survey': prop.getObjectByName('detail-sleeve').position.y=.081*travel;break;
+ case 'weavers': prop.getObjectByName('detail-pressure-rails').scale.z=1-.21*travel;break;
+ case 'aegis': prop.getObjectByName('detail-lens').position.z=travel===0?0:-.039*travel;break;
+ }
+}

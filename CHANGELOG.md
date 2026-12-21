@@ -1,5 +1,12 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Foundry Armory (0.0.2)
+
+- Rebuilt the five player weapons with modeled depth on all axes, beveled bodies, real gaps and connected visible hardware. Added hand-aligned grips, bilateral support where intended, and small phase-driven mechanical details.
+- Added an in-world record for each weapon with its history, parts, handling and gameplay stats. The paused in-hand viewer can orbit and browse without changing the equipped weapon.
+- Confirmed impacts now have distinct short chips or rings, with restrained smoke on Anvil and Aegis, optional metallic audio, and a reduced-motion alternative. No new damage, weapon moves, or spell mechanics.
+- [Art and QA notes](research/weapon-art-depth-002.md)
+
 ## 2026-12-21 — Isometric Foundry becomes the main build (0.0.2)
 
 - Gameplay now uses the fixed orthographic top-down camera only, with screen-relative movement and masonry cutaway. Model inspection retains its rotatable close-up.

@@ -16,10 +16,12 @@ import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './practice.js';
 import {ART_STYLES,makeArtStyles} from './art-styles.js';
 import {makeModelDensity} from './model-density.js';
-import {createArmament,ARMAMENT_ART} from './combat-art.js';
+import {createArmament,ARMAMENT_ART,poseArmamentDetail} from './combat-art.js';
+import {ARMORY_RECORDS} from './armory-records.js';
 import {makeCombatPose} from './combat-pose.js';
 import {makeCombatMobs} from './combat-mobs.js';
 import {makeCombatFX} from './combat-fx.js';
+import {makeWeaponSound} from './weapon-sound.js';
 import {makeInputBuffer,clearBuffer,bufferTick} from './combat-input.js';
 import {WEAPONS, ENEMY_MOVES, createCombatant, startAttack, advanceCombat, resolveHit, cancelAttack, resetCombatant} from './combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './combat-lab.js';
@@ -102,7 +104,13 @@ for(const [x,z,yaw] of [[-13,14,.16],[-17,7,.58],[-6,18,-.16]]){
 }
 const opponents=makeFoundryMobs(T,world,roster);
 const mobPose=makeCombatMobs(T,world,opponents,createArmament);
-const contactFX=makeCombatFX(T,world);
+const contactFX=makeCombatFX(T,world),weaponSound=makeWeaponSound(window);
+const soundButton=by('weaponSound');
+soundButton.disabled=!weaponSound.supported;
+soundButton.addEventListener('click',async()=>{
+ const enabled=await weaponSound.setEnabled(!weaponSound.enabled);
+ soundButton.textContent=enabled?'Impact sound on':'Impact sound off';soundButton.setAttribute('aria-pressed',String(enabled));
+});
 const combatant=createCombatant('praetor');
 const combatInput=makeInputBuffer();
 const lab={weapon:'rivet',mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0};
@@ -119,17 +127,27 @@ function showEnemyProfile(){
  if(ARMAMENT_ART[id])by('enemyProfile').textContent=ARMAMENT_ART[id].name+' · '+ENEMY_MOVES[id].map(m=>m.name).join(' / ');
 }
 enemyType.addEventListener('change',showEnemyProfile);showEnemyProfile();
+const armoryIds=Object.keys(WEAPONS);
+function updateArmoryRecord(id){
+ const art=ARMORY_RECORDS[id],spec=WEAPONS[id];
+ by('recordArchive').textContent=art.archive;by('recordName').textContent=spec.name;by('recordStory').textContent=art.story;
+ by('recordStats').textContent=art.handling+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach';
+ by('recordParts').replaceChildren(...art.parts.map(([name,description])=>{
+  const row=document.createElement('div'),key=document.createElement('dt'),detail=document.createElement('dd');
+  key.textContent=name;detail.textContent=description;row.append(key,detail);return row;
+ }));
+}
 function setWeapon(id){
  if(!WEAPONS[id])return;
  cancelAttack(combatant);lab.heroFrame=null;attackQueued=false;clearBuffer(combatInput);lab.weapon=id;equip.value=id;
- weaponPose.equip(id);
+ weaponPose.equip(id);updateArmoryRecord(id);
  by('equipNote').textContent=weaponTips[id]+' · '+WEAPONS[id].cost+' reserve';
  attack.setAttribute('aria-label','Attack with '+WEAPONS[id].name);
 }
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch});
 styles=makeArtStyles(T,{arena,armor:armorRoots,scene:world,renderer,sun,rim});
-const weaponPose=makeCombatPose(T,hero.rig,createArmament);
+const weaponPose=makeCombatPose(T,hero.rig,createArmament,poseArmamentDetail);
 let totalDraws=0;
 const styleSelect=by('artStyle');
 for(const style of ART_STYLES){const o=document.createElement('option');o.value=style.id;o.textContent=style.label;styleSelect.append(o);}
@@ -215,7 +233,7 @@ let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=st
 const perspective='iso';
 let viewSnap=true,bob=0,observedP95=Infinity,fxStatsAt=0;
 const rollAxis=new T.Vector3();
-let modelIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
+let modelIndex=-1,armoryIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode=['auto','steady','detail'].includes(preferences.quality)?preferences.quality:'auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
 const activeProfile={scale:touch?.78:.92,tuned:0,frames:[],hitches:0};
 const dtFixed=1/60, tmp=new T.Vector3();
@@ -439,14 +457,16 @@ function stepDuel(oldX,oldZ){
  const hit=resolveHit(lab.heroFrame,state,m.actor,m.target);
  if(hit){
   lab.hits++;const t=m.target,yaw=lab.heroFrame.yaw,d=Math.max(.34,Math.min(.82,m.collider.radius*.57));
-  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon==='aegis'?'aegis':'impact');
+  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe');
+  weaponSound.hit(lab.weapon);
   announceCombat(lab.heroFrame.move.name+' · '+hit.damage+' integrity');
   if(hit.defeated){lab.mobFrame=null;setLock(null);return;}
  }
  const result=resolveHit(lab.mobFrame,m.target,combatant,state,{invulnerable:state.iFrames});
  if(result){
   if(result.dodged)lab.dodges++;const yaw=lab.mobFrame.yaw;
-  contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':'impact');
+  contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':'impact','player');
+  if(!result.dodged)weaponSound.hit('impact');
   announceCombat(result.dodged?'Dodged · Reposition before the next windup':lab.mobFrame.move.name+' · −'+result.damage+' integrity');
   if(result.defeated){cancelAttack(m.actor);lab.mobFrame=null;lab.heroFrame=null;setLock(null);clearInput();}
  }
@@ -513,15 +533,40 @@ function chooseModel(n){
  by('modelJob').textContent=modelIndex===0?'Articulated hydraulic frame with split armor and rear cooling.':opponents.targets[modelIndex-1].job;
  viewSnap=true;
 }
+function chooseArmory(index){
+ armoryIndex=(index+armoryIds.length)%armoryIds.length;
+ const id=armoryIds[armoryIndex],spec=WEAPONS[id];
+ weaponPose.equip(id);by('modelName').textContent=spec.name;
+ by('modelJob').textContent=ARMORY_RECORDS[id].handling;
+}
 function toggleModels(){
- if(modelIndex>=0){modelIndex=-1;viewSnap=true;by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;}
- else if(state.rollTime===null){chooseModel(0);by('game').classList.add('inspecting');by('modelControls').hidden=false;by('modelExit').hidden=false;}
+ if(modelIndex>=0){
+  const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;
+  if(wasArmory)weaponPose.equip(lab.weapon);
+  by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;
+  if(wasArmory&&!by('report').open){by('report').showModal();by('inspectWeapon').focus?.();}
+ }else if(state.rollTime===null){
+  chooseModel(0);by('game').classList.add('inspecting');by('modelControls').hidden=false;by('modelExit').hidden=false;
+ }
  clearInput();presentedIso=null;bob=0;
 }
-by('models').addEventListener('click',()=>{by('report').close();if(modelIndex<0)toggleModels();});
+function inspectionLabels(isArmory){
+ by('modelHint').textContent=isArmory?'Drag to orbit · arrows preview other weapons':'Drag to inspect the armor';
+ by('modelExit').textContent=isArmory?'EXIT ARMORY':'EXIT MODEL';
+ by('modelExit').setAttribute('aria-label',isArmory?'Exit weapon inspector':'Exit model viewer');
+ by('modelPrev').setAttribute('aria-label',isArmory?'Previous weapon':'Previous model');
+ by('modelNext').setAttribute('aria-label',isArmory?'Next weapon':'Next model');
+}
+by('models').addEventListener('click',()=>{by('report').close();if(modelIndex<0){inspectionLabels(false);toggleModels();}});
+by('inspectWeapon').addEventListener('click',()=>{
+ if(modelIndex>=0||state.rollTime!==null)return;
+ by('report').close();toggleModels();inspectionLabels(true);chooseArmory(armoryIds.indexOf(lab.weapon));
+});
 by('modelExit').addEventListener('click',()=>{if(modelIndex>=0)toggleModels();});
-by('modelPrev').addEventListener('click',()=>chooseModel(modelIndex-1));
-by('modelNext').addEventListener('click',()=>chooseModel(modelIndex+1));
+for(const [id,delta] of [['modelPrev',-1],['modelNext',1]])by(id).addEventListener('click',()=>{
+ if(armoryIndex>=0)chooseArmory(armoryIndex+delta);
+ else if(modelIndex>=0)chooseModel(modelIndex+delta);
+});
 for(const k of ['bob','blur']){
  const opt=by(k+'Opt'), sync=()=>{opt.textContent=(k==='bob'?'Bob ':'Blur ')+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));};
  sync();opt.addEventListener('click',()=>{toggles[k]=!toggles[k];remember(k,toggles[k]);sync();});
@@ -588,7 +633,7 @@ function render(now){
   hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true});
   if(!r&&!staged){applyIdleArt(hero.rig,idlePose);solveFeet?.(gait.data,actualHeading);}
  }
- weaponPose.draw({frame:lab.heroFrame,first:false,rolling:!!r,visible:inLab,time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0});
+ weaponPose.draw({frame:lab.heroFrame,first:false,rolling:!!r,visible:inLab||armoryIndex>=0,time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0});
  contact.position.x=state.x;contact.position.z=state.z;
  const follow=viewSnap?1:1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
  const isometric=modelIndex<0,eye=isometric?isoCamera:camera;
@@ -607,8 +652,8 @@ function render(now){
   presentedIso=iso;
  }else{
   cutaway(null);presentedIso=null;
-  const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z,center=t?Math.max(.72,t.height*.77):1.14;
-  const range=t?.id==='lanternray'?6.4:innerWidth/innerHeight<.89?3.95:3.37,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
+  const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z,center=t?Math.max(.72,t.height*.77):armoryIndex>=0?1.53:1.14;
+  const range=armoryIndex>=0?(innerWidth/innerHeight<.89?3.50:3.25):t?.id==='lanternray'?6.4:innerWidth/innerHeight<.89?3.95:3.37,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
   tmp.set(x+Math.sin(ang)*range,center+.28+modelPitch*range,z+Math.cos(ang)*range);
   if(viewSnap)eye.position.copy(tmp);else eye.position.lerp(tmp,1-Math.exp(-dt*13));
   aim.set(x,center,z);eye.lookAt(aim);

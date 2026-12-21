@@ -6,7 +6,7 @@ Original robot action prototype in the established Roman-industrial Foundry, now
 
 ## Play and verify
 - iPhone: open [Isometric Foundry](https://iron-arena-isometric.freshbunch13.chatgpt.site) in Safari. The hosted build is owner-only. Portrait and landscape are supported. No installation or TestFlight is required.
-- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Aegis is a shield bash, not a guard mechanic.
+- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand** lets you orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
 - **Debug → Enemy machine → Spawn machine** starts one fresh duel. Pick **Clear floor** to remove it, or use **Practice** to return to Circuit, Dodge timing, or noncombat Free floor. Spawn stages at the dock if no safe space is visible ahead.
 - Touch: use the left thumb to move in screen directions and tap Attack or Roll on the right. Tap an enemy to select it; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock**. Selecting never attacks. **Next** remains available in multi-target Practice.
 - Desktop: WASD/arrows, click a machine (or F) to lock, Q/E to cycle when locked, J to attack, Space to roll, and R to reset. **Debug → Inspect models** still has a rotatable close-up.
@@ -19,6 +19,8 @@ The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
+[Foundry Armory art and QA](research/weapon-art-depth-002.md) documents the five rebuilt props, their physical-looking hand poses and local feedback.
+
 [Isometric research and test matrix](research/isometric-research-002.md) collects the working camera, weapon and Protocol findings, including what is not in the current game.
 
 [Foundry field manual: enemy and boss movesets, weapon families, and abilities](research/foundry-combat-design.md) records the 20-minute specialist study, simulation findings, and a first noncombat cue experiment. This research is historical; 0.0.2 now implements a scoped Combat Lab, not the full set of proposals.
