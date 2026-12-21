@@ -42,16 +42,17 @@ for(const [width,height] of [[320,568],[390,844],[568,320],[844,390]])
  }
 console.log(`PASS: ${probes} Three.js/dynamic-yaw projection probes, centered and combined framing, screen-aligned movement, tap target and legacy projection.`);
 
-// Hold-drag axes stay independent: vertical input changes tilt, not yaw or zoom.
-const flat=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,0,500,390);
-const steep=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,0,-500,390);
-const side=isoOrbitGesture(ISO_YAW,ISO_ELEVATION,80,0,390);
-assert.equal(flat.elevation,ISO_ELEVATION_MIN);
-assert.equal(steep.elevation,ISO_ELEVATION_MAX);
-close(flat.yaw,ISO_YAW);close(steep.yaw,ISO_YAW);
-assert.equal(side.elevation,ISO_ELEVATION);assert.notEqual(side.yaw,ISO_YAW);
+// Hold-drag axes stay independent; upward is closer.
+const far=isoOrbitGesture(ISO_YAW,100,0,500,390);
+const near=isoOrbitGesture(ISO_YAW,100,0,-500,390);
+const side=isoOrbitGesture(ISO_YAW,115,80,0,390);
+const diagonal=isoOrbitGesture(ISO_YAW,115,80,-40,390);
+assert.equal(far.zoom,80);assert.equal(near.zoom,145);
+close(far.yaw,ISO_YAW);close(near.yaw,ISO_YAW);
+assert.equal(side.zoom,115);assert.notEqual(side.yaw,ISO_YAW);
+assert.equal(diagonal.yaw,side.yaw);assert.equal(diagonal.zoom,133);
 let tiltProbes=0;
-for(const aspect of [.23,320/568,2.2])for(const elevation of [flat.elevation,ISO_ELEVATION,steep.elevation])
+for(const aspect of [.23,320/568,2.2])for(const elevation of [ISO_ELEVATION_MIN,ISO_ELEVATION,ISO_ELEVATION_MAX])
  for(const yaw of [0,ISO_YAW,3])for(const zoom of [80,100,145])for(const holdCenter of [false,true]){
   const target={x:hero.x+7,z:hero.z-5,height:2.4,radius:.8};
   const frame=isoFrame({...hero,aspect,elevation,yaw,zoom,holdCenter,target});

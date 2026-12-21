@@ -30,8 +30,8 @@
  <div class="motionCompareButtons"><button type="button" id="motionCompareOriginal" aria-pressed="true">Current</button><button type="button" id="motionCompareCandidate" aria-pressed="false" disabled>Candidate</button><button type="button" id="motionCompareReplay">Replay</button><button type="button" id="motionComparePause">Play</button></div>
 </section>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
-<button id="orbit" aria-label="Rotate and tilt camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
-<span id="orbitHelp" class="sr-only">Hold and drag left or right to rotate. Drag up for a more overhead view or down for a lower view. Use arrow keys while focused.</span>
+<button id="orbit" aria-label="Rotate and zoom camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
+<span id="orbitHelp" class="sr-only">Hold and drag left or right to rotate. Drag up to zoom in or down to zoom out. Use arrow keys while focused.</span>
 <button id="cast" aria-describedby="castNote" hidden><span>CAST</span><small id="castCount">2/2</small></button>
 <span id="castNote" class="sr-only"></span><button id="attack" aria-label="Attack with Rivet Edge"><b aria-hidden="true">⟐</b><span id="attackName">Sweep</span></button>
 <div id="attackChoices" role="group" aria-label="Alternate weapon moves" hidden><button id="attackAlt1" type="button"><span id="attackAltName1">Cleave</span></button><button id="attackAlt2" type="button"><span id="attackAltName2">Rising</span></button></div>
@@ -123,7 +123,7 @@
 <p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
 </section>
 <div class="debugActions debugFull"><button type="button" id="editTouchLayout" aria-haspopup="dialog">Edit touch layout</button></div>
-<details id="controlGuide"><summary>Controls</summary><p class="note">Touch: move with the left stick, tap a machine to lock on, hold Camera and drag to orbit. Keyboard: WASD to move, Space to roll, F to lock, Q/E to switch, J/K/L to attack, R to reset.</p></details>
+<details id="controlGuide"><summary>Controls</summary><p class="note">Touch: move with the left stick, tap a machine to lock on, hold Camera and drag sideways to rotate or vertically to zoom. Keyboard: WASD to move, Space to roll, F to lock, Q/E to switch, J/K/L to attack, R to reset.</p></details>
 <details id="diagnostics"><summary>Self-audit &amp; performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
 <section class="debugSection" aria-labelledby="sessionTitle">
 <h3 id="sessionTitle">Session</h3>

@@ -135,5 +135,5 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - Rebalanced standing, walking, running, strafing and stops around planted support. Dodge and strike timing are unchanged.
 - Added distinct lower weapon ready holds with grip-constrained, gait-synced carry motion and a blend that leaves the active contact poses untouched.
 - In a follow-up, moved the ink onto the actual inside edge of the visible model and unified Ink & Brass across the scene, sky, weather, weapons and impact effects.
-- Fixed Camera-button vertical drag: it now tilts independently of horizontal orbit and the Debug zoom slider.
+- Fixed Camera-button vertical drag: up zooms in, down zooms out, and horizontal drag rotates without changing the isometric tilt. The gesture shares the saved zoom and limits of the Debug zoom slider.
 - Zero player health now respawns Praetor at the main dock with a clear arena, full health and reserve, and no queued Endless spawn.

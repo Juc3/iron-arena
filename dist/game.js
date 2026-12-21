@@ -19,7 +19,7 @@ import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
 import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './screen-weather.js';
 import {viewFov} from './view-mode.js';
-import {ISO_YAW,ISO_ELEVATION,ISO_NEAR,clampIsoElevation,isoOrbitGesture,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
+import {ISO_YAW,ISO_ELEVATION,ISO_NEAR,isoOrbitGesture,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './foot-gait.js';
 import {motionCues,isoRollAccent} from './motion-lens.js';
@@ -438,7 +438,7 @@ function setCameraZoom(value){
 setCameraZoom(cameraZoom);
 cameraZoomInput.addEventListener('input',()=>setCameraZoom(cameraZoomInput.value));
 cameraZoomInput.addEventListener('change',()=>remember('cameraZoom',cameraZoom));
-const isoView=()=>isoFrame({x:orbitMoved?state.x:viewX,z:orbitMoved?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,elevation:cameraElevation,holdCenter:cameraManual,zoom:cameraZoom});
+const isoView=()=>isoFrame({x:orbitTurning?state.x:viewX,z:orbitTurning?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,elevation:cameraElevation,holdCenter:cameraManual,zoom:cameraZoom});
 
 function toggleLock(){if(isPaused()||state.rollTime!==null||combatMode()&&!combatant.hp)return;if(locked){setLock(null,'manual');return;}const targets=fieldTargets();
  const choice=isoLock(targets,state,isoView(),{soleFallback:combatMode()});
@@ -455,7 +455,8 @@ const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),rese
 const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||by('touchLayoutEditor').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll'),orbitButton=by('orbit');
-let cameraYaw=ISO_YAW,cameraElevation=ISO_ELEVATION,orbitID=null,orbitStartX=0,orbitStartY=0,orbitBaseYaw=ISO_YAW,orbitBaseElevation=ISO_ELEVATION,orbitMoved=false,cameraManual=false;
+const cameraElevation=ISO_ELEVATION;
+let cameraYaw=ISO_YAW,orbitID=null,orbitStartX=0,orbitStartY=0,orbitBaseYaw=ISO_YAW,orbitBaseZoom=100,orbitTurning=false,orbitZooming=false,cameraManual=false;
 let state=spawnPractice(), stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let attackQueued=false,attackID=null,attackOwner=null,attackSlot=0;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
@@ -510,14 +511,15 @@ function clearStick(){
 function clearLook(release=true){const id=lookID;lookID=null;lookStarted=false;lookLock=null;tapHit=null;floatingTap=false;if(release)releaseCapture(canvas,id);}
 function clearRoll(){const id=rollID;rollID=null;rollButton.classList.remove('held');releaseCapture(rollButton,id);}
 function clearOrbit(){
- const id=orbitID;orbitID=null;orbitMoved=false;orbitButton.classList.remove('held');releaseCapture(orbitButton,id);
+ const id=orbitID;if(id!==null&&cameraZoom!==orbitBaseZoom)remember('cameraZoom',cameraZoom);
+ orbitID=null;orbitTurning=false;orbitZooming=false;orbitButton.classList.remove('held');releaseCapture(orbitButton,id);
 }
-function turnCamera(yaw,elevation){
- cameraYaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));cameraElevation=clampIsoElevation(elevation);cameraManual=true;clearLook();
+function turnCamera(yaw){
+ cameraYaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));cameraManual=true;clearLook();
 }
 orbitButton.addEventListener('pointerdown',e=>{
  if(e.button>0||orbitID!==null||isPaused())return;
- orbitID=e.pointerId;orbitStartX=e.clientX;orbitStartY=e.clientY;orbitBaseYaw=cameraYaw;orbitBaseElevation=cameraElevation;orbitMoved=false;
+ orbitID=e.pointerId;orbitStartX=e.clientX;orbitStartY=e.clientY;orbitBaseYaw=cameraYaw;orbitBaseZoom=cameraZoom;
  orbitButton.classList.add('held');
  try{orbitButton.setPointerCapture(e.pointerId);}catch{clearOrbit();return;}
  e.preventDefault();
@@ -525,18 +527,17 @@ orbitButton.addEventListener('pointerdown',e=>{
 orbitButton.addEventListener('pointermove',e=>{
  if(e.pointerId!==orbitID||isPaused())return;
  const dx=e.clientX-orbitStartX,dy=e.clientY-orbitStartY;
- if(!orbitMoved&&Math.hypot(dx,dy)<=6)return;
- orbitMoved=true;
- const next=isoOrbitGesture(orbitBaseYaw,orbitBaseElevation,dx,dy,innerWidth);
- turnCamera(next.yaw,next.elevation);
+ const next=isoOrbitGesture(orbitBaseYaw,orbitBaseZoom,dx,dy,innerWidth);
+ if(orbitTurning||Math.abs(dx)>6){orbitTurning=true;turnCamera(next.yaw);}
+ if(orbitZooming||Math.abs(dy)>6){orbitZooming=true;if(next.zoom!==cameraZoom)setCameraZoom(next.zoom); }
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture'])orbitButton.addEventListener(type,e=>{if(e.pointerId===orbitID)clearOrbit();});
 orbitButton.addEventListener('keydown',e=>{
  if(isPaused()||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return;
  e.preventDefault();e.stopPropagation();
  const yawStep=e.code==='ArrowLeft'?.22:e.code==='ArrowRight'?-.22:0;
- const tiltStep=e.code==='ArrowUp'?Math.PI/36:e.code==='ArrowDown'?-Math.PI/36:0;
- turnCamera(cameraYaw+yawStep,cameraElevation+tiltStep);
+ if(yawStep)turnCamera(cameraYaw+yawStep);
+ else{setCameraZoom(cameraZoom+(e.code==='ArrowUp'?5:-5));remember('cameraZoom',cameraZoom);}
 });
 stick.addEventListener('pointerdown',e=>startStick(e,stick));
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickID)dragStick(e);});
@@ -555,7 +556,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])rollButton.
  clearRoll();
 });
 function pickTap(e){
- if(!presentedIso||isPaused()||orbitMoved||state.rollTime!==null||(combatMode()&&!combatant.hp))return null;
+ if(!presentedIso||isPaused()||(orbitTurning||orbitZooming)||state.rollTime!==null||(combatMode()&&!combatant.hp))return null;
  return isoTap(fieldTargets(),state,presentedIso,canvas.getBoundingClientRect(),e.clientX,e.clientY);
 }
 canvas.addEventListener('pointerdown',e=>{

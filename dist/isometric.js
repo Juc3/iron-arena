@@ -4,9 +4,9 @@ export const ISO_ELEVATION = Math.atan(Math.SQRT1_2);
 export const ISO_ELEVATION_MIN = 29 * Math.PI / 180;
 export const ISO_ELEVATION_MAX = 60 * Math.PI / 180;
 export const clampIsoElevation=value=>Number.isFinite(value)?Math.max(ISO_ELEVATION_MIN,Math.min(ISO_ELEVATION_MAX,value)):ISO_ELEVATION;
-export function isoOrbitGesture(yaw,elevation,dx,dy,width){
+export function isoOrbitGesture(yaw,zoom,dx,dy,width){
  const angle=yaw-dx*((2*Math.PI)/Math.max(370,width*.92));
- return {yaw:Math.atan2(Math.sin(angle),Math.cos(angle)),elevation:clampIsoElevation(elevation-dy*(Math.PI/550))};
+ return {yaw:Math.atan2(Math.sin(angle),Math.cos(angle)),zoom:normalizeIsoZoom(zoom-dy*.45)};
 }
 export const ISO_DISTANCE = 18;
 export const ISO_NEAR = 4;
