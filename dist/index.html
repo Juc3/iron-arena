@@ -10,7 +10,7 @@
 <div id="metrics"><span><i></i><span id="activityLabel">COMBAT LAB</span></span><span id="status">AT REST</span></div>
 <div id="tools"><button id="modelExit" aria-label="Exit model viewer" hidden>EXIT MODEL</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock onto a training target" aria-pressed="false">LOCK</button><button id="audit" aria-label="Open debug menu" aria-haspopup="dialog">DEBUG</button></div>
 </header>
-<div id="fieldTools"><button id="retryRail" hidden>RETRY DRILL</button><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
+<div id="fieldTools"><button id="retryEndless" hidden>RETRY ENDLESS</button><button id="retryRail" hidden>RETRY DRILL</button><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
 <div id="objective"><span id="drillIndex">COMBAT LAB</span><span id="goal">Spawn a machine from Debug, or try your weapon on the empty floor.</span><span id="drillState"></span></div>
 <aside id="combatHud" aria-label="Combat status">
 <div id="combatVitals">
@@ -29,8 +29,6 @@
  <input type="range" id="motionCompareFrame" min="0" max="1000" step="1" value="0">
  <div class="motionCompareButtons"><button type="button" id="motionCompareOriginal" aria-pressed="true">Current</button><button type="button" id="motionCompareCandidate" aria-pressed="false" disabled>Candidate</button><button type="button" id="motionCompareReplay">Replay</button><button type="button" id="motionComparePause">Play</button></div>
 </section>
-<div id="help">WASD <span>Move</span> &nbsp; Click machine <span>Lock on</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; J/K/L <span>Moves</span> &nbsp; R <span>Reset</span></div>
-<div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · TAP MACHINE TO LOCK</div>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
 <button id="orbit" aria-label="Rotate camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
 <span id="orbitHelp" class="sr-only">Hold and drag horizontally to rotate. Use left or right arrow keys while focused.</span>
@@ -43,13 +41,14 @@
 <div class="report-head"><div><small>THE FOUNDRY</small><h2 id="practiceTitle">Practice station</h2></div><button id="practiceClose" aria-label="Close practice station">×</button></div>
 <div class="practiceMenu">
 <button id="mode-combat"><strong>Combat lab</strong><small>Switch to a clear floor for weapons and single-machine encounters.</small></button>
+<button id="mode-endless"><strong>Endless</strong><small>Fight one random machine at a time without healing between rounds.</small></button>
 <button id="mode-rail"><strong>Rail &amp; Pike</strong><small>Step off Guide Rail and answer with Survey Pike.</small></button>
 <button id="mode-annex"><strong>Calibration Annex</strong><small>Cast a harmless field and practice moving through it.</small></button>
 <button id="mode-circuit"><strong>Circuit</strong><small>Follow the marks, hold three locks, and finish one locked roll.</small></button>
 <button id="mode-timing"><strong>Dodge timing</strong><small>Three safe cues. Roll when the panel says ROLL NOW.</small></button>
 <button id="mode-free"><strong>Free floor</strong><small>Explore the ring without an objective.</small></button>
 </div>
-<p class="note">Tap a machine to lock on. Tap another to switch targets. Restarting preserves your sky and graphics options.</p>
+
 <button id="dock">Return to dock</button>
 </dialog>
 <dialog id="report" aria-labelledby="debugTitle">
@@ -118,6 +117,7 @@
 <label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
 <p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
 </section>
+<details id="controlGuide"><summary>Controls</summary><p class="note">Touch: move with the left stick, tap a machine to lock on, hold Camera and drag to orbit. Keyboard: WASD to move, Space to roll, F to lock, Q/E to switch, J/K/L to attack, R to reset.</p></details>
 <details id="diagnostics"><summary>Self-audit &amp; performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
 <section class="debugSection" aria-labelledby="sessionTitle">
 <h3 id="sessionTitle">Session</h3>
