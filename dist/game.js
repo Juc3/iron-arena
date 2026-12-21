@@ -1068,7 +1068,7 @@ function render(now){
  if(actor.visible){
   const staged=modelIndex>=0,move=staged||r?0:(solveFeet?gait.data.move:state.move);
   hero.rig.hips.position.x=hero.rig.hips.position.z=0;
-  hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true});
+  hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true,strideBalance:!motionFrame});
   if(r)applyForgeDodgeRig(hero.rig,r);
   if(!r&&(!staged||inArmory&&motionFrame)){
    if(!staged)applyIdleArt(hero.rig,idlePose);
@@ -1098,7 +1098,7 @@ function render(now){
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
   rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing?0:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,authoredMotion:!comparing,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,authoredMotion:!comparing,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
  contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
