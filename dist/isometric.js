@@ -10,7 +10,8 @@ export function isoAxes(sx,sz,yaw=ISO_YAW){
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  return {x:sx*-cy+sz*sy,z:sx*sy+sz*cy};
 }
-export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false}){
+export const normalizeIsoZoom=value=>Number.isFinite(Number(value))&&value!==null&&value!==""?Math.max(80,Math.min(145,Math.round(Number(value)))):100;
+export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false,zoom=100}){
  const a=Math.max(.23,aspect), height=1.0;
  const sy=yaw===ISO_YAW?s:Math.sin(yaw),cy=yaw===ISO_YAW?c:Math.cos(yaw);
  const dx=(target?.x??x)-x,dz=(target?.z??z)-z;
@@ -22,7 +23,9 @@ export function isoFrame({x,z,aspect,target,yaw=ISO_YAW,holdCenter=false}){
  // Use world-space height for wide displays and a minimum width for phones.
  // When orbiting on the player instead of the pair midpoint, fit the full offset.
  const fit=holdCenter?1:.64;
- const halfHeight=Math.max(6.8,4.8/a,(right*fit+2)/a,up*fit+2.65);
+ const base=Math.max(6.8,4.8/a);
+ const paired=pair?Math.max((right*fit+2)/a,up*fit+2.65):0;
+ const halfHeight=Math.max(base/(normalizeIsoZoom(zoom)/100),paired);
  // A portrait locked view can grow taller than the old fixed near plane
  // allowed. Retreat along the orthographic axis (no change to screen x/y)
  // so the foreground and distant floor continue past every viewport edge.
