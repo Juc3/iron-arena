@@ -17,7 +17,7 @@ import {makeForgeFootwork} from './dist/forge-footwork.js';
 import {FORGE_MOVES,forgeMoveFor} from './dist/forge-moves.js';
 import {describeDodgeTrace,makeDodgeTrace,traceDodge} from './dist/dodge-trace.js';
 import {makeHeroLinkages} from './dist/hero-linkages.js';
-import {WEAPONS,ENEMY_MOVES,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant} from './dist/combat-core.js';
+import {WEAPONS,ENEMY_MOVES,createCombatant,startAttack,advanceCombat,resolveHit,inAttackFootprint,cancelAttack,resetCombatant} from './dist/combat-core.js';
 import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './dist/combat-lab.js';
 import {makeArena} from './dist/arena.js';
 import {makeComicHero} from './dist/comic-hero.js';
@@ -56,14 +56,20 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0,worldEye=null;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+let inspectEnemyHit=null;
+const auditedResolveHit=(frame,origin,...rest)=>{
+ if(frame?.canHit)inspectEnemyHit?.(frame,origin,...rest);
+ return resolveHit(frame,origin,...rest);
+};
+const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
  const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion});')(...Object.values(globals));
- let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
+ let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
+ const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
  const canvas=els.get('view'),stick=els.get('stick');
  const pointer=(id,x,y,pointerType='touch')=>({pointerId:id,clientX:x,clientY:y,button:0,pointerType,preventDefault(){}});
@@ -228,6 +234,45 @@ try{
    if(attack&&!seen.includes(attack.spec.id))seen.push(attack.spec.id);
   }
   assert.deepEqual(seen,expected,id+' should naturally show both patterns without player movement at the dock');
+ }
+ // Seed exact attacks for representative shapes, leaving real rendering, world
+ // transforms, movement and hit detection wired through the game loop.
+ const frozenCases=[['rook','rook-nod'],['trunnion','trunnion-rail'],['ray','ray-sweep']];
+ for(const [id,spec] of frozenCases)for(const hz of [30,60,120]){
+  els.get('audit').events.click();els.get('enemyType').value=id;els.get('spawnEnemy').events.click();
+  const {lab,world,cameraYaw:initialYaw,state:player}=state(),m=lab.mob;
+  const move=ENEMY_MOVES[id].find(v=>v.id===spec),yaw=m.heading,x=m.target.x,z=m.target.z;
+  assert(startAttack(m.actor,move,yaw));
+  const line=world.getObjectByName('Combat cue: authored footprint');
+  const ix=x+Math.sin(yaw)*(move.minRange+move.range)/2,iz=z+Math.cos(yaw)*(move.minRange+move.range)/2;
+  let hitSamples=0,visibleSamples=0;
+  inspectEnemyHit=(f,origin)=>{
+   if(f.move!==move)return;
+   assert.deepEqual([origin.x,origin.z,f.yaw],[x,z,yaw],spec+' committed hit transform');
+   assert.equal(inAttackFootprint(move,f.yaw,origin,{x:ix,z:iz}),true);
+   assert.equal(inAttackFootprint(move,f.yaw,origin,{x:x+move.range+1,z}),false);
+   if(move.minRange>0)assert.equal(inAttackFootprint(move,f.yaw,origin,{x,z}),false);
+   hitSamples++;
+  };
+  const startX=player.x,startZ=player.z;
+  const orbit=els.get('orbit'),finger=pointer(88,60,560);
+  orbit.events.pointerdown(finger);orbit.events.pointermove(pointer(88,135,560));
+  down('KeyD');
+  for(let i=0;i<3*hz&&m.actor.attack;i++){
+   paint(i===8?160:1000/hz);
+   if(i===Math.round(.18*hz)){up('KeyD');down('KeyW');}
+   if(line.visible){
+    assert.deepEqual([line.position.x,line.position.z,line.rotation.y],[x,z,yaw],spec+' warning stays with committed hit');
+    visibleSamples++;
+   }
+  }
+  up('KeyD');up('KeyW');orbit.events.pointerup(pointer(88,135,560));
+  inspectEnemyHit=null;
+  assert(hitSamples>0&&visibleSamples>0,spec+' exercised warning and live collision samples');
+  assert.notEqual(state().cameraYaw,initialYaw);
+  assert.ok(Math.hypot(player.x-startX,player.z-startZ)>.1,spec+' player moved');
+  assert.equal(line.visible,false,spec+' no footprint left in recovery');
+  orbit.events.pointerdown(pointer(89,135,560));orbit.events.pointermove(pointer(89,60,560));orbit.events.pointerup(pointer(89,60,560));frame();
  }
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();
  assert.equal(state().lab.mob.actor.hp,85);assert.equal(state().combatant.hp,100);
