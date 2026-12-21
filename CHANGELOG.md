@@ -122,3 +122,11 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - Updated directional gait, idle weight transfer, dodge catch and enemy locomotion.
 - Added a private Die Drop comparison that pairs the current rig and Blender pilot under the same camera and timing. No damage or rules change in the comparison.
 - No version bump, arena geometry change, hit-window change or live release promotion. See [audit and reproducibility notes](research/praetor-animation-overhaul-002.md).
+
+## 0.0.2 Endless & Ink (separate test)
+
+- Replaced internal ink lines with a depth-tested exterior character contour and removed visual tutorial cards.
+- Added Endless one-at-a-time fights, defeat replacement and Retry Endless.
+- Corrected weapon working faces, added distinct hit effects for both sides, and articulated ten enemy attack silhouettes around their hardware.
+- Seated coliseum masonry and rubble, improved stone maps and perimeter lighting, and added a vertical, persistent camera zoom slider.
+- Preserved the live arena and release; see [detailed notes](research/endless-and-ink-002.md).
