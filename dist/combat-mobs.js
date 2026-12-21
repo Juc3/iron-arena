@@ -3,6 +3,7 @@
 // part, and never rely on the floor cue alone in first person.
 import {sampleMachineMotion} from './forge-machines.js';
 import {sampleEnemyPose} from './enemy-motion.js';
+import {sampleSignature,sampleSignatureFeet} from './machine-signature.js';
 const PI = Math.PI, STEPS = 128;
 const EDGE_CORNERS=[[0,-1],[0,1],[1,1],[0,-1],[1,1],[1,-1]];
 // CSS-pixel widths: use the renderer's logical viewport, never its back buffer.
@@ -156,13 +157,15 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     if(!prop)return null;
     prop.name='Signature mechanism: '+spec.arm;
     prop.position.fromArray(spec.anchor);prop.scale.multiplyScalar(spec.scale??1);socket.add(prop);
-    const actuators=['actuator','actuator-secondary'].map(name=>prop.getObjectByName(name)).filter(Boolean)
-      .map((n,i)=>({n,p:n.position.clone(),q:n.quaternion.clone(),side:i?1:-1}));
+    const jointNames=['actuator','actuator-secondary',...Array.from({length:6},(_,i)=>'iris-'+i)];
+    const actuators=jointNames.map(name=>prop.getObjectByName(name)).filter(Boolean)
+      .map(n=>({n,p:n.position.clone(),q:n.quaternion.clone()}));
     const isRay=target.id==='lanternray';
     const changing=target.id==='bellrook' ? [socket] : isRay ? [asset,socket] : socket.children.filter(n=>n.isMesh||n.name==='body_mesh');
     const parts=changing.map(n=>({n,q:(n.userData.enemyNeutral?.q??n.quaternion).clone(),p:(n.userData.enemyNeutral?.p??n.position).clone()}));
     const fins=isRay?['fin_L','fin_R'].map(name=>asset.getObjectByName(name)).filter(Boolean).map((n,i)=>({n,q:n.quaternion.clone(),side:i?1:-1})):[];
-    const data={target,prop,spec,parts,actuators,fins};
+    const rig=opponents.rigs?.find(r=>r.t===target);
+    const data={target,prop,spec,parts,actuators,fins,rig};
     caches.set(target,data);
     return data;
   }
@@ -175,7 +178,7 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     if(state)state.prop.visible=true;
   }
   const motion={load:0,drive:0,settle:1,power:0,body:0};
-  const authored={};
+  const authored={},signature=new Float64Array(6),signatureFeet={};
   function draw({target,frame,active=true,visible=true,camera=null,reduced=false,weight=null,bodyId=null,time=0}={}){
     setTarget(active?target:null);
     const s=state;
@@ -188,7 +191,6 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     const sprung=weight&&!reduced;
     if(!move){motion.load=motion.drive=motion.power=motion.body=0;motion.settle=1;}
     else sampleMachineMotion(bodyId,frame,motion);
-    const {load,drive:release,settle}=motion;
     const angles=sampleEnemyPose(target.id,frame,time,authored,reduced);
     const rx=angles.rx+(sprung?weight.forward.value*.64:0),
      ry=angles.ry,rz=angles.rz+(reduced?0:motion.body*.56)+(sprung?weight.side.value*.55:0),
@@ -216,34 +218,14 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     for(const {n,side,q:base} of s.fins){
       n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(0,side*.24*angles.fan,side*angles.fan)));
     }
-    for(const {n,p,side,q:base} of s.actuators){
-      const l=load,r=release*settle,echo=angles.echo;
-      let x=0,y=0,z=0,shiftY=0,shiftZ=0;
-      // Part travel is visual-only: the painted footprint stays fixed at commit.
-      switch(target.id){
-        case 'bellrook':
-          if(move?.pose==='sweep'){y=-.27*l+.33*r;z=.14*l-.18*r;}
-          else{x=-.29*l+.45*r;shiftZ=-.035*l+.055*r;}
-          break;
-        case 'kilnback':
-          if(move?.pose==='slam'){x=.13*l-.21*r;shiftY=.07*l-.07*r;}
-          else{x=-.42*l-.14*r;shiftY=.03*l;shiftZ=.06*r;}
-          break;
-        case 'loomstalker':
-          if(move?.pose==='paired'){y=side*(.37*l-.21*r);shiftZ=.07*r;}
-          else{y=-side*(.10*l+.11*r);shiftZ=-.10*l+.17*r;}
-          break;
-        case 'trunnion':
-          if(move?.pose==='rail')shiftZ=-.18*l+.25*r;
-          else{x=-.17*l+.38*r;shiftZ=.08*r;}
-          break;
-        case 'lanternray':
-          z=move?.pose==='fold'?.33*l-.45*r:-.48*l+.66*r;
-          break;
-      }
-      n.position.copy(p).add(original.set(0,shiftY-.023*echo,shiftZ-.036*echo));
-      x-=.10*echo;y-=side*.045*echo;
-      n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(x,y,z)));
+    for(const {n,p,q:base} of s.actuators){
+      sampleSignature(frame,n.name,signature,reduced);
+      n.rotation.set(0,0,0);n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(signature[0],signature[1],signature[2])));
+      n.position.copy(p).add(original.set(signature[3],signature[4],signature[5]));
+    }
+    if(move&&s.rig?.feet.signature){
+      sampleSignatureFeet(frame,signatureFeet,reduced);
+      s.rig.feet.signature(move.id,signatureFeet,target.group.rotation.y);
     }
 
     if(!move){stencil.visible=halo.visible=false;return;}
