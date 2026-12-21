@@ -20,7 +20,7 @@ import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './screen-weather.js';
 import {viewFov} from './view-mode.js';
 import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
-import {makeGait,buildFootIK} from './foot-gait.js';
+import {makeGait,buildFootIK,applyGroundedArt} from './foot-gait.js';
 import {motionCues,isoRollAccent} from './motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './practice.js';
@@ -179,6 +179,132 @@ const combatant=createCombatant('praetor');
 const heroDrive=createForgeBody(),heroWeight=createChassisWeight(),gripWeight=createForgeSpring();
 const armoryMotion={frame:null,clock:0,variant:0,next:0,wide:false,spring:createForgeSpring()};
 const playSwing=by('playSwing');
+const motionCompareOptions=new URLSearchParams(globalThis.location?.search??'').get('motionLab')==='1';
+let COMPARE_MOVE,COMPARE_ANCHOR,COMPARE_STEP,compareFrame,candidateClipTime,comparisonView,compareTargetPoint,replayComparisonSamples,loadCompareAsset;
+const compareUI={ root:by('motionCompareControls'), frame:by('motionCompareFrame'), time:by('motionCompareTime'),
+ status:by('motionCompareStatus'), original:by('motionCompareOriginal'), candidate:by('motionCompareCandidate'),
+ pause:by('motionComparePause'), replay:by('motionCompareReplay'), entry:by('motionCompareOpen')};
+by('motionCompareEntry').hidden=!motionCompareOptions;
+const motionCompare={open:false,skin:'original',playing:false,time:0,frame:null,asset:null,load:null,marker:null,status:null,feet:null,poseTime:NaN,priorStyle:null,lightTime:0};
+function ensureCompareTarget(){
+ if(motionCompare.marker)return;
+ const anchor=compareTargetPoint(),group=new T.Group();
+ group.name='Die Drop comparison mark · no combat';
+ const ring=new T.Mesh(new T.RingGeometry(.37,.40,40),new T.MeshBasicMaterial({color:0xff9e73,side:T.DoubleSide,depthWrite:false}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.027;
+ const post=new T.Mesh(new T.CylinderGeometry(.067,.105,1.20,12),new T.MeshStandardMaterial({color:0xaa7760,metalness:.32,roughness:.66}));
+ post.position.y=.62;
+ const ball=new T.Mesh(new T.IcosahedronGeometry(.155,1),new T.MeshStandardMaterial({color:0xe9a76a,roughness:.68}));
+ ball.position.y=1.24;group.add(ring,post,ball);
+ group.position.set(anchor.x,0,anchor.z);group.visible=false;world.add(group);motionCompare.marker=group;
+}
+function loadComparisonCandidate(){
+ if(motionCompare.asset||motionCompare.load)return;
+ compareUI.candidate.disabled=true;
+ motionCompare.load=loadCompareAsset().then(({scene,animations})=>{
+  if(animations.length!==1||animations[0].name!=='Praetor_Maul_Overhead'||animations[0].duration<1)throw Error('Missing comparison clip');
+  const bounds=new T.Box3().setFromObject(scene,true),group=new T.Group();
+  scene.position.y=-bounds.min.y;
+  group.add(scene);group.position.set(COMPARE_ANCHOR.x,0,COMPARE_ANCHOR.z);group.rotation.y=COMPARE_ANCHOR.heading;
+  let i=0;scene.traverse(o=>{if(o.isMesh){o.castShadow=i++<17;o.receiveShadow=true;}});
+  const mixer=new T.AnimationMixer(scene),clip=animations[0],action=mixer.clipAction(clip);
+  action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;
+  group.visible=false;world.add(group);motionCompare.asset={group,mixer,clip,action};
+  compareUI.candidate.disabled=false;motionCompare.status=null;paintComparison();
+ }).catch(()=>{
+  motionCompare.status='Candidate unavailable. The current move remains available.';
+  paintComparison();
+ }).finally(()=>{motionCompare.load=null;});
+}
+function paintComparison(){
+ if(!motionCompare.open)return;
+ const c=motionCompare,t=c.time;
+ compareUI.frame.value=Math.round(1000*t/COMPARE_MOVE.duration);
+ const label=t.toFixed(2)+' / '+COMPARE_MOVE.duration.toFixed(2)+' s · '+c.frame.phase;
+ if(compareUI.time.textContent!==label){
+  compareUI.time.textContent=label;compareUI.frame.setAttribute('aria-valuetext',label);
+ }
+ const note=c.status??(c.asset?'Original lighting · fixed target · no damage':'Loading rebuilt chassis…');
+ if(compareUI.status.textContent!==note)compareUI.status.textContent=note;
+ const text=c.playing?'Pause':'Play';
+ if(compareUI.pause.textContent!==text)compareUI.pause.textContent=text;
+}
+function seekComparison(value){
+ const c=motionCompare;c.time=compareFrame(value,c.frame).t;c.poseTime=NaN;
+ // Reset stateful visual spring/footwork and advance through the same fixed
+ // timeline before drawing either variant. Scrub and replay are equivalent.
+ armoryFootwork.reset();armoryMotion.spring.value=armoryMotion.spring.velocity=0;
+ const p=armamentPhysics('anvil'),g=armoryGait.data;
+ replayComparisonSamples(c.time,COMPARE_STEP,(frame,dt)=>{
+  c.feet=armoryFootwork.sample(frame,g,COMPARE_ANCHOR.heading,dt);
+  if(dt>0)stepDampedSpring(armoryMotion.spring,torqueForSwing(frame)*p.inertia,dt,p.springHz,p.maxDeflection);
+ });
+ armoryMotion.frame=c.frame;paintComparison();
+}
+function closeComparison(){
+ if(!motionCompare.open)return;
+ const c=motionCompare;c.open=false;c.playing=false;c.marker.visible=false;
+ if(c.asset)c.asset.group.visible=false;
+ if(c.priorStyle!==null){styles.set(c.priorStyle);comic.set(comicOn);c.priorStyle=null;}
+ compareUI.root.hidden=true;by('game').classList.remove('motion-comparing');
+}
+function selectComparison(skin){
+ const c=motionCompare;
+ if(!c.open||skin==='candidate'&&!c.asset)return;
+ c.skin=skin;c.poseTime=NaN;c.playing=false;
+ compareUI.original.setAttribute('aria-pressed',String(skin==='original'));
+ compareUI.candidate.setAttribute('aria-pressed',String(skin==='candidate'));
+ paintComparison();
+}
+compareUI.entry.addEventListener('click',async()=>{
+ if(!motionCompareOptions||modelIndex>=0||state.rollTime!==null||compareUI.entry.disabled)return;
+ compareUI.entry.disabled=true;
+ try{
+  ({COMPARE_MOVE,COMPARE_ANCHOR,COMPARE_STEP,compareFrame,candidateClipTime,comparisonView,compareTargetPoint,replayComparisonSamples,loadCompareAsset}=await import('./motion-comparison.js'));
+ }catch{
+  compareUI.entry.textContent='Animation comparison unavailable';
+  compareUI.entry.disabled=false;return;
+ }
+ compareUI.entry.disabled=false;
+ if(modelIndex>=0||state.rollTime!==null||!by('report').open)return;
+ by('report').close();toggleModels();inspectionLabels(true);chooseArmory(armoryIds.indexOf('anvil'));
+ const c=motionCompare;c.open=true;c.playing=false;c.frame=compareFrame(0);c.lightTime=elapsed;
+ c.priorStyle=styles.stats().style;styles.set('original');comic.set(false);modelYaw=ISO_YAW;modelPitch=.12;viewSnap=true;
+ armoryGait.reset(COMPARE_ANCHOR);ensureCompareTarget();c.marker.visible=true;
+ by('game').classList.add('motion-comparing');compareUI.root.hidden=false;selectComparison('original');seekComparison(0);
+ by('modelExit').textContent='EXIT A/B';by('modelExit').setAttribute('aria-label','Exit animation comparison');
+ compareUI.replay.focus?.();loadComparisonCandidate();
+});
+compareUI.original.addEventListener('click',()=>selectComparison('original'));
+compareUI.candidate.addEventListener('click',()=>selectComparison('candidate'));
+compareUI.frame.addEventListener('input',()=>{
+ if(!motionCompare.open)return;
+ motionCompare.playing=false;seekComparison(Number(compareUI.frame.value)*COMPARE_MOVE.duration/1000);
+});
+compareUI.replay.addEventListener('click',()=>{
+ if(!motionCompare.open)return;
+ motionCompare.playing=true;seekComparison(0);
+});
+compareUI.pause.addEventListener('click',()=>{
+ if(!motionCompare.open)return;
+ motionCompare.playing=!motionCompare.playing;
+ if(motionCompare.playing&&motionCompare.time>=COMPARE_MOVE.duration)seekComparison(0);
+ paintComparison();
+});
+function advanceComparison(dt){
+ const c=motionCompare;if(!c.playing)return;
+ const next=Math.min(COMPARE_MOVE.duration,c.time+dt);
+ if(next>=COMPARE_MOVE.duration)c.playing=false;
+ // At most 76 tiny arithmetic samples; no scene traversal inside this loop.
+ seekComparison(next);
+}
+function presentComparisonCandidate(){
+ const c=motionCompare,a=c.asset;if(!a)return;
+ a.group.visible=c.open&&c.skin==='candidate';
+ if(!a.group.visible||c.poseTime===c.time)return;
+ a.action.reset().play();a.mixer.setTime(candidateClipTime(c.time,a.clip.duration));c.poseTime=c.time;
+}
+
 const annex=createAnnexCast(),annexMarker=makeAnnexMarker(T,world),castButton=by('cast'),castNote=by('castNote'),castCount=by('castCount');
 const combatInput=makeInputBuffer();
 let railPriorWeapon=null;
@@ -467,7 +593,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 });
 const attackKeys=Object.freeze({KeyJ:0,KeyK:1,KeyL:2});
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF','KeyJ','KeyK','KeyL','KeyC']);
-addEventListener('keydown',e=>{if(!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
+addEventListener('keydown',e=>{if(motionCompare.open){if(e.code==='Escape'){e.preventDefault();toggleModels();}return;}if(!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
  e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)queueRoll();if(!e.repeat){const slot=attackKeys[e.code];if(slot!==undefined)requestAttack(slot);}if(e.code==='KeyC'&&!e.repeat&&practice.mode==='annex')castAction();if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearAttackInput(){
@@ -782,10 +908,10 @@ function chooseArmory(index){
 }
 function toggleModels(){
  if(modelIndex>=0){
-  const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;resetArmoryMotion();
+  const wasComparison=motionCompare.open;closeComparison();const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;resetArmoryMotion();
   if(wasArmory)weaponPose.equip(lab.weapon);
   by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;
-  if(wasArmory&&!by('report').open){by('report').showModal();by('inspectWeapon').focus?.();}
+  if(wasArmory&&!by('report').open){by('report').showModal();(wasComparison?compareUI.entry:by('inspectWeapon')).focus?.();}
  }else if(state.rollTime===null){
   chooseModel(0);by('game').classList.add('inspecting');by('modelControls').hidden=false;by('modelExit').hidden=false;
  }
@@ -867,7 +993,9 @@ function render(now){
  const selected=modelIndex>0?opponents.targets[modelIndex-1]:null;
  for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  if(!isPaused()){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
- if(armoryIndex>=0&&!by('report').open)advanceArmoryMotion(dt);
+ const comparing=motionCompare.open;
+ if(comparing&&!by('report').open)advanceComparison(dt);
+ else if(armoryIndex>=0&&!by('report').open)advanceArmoryMotion(dt);
  if(inLab){
   const m=lab.mob;
   const y=m?.id==='ray'?.11*Math.sin(m.age*2.1):0;
@@ -876,9 +1004,9 @@ function render(now){
  if(elapsed>=shadowAt){shadowAt=elapsed+.55;const t=modelIndex>0?opponents.targets[modelIndex-1]:state;opponents.shadowBudget(t.x,t.z,mode);
  const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=j<max;}
  const r=state.rollTime===null?null:rollPose(state.rollTime,state.rollSpec);
- actor.position.set(state.x,(r?.lift??0)+forgeDodgeLift(r),state.z);
- actor.visible=modelIndex<0||modelIndex===0;
- const actualHeading=lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading);
+ actor.position.set(comparing?COMPARE_ANCHOR.x:state.x,(r?.lift??0)+forgeDodgeLift(r),comparing?COMPARE_ANCHOR.z:state.z);
+ actor.visible=(modelIndex<0||modelIndex===0)&&(!comparing||motionCompare.skin==='original');
+ const actualHeading=comparing?COMPARE_ANCHOR.heading:lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading);
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
@@ -892,14 +1020,15 @@ function render(now){
   if(r)applyForgeDodgeRig(hero.rig,r);
   if(!r&&(!staged||inArmory&&motionFrame)){
    if(!staged)applyIdleArt(hero.rig,idlePose);
+   const gaitCrouch=!staged&&!motionFrame&&solveFeet&&!reduce.matches?applyGroundedArt(hero.rig,gait.data,idlePose):0;
    const authoredHipY=hero.rig.hips.position.y;
-   const brace=solveFeet&&sampleForgeStance(motionFrame,stance);
+   const brace=solveFeet&&sampleForgeStance(motionFrame,stance,!comparing&&!reduce.matches);
    if(brace){
     hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
    }
    const grounded=staged?armoryGait.data:gait.data;
-   const leadFoot=(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
-   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch)??0;
+   const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
+   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch)??0;
    if(brace){
     const p=motionFrame.phaseProgress,u=p*p*(3-2*p);
     const envelope=motionFrame.phase==='windup'?u:motionFrame.phase==='active'?1:1-u;
@@ -916,16 +1045,23 @@ function render(now){
   }
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
-  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing?0:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
+  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,authoredMotion:!comparing,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+ presentComparisonCandidate();
  linkages.update({visible:actor.visible});
- contact.position.x=state.x;contact.position.z=state.z;
+ contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
  const follow=viewSnap?1:1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
- const isometric=modelIndex<0,eye=isometric?isoCamera:camera;
+ const isometric=modelIndex<0,eye=isometric||comparing?isoCamera:camera;
  const hardCut=viewSnap||isPaused()||document.hidden;
  const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw:ISO_YAW,previousYaw:ISO_YAW,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:false,healthy:false,hardCut});
  bob=hardCut||reduce.matches||!toggles.bob?0:bob+(cue.bob-bob)*(1-Math.exp(-dt*18));
- if(isometric){
+ if(comparing){
+  const iso=comparisonView(camera.aspect,modelYaw,modelPitch);
+  cutaway(null);presentedIso=null;
+  eye.position.fromArray(iso.camera);aim.fromArray(iso.aim);eye.lookAt(aim);
+  Object.assign(eye,{left:-iso.halfWidth,right:iso.halfWidth,top:iso.halfHeight,bottom:-iso.halfHeight,far:122});
+  eye.updateProjectionMatrix();
+ }else if(isometric){
   const iso=isoView();cutaway(iso,state,isoTarget());
   iso.camera[1]+=bob;iso.aim[1]+=bob;
   eye.position.fromArray(iso.camera);aim.fromArray(iso.aim);eye.lookAt(aim);
@@ -987,7 +1123,8 @@ function render(now){
  const reserve=String(Math.round(state.stamina)),bar='scaleX('+(Number(reserve)/100)+')';
  if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);}
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
- arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
+ const visualTime=comparing?motionCompare.lightTime:elapsed;
+ arena.update?.(visualTime);mistMaterial.uniforms.time.value=visualTime;
  // Hide the previous daytime shafts at night and keep the armory unobscured.
  haze.visible=mode!=='steady'&&galleryLevel<.65&&modelIndex<0;
  styles.setSubjectRim(midnightSubject&&modelIndex<0);
@@ -999,9 +1136,9 @@ function render(now){
   const uploaded=armor.applyPending(1)||Number(arena.applyBakedFloor?.()??false);
   if(uploaded)surfaceUploadAt=elapsed+.075;
  }
- sky.update(elapsed,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
+ sky.update(visualTime,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
- silhouette.update(comicOn&&hero.group.visible,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
+ silhouette.update(comicOn&&hero.group.visible&&!comparing,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
  renderer.render(world,eye);
  if(r)traceDodge(firstDodge,'submitted',performance.now());
  const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});
