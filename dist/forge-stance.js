@@ -1,3 +1,5 @@
+import {samplePraetorMotion} from './praetor-motion.js';
+const authoredCenter=new Float32Array(7);
 // Planted center-of-mass silhouettes for the fictional rig. All offsets live
 // inside the rendered chassis; movement, damage origin and camera stay put.
 const pose=(x=0,crouch=0,z=0)=>Object.freeze([x,crouch,z]);
@@ -20,7 +22,7 @@ const zero=pose(), profiles=Object.freeze({
  'aegis-drop':map(pose(-.014,.012,-.014),pose(-.021,.105,.043),pose(-.018,.092,.030)),
 });
 const clip=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
-export function sampleForgeStance(frame,out){
+export function sampleForgeStance(frame,out,authoredMotion=true){
  const id=frame?.move?.action,spec=Object.hasOwn(profiles,id)?profiles[id]:null;
  if(!spec){out.x=out.crouch=out.z=0;return false;}
  const p=clip(frame.phaseProgress);
@@ -35,5 +37,11 @@ export function sampleForgeStance(frame,out){
  }else if(frame.phase==='recovery'){a=spec[2];n=p;}
  n=clip(n);const t=n*n*(3-2*n);
  out.x=a[0]+(b[0]-a[0])*t;out.crouch=a[1]+(b[1]-a[1])*t;out.z=a[2]+(b[2]-a[2])*t;
+ if(authoredMotion&&samplePraetorMotion(frame,authoredCenter)){
+  // Adjust the weight center inside the existing planted IK, never the
+  // fighter position, collision capsule or attack origin.
+  out.x+=authoredCenter[5]*.42;out.z+=authoredCenter[6]*.34;
+  out.crouch=Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078);
+ }
  return true;
 }
