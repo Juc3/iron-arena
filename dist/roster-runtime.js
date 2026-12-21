@@ -103,13 +103,14 @@ function makeFootSolver(T,subject,chains){
    l.foot.parent.getWorldQuaternion(q);footQ.setFromAxisAngle(up,soleHeading);l.foot.quaternion.copy(q.invert().multiply(footQ));l.foot.updateWorldMatrix(false,true);
  }
  const combatFeet=chains.map(l=>({l,from:new T.Vector3(),to:new T.Vector3(),plant:new T.Vector3(),candidate:new T.Vector3(),elapsed:0,length:.26,swing:false,fromYaw:0,toYaw:0,plantYaw:0,error:0}));
- let initialized=false,lastX=0,lastZ=0,lastHeading=0;
+ let initialized=false,lastX=0,lastZ=0,lastHeading=0,signatureWasActive=false;
  function advanceCombatGait(x,z,heading,dt,type){
   if(!combatFeet.length)return;
   const angleAbs=Math.abs(angle(lastHeading,heading));
   const moved=initialized?(Math.abs(x-lastX)+Math.abs(z-lastZ)):0;
   let midStep=0;for(const f of combatFeet)if(f.swing)midStep++;
-  if(initialized&&(!dt||(moved<.0002&&angleAbs<.001&&!midStep)))return 0;
+  if(initialized&&(!dt||(moved<.0002&&angleAbs<.001&&!midStep&&!signatureWasActive)))return 0;
+  signatureWasActive=false;
   subject.updateWorldMatrix(true,true);
   const vx=dt>0?(x-lastX)/dt:0,vz=dt>0?(z-lastZ)/dt:0;
   const speed=Math.min(1.35,Math.hypot(vx,vz)),c=Math.cos(heading),s=Math.sin(heading);
@@ -160,8 +161,25 @@ function makeFootSolver(T,subject,chains){
    solve(l,subject.rotation.y,aPose.heading+angle(aPose.heading,bPose.heading)*u);
   }
  };
+ const signatureFeet=(move,stage,heading)=>{
+  if(!initialized||!move||!stage)return;
+  const swing=stage.lift!==0||stage.reach!==0;
+  if(!swing)return;
+  const forwardX=Math.sin(heading),forwardZ=Math.cos(heading);
+  // Only swing authored attack feet; the other planted soles never move.
+  // Kilnback raises and stamps the two front jacklegs together. Loom has
+  // opposite-side supports during snip and leads with one jack on thread.
+  const chosen=move==='kilnback-stamp'?[0,1]:move==='loomstalker-snip'?[0,3]:move==='loomstalker-thread'?[1]:[];
+  if(chosen.length)signatureWasActive=true;
+  for(const i of chosen){
+   const f=combatFeet[i];if(!f||f.swing)continue;
+   finish.copy(f.plant);finish.x+=forwardX*stage.reach;finish.z+=forwardZ*stage.reach;finish.y+=stage.lift;
+   solve(f.l,heading,f.plantYaw);
+  }
+ };
  animate.combat=advanceCombatGait;
- animate.resetCombat=()=>{initialized=false;};
+ animate.signature=signatureFeet;
+ animate.resetCombat=()=>{initialized=false;signatureWasActive=false;};
  return animate;
 }
 export function makeFoundryMobs(T,scene,assets){
