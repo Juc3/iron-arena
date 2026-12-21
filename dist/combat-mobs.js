@@ -2,6 +2,7 @@
 // See research/foundry-combat-design.md: show gather/commit/settle on a machine
 // part, and never rely on the floor cue alone in first person.
 import {sampleMachineMotion} from './forge-machines.js';
+import {sampleEnemyPose} from './enemy-motion.js';
 const PI = Math.PI, STEPS = 128;
 const EDGE_CORNERS=[[0,-1],[0,1],[1,1],[0,-1],[1,1],[1,-1]];
 // CSS-pixel widths: use the renderer's logical viewport, never its back buffer.
@@ -50,29 +51,6 @@ const SHAPES = Object.freeze({
 const clamp = n=>Number.isFinite(n)?Math.max(0,Math.min(1,n)):0;
 const smooth = n=>{n=clamp(n);return n*n*(3-2*n);};
 const setXYZ = (a,i,x,y,z)=>{a[i++]=x;a[i++]=y;a[i++]=z;return i;};
-const attitude = (rx=0,ry=0,rz=0,dy=0,dz=0)=>[rx,ry,rz,dy,dz];
-
-function bend(id, move, load, release, ease){
-  switch(id){
-    case 'bellrook':
-      return move==='nod' ? attitude(-.21*load+.43*release*ease,0,.035*load,0,-.04*load)
-        : attitude(-.12*load,-.45*load+.38*release*ease,.10*load-.11*release*ease);
-    case 'kilnback':
-      return move==='slam' ? attitude(.09*load-.14*release*ease,0,0,.12*load-.12*release*ease)
-        : attitude(-.13*load+.16*release*ease,0,0,.055*load,-.07*load+.08*release*ease);
-    case 'loomstalker':
-      return move==='paired' ? attitude(-.06*load+.13*release*ease,-.16*load+.13*release*ease,-.10*load+.085*release*ease,-.13*load,.09*release*ease)
-        : attitude(.08*load,0,0,-.14*load,-.09*load+.17*release*ease);
-    case 'trunnion':
-      return move==='rail' ? attitude(-.072*load+.065*release*ease,0,0,-.03*load,-.055*load+.075*release*ease)
-        : attitude(.08*load-.13*release*ease,0,0,-.04*load,.065*release*ease);
-    case 'lanternray':
-      return move==='fold' ? attitude(-.25*load+.48*release*ease,0,0,-.10*load)
-        : attitude(.16*load-.22*release*ease,-.28*load+.28*release*ease,.20*load-.35*release*ease);
-    default: return attitude();
-  }
-}
-
 /** Ray on the gameplay footprint; positive theta is local +X, +Z is forward. */
 export function footprintRadius(move,theta){
   const lateral=Math.abs(Math.sin(theta));
@@ -166,6 +144,7 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     for(const part of s.parts){part.n.quaternion.copy(part.q);part.n.position.copy(part.p);}
     s.prop.rotation.set(0,0,0);s.prop.position.fromArray(s.spec.anchor);
     for(const {n,p,q} of s.actuators){n.position.copy(p);n.quaternion.copy(q);}
+    for(const {n,q} of s.fins)n.quaternion.copy(q);
   }
   function cache(target){
     const old=caches.get(target);
@@ -181,8 +160,9 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       .map((n,i)=>({n,p:n.position.clone(),q:n.quaternion.clone(),side:i?1:-1}));
     const isRay=target.id==='lanternray';
     const changing=target.id==='bellrook' ? [socket] : isRay ? [asset,socket] : socket.children.filter(n=>n.isMesh||n.name==='body_mesh');
-    const parts=changing.map(n=>({n,q:n.quaternion.clone(),p:n.position.clone()}));
-    const data={target,prop,spec,parts,actuators};
+    const parts=changing.map(n=>({n,q:(n.userData.enemyNeutral?.q??n.quaternion).clone(),p:(n.userData.enemyNeutral?.p??n.position).clone()}));
+    const fins=isRay?['fin_L','fin_R'].map(name=>asset.getObjectByName(name)).filter(Boolean).map((n,i)=>({n,q:n.quaternion.clone(),side:i?1:-1})):[];
+    const data={target,prop,spec,parts,actuators,fins};
     caches.set(target,data);
     return data;
   }
@@ -195,7 +175,8 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     if(state)state.prop.visible=true;
   }
   const motion={load:0,drive:0,settle:1,power:0,body:0};
-  function draw({target,frame,active=true,visible=true,camera=null,reduced=false,weight=null,bodyId=null}={}){
+  const authored={};
+  function draw({target,frame,active=true,visible=true,camera=null,reduced=false,weight=null,bodyId=null,time=0}={}){
     setTarget(active?target:null);
     const s=state;
     if(!s)return;
@@ -208,10 +189,10 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     if(!move){motion.load=motion.drive=motion.power=motion.body=0;motion.settle=1;}
     else sampleMachineMotion(bodyId,frame,motion);
     const {load,drive:release,settle}=motion;
-    const angles=bend(target.id,move?.pose,load,release,settle);
-    const rx=angles[0]+(sprung?weight.forward.value*.64:0),
-     ry=angles[1],rz=angles[2]+(reduced?0:motion.body)+(sprung?weight.side.value*.55:0),
-     dy=angles[3]+(sprung?weight.impact.value:0),dz=angles[4];
+    const angles=sampleEnemyPose(target.id,frame,time,authored,reduced);
+    const rx=angles.rx+(sprung?weight.forward.value*.64:0),
+     ry=angles.ry,rz=angles.rz+(reduced?0:motion.body*.56)+(sprung?weight.side.value*.55:0),
+     dy=angles.dy+(sprung?weight.impact.value:0),dz=angles.dz;
     q.setFromEuler(euler.set(rx,ry,rz));
     pivot.fromArray(s.spec.pivot);
     for(const p of s.parts){
@@ -232,8 +213,11 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       s.prop.rotation.set(rx,ry,rz);
       s.prop.position.copy(delta.fromArray(s.spec.anchor).sub(pivot).applyQuaternion(q).add(pivot)).add(original.set(0,dy,dz));
     }
+    for(const {n,side,q:base} of s.fins){
+      n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(0,side*.24*angles.fan,side*angles.fan)));
+    }
     for(const {n,p,side,q:base} of s.actuators){
-      const l=load,r=release*settle;
+      const l=load,r=release*settle,echo=angles.echo;
       let x=0,y=0,z=0,shiftY=0,shiftZ=0;
       // Part travel is visual-only: the painted footprint stays fixed at commit.
       switch(target.id){
@@ -257,7 +241,8 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
           z=move?.pose==='fold'?.33*l-.45*r:-.48*l+.66*r;
           break;
       }
-      n.position.copy(p).add(original.set(0,shiftY,shiftZ));
+      n.position.copy(p).add(original.set(0,shiftY-.023*echo,shiftZ-.036*echo));
+      x-=.10*echo;y-=side*.045*echo;
       n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(x,y,z)));
     }
 
