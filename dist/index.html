@@ -22,6 +22,13 @@
 <div id="practiceLive" role="status" aria-atomic="true" class="sr-only"></div>
 <div id="stamina" role="meter" aria-label="Hydraulic reserve; dodge costs 25" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span><span class="reserve-long">HYDRAULIC </span>RESERVE</span><div class="track"><b></b></div></div>
 <div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small id="modelHint">Drag to inspect the armor</small><button id="playSwing" type="button" aria-describedby="modelHint" hidden>Play move</button></div><button id="modelNext" aria-label="Next model">›</button></div>
+<section id="motionCompareControls" hidden aria-label="Die Drop animation comparison">
+ <div class="motionCompareHeader"><strong>Die Drop · A/B Lab</strong><output id="motionCompareTime" aria-live="off" for="motionCompareFrame"></output></div>
+ <p id="motionCompareStatus" role="status"></p>
+ <label for="motionCompareFrame" class="sr-only">Scrub Die Drop timeline</label>
+ <input type="range" id="motionCompareFrame" min="0" max="1000" step="1" value="0">
+ <div class="motionCompareButtons"><button type="button" id="motionCompareOriginal" aria-pressed="true">Current</button><button type="button" id="motionCompareCandidate" aria-pressed="false" disabled>Candidate</button><button type="button" id="motionCompareReplay">Replay</button><button type="button" id="motionComparePause">Play</button></div>
+</section>
 <div id="help">WASD <span>Move</span> &nbsp; Click machine <span>Lock on</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; J/K/L <span>Moves</span> &nbsp; R <span>Reset</span></div>
 <div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · TAP MACHINE TO LOCK</div>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
@@ -67,6 +74,7 @@
  <dl id="recordParts"></dl>
  <div class="armoryButtons"><button id="inspectWeapon" type="button">Inspect weapon in hand</button><button id="weaponSound" type="button" aria-pressed="false">Impact sound off</button></div>
 </details>
+<div class="debugActions debugFull" id="motionCompareEntry" hidden><button id="motionCompareOpen" type="button">Compare Die Drop animation</button></div>
 <label for="enemyType">Enemy machine</label><select id="enemyType" aria-describedby="enemyProfile spawnNote"></select>
 <p id="enemyProfile" class="note debugFull"></p>
 <div class="debugActions debugFull"><button id="spawnEnemy">Spawn machine</button><button id="clearEnemy">Clear floor</button></div>
