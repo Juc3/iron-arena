@@ -48,13 +48,17 @@ export function makeFoundryHero(T,asset){
   }
   return -low;
  }
- function pose({phase=0,move=0,roll=null,time=0,grounded=true}={}){
+ function pose({phase=0,move=0,roll=null,time=0,grounded=true,strideBalance=true}={}){
   move=clamp(move,0,1);const has=Number.isFinite(roll),u=has?clamp(roll,0,1):0;
   const fold=has?smooth(0,.21,u)*(1-smooth(.68,1,u)):0,brace=has?smooth(.66,.88,u)*(1-smooth(.92,1,u)):0;
   const y=Math.sin(phase)*move;
-  hips.position.y=1.082+.014*Math.abs(y)-.029*move;hips.rotation.set(.010*move,y*.065,-y*.044);
-  torso.rotation.set(.025*move+.23*fold,-y*.096,y*.034);
-  head.rotation.set(-.021*move+.18*fold,y*.029,-y*.032);
+  // The lower walking pitch applies in locomotion, never to the authored
+  // brace whose torso/pole geometry the attack grip and clearance checks use.
+  const upright=strideBalance&&!has;
+  hips.position.y=1.082+.014*Math.abs(y)-.029*move;
+  hips.rotation.set((upright?.010:.039)*move,y*.065,-y*.044);
+  torso.rotation.set((upright?.025:.083)*move+.23*fold,-y*.096,y*.034);
+  head.rotation.set((upright?-.021:-.066)*move+.18*fold,y*.029,-y*.032);
   for(const {s,shoulder,elbow,thigh,knee,ankle} of legs){
    const stride=Math.sin(phase)*s,lift=Math.max(0,Math.cos(phase)*s);
    shoulder.rotation.set(-stride*.30*move-.96*fold-.25*brace,0,-s*(.10+.057*move-.11*fold));
