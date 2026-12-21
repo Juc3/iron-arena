@@ -132,6 +132,9 @@ export function applyIdleArt(rig,pose){
  if(!rig||!pose||!pose.weight||!pose.channel)return;
  const v=pose.channel,w=pose.weight,s=pose.side,breath=pose.breath*w;
  const h=rig.head?.rotation,t=rig.torso?.rotation;
+ // Let the movement propagate through the shoulder and elbows before the
+ // head returns to neutral. The grounded overlay handles pelvis/foot IK.
+ const load=pose.action==='vent-purge'?Math.abs(v[3])*w:Math.abs(v[5])*w;
  if(h){h.x+=v[0]*w-.004*breath;h.y+=v[1]*s*w;h.z+=v[2]*s*w;}
  if(t){t.x+=v[3]*w+.009*breath;t.y+=v[4]*s*w;t.z+=v[5]*s*w+.0025*breath;}
  for(const limb of rig.legs??[]){
@@ -142,6 +145,6 @@ export function applyIdleArt(rig,pose){
    shoulder.y+=v[i+1]*s*w;
    shoulder.z+=v[i+2]*s*w-limb.s*.008*breath;
   }
-  if(elbow)elbow.x+=v[i+3]*w-.008*breath;
+  if(elbow){elbow.x+=v[i+3]*w-.008*breath-.043*load;elbow.z+=limb.s*.09*load;}
  }
 }
