@@ -65,13 +65,20 @@ const DOME=`
  varying vec3 direction;
  uniform sampler2D panorama;
  uniform vec3 horizon,zenith,high,sun;
- uniform float available;
+ uniform float available,ink;
  const float PI=3.14159265359;
  void main(){
   vec3 d=normalize(direction);float el=asin(clamp(d.y,-1.,1.));
   vec2 uv=vec2(atan(d.x,d.z)/(2.*PI)+.5,el/PI+.5);
   vec3 fallback=mix(horizon,zenith,smoothstep(-.14,.8,d.y))+high*.4*pow(max(0.,dot(d,sun)),90.);
   vec3 c=fallback;if(available>.5)c=texture2D(panorama,uv).rgb;
+  if(ink>.5){
+   // Grade the finished cloud/sky image, including no-RT fallback. Preserve
+   // chroma and keep the dimmest weather from collapsing to a black flat.
+   float l=dot(c,vec3(.2126,.7152,.0722)), perceptual=sqrt(max(l,0.));
+   float quant=floor(perceptual*17.+.5)/17.;
+   c*=mix(1.,(quant*quant+.003)/(l+.003),.84);
+  }
   gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -94,12 +101,13 @@ const PARTICLES=`
   alpha=visibleStep*smoothstep(1.5,3.,-mv.z)*.55;
  }`;
 const DOTS=`
- uniform float mode;
+ uniform float mode,ink;
  varying vec3 tint;
  varying float alpha;
  void main(){
   vec2 p=gl_PointCoord-.5;
   float m=mode==2.?(1.-smoothstep(.01,.17,abs(p.x+p.y*.22)))*(1.-smoothstep(.28,.50,abs(p.y))):max(0.,1.-length(p)*2.0);
+  if(ink>.5)m=m>.61?1.:m>.24?.45:0.;
   gl_FragColor=vec4(tint,m*alpha);if(gl_FragColor.a<.018)discard;
  #include <colorspace_fragment>
  }`;
@@ -108,7 +116,7 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
  for(const key of COLOR_UNIFORMS)uniforms[key]={value:new T.Color()};
  for(const key of ['coverage','altitude','depth','wind','time','steps'])uniforms[key]={value:0};
  uniforms.sun={value:new T.Vector3()};
- const skyUniforms={horizon:uniforms.horizon,zenith:uniforms.zenith,high:uniforms.high,sun:uniforms.sun,available:{value:0},panorama:{value:null}};
+ const skyUniforms={horizon:uniforms.horizon,zenith:uniforms.zenith,high:uniforms.high,sun:uniforms.sun,available:{value:0},panorama:{value:null},ink:{value:0}};
  const dome=new T.Mesh(new T.SphereGeometry(83,32,16),new T.ShaderMaterial({
   side:T.BackSide,depthWrite:false,depthTest:false,uniforms:skyUniforms,vertexShader:VERT,fragmentShader:DOME
  }));
@@ -121,6 +129,7 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
  for(let i=0;i<WEATHER_POINTS;i++){seed[i*3]=(hash(i*3+1)-.5)*32;seed[i*3+1]=hash(i*3+2)*6;seed[i*3+2]=(hash(i*3+3)-.5)*32;}
  const pGeo=new T.BufferGeometry();pGeo.setAttribute('position',new T.BufferAttribute(seed,3));pGeo.setAttribute('seed',new T.BufferAttribute(seed,3));
  const fx={time:{value:0},amount:{value:0},mode:{value:0}};
+ fx.ink=skyUniforms.ink;
  const particles=new T.Points(pGeo,new T.ShaderMaterial({uniforms:fx,vertexShader:PARTICLES,fragmentShader:DOTS,transparent:true,depthWrite:false,toneMapped:false}));
  particles.frustumCulled=false;particles.visible=false;world.add(particles);
  const reduced=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -183,5 +192,5 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
   finally{if(debug)debug.onShaderError=onError;renderer.setRenderTarget(old);}
  }
  setMode(quality);setPreset(current.id);
- return {presets,setPreset,setMode,update,invalidateGPU(){dirty=true;skyUniforms.available.value=0;},stats:()=>({mode:quality,preset:current.id,cloudBudget:SKY_QUALITY[quality],volumeTarget:!!target&&good,renders,passesPerRefresh:1})};
+ return {presets,setPreset,setMode,update,setCel(enabled){skyUniforms.ink.value=enabled?1:0;},invalidateGPU(){dirty=true;skyUniforms.available.value=0;},stats:()=>({mode:quality,preset:current.id,cloudBudget:SKY_QUALITY[quality],volumeTarget:!!target&&good,renders,passesPerRefresh:1})};
 }
