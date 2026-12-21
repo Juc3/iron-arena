@@ -38,3 +38,11 @@
 #viewMode{font-variant-numeric:tabular-nums}
 #viewMode[aria-pressed=true]{border-color:#8ecdc3;color:#c4fff0}
 @media(max-width:410px){#tools{gap:4px}.brand strong{font-size:clamp(15px,4.3vw,22px)}}
+#models{color:#e8cda3}
+#modelControls[hidden]{display:none}
+#modelControls{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:max(17px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:#18131dde;border:1px solid var(--border);border-radius:12px;padding:7px;width:min(86vw,345px)}
+#modelControls div{flex:1;text-align:center;min-width:0}#modelControls strong,#modelControls small{display:block}#modelControls strong{font:600 17px Georgia}#modelControls small{font-size:10px;color:var(--muted);margin-top:3px}
+#modelControls button{min-height:44px;min-width:44px;font-size:23px}
+.inspecting :is(#objective,#stamina,#reticle,#help,#touchHint,#controls,#viewMode,#lock,#cycle){display:none!important}
+.motion-options{display:flex;gap:6px;margin:0 0 9px}.motion-options button{padding:0 12px;min-height:44px}.motion-options button[aria-pressed=true]{border-color:#76bbb1}
+@media(max-width:375px){#tools button#models{font-size:8px;min-width:44px}.brand .crest{display:none}}

@@ -4,15 +4,15 @@ export function makeRobot(T) {
   const mat = (color, metalness, roughness, emissive = 0, emissiveIntensity = 0) =>
     new T.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity});
   const M={
-    shell:mat(0x7497ae,.24,.46), edge:mat(0xbed5df,.48,.43),
-    ivory:mat(0xe0e3d8,.17,.46), metal:mat(0x58778b,.48,.43),
-    dark:mat(0x263b49,.20,.53), seal:mat(0x121922,.14,.67),
-    ox:mat(0x642637,.24,.46),
+    shell:mat(0x607e99,.29,.53), edge:mat(0xc4d8e5,.54,.41),
+    ivory:mat(0xe4e2d7,.16,.51), metal:mat(0x61798c,.49,.43),
+    dark:mat(0x2a3542,.26,.56), seal:mat(0x131a22,.12,.70),
+    ox:mat(0x782c38,.24,.50), bruise:mat(0x9a583b,.37,.52),
     blue:mat(0x75fff3,.15,.29,0x43e9ff,1.75), dim:mat(0x2da9b6,.22,.46,0x1bb3c8,.61)
   };
   // Build a module from geometry in local space and combine pieces per material.
   // Limb joints remain independent; gears, ribs, shell, and vents do not need separate draw calls.
-  const profile={shell:'shell',ivory:'shell',ox:'shell',edge:'metal',metal:'metal',dark:'dark',seal:'dark',blue:'blue',dim:'dim'};
+  const profile={shell:'shell',ivory:'shell',ox:'shell',bruise:'metal',edge:'metal',metal:'metal',dark:'dark',seal:'dark',blue:'blue',dim:'dim'};
   const palette=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m.color.clone()]));
   for(const key of new Set(Object.values(profile))){
     M[key].color.set(0xffffff);M[key].vertexColors=true;
@@ -64,6 +64,55 @@ export function makeRobot(T) {
     const g=new T.ExtrudeGeometry(S,{depth:d-2*b,bevelEnabled:true,bevelSegments:1,bevelThickness:b,bevelSize:b,steps:1,curveSegments:1});
     g.translate(0,0,-d*.5+b);part(p,g,k,x,y,z,rx,ry,rz);
   }
+  // Closed sculpted carapace: outline spline, rolled lip, stacked bevels,
+  // soft faceted crown, and closed back. All widths/depths are physical geometry.
+  function sculpt(p,k,points,x,y,z,d,facing=1,o={}){
+    let outline=points.slice();
+    let area=0;
+    for(let i=0;i<outline.length;i++){
+      const [a,b]=outline[i],[c,e]=outline[(i+1)%outline.length];area+=a*e-c*b;
+    }
+    if(area<0)outline.reverse();
+    const center=o.center??[outline.reduce((n,q)=>n+q[0],0)/outline.length,outline.reduce((n,q)=>n+q[1],0)/outline.length];
+    const profile=o.profile??[[1,-.45],[1,-.13],[.93,.10],[.78,.36],[.48,.51],[.15,.56]];
+    const curve=new T.CatmullRomCurve3(outline.map(([u,v])=>new T.Vector3(u,v,0)),true,'centripetal');
+    const slices=Math.max(12,Math.round((o.slices??20)*.79));
+    const P=[],U=[],I=[];
+    const bounds=[Math.min(...outline.map(q=>q[0])),Math.max(...outline.map(q=>q[0])),Math.min(...outline.map(q=>q[1])),Math.max(...outline.map(q=>q[1]))];
+    const pack=(u,v,w)=>{
+      P.push(u,v,w*facing);
+      U.push((u-bounds[0])/Math.max(.001,bounds[1]-bounds[0]),(v-bounds[2])/Math.max(.001,bounds[3]-bounds[2]));
+    };
+    const point=(u,v,w)=>pack(u,v,w*d+(o.curve?.(u,v)??0));
+    for(const [radius,depth] of profile) for(let i=0;i<slices;i++){
+      const pos=curve.getPoint(i/slices),u=center[0]+(pos.x-center[0])*radius,v=center[1]+(pos.y-center[1])*radius;
+      point(u,v,depth);
+    }
+    const last=(profile.length-1)*slices;
+    const tri=(a,b,c)=>facing>0?I.push(a,b,c):I.push(a,c,b);
+    for(let row=0;row<profile.length-1;row++) for(let i=0;i<slices;i++){
+      const j=(i+1)%slices,a=row*slices+i,b=row*slices+j,c=a+slices,e=b+slices;
+      tri(a,b,c);tri(c,b,e);
+    }
+    const tip=P.length/3;point(center[0],center[1],profile.at(-1)[1]+.004);
+    const cap=P.length/3;point(center[0],center[1],profile[0][1]-.08);
+    for(let i=0;i<slices;i++){const j=(i+1)%slices;tri(last+i,last+j,tip);tri(j,i,cap);}
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+    part(p,g,k,x,y,z,...(o.rotation??[0,0,0]));
+  }
+  // Articulated rings and recessed bolts reference sealed robotic output bearings.
+  function race(p,x,y,z,r,axis='z',outer='edge',ribs=14){
+    const a=axis==='x'?Math.PI/2:axis==='y'?0:Math.PI/2;
+    part(p,new T.TorusGeometry(r,.009,6,ribs),outer,x,y,z,axis==='y'?a+Math.PI/2:0,axis==='x'?a:0,0);
+    part(p,new T.TorusGeometry(r*.69,.006,5,ribs),'metal',x,y,z,axis==='y'?a+Math.PI/2:0,axis==='x'?a:0,0);
+  }
+  function fastener(p,s,x,y,z,r=.014,axis='z'){
+    cylinder(p,'seal',x,y,z,r*1.28,.008,axis,r*1.28,8);
+    const out=.007*s;
+    cylinder(p,'edge',x+(axis==='x'?out:0),y,z+(axis==='z'?out:0),r,.009,axis,r,6);
+    box(p,'seal',x+(axis==='x'?out*1.68:0),y,z+(axis==='z'?out*1.68:0),r*1.2,.003,.002,0,axis==='x'?Math.PI/2:0,.36);
+  }
   const mirror=(points,s)=>points.map(([x,y])=>[x*s,y]);
   const diode=[[-.035,-.04],[.035,-.04],[.052,0],[.035,.04],[-.035,.04],[-.052,0]];
   function cylinder(p,k,x,y,z,r,h,axis='y',r2=r,segments=12){
@@ -85,145 +134,178 @@ export function makeRobot(T) {
   const hips=pivot(group,0,1.03,0), torso=pivot(hips,0,.15,0);
   const head=pivot(torso,0,.69,0);
   const limbs=[];
-  // Pelvic gimbal, alloy cod shell, split panels and rear chassis clip.
-  plate(hips,'dark',0,.015,0,.48,.25,.33,.05);
-  plate(hips,'metal',0,.116,0,.44,.12,.34,.022);
-  plate(hips,'edge',0,.051,.159,.32,.105,.047,.025,.74);
-  plate(hips,'ox',0,-.03,.148,.22,.172,.105,.03,1.22);
-  plate(hips,'metal',0,.001,-.177,.32,.187,.085,.034);
-  for(const s of [-1,1]){
-    plate(hips,'shell',s*.235,.023,.039,.147,.19,.235,.036,.87,0,0,s*.095);
-    cylinder(hips,'metal',s*.254,-.008,0,.09,.08,'x');
-    cylinder(hips,'edge',s*.299,-.008,0,.059,.017,'x');
-    box(hips,'dim',s*.147,.11,-.189,.058,.025,.012);
-  }
-  // Distinct three-part torso: load-bearing spine, exposed rib cylinders, armor fauld.
-  plate(torso,'dark',0,.295,0,.46,.50,.255,.075,1.22);
-  plate(torso,'metal',0,.561,0,.59,.175,.328,.038,.89);
-  cylinder(torso,'edge',0,.63,0,.113,.054,'y');
-  cylinder(torso,'seal',0,.673,0,.075,.043,'y');
-  for(let j=0;j<3;j++){
-    const y=.048+j*.069;
-    plate(torso,j===0?'metal':'dark',0,y,0,.37+j*.035,.058,.276,.014,1.02);
-    cylinder(torso,'edge',0,y,.13,.024,.27+j*.026,'x',.024,8);
-  }
-  plate(torso,'dark',0,.385,.159,.22,.265,.079,.035,.85);
-  plate(torso,'edge',0,.41,.207,.131,.19,.041,.029,.88);
-  plate(torso,'seal',0,.417,.233,.094,.137,.018,.02,.9);
-  plate(torso,'blue',0,.432,.245,.050,.078,.012,.014,.85);
-  box(torso,'dim',0,.369,.247,.061,.015,.009);
-  for(const s of [-1,1]){
-    plate(torso,'metal',s*.205,.387,.145,.255,.35,.13,.046,1.08,0,s*.15,s*.13);
-    plate(torso,'shell',s*.204,.43,.204,.232,.262,.10,.047,1.16,-.06,s*.16,s*.14);
-    plate(torso,'ivory',s*.216,.525,.254,.173,.075,.024,.019,.9,-.07,s*.16,s*.13);
-    for(let j=0;j<3;j++)box(torso,'seal',s*(.162+j*.029),.369,.263,.015,.047,.016,0,0,s*.16);
-    cable(torso,'seal',[[s*.265,.22,.087],[s*.284,.126,.099],[s*.211,.046,.086],[s*.175,.014,.076]],.021);
-    cable(torso,'edge',[[s*.275,.188,-.101],[s*.305,.099,-.102],[s*.214,.023,-.094]],.012);
-    // Negative-space wing vents lean outward from the split cyan spine.
-    // A steel root, hard white upper blade, recessed baffles and low hanging ceramic point.
-    const wing=[[.058,.509],[.149,.600],[.332,.529],[.357,.445],[.282,.292],[.126,.206],[.081,.245],[.141,.383]];
-    const shell=[[.10,.493],[.178,.553],[.324,.503],[.343,.452],[.299,.405],[.204,.374],[.138,.407]];
-    const lower=[[.164,.372],[.271,.376],[.285,.329],[.203,.251],[.150,.255],[.112,.286]];
-    armor(torso,'metal',mirror(wing,s),0,0,-.205,.194,.023,0,0,0);
-    armor(torso,'ivory',mirror(shell,s),0,0,-.308,.103,.019,-.08,0,0);
-    armor(torso,'edge',mirror(lower,s),0,0,-.322,.101,.017,0,0,0);
-    armor(torso,'seal',mirror([[.105,.384],[.197,.389],[.254,.395],[.226,.358],[.151,.323],[.104,.33]],s),0,0,-.378,.029,.005);
-    for(let j=0;j<5;j++){
-      const x=.125+j*.019;
-      box(torso,j<2?'dim':'metal',s*x,.345+j*.007,-.396,.010,.049,.013,0,0,-s*.55);
-    }
-    cable(torso,'metal',[[s*.236,.297,-.312],[s*.260,.213,-.304],[s*.203,.156,-.273],[s*.164,.126,-.169]],.017);
-    armor(torso,'shell',mirror([[.16,.262],[.226,.285],[.238,.229],[.179,.169],[.15,.179]],s),0,0,-.252,.092,.012);
-    if(s<0){
-      armor(torso,'ox',mirror([[.206,.54],[.273,.516],[.260,.483],[.194,.511]],s),0,0,-.371,.018,.004);
-      for(let i=0;i<3;i++)box(torso,'ivory',s*(.208+i*.012),.507-i*.004,-.390,.005,.018,.006,0,0,s*.4);
+  // Rook chassis: early fluted plate armor and exposed rotary actuators,
+  // completely original silhouette and hardware; no borrowed character meshes.
+  const jaw=[[0,-.073],[.070,-.065],[.12,-.007],[.117,.053],[.067,.094],[0,.086],[-.067,.094],[-.117,.053],[-.12,-.007],[-.07,-.065]];
+  const motor=[[-.18,-.18],[-.21,.02],[-.17,.13],[-.08,.19],[.14,.14],[.202,.065],[.195,-.12],[.12,-.19],[-.05,-.205]];
+  const upperLeg=[[-.104,-.113],[-.069,-.047],[.078,-.041],[.131,-.121],[.129,-.213],[.071,-.315],[.006,-.341],[-.075,-.293],[-.109,-.201]];
+  function rack(p,s,x,y,z,rows,darkBack=true){
+    const dir=darkBack?-1:1;
+    plate(p,'seal',x,y,z,.093,.053+.030*rows,.041,.015);
+    for(let j=0;j<rows;j++){
+      const yy=y+(j-(rows-1)*.5)*.030;
+      const xx=x+s*(j-(rows-1)*.5)*.012;
+      box(p,'metal',xx,yy,z+dir*.023,.108,.013,.028,dir*-.36,0,s*-.14);
+      box(p,j===rows-1?'dim':'dark',xx,yy-.009,z+dir*.037,.078,.003,.007,0,0,s*-.14);
     }
   }
-  // A conspicuous spine lumen with separated light guides and chunky sloped steel collar.
-  armor(torso,'dark',[[0,.59],[.092,.503],[.082,.297],[.042,.208],[-.042,.208],[-.082,.297],[-.092,.503]],0,0,-.249,.171,.014);
-  armor(torso,'blue',diode,0,.435,-.352,.025,.005,0,0,.20);
+  sculpt(hips,'dark',motor,0,.017,0,.35,1,{slices:24});
+  sculpt(hips,'shell',jaw,0,.009,.196,.075,1);
+  sculpt(hips,'metal',jaw,0,.024,-.179,.091,-1);
   for(const s of [-1,1]){
-    armor(torso,'blue',mirror([[.019,.469],[.035,.461],[.023,.367],[.011,.342],[.007,.371]],s),0,0,-.365,.021,.003);
-    armor(torso,'dim',mirror([[.016,.335],[.025,.315],[.012,.268],[.004,.276]],s),0,0,-.354,.018,.003);
-    cylinder(torso,'edge',s*.076,.502,-.329,.014,.046,'z',.015,6);
+    const hipShell=[[-.022,-.073],[.091,-.069],[.145,.018],[.12,.106],[.041,.132],[-.044,.074]];
+    sculpt(hips,s>0?'metal':'shell',mirror(hipShell,s),s*.20,.054,-.070,.26,-1,{rotation:[-.14,s*.66,s*.07]});
+    cylinder(hips,'dark',s*.253,-.02,0,.091,.122,'x');
+    cylinder(hips,'metal',s*.289,-.02,0,.071,.070,'x');
+    race(hips,s*.325,-.02,0,.062,'x');
+    fastener(hips,s,s*.334,-.02,0,.012,'x');
+    box(hips,'dim',s*.102,.045,-.217,.032,.013,.013,0,0,-s*.36);
   }
-  // Helmet: beveled deep shell, single recessed split optical slits, circular ear assemblies.
-  plate(head,'dark',0,.146,0,.278,.284,.223,.049,.86);
-  plate(head,'shell',0,.214,-.012,.265,.138,.243,.032,.80);
-  armor(head,'ivory',[[-.095,.241],[-.074,.294],[-.036,.318],[0,.361],[.034,.319],[.076,.298],[.095,.241]],0,0,-.010,.218,.017);
-  armor(head,'ox',[[-.011,.289],[0,.347],[.011,.289],[.008,.243],[-.008,.243]],0,0,-.132,.021,.004);
-  plate(head,'metal',0,.061,.052,.232,.134,.172,.027,1.12);
-  plate(head,'seal',0,.161,.114,.242,.094,.049,.023,.84);
+  // Main chassis has an hourglass, independently curved breast shells, three
+  // floating rib lames each side, and a scooped waist with visible braided services.
+  sculpt(torso,'dark',[[-.21,.145],[-.233,.286],[-.29,.438],[-.25,.55],[-.13,.623],[0,.61],[.13,.623],[.25,.55],[.29,.438],[.233,.286],[.21,.145],[.13,.055],[0,.045],[-.13,.055]],0,0,0,.36,1,{slices:28});
+  cylinder(torso,'dark',0,.632,0,.112,.104,'y',.125,16);
+  race(torso,0,.671,0,.102,'y');
+  cylinder(torso,'edge',0,.648,0,.079,.118,'y',.067,12);
+  sculpt(torso,'seal',[[-.052,.348],[.052,.348],[.086,.417],[.061,.497],[0,.554],[-.061,.497],[-.086,.417]],0,0,.217,.151,1,{slices:20});
+  sculpt(torso,'edge',diode,0,.441,.295,.042,1,{slices:14,rotation:[0,0,.15]});
+  sculpt(torso,'blue',diode.map(([x,y])=>[x*.67,y*.67]),0,.441,.321,.023,1,{slices:12,rotation:[0,0,.15]});
   for(const s of [-1,1]){
-    cylinder(head,'metal',s*.135,.143,-.007,.065,.035,'x');
-    cylinder(head,'edge',s*.159,.143,-.007,.046,.013,'x');
-    cylinder(head,'seal',s*.169,.143,-.007,.031,.011,'x');
-    plate(head,'shell',s*.109,.208,.055,.064,.093,.151,.015,.78,0,0,s*.18);
-    plate(head,'blue',s*.058,.167,.143,.096,.023,.014,.008,.94,0,s*.06,-s*.105);
-    plate(head,'edge',s*.079,.081,.122,.073,.079,.029,.013,1.12,0,s*.18,-s*.13);
-    armor(head,'metal',mirror([[.116,.106],[.176,.124],[.186,.176],[.160,.211],[.122,.196],[.103,.154]],s),0,0,-.046,.20,.014);
-    armor(head,'edge',mirror([[.142,.124],[.178,.143],[.179,.173],[.161,.191],[.139,.165]],s),0,0,-.152,.043,.007);
-    box(head,'dim',s*.153,.15,-.181,.032,.013,.011,0,0,-s*.2);
+    const breast=[[.052,.432],[.085,.524],[.177,.595],[.265,.578],[.331,.501],[.318,.408],[.239,.336],[.160,.331],[.093,.363]];
+    sculpt(torso,s<0?'ivory':'shell',mirror(breast,s),0,0,.213,.152,1,{slices:28,center:[s*.184,.494],curve:(u,v)=>.033*Math.sin((v-.34)*9)-.046*(Math.abs(u)-.11)});
+    sculpt(torso,'metal',mirror([[.084,.509],[.165,.583],[.256,.568],[.279,.538],[.201,.547],[.134,.500]],s),0,0,.288,.044,1,{slices:18});
+    for(let j=0;j<3;j++){
+      const y=.163+j*.064;
+      sculpt(torso,j===2?'edge':'shell',mirror([[.039,-.024],[.10,-.011],[.183,.011],[.247,.057],[.250,.015],[.183,-.044],[.083,-.061]],s),0,y,.158,.086,1,{slices:14,rotation:[0,s*.155,0]});
+    }
+    fastener(torso,1,s*.216,.432,.305,.012);
+    cable(torso,'seal',[[s*.274,.350,-.118],[s*.290,.246,-.137],[s*.229,.163,-.132],[s*.176,.095,-.141]],.027);
+    cable(torso,'bruise',[[s*.273,.354,-.153],[s*.282,.242,-.169],[s*.236,.163,-.157],[s*.179,.091,-.174]],.011);
+    cable(torso,'metal',[[s*.274,.342,.095],[s*.268,.252,.116],[s*.208,.163,.135],[s*.177,.105,.094]],.021);
   }
-  box(head,'seal',0,.071,.143,.057,.017,.011);
+  // From the gameplay camera, a real hollow-looking reactor throat with fluted
+  // overlapping cooling ceramic shells. Different housings on left and right.
+  const rearRib=[[.062,.334],[.070,.486],[.154,.587],[.286,.568],[.332,.492],[.303,.384],[.246,.316],[.145,.284]];
+  const tall=[[.13,.434],[.117,.511],[.174,.589],[.250,.594],[.309,.539],[.316,.454],[.251,.406],[.176,.412]];
+  const collar=[[-.058,.471],[-.068,.537],[0,.581],[.068,.537],[.058,.471],[.047,.327],[.028,.239],[-.028,.239],[-.047,.327]];
+  sculpt(torso,'metal',collar,0,0,-.215,.218,-1,{slices:24});
+  sculpt(torso,'seal',collar.map(([x,y])=>[x*.75,.37+(y-.37)*.83]),0,0,-.326,.094,-1,{slices:20});
+  // Radial recess and split inner radiator paths.
+  const core=.439;
+  cylinder(torso,'dark',0,core,-.384,.067,.034,'z',.060,16);
+  race(torso,0,core,-.406,.061,'z','edge',18);
+  cylinder(torso,'blue',0,core,-.415,.037,.015,'z',.034,14);
+  cylinder(torso,'seal',0,core,-.426,.014,.011,'z',.014,10);
+  for(const s of [-1,1]){
+    sculpt(torso,'shell',mirror(rearRib,s),0,0,-.229,.153,-1,{slices:24});
+    sculpt(torso,s<0?'ivory':'metal',mirror(tall,s),0,0,-.326,.139,-1,{slices:24,center:[s*.22,.511],curve:(u,v)=>.046*(.59-v)+.014*Math.sin((Math.abs(u)-.171)*13)});
+    cable(torso,'edge',[[s*.168,.423,-.406],[s*.219,.424,-.413],[s*.280,.467,-.414],[s*.300,.501,-.397]],.011);
+    cable(torso,'dim',[[s*.047,.390,-.389],[s*.045,.351,-.391],[s*.025,.319,-.39],[s*.018,.259,-.376]],.009);
+    fastener(torso,-1,s*.274,.504,-.403,.013);fastener(torso,-1,s*.138,.471,-.390,.013);
+    rack(torso,s,s*.195,.332,-.329,s<0?4:5);
+    for(let j=0;j<2;j++){
+      const y=.225+j*.073;
+      sculpt(torso,j===0?'edge':'shell',mirror([[.085,-.024],[.168,.017],[.235,.027],[.223,-.018],[.183,-.064],[.104,-.066]],s),0,y,-.249,.079,-1,{slices:16});
+    }
+    if(s>0){
+      sculpt(torso,'ox',mirror([[.167,.568],[.219,.602],[.274,.586],[.233,.547],[.181,.535]],s),0,-.003,-.379,.038,-1,{slices:16});
+      for(let j=0;j<3;j++)box(torso,'ivory',s*(.191+.016*j),.565+.008*j,-.405,.009,.027,.005,0,0,s*-.6);
+    }else{
+      cable(torso,'bruise',[[s*.166,.516,-.399],[s*.128,.550,-.366],[s*.092,.569,-.279],[s*.072,.574,-.194]],.016);
+      cable(torso,'seal',[[s*.188,.512,-.400],[s*.156,.550,-.387],[s*.108,.572,-.279]],.014);
+    }
+  }
+  // Multiring helmet has an armoured brow, a narrow recessed off-axis slit and
+  // a proud sagittal crest, with separate fluted cheek blades and earpieces.
+  sculpt(head,'metal',[[-.112,.119],[-.147,.183],[-.123,.262],[-.081,.303],[0,.319],[.084,.306],[.126,.265],[.139,.196],[.117,.121],[.071,.084],[-.077,.079]],0,0,-.003,.259,1,{slices:24});
+  sculpt(head,'ivory',[[-.13,.218],[-.116,.269],[-.079,.301],[0,.365],[.061,.314],[.110,.291],[.130,.240],[.076,.204],[0,.197],[-.076,.206]],0,0,.016,.26,1,{slices:23,center:[.003,.268],curve:(u,v)=>-.06*Math.abs(u)});
+  sculpt(head,'edge',[[-.041,.071],[-.089,.110],[-.114,.158],[-.073,.179],[0,.142],[.069,.181],[.117,.153],[.090,.109],[.041,.071]],0,0,.068,.185,1,{slices:23});
+  sculpt(head,'seal',[[-.125,.169],[-.11,.208],[-.054,.217],[0,.20],[.056,.217],[.113,.204],[.125,.172],[.061,.160],[0,.17],[-.057,.159]],0,0,.126,.071,1,{slices:24});
+  sculpt(head,'ox',[[-.018,.264],[-.012,.311],[.005,.359],[.017,.321],[.018,.249],[0,.213],[-.019,.224]],0,0,-.085,.084,-1,{slices:18});
+  for(const s of [-1,1]){
+    const slit=[[.017,.185],[.099,.199],[.102,.185],[.052,.173],[.019,.175]];
+    sculpt(head,'blue',mirror(slit,s),0,0,.167,.018,1,{slices:14});
+    cylinder(head,'dark',s*.133,.177,-.026,.085,.089,'x',.080,16);
+    cylinder(head,'edge',s*.177,.177,-.026,.063,.036,'x',.059,15);
+    race(head,s*.198,.177,-.026,.050,'x','metal');
+    cylinder(head,'seal',s*.203,.177,-.026,.028,.015,'x',.024,12);
+    sculpt(head,'ivory',mirror([[.072,.107],[.143,.118],[.178,.16],[.177,.203],[.122,.223],[.113,.173],[.075,.149]],s),0,0,-.058,.126,-1,{slices:18});
+    for(let j=0;j<3;j++)box(head,'dim',s*(.11+j*.011),.139+j*.011,-.134,.019,.005,.008,0,0,s*.52);
+  }
+  // Each limb keeps the original kinematic pivots. The armour follows: curved
+  // fluted lames, clearance spaces around moving axes, and visibly layered seams.
   for(const s of [-1,1]){
     const shoulder=pivot(torso,s*.370,.514,0), elbow=pivot(shoulder,s*.045,-.319,.008);
     const thigh=pivot(hips,s*.159,-.047,0), knee=pivot(thigh,0,-.438,0);
     const ankle=pivot(knee,0,-.426,.01);
     limbs.push({s,shoulder,elbow,thigh,knee,ankle});
-    // Articulated arms: inset axes, shoulder guard, pistons, tapered gauntlet.
-    cylinder(shoulder,'seal',s*.014,-.015,0,.115,.127,'x');
-    cylinder(shoulder,'metal',s*.067,-.018,0,.091,.09,'x');
-    plate(shoulder,'dark',s*.079,-.115,.006,.205,.316,.221,.04,1.1,0,0,s*.12);
-    const guard=mirror([[-.029,-.021],[.008,.086],[.091,.123],[.197,.095],[.286,.018],[.296,-.062],[.241,-.109],[.14,-.093],[.056,-.069]],s);
-    const cap=mirror([[.005,.033],[.088,.118],[.186,.103],[.272,.035],[.217,-.021],[.091,-.016]],s);
-    armor(shoulder,'metal',guard,0,.018,-.011,.319,.026);
-    armor(shoulder,'ivory',cap,0,.019,-.130,.147,.021,-.18);
-    armor(shoulder,s>0?'ivory':'shell',cap,0,.015,.133,.126,.017,.20);
-    armor(shoulder,'dark',mirror([[.058,-.047],[.231,-.061],[.279,-.005],[.256,-.088],[.207,-.141],[.083,-.106]],s),0,0,-.151,.088,.014);
-    for(let i=0;i<(s>0?3:4);i++){
-      const x=.111+i*.039;
-      box(shoulder,i===1?'dim':'edge',s*x,-.083-.012*i,-.204,.032,.013,.030,0,0,-s*.17);
+    const cap=s<0
+      ? [[-.058,.008],[.022,.117],[.104,.155],[.225,.112],[.320,.020],[.292,-.070],[.195,-.116],[.070,-.056]]
+      : [[-.048,.015],[.024,.128],[.127,.166],[.257,.138],[.343,.051],[.335,-.049],[.240,-.087],[.115,-.065],[.031,-.061]];
+    sculpt(shoulder,'dark',mirror(cap,s),0,-.027,0,.405,-1,{slices:24});
+    sculpt(shoulder,s>0?'ivory':'metal',mirror(cap,s),0,.012,-.080,.353,-1,{slices:25,curve:(u,v)=>.058*Math.sin(Math.abs(u)*12)-.025*v});
+    sculpt(shoulder,'ivory',mirror(cap.slice(0,6),s),0,.023,.091,.289,1,{slices:23,curve:(u,v)=>.055*Math.sin(Math.abs(u)*10)});
+    for(let j=0;j<3;j++){
+      sculpt(shoulder,j===0&&s<0?'ox':j===2?'metal':'shell',mirror([[.040,-.038],[.131,-.042],[.224,-.018],[.298,.029],[.282,-.041],[.215,-.089],[.142,-.110],[.058,-.084]],s),0,-.031-j*.052,-.153+j*.017,.104,-1,{slices:18,curve:(u,v)=>.028*Math.sin(Math.abs(u)*10)});
     }
-    if(s>0)armor(shoulder,'ox',mirror([[.089,.092],[.141,.098],[.183,.069],[.121,.060]],s),0,0,-.214,.021,.004,-.16);
-    plate(shoulder,'metal',s*.061,-.177,.123,.139,.138,.052,.029,.88);
-    line(shoulder,'edge',[s*.045,-.168,-.097],[s*.019,-.279,-.078],.019);
-    cylinder(elbow,'metal',0,0,0,.103,.182,'x');
-    cylinder(elbow,'edge',s*.1,0,0,.060,.028,'x');
-    plate(elbow,'dark',0,-.164,0,.18,.251,.178,.037,1.17);
-    plate(elbow,'shell',s*.022,-.144,.074,.196,.197,.139,.043,1.13);
-    plate(elbow,'ivory',s*.021,-.117,.155,.125,.042,.018,.012);
-    plate(elbow,'metal',s*.029,-.132,-.103,.154,.205,.075,.029,1.1);
-    box(elbow,'dim',s*.065,-.178,-.149,.017,.092,.013);
-    cylinder(elbow,'edge',0,-.275,0,.058,.044);
-    plate(elbow,'metal',0,-.349,.02,.152,.133,.144,.028,1.05);
-    for(let j=0;j<4;j++)plate(elbow,'dark',(j-1.5)*.035,-.39,.087,.027,.067,.053,.009);
-    plate(elbow,'metal',-s*.083,-.324,.061,.047,.074,.067,.012,1,0,0,-s*.25);
-    // Legs: recessed drive bundles, knee cap and inboard rotor, plated boots.
-    plate(thigh,'dark',0,-.19,0,.213,.347,.188,.043,1.11);
-    armor(thigh,'ivory',mirror([[-.10,-.102],[-.038,-.052],[.112,-.07],[.149,-.127],[.083,-.254],[.020,-.293],[-.077,-.265]],s),0,0,.096,.149,.020,-.04);
-    armor(thigh,'metal',mirror([[-.092,-.102],[.067,-.090],[.117,-.155],[.098,-.245],[.046,-.277],[-.084,-.232]],s),0,0,-.066,.112,.018);
-    armor(thigh,'edge',mirror([[.104,-.164],[.147,-.137],[.148,-.210],[.099,-.291],[.044,-.31],[.067,-.251]],s),0,0,-.104,.048,.013);
-    armor(thigh,'seal',mirror([[-.084,-.246],[.021,-.274],[.051,-.301],[.022,-.341],[-.062,-.329]],s),0,0,-.074,.096,.01);
-    if(s===1)box(thigh,'ox',s*.104,-.158,-.139,.034,.057,.014,0,0,s*.17);
-    for(const j of [-1,1])line(thigh,'edge',[j*.067,-.256,-.119],[j*.079,-.398,-.073],.017);
-    cylinder(knee,'seal',0,0,0,.106,.224,'x');
-    cylinder(knee,'metal',0,0,0,.082,.247,'x');
-    cylinder(knee,'edge',s*.127,0,0,.044,.022,'x');
-    plate(knee,'metal',0,.021,.109,.228,.153,.128,.036,.79);
-    plate(knee,'ivory',0,.033,.179,.146,.077,.023,.018,.8);
-    plate(knee,'dark',0,-.193,0,.232,.33,.236,.048,1.15);
-    armor(knee,'ivory',mirror([[-.093,-.108],[-.02,-.065],[.094,-.098],[.122,-.201],[.063,-.325],[-.023,-.338],[-.087,-.265]],s),0,0,.090,.149,.019);
-    armor(knee,'shell',mirror([[-.064,-.132],[.060,-.108],[.102,-.168],[.081,-.212],[-.021,-.232],[-.059,-.213]],s),0,0,-.119,.089,.014);
-    plate(knee,'metal',s*.014,-.198,-.103,.217,.256,.104,.036,1.14);
-    for(let j=0;j<3;j++)box(knee,j===1?'dim':'seal',0,-.138-j*.047,-.163,.126,.023,.021);
-    line(knee,'edge',[-s*.112,-.109,-.047],[-s*.129,-.333,-.034],.019);
-    cylinder(ankle,'seal',0,.012,0,.066,.15,'x');
+    cable(shoulder,'edge',[[s*.070,.011,-.264],[s*.128,.046,-.287],[s*.223,.048,-.279],[s*.292,.027,-.238]],.0085);
+    fastener(shoulder,-1,s*.097,.051,-.268,.016);
+    fastener(shoulder,-1,s*.254,.029,-.253,.014);
+    cylinder(shoulder,'dark',s*.046,-.041,0,.101,.149,'x',.090,14);
+    cylinder(shoulder,'metal',s*.048,-.109,.006,.080,.152,'x',.073,14);
+    cable(shoulder,'seal',[[s*.141,-.090,.045],[s*.144,-.167,.074],[s*.106,-.220,.061],[s*.050,-.274,.042]],.021);
+    cable(shoulder,'bruise',[[s*.109,-.112,-.106],[s*.117,-.175,-.111],[s*.082,-.218,-.109],[s*.035,-.279,-.085]],.012);
+    sculpt(shoulder,'edge',mirror([[.002,-.148],[.095,-.136],[.139,-.172],[.101,-.237],[.042,-.252],[.005,-.206]],s),0,0,.086,.101,1,{slices:16});
+    cylinder(elbow,'dark',0,0,0,.104,.180,'x',.094,14);
+    cylinder(elbow,'metal',0,0,0,.077,.196,'x',.079,14);
+    race(elbow,s*.100,0,0,.066,'x');
+    fastener(elbow,s,s*.108,0,0,.018,'x');
+    const bracer=mirror([[-.082,-.106],[-.041,-.061],[.069,-.079],[.111,-.133],[.090,-.214],[.038,-.260],[-.028,-.266],[-.074,-.221]],s);
+    sculpt(elbow,'dark',bracer,0,0,0,.176,-1,{slices:20});
+    sculpt(elbow,s<0?'shell':'ivory',bracer,0,0,.083,.128,1,{slices:23,curve:(u,v)=>.047*Math.sin((v+.27)*9)});
+    sculpt(elbow,s>0?'shell':'edge',bracer.map(([x,y])=>[x*.94,y]),0,-.015,-.092,.130,-1,{slices:21});
+    rack(elbow,s,s*.009,-.169,-.164,3);
+    fastener(elbow,-1,s*.049,-.090,-.169,.014);
+    cable(elbow,'edge',[[s*.104,-.085,-.047],[s*.118,-.123,-.06],[s*.100,-.208,-.041],[s*.048,-.281,-.017]],.013);
+    cylinder(elbow,'edge',0,-.274,0,.061,.049,'y',.061,12);
+    sculpt(elbow,'metal',jaw.map(([x,y])=>[x*.62,y*.59]),0,-.335,.04,.146,1,{slices:17});
+    for(let j=0;j<4;j++){
+      const x=(j-1.5)*.033,y=-.373+Math.abs(j-1.5)*.006;
+      cylinder(elbow,'dark',x,y,.075,.014,.061,'y',.014,7);
+      box(elbow,'edge',x,y-.023,.092,.016,.013,.011);
+    }
+    cable(elbow,'seal',[[-s*.053,-.301,.039],[-s*.091,-.326,.060],[-s*.076,-.366,.087],[-s*.053,-.374,.090]],.018);
+    // Low, separate floating thigh armour leaves a real black break at both hinges.
+    sculpt(thigh,'dark',upperLeg.map(([x,y])=>[x*.82,y]),0,-.020,0,.204,1,{slices:20});
+    sculpt(thigh,'ivory',mirror(upperLeg,s),0,0,.086,.167,1,{slices:24,curve:(u,v)=>.038*Math.sin((v+.34)*8)});
+    sculpt(thigh,s<0?'metal':'shell',mirror(upperLeg.map(([x,y])=>[x*.84,y]),s),0,-.006,-.060,.163,-1,{slices:22});
+    sculpt(thigh,'edge',mirror([[.061,-.104],[.130,-.069],[.156,-.110],[.138,-.211],[.085,-.299],[.044,-.209]],s),0,0,-.100,.118,-1,{slices:18});
+    fastener(thigh,-1,s*.053,-.107,-.143,.013);
+    cable(thigh,'seal',[[s*.110,-.124,-.087],[s*.130,-.213,-.089],[s*.073,-.332,-.050],[s*.048,-.381,-.026]],.016);
+    for(const j of [-1,1]){
+      line(thigh,j===s?'bruise':'edge',[j*.061,-.263,-.112],[j*.068,-.397,-.067],.014,8);
+      line(thigh,'dark',[j*.062,-.340,-.086],[j*.067,-.402,-.064],.023,8);
+    }
+    cylinder(knee,'dark',0,0,0,.107,.228,'x',.103,16);
+    cylinder(knee,'metal',0,0,0,.081,.258,'x',.081,15);
+    race(knee,s*.137,0,0,.066,'x');
+    fastener(knee,s,s*.143,0,0,.019,'x');
+    sculpt(knee,'ivory',diode.map(([x,y])=>[x*1.87,y*1.46]),0,.021,.127,.136,1,{slices:20,rotation:[0,0,.12]});
+    const calve=mirror([[-.096,-.107],[-.057,-.071],[.061,-.078],[.126,-.154],[.118,-.225],[.079,-.297],[.029,-.339],[-.034,-.346],[-.092,-.281]],s);
+    sculpt(knee,'dark',calve,0,0,0,.230,1,{slices:20});
+    sculpt(knee,'ivory',calve,0,0,.085,.160,1,{slices:25});
+    sculpt(knee,'metal',calve,0,.003,-.096,.152,-1,{slices:22,curve:(u,v)=>.031*Math.sin((v+.31)*10)});
+    rack(knee,s,s*.012,-.183,-.185,5);
+    cable(knee,'edge',[[s*.090,-.116,-.098],[s*.127,-.159,-.108],[s*.109,-.267,-.133],[s*.046,-.327,-.110]],.014);
+    fastener(knee,-1,s*.018,-.281,-.186,.013);
+    cylinder(ankle,'dark',0,.012,0,.066,.15,'x',.066,12);
+    // Preserve original outsole envelope for walking contacts.
     plate(ankle,'dark',0,-.085,.055,.252,.149,.386,.045,1.02);
-    plate(ankle,'metal',0,-.059,.104,.247,.128,.289,.044,.84);
-    plate(ankle,'edge',0,-.066,.234,.19,.059,.044,.014,.84);
+    const toe=[[-.097,-.049],[-.105,-.004],[-.084,.030],[-.053,.040],[.054,.040],[.086,.026],[.106,-.002],[.090,-.049]];
+    sculpt(ankle,'metal',toe,0,-.063,.116,.250,1,{slices:22,curve:(u,v)=>.014*Math.sin(u*25)});
+    sculpt(ankle,'edge',toe.map(([x,y])=>[x*.9,y*.48]),0,-.072,.215,.071,1,{slices:18});
     for(let j=-1;j<=1;j++)box(ankle,'seal',j*.058,-.129,.047,.034,.034,.352);
-    plate(ankle,'shell',0,-.033,-.1,.181,.077,.075,.021,1.1);
+    sculpt(ankle,'shell',jaw.map(([x,y])=>[x*.68,y*.49]),0,-.050,-.105,.084,-1,{slices:16});
   }
   for(const [owner, materials] of pending){
     for(const [key,b] of materials){
@@ -233,7 +315,7 @@ export function makeRobot(T) {
       g.setAttribute('color',new T.Float32BufferAttribute(b.col,3));
       g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
       g.computeBoundingSphere();
-      const mesh=new T.Mesh(g,M[key]); mesh.castShadow=key!=='blue'&&key!=='dim';mesh.receiveShadow=false;owner.add(mesh);
+      const mesh=new T.Mesh(g,M[key]);mesh.castShadow=key!=='blue'&&key!=='dim';mesh.receiveShadow=key!=='blue'&&key!=='dim';mesh.userData.finish=key;owner.add(mesh);
     }
   }
   pending.clear();
@@ -274,5 +356,5 @@ export function makeRobot(T) {
     if(grounded)hips.position.y=T.MathUtils.lerp(groundOffset(),hips.position.y,fold);
   }
   pose();
-  return {group,pose};
+  return {group,pose,rig:{hips,torso,head,legs:limbs}};
 }

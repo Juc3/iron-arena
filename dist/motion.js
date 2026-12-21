@@ -1,3 +1,4 @@
+export const TOP_SPEED=2.85;
 export const ROLL = Object.freeze({duration:.68, activeStart:.07, activeEnd:.49, iframeStart:.13, iframeEnd:.31, distance:3.15})
 const PI=Math.PI, TAU=PI*2;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -19,7 +20,7 @@ export function step(s,input,dt,radius=17){
  if(input.roll && s.rollTime===null && s.stamina>=25){
   if(norm>.17){s.rollX=x/norm;s.rollZ=z/norm;}
   else {s.rollX=Math.sin(s.heading);s.rollZ=Math.cos(s.heading);}
-  s.heading=Math.atan2(s.rollX,s.rollZ); s.rollTime=0;s.vx=0;s.vz=0;s.rolls++;s.stamina-=25;
+  s.heading=Number.isFinite(input.faceYaw)?input.faceYaw:Math.atan2(s.rollX,s.rollZ); s.rollTime=0;s.vx=0;s.vz=0;s.rolls++;s.stamina-=25;
  }
  if(s.rollTime!==null){
   const next=Math.min(ROLL.duration,s.rollTime+dt),d=rollTravel(next)-rollTravel(s.rollTime);
@@ -28,12 +29,13 @@ export function step(s,input,dt,radius=17){
   s.move=0;
  }else{
   const blend=1-Math.exp(-dt*(norm>.09?10:15));
-  s.vx+=(x*4.15-s.vx)*blend;s.vz+=(z*4.15-s.vz)*blend;
+  s.vx+=(x*TOP_SPEED-s.vx)*blend;s.vz+=(z*TOP_SPEED-s.vz)*blend;
   let speed=Math.hypot(s.vx,s.vz);
-  if(norm>.13)s.heading+=angleDiff(s.heading,Math.atan2(x,z))*(1-Math.exp(-16*dt));
-  s.x+=s.vx*dt;s.z+=s.vz*dt;s.move=clamp(speed/4.15);
+  if(!Number.isFinite(input.faceYaw)&&norm>.13)s.heading+=angleDiff(s.heading,Math.atan2(x,z))*(1-Math.exp(-16*dt));
+  s.x+=s.vx*dt;s.z+=s.vz*dt;s.move=clamp(speed/TOP_SPEED);
   s.phase+=speed*dt*(TAU/1.72);s.stamina=Math.min(100,s.stamina+29*dt);s.iFrames=false;
  }
+ if(Number.isFinite(input.faceYaw))s.heading=input.faceYaw;
  let d=Math.hypot(s.x,s.z);
  if(d>radius){s.x*=radius/d;s.z*=radius/d;
  const dot=(s.x*s.vx+s.z*s.vz)/(radius*radius);

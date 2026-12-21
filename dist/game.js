@@ -8,6 +8,10 @@ import {makeEnemies} from './enemies.js';
 import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
 import {viewFov,requestView,firstAimPitch,firstFrame} from './view-mode.js';
+import {applyArmorMaterials} from './armor-materials.js';
+import {makeGait,buildFootIK} from './foot-gait.js';
+import {makeMotionLens,motionCues} from './motion-lens.js';
+import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
 const by=id=>document.getElementById(id);
 const canvas=by('view'), loading=by('loading');
 const motionAudit=runAudit();
@@ -64,6 +68,12 @@ for(const [x,z,yaw] of [[-13,14,.16],[-17,7,.58],[-6,18,-.16]]){
  beam.position.set(x,6,z);beam.rotation.set(-.19,yaw,-.28);haze.add(beam);
 }
 const opponents=makeEnemies(T,world);
+const armor=applyArmorMaterials(T,[hero.group,...opponents.targets.map(t=>t.group)],{touch});
+const gait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
+const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
+const lens=makeMotionLens(T,renderer);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const toggles={bob:true,blur:true};
 const lockRing=new T.Mesh(new T.RingGeometry(.40,.435,4,1,Math.PI/4),new T.MeshBasicMaterial({color:0xd3f9ef,transparent:true,opacity:.94,depthTest:false,toneMapped:false}));
 lockRing.visible=false;lockRing.renderOrder=20;world.add(lockRing);
 let locked=null;
@@ -82,7 +92,9 @@ const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll');
 let state=createState(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
-let perspective='third',queuedView=null,viewSnap=false,firstElevation=0;
+let perspective='third',queuedView=null,viewSnap=false,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
+const rollAxis=new T.Vector3();
+let modelIndex=-1,modelYaw=.52,modelPitch=.12;
 let mode='auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
 const profiles={third:{scale:touch?.78:.92,tuned:0,frames:[]},first:{scale:touch?.78:.92,tuned:0,frames:[]}};
 const dtFixed=1/60, tmp=new T.Vector3();
@@ -135,7 +147,7 @@ rollButton.addEventListener('pointerdown',e=>{
 for(const type of ['pointerup','pointercancel','lostpointercapture'])rollButton.addEventListener(type,e=>{if(e.pointerId===rollID)clearRoll();});
 canvas.addEventListener('pointerdown',e=>{
  if(e.button>0)return;
- if(e.pointerType==='touch'&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.43){startStick(e,canvas);return;}
+ if(modelIndex<0&&e.pointerType==='touch'&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.43){startStick(e,canvas);return;}
  if(lookID!==null)return;
  lookID=e.pointerId;lookStarted=e.pointerType!=='touch';lastLookX=e.clientX;lastLookY=e.clientY;canvas.setPointerCapture(e.pointerId);
 });
@@ -145,6 +157,7 @@ canvas.addEventListener('pointermove',e=>{
  const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;
  if(!lookStarted&&Math.hypot(dx,dy)<4)return;
  lookStarted=true;const sensitivity=e.pointerType==='touch'?Math.max(.82,Math.min(1.28,420/innerWidth)):1;
+ if(modelIndex>=0){modelYaw-=dx*.008*sensitivity;modelPitch=Math.max(-.20,Math.min(.45,modelPitch+dy*.005));lastLookX=e.clientX;lastLookY=e.clientY;return;}
  if(!locked)yaw-=dx*.006*sensitivity;pitch=Math.max(-.10,Math.min(.46,pitch+dy*.004*sensitivity));
  if(Math.abs(dx)+Math.abs(dy)>2)turned=true;
  lastLookX=e.clientX;lastLookY=e.clientY;
@@ -161,7 +174,7 @@ function clearInput(){keys.clear();clearStick();clearLook();clearRoll();rollQueu
 addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);document.addEventListener('visibilitychange',clearInput);
 const key=(a,b)=>keys.has(a)||keys.has(b);
 function advance(){
- if(by('report').open)return;
+ if(by('report').open||modelIndex>=0)return;
  let sx=stickX+(key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0);
  let sz=stickZ+(key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0);
  if(!locked&&(keys.has('KeyQ')||keys.has('KeyE'))){yaw+=(keys.has('KeyQ')?1:-1)*dtFixed*1.64;turned=true;}
@@ -169,12 +182,13 @@ function advance(){
  const bearing=locked?targetBearing(state.x,state.z,locked):yaw;
  if(locked)yaw=easeHeading(yaw,bearing,dtFixed*(perspective==='first'?.57:1));
  const forwardX=Math.sin(bearing),forwardZ=Math.cos(bearing),previous=state.rolls,oldX=state.x,oldZ=state.z;
- step(state,{x:sz*forwardX-sx*forwardZ,z:sz*forwardZ+sx*forwardX,roll:rollQueued},dtFixed,arena.radius-.63);
+ step(state,{x:sz*forwardX-sx*forwardZ,z:sz*forwardZ+sx*forwardX,roll:rollQueued,faceYaw:locked?bearing:undefined},dtFixed,arena.radius-.63);
  for(const t of opponents.targets)clearTargetOverlap(state,oldX,oldZ,t);
- if(locked&&state.rollTime===null)state.heading=easeHeading(state.heading,targetBearing(state.x,state.z,locked),dtFixed);
+ if(locked)state.heading=targetBearing(state.x,state.z,locked);
+ gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null);
  rollQueued=false;if(state.rolls>previous)rolled=true;if(state.move>.32)moved=true;
 }
-function restart(){state=createState();yaw=0;pitch=.136;queuedView=null;firstElevation=0;viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
+function restart(){state=createState();idleDirector.reset();gait.reset(state);prevYaw=0;bob=0;yaw=0;pitch=.136;queuedView=null;firstElevation=0;viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
 function auditLine(name,value,ok=true){
  const line=document.createElement('div');line.className='result';const label=document.createElement('span'),data=document.createElement('b');
  label.textContent=name;data.textContent=value;if(!ok)data.className='warn';line.append(label,data);return line;
@@ -185,14 +199,28 @@ function frameStats(){
 }
 function paintAudit(){
  let info=renderer.info.render,f=frameStats();
- const g=graphics.stats(),weatherStats=sky.stats();
- const items=[auditLine('Camera view',perspective==='first'?'First person':'Third person'),auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
+ const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats();
+ const items=[auditLine('Camera view',perspective==='first'?'First person':'Third person'),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
 }
+function chooseModel(n){
+ modelIndex=(n+6)%6;modelYaw=.52;modelPitch=.12;
+ by('modelName').textContent=modelIndex===0?'Aurelian · Hero':opponents.targets[modelIndex-1].name;
+ viewSnap=true;
+}
+function toggleModels(){
+ if(modelIndex>=0){modelIndex=-1;viewSnap=true;by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('models').textContent='MODELS';}
+ else if(state.rollTime===null){chooseModel(0);by('game').classList.add('inspecting');by('modelControls').hidden=false;by('models').textContent='EXIT';}
+ clearInput();prevYaw=yaw;bob=0;
+}
+by('models').addEventListener('click',toggleModels);
+by('modelPrev').addEventListener('click',()=>chooseModel(modelIndex-1));
+by('modelNext').addEventListener('click',()=>chooseModel(modelIndex+1));
+for(const k of ['bob','blur']){const opt=by(k+'Opt');opt.addEventListener('click',()=>{toggles[k]=!toggles[k];opt.textContent=(k==='bob'?'Bob ':'Blur ')+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));});}
 function applyPerspective(value){
  if(value===perspective)return;
- perspective=value;viewSnap=true;viewX=state.x;viewZ=state.z;
+ perspective=value;viewSnap=true;viewX=state.x;viewZ=state.z;observedP95=Infinity;fxStatsAt=0;
  firstElevation=firstAimPitch(pitch,state.x,state.z,locked);
  size();profiles[perspective].tuned=elapsed;
  const first=perspective==='first';actor.visible=!first;
@@ -221,25 +249,44 @@ function render(now){
   activeProfile.tuned=elapsed;let old=activeProfile.scale,f=frameStats();if(f.p95>32)activeProfile.scale=Math.max(.65,old-.08);else if(f.p95<20)activeProfile.scale=Math.min(touch?.89:.99,old+.04);
   if(old!==activeProfile.scale)size();
  }
- if(!by('report').open){patrolTime+=dt;opponents.update(patrolTime);}
+ if(!by('report').open&&modelIndex<0){patrolTime+=dt;opponents.update(patrolTime);}
  accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}
  const r=state.rollTime===null?null:rollPose(state.rollTime);
  if(!r&&queuedView){applyPerspective(queuedView);queuedView=null;viewBtn.removeAttribute('title');}
- actor.position.set(state.x,r?.lift||0,state.z);actor.rotation.y=state.heading;
- body.rotation.x=r?.angle||0;
- if(actor.visible)hero.pose({phase:state.phase,move:state.move,roll:r?.u??null,time:elapsed,grounded:true});
+ actor.position.set(state.x,r?.lift||0,state.z);
+ actor.visible=modelIndex>=0?modelIndex===0:perspective==='third';
+ const actualHeading=locked?targetBearing(state.x,state.z,locked):state.heading;
+ actor.rotation.y=actualHeading;
+ if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
+ else body.quaternion.identity();
+ const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&gait.data.move<.045&&!gait.data.active});
+ if(actor.visible){
+  const staged=modelIndex>=0,move=staged?0:(solveFeet?gait.data.move:state.move);
+  hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true});
+  if(!r&&!staged){applyIdleArt(hero.rig,idlePose);solveFeet?.(gait.data,actualHeading);}
+ }
  contact.position.x=state.x;contact.position.z=state.z;
  const follow=1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
  const first=perspective==='first';
+ if(elapsed>=fxStatsAt){fxStatsAt=elapsed+.58;observedP95=frames.length>12?(frameStats()?.p95??Infinity):Infinity;}
+ const hardCut=viewSnap||modelIndex>=0||by('report').open||document.hidden;
+ const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw,previousYaw:prevYaw,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:toggles.blur,healthy:observedP95<26,hardCut});prevYaw=yaw;
+ bob=hardCut||reduce.matches||!toggles.bob?0:bob+(cue.bob-bob)*(1-Math.exp(-dt*18));
  const targetPitch=firstAimPitch(pitch,state.x,state.z,locked);
  firstElevation+=(targetPitch-firstElevation)*(1-Math.exp(-dt*13));
- const frame=first?firstFrame({x:state.x,z:state.z,yaw,elevation:firstElevation}):lockFrame({x:viewX,z:viewZ,yaw,pitch,portrait:camera.aspect<.89,locked:!!locked},locked??undefined);
+ let frame=first?firstFrame({x:state.x,z:state.z,yaw,elevation:firstElevation}):lockFrame({x:viewX,z:viewZ,yaw,pitch,portrait:camera.aspect<.89,locked:!!locked},locked??undefined);
+ if(modelIndex>=0){
+  const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z, center=t?Math.max(.72,t.height*.82):1.14;
+  const range=innerWidth/innerHeight<.89?3.20:2.94,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
+  frame={camera:[x+Math.sin(ang)*range,center+.28+modelPitch*range,z+Math.cos(ang)*range],aim:[x,center,z]};
+ }else{frame.camera[1]+=bob;frame.aim[1]+=bob;}
  tmp.fromArray(frame.camera);
- if(!first){const lim=arena.radius+2.6,d=Math.hypot(tmp.x,tmp.z);if(d>lim){tmp.x*=lim/d;tmp.z*=lim/d;}}
+ if(!first&&modelIndex<0){const lim=arena.radius+2.6,d=Math.hypot(tmp.x,tmp.z);if(d>lim){tmp.x*=lim/d;tmp.z*=lim/d;}}
  if(viewSnap||first)camera.position.copy(tmp);
  else camera.position.lerp(tmp,1-Math.exp(-dt*13));
  viewSnap=false;aim.fromArray(frame.aim);camera.lookAt(aim);
- if(locked){
+ lockRing.visible=!!locked&&modelIndex<0;
+ if(locked&&modelIndex<0){
   lockRing.position.set(locked.x,locked.height,locked.z);lockRing.quaternion.copy(camera.quaternion);
   lockRing.scale.setScalar(Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
  }
@@ -251,7 +298,7 @@ function render(now){
  const ready=String(!r&&state.stamina>=25);if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  sky.update(elapsed,camera,state);
- renderer.render(world,camera);
+ lens.draw(world,camera,cue.blur,innerWidth,innerHeight,scale);
  if(!loading.hidden)loading.hidden=true;
  if(by('report').open&&now-lastAudit>850){lastAudit=now;paintAudit();}
 }
