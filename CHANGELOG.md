@@ -115,3 +115,11 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - **Training Shift:** south-facing dock, marked approach, distinct held target locks and completed locked-roll check; dodge timing, free floor, deterministic reset, visible recovery feedback, contrast and WebGL recovery fixes. [Souls design study](research/souls-design-study.md).
 - **The Foundry:** original six-model Blender roster, Roman Foundry court, ten weather presets, first-/third-person movement and model inspection.
 - **Art & Motion Lab and first playable:** layered armor, planted footwork, 256 idle variants, optional motion effects, touch controls, and the core roll and lock audits. See the [full release history](README.md#release-history).
+
+## December 21, 2026: test build log
+
+These are test builds, not updates to the production game.
+
+- **Praetor Motion Lab:** Blender-authored character and one grounded, two-handed attack; frame scrubber and silhouette comparison. [Source, notes and checks](https://github.com/Juc3/iron-arena/tree/lab/praetor-motion)
+- **Animation overhaul:** new player idle, gait and dodge motion, 15 player attacks and 10 enemy attacks, plus the isolated Die Drop comparison. [Source and test changelog](https://github.com/Juc3/iron-arena/tree/lab/animation-overhaul)
+- **Endless & Ink (in testing):** one-at-a-time Endless fights, no tutorial overlays during play, exterior-only Praetor ink, revised weapon contact, and an arena art pass. Includes hit effects for both sides, distinct enemy mechanisms, and a vertical camera zoom slider. [Working branch](https://github.com/Juc3/iron-arena/tree/lab/endless-ink)
