@@ -270,3 +270,8 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #objective,#combatCue{display:none!important}
 #metrics{background:none;border:0;box-shadow:none;text-shadow:0 2px 5px #120e13;padding:8px 0}
 #combatVitals{background:none;border:0;box-shadow:none;padding:3px 0;text-shadow:0 1px 3px #120e13,0 1px 6px #120e13}
+
+.zoom-option{display:grid;grid-template-columns:1fr 54px;align-items:center;gap:10px;min-height:130px;margin-top:3px}
+.zoom-option label{display:block;font-weight:700}
+.zoom-option output{display:block;margin:4px 0;font-variant-numeric:tabular-nums;color:#eed39f}
+#cameraZoom{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;inline-size:116px;block-size:46px;justify-self:center;margin:0;accent-color:#d8b478}
