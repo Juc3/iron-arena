@@ -275,3 +275,28 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 .zoom-option label{display:block;font-weight:700}
 .zoom-option output{display:block;margin:4px 0;font-variant-numeric:tabular-nums;color:#eed39f}
 #cameraZoom{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;inline-size:116px;block-size:46px;justify-self:center;margin:0;accent-color:#d8b478}
+
+/* Touch layout overrides are opt-in per control and per orientation. */
+#touchLayoutSafe{position:fixed;inset:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));visibility:hidden;pointer-events:none}
+@media (pointer:coarse),(max-width:670px){
+ #game .touch-relocated{position:fixed!important;left:var(--touch-x)!important;top:var(--touch-y)!important;right:auto!important;bottom:auto!important;width:var(--touch-size)!important;height:var(--touch-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;transform:translate(-50%,-50%)!important;margin:0!important;padding-inline:3px!important;line-height:1!important;letter-spacing:normal;z-index:4}
+ #game .touch-relocated[hidden]{display:none!important}
+ #modelControls:has(.touch-relocated){left:0;right:0;margin-inline:auto;transform:none}
+}
+#touchLayoutEditor{width:min(94vw,460px);max-height:92vh;padding:13px;background:#1a1922;color:#f3dfbe;border:1px solid var(--border);border-radius:12px;overflow:auto;overscroll-behavior:contain}
+#touchLayoutEditor::backdrop{background:#090811b0}
+#touchLayoutEditor .report-head{margin-bottom:8px}
+#touchLayoutEditor button,#touchLayoutEditor select{min-height:44px}
+#touchLayoutMap{position:relative;width:min(100%,180px);max-width:100%;margin:0 auto 9px;background:radial-gradient(ellipse,#66513d,#3d322d);border:1px solid #a38e74;border-radius:9px;touch-action:none;user-select:none;overflow:hidden}
+@media (orientation:landscape){#touchLayoutMap{width:min(100%,300px)}}
+#touchLayoutMap button{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;font-size:clamp(5px,1.8vw,9px);border-radius:8px;touch-action:none;background:#221b26}
+#touchLayoutMap button[hidden]{display:none}
+#touchLayoutMap button[aria-pressed=true]{z-index:2;background:#ffca7b;color:#1c1614;outline:2px solid #fff}
+.touch-layout-tools{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:4px 12px}
+.touch-layout-tools label{font-size:13px;font-weight:650}
+.touch-layout-tools select{background:#24202b;color:inherit;max-width:100%;border:1px solid var(--border);padding-inline:8px}
+.touch-layout-tools input{height:44px;width:100%;margin:0;accent-color:#dfb678}
+#touchLayoutStatus{font-size:13px;line-height:1.25;min-height:1.25em;margin:4px 0 9px}
+#touchLayoutEditor footer{display:flex;gap:8px}
+#touchLayoutEditor footer button{flex:1;padding-inline:6px}
+#touchLayoutSave{background:#604b3e;border-color:#ebc98c}
