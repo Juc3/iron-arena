@@ -1,10 +1,11 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const {ISO_ELEVATION,clampIsoElevation,isoOrbitGesture}=require('./dist/isometric.js');
 const file=fs.readFileSync('dist/game.js','utf8');
 const mock=()=>({style:{},classList:{add(){},remove(){}},events:{}, captures:new Set(), addEventListener(k,f){this.events[k]=f;}, setPointerCapture(id){this.captures.add(id)},hasPointerCapture(id){return this.captures.has(id)},releasePointerCapture(id){this.captures.delete(id)}, getBoundingClientRect(){return {left:20,top:687,width:78,height:78}}});
 const stick=mock(),knob=mock(),rollButton=mock(),canvas=mock(),orbitButton=mock();
-const ctx={firstDodge:[],traceDodge:(t,event)=>t.push(event),stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
-vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1;let cameraYaw=.785,orbitStart=0,orbitBase=.785,orbitID=null,orbitMoved=false,cameraManual=false,shadowAt=0;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned,cameraYaw,orbitMoved,orbitID});',ctx);
-const e=(pointerId,clientX,clientY,pointerType='touch')=>({pointerId,clientX,clientY,pointerType,button:0,preventDefault(){}});
+const ctx={ISO_ELEVATION,clampIsoElevation,isoOrbitGesture,firstDodge:[],traceDodge:(t,event)=>t.push(event),stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
+vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1;let cameraYaw=.785,cameraElevation=ISO_ELEVATION,orbitStartX=0,orbitStartY=0,orbitBaseYaw=.785,orbitBaseElevation=ISO_ELEVATION,orbitID=null,orbitMoved=false,cameraManual=false,shadowAt=0;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned,cameraYaw,cameraElevation,orbitMoved,orbitID});',ctx);
+const e=(pointerId,clientX,clientY,pointerType='touch')=>({pointerId,clientX,clientY,pointerType,button:0,preventDefault(){},stopPropagation(){}});
 canvas.events.pointerdown(e(11,120,630));assert.equal(ctx.get().stickID,11);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.transform.includes('61px'));
 canvas.events.pointermove(e(11,121,629));assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().stickZ,0);
 canvas.events.pointermove(e(11,150,600));assert.ok(Math.abs(Math.hypot(ctx.get().stickX,ctx.get().stickZ)-1)<1e-9);
@@ -18,9 +19,20 @@ console.log('PASS floating start, dead zone, analog clamp, fixed camera, move+lo
 
 const firstOrbit=ctx.get().cameraYaw;
 stick.events.pointerdown(e(19,58,724));orbitButton.events.pointerdown(e(20,34,540));
-orbitButton.events.pointermove(e(20,38,555));assert.equal(ctx.get().cameraYaw,firstOrbit);
+orbitButton.events.pointermove(e(20,34,544));assert.equal(ctx.get().cameraYaw,firstOrbit);assert.equal(ctx.get().cameraElevation,ISO_ELEVATION);
+orbitButton.events.pointermove(e(23,34,505));assert.equal(ctx.get().cameraElevation,ISO_ELEVATION);
+orbitButton.events.pointermove(e(20,34,505));assert.equal(ctx.get().cameraYaw,firstOrbit);assert(ctx.get().cameraElevation>ISO_ELEVATION);
 orbitButton.events.pointermove(e(20,75,560));assert(ctx.get().cameraYaw<firstOrbit);assert.equal(ctx.get().stickID,19);
-const chosen=ctx.get().cameraYaw;orbitButton.events.pointerup(e(20,75,560));assert.equal(ctx.get().cameraYaw,chosen);
+const chosen=ctx.get().cameraYaw;orbitButton.events.pointerup(e(20,75,560));assert(Math.abs(ctx.get().cameraYaw-chosen)<1e-12);
 assert.equal(ctx.get().orbitID,null);assert.equal(ctx.get().stickID,19);
 stick.events.pointercancel(e(19,58,724));assert.equal(ctx.get().stickID,null);
 console.log('PASS camera button hold-drag, independent stick capture, release keeps view.');
+
+const retainedTilt=ctx.get().cameraElevation;
+orbitButton.events.keydown({...e(21,0,0),code:'ArrowUp'});
+assert(ctx.get().cameraElevation>retainedTilt);assert(Math.abs(ctx.get().cameraYaw-chosen)<1e-12);
+orbitButton.events.pointerdown(e(22,34,540));orbitButton.events.pointermove(e(22,34,700));
+assert(ctx.get().cameraElevation<ISO_ELEVATION);
+orbitButton.events.pointercancel(e(22,34,700));
+assert.equal(ctx.get().orbitID,null);assert(!orbitButton.captures.has(22));
+console.log('PASS vertical touch tilt, dead zone, pointer ownership, keyboard tilt and cancellation.');
