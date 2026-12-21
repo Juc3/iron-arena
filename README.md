@@ -124,3 +124,7 @@ Add a dated entry here with each new release. Keep older entries and tag release
 ### 0.0.2 animation overhaul test
 
 [Motion changes, comparison controls, and rebuild notes](research/praetor-animation-overhaul-002.md). This test branch keeps the existing arena and simulation while changing how the rigs move.
+
+### 0.0.2 Endless & Ink test
+
+[Revisions, references and audits](research/endless-and-ink-002.md). Start with **Practice → Endless**. Camera zoom is under **Debug → Visuals → Camera & motion**. To restore the verified upgraded stone files from this branch, run `npm run build:endless-stone`.
