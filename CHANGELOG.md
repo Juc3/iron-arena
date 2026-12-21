@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Foundry Midnight & Ink (0.0.2)
+
+- Rebuilt **Cel-Shaded · Ink & Brass** with original comic-book contour ink, hard shadow bands and surface hatching.
+- Added **Foundry Midnight**, an eleventh world sky with substantially darker fill. Eight arc-lamp fixtures surround the coliseum; four supply local, non-shadow-casting light.
+- Added **Lamp effects** under **Debug → Visuals** for comparing shader-based beams, glow and rough floor sheen with direct lighting only. These effects are not hardware ray tracing.
+- [Art references and graphics audit](research/foundry-night-and-ink-002.md)
+
+
 ## 2026-12-21 — Armory Moves & Clarity (0.0.2)
 
 - Replaced cosmetic swing variants in normal play with **15 separately selectable moves**. Touch: three named buttons. Desktop: **J/K/L**. Rail & Pike retains its original calibrated attack and input.

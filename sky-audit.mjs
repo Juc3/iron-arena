@@ -41,12 +41,12 @@ const luminance=rgb=>rgb.map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce(
 const colorDistance=(p,q)=>Math.sqrt(p.reduce((s,n,i)=>s+(n-q[i])**2,0)/p.length);
 const textKind=p=>[p.id,p.name,p.kind,JSON.stringify(p.FX)].join(' ').toLowerCase();
 
-check('10 unique, named weather presets with useful descriptions',()=>{
+check('11 unique, named weather presets with useful descriptions',()=>{
   assert.ok(Array.isArray(SKY_PRESETS));
-  assert.equal(SKY_PRESETS.length,10);
+  assert.equal(SKY_PRESETS.length,11);
   const unique=(f)=>new Set(SKY_PRESETS.map(p=>String(p[f]).trim().toLowerCase()));
-  assert.equal(unique('id').size,10);
-  assert.equal(unique('name').size,10);
+  assert.equal(unique('id').size,11);
+  assert.equal(unique('name').size,11);
   for(const p of SKY_PRESETS){
     assert.match(String(p.id),/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/i);
     assert.ok(typeof p.name==='string'&&p.name.trim().length>=3,`Missing label: ${p.id}`);
@@ -164,7 +164,8 @@ check('scheduler issues one capped volume pass on refresh then restores render t
     sky.setPreset(p.id);
     assert.equal(particles.visible,p.kind!=='none','Particle switch did not match preset');
     assert.equal(world.fog.density,p.fogDensity);
-    assert.ok(fill.intensity>=.9&&rim.intensity>=1.2,`${p.id}: baseline fill/rim fell below planned floor`);
+    if(p.lightBalance){assert.equal(fill.intensity,p.lightBalance.fill);assert.equal(rim.intensity,p.lightBalance.rim);}
+    else assert.ok(fill.intensity>=.9&&rim.intensity>=1.2,`${p.id}: baseline fill/rim fell below planned floor`);
     assert.equal(sun.intensity,p.sunIntensity);
   }
 });

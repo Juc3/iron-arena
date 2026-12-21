@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Latest 0.0.2 graphics pass:** Open **Debug → Visuals** for Borderlands-inspired **Cel-Shaded · Ink & Brass**, the darker **Foundry Midnight** preset, and the **Lamp effects** comparison. See the [changelog](CHANGELOG.md) and [visual research](research/foundry-night-and-ink-002.md).
+
 **Current version: 0.0.2 · Isometric Foundry**
 
 Original robot action prototype in the established Roman-industrial Foundry, now built around an orbitable orthographic camera with a diagonal default. Combat Lab starts on an empty floor. Equip one of five original weapon families, try its three attacks, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.

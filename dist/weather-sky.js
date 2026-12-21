@@ -127,7 +127,10 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
  const boltMat=new T.LineBasicMaterial({color:0xafa9ee,transparent:true,opacity:.65,toneMapped:false,depthWrite:false});
  const boltGeo=new T.BufferGeometry().setFromPoints([[19,27,-20],[19.6,22,-20],[18.7,21,-20],[20,17,-20],[19.9,11,-20]].map(p=>new T.Vector3(...p)));
  const bolt=new T.Line(boltGeo,boltMat);bolt.visible=false;world.add(bolt);
- const fill=world.children.find(n=>n.isHemisphereLight),neutral=new T.Color('#cdd9f0'),fogFallback=world.fog;
+ const fill=world.children.find(n=>n.isHemisphereLight);
+ const gate=world.children.find(n=>n.isSpotLight&&n.name==='Pale stone return at training gate');
+ const baseline={probe:world.environmentIntensity,gate:gate?.intensity,exposure:renderer.toneMappingExposure};
+ const neutral=new T.Color('#cdd9f0'),fogFallback=world.fog;
  let quality='auto',current=presets[0],nextAt=0,target=null,dirty=true,good=enabled,validated=false,renders=0;
  const sunPosition=new T.Vector3(),lightColor=new T.Color();
  function setMode(mode){
@@ -148,6 +151,18 @@ export function makeWeatherSky(T,world,renderer,{sun,rim,touch=false}={}){
   if(sun){sun.color.set(p.sunColor);sun.intensity=p.sunIntensity;sunPosition.copy(uniforms.sun.value).multiplyScalar(27);sunPosition.y=Math.max(9,sunPosition.y);sun.position.copy(sunPosition);}
   if(fill){lightColor.set(p.zenith).lerp(neutral,.70);fill.color.copy(lightColor);fill.intensity=.90+Math.min(1.7,p.sunIntensity)*.12;}
   if(rim)rim.intensity=Math.max(1.20,Math.min(1.72,1.22+p.sunIntensity*.15));
+  if(p.lightBalance){
+   const b=p.lightBalance;
+   if(fill){fill.color.set('#809fd7');fill.intensity=b.fill;}
+   if(rim)rim.intensity=b.rim;
+   if(gate)gate.intensity=baseline.gate*b.gate;
+   world.environmentIntensity=baseline.probe*b.probe;
+   if(baseline.exposure!==undefined)renderer.toneMappingExposure=b.exposure;
+  }else{
+   if(gate)gate.intensity=baseline.gate;
+   world.environmentIntensity=baseline.probe;
+   if(baseline.exposure!==undefined)renderer.toneMappingExposure=baseline.exposure;
+  }
   fx.mode.value=KINDS[p.kind]??0;fx.amount.value=p.FX;particles.visible=fx.mode.value>0&&p.FX>0;
   skyUniforms.available.value=0;bolt.visible=false;dirty=true;
   return p;

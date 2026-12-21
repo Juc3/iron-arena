@@ -53,12 +53,20 @@ export const SKY_PRESETS = [
   id:'blue-hour', name:'Blue Hour', description:'Indigo overhead, a fading rose horizon, and a clear view across the coliseum.',
   horizon:'#d099af', zenith:'#222f66', low:'#493e68', high:'#d093b0',
   fogColor:'#83819e', fogDensity:.013, sunColor:'#e3abc2', sunIntensity:1.27, sun:[19,9,-27],
-  clouds:.42, altitude:58, depth:23, wind:.49, kind:'none', FX:0
+  clouds:.42, altitude:58, depth:23, wind:.49, kind:'none', FX:0, arenaLights:.42
  },
  {
   id:'moonlit-night', name:'Moonlit Night', description:'A blue-silver moon cuts through thin clouds; braziers stay warm against the stone.',
   horizon:'#536585', zenith:'#121c3d', low:'#394667', high:'#9ba9cc',
   fogColor:'#526386', fogDensity:.012, sunColor:'#bed2ff', sunIntensity:1.09, sun:[-15,23,-24],
-  clouds:.29, altitude:65, depth:22, wind:.26, kind:'none', FX:0
+  clouds:.29, altitude:65, depth:22, wind:.26, kind:'none', FX:0, arenaLights:.73
+ },
+ {
+  id:'foundry-midnight', name:'Foundry Midnight',
+  description:'A near-black sky over indigo stone. Amber and blue arc lamps light the galleries, cutting small beams through the haze.',
+  horizon:'#213450', zenith:'#030817', low:'#101c33', high:'#334b76',
+  fogColor:'#192b45', fogDensity:.021, sunColor:'#9fbaff', sunIntensity:.37, sun:[-14,16,-24],
+  clouds:.36, altitude:64, depth:22, wind:.24, kind:'none', FX:0, arenaLights:1,
+  lightBalance:{fill:.37,rim:.47,probe:.30,gate:.41,exposure:1.03}
  }
 ];

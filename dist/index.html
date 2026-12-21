@@ -84,8 +84,12 @@
 </section>
 <section class="debugSection" aria-labelledby="weatherTitle">
 <h3 id="weatherTitle">Atmosphere</h3>
-<label for="sky">World sky</label><select id="sky" aria-describedby="skyDescription"></select>
+<label for="sky">Time of day &amp; world sky</label><select id="sky" aria-describedby="skyDescription"></select>
 <p id="skyDescription" class="note debugFull"></p>
+<label for="arenaAtmosphere">Lamp effects</label><select id="arenaAtmosphere" aria-describedby="arenaAtmosphereNote">
+<option value="on">Beams &amp; reflections</option><option value="off">Direct lighting only</option>
+</select>
+<p id="arenaAtmosphereNote" class="note debugFull">Best seen in Foundry Midnight. Reflections and light scattering are approximated for mobile.</p>
 <label for="screenWeatherStyle">Screen weather</label><select id="screenWeatherStyle" aria-describedby="screenWeatherDescription"></select>
 <p id="screenWeatherDescription" class="note debugFull"></p>
 <div class="debugIntensity debugFull">

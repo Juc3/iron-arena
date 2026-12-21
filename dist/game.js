@@ -1,5 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
+import {makeArenaLights} from './arena-lights.js';
+import {createNightFx} from './night-fx.js';
 import {makeArenaHorizon} from './arena-horizon.js';
 import {ROLL,DIRECTIONAL_ROLLS,step,rollPose} from './motion.js';
 import {applyForgeDodgeRig,forgeDodgeLift} from './forge-dodge-rig.js';
@@ -110,11 +112,21 @@ setScreenWeather(preferences.screenWeather??'off');
 screenWeatherSelect.addEventListener('change',()=>setScreenWeather(screenWeatherSelect.value));
 let styles=null;
 for(const p of sky.presets){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;skySelect.append(o);}
-function changeSky(id){const p=sky.setPreset(id);styles?.apply();skySelect.value=p.id;by('skyDescription').textContent=p.description;remember('sky',p.id);}
+const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new T.Group(),body=new T.Group();
+const horizon=makeArenaHorizon(T,arena.group),gallery=makeArenaLights(T,arena.group,world);
+const nightFx=createNightFx(gallery.emitters);world.add(nightFx.root);
+const atmosphereSelect=by('arenaAtmosphere');
+let galleryLevel=0,atmosphereEnabled=preferences.arenaAtmosphere!=='off';
+atmosphereSelect.value=atmosphereEnabled?'on':'off';
+atmosphereSelect.addEventListener('change',()=>{
+ atmosphereEnabled=atmosphereSelect.value==='on';remember('arenaAtmosphere',atmosphereSelect.value);
+});
+function changeSky(id){
+ const p=sky.setPreset(id);galleryLevel=p.arenaLights??0;gallery.setLevel(galleryLevel);
+ styles?.apply();skySelect.value=p.id;by('skyDescription').textContent=p.description;remember('sky',p.id);
+}
 changeSky(preferences.sky||sky.presets[0].id);
 skySelect.addEventListener('change',()=>changeSky(skySelect.value));
-const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new T.Group(),body=new T.Group();
-const horizon=makeArenaHorizon(T,arena.group);
 const cutaway=installIsoCutaway(arena);
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
@@ -970,6 +982,9 @@ function render(now){
  if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);}
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
+ // Hide the previous daytime shafts at night and keep the armory unobscured.
+ haze.visible=mode!=='steady'&&galleryLevel<.65&&modelIndex<0;
+ nightFx.update(reduce.matches?0:elapsed,atmosphereEnabled&&modelIndex<0?galleryLevel:0,{detail:mode!=='steady'});
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
  const surfaceSafe=!r&&!rollQueued&&!attackQueued&&!armoryMotion.frame&&
   (by('report').open||!combatant.attack&&!lab.mobFrame&&state.move<.08&&elapsed>1.8);

@@ -10,7 +10,7 @@ export const ART_STYLES = Object.freeze([
  Object.freeze({id:'cobalt-noir',label:'Cobalt Noir',description:'Cold blued steel, slate masonry and crisp reflections. Warm furnace lights cut through the shadows.'}),
  Object.freeze({id:'ivory-monument',label:'Ivory Monument',description:'Pale marble and brushed brass; cool enamel armor reads like a restored museum piece.'}),
  Object.freeze({id:'ember-graphic',label:'Ember Graphic',description:'Matte carbon, crimson armor and ochre accents. Strong silhouettes with subdued specular detail.'}),
- Object.freeze({id:'ink-and-brass',label:'Cel-Shaded · Ink & Brass',description:'Banded comic lighting, slate shadows and inked contours. Keeps weather and combat cues.'})
+ Object.freeze({id:'ink-and-brass',label:'Cel-Shaded · Ink & Brass',description:'Bold comic inks, stepped lighting, and etched shadow hatching. Keeps weather and combat cues.'})
 ]);
 
 const looks={
