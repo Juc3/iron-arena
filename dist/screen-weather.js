@@ -37,7 +37,7 @@ const palette={
  mist:['231,237,247','150,188,215'],snow:['246,249,254','186,212,236'],
  embers:['255,225,175','240,150,86'],rain:['224,239,253','177,203,232']
 };
-function makeSprite(canvas,id,near){
+function makeSprite(canvas,id,near,ink=false){
  const q=canvas.ownerDocument?.createElement?.('canvas');
  if(!q)return null;
  const rain=id==='rain';
@@ -48,8 +48,12 @@ function makeSprite(canvas,id,near){
   const g=ctx.createLinearGradient(0,0,27,58);
   g.addColorStop(0,`rgba(${color},0)`);g.addColorStop(.36,`rgba(${color},.17)`);
   g.addColorStop(.85,`rgba(${color},.86)`);g.addColorStop(1,`rgba(${color},0)`);
-  ctx.strokeStyle=g;ctx.lineCap='round';ctx.lineWidth=near?2.4:1.35;
+  ctx.strokeStyle=ink?`rgba(${color},.83)`:g;ctx.lineCap=ink?'square':'round';ctx.lineWidth=near?2.4:1.35;
   ctx.beginPath();ctx.moveTo(9,1);ctx.lineTo(25,62);ctx.stroke();
+ }else if(ink&&id!=='mist'){
+  // Small straight-edged marks read as flakes or embers, not a glow sprite.
+  ctx.fillStyle=`rgba(${color},.52)`;ctx.beginPath();ctx.moveTo(32,9);ctx.lineTo(57,32);ctx.lineTo(32,55);ctx.lineTo(7,32);ctx.closePath();ctx.fill();
+  ctx.fillStyle=`rgba(${color},1)`;ctx.fillRect(23,23,18,18);
  }else{
   const g=ctx.createRadialGradient(32,32,0,32,32,31);
   g.addColorStop(0,`rgba(${color},1)`);
@@ -62,7 +66,8 @@ function makeSprite(canvas,id,near){
 export function makeScreenWeather(canvas){
  let id='off',ctx, w=1,h=1,quality='',since=0,time=0,reducedBefore=null,dirty=true,draws=0;
  let visibleBefore=false,intensity=SCREEN_WEATHER_INTENSITY.default,strengthDirty=false;
- const sprites=new Map();
+ const sprites=new Map();let ink=false;
+ function setCel(enabled){const next=!!enabled;if(next!==ink){ink=next;sprites.clear();dirty=true;}}
  function hide(){if(canvas&&!canvas.hidden)canvas.hidden=true;visibleBefore=false;}
  hide();
  function set(next){
@@ -99,7 +104,7 @@ export function makeScreenWeather(canvas){
   if(!dirty&&(reduced?!strengthDirty:since+1e-6<1/budget.rate&&!(strengthDirty&&elapsed===0)))return;
   since=mod(since,1/budget.rate);
   let pair=sprites.get(id);
-  if(!pair){pair=[makeSprite(canvas,id,false),makeSprite(canvas,id,true)];sprites.set(id,pair);}
+  if(!pair){pair=[makeSprite(canvas,id,false,ink),makeSprite(canvas,id,true,ink)];sprites.set(id,pair);}
   if(canvas.width!==budget.width)canvas.width=budget.width;
   if(canvas.height!==budget.height)canvas.height=budget.height;
   ctx.setTransform(budget.width/w,0,0,budget.height/h,0,0);
@@ -168,5 +173,5 @@ export function makeScreenWeather(canvas){
   const cap=(id==='mist'?.23:.81)*fade;
   mark(pair[near],x,y,ww*spread,hh*spread,Math.min(cap,alpha*opacityGain*fade));
  }
- return {set,setIntensity,resize,draw,stats:()=>({id,intensity,draws,available:ctx!==null,static:reducedBefore===true})};
+ return {set,setIntensity,resize,draw,setCel,stats:()=>({id,intensity,draws,available:ctx!==null,static:reducedBefore===true})};
 }
