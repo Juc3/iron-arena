@@ -31,7 +31,7 @@ for(let i=0;i<maxChips;i++){speeds[i]=.72+(i%4)*.15;lifts[i]=.38+(i%3)*.26;}
 
 export function makeCombatFX(T,world){
  const chip=new T.OctahedronGeometry(.045,0),rim=new T.RingGeometry(.23,.265,24);
- const pose=new T.Object3D();
+ const pose=new T.Object3D();let celMode=false;
  // Two contacts per side allow the second of a paired strike to coexist with
  // the first. Expired slots are reused before any live slot is overwritten.
  const lanes=[makeLane('Opponent contact'),makeLane('Opponent contact follow-up'),makeLane('Praetor contact'),makeLane('Praetor contact follow-up')];
@@ -44,9 +44,9 @@ export function makeCombatFX(T,world){
   const dustGeo=new T.BufferGeometry(),dustPos=new T.BufferAttribute(new Float32Array(9),3);
   dustPos.setUsage(T.DynamicDrawUsage);dustGeo.setAttribute('position',dustPos);
   const dustMat=new T.ShaderMaterial({
-   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0}},
+   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0},ink:{value:0}},
    vertexShader:'uniform float life;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=6.+life*20.;}',
-   fragmentShader:'uniform float life;void main(){float a=1.-smoothstep(.12,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(.44,.36,.30,a*.23*(1.-life));}'
+   fragmentShader:'uniform float life,ink;void main(){float a=1.-smoothstep(.12,.5,length(gl_PointCoord-.5));if(ink>.5)a=a>.72?.94:a>.26?.45:0.;gl_FragColor=vec4(.44,.36,.30,a*.23*(1.-life));}'
   });
   const smoke=new T.Points(dustGeo,dustMat);smoke.name='Local contact smoke';
   const group=new T.Group();group.name=name;
@@ -66,7 +66,7 @@ export function makeCombatFX(T,world){
   lane.ringMat.color.setHex(incoming&&spec.kind!=='dodge'?0xf38a78:spec.color);
   lane.sparks.count=spec.count;lane.dustGeo.setDrawRange(0,spec.puffs);
  }
- function draw(dt,{reduced=false,visible=true,camera=null}={}){
+ function draw(dt,{reduced=false,visible=true,camera=null,ink=celMode}={}){
   dt=Number.isFinite(dt)?Math.max(0,Math.min(dt,.067)):0;
   for(const lane of lanes){
    const {style:spec,kind,ring,sparks,smoke,dustMat,dustPos,center,yaw,incoming}=lane;
@@ -88,7 +88,7 @@ export function makeCombatFX(T,world){
    // Reduced Motion is strictly stationary and does not pulse or drift.
    lane.ringMat.opacity=reduced?.57:(incoming?.75:.66)*fade;
    if(smoke.visible){
-    dustMat.uniforms.life.value=u;
+    dustMat.uniforms.life.value=u;dustMat.uniforms.ink.value=ink?1:0;
     for(let j=0;j<spec.puffs;j++){
      const theta=j*2.399+yaw;
      dustPos.setXYZ(j,center.x+Math.cos(theta)*ease*.20,center.y-.14+u*(.15+j*.056),center.z+Math.sin(theta)*ease*.20);
@@ -96,7 +96,7 @@ export function makeCombatFX(T,world){
     dustPos.needsUpdate=true;
    }
    if(!sparks.visible)continue;
-   lane.sparkMat.opacity=.89*fade;
+   lane.sparkMat.opacity=.89*(ink?Math.ceil(fade*4)/4:fade);
    const drift=lane.since,drag=1.65-lane.load*.64,loft=-Math.expm1(-drift*drag)/drag;
    const drop=(.72+lane.load*1.33)*drift*drift;
    const stretch=kind==='pierce'?2.6:kind==='split'?1.80:kind==='shear'?1.58:1.15;
@@ -118,5 +118,5 @@ export function makeCombatFX(T,world){
   }
  }
  function clear(){for(const lane of lanes)lane.since=Infinity;draw(0);}
- return {emit,draw,clear};
+ return {emit,draw,clear,setCel(enabled){celMode=!!enabled;}};
 }
