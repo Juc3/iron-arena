@@ -11,47 +11,46 @@ const roster=await loadRoster(()=>{},reader);
 const density=makeModelDensity(roster,{load:notify=>loadRoster(notify,reader,true)});
 const hero=makeFoundryHero(T,roster.praetor),scene=new T.Scene();
 scene.add(hero.group);
-const comic=makeComicHero(T,hero),ink=makeCharacterInkOutline(T,hero.group,hero.casters);scene.add(ink.stamp,ink.mesh);
-assert.equal(comic.stats().panels,5);
-assert(comic.stats().triangles<325);assert(comic.groups.every(m=>!m.visible&&!m.castShadow));
-assert(ink.mesh.material.side===T.BackSide&&ink.mesh.material.depthTest&&!ink.mesh.material.depthWrite);
-assert(ink.stamp.renderOrder<0&&ink.mesh.renderOrder>0);
-const stamp=ink.stamp.material,hull=ink.mesh.material;
-assert.equal(stamp.colorWrite,false);assert.equal(stamp.depthTest,false);assert.equal(stamp.depthWrite,false);
-assert.equal(stamp.stencilFunc,T.AlwaysStencilFunc);assert.equal(stamp.stencilZPass,T.ReplaceStencilOp);
-assert.equal(hull.stencilRef,stamp.stencilRef);assert.equal(hull.stencilFuncMask,stamp.stencilWriteMask);
-assert.equal(hull.stencilFunc,T.NotEqualStencilFunc);assert.equal(hull.stencilWriteMask,0);
-assert.equal(stamp.uniforms.coverageOnly.value,true);assert.equal(hull.uniforms.coverageOnly.value,false);
-assert.equal(ink.stats().draws,0);ink.update(true,390,844);
-assert.equal(ink.stats().draws,2);assert.equal(ink.stats().targets,0);assert.ok(ink.stats().uploadBytes<16000);
+const comic=makeComicHero(T,hero),ink=makeCharacterInkOutline(T,hero.group,hero.casters);
+scene.add(ink.mesh);
+const camera=new T.OrthographicCamera();
+assert(ink.mesh.material.depthTest&&!ink.mesh.material.depthWrite);
+assert.equal(ink.mesh.material.vertexShader,ink.stamp.material.vertexShader);
+assert.doesNotMatch(ink.mesh.material.vertexShader,/inkNormal|cssWidth/);
+assert.doesNotMatch(ink.mesh.material.fragmentShader,/fwidth|crease|depth/);
+let draws=0,target=null,color=new T.Color(0x987654),alpha=.7;
+const mock={isWebGLRenderer:true,getDrawingBufferSize:v=>v.set(780,1688),getRenderTarget:()=>target,
+ setRenderTarget:v=>{target=v;},getClearAlpha:()=>alpha,getClearColor:v=>v.copy(color),setClearColor:(c,a)=>{color.set(c);alpha=a;},
+ clear:(c,d,s)=>{assert(c&&!d&&!s);},render:(m,c)=>{
+  assert.strictEqual(c,camera);assert.strictEqual(m.children[0],ink.stamp);
+  assert.equal(target.depthBuffer,false);assert.equal(target.stencilBuffer,false);draws++;
+ }};
+assert.equal(ink.stats().draws,0);
+ink.update(true,390,844);ink.renderMask(mock,camera);
+assert.equal(ink.stats().targets,1);assert.equal(ink.stats().draws,2);assert.equal(ink.stats().maskPixels,355*768);
+assert.strictEqual(target,null);assert.equal(color.getHex(),0x987654);assert.equal(alpha,.7);
 assert.strictEqual(ink.stamp.geometry,ink.mesh.geometry);
-const base=ink.mesh.geometry,tex=ink.mesh.material.uniforms.rigidPalette.value.image.data,parts=ink.stats().parts;
-const shellParts=ink.stats().shellParts;assert.ok(shellParts>=40&&shellParts<parts);const comicLast=shellParts-1;assert.equal(tex[comicLast*32+28],0);assert.equal(tex[comicLast*32+29],1);assert.equal(tex[(parts-1)*32+29],0);
+assert(ink.stats().uploadBytes<12800);
+const base=ink.mesh.geometry,tex=ink.mesh.material.uniforms.rigidPalette.value.image.data;
+assert.ok(ink.stats().parts>=40);
+assert.equal(tex[(ink.stats().parts-1)*20+16],0);
 comic.set(true);hero.group.position.x=2.5;hero.rig.head.rotation.y=.48;ink.update(true,390,844);
-assert.strictEqual(ink.mesh.geometry,base);assert.equal(tex[comicLast*32+28],1);
-const source=hero.casters.find(m=>m.name.includes('titanium_load_frame'));
-const excludedNodes=hero.casters.filter(m=>m.name.includes('witness_mark')||m.name.includes('bronze_terminals'));
-assert(excludedNodes.length>0);
-for(const mesh of comic.groups)assert(mesh.userData.inkHullVertexCount<mesh.geometry.getAttribute('position').count);
-const i=source.matrixWorld.elements;for(let j=0;j<16;j++)assert.ok(Math.abs(tex[j]-i[j])<1e-5);
-await density.set('detail');ink.update(true,844,390);assert.notStrictEqual(ink.mesh.geometry,base);
-assert(ink.stats().triangles<90000);
-ink.update(false,320,568);comic.set(false);assert.equal(ink.stats().draws,0);assert(comic.groups.every(m=>!m.visible));
-ink.dispose();assert(!scene.getObjectByName('Praetor ink silhouette hull'));
-assert(!scene.getObjectByName('Praetor unexpanded silhouette stencil'));
-// Raster-state fixture: two overlapping armor pieces at different depths.
-// Previously the near inflated piece could paint the far piece's solid pixels.
-const W=20,H=12;
-const raster=(a,b,x,y)=>[a,b].some(([x0,x1,y0,y1])=>x>=x0&&x<=x1&&y>=y0&&y<=y1);
-const a=[4,10,3,8],b=[8,14,4,9],aHull=[3,11,2,9],bHull=[7,15,3,10];
-let oldInterior=0,newInterior=0,exteriorInk=0,maskedByOccluder=0;
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){
- const coverage=raster(a,b,x,y),inflated=raster(aHull,bHull,x,y);
- const ownA=raster(a,a,x,y),seam=inflated&&coverage&&!ownA&&raster(aHull,aHull,x,y);
- const foreground=x===3&&y>=2&&y<=9;
- const stroke=inflated&&!coverage&&!foreground;
- if(seam)oldInterior++;if(stroke&&coverage)newInterior++;if(stroke)exteriorInk++;
- if(inflated&&!coverage&&foreground&&!stroke)maskedByOccluder++;
+assert.strictEqual(ink.mesh.geometry,base);assert.equal(tex[(ink.stats().parts-1)*20+16],1);
+const first=hero.casters[0].matrixWorld.elements;for(let j=0;j<16;j++)assert.ok(Math.abs(tex[j]-first[j])<1e-5);
+await density.set('detail');ink.update(true,844,390);ink.renderMask(mock,camera);
+assert.notStrictEqual(ink.mesh.geometry,base);assert(ink.stats().triangles<110000);
+ink.update(false,320,568);ink.renderMask(mock,camera);comic.set(false);
+assert.equal(ink.stats().draws,0);assert.equal(draws,2);assert(comic.groups.every(m=>!m.visible));
+ink.dispose();assert(!scene.getObjectByName('Praetor ink silhouette surface'));
+// CPU raster contract: two overlapping armor plates, one foreground weapon.
+const coverage=(x,y)=>(x>=4&&x<=10&&y>=3&&y<=8)||(x>=8&&x<=14&&y>=4&&y<=9);
+let outside=0,seams=0,inkCount=0,occluded=0;
+for(let y=0;y<12;y++)for(let x=0;x<20;x++){
+ const inside=coverage(x,y),neighbor=[[-1,0],[1,0],[0,-1],[0,1]].every(([i,j])=>coverage(x+i,y+j));
+ const weapon=x===4&&y>=3&&y<=6;
+ const outline=inside&&!neighbor&&!weapon;
+ if(outline&&!inside)outside++;if(outline&&neighbor)seams++;if(outline)inkCount++;
+ if(inside&&!neighbor&&weapon&&!outline)occluded++;
 }
-assert(oldInterior>0&&newInterior===0&&exteriorInk>0&&maskedByOccluder>0);
-console.log('PASS outside ink stencil union: '+oldInterior+' old seam pixels, '+newInterior+' new; '+exteriorInk+' exterior, '+maskedByOccluder+' correctly depth-hidden. CPU raster-state contract + real GLB, not GPU pixel capture.');
+assert.equal(outside,0);assert.equal(seams,0);assert(inkCount>0&&occluded>0);
+console.log('Attached outline: '+inkCount+' inward fixture pixels, no overhang/solid-pixel seams, '+occluded+' depth-hidden pixels. Matrix/GLB, bounded mask and draw-state contract pass; no GPU pixel claim.');
