@@ -20,6 +20,19 @@ export function applyForgeDodgeRig(rig,pose){
  const gather=lobe(u,.008,lateral?.18:back?.24:.15,.43);
  const trail=lobe(u,.47,lateral?.70:back?.77:.64,.965);
  const signed=side*power;
+ // Leg and boot motion follows the silhouette rather than the camera. The
+ // late catch has its own lobe and settles before the standing endpoint.
+ const catchStep=lobe(u,.64,lateral?.82:back?.86:.79,.976);
+ const coil=lobe(u,.024,back?.33:.27,.59);
+ if(rig.hips){
+  rig.hips.rotation.x+=power*(back?-.065:.047)*coil-power*.029*catchStep;
+  rig.hips.rotation.y+=signed*.086*(coil-.47*catchStep);
+  rig.hips.rotation.z-=signed*(lateral?.082:.028)*coil;
+ }
+ {
+  const neck=rig.head?.rotation;
+  if(neck)neck.x-=power*.051*catchStep;
+ }
  const torso=rig.torso.rotation,head=rig.head.rotation;
  if(lateral){
   torso.x+=.080*gather-.037*trail;
@@ -44,6 +57,10 @@ export function applyForgeDodgeRig(rig,pose){
   const limb=rig.legs[j];
   const s=limb.s,favored=side===0?0:s===side?1:-1;
   const upper=limb.shoulder.rotation,lower=limb.elbow.rotation;
+  if(limb.ankle){
+   limb.ankle.rotation.x+=power*((back?.106:.081)*coil-.121*catchStep+favored*.043*coil);
+   limb.ankle.rotation.z+=s*(.045*coil+favored*.037*catchStep);
+  }
   if(lateral){
    upper.x+=power*(-.13*tuck+favored*(.19*gather-.097*trail));
    upper.z+=s*(.076*gather+.062*tuck+favored*.078*trail);
