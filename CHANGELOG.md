@@ -2,6 +2,12 @@
 
 Game version remains **0.0.1**. Each new change goes here and in the README release history.
 
+## 2026-12-21 — Foundry moveset design study (documentation)
+
+- Added a 20-minute specialist research record: five machine roles and 15 move/recovery concepts, three fictional boss concepts, weapon and ability families, iPhone-focused cue design, synthetic camera/movement/reserve checks, and a prioritized noncombat experiment.
+- No gameplay, rendering, model, or version changes. The current Foundry remains noncombat.
+- [Foundry field manual](research/foundry-combat-design.md)
+
 ## 2026-12-21 — Art Styles Lab (0.0.1)
 
 ### Character geometry
