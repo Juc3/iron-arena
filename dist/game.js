@@ -19,7 +19,7 @@ import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
 import {SCREEN_WEATHER_OPTIONS,makeScreenWeather} from './screen-weather.js';
 import {viewFov} from './view-mode.js';
-import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
+import {ISO_YAW,ISO_ELEVATION,ISO_NEAR,clampIsoElevation,isoOrbitGesture,isoAxes,isoFrame,normalizeIsoZoom,isoLock,isoSwipe,installIsoCutaway,isoTap} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './foot-gait.js';
 import {motionCues,isoRollAccent} from './motion-lens.js';
@@ -438,7 +438,7 @@ function setCameraZoom(value){
 setCameraZoom(cameraZoom);
 cameraZoomInput.addEventListener('input',()=>setCameraZoom(cameraZoomInput.value));
 cameraZoomInput.addEventListener('change',()=>remember('cameraZoom',cameraZoom));
-const isoView=()=>isoFrame({x:orbitMoved?state.x:viewX,z:orbitMoved?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,holdCenter:cameraManual,zoom:cameraZoom});
+const isoView=()=>isoFrame({x:orbitMoved?state.x:viewX,z:orbitMoved?state.z:viewZ,aspect:camera.aspect,target:isoTarget(),yaw:cameraYaw,elevation:cameraElevation,holdCenter:cameraManual,zoom:cameraZoom});
 
 function toggleLock(){if(isPaused()||state.rollTime!==null||combatMode()&&!combatant.hp)return;if(locked){setLock(null,'manual');return;}const targets=fieldTargets();
  const choice=isoLock(targets,state,isoView(),{soleFallback:combatMode()});
@@ -455,7 +455,7 @@ const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),rese
 const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||by('touchLayoutEditor').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll'),orbitButton=by('orbit');
-let cameraYaw=ISO_YAW,orbitID=null,orbitStart=0,orbitBase=ISO_YAW,orbitMoved=false,cameraManual=false;
+let cameraYaw=ISO_YAW,cameraElevation=ISO_ELEVATION,orbitID=null,orbitStartX=0,orbitStartY=0,orbitBaseYaw=ISO_YAW,orbitBaseElevation=ISO_ELEVATION,orbitMoved=false,cameraManual=false;
 let state=spawnPractice(), stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let attackQueued=false,attackID=null,attackOwner=null,attackSlot=0;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
@@ -512,25 +512,31 @@ function clearRoll(){const id=rollID;rollID=null;rollButton.classList.remove('he
 function clearOrbit(){
  const id=orbitID;orbitID=null;orbitMoved=false;orbitButton.classList.remove('held');releaseCapture(orbitButton,id);
 }
-function turnCamera(value){
- cameraYaw=Math.atan2(Math.sin(value),Math.cos(value));cameraManual=true;clearLook();
+function turnCamera(yaw,elevation){
+ cameraYaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));cameraElevation=clampIsoElevation(elevation);cameraManual=true;clearLook();
 }
 orbitButton.addEventListener('pointerdown',e=>{
  if(e.button>0||orbitID!==null||isPaused())return;
- orbitID=e.pointerId;orbitStart=e.clientX;orbitBase=cameraYaw;orbitMoved=false;
- orbitButton.classList.add('held');orbitButton.setPointerCapture(e.pointerId);e.preventDefault();
+ orbitID=e.pointerId;orbitStartX=e.clientX;orbitStartY=e.clientY;orbitBaseYaw=cameraYaw;orbitBaseElevation=cameraElevation;orbitMoved=false;
+ orbitButton.classList.add('held');
+ try{orbitButton.setPointerCapture(e.pointerId);}catch{clearOrbit();return;}
+ e.preventDefault();
 });
 orbitButton.addEventListener('pointermove',e=>{
  if(e.pointerId!==orbitID||isPaused())return;
- const dx=e.clientX-orbitStart;
- if(!orbitMoved&&Math.abs(dx)<=6)return;
+ const dx=e.clientX-orbitStartX,dy=e.clientY-orbitStartY;
+ if(!orbitMoved&&Math.hypot(dx,dy)<=6)return;
  orbitMoved=true;
- turnCamera(orbitBase-dx*((2*Math.PI)/Math.max(370,innerWidth*.92)));
+ const next=isoOrbitGesture(orbitBaseYaw,orbitBaseElevation,dx,dy,innerWidth);
+ turnCamera(next.yaw,next.elevation);
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture'])orbitButton.addEventListener(type,e=>{if(e.pointerId===orbitID)clearOrbit();});
 orbitButton.addEventListener('keydown',e=>{
- if(isPaused()||!['ArrowLeft','ArrowRight'].includes(e.code))return;
- e.preventDefault();e.stopPropagation();turnCamera(cameraYaw+(e.code==='ArrowLeft'?.22:-.22));
+ if(isPaused()||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return;
+ e.preventDefault();e.stopPropagation();
+ const yawStep=e.code==='ArrowLeft'?.22:e.code==='ArrowRight'?-.22:0;
+ const tiltStep=e.code==='ArrowUp'?Math.PI/36:e.code==='ArrowDown'?-Math.PI/36:0;
+ turnCamera(cameraYaw+yawStep,cameraElevation+tiltStep);
 });
 stick.addEventListener('pointerdown',e=>startStick(e,stick));
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickID)dragStick(e);});
@@ -678,7 +684,6 @@ function paintCombat(){
  if(lab.drill)cue=railDrillText(lab.drill);
  if(practice.mode==='endless'&&!mob&&combatant.hp)cue='Next machine incoming';
  if(m?.hp===0)cue=mob.target.name+' down · Open Debug to respawn';
- if(!combatant.hp)cue=practice.mode==='endless'?'Praetor down · Retry Endless':'Praetor down · Open Debug to restart';
  if(combatCue.textContent!==cue)combatCue.textContent=cue;
  if(combatCue.dataset.phase!==enemyPhase)combatCue.dataset.phase=enemyPhase;
  if(cue!==lab.mark){lab.mark=cue;practiceLive.textContent=cue;}
@@ -813,11 +818,12 @@ function stepDuel(oldX,oldZ,wasRolling){
   contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':(lab.mobFrame?.move?.id??'impact'),'player');
   if(!result.dodged){weaponSound.hit('impact');impulseChassisWeight(heroWeight,'praetor',Math.min(1,.30+m.body.profile.mass*.22));}
   announceCombat(result.dodged?'Dodged · Reposition before the next windup':lab.mobFrame.move.name+' · −'+result.damage+' integrity');
-  if(result.defeated){cancelAttack(m.actor);lab.mobFrame=null;lab.heroFrame=null;setLock(null);clearInput();}
+  if(result.defeated){returnToSpawnAfterDefeat();return true;}
  }
 }
 function advance(){
  if(isPaused())return;
+ if(combatMode()&&!combatant.hp){returnToSpawnAfterDefeat();return;}
  if(practice.mode==='endless')advanceEndless();
  if(combatMode()&&combatant.hp&&state.rollTime===null&&!combatant.attack){
   const next=nearbyLock(fieldTargets(),state,locked,lockSource,autoLockSuppressed);
@@ -851,7 +857,7 @@ function advance(){
   directionalRoll,rollReferenceYaw:locked?bearing:(presentedIso?.yaw??cameraYaw),faceYaw:locked?bearing:swing?.yaw},dtFixed,arena.radius-.63);
  if(swing)state.stamina=reserve;
  if(practice.mode==='annex')stepAnnexCast(annex,{x:state.x,z:state.z,rolling:state.rollTime!==null});
- if(inLab)stepDuel(oldX,oldZ,wasRolling);
+ if(inLab){if(stepDuel(oldX,oldZ,wasRolling))return;}
  else for(const t of fieldTargets())clearTargetOverlap(state,oldX,oldZ,t);
  if(locked)state.heading=targetBearing(state.x,state.z,locked);
  if(inLab){
@@ -872,6 +878,13 @@ function advance(){
  rollQueued=false;const started=state.rolls>previous;if(started){rolled=true;traceDodge(firstDodge,'commit',performance.now());}
  if(wasRolling&&state.rollTime===null)traceDodge(firstDodge,'finish',performance.now());if(state.move>.32)moved=true;
  if(!inLab)stepPractice(practice,{x:state.x,z:state.z,lock:locked?.id??null,started,finished:wasRolling&&state.rollTime===null});
+}
+function returnToSpawnAfterDefeat(){
+ // Death ends the encounter (including Endless) rather than starting a
+ // rematch. Discard old contacts and input through the usual dock reset.
+ const weapon=lab.weapon;
+ restart('combat');
+ if(lab.weapon!==weapon)setWeapon(weapon);
 }
 function restart(mode=practice.mode){
  if(mode==='rail'&&!railPriorWeapon)railPriorWeapon=lab.weapon;
@@ -1016,7 +1029,6 @@ by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paint
 by('practice').addEventListener('click',()=>{clearInput();practiceDialog.showModal();});
 by('practiceClose').addEventListener('click',()=>{practiceDialog.close();});
 for(const mode of ['combat','circuit','timing','free','annex','rail','endless'])by('mode-'+mode).addEventListener('click',()=>{restart(mode);practiceDialog.close();});
-by('retryEndless').addEventListener('click',()=>{if(practice.mode==='endless'&&!combatant.hp)restart('endless');});
 by('retryRail').addEventListener('click',()=>{if(practice.mode==='rail')restart('rail');});
 by('dock').addEventListener('click',()=>{restart();practiceDialog.close();});
 by('reset').addEventListener('click',()=>{restart();by('report').close();});
@@ -1040,10 +1052,10 @@ function render(now){
   activeProfile.tuned=elapsed;let old=activeProfile.scale,f=frameStats();if(f.p95>32)activeProfile.scale=Math.max(.65,old-.08);else if(f.p95<20)activeProfile.scale=Math.min(touch?.92:1.02,old+.04);
   if(old!==activeProfile.scale)size();
  }
- const inLab=combatMode();
- if(!isPaused()){patrolTime+=dt;if(!inLab&&practice.mode!=='annex')opponents.update(patrolTime);}
+ if(!isPaused()){patrolTime+=dt;if(!combatMode()&&practice.mode!=='annex')opponents.update(patrolTime);}
  const selected=modelIndex>0?opponents.targets[modelIndex-1]:null;
- if(!isPaused()){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
+ if(!isPaused()){accum+=dt;while(accum>=dtFixed){accum-=dtFixed;advance();}}
+ const inLab=combatMode();
  for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  const comparing=motionCompare.open;
  if(comparing&&!by('report').open)advanceComparison(dt);
@@ -1147,7 +1159,6 @@ function render(now){
  if(activityLabel.textContent!==activity)activityLabel.textContent=activity;
  const [tag,task,dots,go]=inLab?['COMBAT LAB',lab.mob?(locked?'Stay mobile. Read the machine’s windup.':'Move within 5 m to lock, or tap the machine.'):'Try all three moves here, or spawn a machine in Debug.',WEAPONS[lab.weapon].name,false]:practice.mode==='annex'?['CALIBRATION ANNEX',annexCastStatus(annex),annex.charges+' / 2 charges',false]:practiceHud(practice);
  const annexActive=practice.mode==='annex';
- by('retryEndless').hidden=practice.mode!=='endless'||combatant.hp>0;
  by('retryRail').hidden=practice.mode!=='rail';
  castButton.hidden=!annexActive;
  if(annexActive){
