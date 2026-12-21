@@ -1,3 +1,4 @@
+import {applyWeaponReady} from './weapon-ready.js';
 import {samplePraetorMotion} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
 import {sampleForgeAction,forgeContactTwist} from './forge-actions.js';
@@ -407,7 +408,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,authoredMotion=true}={}){
+ function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,authoredMotion=true,carryPhase=null,carrySupport=0,carryLoad=0}={}){
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -465,6 +466,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    return;
   }
   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant);
+  if(!staged&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad);
   const [x,y,z,rx,ry,rz,twist]=v;
   if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0]);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
@@ -488,10 +490,8 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
   indexContact(mounts[0],poseFrame);
   if(tiltGrip)mounts[0].quaternion.premultiply(chassisLean);
-  const carryLoad=equipped==='anvil'?.48:equipped==='aegis'?.65:equipped==='survey'?.73:1;
-  const stepSettle=frame||reduced||staged?0:Math.sin(time*(move>.2?7:2))*(.004+move*.010)*carryLoad;
   // Load settles into the shoulders; both hands keep the same handle offset.
-  worldGrip(goal.set(x,y+stepSettle+settle*.015,z-Math.abs(stepSettle)*.33-impact*.013));
+  worldGrip(goal.set(x,y+settle*.015,z-impact*.013));
   socketOffset(leadOffset,main,mounts[0],equipped);
   if(twoHands){
    // Project the two palm backs into their overlapping reach spheres.
@@ -514,10 +514,11 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(!twoHands&&equipped==='weavers'){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
    sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true);
+   if(!staged&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
    indexContact(mounts[1],poseFrame,true);
    if(tiltGrip)mounts[1].quaternion.premultiply(chassisLean);
-   worldGrip(off.set(-vo[0]-.02,vo[1]-.027-stepSettle*.7+settle*.015,vo[2]-impact*.013));
+   worldGrip(off.set(-vo[0]-.02,vo[1]-.027+settle*.015,vo[2]-impact*.013));
    socketOffset(otherOffset,other,mounts[1],equipped);
    wristTarget.copy(off).add(otherOffset);aimArm(other,wristTarget,other.s,otherOffset);
    off.copy(wristTarget).sub(otherOffset);root.worldToLocal(off);
