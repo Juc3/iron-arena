@@ -20,6 +20,16 @@ for(let i=0;i<9;i++)assert.equal(bufferTick(b,{rolling:.08}),null);
 assert.equal(bufferTick(b,{}),null);
 assert.equal(bufferTick(b,{attack:true,swing:.08}),null);
 clearBuffer(b);assert.equal(bufferTick(b,{}),null);
+for(const dt of [1/30,1/60,1/120]){
+ assert.equal(bufferTick(b,{roll:true,swing:.19,rollSwing:.095,dt}),null);
+ assert.equal(b.action,'roll');assert.equal(bufferTick(b,{swing:.095,rollSwing:0,dt}),'roll');
+ assert.equal(bufferTick(b,{attack:true,slot:2,swing:.11,rollSwing:0,dt}),null);
+ assert.equal(bufferTick(b,{swing:.04,rollSwing:0,dt}),null);
+ assert.equal(bufferTick(b,{dt}),'attack');assert.equal(b.consumedSlot,2);
+ assert.equal(bufferTick(b,{roll:true,swing:.19,dt}),null);assert.equal(b.action,null,'Rail defaults to same lockout');
+ assert.equal(bufferTick(b,{roll:true,swing:.19,rollSwing:.095,dt}),null);clearBuffer(b);
+ assert.equal(bufferTick(b,{swing:.095,rollSwing:0,dt}),null,'cancelled dodge must never replay');
+}
 console.log('Input buffer: late single action only, prioritizes dodge, expires and clears, no chained rolls.');
 
 const files=await loadRoster(()=>{},async url=>{

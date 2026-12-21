@@ -4,6 +4,7 @@
  * Sky keeps authority over the weather parameters and sun position.
  */
 import {makeCelMaterials} from './cel-materials.js';
+import {makeMidnightReadability} from './midnight-readability.js';
 
 export const ART_STYLES = Object.freeze([
  Object.freeze({id:'original',label:'Original Foundry',description:'The natural stone, forged metal and ember palette from the training shift.'}),
@@ -63,7 +64,7 @@ const looks={
 
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const groups=(input)=>Array.isArray(input)?input:input?[input.group??input]:[];
-export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
+export function makeArtStyles(T,{arena,armor,subject,scene,renderer,sun,rim}={}){
  const materials=new Map(), tracks=[],cel=makeCelMaterials(T);
  const tint=new T.Color(), tone=new T.Color(), hsl={h:0,s:0,l:0};
  let current=null, applied=null;
@@ -91,6 +92,7 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
  }
  for(const r of groups(arena))collect(r,'arena');
  for(const r of groups(armor))collect(r,'armor');
+ const nightReadability=makeMidnightReadability(subject,[...groups(arena),...groups(armor).filter(r=>r!==subject)]);
  // Track external writes from weather independently of the previous style output.
  function field(obj,key,kind,transform){
   if(obj?.[key]===undefined)return;
@@ -161,5 +163,5 @@ export function makeArtStyles(T,{arena,armor,scene,renderer,sun,rim}={}){
    cel.add(mat);
   }
  });}
- return {set,apply,registerProp,stats:()=>({style:current?.id??ART_STYLES[0].id,materials:materials.size,extraPasses:0})};
+ return {set,apply,registerProp,setSubjectRim:nightReadability.set,stats:()=>({style:current?.id??ART_STYLES[0].id,materials:materials.size,extraPasses:0})};
 }

@@ -1,5 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
+import {makeComicHero} from './comic-hero.js';
+import {makeCharacterInkOutline} from './character-ink-outline.js';
 import {makeArenaLights} from './arena-lights.js';
 import {createNightFx} from './night-fx.js';
 import {makeArenaHorizon} from './arena-horizon.js';
@@ -116,13 +118,13 @@ const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new 
 const horizon=makeArenaHorizon(T,arena.group),gallery=makeArenaLights(T,arena.group,world);
 const nightFx=createNightFx(gallery.emitters);world.add(nightFx.root);
 const atmosphereSelect=by('arenaAtmosphere');
-let galleryLevel=0,atmosphereEnabled=preferences.arenaAtmosphere!=='off';
+let galleryLevel=0,midnightSubject=false,atmosphereEnabled=preferences.arenaAtmosphere!=='off';
 atmosphereSelect.value=atmosphereEnabled?'on':'off';
 atmosphereSelect.addEventListener('change',()=>{
  atmosphereEnabled=atmosphereSelect.value==='on';remember('arenaAtmosphere',atmosphereSelect.value);
 });
 function changeSky(id){
- const p=sky.setPreset(id);galleryLevel=p.arenaLights??0;gallery.setLevel(galleryLevel);
+ const p=sky.setPreset(id);galleryLevel=p.arenaLights??0;midnightSubject=p.id==='foundry-midnight';gallery.setLevel(galleryLevel);
  styles?.apply();skySelect.value=p.id;by('skyDescription').textContent=p.description;remember('sky',p.id);
 }
 changeSky(preferences.sky||sky.presets[0].id);
@@ -223,16 +225,20 @@ function setWeapon(id){
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch,deferUpload:true});
 let surfaceUploadAt=0;
-styles=makeArtStyles(T,{arena,armor:armorRoots,scene:world,renderer,sun,rim});
+styles=makeArtStyles(T,{arena,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim});
 for(const prop of pendingStyledProps)styles.registerProp(prop);
 pendingStyledProps.length=0;
 const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArmamentDetail);
 const linkages=makeHeroLinkages(T,hero);
 styles.registerProp(hero.group);
+const comic=makeComicHero(T,hero);
+for(const part of comic.groups)styles.registerProp(part);
+const silhouette=makeCharacterInkOutline(T,hero.group,hero.casters);world.add(silhouette.mesh);
+let comicOn=false;
 let totalDraws=0;
 const styleSelect=by('artStyle');
 for(const style of ART_STYLES){const o=document.createElement('option');o.value=style.id;o.textContent=style.label;styleSelect.append(o);}
-function setArtStyle(id){const style=styles.set(id);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);}
+function setArtStyle(id){const style=styles.set(id);comicOn=style.id==='ink-and-brass';comic.set(comicOn);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);}
 setArtStyle(preferences.art);
 styleSelect.addEventListener('change',()=>setArtStyle(styleSelect.value));
 const meshSelect=by('meshLevel'),meshStatus=by('meshStatus');
@@ -402,7 +408,7 @@ rollButton.addEventListener('pointerdown',e=>{
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture'])rollButton.addEventListener(type,e=>{
  if(e.pointerId!==rollID)return;
- if(type==='pointercancel'){rollQueued=false;traceDodge(firstDodge,'cancel',performance.now());}
+ if(type==='pointercancel'){rollQueued=false;if(combatInput.action==='roll')clearBuffer(combatInput);traceDodge(firstDodge,'cancel',performance.now());}
  clearRoll();
 });
 function pickTap(e){
@@ -653,7 +659,10 @@ function advance(){
  const inLab=combatMode();
  if(inLab){
   const swing=combatant.attack,remaining=swing?swing.spec.duration-swing.elapsed+swing.spec.cooldown:combatant.cooldown;
-  const decision=bufferTick(combatInput,{attack:attackQueued,slot:attackSlot,roll:rollQueued,swing:remaining<.00001?0:remaining,
+  // Offensive recovery may still gate a new attack, not a defensive input.
+  // Do not interrupt a swing in flight or alter the calibrated Rail drill.
+  const dodgeRemaining=lab.drill?(remaining<.00001?0:remaining):(swing?Math.max(dtFixed*.1,swing.spec.duration-swing.elapsed):0);
+  const decision=bufferTick(combatInput,{attack:attackQueued,slot:attackSlot,roll:rollQueued,swing:remaining<.00001?0:remaining,rollSwing:dodgeRemaining,
    rolling:state.rollTime===null?0:ROLL.duration-state.rollTime,dt:dtFixed});
   attackQueued=decision==='attack';rollQueued=decision==='roll';
   beginPlayerAttack(bearing);
@@ -984,6 +993,7 @@ function render(now){
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  // Hide the previous daytime shafts at night and keep the armory unobscured.
  haze.visible=mode!=='steady'&&galleryLevel<.65&&modelIndex<0;
+ styles.setSubjectRim(midnightSubject&&modelIndex<0);
  nightFx.update(reduce.matches?0:elapsed,atmosphereEnabled&&modelIndex<0?galleryLevel:0,{detail:mode!=='steady'});
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
  const surfaceSafe=!r&&!rollQueued&&!attackQueued&&!armoryMotion.frame&&
@@ -994,6 +1004,7 @@ function render(now){
  }
  sky.update(elapsed,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
+ silhouette.update(comicOn&&hero.group.visible,innerWidth,innerHeight,modelIndex>=0?1.9:2.15);
  renderer.render(world,eye);
  if(r)traceDodge(firstDodge,'submitted',performance.now());
  const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});

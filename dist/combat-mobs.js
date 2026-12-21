@@ -3,6 +3,43 @@
 // part, and never rely on the floor cue alone in first person.
 import {sampleMachineMotion} from './forge-machines.js';
 const PI = Math.PI, STEPS = 128;
+const EDGE_CORNERS=[[0,-1],[0,1],[1,1],[0,-1],[1,1],[1,-1]];
+// CSS-pixel widths: use the renderer's logical viewport, never its back buffer.
+export const WARNING_EDGE = Object.freeze({core:1.1,key:2.4,outer:3.0});
+const edgeVertex = `
+attribute vec3 edgeOther;
+attribute vec2 edgeCorner;
+uniform vec2 edgeViewport;
+uniform vec3 edgeWidths;
+varying float edgeSide;
+void main(){
+ vec4 a=projectionMatrix*modelViewMatrix*vec4(position,1.);
+ vec4 b=projectionMatrix*modelViewMatrix*vec4(edgeOther,1.);
+ float nearA=a.z+a.w, nearB=b.z+b.w;
+ edgeSide=edgeCorner.x;
+ if(nearA<0. && nearB<0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+ if(nearA<0.)a=mix(a,b,nearA/(nearA-nearB));
+ if(nearB<0.)b=mix(b,a,clamp(nearB/(nearB-(a.z+a.w)),0.,1.));
+ vec2 d=(b.xy/max(b.w,.00001)-a.xy/max(a.w,.00001))*edgeViewport;
+ float l=max(length(d),.001);
+ vec2 normal=vec2(-d.y,d.x)/l;
+ a.xy+=(normal*edgeCorner.x*edgeCorner.y)*(edgeWidths.z*2./edgeViewport)*a.w;
+ gl_Position=a;
+}
+`;
+const edgeFragment = `
+uniform vec3 edgeColor;
+uniform vec3 edgeWidths;
+uniform float edgeOpacity;
+varying float edgeSide;
+void main(){
+ float p=abs(edgeSide)*edgeWidths.z;
+ float key=1.-smoothstep(edgeWidths.y,edgeWidths.z,p);
+ float core=1.-smoothstep(edgeWidths.x-.35,edgeWidths.x+.45,p);
+ gl_FragColor=vec4(mix(vec3(.007,.010,.019),edgeColor,core),key*edgeOpacity);
+ #include <colorspace_fragment>
+}
+`;
 const SHAPES = Object.freeze({
   bellrook: {arm:'rook', socket:'head', anchor:[0,-.09,.36], pivot:[0,0,0], scale:.83, h:2.30, color:0xfad384},
   kilnback: {arm:'kilnback', socket:'body', anchor:[0,1.23,.71], pivot:[0,1.08,0], h:1.81, color:0xffb57c},
@@ -54,10 +91,25 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     return [g,p];
   };
   const [fillGeo,fillPoints]=makeGeometry(STEPS*6);
-  const [borderGeo,borderPoints]=makeGeometry(STEPS*6+4);
+  const borderPoints=new Float32Array((STEPS*4+4)*3);
+  const [borderGeo,borderVertices]=makeGeometry((STEPS*2+2)*6);
+  const borderOther=new Float32Array(borderVertices.length),borderCorners=new Float32Array(borderVertices.length/3*2);
+  borderGeo.setAttribute('edgeOther',new T.BufferAttribute(borderOther,3).setUsage(T.DynamicDrawUsage));
+  borderGeo.setAttribute('edgeCorner',new T.BufferAttribute(borderCorners,2).setUsage(T.DynamicDrawUsage));
+  const edgeViewport=new T.Vector4(),edgeSize=new T.Vector2();
+  const borderUniforms={edgeViewport:{value:new T.Vector2(390,844)},edgeWidths:{value:new T.Vector3(WARNING_EDGE.core,WARNING_EDGE.key,WARNING_EDGE.outer)},edgeColor:{value:new T.Color(0xffdf8b)},edgeOpacity:{value:.8}};
   const fillMat=new T.MeshBasicMaterial({color:0xffad5d,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:.13,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-  const borderMat=new T.LineBasicMaterial({color:0xffdf8b,transparent:true,depthWrite:false,opacity:.8,toneMapped:false});
-  const fill=new T.Mesh(fillGeo,fillMat), border=new T.LineSegments(borderGeo,borderMat);
+  const borderMat=new T.ShaderMaterial({uniforms:borderUniforms,vertexShader:edgeVertex,fragmentShader:edgeFragment,
+    transparent:true,depthTest:true,depthWrite:false,toneMapped:false,side:T.DoubleSide,forceSinglePass:true});
+  const fill=new T.Mesh(fillGeo,fillMat), border=new T.Mesh(borderGeo,borderMat);
+  border.onBeforeRender=renderer=>{
+    if(typeof renderer.getViewport==='function'){
+      renderer.getViewport(edgeViewport);
+      borderUniforms.edgeViewport.value.set(Math.max(1,edgeViewport.z),Math.max(1,edgeViewport.w));
+    }else if(typeof renderer.getSize==='function'){
+      renderer.getSize(edgeSize);borderUniforms.edgeViewport.value.set(Math.max(1,edgeSize.x),Math.max(1,edgeSize.y));
+    }
+  };
   fill.frustumCulled=border.frustumCulled=false;
   fill.renderOrder=5; border.renderOrder=6;
   stencil.add(fill,border);
@@ -93,8 +145,17 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       }
       theta=next;
     }
-    fillGeo.setDrawRange(0,f/3);borderGeo.setDrawRange(0,b/3);
+    // Triangles carry the original exact endpoints. Only visual coverage is
+    // expanded in clip space; the existing footprint and fill never move.
+    let v=0;
+    for(let n=0;n<b;n+=6)for(const [end,side] of EDGE_CORNERS){
+      const a=n+end*3,o=n+(1-end)*3;
+      for(let k=0;k<3;k++){borderVertices[v*3+k]=borderPoints[a+k];borderOther[v*3+k]=borderPoints[o+k];}
+      borderCorners[v*2]=side;borderCorners[v*2+1]=end?-1:1;v++;
+    }
+    fillGeo.setDrawRange(0,f/3);borderGeo.setDrawRange(0,v);
     fillGeo.attributes.position.needsUpdate=borderGeo.attributes.position.needsUpdate=true;
+    borderGeo.attributes.edgeOther.needsUpdate=borderGeo.attributes.edgeCorner.needsUpdate=true;
   }
 
   const caches=new Map();
@@ -207,8 +268,8 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       stencil.position.set(target.x,.035,target.z);
       stencil.rotation.y=frame.yaw;
       fillMat.opacity=hit?.29:.09+.06*u;
-      borderMat.opacity=hit?1:.62+.25*u;
-      borderMat.color.setHex(hit?0xfff3ba:0xffce83);
+      borderUniforms.edgeOpacity.value=hit?1:.84+.14*u;
+      borderUniforms.edgeColor.value.setHex(hit?0xfff4c8:0xffd88d);
     }
     halo.visible=windup||hit;
     if(halo.visible){
