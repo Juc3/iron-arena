@@ -35,3 +35,6 @@
 #weatherPicker select{font:600 13px system-ui;color:var(--ivory);min-height:44px;max-width:100%;border:1px solid var(--border);border-radius:6px;padding:0 9px;background:#18131cdc;touch-action:manipulation}
 #weatherPicker select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-height:460px){#weatherPicker{top:calc(max(8px,env(safe-area-inset-top)) + 47px)}}
+#viewMode{font-variant-numeric:tabular-nums}
+#viewMode[aria-pressed=true]{border-color:#8ecdc3;color:#c4fff0}
+@media(max-width:410px){#tools{gap:4px}.brand strong{font-size:clamp(15px,4.3vw,22px)}}

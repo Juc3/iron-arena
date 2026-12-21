@@ -7,7 +7,7 @@ Original robot and procedural Roman arena. Training only: movement, orbit camera
 ## Play and verify
 - The private HTTPS preview opens on iPhone Safari; landscape is preferable but portrait is supported.
 - Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame a nearby practice target and Next to switch. Use a direction to pick the roll; with no direction it goes where the robot faces.
-- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto a target, R to reset.
+- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto a target, V to switch view, and R to reset.
 - AUDIT shows movement contract checks, live frame statistics, drawing cost and current roll count.
 - AUTO adapts render scale; STEADY reduces resolution and disables decorative light shafts; DETAIL lifts resolution on higher-DPI devices.
 - The game requires a WebGL 2 browser. Run `npm test` for deterministic simulation and build smoke checks. The browser entry is `dist/index.html`; serve `dist` from HTTP(S), not a file URL.
@@ -33,6 +33,8 @@ Add a dated entry here with each new release. Keep older entries and tag release
 - References: [Guerrilla’s Horizon/Nubis cloud research](https://www.guerrilla-games.com/read/nubis-evolved) for bounded cloud layers and art direction; [Rare’s Sea of Thieves technical-art presentation](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf) for keeping stylized silhouettes readable within a budget. No platform assets or code were copied.
 - The weather audit checks all ten presets, mode and particle caps, refresh cadence, lighting/fog transitions, and recovery via the fallback. A simulated renderer does not prove GPU speed or screenshot quality.
 
+- Added dedicated **1ST / 3RD** camera modes without a second render. First person has a steady world-up horizon, no head bob or dodge spin, a hidden player mesh, and softer lock tracking. Third person retains shoulder framing and animated armor. Auto quality keeps separate frame budgets and render scales for each view so tuning one does not bias the other. Switching preserves player state and the lock target, and waits for dodge recovery. Phone portrait and landscape use separately tested fields of view; actual comfort and performance still need device playtesting.
+- Camera references: [Apple’s Designing advanced games](https://developer.apple.com/videos/play/wwdc2024/10085/) for touch-first controls; [Microsoft Xbox Accessibility Guideline 117](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117) for motion and perspective options; and [Epic’s camera design guidance](https://dev.epicgames.com/documentation/en-us/fortnite/designing-with-cameras-and-controls-in-fortnite-creative) for distinct camera rigs.
 - Re-ran movement, touch, camera and integrated simulated checks. Patrol positions and bounds were tested across sampled timelines; physical iPhone GPU performance still needs a playtest.
 
 ### 0.0.1 — First playable · December 20, 2026 (US Central)

@@ -4,6 +4,6 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "test": "node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node integration-audit.mjs && node sky-audit.mjs"
+    "test": "node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node integration-audit.mjs && node sky-audit.mjs && node view-audit.mjs"
   }
 }

@@ -26,8 +26,8 @@ export function clearTargetOverlap(state,oldX,oldZ,target=TRAINING_TARGET){
  if(toward<0){state.vx-=toward*nx;state.vz-=toward*nz;}
 }
 const wrapA=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI;
-export function acquireTarget(targets,state,yaw,portrait=false){
- const cone=portrait?.48:.82;
+export function acquireTarget(targets,state,yaw,viewCone=false){
+ const cone=typeof viewCone==='number'?clamp(viewCone,.15,.95):viewCone?.30:.82;
  let choice=null,best=Infinity;
  for(const t of targets){const d=Math.hypot(state.x-t.x,state.z-t.z),a=Math.abs(wrapA(targetBearing(state.x,state.z,t)-yaw));
   if(d>(t.range??13)||a>cone)continue;

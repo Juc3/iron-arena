@@ -27,6 +27,7 @@ assert.equal(new Set(patrol.targets.map(e=>e.id)).size,5);
 for(const e of patrol.targets){assert(e.name&&e.height>0&&e.radius>0);positions.set(e.id,[e.x,e.z]);}
 const spawn={x:0,z:7},first=acquireTarget(patrol.targets,spawn,0,true);
 assert(first);assert.equal(acquireTarget(patrol.targets,spawn,Math.PI,true),null);
+assert.equal(acquireTarget([{x:2.9,z:11}],spawn,0,.25),null);
 const ids=new Set([first.id]);let cursor=first;
 for(let i=0;i<4;i++){cursor=cycleTarget(patrol.targets,cursor,spawn);ids.add(cursor.id);}
 assert.equal(ids.size,5);assert.equal(cycleTarget(patrol.targets,cursor,spawn).id,first.id);
