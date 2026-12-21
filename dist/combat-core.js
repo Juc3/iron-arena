@@ -48,7 +48,7 @@ export function startAttack(actor, spec, yaw) {
   if (actor.hp <= 0 || actor.attack || actor.cooldown > EPS || !Number.isFinite(yaw) ||
       !spec || !Number.isFinite(spec.duration) || spec.duration <= 0) return false;
   actor.generation++;
-  actor.attack = {spec, yaw, elapsed: 0, observed: new Set()};
+  actor.attack = {spec, yaw, elapsed: 0, observed: new Set(), contacts:spec.hitWindows?.map(()=>new Set())};
   return true;
 }
 
@@ -81,9 +81,18 @@ export function advanceCombat(actor, dt) {
   const endActive = spec.windup + spec.active;
   // The crossed window still gets one simulation sample even if dt overshoots it.
   // World/collision sampling must therefore run at the arena's fixed simulation rate.
-  const contactStart = spec.windup + spec.active * (spec.contactFrom ?? 0);
-  const contactEnd = spec.windup + spec.active * (spec.contactTo ?? 1);
-  const touchedActive = t + EPS >= contactStart && from < contactEnd - EPS;
+  let observed=attack.observed, strikeIndex=0;
+  let touchedActive=false;
+  if(spec.hitWindows){
+    // The live fixed tick is shorter than the gap between the two beats.
+    // Each beat may contact each foe once; the first cannot consume the second.
+    strikeIndex=spec.hitWindows.findIndex(([lo,hi])=>t+EPS>=spec.windup+spec.active*lo&&from<spec.windup+spec.active*hi-EPS);
+    if(strikeIndex>=0){touchedActive=true;observed=attack.contacts[strikeIndex];}
+  }else{
+    const contactStart=spec.windup+spec.active*(spec.contactFrom??0);
+    const contactEnd=spec.windup+spec.active*(spec.contactTo??1);
+    touchedActive=t+EPS>=contactStart&&from<contactEnd-EPS;
+  }
   const phase = t < spec.windup - EPS ? 'windup' : t < endActive - EPS ? 'active' : 'recovery';
   const phaseProgress = phase === 'windup' ? t / spec.windup : phase === 'active'
     ? (t - spec.windup) / spec.active : (t - endActive) / spec.recovery;
@@ -93,7 +102,7 @@ export function advanceCombat(actor, dt) {
   }
   const generation = ++actor.generation;
   return {move: spec, phase, t, progress: clamp01(t / spec.duration), phaseProgress: clamp01(phaseProgress),
-    yaw: attack.yaw, canHit: touchedActive, actor, generation, observed: attack.observed};
+    yaw: attack.yaw, canHit: touchedActive, strikeIndex, actor, generation, observed};
 }
 
 export function selectEnemyMove(enemyId, distance, serial = 0) {

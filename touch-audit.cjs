@@ -2,14 +2,14 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const file=fs.readFileSync('dist/game.js','utf8');
 const mock=()=>({style:{},classList:{add(){},remove(){}},events:{}, captures:new Set(), addEventListener(k,f){this.events[k]=f;}, setPointerCapture(id){this.captures.add(id)},hasPointerCapture(id){return this.captures.has(id)},releasePointerCapture(id){this.captures.delete(id)}, getBoundingClientRect(){return {left:20,top:687,width:78,height:78}}});
 const stick=mock(),knob=mock(),rollButton=mock(),canvas=mock(),orbitButton=mock();
-const ctx={stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
+const ctx={firstDodge:[],traceDodge:(t,event)=>t.push(event),stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
 vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1;let cameraYaw=.785,orbitStart=0,orbitBase=.785,orbitID=null,orbitMoved=false,cameraManual=false,shadowAt=0;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned,cameraYaw,orbitMoved,orbitID});',ctx);
 const e=(pointerId,clientX,clientY,pointerType='touch')=>({pointerId,clientX,clientY,pointerType,button:0,preventDefault(){}});
 canvas.events.pointerdown(e(11,120,630));assert.equal(ctx.get().stickID,11);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.transform.includes('61px'));
 canvas.events.pointermove(e(11,121,629));assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().stickZ,0);
 canvas.events.pointermove(e(11,150,600));assert.ok(Math.abs(Math.hypot(ctx.get().stickX,ctx.get().stickZ)-1)<1e-9);
 canvas.events.pointerdown(e(12,260,500));canvas.events.pointermove(e(12,262,500));assert.equal(ctx.get().yaw,0);
-rollButton.events.pointerdown(e(13,330,725));assert.equal(ctx.get().rollQueued,true);assert.ok(rollButton.captures.has(13));
+rollButton.events.pointerdown(e(13,330,725));assert.equal(ctx.get().rollQueued,true);assert.ok(rollButton.captures.has(13));assert.deepEqual(ctx.firstDodge,['input']);
 canvas.events.pointermove(e(12,280,520));assert.equal(ctx.get().yaw,0);assert.ok(ctx.get().stickX>0);assert.equal(ctx.get().rollID,13);
 canvas.events.pointercancel(e(11,150,600));assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().lookID,12);assert.ok(!canvas.captures.has(11));
 canvas.events.lostpointercapture(e(12,280,520));rollButton.events.pointerup(e(13,330,725));assert.equal(ctx.get().lookID,null);assert.equal(ctx.get().rollID,null);

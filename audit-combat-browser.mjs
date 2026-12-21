@@ -169,6 +169,18 @@ try {
       assert(phases.includes('active'), id + ' reached active: ' + phases.join(', '));
       assert(phases.includes('recovery') || phases.includes('recover'), id + ' reached recovery: ' + phases.join(', '));
       checked.push(perspective + ' attack ' + id);
+      const moveKeys={
+        rivet:['rivet-cleave','rivet-return'],anvil:['anvil-ram','anvil-upper'],survey:['survey-rake','survey-jab'],
+        weavers:['weavers-shear','weavers-double'],aegis:['aegis-swipe','aegis-drop'],
+      };
+      for(let slot=1;slot<3;slot++){
+        await page.waitForFunction(() => Number(document.querySelector('#stamina').getAttribute('aria-valuenow')) >= 60);
+        await page.waitForFunction(n=>document.querySelector('#attackAlt'+n).dataset.ready==='true',slot);
+        await tap('attackAlt'+slot);
+        await waitData('attackMove',moveKeys[id][slot-1]);
+        await waitData('phase','idle');
+        checked.push(id+' distinct move '+slot);
+      }
       if (process.env.VERBOSE_QA) console.log(checked.at(-1));
     }
   }
@@ -258,13 +270,16 @@ try {
           target:e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),
         };
       };
-      return Object.fromEntries(['lock','attack','roll','stamina','objective','combatHud'].map(id => [id,hit(id)]));
+      return Object.fromEntries(['lock','attack','attackAlt1','attackAlt2','roll','stamina','objective','combatHud','stick','orbit'].map(id => [id,hit(id)]));
     });
     const intersects = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
-    for (const id of ['lock','attack','roll']) {
+    for (const id of ['lock','attack','attackAlt1','attackAlt2','roll']) {
       const r=dimensions[id];
       assert(r.w>=44 && r.h>=44 && r.target, layout+' '+id+' '+JSON.stringify(r));
     }
+    for(const alternate of ['attackAlt1','attackAlt2'])for(const other of ['roll','attack','stick','orbit'])
+      assert(!intersects(dimensions[alternate],dimensions[other]), alternate+' overlaps '+other+' at '+layout);
+    assert(!intersects(dimensions.attackAlt1,dimensions.attackAlt2));
     assert(!intersects(dimensions.attack,dimensions.roll),'Attack and Roll overlap: ' + layout);
     for (const a of ['attack','roll']) for (const b of ['stamina','objective']) {
       assert(!intersects(dimensions[a],dimensions[b]), a + ' overlaps ' + b + ' at ' + layout);

@@ -1,5 +1,16 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Armory Moves & Clarity (0.0.2)
+
+- Replaced cosmetic swing variants in normal play with **15 separately selectable moves**. Touch: three named buttons. Desktop: **J/K/L**. Rail & Pike retains its original calibrated attack and input.
+- Rivet: Draw Sweep / Vertical Cleave / Rising Return. Anvil: Die Drop / Piston Ram / Foundry Lift. Survey: Gauge Thrust / Wide Rake / Counter Check. Weavers: Cross Cut / Scissor Shear / Double Sweep. Aegis: Gate Shove / Rim Swipe / Bulwark Drop.
+- Each attack has a distinct stance, arm path and encounter shape. Double Sweep can contact twice through two independent windows; a dodge during one window neither blocks nor consumes the other.
+- Added attack-specific lead steps, planted weight shifts through legs and hips, non-gripping arm counterbalance, four telescoping elbow/knee assemblies and four moving back vents. The Armory widens to keep the whole move in frame. Kept both hands seated on modeled grips.
+- Re-authored native 1024² armor color and normal maps, plus a seamless 768² ash floor. Raised mobile Auto's starting scale without adding antialias passes, and staged decoded texture uploads outside committed moves.
+- Added a session-local first-dodge trace under **Debug → System**. Reports submission, not GPU presentation, and retains long foreground gaps.
+- [54-pattern research](research/forge-attack-study-002.md) · [Move, stance, and clarity checks](research/forge-moves-and-clarity-002.md)
+
+
 ## 2026-12-21 — Weight, Motion & Outer Foundry (0.0.2)
 
 - Added **15 procedural swing paths**, three per weapon, with type-specific timing, two-hand/paired-grip constraints, and a **Play swing** cycle in the Armory. Preserved the existing gameplay contact windows, reach, cost, and damage.

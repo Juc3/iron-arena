@@ -36,9 +36,18 @@ export function makeArena(T, scene) {
  const lamp=material(0xff9440,{emissive:0xff6225,emissiveIntensity:1.75,roughness:.58});
  const coals=material(0x201515,{roughness:.96,emissive:0xa33512,emissiveIntensity:.24});
  const weatheredArches=lime.clone();weatheredArches.vertexColors=true;
- const texAudit={source:'Poly Haven Stone Block Wall (Amal Kumar, CC0)',maps:'procedural fallback'};
+ const texAudit={source:'Poly Haven Stone Block Wall (Amal Kumar, CC0)',maps:'procedural fallback',floor:'128 px procedural placeholder'};
+ let bakedFloor=null;
+ function applyBakedFloor(){
+   if(!bakedFloor)return false;
+   // Preserve the map already bound by the arena and exterior. Swapping only
+   // its image needs no new shader program or sampler on the first dodge.
+   slag.image=bakedFloor;slag.anisotropy=4;slag.needsUpdate=true;
+   texAudit.floor='768 px layered ash';bakedFloor=null;return true;
+ }
  if(typeof Image!=='undefined' && typeof document!=='undefined') {
     const loader=new T.TextureLoader();
+    loader.load(new URL('./art-materials/foundry-ash.webp',import.meta.url).href,t=>{bakedFloor=t.image;t.dispose();},undefined,()=>{});
     function stream(name,color,done){
       const url=new URL('./roster/environment/stone-'+name+'.jpg',import.meta.url);
       loader.load(url.href,t=>{if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;done(t);photographed.needsUpdate=true;},undefined,()=>{});
@@ -236,7 +245,7 @@ export function makeArena(T, scene) {
  const particles=new T.Points(sparkGeometry,new T.PointsMaterial({color:0xff7e44,size:.038,opacity:.42,transparent:true,depthWrite:false}));
  group.add(particles);
  let frame=0;
- return {radius:18,group,audit:{bays:COUNT,batchCount:bins.size+1,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Foundry Court'},update(t){
+ return {radius:18,group,applyBakedFloor,audit:{bays:COUNT,batchCount:bins.size+1,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Foundry Court'},update(t){
   if(++frame%4!==0)return;
   const attr=sparkGeometry.attributes.position;
   for(let i=0;i<count;i++){

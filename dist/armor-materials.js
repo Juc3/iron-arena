@@ -1,6 +1,30 @@
 const MATERIAL_ROOT=new URL('./art-materials/',import.meta.url);
 export const ARMOR_MAPS=Object.freeze(['ceramic','alloy']);
-export const MATERIAL_MAP_EDGE=512;
+export const MATERIAL_MAP_EDGE=1024;
+export const ARMOR_ORM_EDGE=512;
+const layers=Object.freeze([
+ ['color.webp',true,[255,255,255,255]],['normal.png',false,[128,128,255,255]],
+ ['orm.webp',false,[255,255,255,255]]
+]);
+// Build a complete 1×1 texture so the real maps can arrive behind the same
+// shader bindings. This is a standard Texture, not a DataTexture, because
+// the replacement image is decoded by the browser and not a typed array.
+function neutralTexture(T,pixel){
+ let image;
+ if(typeof globalThis.ImageData==='function'){
+  try{image=new globalThis.ImageData(new Uint8ClampedArray(pixel),1,1);}catch{}
+ }
+ if(!image&&typeof globalThis.document?.createElement==='function'){
+  const canvas=globalThis.document.createElement('canvas');
+  canvas.width=canvas.height=1;
+  const ctx=canvas.getContext?.('2d');
+  if(ctx&&typeof ctx.createImageData==='function'){
+   const data=ctx.createImageData(1,1);data.data.set(pixel);ctx.putImageData(data,0,0);image=canvas;
+  }
+ }
+ if(!image)return null;
+ const tx=new T.Texture(image);tx.needsUpdate=true;return tx;
+}
 /** Batch-level shared maps. UV projection is baked once and moves with rigid panels. */
 export function uvForMesh(T,mesh,type){
  let geo=mesh.geometry;
@@ -21,16 +45,33 @@ export function uvForMesh(T,mesh,type){
  }
  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));return true;
 }
-export function applyArmorMaterials(T,roots,{touch=false,loadTextures=typeof globalThis.document?.createElementNS==='function'}={}){
+export function applyArmorMaterials(T,roots,{touch=false,deferUpload=false,loadTextures=typeof globalThis.document?.createElementNS==='function'}={}){
  const shared=new Map(), originals=new Map(), tracked=[];
- const loader=loadTextures?new T.TextureLoader():null;
- let mapped=0;
+ const loader=loadTextures?new T.TextureLoader():null,pending=[];
+ let mapped=0,uploadsApplied=0,textureLoadFailures=0;
+ function applyPending(limit=1){
+  const count=Math.min(pending.length,Number.isFinite(limit)?Math.max(0,Math.trunc(limit)):1);
+  for(let i=0;i<count;i++){
+   const [texture,image]=pending.shift();texture.image=image;texture.needsUpdate=true;
+  }
+  uploadsApplied+=count;return count;
+ }
  function mats(type){
   if(shared.has(type))return shared.get(type);
   const list=[];
-  if(loader)for(const [suffix,color] of [['color.webp',true],['normal.png',false],['orm.webp',false]]){
-   const tx=loader.load(new URL(type+'-'+suffix,MATERIAL_ROOT).href,undefined,undefined,()=>{});
-   tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.anisotropy=touch?2:4;
+  if(loader)for(const [suffix,color,pixel] of layers){
+   const url=new URL(type+'-'+suffix,MATERIAL_ROOT).href;
+   const placeholder=deferUpload?neutralTexture(T,pixel):null;
+   const failed=()=>{textureLoadFailures++;};
+   const tx=placeholder??loader.load(url,undefined,undefined,failed);
+   if(placeholder)loader.load(url,decoded=>{
+    if(decoded?.image)pending.push([placeholder,decoded.image]);
+    else failed();
+   },undefined,failed);
+   // Mip levels control normal-map sparkle; anisotropy keeps plates legible at grazing view.
+   // WebGL transparently caps the requested anisotropy to the device limit.
+   tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.anisotropy=color?(touch?4:8):(touch?2:4);
+   tx.generateMipmaps=true;tx.minFilter=T.LinearMipmapLinearFilter;tx.magFilter=T.LinearFilter;
    tx.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;list.push(tx);tracked.push(tx);
   }
   shared.set(type,list);return list;
@@ -46,11 +87,11 @@ export function applyArmorMaterials(T,roots,{touch=false,loadTextures=typeof glo
   const copy=m.clone(), [map,normal,orm]=mats(type);
   if(map){
    copy.map=map; copy.normalMap=normal; copy.roughnessMap=orm;copy.metalnessMap=orm;copy.aoMap=orm;
-   copy.normalScale.setScalar(type==='alloy'?.68:.48);copy.aoMapIntensity=.43;
-   copy.roughness=Math.max(.36,copy.roughness); copy.envMapIntensity=type==='alloy'?1.09:.83;
+   copy.normalScale.setScalar(type==='alloy'?.86:.68);copy.aoMapIntensity=.57;
+   copy.roughness=Math.max(.40,copy.roughness); copy.envMapIntensity=type==='alloy'?1.12:.86;
   }
   copy.name=(m.name?m.name+' · ':'')+type+' / etched finish';
   originals.set(m,copy);mesh.material=copy;
  });
- return {stats:()=>({mapped,batches:originals.size,maps:tracked.length,textureEdge:MATERIAL_MAP_EDGE})};
+ return {applyPending,stats:()=>({mapped,batches:originals.size,maps:tracked.length,textureEdge:MATERIAL_MAP_EDGE,ormEdge:ARMOR_ORM_EDGE,pendingUploads:pending.length,uploadsApplied,textureLoadFailures})};
 }

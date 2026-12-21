@@ -90,7 +90,7 @@ const savedDoc = global.document;
 global.document = doc;
 try {
   const get = await new AsyncFunction(...Object.keys(bindings), game.replace(unbind,'') +
-    '\nreturn ()=>({state,graphicsPaused,gameplayReady,rollID,rollQueued,sky});')(...Object.values(bindings));
+    '\nreturn ()=>({state,graphicsPaused,gameplayReady,rollID,rollQueued,sky,firstDodge});')(...Object.values(bindings));
   const view = els.get('view'), roll = els.get('roll'), load = els.get('loading');
   const accent = els.get('rollAccent'), retry=els.get('retryLoad');
   const evt = pointerId => ({pointerType:'touch', pointerId, button:0, clientX:330, clientY:746,
@@ -119,6 +119,8 @@ try {
   }
   assert.equal(get().state.rolls,1,'one press starts exactly one roll despite slow frames');
   assert.equal(get().state.rollTime,null,'roll completes despite repeated 160 ms foreground stalls');
+  assert.equal(get().firstDodge.maxGap,160);
+  assert(get().firstDodge.submitted!==null&&get().firstDodge.finish!==null);
   assert(Math.hypot(get().state.x-before.x,get().state.z-before.z)>3.0,'roll actually travels');
   assert.equal(opacity[0],0);
   assert.equal(opacity.at(-1),0);

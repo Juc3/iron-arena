@@ -58,7 +58,7 @@ export function buildFootIK(T,rig){
   rest.copy(child.position).normalize();node.quaternion.setFromUnitVectors(rest,local);
   node.updateWorldMatrix(false,true);
  }
- return function solve(g,heading){
+ return function solve(g,heading,crouch=0){
   if(!g.valid||!rootOfRig)return;
   // Measure reach using the real standing joint chain and lower the hip only when necessary.
   rootOfRig.updateWorldMatrix(true,true);
@@ -70,7 +70,8 @@ export function buildFootIK(T,rig){
    const y=Math.sqrt(Math.max(l*l-h*h,.25))+f.y+.163;
    safe=Math.min(safe,hipRig.position.y+y-start.y);
   }
-  hipRig.position.y=C(safe-.024*g.move,.76,1.061);
+  const height=C(safe-.024*g.move,.76,1.061);
+  hipRig.position.y=C(height-C(crouch,0,.12),.76,1.061);
   rootOfRig.updateWorldMatrix(true,true);
   for(const leg of rig.legs){
    const f=g.feet.find(x=>x.side===leg.s);if(!f)continue;
@@ -90,5 +91,6 @@ export function buildFootIK(T,rig){
    leg.ankle.parent.getWorldQuaternion(q);
    leg.ankle.quaternion.copy(q.invert().multiply(footQ));leg.ankle.updateWorldMatrix(false,true);
   }
+  return hipRig.position.y-height;
  };
 }

@@ -2,15 +2,15 @@
 
 **Current version: 0.0.2 · Isometric Foundry**
 
-Original robot action prototype in the established Roman-industrial Foundry, now built around an orbitable orthographic camera with a diagonal default. Combat Lab starts on an empty floor. Equip one of five original weapon families, practice a swing, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.
+Original robot action prototype in the established Roman-industrial Foundry, now built around an orbitable orthographic camera with a diagonal default. Combat Lab starts on an empty floor. Equip one of five original weapon families, try its three attacks, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.
 
 ## Play and verify
 - iPhone: open [Isometric Foundry](https://iron-arena-isometric.freshbunch13.chatgpt.site) in Safari. The hosted build is owner-only. Portrait and landscape are supported. No installation or TestFlight is required.
-- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand → Play swing** shows all three paths per weapon as you replay. Orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
+- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Open **Foundry armory record** for its story, labeled parts, and actual combat stats. **Inspect weapon in hand → Play move** previews the three attacks, without spending reserve. Orbit and browse without changing your equipped weapon. Impact sound is opt-in. Aegis is a shield bash, not a guard mechanic.
 - **Debug → Enemy machine → Spawn machine** starts one fresh duel. Pick **Clear floor** to remove it, or use **Practice** to return to Circuit, Dodge timing, or noncombat Free floor. Spawn stages at the dock if no safe space is visible ahead.
-- Touch: use the left thumb to move in screen directions and tap Attack or Roll on the right. Hold **Camera** and slide horizontally to orbit; release to keep the angle. Enemies in the Combat Lab and Rail drill are automatically selected within 5 m. Tap an enemy to select it manually; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock** to stay unlocked until you leave the immediate encounter. Selecting never attacks. **Next** remains available in multi-target Practice.
+- Touch: use the left thumb to move in screen directions and tap a named move or Roll on the right. All three attacks are directly available in Combat Lab. Hold **Camera** and slide horizontally to orbit; release to keep the angle. Enemies in the Combat Lab and Rail drill are automatically selected within 5 m. Tap an enemy to select it manually; a gently pulsing red ring appears on the floor under the selected machine. Tap another to switch, or use **Unlock** to stay unlocked until you leave the immediate encounter. Selecting never attacks. **Next** remains available in multi-target Practice.
 - The foundry’s usable boundary is unchanged. Beyond its walls, rail remnants, ash fields, workshops, hoists and distant ruins now fill the view at the arena edge.
-- Desktop: WASD/arrows, click a machine (or F) to lock, Q/E to cycle when locked, J to attack, Space to roll, and R to reset. **Debug → Inspect models** still has a rotatable close-up.
+- Desktop: WASD/arrows, click a machine (or F) to lock, Q/E to cycle when locked, J/K/L for the three weapon moves, Space to roll, and R to reset. **Debug → Inspect models** still has a rotatable close-up.
 - **Debug → Visuals** contains **Ink & Brass** cel shading, character geometry, model inspection, camera effects and independent **Screen weather** with a 0–200% slider (100% is the original look). **System** holds graphics quality, session reset and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
 - Requires WebGL 2. Run `npm test` for deterministic checks and mock-DOM integration; serve `dist/` over HTTP(S) rather than opening `index.html` directly. Optional browser suite: `npm run test:browser` with Playwright and a supported browser installed (`PLAYWRIGHT_ROOT`, `BROWSER_BINARY`, and `BROWSER_ENGINE` can override defaults).
 
@@ -22,6 +22,8 @@ The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
+[Attack design study: 54 patterns → 15 moves](research/forge-attack-study-002.md) and [move, stance, and sharpness validation](research/forge-moves-and-clarity-002.md) document the current build.
+
 [Procedural swings](research/forge-swings-002.md), [weight physics](research/forge-physics-002.md), and [dodge, startup, and exterior notes](research/forge-field-002.md) explain the implementation and verification limits.
 
 [Visual and practice notes](research/visuals-and-practice-002.md) document cel shading, weather layering, revised grip clearance, orbit and the two new drills.
@@ -37,6 +39,13 @@ The supplied image informed three.js, separately articulated mech parts, third-p
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Armory Moves & Clarity — 0.0.2 (2026-12-21)
+
+- Combat Lab now has three separately selected actions per weapon, each with its own motion, cost, reach/width, active windows and recovery. The double sweep is two gameplay contacts, not a single hit with duplicated visuals.
+- Attacks load the chassis, shift the hips, and move the shoulders and free hand. Grounded attacks take a move-specific lead step before contact and lift it back after recovery. Elbow and knee shocks and upper-back vents follow the actual rig. Both gripping hands remain attached.
+- Native 1024² armor color and normal maps, a new 768² floor texture, and a sharper Auto startup target. Texture swaps are budgeted away from active play; no new world postprocessing.
+- **Debug → System → Self-audit & performance** shows the first attempt's input-to-commit/render/completion timings and largest foreground gap. Submission is not proof a frame reached the screen.
 
 ### Weight, Motion & Outer Foundry — 0.0.2 (2026-12-21)
 

@@ -6,6 +6,11 @@ import {makeFoundryHero} from './dist/roster-runtime.js';
 import * as Armament from './dist/combat-art.js';
 const {createArmament}=Armament;
 import {makeCombatPose,combatPosePhase} from './dist/combat-pose.js';
+import {FORGE_MOVES} from './dist/forge-moves.js';
+import {makeHeroLinkages} from './dist/hero-linkages.js';
+import {makeForgeFootwork} from './dist/forge-footwork.js';
+import {sampleForgeStance} from './dist/forge-stance.js';
+import {makeGait,buildFootIK} from './dist/foot-gait.js';
 import {viewFov} from './dist/view-mode.js';
 import {WEAPONS,createCombatant,startAttack,advanceCombat} from './dist/combat-core.js';
 
@@ -68,7 +73,8 @@ for(const id of ids){
    for(const cuff of armedCuffs){
     const source=rig.elbow.getObjectByName(cuff.name.replace(' (armed cuff)',''));
     assert.equal(source.visible,false,id+' must not draw baked resting fist over active glove');
-    assert.equal(cuff.geometry.getAttribute('position'),source.geometry.getAttribute('position'));
+    const cuffPosition=cuff.geometry.getAttribute('position');
+    for(let j=0;j<cuffPosition.count;j++)assert.ok(cuffPosition.getY(j)>=-.28201,'armed cuff is truly capped instead of leaving distal tips');
     assert.ok(cuff.geometry.index.count < (source.geometry.index?.count ?? source.geometry.getAttribute('position').count), 'armed cuff filters baked distal geometry');
    }
    toolAxis.set(alongX?1:0,alongX?0:1,0).applyQuaternion(mountQ);
@@ -186,13 +192,14 @@ function holdNode(o,stop,predicate){
  return null;
 }
 const spatialPhases=[null,...['windup','active','recovery'].flatMap(phase=>[0,.25,.50,.75,1].map(phaseProgress=>({phase,phaseProgress})))];
-const localPoint=new T.Vector3(),propPoint=new T.Vector3(),bodyPoint=new T.Vector3();
+const localPoint=new T.Vector3(),propPoint=new T.Vector3(),bodyPoint=new T.Vector3(),
+ instance=new T.Matrix4(),instanceScale=new T.Vector3();
 const baseline=[0,.8].flatMap(pace=>spatialPhases.map(step=>({pace,step,variant:0,weight:0,reaction:0})));
 const stress=process.env.IRON_FORGE_MESH_STRESS==='1';
 const loads=stress?[[0,0],[-1,-1],[-1,1],[1,-1],[1,1]]:[[0,0],[-1,-1],[1,1]];
 const phaseSteps=stress?Array.from({length:15},(_,i)=>.54+i*.36/14):[.60,.66,.715,.745,.775,.84,.90];
 let spatialSamples=0;
-function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction}){
+function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction,action=null}){
   scene.updateMatrixWorld(true);
   const geometry=[];const pieces=[];
   assembly.traverseVisible(n=>{
@@ -202,6 +209,16 @@ function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction}){
    if(!collisionBounds.has(n.geometry)){
     if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
     collisionBounds.set(n.geometry,n.geometry.boundingBox.clone().expandByScalar(-.007));
+   }
+   if(n.isInstancedMesh){
+    for(let i=0;i<n.count;i++){
+     n.getMatrixAt(i,instance);instanceScale.setFromMatrixScale(instance);
+     // Mechanisms stowed by reveal() intentionally have no visible radius.
+     if(Math.min(instanceScale.x,instanceScale.y,instanceScale.z)<.006)continue;
+     const part={name:n.name+' instance '+i,geometry:n.geometry};
+     geometry.push({n:part,prop:null,hand:null,box:collisionBounds.get(n.geometry),inv:instance.clone().premultiply(n.matrixWorld).invert()});
+    }
+    return;
    }
    const data={n,prop,hand,box:collisionBounds.get(n.geometry),inv:n.matrixWorld.clone().invert()};
    geometry.push(data);if(prop)pieces.push(data);
@@ -222,7 +239,7 @@ function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction}){
      const intentionalGrip=b.hand&&radial<.066&&(Math.abs(axial)<.069||(gripY!==0&&Math.abs(axial-gripY)<.069));
      if(intentionalGrip)continue;
      bodyPoint.copy(localPoint).applyMatrix4(b.inv);
-     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(`${first?'viewmodel':'world'} ${id} variant ${variant} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace} (weight ${weight}, reaction ${reaction}): ${a.n.name} enters ${b.n.name}`);
+     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(`${first?'viewmodel':'world'} ${action??id} variant ${variant} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace} (weight ${weight}, reaction ${reaction}): ${a.n.name} enters ${b.n.name}`);
     }
    }
   }
@@ -264,3 +281,45 @@ for(const id of ids){
  }
 }
 console.log('Actual mesh containment: '+spatialSamples+' world and '+archivedSamples+' archived first-person idle/strike poses; no sampled penetration beyond authored grip contacts.');
+
+// Same selectors/specs as actual attack pad, not a relabeled baseline slot.
+const actionLinkages=makeHeroLinkages(T,hero),actionGait=makeGait(),footwork=makeForgeFootwork(),actionFeet=buildFootIK(T,hero.rig),stance={x:0,crouch:0,z:0};
+actionGait.reset({x:0,z:0,heading:0});
+let actionWorld=0,actionGrounded=0,actionEye=0;
+const samplesByPhase=stress?[.05,.15,.25,.35,.45,.55,.65,.75,.85,.95]:[.15,.45,.75,.95];
+for(const [id,moves] of Object.entries(FORGE_MOVES)){
+ pose.equip(id);
+ for(const move of moves)for(const phase of ['windup','active','recovery'])for(const phaseProgress of samplesByPhase){
+  const step={phase,phaseProgress},frame={move,...step};
+  for(const fullGrounding of [false,true])for(const load of stress?[0,1]:[1]){
+   const weight=load*Math.cos(phaseProgress*6.6),reaction=load*(phase==='active'?-.8:phase==='recovery'?-.4:0);
+   const ease=phaseProgress*phaseProgress*(3-2*phaseProgress);
+   const groundBlend=phase==='windup'?ease:phase==='recovery'?1-ease:1;
+   const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
+   for(const pace of [0,.8]){
+    hero.pose({move:pace,phase:2.4,time:.61});
+    sampleForgeStance(frame,stance);
+    const stanceX=stance.x,stanceZ=stance.z;
+    hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;actionGait.data.move=pace;
+    const grounded=pace===0?footwork.sample(frame,actionGait.data,0):actionGait.data;
+    const authored=hero.rig.hips.position.y,crouchApplied=actionFeet(fullGrounding?grounded:actionGait.data,0,stance.crouch)??0;
+    const stanceY=crouchApplied+(fullGrounding?(hero.rig.hips.position.y-authored-crouchApplied)*groundBlend:0);
+    hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
+    pose.draw({frame,move:pace,time:.61,weight,reaction,leanX,leanZ,stanceX,stanceY,stanceZ});
+    actionLinkages.update();
+    checkSpatial(hero.group,false,id,{pace,step,variant:0,weight,reaction,action:move.action+(fullGrounding?' grounded':' crouch-only')});
+    if(fullGrounding)actionGrounded++;else actionWorld++;
+   }
+  }
+  if(stress||phaseProgress===.75){
+   for(const aspect of [390/844,932/430]){
+    camera.aspect=aspect;camera.fov=viewFov('first',aspect);camera.updateProjectionMatrix();
+    pose.draw({frame,first:true,time:.61,move:.6});
+    checkSpatial(pose.viewmodel,true,id,{pace:.6,step,variant:0,weight:0,reaction:0,action:move.action});actionEye++;
+    const projected=inspect(pose.viewmodel);
+    assert(projected.maxDepth<-.10&&projected.art>10,move.name+' near-plane or viewmodel issue');
+   }
+  }
+ }
+}
+console.log('Distinct moves: '+actionWorld+' crouch-only world, '+actionGrounded+' fully grounded world and '+actionEye+' archived first-person real mesh samples using all 15 action specs, including deployed linkage instances.');

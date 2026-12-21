@@ -1,0 +1,39 @@
+// Planted center-of-mass silhouettes for the fictional rig. All offsets live
+// inside the rendered chassis; movement, damage origin and camera stay put.
+const pose=(x=0,crouch=0,z=0)=>Object.freeze([x,crouch,z]);
+const map=(load,hit,carry)=>Object.freeze([load,hit,carry]);
+const zero=pose(), profiles=Object.freeze({
+ 'rivet-sweep':map(pose(.042,.034,-.029),pose(-.033,.056,.045),pose(-.040,.046,.021)),
+ 'rivet-cleave':map(pose(.009,.015,-.025),pose(.015,.096,.051),pose(.010,.084,.036)),
+ 'rivet-return':map(pose(-.044,.084,-.010),pose(.046,.014,.047),pose(.037,.010,.027)),
+ 'anvil-drop':map(pose(.013,.026,-.023),pose(.013,.104,.051),pose(.012,.091,.037)),
+ 'anvil-ram':map(pose(.012,.058,-.047),pose(.010,.076,.052),pose(.009,.072,.043)),
+ 'anvil-upper':map(pose(.020,.101,-.008),pose(.015,.016,.043),pose(.013,.011,.024)),
+ 'survey-thrust':map(pose(.026,.053,-.049),pose(-.005,.056,.053),pose(-.004,.048,.034)),
+ 'survey-rake':map(pose(.045,.038,-.022),pose(-.039,.081,.031),pose(-.044,.070,.023)),
+ 'survey-jab':map(pose(.013,.033,.010),pose(-.043,.043,-.024),pose(-.029,.037,-.010)),
+ 'weavers-cross':map(pose(.024,.040,-.022),pose(-.012,.065,.047),pose(-.015,.053,.029)),
+ 'weavers-shear':map(pose(.042,.032,-.014),pose(-.037,.088,.025),pose(-.030,.071,.019)),
+ 'weavers-double':map(pose(.025,.049,-.023),pose(.041,.057,.041),pose(-.045,.067,.048)),
+ 'aegis-shove':map(pose(-.026,.073,-.043),pose(-.014,.073,.052),pose(-.012,.058,.040)),
+ 'aegis-swipe':map(pose(-.046,.033,-.009),pose(.043,.057,.031),pose(.039,.046,.020)),
+ 'aegis-drop':map(pose(-.014,.012,-.014),pose(-.021,.105,.043),pose(-.018,.092,.030)),
+});
+const clip=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
+export function sampleForgeStance(frame,out){
+ const id=frame?.move?.action,spec=Object.hasOwn(profiles,id)?profiles[id]:null;
+ if(!spec){out.x=out.crouch=out.z=0;return false;}
+ const p=clip(frame.phaseProgress);
+ let a=zero,b=zero,n=0;
+ if(frame.phase==='windup'){b=spec[0];n=p;}
+ else if(frame.phase==='active'){
+  const first=frame.move.hitWindows?.[0],second=frame.move.hitWindows?.[1];
+  const center=first?(first[0]+first[1])*.5:((frame.move.contactFrom??.40)+(frame.move.contactTo??.80))*.5;
+  const follow=second?(second[0]+second[1])*.5:1;
+  if(p<center){a=spec[0];b=spec[1];n=p/center;}
+  else{a=spec[1];b=spec[2];n=(p-center)/(follow-center);}
+ }else if(frame.phase==='recovery'){a=spec[2];n=p;}
+ n=clip(n);const t=n*n*(3-2*n);
+ out.x=a[0]+(b[0]-a[0])*t;out.crouch=a[1]+(b[1]-a[1])*t;out.z=a[2]+(b[2]-a[2])*t;
+ return true;
+}
