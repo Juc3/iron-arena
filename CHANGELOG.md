@@ -16,6 +16,8 @@
 
 ### Isometric research notes
 
+- Completed the 30-minute specialist pass on camera/readability, weapon moves, and fictional spells. Added the linked phone checklist, spell test plan, and reproducible fixed-step timing fixture. No gameplay changes from this research-only entry.
+
 - [Research index](research/isometric-research-002.md): directional camera/room studies, five weapon roles and ten enemy tells, and a proposed limited spell prototype. These are design and validation notes, not newly shipped spells or rooms.
 
 Current game version: **0.0.2**. Each new change goes here and in the README release history.
