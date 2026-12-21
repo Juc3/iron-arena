@@ -61,6 +61,7 @@ void main() {
 const common = /* glsl */`
 uniform float clock;
 uniform float gain;
+uniform float ink;
 uniform float sheen;
 varying vec2 vUv;
 varying vec3 vLight;
@@ -69,7 +70,9 @@ float shimmer() {
   return 0.95+0.03*sin(clock*3.4+vFixture.x)+0.02*sin(clock*6.8-vFixture.x*1.6);
 }
 void outLight(float opacity) {
-  gl_FragColor=vec4(vLight,max(0.0,opacity)*gain*shimmer()*vFixture.y);
+  float tone=max(0.0,opacity);
+  if(ink>.5)tone=floor(tone*13.0)/13.0;
+  gl_FragColor=vec4(vLight,tone*gain*shimmer()*vFixture.y);
   #include <colorspace_fragment>
 }
 `;
@@ -146,7 +149,7 @@ export function createNightFx(fixtures=[]) {
   root.name='Midnight: light pools, halo and haze';
   root.visible=false;
   const lights=fixtures.filter(f=>fixtureVector(f?.position)).slice(0,NIGHT_FIXTURE_LIMIT);
-  const uniforms={clock:{value:0},gain:{value:0},sheen:{value:1}};
+  const uniforms={clock:{value:0},gain:{value:0},sheen:{value:1},ink:{value:0}};
   function update(timeSeconds,intensity,{detail=true}={}) {
     uniforms.clock.value=Number.isFinite(timeSeconds)?timeSeconds%3600:0;
     uniforms.gain.value=Number.isFinite(intensity)?T.MathUtils.clamp(intensity,0,1):0;
@@ -180,7 +183,7 @@ export function createNightFx(fixtures=[]) {
     }
     root.add(mesh);
   }
-  return {root,update,dispose() {
+  return {root,update,setCel(enabled){uniforms.ink.value=enabled?1:0;},dispose() {
     for(const mesh of [pool,beam,halo]) {mesh.geometry.dispose();mesh.material.dispose();mesh.dispose();}
   }};
 }
