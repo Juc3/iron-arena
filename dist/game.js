@@ -6,6 +6,7 @@ import {runAudit} from './audit-core.js';
 import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget} from './lock.js';
 import {makeEnemies} from './enemies.js';
 import {installIOSGraphics} from './ios-graphics.js';
+import {makeWeatherSky} from './weather-sky.js';
 const by=id=>document.getElementById(id);
 const canvas=by('view'), loading=by('loading');
 const motionAudit=runAudit();
@@ -18,21 +19,6 @@ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicTone
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const world=new T.Scene();world.fog=new T.FogExp2('#8a7170',.018);
 const camera=new T.PerspectiveCamera(46,1,.1,122);const aim=new T.Vector3();
-const backdrop=new T.Mesh(new T.SphereGeometry(81,32,14),new T.ShaderMaterial({
- side:T.BackSide,depthWrite:false, uniforms:{},
- vertexShader:'varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 vP;
- void main(){
- vec3 d=normalize(vP);float h=smoothstep(-.14,.84,d.y);
- vec3 c=mix(vec3(.37,.215,.19),vec3(.039,.052,.093),h);
- float a=max(0.,dot(d,normalize(vec3(-.57,.25,.68))));
- c+=vec3(.37,.205,.102)*pow(a,9.);
- c+=vec3(.72,.43,.235)*pow(a,158.);
- float clouds=sin(d.x*24.+sin(d.z*25.)*2.1 +d.y*35.)*sin(d.z*17.+d.y*20.);
- c+=vec3(.042,.037,.059)*smoothstep(.15,.86,clouds)*smoothstep(.0,.35,d.y)*(1.-smoothstep(.24,.82,d.y));
- gl_FragColor=vec4(c,1.);
- #include <colorspace_fragment>
- }`}));backdrop.frustumCulled=false;world.add(backdrop);
 const sun=new T.DirectionalLight(0xffcb92,3.05);
 sun.position.set(-18,19,12);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
@@ -41,6 +27,12 @@ sun.shadow.normalBias=.07;sun.shadow.bias=-.00025;sun.shadow.radius=3;
 world.add(sun,sun.target,new T.HemisphereLight(0xb1bad6,0x655044,1.72));
 const rim=new T.DirectionalLight(0x91bedb,.70);rim.position.set(14,7,-16);world.add(rim);
 const graphics=installIOSGraphics(T,world,renderer,{sun,rim,touch});
+const sky=makeWeatherSky(T,world,renderer,{sun,rim,touch});
+const skySelect=by('sky');
+for(const p of sky.presets){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;skySelect.append(o);}
+function changeSky(id){const p=sky.setPreset(id);skySelect.value=p.id;by('skyDescription').textContent=p.description;}
+changeSky(sky.presets[0].id);
+skySelect.addEventListener('change',()=>changeSky(skySelect.value));
 const arena=makeArena(T,world),hero=makeRobot(T),actor=new T.Group(),body=new T.Group();
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
@@ -94,7 +86,7 @@ const dtFixed=1/60, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
 function size(){const w=innerWidth,h=innerHeight;const target=mode==='detail'?Math.min(devicePixelRatio,1.55):mode==='steady'?.72:Math.min(devicePixelRatio,1.32)*autoScale;
  scale=Math.max(.63,target);renderer.setPixelRatio(scale);renderer.setSize(w,h,false);
- camera.aspect=w/h;camera.fov=w/h<.9?54:46;camera.updateProjectionMatrix(); haze.visible=mode!=='steady';
+ camera.aspect=w/h;camera.fov=w/h<.9?54:46;camera.updateProjectionMatrix(); sky.setMode(mode); haze.visible=mode!=='steady';
 }
 addEventListener('resize',size,{passive:true});window.visualViewport?.addEventListener('resize',size,{passive:true});size();
 // A radial dead zone removes resting-thumb drift without losing analog pacing.
@@ -159,7 +151,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
  if(e.pointerId===lookID)clearLook();
 });
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF']);
-addEventListener('keydown',e=>{if(by('report').open||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
+addEventListener('keydown',e=>{if(by('report').open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
  e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)rollQueued=true;if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearInput(){keys.clear();clearStick();clearLook();clearRoll();rollQueued=false;}
@@ -190,8 +182,8 @@ function frameStats(){
 }
 function paintAudit(){
  let info=renderer.info.render,f=frameStats();
- const g=graphics.stats();
- const items=[auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
+ const g=graphics.stats(),weatherStats=sky.stats();
+ const items=[auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
 }
@@ -234,6 +226,7 @@ function render(now){
  if(track.style.transform!==bar)track.style.transform=bar;
  const ready=String(!r&&state.stamina>=25);if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
+ sky.update(elapsed,camera,state);
  renderer.render(world,camera);
  if(!loading.hidden)loading.hidden=true;
  if(by('report').open&&now-lastAudit>850){lastAudit=now;paintAudit();}

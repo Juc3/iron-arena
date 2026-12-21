@@ -28,6 +28,11 @@ Add a dated entry here with each new release. Keep older entries and tag release
 - Added five different non-attacking patrol targets: Aegis Guard, Basalt Scarab, Ivory Pilgrim, Copper Triarch, and Azure Wisp. Lock picks a target in front; Next or Q/E cycles left/right between targets. Lock drops out of range rather than jumping to a different target.
 - Kept every target noncombatant: independent patrol paths, no attack inputs, hit reactions, weapons, or damage.
 - Added [two original relic art studies](assets/weapon-art/README.md): high-detail masters, mobile GLBs and the Blender generation script. Artwork is import-ready but excluded from the playable download; no equip behavior.
+- Added ten selectable 360° skies: Golden Dawn, Clear Noon, Pewter Overcast, Rain Squall, Distant Thunder, Rolling Fog, Sirocco, Winter Snow, Blue Hour, and Moonlit Night. Clouds integrate density through a bounded 3D layer into a reused low-resolution panorama. Presets also change key light, haze, and local weather particles; distant lightning never flashes the full screen and is disabled under Reduce Motion.
+- Lower graphics modes limit cloud resolution, samples and refresh rate. The arena material reflection probe stays fixed instead of being rebuilt on every sky change. If WebGL cloud-target rendering fails, the game uses a simpler gradient sky.
+- References: [Guerrilla’s Horizon/Nubis cloud research](https://www.guerrilla-games.com/read/nubis-evolved) for bounded cloud layers and art direction; [Rare’s Sea of Thieves technical-art presentation](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf) for keeping stylized silhouettes readable within a budget. No platform assets or code were copied.
+- The weather audit checks all ten presets, mode and particle caps, refresh cadence, lighting/fog transitions, and recovery via the fallback. A simulated renderer does not prove GPU speed or screenshot quality.
+
 - Re-ran movement, touch, camera and integrated simulated checks. Patrol positions and bounds were tested across sampled timelines; physical iPhone GPU performance still needs a playtest.
 
 ### 0.0.1 — First playable · December 20, 2026 (US Central)

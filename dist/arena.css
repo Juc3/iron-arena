@@ -30,3 +30,8 @@
 @media(pointer:coarse),(max-width:670px){
  #cycle{position:fixed;z-index:2;right:calc(max(17px,env(safe-area-inset-right)) + 76px);bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 12px);min-width:58px;min-height:48px;border-radius:999px;pointer-events:auto;touch-action:manipulation}
 }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#weatherPicker{position:absolute;z-index:1;left:max(18px,env(safe-area-inset-left));top:calc(max(16px,env(safe-area-inset-top)) + 57px);display:grid;gap:4px;max-width:min(53vw,206px);color:var(--ivory);text-shadow:0 2px 7px #000;font:700 9px system-ui;letter-spacing:.13em}
+#weatherPicker select{font:600 13px system-ui;color:var(--ivory);min-height:44px;max-width:100%;border:1px solid var(--border);border-radius:6px;padding:0 9px;background:#18131cdc;touch-action:manipulation}
+#weatherPicker select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-height:460px){#weatherPicker{top:calc(max(8px,env(safe-area-inset-top)) + 47px)}}
