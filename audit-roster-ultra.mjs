@@ -17,7 +17,12 @@ const density=makeModelDensity(roster,{tier:'standard',load:fn=>loadRoster(fn,re
 const hero=makeFoundryHero(Three,roster.praetor);
 const comic=makeComicHero(Three,hero);comic.set(true);
 const outline=makeCharacterInkOutline(Three,hero.group,hero.casters);
-outline.update(true,390,844);
+let maskTarget=null;
+const maskCamera=new Three.OrthographicCamera(),clear=new Three.Color();
+const maskRenderer={isWebGLRenderer:true,getDrawingBufferSize:v=>v.set(390,844),getRenderTarget:()=>maskTarget,
+ setRenderTarget:t=>{maskTarget=t;},getClearColor:c=>c.copy(clear),getClearAlpha:()=>1,setClearColor(){},clear(){},render(){}};
+
+outline.update(true,390,844);outline.renderMask(maskRenderer,maskCamera);
 assert.equal(outline.stats().draws,2);
 const standard=outline.stats();
 assert.deepEqual(density.stats(),{level:'base',cached:false,triangles:131840});
@@ -25,7 +30,7 @@ assert.equal(hits.length,6);
 assert.equal(await density.set('detail'),'detail');
 assert.deepEqual(density.stats(),{level:'detail',cached:true,triangles:263680});
 assert.equal(hits.length,12);assert(hits.slice(6).every(p=>/\/ultra\/[^/]+\.glb$/.test(p)));
-outline.update(true,390,844);
+outline.update(true,390,844);outline.renderMask(maskRenderer,maskCamera);
 const ultra=outline.stats();
 const A=new Vector3(),B=new Vector3(),C=new Vector3();
 for(const [m,g,material,name,matrix] of before){
