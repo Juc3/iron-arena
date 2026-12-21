@@ -1,5 +1,12 @@
 # Iron Arena changelog
 
+## 0.0.2 · Isometric Foundry (separate edition)
+
+- Default fixed orthographic top-down camera with screen-relative controls, locked-duel framing, and targeted foreground clipping.
+- Retained the original perspectives, model inspection, roster, weather and art presets, practice modes, and combat simulation.
+- This edition does not replace the main Foundry build.
+
+
 Current game version: **0.0.2**. Each new change goes here and in the README release history.
 
 ## 2026-12-21 — Foundry Combat Lab (0.0.2)

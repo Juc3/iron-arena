@@ -1,5 +1,8 @@
 # Iron Arena — The Proving Ring
 
+> **Isometric Foundry (separate 0.0.2 edition).** This branch defaults to a fixed diagonal orthographic camera. Keyboard and joystick movement follow the screen, including under lock-on; attacks still aim at the locked target, or the character's facing when unlocked. This camera shows an arena cutaway when nearby masonry would block the view. Choose first person or third person in **Debug → Camera & motion** to compare. The game assets, arena layout, weapons, machines, combat rules, and drills are unchanged.
+
+
 **Current version: 0.0.2 · Foundry Combat Lab**
 
 Original robot action prototype in the established Roman-industrial Foundry. Combat Lab starts on an empty floor. Equip one of five original weapon families, practice a swing, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.

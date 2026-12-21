@@ -164,3 +164,5 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 }
 /* First-person duels prioritize the floor stencil; the combat cue remains above. */
 #view[data-mode="combat"][data-perspective="first"]:not([data-enemy=""]) ~ #objective{display:none}
+
+#game[data-camera="iso"] .orbitHint{display:none}

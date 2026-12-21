@@ -17,7 +17,8 @@ import {makeModelDensity as actualDensity} from './dist/model-density.js';
 const makeModelDensity=r=>actualDensity(r,{load:fn=>loadRoster(fn,null,true)});
 import {installIOSGraphics} from './dist/ios-graphics.js';
 import {makeWeatherSky} from './dist/weather-sky.js';
-import {viewFov,requestView,firstAimPitch,firstFrame} from './dist/view-mode.js';
+import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway} from './dist/isometric.js';
+import {viewFov,firstAimPitch,firstFrame} from './dist/view-mode.js';
 import {applyArmorMaterials} from './dist/armor-materials.js';
 import {makeGait,buildFootIK} from './dist/foot-gait.js';
 import {makeMotionLens,motionCues} from './dist/motion-lens.js';
@@ -34,20 +35,34 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
  getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},querySelector(){return mock()},append(){},replaceChildren(){},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
 });
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
-let rendered=0;
-class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={createArmament,ARMAMENT_ART,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,viewFov,requestView,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+let rendered=0,worldEye=null;
+class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
+const globals={createArmament,ARMAMENT_ART,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
  let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
  frame(4);assert.equal(els.get('loading').hidden,true);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
  assert.equal(state().state.z,-7);assert.equal(state().practice.mode,'combat');
  assert(state().opponents.targets.every(t=>!t.group.visible));
+ assert.equal(state().perspective,'iso');assert(worldEye.isOrthographicCamera);assert(state().actor.visible);
+ const angle=worldEye.quaternion.clone();
+ els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();
+ frame(2);assert.equal(state().lab.mob.id,'rook');els.get('lock').events.click();frame(2);assert.equal(state().locked.id,'bellrook');
+ const atLock={...state().state};down('KeyD');frame(13);up('KeyD');frame(2);
+ const right=isoAxes(1,0),dx=state().state.x-atLock.x,dz=state().state.z-atLock.z;
+ assert(dx*right.x+dz*right.z>.1,'right input should strafe toward screen-right while locked');
+ assert(angle.angleTo(worldEye.quaternion)<1e-6,'lock and strafe should not rotate isometric view');
+ down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.phase,'windup');
+ els.get('audit').events.click();els.get('clearEnemy').events.click();
+ els.get('models').events.click();frame(2);assert(worldEye.isPerspectiveCamera,'model viewer keeps its orbit camera');
+ els.get('modelExit').events.click();frame(2);assert(worldEye.isOrthographicCamera,'model exit restores isometric');
+ els.get('viewMode').value='third';els.get('viewMode').events.change();down('KeyR');up('KeyR');frame(2);
+ 
  down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.phase,'windup');frame(60);
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame(2);
  assert.equal(state().lab.mob.id,'rook');assert.equal(state().opponents.targets.filter(t=>t.group.visible).length,1);

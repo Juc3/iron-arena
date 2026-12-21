@@ -7,7 +7,8 @@ import {loadRoster} from './roster-assets.js';
 import {makeFoundryHero,makeFoundryMobs} from './roster-runtime.js';
 import {installIOSGraphics} from './ios-graphics.js';
 import {makeWeatherSky} from './weather-sky.js';
-import {viewFov,requestView,firstAimPitch,firstFrame} from './view-mode.js';
+import {viewFov,firstAimPitch,firstFrame} from './view-mode.js';
+import {ISO_YAW,ISO_NEAR,isoAxes,isoFrame,isoLock,isoSwipe,installIsoCutaway} from './isometric.js';
 import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK} from './foot-gait.js';
 import {makeMotionLens,motionCues} from './motion-lens.js';
@@ -52,7 +53,8 @@ canvas.addEventListener('webglcontextlost',e=>{
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.21;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const world=new T.Scene();world.fog=new T.FogExp2('#8a7170',.018);
-const camera=new T.PerspectiveCamera(46,1,.1,122);const aim=new T.Vector3();world.add(camera);
+const camera=new T.PerspectiveCamera(46,1,.1,122);const isoCamera=new T.OrthographicCamera(-7,7,7,-7,ISO_NEAR,122);
+const aim=new T.Vector3();world.add(camera,isoCamera);
 const sun=new T.DirectionalLight(0xffcb92,3.05);
 sun.position.set(-18,19,12);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
@@ -69,6 +71,7 @@ function changeSky(id){const p=sky.setPreset(id);styles?.apply();skySelect.value
 changeSky(preferences.sky||sky.presets[0].id);
 skySelect.addEventListener('change',()=>changeSky(skySelect.value));
 const arena=makeArena(T,world),hero=makeFoundryHero(T,roster.praetor),actor=new T.Group(),body=new T.Group();
+const cutaway=installIsoCutaway(arena);
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
 const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
  transparent:true,depthWrite:false, uniforms:{},
@@ -178,8 +181,11 @@ function setLock(value){
  lockBtn.setAttribute('aria-label',locked?'Unlock '+locked.name:'Lock camera onto a target');
  switchBtn.hidden=!locked||practice.mode==='combat';
 }
+const isoTarget=()=>locked??(practice.mode==='combat'&&lab.mob?.actor.hp?lab.mob.target:null);
+const isoView=()=>isoFrame({x:viewX,z:viewZ,aspect:camera.aspect,target:isoTarget()});
 const visibleCone=()=>Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect)+.045;
-function toggleLock(){if(practice.mode==='combat'&&!combatant.hp)return;if(locked){setLock(null);return;}const choice=acquireTarget(fieldTargets(),state,yaw,visibleCone());
+function toggleLock(){if(practice.mode==='combat'&&!combatant.hp)return;if(locked){setLock(null);return;}const targets=fieldTargets();
+ const choice=perspective==='iso'?isoLock(targets,state,isoView(),{soleFallback:practice.mode==='combat'}):acquireTarget(targets,state,yaw,visibleCone());
  if(choice){setLock(choice);turned=true;}else{lockHintUntil=elapsed+2.25;}}
 function changeTarget(direction=1){if(!locked)return;setLock(cycleTarget(fieldTargets(),locked,state,direction));}
 let lockHintUntil=0;
@@ -195,11 +201,11 @@ const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll');
 let state=spawnPractice(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let attackQueued=false,attackID=null;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
-let perspective='third',queuedView=null,viewSnap=true,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
+let perspective='iso',queuedView=null,viewSnap=true,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
 const rollAxis=new T.Vector3();
 let modelIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode=['auto','steady','detail'].includes(preferences.quality)?preferences.quality:'auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
-const profiles={third:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0},first:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0}};
+const profiles={iso:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0},third:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0},first:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0}};
 const dtFixed=1/60, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
 let lookStartX=0,lookStartY=0,lookLock=null;
@@ -264,6 +270,7 @@ canvas.addEventListener('pointermove',e=>{
  if(!lookStarted&&Math.hypot(dx,dy)<4)return;
  lookStarted=true;const sensitivity=e.pointerType==='touch'?Math.max(.82,Math.min(1.28,420/innerWidth)):1;
  if(modelIndex>=0){modelYaw-=dx*.008*sensitivity;modelPitch=Math.max(-.20,Math.min(.45,modelPitch+dy*.005));lastLookX=e.clientX;lastLookY=e.clientY;return;}
+ if(perspective==='iso')return;
  if(!locked)yaw-=dx*.006*sensitivity;pitch=Math.max(-.10,Math.min(.46,pitch+dy*.004*sensitivity));
  if(Math.abs(dx)+Math.abs(dy)>2)turned=true;
  lastLookX=e.clientX;lastLookY=e.clientY;
@@ -273,7 +280,8 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
  if(e.pointerId===lookID){
   if(type==='pointerup'&&lookLock&&lookLock===locked&&state.rollTime===null){
    const direction=swipeDirection(e.clientX-lookStartX,e.clientY-lookStartY);
-   const choice=pickSwipeTarget(fieldTargets(),locked,state,yaw,visibleCone(),direction);
+   const targets=fieldTargets();
+   const choice=perspective==='iso'?isoSwipe(targets,state,isoView(),locked,direction):pickSwipeTarget(targets,locked,state,yaw,visibleCone(),direction);
    if(choice!==locked)setLock(choice);
   }
   clearLook();
@@ -341,13 +349,13 @@ function startDuel(id){
  if(!target)return;
  if(practice.mode!=='combat')restart('combat');
  clearCombat();setLock(null);clearInput();lockHintUntil=0;
- const pt=spawnPoint(state,yaw,arena.radius-.63);
+ const pt=spawnPoint(state,perspective==='iso'?ISO_YAW:yaw,arena.radius-.63);
  if(pt.reposition){
   state=spawnPractice();yaw=0;pitch=.136;firstElevation=0;viewX=state.x;viewZ=state.z;
  }
  target.x=pt.x;target.z=pt.z;
  // Respawning is possible after either defeat. Keep camera preferences, not momentum.
- state.vx=state.vz=0;state.move=0;state.heading=yaw;state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
+ state.vx=state.vz=0;state.move=0;state.heading=perspective==='iso'?targetBearing(state.x,state.z,target):yaw;state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
  lab.mob={id,target,targets:[target],collider:{x:pt.x,z:pt.z,radius:id==='rook'?Math.max(1.38,target.radius):target.radius},actor:createCombatant(id,HP[id]),serial:id==='kilnback'?1:0,speed:speeds[id],travel:0,
   heading:normalizedBearing(pt.x,pt.z,state.x,state.z),check:0,seek:0,grace:1.1,age:0};
  mobPose.setTarget(target);shadowAt=0;viewSnap=true;
@@ -409,9 +417,12 @@ function advance(){
  if(isPaused())return;
  let sx=stickX+(key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0);
  let sz=stickZ+(key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0);
- if(!locked&&(keys.has('KeyQ')||keys.has('KeyE'))){yaw+=(keys.has('KeyQ')?1:-1)*dtFixed*1.64;turned=true;}
+ const iso=perspective==='iso';
+ if(!iso&&!locked&&(keys.has('KeyQ')||keys.has('KeyE'))){yaw+=(keys.has('KeyQ')?1:-1)*dtFixed*1.64;turned=true;}
  if(locked&&Math.hypot(state.x-locked.x,state.z-locked.z)>(locked.range??13)+1.6)setLock(null);
- const bearing=locked?targetBearing(state.x,state.z,locked):yaw;
+ const axes=iso?isoAxes(sx,sz):null;
+ const isoAim=axes&&Math.hypot(axes.x,axes.z)>.13?Math.atan2(axes.x,axes.z):state.heading;
+ const bearing=locked?targetBearing(state.x,state.z,locked):iso?isoAim:yaw;
  if(locked)yaw=easeHeading(yaw,bearing,dtFixed*(perspective==='first'?.57:1));
  const inLab=practice.mode==='combat';
  if(inLab){
@@ -425,7 +436,7 @@ function advance(){
  const freedom=canMove?(swing?(lab.heroFrame?.phase==='recovery'?.38:.12):1):0;
  const forwardX=Math.sin(bearing),forwardZ=Math.cos(bearing),previous=state.rolls,oldX=state.x,oldZ=state.z,wasRolling=state.rollTime!==null;
  const reserve=state.stamina;
- step(state,{x:(sz*forwardX-sx*forwardZ)*freedom,z:(sz*forwardZ+sx*forwardX)*freedom,roll:rollQueued&&!swing&&canMove,faceYaw:locked?bearing:swing?.yaw},dtFixed,arena.radius-.63);
+ step(state,{x:(axes?.x??(sz*forwardX-sx*forwardZ))*freedom,z:(axes?.z??(sz*forwardZ+sx*forwardX))*freedom,roll:rollQueued&&!swing&&canMove,faceYaw:locked?bearing:swing?.yaw},dtFixed,arena.radius-.63);
  if(swing)state.stamina=reserve;
  if(inLab)stepDuel(oldX,oldZ);
  else for(const t of fieldTargets())clearTargetOverlap(state,oldX,oldZ,t);
@@ -455,7 +466,7 @@ function frameStats(){
 function paintAudit(){
  let f=frameStats();
  const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats();
- const items=[auditLine('Camera view',perspective==='first'?'First person':'Third person'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',WEAPONS[lab.weapon].name),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(profiles[perspective].hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Weapon foreground calls',String(weaponDraws)),auditLine('Training rolls · this session',String(state.rolls))];
+ const items=[auditLine('Camera view',perspective==='iso'?'Isometric':perspective==='first'?'First person':'Third person'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',WEAPONS[lab.weapon].name),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(profiles[perspective].hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Weapon foreground calls',String(weaponDraws)),auditLine('Training rolls · this session',String(state.rolls))];
  if(practice.mode==='combat')items.push(auditLine('Route checks / deferrals',lab.checks+' / '+lab.deferrals),auditLine('Attack contacts / protected rolls',lab.hits+' / '+lab.dodges));
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
@@ -485,20 +496,18 @@ function applyPerspective(value){
  firstElevation=firstAimPitch(pitch,state.x,state.z,locked);
  size();profiles[perspective].tuned=elapsed;
  const first=perspective==='first';actor.visible=!first;
- viewBtn.value=value;remember('perspective',value);
+ by('game').dataset.camera=value;viewBtn.value=value;remember('perspective',value);
 }
-function toggleView(){
- const res=requestView(perspective,queuedView,state.rollTime!==null);
- queuedView=res.queued;applyPerspective(res.active);if(queuedView)viewBtn.setAttribute('title','Switching after dodge recovery.');
- else viewBtn.removeAttribute('title');
-}
-viewBtn.value=perspective;
-viewBtn.addEventListener('change',()=>{
- const value=viewBtn.value==='first'?'first':'third';
+const VIEWS=['iso','third','first'];
+function selectView(value){
+ if(!VIEWS.includes(value))return;
  if(state.rollTime!==null&&value!==perspective){queuedView=value;viewBtn.setAttribute('title','Switching after dodge recovery.');}
  else{queuedView=null;viewBtn.removeAttribute('title');applyPerspective(value);}
-});
-if(preferences.perspective==='first')applyPerspective('first');
+}
+function toggleView(){selectView(VIEWS[(VIEWS.indexOf(queuedView??perspective)+1)%VIEWS.length]);}
+viewBtn.value=perspective;
+viewBtn.addEventListener('change',()=>selectView(viewBtn.value));
+if(VIEWS.includes(preferences.perspective))applyPerspective(preferences.perspective);
 lockBtn.addEventListener('click',toggleLock);
 switchBtn.addEventListener('click',()=>changeTarget());
 const qualitySelect=by('quality');qualitySelect.value=mode;
@@ -551,7 +560,7 @@ function render(now){
  const r=state.rollTime===null?null:rollPose(state.rollTime);
  if(!r&&queuedView){applyPerspective(queuedView);queuedView=null;viewBtn.removeAttribute('title');}
  actor.position.set(state.x,r?.lift||0,state.z);
- actor.visible=modelIndex>=0?modelIndex===0:perspective==='third';
+ actor.visible=modelIndex>=0?modelIndex===0:perspective!=='first';
  const actualHeading=locked?targetBearing(state.x,state.z,locked):lab.heroFrame?.yaw??state.heading;
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
@@ -564,11 +573,11 @@ function render(now){
  }
  weaponPose.draw({frame:lab.heroFrame,first:perspective==='first',rolling:!!r,visible:inLab,time:elapsed,move:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0});
  contact.position.x=state.x;contact.position.z=state.z;
- const follow=1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
- const first=perspective==='first';
+ const follow=viewSnap?1:1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
+ const first=perspective==='first',isometric=perspective==='iso'&&modelIndex<0,eye=isometric?isoCamera:camera;
  if(elapsed>=fxStatsAt){fxStatsAt=elapsed+.58;observedP95=frames.length>12?(frameStats()?.p95??Infinity):Infinity;}
  const hardCut=viewSnap||isPaused()||document.hidden;
- const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw,previousYaw:prevYaw,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:toggles.blur,healthy:observedP95<26,hardCut});prevYaw=yaw;
+ const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw:isometric?ISO_YAW:yaw,previousYaw:isometric?ISO_YAW:prevYaw,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:toggles.blur,healthy:observedP95<26,hardCut});prevYaw=yaw;
  bob=hardCut||reduce.matches||!toggles.bob?0:bob+(cue.bob-bob)*(1-Math.exp(-dt*18));
  const targetPitch=firstAimPitch(pitch,state.x,state.z,locked);
  firstElevation+=(targetPitch-firstElevation)*(1-Math.exp(-dt*13));
@@ -582,24 +591,33 @@ function render(now){
  if(!first&&modelIndex<0){const lim=arena.radius+2.6,d=Math.hypot(tmp.x,tmp.z);if(d>lim){tmp.x*=lim/d;tmp.z*=lim/d;}}
  if(viewSnap||first)camera.position.copy(tmp);
  else camera.position.lerp(tmp,1-Math.exp(-dt*13));
- viewSnap=false;aim.fromArray(frame.aim);camera.lookAt(aim);
+ aim.fromArray(frame.aim);camera.lookAt(aim);
+ if(isometric){
+  const iso=isoView();cutaway(iso,state,isoTarget());eye.position.fromArray(iso.camera);aim.fromArray(iso.aim);
+  eye.position.y+=bob;aim.y+=bob;eye.lookAt(aim);
+  if(eye.top!==iso.halfHeight||eye.right!==iso.halfWidth){
+   Object.assign(eye,{left:-iso.halfWidth,right:iso.halfWidth,top:iso.halfHeight,bottom:-iso.halfHeight});
+   eye.updateProjectionMatrix();
+  }
+ }else cutaway(null);
+ viewSnap=false;
  if(inLab){
   const m=lab.mob,visibleTarget=modelIndex>=0?selected:m?.target;
-  mobPose.draw({target:visibleTarget??null,frame:modelIndex<0?lab.mobFrame:null,time:elapsed,active:!!visibleTarget,camera,reduced:reduce.matches});
+  mobPose.draw({target:visibleTarget??null,frame:modelIndex<0?lab.mobFrame:null,time:elapsed,active:!!visibleTarget,camera:eye,reduced:reduce.matches});
  }
  lockRing.visible=!!locked&&modelIndex<0;
  if(locked&&modelIndex<0){
-  lockRing.position.set(locked.x,locked.height,locked.z);lockRing.quaternion.copy(camera.quaternion);
-  lockRing.scale.setScalar(Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
+  lockRing.position.set(locked.x,locked.height,locked.z);lockRing.quaternion.copy(eye.quaternion);
+  lockRing.scale.setScalar(isometric?Math.max(.85,Math.min(1.65,eye.top/8)):Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
  }
  const readiness=inLab&&!combatant.hp?'Down':rollPhaseLabel(state),aPhase=lab.heroFrame?.phase;
  const label=!combatant.hp&&inLab?'CHASSIS DOWN':r?readiness.toUpperCase():aPhase==='windup'?'WINDUP':aPhase==='active'?'STRIKE':aPhase==='recovery'?'RECOVERING':state.move>.17?'IN MOTION':'AT REST';
  const activityLabel=by('activityLabel'),activity=inLab?'COMBAT LAB':'TRAINING';
  if(activityLabel.textContent!==activity)activityLabel.textContent=activity;
- const [tag,task,dots,go]=inLab?['COMBAT LAB',lab.mob?(locked?'Stay mobile. Read the machine’s windup.':'Tap Lock to track the machine.'):'Open Debug to spawn a machine. Drag the arena to look.',WEAPONS[lab.weapon].name,false]:practiceHud(practice);
+ const [tag,task,dots,go]=inLab?['COMBAT LAB',lab.mob?(locked?'Stay mobile. Read the machine’s windup.':'Tap Lock to track the machine.'):(isometric?'Open Debug to spawn a machine. Move in screen directions.':'Open Debug to spawn a machine. Drag the arena to look.'),WEAPONS[lab.weapon].name,false]:practiceHud(practice);
  paintCombat();
  if(go&&!isPaused())practice.shown=practice.beat;
- const hint=elapsed<lockHintUntil&&!go?'Face a nearby machine, then tap Lock.':task;
+ const hint=elapsed<lockHintUntil&&!go?(isometric?'Move a nearby machine into view, then tap Lock.':'Face a nearby machine, then tap Lock.'):task;
  const milestone=tag+'|'+dots+'|'+go;
  if(!inLab&&milestone!==lastMilestone){lastMilestone=milestone;practiceLive.textContent=tag+'. '+task+(practice.stage===2&&practice.mode==='circuit'?' '+dots:'');}
  if(status.textContent!==label)status.textContent=label;
@@ -616,9 +634,9 @@ function render(now){
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
- sky.update(elapsed,camera,state);
+ sky.update(elapsed,eye,state);
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0});
- lens.draw(world,camera,cue.blur,innerWidth,innerHeight,scale);
+ lens.draw(world,eye,cue.blur,innerWidth,innerHeight,scale);
  const worldCalls=renderer.info.render.calls;
  weaponDraws=0;
  if(weaponPose.viewmodel.visible){
