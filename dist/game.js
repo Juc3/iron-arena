@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
+import {installTouchLayout} from './touch-layout.js';
 import {makeComicHero} from './comic-hero.js';
 import {makeCharacterInkOutline} from './character-ink-outline.js';
 import {makeArenaLights} from './arena-lights.js';
@@ -50,10 +51,10 @@ reload.addEventListener('click',()=>location.reload());
 let roster;
 try{roster=await loadRoster((loaded,total)=>{
  loadingMeter.value=loaded;loadingLabel.textContent='LOADING MACHINE '+loaded+' / '+total;
-});}
+},undefined,'standard');}
 catch(err){loadingLabel.textContent=err.message;loadingMeter.hidden=true;reload.hidden=false;throw err;}
 
-const density=makeModelDensity(roster);
+const density=makeModelDensity(roster,{tier:'standard'});
 const prefKey='iron-arena-art-settings';
 let preferences={};
 try{const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))preferences=saved;}catch{}
@@ -372,21 +373,21 @@ const meshSelect=by('meshLevel'),meshStatus=by('meshStatus');
 const formatCount=n=>n.toLocaleString('en-US');
 function densityDescription(){
  const {level,triangles}=density.stats();
- meshStatus.textContent=formatCount(triangles)+' total roster triangles · '+(level==='detail'?'high detail.':'original. High detail loads on demand.');
+ meshStatus.textContent=formatCount(triangles)+' total roster triangles · '+(level==='detail'?'Ultra detail, twice Standard.':'Standard (former High). Ultra loads on demand.');
 }
 let meshChange=0;
 densityDescription();
 meshSelect.addEventListener('change',async()=>{
  const serial=++meshChange,choice=meshSelect.value;
- if(choice==='detail'&&!density.stats().cached)meshStatus.textContent='Preparing the higher-detail roster…';
+ if(choice==='detail'&&!density.stats().cached)meshStatus.textContent='Preparing the Ultra roster…';
  try{
-  const level=await density.set(choice,(n,total)=>{if(serial===meshChange)meshStatus.textContent='Loading higher-detail models '+n+' / '+total+'…';});
+  const level=await density.set(choice,(n,total)=>{if(serial===meshChange)meshStatus.textContent='Loading Ultra models '+n+' / '+total+'…';});
   if(serial!==meshChange)return;
   meshSelect.value=level;shadowAt=0;densityDescription();
  }catch{
   if(serial!==meshChange)return;
   meshSelect.value=density.stats().level;
-  meshStatus.textContent='Couldn’t load higher-detail models. The originals are still active. Select High detail to retry.';
+  meshStatus.textContent='Couldn’t load Ultra. Standard is still active. Select Ultra to retry.';
  }
 });
 const gait=makeGait(),armoryGait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
@@ -451,7 +452,7 @@ const EMPTY=Object.freeze([]);
 const fixedBounds=()=>arena.radius-.63;
 const drillIndex=by('drillIndex'),drillDots=by('drillState'),objective=by('objective'),practiceLive=by('practiceLive');
 const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),reserveMeter=by('stamina');
-const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||modelIndex>=0;
+const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||by('touchLayoutEditor').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll'),orbitButton=by('orbit');
 let cameraYaw=ISO_YAW,orbitID=null,orbitStart=0,orbitBase=ISO_YAW,orbitMoved=false,cameraManual=false;
@@ -1008,6 +1009,7 @@ function chooseDebugSection(active){
 }
 for(const name of debugSections)by('debug'+name).addEventListener('click',()=>chooseDebugSection(name));
 chooseDebugSection('Combat');
+installTouchLayout(document,{pause:()=>{clearInput();accum=0;}});
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});
