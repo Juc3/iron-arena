@@ -205,8 +205,8 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 .practicing-rail #objective[hidden]{display:none}
 @media (pointer:fine) and (min-width:671px){#cast{right:22px;bottom:94px}}
 
-#retryRail{margin-right:6px;min-height:44px;padding:0 7px}
-#retryRail[hidden]{display:none}
+#retryRail,#retryEndless{margin-right:6px;min-height:44px;padding:0 7px}
+#retryRail[hidden],#retryEndless[hidden]{display:none}
 
 #orbit{position:absolute;z-index:2;left:max(15px,env(safe-area-inset-left));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 9px);min-width:57px;min-height:48px;pointer-events:auto;touch-action:none;padding:3px 5px;display:grid;place-content:center;gap:2px;border-radius:9px;background:#182821e8;border-color:#9fbda8;color:#e9dfb9;cursor:ew-resize}
 #orbit b{font:400 18px Georgia;line-height:1}
@@ -264,3 +264,9 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 @media(max-height:420px) and (orientation:landscape){
  #motionCompareControls{left:auto;right:max(8px,env(safe-area-inset-right));width:min(36vw,290px);transform:none}
 }
+
+/* Clear the playfield. Practice feedback stays audible and the Roll button
+   still signals deliberate timing cues, but no coaching card covers play. */
+#objective,#combatCue{display:none!important}
+#metrics{background:none;border:0;box-shadow:none;text-shadow:0 2px 5px #120e13;padding:8px 0}
+#combatVitals{background:none;border:0;box-shadow:none;padding:3px 0;text-shadow:0 1px 3px #120e13,0 1px 6px #120e13}
