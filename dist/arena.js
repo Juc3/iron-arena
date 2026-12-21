@@ -105,6 +105,19 @@ export function makeArena(T, scene) {
  }
  const glyph=[[-1.67,1.42,0,-1.72,.085],[1.67,1.42,0,-1.72,.085],[-1.22,.65,1.22,.65,.064],[0,-1.58,0,1.79,.083],[-.6,.13,-.97,1.14,.061],[.6,.13,.97,1.14,.061]];
  for(const a of glyph)stroke(...a);
+ // Flush amber approach marks and a twin metal survey line: no colliders,
+ // no new lights and no new instanced material batches.
+ for(const z of [-5.55,-4.48,-3.43,-2.39]){
+   for(const side of [-1,1])put(B,lamp,side*.25,.017,z,.55,.018,.067,-side*.28,.72);
+ }
+ for(const z of [3.67,3.93]){
+   put(B,brass,0,.013,z,2.70,.017,.11,0,1.04);
+   for(const x of [-1.35,1.35])put(B,lamp,x,.017,z,.14,.018,.13,0,.78);
+ }
+ for(const x of [-.82,.82]){
+   put(B,iron,x,.003,-7,.14,.015,1.48,0,.89);
+   put(B,brass,x,.009,-7.65,.30,.015,.075,0,1);
+ }
  // Nonuniform colonnade: deep workshop galleries, terraced excavations, four
  // monumental training tunnels, and broken upper edges for sky silhouette.
  const furnaceLights=[];

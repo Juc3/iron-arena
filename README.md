@@ -2,7 +2,7 @@
 
 **Current version: 0.0.1 · First playable**
 
-Original robot and procedural Roman arena. Training only: movement, orbit camera and committed dodge; no enemies, combat, progression or copy of commercial character assets. The one-ring scope is intentional.
+Original robot and procedural Roman arena. Training only: movement, orbit camera and committed dodge; five nonattacking practice machines; no combat, progression or copy of commercial character assets. The one-ring scope is intentional.
 
 ## Play and verify
 - The private HTTPS preview opens on iPhone Safari; landscape is preferable but portrait is supported.
@@ -21,6 +21,13 @@ The supplied image informed three.js, separately articulated mech parts, third-p
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Training Shift — separate private 0.0.1 preview
+
+- **Circuit:** the south dock faces the compass and a marked sight line. Hold each of three moving machine locks before completing a dodge without breaking its lock. Explicit Next still cycles the roster. A directional touch swipe favors nearby targets and can't whip the camera behind the player.
+- **Optional practice:** Three safe dodge timing cues or a Free Floor without objectives. Return to Dock restarts the patrols and restores reserve while preserving the camera, weather, motion settings, and graphics quality. No attacks, health, or damage.
+- The roll button reports Ready, Coil, Dodge, Recover, or Low reserve from the actual roll state. The objective sits clear of phone controls. The reticle has a dark edge for bright weather. Each model's job appears in inspection. If WebGL is lost, the reload prompt stays available and play pauses.
+- The six Blender models, first- and third-person views, ten weather presets, planted footwork, and 256 idle variants remain. See the [Souls design study](research/souls-design-study.md) for sources, decisions and follow-up tests. Physical iPhone performance and ergonomics remain unverified.
 
 ### The Foundry — separate private 0.0.1 overhaul preview
 

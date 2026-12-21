@@ -14,7 +14,8 @@ import {makeMotionLens,motionCues} from './dist/motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './dist/hero-idles.js';
 import {ROLL,createState,step,rollPose} from './dist/motion.js';
 import {runAudit} from './dist/audit-core.js';
-import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget} from './dist/lock.js';
+import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './dist/practice.js';
+import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget} from './dist/lock.js';
 const grad={addColorStop(){}};
 const ctx={createLinearGradient(){return grad},createRadialGradient(){return grad},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){},fillRect(){},beginPath(){},ellipse(){},stroke(){},moveTo(){},lineTo(){},closePath(){}};
 const els=new Map(),events={},queue=[];
@@ -25,23 +26,36 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;assert(scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,viewFov,requestView,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,
+const globals={T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,viewFov,requestView,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,opponents,sky,perspective,queuedView,actor,gait,modelIndex});')(...Object.values(globals));
- const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(performance.now()+16.67*(rendered+1));};
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime});')(...Object.values(globals));
+ let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
+ const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
  frame(4);assert.equal(els.get('loading').hidden,true);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
- els.get('lock').events.click();frame(20);assert.ok(state().locked);assert.equal(els.get('lock')['aria-pressed'],'true');assert.equal(state().opponents.targets.length,5);const initial=state().locked;els.get('cycle').events.click();frame(24);assert.notEqual(state().locked.id,initial.id);
+ assert.equal(state().state.z,-7);down('KeyW');frame(230);up('KeyW');frame(30);assert.equal(state().practice.stage,2);
+ els.get('lock').events.click();frame(27);assert.ok(state().locked);assert.equal(els.get('lock')['aria-pressed'],'true');assert.equal(state().opponents.targets.length,5);const initial=state().locked;els.get('cycle').events.click();frame(26);assert.notEqual(state().locked.id,initial.id);els.get('cycle').events.click();frame(26);assert.equal(state().practice.stage,3);
  const lockAfterCycle=state().locked;
  events.keydown({code:'Space',target:null,preventDefault(){},repeat:false});frame(2);assert.equal(state().state.rolls,1);assert.notEqual(state().state.rollTime,null);
- els.get('viewMode').events.click();assert.equal(state().perspective,'third');assert.equal(state().queuedView,'first');frame(45);
+ els.get('viewMode').events.click();assert.equal(state().perspective,'third');assert.equal(state().queuedView,'first');assert.equal(state().practice.stage,3);frame(45);assert.equal(state().practice.stage,4);
  assert.equal(state().state.rollTime,null);assert.equal(state().perspective,'first');assert.equal(state().actor.visible,false);assert.equal(state().locked.id,lockAfterCycle.id);
  const after=state().state;
  els.get('viewMode').events.click();frame(1);assert.equal(state().perspective,'third');assert.equal(state().actor.visible,true);assert.equal(state().locked.id,lockAfterCycle.id);assert.equal(state().state.x,after.x);
  els.get('models').events.click();frame(1);assert.equal(state().modelIndex,0);els.get('modelNext').events.click();frame(1);assert.equal(state().modelIndex,1);els.get('models').events.click();assert.equal(state().modelIndex,-1);
- els.get('audit').events.click();assert(els.get('report').open);els.get('reset').events.click();assert.equal(state().state.rolls,0);assert.equal(state().locked,null);
+ els.get('audit').events.click();assert(els.get('report').open);els.get('reset').events.click();assert.equal(state().state.rolls,0);assert.equal(state().locked,null);assert.equal(state().patrolTime,0);assert.equal(state().state.z,-7);
+ els.get('practice').events.click();assert(els.get('practiceDialog').open);
+ els.get('mode-timing').events.click();assert.equal(state().practice.mode,'timing');
+ while(state().practice.shown!==0){frame(1);assert(state().practice.ticks<120);}
+ down('Space');up('Space');frame(2);assert.equal(state().practice.hits,0);assert.equal(state().practice.pending,true);
+ frame(45);assert.equal(state().practice.hits,1);
+ els.get('practice').events.click();frame(12);const tick=state().practice.ticks;frame(12);assert.equal(state().practice.ticks,tick);
+ els.get('practiceClose').events.click();
+ let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
+ const lastFrame=rendered,x=state().state.x;frame(70);
+ assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);
+ assert.equal(els.get('loading').hidden,false);assert.equal(els.get('retryLoad').hidden,false);
  console.log('PASS: scene loads all six Blender GLBs through the real Three.js loader, frame loop advances, lock and committed dodge work, Audit and reset respond (renderer and DOM mocked).');
 }finally{global.document=before;}

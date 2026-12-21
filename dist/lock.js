@@ -45,3 +45,20 @@ export function cycleTarget(targets,active,state,direction=1){
   if(score<best){best=score;choice=t;}}
  return choice;
 }
+
+/* A quick directional gesture favors nearby screen-side targets, not wraparound. */
+export function pickSwipeTarget(targets,active,state,yaw,cone,direction){
+ if(!active||!direction)return active;
+ const origin=targetBearing(state.x,state.z,active);
+ let chosen=active,best=Infinity;
+ for(const t of targets){
+  if(t===active||Math.hypot(state.x-t.x,state.z-t.z)>(t.range??13)+1)continue;
+  const bearing=targetBearing(state.x,state.z,t);
+  const fromView=Math.abs(wrapA(bearing-yaw));
+  const side=direction*wrapA(origin-bearing);
+  if(side<.025||side>.78||fromView>Math.max(cone,.66))continue;
+  const score=side+(fromView<=cone?0:1);
+  if(score<best){best=score;chosen=t;}
+ }
+ return chosen;
+}

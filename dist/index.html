@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e11"><title>Iron Arena · The Foundry</title>
+<meta name="theme-color" content="#100e11"><title>Iron Arena · Training Shift</title>
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" aria-label="Iron Arena training game">
@@ -10,15 +10,26 @@
 <div id="metrics"><span><i></i>TRAINING</span><span id="status">AT REST</span></div>
 <div id="tools"><button id="models" aria-label="Open close-up model viewer">MODELS</button><button id="viewMode" aria-label="Switch to first-person view" aria-pressed="false">3RD</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock camera onto training target" aria-pressed="false">LOCK</button><button id="quality" title="Change graphics quality" aria-label="Change graphics quality">AUTO</button><button id="audit" aria-label="Open self-audit panel">AUDIT</button></div>
 </header>
-<div id="weatherPicker"><label for="sky">SKY / WEATHER</label><select id="sky" aria-describedby="skyDescription"></select><span id="skyDescription" class="sr-only"></span></div>
-<div id="objective"><span id="drillIndex">DRILL 01 / 03</span><span id="goal">Reach the floor compass.</span><span id="drillState">◈ &#160; ◇ &#160; ◇</span></div>
-<div id="stamina"><span>HYDRAULIC RESERVE</span><div class="track"><b></b></div></div>
+<div id="fieldTools"><div id="weatherPicker"><label for="sky">SKY / WEATHER</label><select id="sky" aria-describedby="skyDescription"></select><span id="skyDescription" class="sr-only"></span></div><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
+<div id="objective"><span id="drillIndex">CIRCUIT 01 / 04</span><span id="goal">Follow the amber marks to the floor compass.</span><span id="drillState">◇ &#160; ◇ &#160; ◇ &#160; ◇</span></div>
+<div id="practiceLive" role="status" aria-atomic="true" class="sr-only"></div>
+<div id="stamina" role="meter" aria-label="Hydraulic reserve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span>HYDRAULIC RESERVE</span><div class="track"><b></b></div></div>
 <div id="reticle" aria-hidden="true">+</div>
-<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small>Drag to inspect the armor</small></div><button id="modelNext" aria-label="Next model">›</button></div>
+<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small>Drag to inspect the armor</small></div><button id="modelNext" aria-label="Next model">›</button></div>
 <div id="help">WASD <span>Move</span> &nbsp; Drag <span>Look</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; V <span>View</span> &nbsp; R <span>Reset</span></div>
 <div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · DRAG RIGHT TO LOOK</div>
 <div id="controls" aria-label="Touch controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
-<button id="roll" aria-label="Dodge roll"><b>◈</b><span>ROLL</span></button></div>
+<button id="roll" aria-label="Dodge roll" aria-describedby="rollReadiness"><b aria-hidden="true">◈</b><span>ROLL</span><small id="rollReadiness">Ready</small></button></div>
 <div id="loading" role="status"><p>THE FOUNDRY</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Foundry</button></div>
+<dialog id="practiceDialog" aria-labelledby="practiceTitle">
+<div class="report-head"><div><small>THE FOUNDRY</small><h2 id="practiceTitle">Practice station</h2></div><button id="practiceClose" aria-label="Close practice station">×</button></div>
+<div class="practiceMenu">
+<button id="mode-circuit"><strong>Circuit</strong><small>Follow the marks, hold three locks, and finish one locked roll.</small></button>
+<button id="mode-timing"><strong>Dodge timing</strong><small>Three safe cues. Roll when the panel says ROLL NOW.</small></button>
+<button id="mode-free"><strong>Free floor</strong><small>Explore the ring without an objective.</small></button>
+</div>
+<p class="note">While locked, swipe toward a nearby machine or tap Next. Restarting preserves your camera, sky, and graphics options.</p>
+<button id="dock">Return to dock</button>
+</dialog>
 <dialog id="report"><div class="report-head"><div><small>DIAGNOSTICS</small><h2>Self-audit</h2></div><button id="close" aria-label="Close self-audit">×</button></div><div id="results"></div><div class="motion-options"><button id="bobOpt" aria-pressed="true">Bob on</button><button id="blurOpt" aria-pressed="true">Blur on</button></div><small class="note">Frame rates reflect this browser session, not a device guarantee.</small><button id="reset">Reset to the training mark</button></dialog>
 </main><script type="module" src="./game.js"></script></body></html>

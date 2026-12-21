@@ -1,8 +1,8 @@
 import * as T from './vendor/three.module.min.js';
 import {makeArena} from './arena.js';
-import {ROLL,createState,step,rollPose} from './motion.js';
+import {ROLL,step,rollPose} from './motion.js';
 import {runAudit} from './audit-core.js';
-import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget} from './lock.js';
+import {targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget} from './lock.js';
 import {loadRoster} from './roster-assets.js';
 import {makeFoundryHero,makeFoundryMobs} from './roster-runtime.js';
 import {installIOSGraphics} from './ios-graphics.js';
@@ -12,6 +12,7 @@ import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK} from './foot-gait.js';
 import {makeMotionLens,motionCues} from './motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
+import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './practice.js';
 const by=id=>document.getElementById(id);
 const canvas=by('view'), loading=by('loading');
 const loadingLabel=by('loadDetail'),loadingMeter=by('loadProgress'),reload=by('retryLoad');
@@ -24,10 +25,16 @@ catch(err){loadingLabel.textContent=err.message;loadingMeter.hidden=true;reload.
 
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
-let renderer;
+let renderer,graphicsPaused=false;
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
-catch{loading.querySelector('small').textContent='This preview needs WebGL 2. Try opening the link in Safari.';throw Error('WebGL 2 unavailable');}
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();loading.hidden=false;loading.querySelector('small').textContent='Graphics paused by this device. Reload to return to the arena.';});
+catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
+canvas.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();graphicsPaused=true;clearInput();accum=0;
+ if(practiceDialog.open)practiceDialog.close();if(by('report').open)by('report').close();
+ loading.hidden=false;loadingMeter.hidden=true;reload.hidden=false;
+ loadingLabel.textContent='Graphics paused by this device. Reload to return to the arena.';
+ reload.focus?.();
+});
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.21;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const world=new T.Scene();world.fog=new T.FogExp2('#8a7170',.018);
@@ -83,31 +90,39 @@ const lens=makeMotionLens(T,renderer);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const toggles={bob:true,blur:true};
 const lockRing=new T.Mesh(new T.RingGeometry(.40,.435,4,1,Math.PI/4),new T.MeshBasicMaterial({color:0xd3f9ef,transparent:true,opacity:.94,depthTest:false,toneMapped:false}));
-lockRing.visible=false;lockRing.renderOrder=20;world.add(lockRing);
+const lockEdge=new T.Mesh(new T.RingGeometry(.366,.48,4,1,Math.PI/4),new T.MeshBasicMaterial({color:0x101417,transparent:true,opacity:.98,depthTest:false,depthWrite:false,toneMapped:false}));
+lockRing.material.depthWrite=false;lockEdge.renderOrder=20;lockRing.add(lockEdge);
+lockRing.visible=false;lockRing.renderOrder=21;world.add(lockRing);
 let locked=null;
 const lockBtn=by('lock'), switchBtn=by('cycle'), viewBtn=by('viewMode');
 function setLock(value){
- locked=value||null;lockRing.visible=!!locked;if(locked)drillTargets.add(locked.id);
+ if(locked!==(value||null))practiceLockChange(practice);
+ locked=value||null;lockRing.visible=!!locked;
  lockBtn.setAttribute('aria-pressed',String(!!locked));lockBtn.textContent=locked?'LOCKED':'LOCK';
  lockBtn.setAttribute('aria-label',locked?'Unlock '+locked.name:'Lock camera onto a target');
  switchBtn.hidden=!locked;
 }
-function toggleLock(){if(locked){setLock(null);return;}const visibleCone=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect)+.045;const choice=acquireTarget(opponents.targets,state,yaw,visibleCone);
+const visibleCone=()=>Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect)+.045;
+function toggleLock(){if(locked){setLock(null);return;}const choice=acquireTarget(opponents.targets,state,yaw,visibleCone());
  if(choice){setLock(choice);turned=true;}else{lockHintUntil=elapsed+2.25;}}
 function changeTarget(direction=1){if(!locked)return;setLock(cycleTarget(opponents.targets,locked,state,direction));}
 let lockHintUntil=0;
-let drillCenter=false,drillDodge=false;const drillTargets=new Set();const drillIndex=by('drillIndex'),drillDots=by('drillState');
+let practice=makePractice(),lastMilestone='';
+const drillIndex=by('drillIndex'),drillDots=by('drillState'),objective=by('objective'),practiceLive=by('practiceLive');
+const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),reserveMeter=by('stamina');
+const isPaused=()=>graphicsPaused||by('report').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll');
-let state=createState(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
+let state=spawnPractice(), yaw=0,pitch=.136,stickX=0,stickZ=0,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rolled=false,moved=false,turned=false,rollQueued=false;
 let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=state.z;
-let perspective='third',queuedView=null,viewSnap=false,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
+let perspective='third',queuedView=null,viewSnap=true,firstElevation=0,prevYaw=0,bob=0,observedP95=Infinity,fxStatsAt=0;
 const rollAxis=new T.Vector3();
 let modelIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode='auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
-const profiles={third:{scale:touch?.78:.92,tuned:0,frames:[]},first:{scale:touch?.78:.92,tuned:0,frames:[]}};
+const profiles={third:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0},first:{scale:touch?.78:.92,tuned:0,frames:[],hitches:0}};
 const dtFixed=1/60, tmp=new T.Vector3();
 let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false;
+let lookStartX=0,lookStartY=0,lookLock=null;
 function size(){const w=innerWidth,h=innerHeight;const target=mode==='detail'?Math.min(devicePixelRatio,1.55):mode==='steady'?.72:Math.min(devicePixelRatio,1.32)*profiles[perspective].scale;
  scale=Math.max(.63,target);if(w!==lastW||h!==lastH||scale!==lastScale){renderer.setPixelRatio(scale);renderer.setSize(w,h,false);lastW=w;lastH=h;lastScale=scale;}
  camera.aspect=w/h;camera.fov=viewFov(perspective,camera.aspect);camera.updateProjectionMatrix(); sky.setMode(mode);shadowAt=0; haze.visible=mode!=='steady';
@@ -143,7 +158,7 @@ function clearStick(){
  const id=stickID,owner=stickOwner;stickID=null;stickOwner=null;
  stickX=stickZ=0;knob.style.transform='';stick.style.transform='';stick.classList.remove('held');releaseCapture(owner,id);
 }
-function clearLook(){const id=lookID;lookID=null;lookStarted=false;releaseCapture(canvas,id);}
+function clearLook(){const id=lookID;lookID=null;lookStarted=false;lookLock=null;releaseCapture(canvas,id);}
 function clearRoll(){const id=rollID;rollID=null;rollButton.classList.remove('held');releaseCapture(rollButton,id);}
 stick.addEventListener('pointerdown',e=>startStick(e,stick));
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickID)dragStick(e);});
@@ -158,7 +173,8 @@ canvas.addEventListener('pointerdown',e=>{
  if(e.button>0)return;
  if(modelIndex<0&&e.pointerType==='touch'&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.43){startStick(e,canvas);return;}
  if(lookID!==null)return;
- lookID=e.pointerId;lookStarted=e.pointerType!=='touch';lastLookX=e.clientX;lastLookY=e.clientY;canvas.setPointerCapture(e.pointerId);
+ lookID=e.pointerId;lookStarted=e.pointerType!=='touch';lookStartX=lastLookX=e.clientX;lookStartY=lastLookY=e.clientY;
+ lookLock=e.pointerType==='touch'&&modelIndex<0?locked:null;canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove',e=>{
  if(e.pointerId===stickID){dragStick(e);return;}
@@ -173,31 +189,45 @@ canvas.addEventListener('pointermove',e=>{
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{
  if(e.pointerId===stickID)clearStick();
- if(e.pointerId===lookID)clearLook();
+ if(e.pointerId===lookID){
+  if(type==='pointerup'&&lookLock&&lookLock===locked&&state.rollTime===null){
+   const direction=swipeDirection(e.clientX-lookStartX,e.clientY-lookStartY);
+   const choice=pickSwipeTarget(opponents.targets,locked,state,yaw,visibleCone(),direction);
+   if(choice!==locked)setLock(choice);
+  }
+  clearLook();
+ }
 });
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF','KeyV']);
-addEventListener('keydown',e=>{if(by('report').open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
+addEventListener('keydown',e=>{if(graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
  e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)rollQueued=true;if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(e.code==='KeyV'&&!e.repeat)toggleView();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearInput(){keys.clear();clearStick();clearLook();clearRoll();rollQueued=false;}
-addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);document.addEventListener('visibilitychange',clearInput);
+addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);
+document.addEventListener('visibilitychange',()=>{clearInput();prev=performance.now();accum=0;});
 const key=(a,b)=>keys.has(a)||keys.has(b);
 function advance(){
- if(by('report').open||modelIndex>=0)return;
+ if(isPaused())return;
  let sx=stickX+(key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0);
  let sz=stickZ+(key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0);
  if(!locked&&(keys.has('KeyQ')||keys.has('KeyE'))){yaw+=(keys.has('KeyQ')?1:-1)*dtFixed*1.64;turned=true;}
  if(locked&&Math.hypot(state.x-locked.x,state.z-locked.z)>(locked.range??13)+1.6)setLock(null);
  const bearing=locked?targetBearing(state.x,state.z,locked):yaw;
  if(locked)yaw=easeHeading(yaw,bearing,dtFixed*(perspective==='first'?.57:1));
- const forwardX=Math.sin(bearing),forwardZ=Math.cos(bearing),previous=state.rolls,oldX=state.x,oldZ=state.z;
+ const forwardX=Math.sin(bearing),forwardZ=Math.cos(bearing),previous=state.rolls,oldX=state.x,oldZ=state.z,wasRolling=state.rollTime!==null;
  step(state,{x:sz*forwardX-sx*forwardZ,z:sz*forwardZ+sx*forwardX,roll:rollQueued,faceYaw:locked?bearing:undefined},dtFixed,arena.radius-.63);
  for(const t of opponents.targets)clearTargetOverlap(state,oldX,oldZ,t);
  if(locked)state.heading=targetBearing(state.x,state.z,locked);
  gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null);
- rollQueued=false;if(state.rolls>previous){rolled=true;if(locked)drillDodge=true;}if(state.move>.32)moved=true;if(Math.hypot(state.x,state.z)<3.1)drillCenter=true;
+ rollQueued=false;const started=state.rolls>previous;if(started)rolled=true;if(state.move>.32)moved=true;
+ stepPractice(practice,{x:state.x,z:state.z,lock:locked?.id??null,started,finished:wasRolling&&state.rollTime===null});
 }
-function restart(){state=createState();idleDirector.reset();gait.reset(state);drillCenter=false;drillDodge=false;drillTargets.clear();prevYaw=0;bob=0;yaw=0;pitch=.136;queuedView=null;firstElevation=0;viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(false);clearInput();}
+function restart(mode=practice.mode){
+ state=spawnPractice();practice=makePractice(mode);patrolTime=0;opponents.update(0);accum=0;
+ idleDirector.reset();gait.reset(state);prevYaw=0;bob=0;yaw=0;pitch=.136;queuedView=null;firstElevation=0;
+ viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(null);clearInput();
+ viewBtn.removeAttribute('title');practiceLive.textContent='Returned to the dock.';
+}
 function auditLine(name,value,ok=true){
  const line=document.createElement('div');line.className='result';const label=document.createElement('span'),data=document.createElement('b');
  label.textContent=name;data.textContent=value;if(!ok)data.className='warn';line.append(label,data);return line;
@@ -209,13 +239,14 @@ function frameStats(){
 function paintAudit(){
  let info=renderer.info.render,f=frameStats();
  const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats();
- const items=[auditLine('Camera view',perspective==='first'?'First person':'Third person'),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
+ const items=[auditLine('Camera view',perspective==='first'?'First person':'Third person'),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted IK':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Motion blur pass',String(lens.extraPasses())),auditLine('Moving practice targets',String(opponents.targets.length)),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Roll travel and commitment',ROLL.distance.toFixed(2)+' m / '+ROLL.duration.toFixed(2)+' s'),auditLine('i-frame telemetry (no combat yet)',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(profiles[perspective].hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · last frame',String(info.calls)),auditLine('Training rolls · this session',String(state.rolls))];
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
  by('results').replaceChildren(...items);
 }
 function chooseModel(n){
  modelIndex=(n+6)%6;modelYaw=.52;modelPitch=.12;
  by('modelName').textContent=modelIndex===0?'Praetor Vane · Hero':opponents.targets[modelIndex-1].name;
+ by('modelJob').textContent=modelIndex===0?'Articulated hydraulic frame with split armor and rear cooling.':opponents.targets[modelIndex-1].job;
  viewSnap=true;
 }
 function toggleModels(){
@@ -247,21 +278,28 @@ switchBtn.addEventListener('click',()=>changeTarget());
 by('quality').addEventListener('click',()=>{mode=mode==='auto'?'steady':mode==='steady'?'detail':'auto';for(const p of Object.values(profiles)){p.frames.length=0;p.tuned=elapsed;}by('quality').textContent=mode.toUpperCase();size();});
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
+by('practice').addEventListener('click',()=>{clearInput();practiceDialog.showModal();});
+by('practiceClose').addEventListener('click',()=>{practiceDialog.close();});
+for(const mode of ['circuit','timing','free'])by('mode-'+mode).addEventListener('click',()=>{restart(mode);practiceDialog.close();});
+by('dock').addEventListener('click',()=>{restart();practiceDialog.close();});
 by('reset').addEventListener('click',()=>{restart();by('report').close();});
 function render(now){
- requestAnimationFrame(render);if(document.hidden)return;
+ requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;
  const ms=now-prev;prev=now;
- const dt=Math.min(.062,Math.max(0,ms/1000));elapsed+=dt;
  const activeProfile=profiles[perspective],frames=activeProfile.frames;
+ const stalled=ms>125&&practice.mode==='timing'&&practice.beat<3;
+ if(stalled){rollQueued=false;accum=0;}
+ const dt=Math.min(.062,Math.max(0,ms/1000));elapsed+=dt;
+ if(ms>100)activeProfile.hitches++;
  if(ms>3&&ms<240){frames.push(ms);if(frames.length>160)frames.shift();}
  if(mode==='auto'&&elapsed-activeProfile.tuned>4&&frames.length>60){
   activeProfile.tuned=elapsed;let old=activeProfile.scale,f=frameStats();if(f.p95>32)activeProfile.scale=Math.max(.65,old-.08);else if(f.p95<20)activeProfile.scale=Math.min(touch?.89:.99,old+.04);
   if(old!==activeProfile.scale)size();
  }
- if(!by('report').open&&modelIndex<0){patrolTime+=dt;opponents.update(patrolTime);}
+ if(!isPaused()&&!stalled){patrolTime+=dt;opponents.update(patrolTime);}
  if(elapsed>=shadowAt){shadowAt=elapsed+.55;const t=modelIndex>0?opponents.targets[modelIndex-1]:state;opponents.shadowBudget(t.x,t.z,mode);
  const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=j<max;}
- accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}
+ if(!isPaused()&&!stalled){accum+=dt;while(accum>=dtFixed){advance();accum-=dtFixed;}}
  const r=state.rollTime===null?null:rollPose(state.rollTime);
  if(!r&&queuedView){applyPerspective(queuedView);queuedView=null;viewBtn.removeAttribute('title');}
  actor.position.set(state.x,r?.lift||0,state.z);
@@ -280,7 +318,7 @@ function render(now){
  const follow=1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
  const first=perspective==='first';
  if(elapsed>=fxStatsAt){fxStatsAt=elapsed+.58;observedP95=frames.length>12?(frameStats()?.p95??Infinity):Infinity;}
- const hardCut=viewSnap||modelIndex>=0||by('report').open||document.hidden;
+ const hardCut=viewSnap||isPaused()||document.hidden;
  const cue=motionCues({speed:gait.data.move,impulse:gait.data.impulse,perspective,rolling:!!r,rollPhase:r?.u,yaw,previousYaw:prevYaw,dt,mode,reduced:reduce.matches,bobEnabled:toggles.bob,blurEnabled:toggles.blur,healthy:observedP95<26,hardCut});prevYaw=yaw;
  bob=hardCut||reduce.matches||!toggles.bob?0:bob+(cue.bob-bob)*(1-Math.exp(-dt*18));
  const targetPitch=firstAimPitch(pitch,state.x,state.z,locked);
@@ -301,21 +339,28 @@ function render(now){
   lockRing.position.set(locked.x,locked.height,locked.z);lockRing.quaternion.copy(camera.quaternion);
   lockRing.scale.setScalar(Math.max(.62,Math.min(1.05,camera.position.distanceTo(lockRing.position)/10)));
  }
- const label=r?(r.u<.16?'COIL':r.u<.76?'DODGE':'RECOVER'):state.move>.17?'IN MOTION':'AT REST';
- const checks=[drillCenter,drillTargets.size>=3,drillDodge],i=checks.findIndex(v=>!v);
- const task=i===0?'Reach the floor compass.':i===1?'Lock three different machines · '+Math.min(3,drillTargets.size)+'/3':i===2?'Dodge while locked onto a machine.':'Shift complete. Keep practicing.';
- const hint=elapsed<lockHintUntil?'Face a nearby target, then tap Lock.':locked?locked.name+' · '+task:task;
- const tag=i<0?'SHIFT COMPLETE':'DRILL 0'+(i+1)+' / 03';
- const dots=checks.map((b,j)=>b?'◆':j===i?'◈':'◇').join('   ');
- if(status.textContent!==label)status.textContent=label;if(goal.textContent!==hint)goal.textContent=hint;
- if(drillIndex.textContent!==tag)drillIndex.textContent=tag;if(drillDots.textContent!==dots)drillDots.textContent=dots;
- const bar='scaleX('+(Math.round(state.stamina)/100)+')';
- if(track.style.transform!==bar)track.style.transform=bar;
- const ready=String(!r&&state.stamina>=25);if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
+ const readiness=rollPhaseLabel(state),label=r?readiness.toUpperCase():state.move>.17?'IN MOTION':'AT REST';
+ const [tag,task,dots,go]=practiceHud(practice);
+ if(go&&!isPaused())practice.shown=practice.beat;
+ const hint=elapsed<lockHintUntil&&!go?'Face a nearby machine, then tap Lock.':task;
+ const milestone=tag+'|'+dots+'|'+go;
+ if(milestone!==lastMilestone){lastMilestone=milestone;practiceLive.textContent=tag+'. '+task+(practice.stage===2&&practice.mode==='circuit'?' '+dots:'');}
+ if(status.textContent!==label)status.textContent=label;
+ if(goal.textContent!==hint)goal.textContent=hint;
+ if(drillIndex.textContent!==tag)drillIndex.textContent=tag;
+ const detail=locked&&!go?(dots?dots+' · ':'')+locked.name:dots;
+ if(drillDots.textContent!==detail)drillDots.textContent=detail;
+ const pulse=String(go);
+ if(objective.dataset.go!==pulse)objective.dataset.go=pulse;
+ if(rollButton.dataset.go!==pulse)rollButton.dataset.go=pulse;
+ if(rollReadiness.textContent!==readiness)rollReadiness.textContent=readiness;
+ const reserve=String(Math.round(state.stamina)),bar='scaleX('+(Number(reserve)/100)+')';
+ if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);}
+ const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  arena.update?.(elapsed);mistMaterial.uniforms.time.value=elapsed;
  sky.update(elapsed,camera,state);
  lens.draw(world,camera,cue.blur,innerWidth,innerHeight,scale);
  if(!loading.hidden)loading.hidden=true;
  if(by('report').open&&now-lastAudit>850){lastAudit=now;paintAudit();}
 }
-camera.position.set(.3,3.1,2.35);requestAnimationFrame(render);
+camera.position.set(.3,3.1,-12);requestAnimationFrame(render);

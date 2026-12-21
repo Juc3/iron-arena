@@ -60,3 +60,36 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #stamina .track{background:#223b2cb0}#stamina b{background:#a9c99c;box-shadow:0 0 8px #639c76}
 @media(max-width:410px){#tools{gap:3px}#tools button{padding-inline:4px}#metrics{display:none}#weatherPicker{top:calc(max(16px,env(safe-area-inset-top)) + 51px)}}
 @media(max-height:460px){#weatherPicker{top:calc(max(8px,env(safe-area-inset-top)) + 46px)}#objective{bottom:46px}}
+
+/* Practice controls stay separate from the top toolbar and thumb actions. */
+#fieldTools{position:absolute;z-index:1;left:max(18px,env(safe-area-inset-left));top:calc(max(16px,env(safe-area-inset-top)) + 53px);display:flex;align-items:end;gap:7px}
+#fieldTools #weatherPicker{position:static;max-width:min(53vw,206px)}
+#practice{padding:0 11px;min-height:44px;min-width:44px;background:#1c2722ee}
+#objective{width:fit-content;max-width:74vw;margin-inline:auto;gap:3px;padding:7px 10px;border:1px solid #9da28d85;border-radius:6px;background:#17201cd1;text-shadow:none;box-shadow:0 5px 18px #080e0b43}
+#goal{max-width:100%;padding:0;font-size:clamp(14px,2.55vw,18px);font-weight:600}
+#drillState{letter-spacing:.075em;color:#c6d5bf;min-height:12px;white-space:normal}
+#objective[data-go=true]{background:#20392c;border-color:#deedc5;outline:2px solid #101612}
+#objective[data-go=true] #goal{font:800 18px/1.18 system-ui;letter-spacing:.09em;color:#f3fff0}
+#rollReadiness{font:650 9px/1.05 system-ui;letter-spacing:.02em;color:#fff2db}
+#roll[data-go=true]:not(.held){border-color:#e4f7d2;box-shadow:0 0 0 3px #d8efc7,0 0 0 5px #101916;background:#234637}
+#practiceDialog{background:#1e2a24;color:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:17px;width:min(90%,400px);max-height:88%;overflow:auto;touch-action:pan-y;user-select:text}
+#practiceDialog::backdrop{background:#090f0cbe}
+#practiceClose{width:44px;height:44px;font-size:22px}
+.practiceMenu{display:grid;gap:7px}
+.practiceMenu button{display:grid;gap:4px;min-height:55px;text-align:left;padding:10px 12px;background:#2b3a30}
+.practiceMenu strong{font:600 17px/1.05 Georgia;letter-spacing:.02em}
+.practiceMenu small{font:500 12px/1.3 system-ui;letter-spacing:.01em;color:#d5ddcb}
+#dock{min-height:44px;padding:0 13px}
+.inspecting #practice{visibility:hidden}
+@media(pointer:coarse),(max-width:670px){
+ #tools :is(#lock,#cycle){min-height:48px}
+ #tools #lock{min-width:68px}
+ #tools #cycle{min-width:58px}
+ #roll{gap:2px}
+}
+@media (pointer:coarse) and (orientation:portrait),(max-width:670px) and (orientation:portrait){
+ #objective{bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 69px)}
+}
+@media(max-height:460px){
+ #fieldTools{top:calc(max(8px,env(safe-area-inset-top)) + 49px)}
+}
