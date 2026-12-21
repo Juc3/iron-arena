@@ -19,6 +19,8 @@ The [original first-/third-person build](https://github.com/Juc3/iron-arena/tree
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
+[Isometric research and test matrix](research/isometric-research-002.md) collects the working camera, weapon and Protocol findings, including what is not in the current game.
+
 [Foundry field manual: enemy and boss movesets, weapon families, and abilities](research/foundry-combat-design.md) records the 20-minute specialist study, simulation findings, and a first noncombat cue experiment. This research is historical; 0.0.2 now implements a scoped Combat Lab, not the full set of proposals.
 
 The supplied image informed three.js, separately articulated mech parts, third-person camera, physically based shader layering, distant sky and fog; no external asset generator, game mesh, rig, or third-party animation was imported. FromSoftware titles were movement references, not sources of production assets or data.

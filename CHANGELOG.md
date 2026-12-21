@@ -7,6 +7,10 @@
 - Preserved joystick drags and two-thumb input, the same Foundry, weapons, machines, and Practice modes. Direct selection doesn't start an attack; unlocked attacks use the character's movement/facing, and a committed swing keeps its sampled direction.
 - The original first-/third-person build is archived separately on [versions/0.0.2-perspective](https://github.com/Juc3/iron-arena/tree/versions/0.0.2-perspective).
 
+### Isometric research notes
+
+- [Research index](research/isometric-research-002.md): directional camera/room studies, five weapon roles and ten enemy tells, and a proposed limited spell prototype. These are design and validation notes, not newly shipped spells or rooms.
+
 Current game version: **0.0.2**. Each new change goes here and in the README release history.
 
 ## 2026-12-21 — Foundry Combat Lab (0.0.2)
