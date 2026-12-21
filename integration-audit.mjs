@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as Three from './dist/vendor/three.module.min.js';
+import {makeArena} from './dist/arena.js';
+import {makeRobot} from './dist/robot.js';
+import {ROLL,createState,step,rollPose} from './dist/motion.js';
+import {runAudit} from './dist/audit-core.js';
+import {TRAINING_TARGET,targetBearing,easeHeading,lockFrame,clearTargetOverlap} from './dist/lock.js';
+const grad={addColorStop(){}};
+const ctx={createLinearGradient(){return grad},createRadialGradient(){return grad},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){},fillRect(){},beginPath(){},ellipse(){},stroke(){},moveTo(){},lineTo(){},closePath(){}};
+const els=new Map(),events={},queue=[];
+const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},captures:new Set(),
+ addEventListener(k,f){this.events[k]=f;},setPointerCapture(id){this.captures.add(id);},hasPointerCapture(id){return this.captures.has(id);},releasePointerCapture(id){this.captures.delete(id);},
+ getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},querySelector(){return mock()},append(){},replaceChildren(){},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
+});
+const doc={getElementById(id){if(!els.has(id))els.set(id,mock());return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
+let rendered=0;
+class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;assert(scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
+const globals={T:{...Three,WebGLRenderer:Renderer},makeArena,makeRobot,ROLL,createState,step,rollPose,runAudit,targetPos:TRAINING_TARGET,targetBearing,easeHeading,lockFrame,clearTargetOverlap,
+ document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
+const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
+const before=global.document;global.document=doc;
+try{
+ const state=new Function(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera});')(...Object.values(globals));
+ const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(performance.now()+16.67*(rendered+1));};
+ frame(4);assert.equal(els.get('loading').hidden,true);assert.equal(state().locked,false);
+ els.get('lock').events.click();frame(20);assert.equal(state().locked,true);assert.equal(els.get('lock')['aria-pressed'],'true');
+ events.keydown({code:'Space',target:null,preventDefault(){},repeat:false});frame(45);assert.equal(state().state.rolls,1);assert.equal(state().state.rollTime,null);
+ els.get('audit').events.click();assert(els.get('report').open);els.get('reset').events.click();assert.equal(state().state.rolls,0);assert.equal(state().locked,false);
+ console.log('PASS: scene constructs with actual Three.js geometry, frame loop advances, lock and committed dodge work, Audit and reset respond (renderer and DOM mocked).');
+}finally{global.document=before;}

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "iron-arena",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "test": "node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node integration-audit.mjs"
+  }
+}

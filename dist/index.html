@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e11"><title>Iron Arena · The Proving Ring</title>
+<link rel="stylesheet" href="./arena.css"></head>
+<body>
+<main id="game" aria-label="Iron Arena training game">
+<canvas id="view" aria-label="3D training arena"></canvas><div class="grade" aria-hidden="true"></div>
+<header id="hud">
+<div class="brand"><span class="crest" aria-hidden="true">◈</span><div><strong>IRON ARENA</strong><small>THE PROVING RING <i> / </i> FIRST PLAYABLE</small></div></div>
+<div id="metrics"><span><i></i>TRAINING</span><span id="status">AT REST</span></div>
+<div id="tools"><button id="lock" aria-label="Lock camera onto training target" aria-pressed="false">LOCK</button><button id="quality" title="Change graphics quality" aria-label="Change graphics quality">AUTO</button><button id="audit" aria-label="Open self-audit panel">AUDIT</button></div>
+</header>
+<div id="objective"><span>01 / LOCOMOTION</span><span id="goal">Find your footing. Move, turn, then roll.</span></div>
+<div id="stamina"><span>HYDRAULIC RESERVE</span><div class="track"><b></b></div></div>
+<div id="reticle" aria-hidden="true">+</div>
+<div id="help">WASD <span>Move</span> &nbsp; Drag <span>Look</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; R <span>Reset</span></div>
+<div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · DRAG RIGHT TO LOOK</div>
+<div id="controls" aria-label="Touch controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
+<button id="roll" aria-label="Dodge roll"><b>◈</b><span>ROLL</span></button></div>
+<div id="loading" role="status"><p>IRON ARENA</p><small>OPENING THE PROVING RING…</small></div>
+<dialog id="report"><div class="report-head"><div><small>DIAGNOSTICS</small><h2>Self-audit</h2></div><button id="close" aria-label="Close self-audit">×</button></div><div id="results"></div><small class="note">Frame rates reflect this browser session, not a device guarantee.</small><button id="reset">Reset to the training mark</button></dialog>
+</main><script type="module" src="./game.js"></script></body></html>

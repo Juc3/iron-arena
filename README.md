@@ -1,2 +1,31 @@
-# iron-arena
-Iron Arena: The Proving Ring. A private 3D training prototype for iPhone.
+# Iron Arena — The Proving Ring
+
+**Current version: 0.0.1 · First playable**
+
+Original robot and procedural Roman arena. Training only: movement, orbit camera and committed dodge; no enemies, combat, progression or copy of commercial character assets. The one-ring scope is intentional.
+
+## Play and verify
+- The private HTTPS preview opens on iPhone Safari; landscape is preferable but portrait is supported.
+- Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame the training beacon automatically. Use a direction to pick the roll; with no direction it goes where the robot faces.
+- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto the beacon, R to reset.
+- AUDIT shows movement contract checks, live frame statistics, drawing cost and current roll count.
+- AUTO adapts render scale; STEADY reduces resolution and disables decorative light shafts; DETAIL lifts resolution on higher-DPI devices.
+- The game requires a WebGL 2 browser. Run `npm test` for deterministic simulation and build smoke checks. The browser entry is `dist/index.html`; serve `dist` from HTTP(S), not a file URL.
+
+## Rendering
+Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
+
+## References
+The supplied image informed three.js, separately articulated mech parts, third-person camera, physically based shader layering, distant sky and fog; no external asset generator, game mesh, rig, or third-party animation was imported. FromSoftware titles were movement references, not sources of production assets or data.
+
+## Release history
+
+Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### 0.0.1 — First playable · December 20, 2026 (US Central)
+
+- Added the original Aurelian robot and a 24-bay Roman training ring with procedural stone and sand, armor materials, directional shadows, fog, and light shafts.
+- Added third-person movement and committed stamina-gated dodge with a windup, tuck, travel, and recovery. The ring is for training only; no enemies or combat.
+- Added independent iPhone touch inputs: floating movement stick, look drag, and Roll. Added Lock to keep the robot and a single training beacon framed.
+- Added Auto, Steady, and Detail graphics modes plus an in-game self-audit with frame-rate sampling.
+- Checked movement, touch cancellation and simultaneous inputs, and 42 camera framing cases. Integration smoke test uses real Three.js geometry with a mocked renderer and DOM; physical iPhone graphics and performance remain unverified.
