@@ -20,6 +20,65 @@ assert(audit.batches<=5 && audit.triangles<10500 && audit.instances<450);
 assert(audit.areas.apron>45 && audit.areas.district>100 && audit.areas.silhouette>30);
 assert(group.children.every(o=>o.isMesh&&!o.castShadow&&!o.receiveShadow));
 assert.equal(group.children.filter(o=>o.isInstancedMesh).length,4);
+// Inspect actual instanced masonry supports with a separating-axis test.
+const boxBatch=group.children.find(o=>o.isInstancedMesh&&o.name.endsWith('box batch'));
+const props=[],trans=new T.Matrix4(),pos=new T.Vector3(),rot=new T.Quaternion(),scale=new T.Vector3();
+for(let i=0;i<boxBatch.count;i++){
+  boxBatch.getMatrixAt(i,trans);trans.decompose(pos,rot,scale);
+  props.push({p:pos.clone(),s:scale.clone(),rot:rot.clone()});
+}
+const almost=(a,b)=>Math.abs(a-b)<1e-4;
+function projectOntoProfile(o,yaw){
+  const right=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  const forward=new T.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+  const vertical=new T.Vector3(0,1,0);
+  const u=new T.Vector3(1,0,0).applyQuaternion(o.rot);
+  return {x:o.p.dot(right),y:o.p.y,z:o.p.dot(forward),w:o.s.x,h:o.s.y,d:o.s.z,
+    angle:Math.atan2(u.dot(vertical),u.dot(right))};
+}
+function profileOverlap(a,b,yaw){
+  const aa=projectOntoProfile(a,yaw),bb=projectOntoProfile(b,yaw);
+  const depth=(aa.d+bb.d)*.5-Math.abs(aa.z-bb.z);
+  const reach=(o,x,y)=>{
+    const c=Math.cos(o.angle),s=Math.sin(o.angle);
+    return (Math.abs(x*c+y*s)*o.w+Math.abs(y*c-x*s)*o.h)*.5;
+  };
+  let margin=depth;
+  for(const angle of [aa.angle,aa.angle+Math.PI/2,bb.angle,bb.angle+Math.PI/2]){
+    const x=Math.cos(angle),y=Math.sin(angle);
+    margin=Math.min(margin,reach(aa,x,y)+reach(bb,x,y)-Math.abs((aa.x-bb.x)*x+(aa.y-bb.y)*y));
+  }
+  return margin;
+}
+function findBox(a,x,z,w,h){
+  const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a);
+  const b=props.find(o=>almost(o.p.x,X)&&almost(o.p.z,Z)&&almost(o.s.x,w)&&almost(o.s.y,h));
+  assert(b,'Exterior support component missing');return b;
+}
+let minArchSeat=Infinity, archSeats=0;
+for(const a of [0,Math.PI])for(const side of [-1,1]){
+  let before=findBox(a,side*1.93,36.2,.87,2.6);
+  for(let j=0;j<(side===-1?3:2);j++){
+    const part=findBox(a,side*1.93*Math.cos((j+.15)*Math.PI/9),36.2,.56,.61);
+    minArchSeat=Math.min(minArchSeat,profileOverlap(before,part,a));archSeats++;before=part;
+  }
+}
+assert.equal(archSeats,10);
+assert(minArchSeat>.02,'fallen arch voussoirs are joined, including local terrain variation');
+let minGantrySeat=Infinity;
+const lintels=props.filter(b=>almost(b.s.x,5.05)&&almost(b.s.y,.29));
+assert.equal(lintels.length,4);
+for(const beam of lintels){
+  const axis=new T.Vector3(1,0,0).applyQuaternion(beam.rot),yaw=Math.atan2(-axis.z,axis.x);
+  const near=(w,h)=>props.filter(b=>almost(b.s.x,w)&&almost(b.s.y,h)&&Math.hypot(b.p.x-beam.p.x,b.p.z-beam.p.z)<3);
+  const posts=near(.29,6.05),braces=near(.20,2.13),ties=near(.09,1.77),weights=near(.43,.46);
+  assert.deepEqual([posts.length,braces.length,ties.length,weights.length],[2,2,1,1]);
+  for(const b of [...posts,...braces,...ties])minGantrySeat=Math.min(minGantrySeat,profileOverlap(beam,b,yaw));
+  for(const b of braces)minGantrySeat=Math.min(minGantrySeat,Math.max(...posts.map(p=>profileOverlap(b,p,yaw))));
+  minGantrySeat=Math.min(minGantrySeat,profileOverlap(ties[0],weights[0],yaw));
+}
+assert(minGantrySeat>.01,'hoist parts all seat or hang from their intended support');
+console.log(`Exterior fit: ${archSeats} arch seats ≥${(minArchSeat*100).toFixed(1)} cm, ${lintels.length} gantries ≥${(minGantrySeat*100).toFixed(1)} cm.`);
 const floor=group.children[0];
 assert(floor.geometry.userData.arenaSurface==='floor');
 const disk=arena.group.children.find(o=>o.geometry?.type==='CircleGeometry'&&o.geometry.parameters.radius===1);
