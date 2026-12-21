@@ -250,3 +250,17 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #recordMoves kbd{grid-row:span 2;text-align:center;padding:3px 0;border:1px solid #97b39a50;border-radius:4px;color:#dec892}
 #recordMoves strong{font:.82rem/1.1 system-ui;font-weight:650}
 #recordMoves small{color:#b8c9b3;font-size:.73rem}
+
+#motionCompareControls[hidden],#motionCompareEntry[hidden], .motion-comparing :is(#modelControls,#audit){display:none}
+#motionCompareControls{position:absolute;z-index:4;left:50%;bottom:max(env(safe-area-inset-bottom),12px);transform:translateX(-50%);width:min(92vw,430px);border:1px solid var(--border);border-radius:12px;background:#18131df5;padding:8px 12px;color:#f4e1bb}
+.motionCompareHeader{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.motionCompareHeader output{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#motionCompareStatus{font-size:11px;margin:4px 0;color:#f4d9a5}
+#motionCompareFrame{width:100%;height:44px;display:block;margin:0;accent-color:#edbd73}
+.motionCompareButtons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.motionCompareButtons button{min-height:44px;font-size:12px}
+.motionCompareButtons [aria-pressed=true]{background:#e8bf7e;color:#1c1413}
+.motionCompareButtons :disabled{opacity:.6}
+@media(max-height:420px) and (orientation:landscape){
+ #motionCompareControls{left:auto;right:max(8px,env(safe-area-inset-right));width:min(36vw,290px);transform:none}
+}
