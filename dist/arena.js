@@ -20,19 +20,19 @@ export function makeArena(T, scene) {
    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;return t;
  }
  const material=(color,props={})=>new T.MeshStandardMaterial({color,roughness:.8,...props});
- const crust=surface('stone',[143,131,118]), basal=surface('stone',[101,111,117]);
- const slag=surface('slag',[126,104,85]);slag.repeat.set(15,15);
+ const crust=surface('stone',[147,137,126]), basal=surface('stone',[95,109,117]);
+ const slag=surface('slag',[124,112,105]);slag.repeat.set(15,15);
  const rusty=surface('rust',[143,96,66]), grain=surface('timber',[124,78,49]);
- const ash=material(0xd9c1ae,{map:slag,roughness:.94});
- const lime=material(0xe8ddd0,{map:crust,roughness:.85});
- const dark=material(0xc7d0d9,{map:basal,roughness:.88});
+ const ash=material(0xd1c9c1,{map:slag,roughness:.96});
+ const lime=material(0xede7de,{map:crust,roughness:.85});
+ const dark=material(0xc0ccd5,{map:basal,roughness:.92});
  const photographed=material(0xd8c8b7,{map:crust,roughness:.9});
  const rust=material(0xddb398,{map:rusty,metalness:.49,roughness:.61});
- const iron=material(0x505c64,{metalness:.69,roughness:.37});
- const brass=material(0x9c7f47,{metalness:.58,roughness:.43});
+ const iron=material(0x464f57,{metalness:.67,roughness:.49});
+ const brass=material(0xaaa08a,{metalness:.47,roughness:.58});
  const wood=material(0xeaad7b,{map:grain,roughness:.85});
  const clay=material(0x9f4d35,{map:crust,roughness:.84});
- const ashPaint=material(0xa88c6a,{roughness:.95});
+ const ashPaint=material(0xa6b1b4,{roughness:.95});
  const lamp=material(0xff9440,{emissive:0xff6225,emissiveIntensity:1.75,roughness:.58});
  const coals=material(0x201515,{roughness:.96,emissive:0xa33512,emissiveIntensity:.24});
  const weatheredArches=lime.clone();weatheredArches.vertexColors=true;
@@ -101,18 +101,19 @@ export function makeArena(T, scene) {
     }
  }
  function stroke(x1,z1,x2,z2,width){
-   put(B,brass,(x1+x2)/2,.010,(z1+z2)/2,width,.022,Math.hypot(x2-x1,z2-z1),Math.atan2(x2-x1,z2-z1),.95);
+   put(B,ashPaint,(x1+x2)/2,.010,(z1+z2)/2,width,.022,Math.hypot(x2-x1,z2-z1),Math.atan2(x2-x1,z2-z1),.95);
  }
  const glyph=[[-1.67,1.42,0,-1.72,.085],[1.67,1.42,0,-1.72,.085],[-1.22,.65,1.22,.65,.064],[0,-1.58,0,1.79,.083],[-.6,.13,-.97,1.14,.061],[.6,.13,.97,1.14,.061]];
  for(const a of glyph)stroke(...a);
- // Flush amber approach marks and a twin metal survey line: no colliders,
- // no new lights and no new instanced material batches.
+ // Reuse the former ember-red approach geometry as cool non-emissive enamel.
+ // Colored glow belongs to active combat cues, not painted-on range marks.
+ // These are the same footprints and Y heights, with no added deco or lights.
  for(const z of [-5.55,-4.48,-3.43,-2.39]){
-   for(const side of [-1,1])put(B,lamp,side*.25,.017,z,.55,.018,.067,-side*.28,.72);
+   for(const side of [-1,1])put(B,ashPaint,side*.25,.017,z,.55,.018,.067,-side*.28,.93);
  }
  for(const z of [3.67,3.93]){
    put(B,brass,0,.013,z,2.70,.017,.11,0,1.04);
-   for(const x of [-1.35,1.35])put(B,lamp,x,.017,z,.14,.018,.13,0,.78);
+   for(const x of [-1.35,1.35])put(B,ashPaint,x,.017,z,.14,.018,.13,0,.92);
  }
  for(const x of [-.82,.82]){
    put(B,iron,x,.003,-7,.14,.015,1.48,0,.89);
@@ -222,7 +223,7 @@ export function makeArena(T, scene) {
    mainTriangles+=n;if(m.castShadow)shadowTriangles+=n;instances+=m.count;
  }
  for(const [a,x,y,r] of furnaceLights){
-   const l=new T.PointLight(0xff7b33,18,5.45,2);l.position.set(x*Math.cos(a)+r*Math.sin(a),y,r*Math.cos(a)-x*Math.sin(a));group.add(l);
+   const l=new T.PointLight(0xff8a47,17,5.30,2);l.position.set(x*Math.cos(a)+r*Math.sin(a),y,r*Math.cos(a)-x*Math.sin(a));group.add(l);
  }
  // Restrained ember drift over the perimeter, no transparent sheets or lights in the play area.
  const sparkGeometry=new T.BufferGeometry(), count=56, sparks=new Float32Array(count*3), phases=[];

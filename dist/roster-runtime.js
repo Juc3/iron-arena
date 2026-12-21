@@ -85,7 +85,55 @@ function makeFootSolver(T,subject,chains){
   const c=Math.cos(p.heading),s=Math.sin(p.heading);
   to[0]=p.x+spec.rest.x*c+spec.rest.z*s;to[1]=p.z-spec.rest.x*s+spec.rest.z*c;
  }
- return function animate(spec,t){
+ function solve(l,f){
+   l.hip.getWorldPosition(start);axis.copy(finish).sub(start);const len=axis.length();if(len<.001)return;
+   const d=clamp(len,.045,l.la+l.lb-.003);axis.divideScalar(len);
+   bend.set(Math.sin(f)*l.bend,.04,Math.cos(f)*l.bend);bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<.001)bend.set(1,0,0);bend.normalize();
+   const proj=(l.la*l.la-l.lb*l.lb+d*d)/(2*d);
+   knee.copy(start).addScaledVector(axis,proj).addScaledVector(bend,Math.sqrt(Math.max(0,l.la*l.la-proj*proj)));
+   ankle.copy(start).addScaledVector(axis,d);
+   orient(l.hip,l.shin,knee);orient(l.shin,l.foot,ankle);
+   l.foot.parent.getWorldQuaternion(q);footQ.setFromAxisAngle(up,f);l.foot.quaternion.copy(q.invert().multiply(footQ));l.foot.updateWorldMatrix(false,true);
+ }
+ const combatFeet=chains.map(l=>({l,from:new T.Vector3(),to:new T.Vector3(),plant:new T.Vector3(),candidate:new T.Vector3(),elapsed:0,length:.26,swing:false}));
+ let initialized=false,lastX=0,lastZ=0,lastHeading=0;
+ function advanceCombatGait(x,z,heading,dt,type){
+  if(!combatFeet.length)return;
+  const angleAbs=Math.abs(angle(lastHeading,heading));
+  const moved=initialized?(Math.abs(x-lastX)+Math.abs(z-lastZ)):0;
+  let midStep=0;for(const f of combatFeet)if(f.swing)midStep++;
+  if(initialized&&(!dt||(moved<.0002&&angleAbs<.001&&!midStep)))return 0;
+  subject.updateWorldMatrix(true,true);
+  const vx=dt>0?(x-lastX)/dt:0,vz=dt>0?(z-lastZ)/dt:0;
+  const speed=Math.min(1.35,Math.hypot(vx,vz)),c=Math.cos(heading),s=Math.sin(heading);
+  const active=type==='biped'?1:2;
+  let free=active-midStep;
+  const duration=type==='biped'?.22:.25;
+  let steps=0;
+  for(const f of combatFeet){
+   const rest=f.l.rest;
+   f.candidate.set(x+rest.x*c+rest.z*s,rest.y,z-rest.x*s+rest.z*c);
+   if(!initialized){f.plant.copy(f.candidate);f.swing=false;f.elapsed=0;}
+   if(f.swing){
+    f.elapsed+=dt;const u=clamp(f.elapsed/f.length,0,1);
+    if(u>=1){f.swing=false;f.plant.copy(f.to);free++;}
+    else{finish.copy(f.from).lerp(f.to,smooth(0,1,u));finish.y+=Math.sin(u*PI)*.085;solve(f.l,heading);steps++;continue;}
+   }
+   const dx=f.candidate.x-f.plant.x,dz=f.candidate.z-f.plant.z,err=Math.hypot(dx,dz);
+   const threshold=type==='biped'?.16:.19;
+   if(dt>0&&free>0&&(moved>.0005||angleAbs>.006||err>threshold+.03)&&err>threshold){
+    f.from.copy(f.plant);f.to.copy(f.candidate);f.length=duration;f.elapsed=0;f.swing=true;free--;steps++;
+    if(speed>.09){
+     f.to.x+=vx/speed*Math.min(.13,speed*duration*.38);
+     f.to.z+=vz/speed*Math.min(.13,speed*duration*.38);
+    }
+   }
+   finish.copy(f.plant);solve(f.l,heading);
+  }
+  lastX=x;lastZ=z;lastHeading=heading;initialized=true;
+  return steps;
+ }
+ const animate=function(spec,t){
   if(!chains.length)return;
   subject.updateWorldMatrix(true,true);
   const cadence=spec.type==='quad'?1.64:1.49,duty=spec.type==='quad'?.72:.68;
@@ -95,17 +143,12 @@ function makeFootSolver(T,subject,chains){
    anchor(l,aPose,l.a);anchor(l,bPose,l.b);
    const u=part<duty?0:smooth(duty,1,part), lift=part<duty?0:Math.sin((part-duty)/(1-duty)*PI)*.085;
    finish.set(l.a[0]+(l.b[0]-l.a[0])*u,l.rest.y+lift,l.a[1]+(l.b[1]-l.a[1])*u);
-   l.hip.getWorldPosition(start);axis.copy(finish).sub(start);const len=axis.length();if(len<.001)continue;
-   const d=clamp(len,.045,l.la+l.lb-.003);axis.divideScalar(len);
-   const f=aPose.heading+angle(aPose.heading,bPose.heading)*u;
-   bend.set(Math.sin(f)*l.bend,.04,Math.cos(f)*l.bend);bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<.001)bend.set(1,0,0);bend.normalize();
-   const proj=(l.la*l.la-l.lb*l.lb+d*d)/(2*d);
-   knee.copy(start).addScaledVector(axis,proj).addScaledVector(bend,Math.sqrt(Math.max(0,l.la*l.la-proj*proj)));
-   ankle.copy(start).addScaledVector(axis,d);
-   orient(l.hip,l.shin,knee);orient(l.shin,l.foot,ankle);
-   l.foot.parent.getWorldQuaternion(q);footQ.setFromAxisAngle(up,f);l.foot.quaternion.copy(q.invert().multiply(footQ));l.foot.updateWorldMatrix(false,true);
+   solve(l,aPose.heading+angle(aPose.heading,bPose.heading)*u);
   }
  };
+ animate.combat=advanceCombatGait;
+ animate.resetCombat=()=>{initialized=false;};
+ return animate;
 }
 export function makeFoundryMobs(T,scene,assets){
  const targets=[],runtime=[];
@@ -120,6 +163,7 @@ export function makeFoundryMobs(T,scene,assets){
    if(!hip||!shin||!foot||shin.parent!==hip||foot.parent!==shin)continue;
    const la=shin.position.length(),lb=foot.position.length();if(la<.045||lb<.045)continue;
    const r=foot.getWorldPosition(new T.Vector3());
+   for(const n of [hip,shin,foot])n.userData.combatNeutral=n.quaternion.clone();
    chains.push({hip,shin,foot,rest:r,la,lb,bend:m.type==='biped'?-1:1,phase:(key===1||key===2||key==='R')?.5:0,a:[0,0],b:[0,0]});
   }
   const pivot=prefix=>Array.from({length:10},(_,i)=>asset.getObjectByName(prefix+i)).filter(Boolean);
@@ -138,6 +182,7 @@ export function makeFoundryMobs(T,scene,assets){
  const xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0),zAxis=new T.Vector3(0,0,1),q=new T.Quaternion();
  function spin(engine,ax,value){engine.n.quaternion.copy(engine.base).multiply(q.setFromAxisAngle(ax,value));}
  function update(t){
+  clearCombatRig(previousCombat);previousCombat=null;cachedShadow=null;contact.visible=true;
   for(let k=0;k<runtime.length;k++){
    const r=runtime[k],p=patrolAt(r.m,t,r.state),{group}=r.t;
    r.t.x=p.x;r.t.z=p.z;group.position.set(p.x,p.y,p.z);group.rotation.y=p.heading;
@@ -149,6 +194,43 @@ export function makeFoundryMobs(T,scene,assets){
   }
   contact.instanceMatrix.needsUpdate=true;
  }
+ // Combat uses the same articulated roots, but selects a single authored rig.
+ // Keep the five patrol paths exclusively in legacy Practice. Use traveled
+ // distance, not elapsed time, for limb motion so standing doesn't skate.
+ const combatBase=new WeakMap();let previousCombat=null,cachedShadow=null,shadowX=Infinity,shadowZ=Infinity;
+ function clearCombatRig(r){
+  if(!r)return;
+  for(const l of r.chains)for(const n of [l.hip,l.shin,l.foot]){
+   const q0=combatBase.get(n);if(q0)n.quaternion.copy(q0);
+  }
+  r.feet.resetCombat();r.t.group.rotation.x=r.t.group.rotation.z=0;
+ }
+ function patrolShadow(k,r,x,z,scale=1){
+  shadowPose.position.set(x,.024,z);shadowPose.rotation.x=-PI/2;shadowPose.scale.setScalar(r.t.radius*scale);
+  shadowPose.updateMatrix();contact.setMatrixAt(k,shadowPose.matrix);
+ }
+ function presentCombat(target,heading,travel,lift,hp,inspected,time=0,dt=0){
+  const r=target&&runtime.find(q=>q.t===target);
+  if(previousCombat!==r){clearCombatRig(previousCombat);previousCombat=r;}
+  contact.visible=!!r&&(!inspected||inspected===target);
+  if(!r){cachedShadow=null;return;}
+  if(contact.visible&&(cachedShadow!==r||shadowX!==target.x||shadowZ!==target.z)){
+   for(let k=0;k<runtime.length;k++){
+    const q=runtime[k];
+    if(q!==r){patrolShadow(k,q,q.t.x,q.t.z,0);continue;}
+    patrolShadow(k,q,target.x,target.z,q.m.type==='air'?1.35:1.03);
+   }
+   cachedShadow=r;shadowX=target.x;shadowZ=target.z;contact.instanceMatrix.needsUpdate=true;
+  }
+
+  const group=r.t.group;
+  group.position.set(target.x,lift,target.z);group.rotation.y=heading;
+  group.rotation.z=hp>0?0:r.m.type==='air'?.17:.27;
+  group.position.y=hp<=0&&r.m.type==='air'?-.28:lift;
+  if(hp>0)r.feet.combat(target.x,target.z,heading,dt,r.m.type);
+  for(const wheel of r.wheels)spin(wheel,xAxis,travel*3.8);
+  for(let i=0;i<r.rotors.length;i++)spin(r.rotors[i],yAxis,(i?1:-1)*(time*7+travel));
+ }
  function shadowBudget(x,z,mode){
   for(const r of runtime){
    const dist=Math.hypot(x-r.t.x,z-r.t.z),limit=r.m.type==='air'?0:mode==='detail'?(dist<13?18:6):mode==='steady'?(dist<7?3:0):(dist<9?8:2);
@@ -156,5 +238,5 @@ export function makeFoundryMobs(T,scene,assets){
   }
  }
  update(0);
- return {targets,update,shadowBudget,rigs:runtime};
+ return {targets,update,presentCombat,shadowBudget,rigs:runtime};
 }

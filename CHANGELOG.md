@@ -1,11 +1,21 @@
 # Iron Arena changelog
 
-Game version remains **0.0.1**. Each new change goes here and in the README release history.
+Current game version: **0.0.2**. Each new change goes here and in the README release history.
+
+## 2026-12-21 — Foundry Combat Lab (0.0.2)
+
+- Default boot is a clear arena. **Debug → Combat bench** equips one of five original weapons, spawns a single selected machine, or clears the floor. Off-center spawns stay in view; at an outward-facing boundary, a new duel stages at the dock.
+- Added original meshes and camera-specific procedural carry, windup, strike and recovery for Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers and Aegis Plate. Distinct costs, reach and recovery change the rhythm. Aegis is a bash rather than a guard.
+- Added five mounted enemy mechanisms and ten scripted attacks: Bell Rook's Bell Clapper and Bell Skirt, Kilnback's Slag Stamp and Kiln Fan, Loomstalker's Shuttle Shear and Spindle Line, Trunnion's Guide Rail and Track Spade, and Lantern Ray's Prism Sweep and Lens Fold.
+- Added integrity, real roll protection, footprint/range checks, stance-aligned player contact, one late recovery input, and restrained contact feedback. Fixed stencils and high-mounted indicators complement an independent text cue; no effect changes damage or camera.
+- Combat pursuers plant feet or use their own track/rotor movement and stop tracking during a committed move. They wait for a route out of a committed danger zone where the sampled current movement can escape. This is not a guarantee for every input or device.
+- Kept the Foundry’s geometry and paths. Refined cool floor marks, limestone/basalt contrast, and furnace light without adding arena batches. Circuit, Dodge timing, and Free floor are still noncombat.
+- [Research and QA](README.md#foundry-combat-lab--002)
 
 ## 2026-12-21 — Foundry moveset design study (documentation)
 
 - Added a 20-minute specialist research record: five machine roles and 15 move/recovery concepts, three fictional boss concepts, weapon and ability families, iPhone-focused cue design, synthetic camera/movement/reserve checks, and a prioritized noncombat experiment.
-- No gameplay, rendering, model, or version changes. The current Foundry remains noncombat.
+- No gameplay, rendering, model, or version changes. The Foundry build at that point remained noncombat.
 - [Foundry field manual](research/foundry-combat-design.md)
 
 ## 2026-12-21 — Art Styles Lab (0.0.1)

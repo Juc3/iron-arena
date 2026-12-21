@@ -1,0 +1,220 @@
+// Original machine silhouettes and fixed-commitment display.
+// See research/foundry-combat-design.md: show gather/commit/settle on a machine
+// part, and never rely on the floor cue alone in first person.
+const PI = Math.PI, STEPS = 128;
+const SHAPES = Object.freeze({
+  bellrook: {arm:'rook', socket:'head', anchor:[0,-.09,.36], pivot:[0,0,0], scale:.83, h:2.30, color:0xfad384},
+  kilnback: {arm:'kilnback', socket:'body', anchor:[0,1.23,.71], pivot:[0,1.08,0], h:1.81, color:0xffb57c},
+  loomstalker: {arm:'loomstalker', socket:'body', anchor:[0,1.18,.70], pivot:[0,1.11,0], h:1.97, color:0xd5ead1},
+  trunnion: {arm:'trunnion', socket:'body', anchor:[0,.56,.94], pivot:[0,.47,0], h:1.27, color:0xf9d392},
+  lanternray: {arm:'ray', socket:'ventral_sensor', anchor:[0,-.04,.22], pivot:[0,1.06,0], h:1.75, color:0xc5f0ff},
+});
+const clamp = n=>Number.isFinite(n)?Math.max(0,Math.min(1,n)):0;
+const smooth = n=>{n=clamp(n);return n*n*(3-2*n);};
+const setXYZ = (a,i,x,y,z)=>{a[i++]=x;a[i++]=y;a[i++]=z;return i;};
+const attitude = (rx=0,ry=0,rz=0,dy=0,dz=0)=>[rx,ry,rz,dy,dz];
+
+function bend(id, move, load, release, ease){
+  switch(id){
+    case 'bellrook':
+      return move==='nod' ? attitude(-.21*load+.43*release*ease,0,.035*load,0,-.04*load)
+        : attitude(-.12*load,-.45*load+.38*release*ease,.10*load-.11*release*ease);
+    case 'kilnback':
+      return move==='slam' ? attitude(.09*load-.14*release*ease,0,0,.12*load-.12*release*ease)
+        : attitude(-.13*load+.16*release*ease,0,0,.055*load,-.07*load+.08*release*ease);
+    case 'loomstalker':
+      return move==='paired' ? attitude(-.06*load+.13*release*ease,-.16*load+.13*release*ease,-.10*load+.085*release*ease,-.13*load,.09*release*ease)
+        : attitude(.08*load,0,0,-.14*load,-.09*load+.17*release*ease);
+    case 'trunnion':
+      return move==='rail' ? attitude(-.072*load+.065*release*ease,0,0,-.03*load,-.055*load+.075*release*ease)
+        : attitude(.08*load-.13*release*ease,0,0,-.04*load,.065*release*ease);
+    case 'lanternray':
+      return move==='fold' ? attitude(-.25*load+.48*release*ease,0,0,-.10*load)
+        : attitude(.16*load-.22*release*ease,-.28*load+.28*release*ease,.20*load-.35*release*ease);
+    default: return attitude();
+  }
+}
+
+/** Ray on the gameplay footprint; positive theta is local +X, +Z is forward. */
+export function footprintRadius(move,theta){
+  const lateral=Math.abs(Math.sin(theta));
+  return Math.min(move.range, move.width>0 && lateral>1e-9 ? move.width/lateral : Infinity);
+}
+
+export function makeCombatMobs(T,scene,opponents,createArmament){
+  let state=null,drawnMove=null;
+  const stencil=new T.Group();
+  stencil.name='Combat cue: authored footprint';
+  stencil.visible=false;
+  scene.add(stencil);
+  const makeGeometry=(count)=>{
+    const g=new T.BufferGeometry(),p=new Float32Array(count*3);
+    g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
+    return [g,p];
+  };
+  const [fillGeo,fillPoints]=makeGeometry(STEPS*6);
+  const [borderGeo,borderPoints]=makeGeometry(STEPS*6+4);
+  const fillMat=new T.MeshBasicMaterial({color:0xffad5d,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:.13,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const borderMat=new T.LineBasicMaterial({color:0xffdf8b,transparent:true,depthWrite:false,opacity:.8,toneMapped:false});
+  const fill=new T.Mesh(fillGeo,fillMat), border=new T.LineSegments(borderGeo,borderMat);
+  fill.frustumCulled=border.frustumCulled=false;
+  fill.renderOrder=5; border.renderOrder=6;
+  stencil.add(fill,border);
+
+  // Broad, high-mounted split halo points to the machine even when the floor is
+  // outside first-person FOV. Normal depth testing preserves occlusion.
+  const haloMat=new T.MeshBasicMaterial({color:0xfadc98,side:T.DoubleSide,transparent:true,depthWrite:false,toneMapped:false});
+  const halo=new T.Group();halo.name='Combat cue: high silhouette';halo.visible=false;scene.add(halo);
+  const brackets=[];
+  for(let side=0;side<4;side++){
+    const wedge=new T.Mesh(new T.RingGeometry(.38,.439,10,1,PI/16,PI*3/8),haloMat);
+    wedge.rotation.z=side*PI/2;halo.add(wedge);brackets.push(wedge);
+  }
+
+  function rebuild(move){
+    let f=0,b=0,theta=-move.angle;
+    const px=new Float64Array(4),pz=new Float64Array(4);
+    function point(n,a,r){px[n]=Math.sin(a)*r;pz[n]=Math.cos(a)*r;}
+    const put=(arr,i,n)=>setXYZ(arr,i,px[n],0,pz[n]);
+    const min=move.minRange??0;
+    const full=move.angle>=PI-1e-6;
+    for(let j=0;j<STEPS;j++){
+      const next=-move.angle+(j+1)*2*move.angle/STEPS;
+      const to=footprintRadius(move,next),from=footprintRadius(move,theta);
+      if(from>=min && to>=min){
+        point(0,theta,from);point(1,next,to);point(2,theta,min);point(3,next,min);
+        f=put(fillPoints,put(fillPoints,put(fillPoints,f,0),2),1);
+        if(min>0)f=put(fillPoints,put(fillPoints,put(fillPoints,f,2),3),1);
+        b=put(borderPoints,b,0);b=put(borderPoints,b,1);
+        if(min>0){b=put(borderPoints,b,2);b=put(borderPoints,b,3);}
+        if(!full && j===0){b=put(borderPoints,b,0);b=put(borderPoints,b,2);}
+        if(!full && j===STEPS-1){b=put(borderPoints,b,1);b=put(borderPoints,b,3);}
+      }
+      theta=next;
+    }
+    fillGeo.setDrawRange(0,f/3);borderGeo.setDrawRange(0,b/3);
+    fillGeo.attributes.position.needsUpdate=borderGeo.attributes.position.needsUpdate=true;
+  }
+
+  const caches=new Map();
+  const q=new T.Quaternion(), euler=new T.Euler(), delta=new T.Vector3();
+  const pivot=new T.Vector3(), original=new T.Vector3();
+  function home(s){
+    if(!s)return;
+    for(const part of s.parts){part.n.quaternion.copy(part.q);part.n.position.copy(part.p);}
+    s.prop.rotation.set(0,0,0);s.prop.position.fromArray(s.spec.anchor);
+    for(const {n,p,q} of s.actuators){n.position.copy(p);n.quaternion.copy(q);}
+  }
+  function cache(target){
+    const old=caches.get(target);
+    if(old)return old;
+    const spec=SHAPES[target.id],asset=target.group.children[0];
+    if(!spec||!asset)return null;
+    const socket=asset.getObjectByName(spec.socket)||asset;
+    const prop=createArmament(T,spec.arm);
+    if(!prop)return null;
+    prop.name='Signature mechanism: '+spec.arm;
+    prop.position.fromArray(spec.anchor);prop.scale.multiplyScalar(spec.scale??1);socket.add(prop);
+    const actuators=['actuator','actuator-secondary'].map(name=>prop.getObjectByName(name)).filter(Boolean)
+      .map((n,i)=>({n,p:n.position.clone(),q:n.quaternion.clone(),side:i?1:-1}));
+    const isRay=target.id==='lanternray';
+    const changing=target.id==='bellrook' ? [socket] : isRay ? [asset,socket] : socket.children.filter(n=>n.isMesh||n.name==='body_mesh');
+    const parts=changing.map(n=>({n,q:n.quaternion.clone(),p:n.position.clone()}));
+    const data={target,prop,spec,parts,actuators};
+    caches.set(target,data);
+    return data;
+  }
+
+  function setTarget(target){
+    if(state?.target===target)return;
+    if(state){home(state);state.prop.visible=false;}
+    stencil.visible=halo.visible=false;
+    state=target?cache(target):null;
+    if(state)state.prop.visible=true;
+  }
+  function draw({target,frame,active=true,visible=true,camera=null,reduced=false}={}){
+    setTarget(active?target:null);
+    const s=state;
+    if(!s)return;
+    s.prop.visible=visible;
+    const move=frame?.move;
+    const windup=frame?.phase==='windup', hit=frame?.phase==='active', recover=frame?.phase==='recovery';
+    const u=clamp(Number.isFinite(frame?.phaseProgress)?frame.phaseProgress:windup?frame.t/move.windup:hit?(frame.t-move.windup)/move.active:recover?(frame.t-move.windup-move.active)/move.recovery:0);
+    if(!move||!visible){home(s);stencil.visible=halo.visible=false;return;}
+    const load=windup?smooth(u):hit?1-smooth(u*2):0;
+    const release=hit?smooth(.32+u*2.4):recover?1:0, settle=recover?1-smooth(u):1;
+    const [rx,ry,rz,dy,dz]=bend(target.id,move.pose,load,release,settle);
+    q.setFromEuler(euler.set(rx,ry,rz));
+    pivot.fromArray(s.spec.pivot);
+    for(const p of s.parts){
+      if(target.id==='lanternray' && p.n===s.prop.parent){
+        // Bank the rotor-supported frame as a unit without touching its patrol root;
+        // the lens counter-pitches for the sweep and folds with the frame otherwise.
+        const fold=move.pose==='fold';
+        p.n.quaternion.copy(p.q).multiply(q.setFromEuler(euler.set(rx*(fold?.48:-.37),ry*.25,rz*-.35)));
+        p.n.position.copy(p.p);
+        continue;
+      }
+      p.n.quaternion.copy(q).multiply(p.q);
+      if(p.n!==s.prop.parent)p.n.position.copy(delta.copy(p.p).sub(pivot).applyQuaternion(q).add(pivot)).add(original.set(0,dy,dz));
+      else p.n.position.copy(p.p).add(original.set(0,dy,dz));
+    }
+    const selfMoves=s.parts.some(p=>p.n===s.prop.parent);
+    if(!selfMoves){
+      s.prop.rotation.set(rx,ry,rz);
+      s.prop.position.copy(delta.fromArray(s.spec.anchor).sub(pivot).applyQuaternion(q).add(pivot)).add(original.set(0,dy,dz));
+    }
+    for(const {n,p,side,q:base} of s.actuators){
+      const l=load,r=release*settle;
+      let x=0,y=0,z=0,shiftY=0,shiftZ=0;
+      // Part travel is visual-only: the painted footprint stays fixed at commit.
+      switch(target.id){
+        case 'bellrook':
+          if(move.pose==='sweep'){y=-.27*l+.33*r;z=.14*l-.18*r;}
+          else{x=-.29*l+.45*r;shiftZ=-.035*l+.055*r;}
+          break;
+        case 'kilnback':
+          if(move.pose==='slam'){x=.13*l-.21*r;shiftY=.07*l-.07*r;}
+          else{x=-.42*l-.14*r;shiftY=.03*l;shiftZ=.06*r;}
+          break;
+        case 'loomstalker':
+          if(move.pose==='paired'){y=side*(.37*l-.21*r);shiftZ=.07*r;}
+          else{y=-side*(.10*l+.11*r);shiftZ=-.10*l+.17*r;}
+          break;
+        case 'trunnion':
+          if(move.pose==='rail')shiftZ=-.18*l+.25*r;
+          else{x=-.17*l+.38*r;shiftZ=.08*r;}
+          break;
+        case 'lanternray':
+          z=move.pose==='fold'?.33*l-.45*r:-.48*l+.66*r;
+          break;
+      }
+      n.position.copy(p).add(original.set(0,shiftY,shiftZ));
+      n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(x,y,z)));
+    }
+
+    if(drawnMove!==move){drawnMove=move;rebuild(move);}
+    stencil.visible=windup||hit;
+    if(stencil.visible){
+      stencil.position.set(target.x,.035,target.z);
+      stencil.rotation.y=frame.yaw;
+      fillMat.opacity=hit?.29:.09+.06*u;
+      borderMat.opacity=hit?1:.62+.25*u;
+      borderMat.color.setHex(hit?0xfff3ba:0xffce83);
+    }
+    halo.visible=windup||hit;
+    if(halo.visible){
+      const cameraDistance=camera?Math.hypot(camera.position.x-target.x,camera.position.z-target.z):Infinity;
+      const centerHeight=Math.min(s.spec.h+.21,target.height+Math.max(.20,cameraDistance*.24));
+      halo.position.set(target.x,(target.group.position.y||0)+centerHeight,target.z);
+      if(camera)halo.quaternion.copy(camera.quaternion);
+      else halo.rotation.y=frame.yaw;
+      halo.scale.setScalar(reduced?1:hit?.81:1.18-.32*smooth(u));
+      haloMat.color.setHex(hit?0xffefd0:s.spec.color);
+      haloMat.opacity=hit?.97:.50+.37*u;
+      halo.rotation.z=PI/4;
+      for(let i=0;i<brackets.length;i++)brackets[i].visible=hit||i%2===0;
+    }
+  }
+  return {setTarget,draw};
+}

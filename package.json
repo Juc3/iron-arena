@@ -1,10 +1,11 @@
 {
   "private": true,
   "name": "iron-arena",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "scripts": {
-    "test": "node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node integration-audit.mjs && node sky-audit.mjs && node view-audit.mjs && node art-audit.mjs && node locomotion-audit.mjs && node idle-audit.mjs && node roster-audit.mjs && node practice-audit.mjs && node art-tools/roster/detail-audit.mjs",
+    "test": "node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node integration-audit.mjs && node sky-audit.mjs && node view-audit.mjs && node art-audit.mjs && node locomotion-audit.mjs && node idle-audit.mjs && node roster-audit.mjs && node practice-audit.mjs && node art-tools/roster/detail-audit.mjs && node audit-combat.mjs && node audit-combat-pose.mjs && node mob-visual-audit.mjs && node audit-combat-lab.mjs && node audit-arena-layout.mjs",
+    "test:browser": "node audit-combat-browser.mjs",
     "build:detail": "node art-tools/roster/detail-build.mjs"
   }
 }

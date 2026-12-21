@@ -41,7 +41,7 @@ export function runAudit(){
   near(roller.x,initial.x,1e-7)&&roller.z>initial.z&&roller.rollTime===null&&near(midDistance,travel,.1),
   `${num(travel)} m over ${num(n*dt)} s; opposite steer did not interrupt`));
  checks.push(result('Roll pose and timing',telemetry&&invulnerableCount>0&&maxTuck>.8&&near(end.tuck,0,1e-8)&&near(end.angle,Math.PI*2,1e-8),
-  `${invulnerableCount} fixed ticks in the future combat timing window`));
+  `${invulnerableCount} fixed ticks in the roll invulnerability window`));
  const oldRolls=roller.rolls,oldStamina=roller.stamina;
  step(roller,press(1,0),dt,100);
  checks.push(result('Input lockout and rearm',oldRolls===1&&roller.rolls===2&&near(oldStamina-roller.stamina,25,1e-8),

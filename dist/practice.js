@@ -43,7 +43,7 @@ export function practiceHud(p){
   return ['TIMING '+(p.beat+1)+' / 3',p.pending?'Roll accepted. Finish recovery.':go?'ROLL NOW':n<=36?'2 · Get ready':n<=72?'1 · Get ready':'Wait for the cue.',p.hits+' on cue',go];
  }
  switch(p.stage){
-  case 0:return ['CIRCUIT 01 / 04','Follow the amber marks to the floor compass.','◇  ◇  ◇  ◇',false];
+  case 0:return ['CIRCUIT 01 / 04','Follow the cool floor marks to the compass.','◇  ◇  ◇  ◇',false];
   case 1:return ['CIRCUIT 02 / 04','Continue straight to the double sight line.','◆  ◇  ◇  ◇',false];
   case 2:return ['CIRCUIT 03 / 04','Lock, hold, then tap Next. Register three machines.',p.targets.size+' / 3 registered',false];
   case 3:return ['CIRCUIT 04 / 04','Finish a roll without leaving your lock.','◆  ◆  ◆  ◇',false];

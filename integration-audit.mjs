@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as Three from './dist/vendor/three.module.min.js';
+import {createArmament,ARMAMENT_ART} from './dist/combat-art.js';
+import {makeInputBuffer,clearBuffer,bufferTick} from './dist/combat-input.js';
+import {makeCombatFX} from './dist/combat-fx.js';
+import {makeCombatMobs} from './dist/combat-mobs.js';
+import {makeCombatPose} from './dist/combat-pose.js';
+import {WEAPONS,ENEMY_MOVES,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant} from './dist/combat-core.js';
+import {FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine} from './dist/combat-lab.js';
 import {makeArena} from './dist/arena.js';
 import {loadRoster as importRoster} from './dist/roster-assets.js';
 import {makeFoundryHero,makeFoundryMobs} from './dist/roster-runtime.js';
@@ -28,18 +35,54 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
 });
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
 let rendered=0;
-class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;assert(scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
-const globals={T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,viewFov,requestView,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
+const globals={createArmament,ARMAMENT_ART,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,makeCombatFX,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},makeArena,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,viewFov,requestView,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,makeMotionLens,motionCues,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,createState,step,rollPose,runAudit,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime,styles,density});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,opponents,sky,perspective,queuedView,actor,gait,modelIndex,practice,patrolTime,styles,density,lab,combatant});')(...Object.values(globals));
  let now=performance.now();const frame=(n=1)=>{for(let i=0;i<n;i++)queue.shift()(now+=1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
  frame(4);assert.equal(els.get('loading').hidden,true);els.get('sky').value='distant-thunder';els.get('sky').events.change();frame(3);assert.equal(state().sky.stats().preset,'distant-thunder');assert.equal(state().locked,null);
- assert.equal(state().state.z,-7);down('KeyW');frame(230);up('KeyW');frame(30);assert.equal(state().practice.stage,2);
+ assert.equal(state().state.z,-7);assert.equal(state().practice.mode,'combat');
+ assert(state().opponents.targets.every(t=>!t.group.visible));
+ down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.phase,'windup');frame(60);
+ els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame(2);
+ assert.equal(state().lab.mob.id,'rook');assert.equal(state().opponents.targets.filter(t=>t.group.visible).length,1);
+ els.get('lock').events.click();frame(2);assert.equal(state().locked.id,'bellrook');
+ down('KeyW');frame(46);up('KeyW');frame(10);
+ down('KeyJ');up('KeyJ');frame(38);
+ assert(state().lab.mob.actor.hp<state().lab.mob.actor.maxHp,'locked attack should register actual integrity loss');
+ let wait=0;
+ while(!state().lab.mob.actor.attack&&wait++<250)frame(1);
+ assert(state().lab.mob.actor.attack,'machine attack should commit on the field');
+ const beforePause=state().lab.mob.actor.attack.elapsed;
+ els.get('audit').events.click();frame(40);
+ assert.equal(state().lab.mob.actor.attack.elapsed,beforePause,'Debug pauses the combat timeline');
+ els.get('close').events.click();frame(170);
+ assert(state().combatant.hp<100,'machine can hit the stationary player');
+ els.get('audit').events.click();els.get('clearEnemy').events.click();frame(1);assert.equal(state().locked,null);
+ assert.equal(state().combatant.hp,100);assert.equal(state().lab.mob,null);
+ const variety={rook:['rook-nod','rook-sweep'],kilnback:['kilnback-vent','kilnback-stamp'],
+   loomstalker:['loomstalker-snip','loomstalker-thread'],trunnion:['trunnion-rail','trunnion-spade'],ray:['ray-sweep','ray-fold']};
+ for(const [id,expected] of Object.entries(variety)){
+  els.get('practice').events.click();els.get('mode-combat').events.click();
+  els.get('audit').events.click();els.get('enemyType').value=id;els.get('spawnEnemy').events.click();
+  const seen=[];
+  for(let i=0;i<1300&&seen.length<2;i++){
+   frame(1);
+   const attack=state().lab.mob.actor.attack;
+   if(attack&&!seen.includes(attack.spec.id))seen.push(attack.spec.id);
+  }
+  assert.deepEqual(seen,expected,id+' should naturally show both patterns without player movement at the dock');
+ }
+ els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();
+ assert.equal(state().lab.mob.actor.hp,85);assert.equal(state().combatant.hp,100);
+ frame(1);assert.equal(state().opponents.targets.filter(t=>t.group.visible).length,1);
+ els.get('practice').events.click();els.get('mode-circuit').events.click();
+ down('KeyW');frame(230);up('KeyW');frame(30);assert.equal(state().practice.stage,2);
  els.get('lock').events.click();frame(27);assert.ok(state().locked);assert.equal(els.get('lock')['aria-pressed'],'true');assert.equal(state().opponents.targets.length,5);const initial=state().locked;els.get('cycle').events.click();frame(26);assert.notEqual(state().locked.id,initial.id);els.get('cycle').events.click();frame(26);assert.equal(state().practice.stage,3);
  const lockAfterCycle=state().locked;
  events.keydown({code:'Space',target:null,preventDefault(){},repeat:false});frame(2);assert.equal(state().state.rolls,1);assert.notEqual(state().state.rollTime,null);
@@ -73,5 +116,5 @@ try{
  const lastFrame=rendered,x=state().state.x;frame(70);
  assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);
  assert.equal(els.get('loading').hidden,false);assert.equal(els.get('retryLoad').hidden,false);
- console.log('PASS: scene loads all six Blender GLBs through the real Three.js loader, frame loop advances, lock and committed dodge work, Audit and reset respond (renderer and DOM mocked).');
+ console.log('PASS: scene loads all six Blender GLBs through the real Three.js loader, frame loop advances, lock and committed dodge work, both attacks per mob occur in ordinary dock play, Audit and reset respond (renderer and DOM mocked).');
 }finally{global.document=before;}

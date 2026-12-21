@@ -1,28 +1,37 @@
 # Iron Arena — The Proving Ring
 
-**Current version: 0.0.1 · Art Styles Lab**
+**Current version: 0.0.2 · Foundry Combat Lab**
 
-Original robot and procedural Roman arena. Training only: movement, orbit camera and committed dodge; five nonattacking practice machines; no combat, progression or copy of commercial character assets. The one-ring scope is intentional.
+Original robot action prototype in the established Roman-industrial Foundry. Combat Lab starts on an empty floor. Equip one of five original weapon families, practice a swing, or spawn one of five machines for a repeatable duel. The older noncombat drills are still available in Practice. No campaign, bosses, imported commercial models, or native iOS build.
 
 ## Play and verify
-- This branch is the GitHub build. Serve `dist/` over HTTPS to open it on iPhone Safari; landscape gives the arena more room, and portrait remains supported.
-- Touch: use the floating stick on the left to move, drag on the right to orbit, tap Roll to dodge and tap Lock to frame a nearby practice target and Next to switch. Use a direction to pick the roll; with no direction it goes where the robot faces.
-- Desktop: WASD/arrows, drag or Q/E to orbit, Space to roll, F to lock onto a target, V to switch view, and R to reset.
-- **Debug** holds art style, character geometry, weather, graphics quality, perspective, camera effects, model inspection, and the self-audit. Movement, Roll, Lock, Next, and Practice are still on the game screen.
-- In **Debug**, Graphics Quality **Auto** adapts render scale, **Steady** reduces resolution and disables decorative light shafts, and **Detail** lifts resolution on higher-DPI devices. Character geometry is a separate setting.
-- The game requires a WebGL 2 browser. Run `npm test` for deterministic simulation and build smoke checks. The browser entry is `dist/index.html`; serve `dist` from HTTP(S), not a file URL.
+- iPhone: open the browser build in Safari. Portrait and landscape are supported. No installation or TestFlight is required.
+- **Debug → Combat bench → Player weapon** equips Rivet Edge, Anvil Driver, Survey Pike, Twin Weavers, or Aegis Plate. Aegis is a shield bash, not a guard mechanic.
+- **Debug → Enemy machine → Spawn machine** starts one fresh duel. Pick **Clear floor** to remove it, or use **Practice** to return to Circuit, Dodge timing, or noncombat Free floor. Spawn stages at the dock if no safe space is visible ahead.
+- Touch: left thumb to move, drag the arena to look, tap Attack or Roll on the right. Lock frames the machine and keeps Praetor facing it. Next remains available only in multi-target Practice. **Debug → Perspective** switches between first and third person.
+- Desktop: WASD/arrows, drag or Q/E to orbit, J to attack, Space to roll, F to lock, V to switch view, and R to reset.
+- Debug also holds style, character geometry, weather, graphics quality, camera effects, model inspection, and self-audit. **Auto** adapts render scale; **Steady** trades resolution and decorative light shafts for lighter rendering; **Detail** lifts resolution on high-DPI devices.
+- Requires WebGL 2. Run `npm test` for deterministic checks and mock-DOM integration; serve `dist/` over HTTP(S) rather than opening `index.html` directly. Optional browser suite: `npm run test:browser` with Playwright and a supported browser installed (`PLAYWRIGHT_ROOT`, `BROWSER_BINARY`, and `BROWSER_ENGINE` can override defaults).
 
 ## Rendering
 Three.js 0.180.0 is vendored under its MIT license (see `dist/vendor/LICENSE-three.txt`). Original meshes and procedural textured sand/stone, separate metal/paint materials, filtered sun shadows, depth fog, dust and soft translucent light shafts. The browser uses forward shading rather than a deferred pipeline; the shafts approximate volume. No DLSS or native iOS binary. Dynamic resolution is the current mobile substitute for desktop upscaling; measure actual iPhone frame pacing before changing shadow or fog budgets.
 
 ## References
-[Foundry field manual: enemy and boss movesets, weapon families, and abilities](research/foundry-combat-design.md) records the 20-minute specialist study, simulation findings, and a first noncombat cue experiment. This entry is documentation only.
+[Foundry field manual: enemy and boss movesets, weapon families, and abilities](research/foundry-combat-design.md) records the 20-minute specialist study, simulation findings, and a first noncombat cue experiment. This research is historical; 0.0.2 now implements a scoped Combat Lab, not the full set of proposals.
 
 The supplied image informed three.js, separately articulated mech parts, third-person camera, physically based shader layering, distant sky and fog; no external asset generator, game mesh, rig, or third-party animation was imported. FromSoftware titles were movement references, not sources of production assets or data.
 
 ## Release history
 
 Add a dated entry here with each new release. Keep older entries and tag release snapshots in Git.
+
+### Foundry Combat Lab — 0.0.2
+
+- Five original rendered weapons and procedural attack/carry poses across both cameras: **Rivet Edge** (balanced sweep), **Anvil Driver** (committed overhead), **Survey Pike** (long lane), **Twin Weavers** (quick paired sweep), and **Aegis Plate** (close shield bash). First-person uses separate visible model positioning, not a camera clipped through the third-person head.
+- **Bell Rook, Kilnback, Loomstalker, Trunnion, and Lantern Ray** each have a mounted signature mechanism and two original actions. Windup, fixed impact footprint, and recovery remain readable in HUD text even when the floor is offscreen. The prototype uses game-space shapes, not exact mesh collisions.
+- One active machine in Combat Lab, fixed-step integrity/reserve, committed dodges, and one short late recovery input. Old noncombat Practice modes continue to use the moving roster.
+- The same Foundry received a material and lighting pass. Cool unlit approach marks leave the warmer color for combat warnings, without more arena geometry or draw batches.
+- [0.0.2 changelog](CHANGELOG.md) · [Weapon art](research/weapon-art-002.md) · [Motion and grips](research/combat-pose-002.md) · [Combat rules](research/combat-system-002.md) · [Arena cues](research/arena-combat-readability-002.md) · [QA](research/combat-qa-002.md) · [Integration decisions and measurements](research/combat-release-notes-002.md).
 
 ### Art Styles Lab — 0.0.1
 
