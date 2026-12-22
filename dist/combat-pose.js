@@ -1,3 +1,4 @@
+import {applyPlayerHitFreeArm} from './player-hit-art.js';
 import {usesForgePole,sampleForgePole,forgeGripStandoff} from './forge-pole-art.js';
 import {applyPerformanceGrip,applyPerformanceCounterarm,applyPerformanceHead} from './forge-performance-variants.js';
 import {applyForgeCastGrip,applyForgeCastFreeArm} from './forge-cast-art.js';
@@ -439,7 +440,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,carryPhase=null,carrySupport=0,carryLoad=0}={}){
+ function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null}={}){
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -496,14 +497,15 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    }
    return;
   }
-  const variationAllowed=authoredMotion&&!reduced&&!staged;
+  const variationAllowed=authoredMotion&&!reduced&&(!staged||preview);
   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
-  if(!staged&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad);
+  if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
   const animateCast=!poseFrame&&!staged&&authoredMotion&&!reduced&&castArt?.active;
   if(animateCast)applyForgeCastGrip(v,equipped,castArt);
   const [x,y,z,rx,ry,rz,twist]=v;
   if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion,variationAllowed);
   if(animateCast)applyForgeCastFreeArm(rig,equipped,castArt);
+  if(!poseFrame&&!animateCast&&variationAllowed&&hitArt?.active)applyPlayerHitFreeArm(rig,equipped,hitArt);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
   // Sample the body acting against the authoritative animation phase. Carry
   // the same chest correction into the prop and solve both wrists afterward.
@@ -556,7 +558,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(!twoHands&&equipped==='weavers'){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
    sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true,variationAllowed);
-   if(!staged&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad);
+   if((!staged||preview)&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
    if(animateCast)applyForgeCastGrip(vo,equipped,castArt,true);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
    indexContact(mounts[1],poseFrame,true);

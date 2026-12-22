@@ -197,13 +197,13 @@ console.log('PASS: cut-aware footsteps and continuous release at three frame cad
  // Live handoff: fixed-step rules at the actual tempo, rendering every 1/30s.
  // Exercise strafe restart while loaded, cancellation at peak lift, and moving
  // unconfirmed recovery. No scene meshes/collision roots are edited by gait.
- let maxLive=0,maxTurnover=0,liveSamples=0,handoffs=0,liveDetails=null,turnDetails=null,lastContact=null,liveBootGap=Infinity,liveOverlap=0;
+ let maxLive=0,maxTurnover=0,liveSamples=0,handoffs=0,liveDetails=null,turnDetails=null,lastContact=null,liveBootGap=Infinity,liveOverlap=0,overlapExamples=[],maxTurnoverByLock=[0,0,0],maxRun=0,groundSlide=0,slideDetails=null,doubleLift=0;
  const first={x:0,z:0,heading:0};
- for(const move of moveList)for(const tempo of [1,1.15,1.25])for(const cancel of [false,true]){
+ for(const move of moveList)for(const tempo of [1,1.15,1.25])for(const cancel of [false,true])for(const lockTurn of [0,1,2]){
   const s=createState(),g=makeGait(),service=makeForgeFootwork(),fighter=createCombatant('p');
   s.x=first.x;s.z=first.z;s.heading=first.heading;g.reset(s);
   startAttack(fighter,move,s.heading);
-  let accum=0,simTime=0,current=null,prev=null;
+  let accum=0,simTime=0,current=null,prev=null,run=0;
   const stance={x:0,z:0,crouch:0},renderDt=1/30;
   for(let i=0;i<60;i++){
    accum+=renderDt*tempo;
@@ -213,7 +213,8 @@ console.log('PASS: cut-aware footsteps and continuous release at three frame cad
     if(cancel&&attack&&simTime>=move.windup*.66){cancelAttack(fighter);current=null;}
     const freedom=fighter.attack?(current?.phase==='recovery'?.38:.12)*(1-armamentPhysics(move.id).mass*.21):1;
     const moveInput=simTime>=move.windup*.45?{x:.8*freedom,z:.6*freedom}: {x:0,z:0};
-    const x=s.x,z=s.z;step(s,{...moveInput,faceYaw:0},dt,17);g.step(s,dt,s.x-x,s.z-z);
+    const bearing=lockTurn===1?Math.sin(simTime*2)*.9:lockTurn===2&&simTime>=move.windup*.75?Math.PI:0;
+    const x=s.x,z=s.z;step(s,{...moveInput,faceYaw:bearing},dt,17);g.step(s,dt,s.x-x,s.z-z);
     current=advanceCombat(fighter,dt);
    }
    const heading=current?.yaw??s.heading;
@@ -225,23 +226,26 @@ console.log('PASS: cut-aware footsteps and continuous release at three frame cad
    if(braced){hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;}
    const feet=service.sample(braced?current:null,g.data,heading,renderDt);
    solve(feet,heading,stance.crouch+crouch);
-   const sep=separation();liveBootGap=Math.min(liveBootGap,sep);if(sep<0)liveOverlap++;
+   const sep=separation();liveBootGap=Math.min(liveBootGap,sep);if(sep<0){liveOverlap++;if(overlapExamples.length<6)overlapExamples.push({action:move.action,tempo,cancel,lockTurn,i,simTime,sep,contact:feet.contact,profile:feet.profile,current:current?.phase,feet:copy(feet),root:[s.x,s.z,s.heading],gait:copy(g.data)});}
    if(feet.contact==='gait turnover'){
-    handoffs++;
-    if(prev&&gap(prev,copy(feet))>maxTurnover){maxTurnover=gap(prev,copy(feet));turnDetails={move:move.action,tempo,cancel,i,simTime,side:feet.active?.side,previous:lastContact,prev,feet:copy(feet),gait:copy(g.data)};}
-   }
+    handoffs++;run++;maxRun=Math.max(maxRun,run);if(feet.feet.every(f=>f.y>.005))doubleLift++;
+    if(prev){const d=gap(prev,copy(feet));maxTurnoverByLock[lockTurn]=Math.max(maxTurnoverByLock[lockTurn],d);for(let k=0;k<2;k++){const old=prev[k],f=feet.feet[k];if(old.y<.005&&f.y<.005){const slide=Math.hypot(old.x-f.x,old.z-f.z);if(slide>groundSlide){groundSlide=slide;slideDetails={action:move.action,tempo,cancel,lockTurn,i,k,simTime,prev,feet:copy(feet),gait:copy(g.data)};}}}}
+    if(prev&&gap(prev,copy(feet))>maxTurnover){maxTurnover=gap(prev,copy(feet));turnDetails={move:move.action,tempo,cancel,lockTurn,i,simTime,side:feet.active?.side,previous:lastContact,prev,feet:copy(feet),gait:copy(g.data)};}
+   }else run=0;
    for(const l of hero.rig.legs){
     const f=feet.feet.find(x=>x.side===l.s);l.ankle.getWorldPosition(tip);
     const e=tip.distanceTo(target.set(f.x,.163+f.y,f.z));
-    if(e>maxLive){maxLive=e;liveDetails={action:move.action,tempo,cancel,i,simTime,phase:current?.phase,contact:feet.contact,side:l.s,root:[s.x,s.z],target:[f.x,f.y,f.z],gaitActive:g.data.active?.side,gaitU:g.data.active?.swing,pelvis:hero.rig.hips.position.toArray(),stance:{...stance}};}liveSamples++;
+    if(e>maxLive){maxLive=e;liveDetails={action:move.action,tempo,cancel,lockTurn,i,simTime,phase:current?.phase,contact:feet.contact,side:l.s,root:[s.x,s.z],target:[f.x,f.y,f.z],gaitActive:g.data.active?.side,gaitU:g.data.active?.swing,pelvis:hero.rig.hips.position.toArray(),stance:{...stance}};}liveSamples++;
    }
    prev=copy(feet);lastContact=feet.contact??null;
   }
  }
- console.log('Live 30Hz/three tempo movement handoffs: '+JSON.stringify({maxLive,maxTurnover,liveSamples,handoffs,liveBootGap,liveOverlap}));
+ console.log('Live 30Hz/three tempo movement handoffs: '+JSON.stringify({maxLive,maxTurnover,liveSamples,handoffs,liveBootGap,liveOverlap,maxTurnoverByLock,maxRun,groundSlide,doubleLift}));
  assert(handoffs>0,'test exercised genuine footwork handoff');
- assert.equal(liveOverlap,0,'moving handoff boot bounding volumes overlap');
+ assert.equal(liveOverlap,0,'moving handoff boot bounding volumes overlap: '+JSON.stringify(overlapExamples));
+ assert(groundSlide<.025,'near-ground correction slides: '+JSON.stringify({groundSlide,slideDetails}));
+ assert(maxRun<=30,'hard-turn turnover never reconciled');
  assert(maxLive<.03,'unreachable foot during realized movement: '+JSON.stringify({maxLive,liveDetails}));
  // At 30Hz the same airborne swing covers roughly twice the 60Hz interval.
- assert(maxTurnover<.24,'visible handoff jump: '+JSON.stringify({maxTurnover,turnDetails}));
+ assert(maxTurnoverByLock[0]<.24&&maxTurnover<.30,'visible handoff jump: '+JSON.stringify({maxTurnover,turnDetails}));
 }

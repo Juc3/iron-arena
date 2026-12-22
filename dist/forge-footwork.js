@@ -1,6 +1,7 @@
 // Visual targets for two-link, world-space foot IK. Moving gait and the
 // authoritative attack origin are never changed by this authored footwork.
 import {visualRecoveryProgress} from './forge-actions.js';
+import {separatingDistance} from './foot-gait.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{const t=clamp(x);return t*t*(3-2*t);};
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -26,41 +27,114 @@ export const FORGE_FOOTWORK=Object.freeze({
  'aegis-swipe':   profile(-1,.166,.155,.109,.065,.88,.17,.87,-.26),
  'aegis-drop':    profile( 1,-.115,.132,.158,.175,.95,.30,.96, .21)
 });
-function copyFoot(to,from){to.side=from.side;to.x=from.x;to.y=from.y;to.z=from.z;to.yaw=from.yaw;to.plant=from.plant;to.pitch=Number.isFinite(from.pitch)?from.pitch:0;}
+function copyFoot(to,from){to.side=from.side;to.x=from.x;to.y=from.y;to.z=from.z;to.yaw=from.yaw;to.plant=from.plant;to.pitch=Number.isFinite(from.pitch)?from.pitch:0;to.turnLift=Number.isFinite(from.turnLift)?from.turnLift:0;}
 function targetFoot(gait,index,side){return gait.feet[index].side===side?gait.feet[index]:gait.feet[1-index];}
 function displacement(a,b){return Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)+Math.abs(wrap(a.yaw-b.yaw))*.12;}
 export function makeForgeFootwork(){
  const feet=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const release=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
+ const previous=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const seed=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const out={feet,valid:false,move:0,stride:0,active:null,contact:null,profile:null,lead:0};
  const end={x:0,z:0,yaw:0},returnTo={x:0,z:0,yaw:0};
- let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1,source=null,generation=null,handoffDuration=.145;
+ let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1,source=null,generation=null,handoffDuration=.145,leadIndex=0,arcStart=0,arcEnd=0;
  function reset(){move=actor=action=plan=null;time=-1;using=returning=false;handoff=-1;source=generation=null;out.active=out.contact=out.profile=null;}
  function beginHandoff(gait,dt){
   let gap=0;
+  const distances=[0,0];
   for(let i=0;i<2;i++){
-   copyFoot(release[i],feet[i]);gap=Math.max(gap,displacement(release[i],targetFoot(gait,i,feet[i].side)));
+   copyFoot(release[i],feet[i]);distances[i]=displacement(release[i],targetFoot(gait,i,feet[i].side));gap=Math.max(gap,distances[i]);
   }
   using=false;
   if(gap<.00001){handoff=-1;return gait;}
   // A longer visual displacement needs more settle time, without delaying
   // any attack, input or the simulator's authoritative movement.
   handoffDuration=clamp(gap*.63,.145,.235);
+  leadIndex=distances[0]>=distances[1]?0:1;
+  const start=release[leadIndex],other=release[1-leadIndex];
+  arcStart=Math.atan2(start.z-other.z,start.x-other.x);arcEnd=arcStart;
   handoff=0;return blendIntoGait(gait,dt);
  }
  function blendIntoGait(gait,dt){
-  handoff+=clamp(Number.isFinite(dt)?dt:1/60,0,.067);
+  const tick=clamp(Number.isFinite(dt)?dt:1/60,0,.067);
+  for(let i=0;i<2;i++)copyFoot(previous[i],feet[i]);
+  handoff+=tick;
   const u=clamp(handoff/handoffDuration),w=smooth(u);
-  if(u>=1){handoff=-1;return gait;}
+  const reach=tick*7.5,yawStep=tick*12;
+  if(u>=1){
+   // Finish as soon as one normal visual timestep can reach both gait
+   // footprints. Requiring sub-centimetre convergence while gait itself
+   // advances would trap a fast run in an old presentation handoff.
+   const complex=release.some(f=>Math.abs(wrap((gait.lastHeading??f.yaw)-f.yaw))>.6);
+   const canJoin=previous.every((f,k)=>{
+    const g=targetFoot(gait,k,f.side),airborne=f.y>.008||g.y>.008;
+    const joinReach=complex?tick*8.45:Math.min(reach,tick*7.0);
+    return Math.hypot(f.x-g.x,f.y-g.y,f.z-g.z)<=joinReach &&
+      Math.abs(wrap(f.yaw-g.yaw))<=(complex&&airborne?tick*16:yawStep);
+   });
+   if(canJoin){handoff=-1;return gait;}
+  }
   out.active=null;
   for(let i=0;i<2;i++){
    const f=feet[i],start=release[i],end=targetFoot(gait,i,f.side);
    f.x=start.x+(end.x-start.x)*w;f.z=start.z+(end.z-start.z)*w;f.y=start.y+(end.y-start.y)*w;
    f.y+=Math.min(.047,Math.hypot(end.x-start.x,end.z-start.z)*.26)*arc(u);
-   f.yaw=start.yaw+wrap(end.yaw-start.yaw)*w;f.plant=end.plant;
+   f.yaw=previous[i].yaw+clamp(wrap(start.yaw+wrap(end.yaw-start.yaw)*w-previous[i].yaw),-yawStep,yawStep);f.plant=end.plant;
    f.pitch=clamp(start.pitch+((end.pitch??0)-start.pitch)*w,-f.y/.34,f.y/.34);
    if(f.y>1e-5&&(!out.active||f.y>out.active.y))out.active=f;
+  }
+  // The lock target can cross the player during a turnover, and the
+  // two destinations must not be lerped through each other. Use an
+  // unwrapped relative arc around the more stable support, preserving
+  // the original support unless it already belongs to the gait handoff.
+  const i=leadIndex,lead=feet[i],support=feet[1-i],endLead=targetFoot(gait,i,lead.side),endSupport=targetFoot(gait,1-i,support.side);
+  const oldLead=previous[i],oldSupport=previous[1-i];
+  const dx=lead.x-support.x,dz=lead.z-support.z,r=Math.hypot(dx,dz);
+  const sx=support.x-oldSupport.x,sz=support.z-oldSupport.z,sd=Math.hypot(sx,sz);
+  if(sd>reach&&sd>0){support.x=oldSupport.x+sx*reach/sd;support.z=oldSupport.z+sz*reach/sd;}
+  const oldR=Math.hypot(oldLead.x-support.x,oldLead.z-support.z);
+  const oldTheta=Math.atan2(oldLead.z-support.z,oldLead.x-support.x);
+  const targetAngle=Math.atan2(endLead.z-endSupport.z,endLead.x-endSupport.x);
+  if(u>=1)arcEnd=targetAngle;else arcEnd+=wrap(targetAngle-arcEnd);
+  const wantedTheta=u>=1?targetAngle:arcStart+(arcEnd-arcStart)*w;
+  const maxTheta=reach*.8/Math.max(.12,oldR,r);
+  const theta=oldTheta+clamp(wrap(wantedTheta-oldTheta),-maxTheta,maxTheta);
+  const radius=oldR+clamp(r-oldR,-reach*.60,reach*.60);
+  // The normal SAT axes avoid unnecessary offset when the two actual
+  // rectangular projected boots already separate.
+  if(u>0){
+   const radX=Math.cos(theta)*radius,radZ=Math.sin(theta)*radius;
+   const leadPitch=out.active===lead?lead.pitch:0,supportPitch=out.active===support?support.pitch:0;
+   let separated=false;
+   for(let k=0;k<4;k++){
+    let axis=(k<2?support.yaw:lead.yaw)+(k%2)*Math.PI/2;
+    let projected=radX*Math.cos(axis)+radZ*Math.sin(axis);
+    if(projected<0){axis+=Math.PI;projected=-projected;}
+    if(projected>=separatingDistance(support.yaw,lead.yaw,axis,leadPitch,supportPitch)){separated=true;break;}
+   }
+   const safe=separated?radius:Math.max(radius,separatingDistance(support.yaw,lead.yaw,theta,leadPitch,supportPitch));
+   lead.x=support.x+Math.cos(theta)*safe;lead.z=support.z+Math.sin(theta)*safe;
+  }
+  // Very sharp target changes may require a brief two-boot shuffle to
+  // reconcile the new facing footprints. Keep a translating correction
+  // off the ground, rather than dragging a boot which looks planted.
+  for(let k=0;k<2;k++){
+   const f=feet[k],old=previous[k],travel=Math.hypot(f.x-old.x,f.z-old.z);
+   const conflict=Math.abs(wrap((gait.lastHeading??release[k].yaw)-release[k].yaw))>.6;
+   const lift=(conflict||(u>=1&&travel>.06))&&travel>.018?Math.max(.008,Math.min(.055,(travel-.015)*.32)):0;
+   f.turnLift=(old.turnLift??0)+clamp(lift-(old.turnLift??0),-tick*3,tick*3);
+   if(f.turnLift>f.y){f.y=f.turnLift;f.pitch=0;}
+  }
+  // If the correction raised a previously grounded boot, select whichever
+  // remains the strongest actual swing for ankle pitch ownership.
+  out.active=null;
+  for(const f of feet)if(f.y>1e-5&&(!out.active||f.y>out.active.y))out.active=f;
+  // Once the eased phase is over, continue chasing only until the latest
+  // gait anchors are reachable without a discontinuous cut. The movement
+  // integrator is not delayed; only the visual handoff can settle briefly.
+  if(u>=1){
+   const near=feet.every((f,k)=>displacement(f,targetFoot(gait,k,f.side))<.008);
+   if(near){handoff=-1;return gait;}
   }
   out.valid=true;out.profile=null;out.contact='gait turnover';out.move=gait.move;out.stride=gait.stride;
   return out;

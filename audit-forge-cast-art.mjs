@@ -188,7 +188,7 @@ function capture(id,spell,progress,pace,sequence,heading=0){
  const stanceY=solve(gait.data,state.heading,gaitCrouch+c[6])??0;
  hero.rig.torso.rotation.x+=c[0];hero.rig.torso.rotation.y+=c[1];hero.rig.torso.rotation.z+=c[2];
  hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];
- pose.draw({time:.61,move:gait.data.move,leanX:c[0],leanZ:c[2],stanceY,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,castArt:cast});
+ pose.draw({time:.61,move:gait.data.move,leanX:c[0],leanZ:c[2],stanceY,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,carryLateral:gait.data.lateral,carryForward:gait.data.forward,carryPace:gait.data.carryPace,carryThreat:gait.data.carryThreat,castArt:cast});
  links.update();scene.updateMatrixWorld(true);
  for(const l of hero.rig.legs){
   const plant=gait.data.feet.find(f=>f.side===l.s),ankle=l.ankle.getWorldPosition(vec());

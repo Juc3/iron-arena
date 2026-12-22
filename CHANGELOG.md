@@ -1,5 +1,14 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, third integrated milestone (0.0.2 lab branch)
+
+- Stable whole-body motion through hard gait reversals and strike handoffs; optional lowered unlocked carry versus locked ready posture. Separate visual-only carry smoothing, exact hand/foot/weapon constraints and original combat timing.
+- Independently tuned Cleave lead-in and Aegis Drop C preparation; two Survey recovery paths smoother. Retained supplemental mesh-surface diagnostics and documented older residual shallow intersections.
+- Directional visual response to damage with bounded full-body brace; no gameplay stagger or input interruption. Attack, dodge, cast and Reduce Motion suppress this additive feedback.
+- Armory replay of selected move, A/B/C presentation variants or cycle, and .5×/1×/1.25× playback. Touch targets validated at 320×568, 390×844 and 844×390 in Chromium.
+- Editable original 60Hz Blender inspection scenes generated from real Three.js runtime poses, outside shipped assets; local/world transform checks and phase markers. Research notes, alternatives and limitations retained.
+- [Implementation metrics and audit ledger](research/animation-megaswarm-implementation.md).
+
 ## 2026-12-22 — Animation mega-swarm, second integrated milestone (0.0.2 lab branch)
 
 - More articulated windup/recovery pelvis, chest and head performance, preserving grounded feet and exact held-prop compensation. Three deterministic non-contact visual variations per accepted original action, including links/charges; zero variant offsets throughout active strikes.

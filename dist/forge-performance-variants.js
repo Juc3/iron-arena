@@ -36,7 +36,8 @@ const gain=(frame,variant)=>{
 export function applyPerformanceGrip(out,frame,first=false,offhand=false){
  const n=variantFrame(frame);if(!n)return false;
  if(first)return false; // Archived first-person uses its separate camera-staged tracks.
- const [x,y,z,rot]=VARIANTS[frame.move.id],g=gain(frame,n),s=n===1?1:-1;
+ const [baseX,y,z,rot]=VARIANTS[frame.move.id],g=gain(frame,n),s=n===1?1:-1;
+ const x=frame.move.action==='aegis-drop'&&frame.phase==='windup'&&n===2?-.060:baseX;
  const recover=frame.phase==='recovery'?-1:1;
  const pair=frame.move.id==='weavers'&&offhand?.72:1;
  out[0]+=x*g*s*(frame.move.id==='aegis'?-1:1);

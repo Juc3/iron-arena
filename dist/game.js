@@ -1,3 +1,4 @@
+import {makePlayerHitArt} from './player-hit-art.js';
 import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {SPELLS,spellId,makeSpellState,spellMode,requestSpell,stepSpell,redeemFlux,guardedHit} from './combat-spells.js';
@@ -185,8 +186,10 @@ soundButton.addEventListener('click',async()=>{
 });
 const combatant=createCombatant('praetor');
 const heroDrive=createForgeBody(),heroWeight=createChassisWeight(),gripWeight=createForgeSpring();
-const armoryMotion={frame:null,clock:0,variant:0,next:0,wide:false,spring:createForgeSpring()};
-const playSwing=by('playSwing');
+const playerHitArt=makePlayerHitArt();
+const armoryMotion={frame:null,clock:0,variant:0,next:0,lastSlot:-1,wide:false,spring:createForgeSpring()};
+const armorySelector=makePerformanceSelector();
+const playSwing=by('playSwing'),replaySwing=by('replaySwing'),previewOptions=by('armoryPreviewOptions'),previewVariation=by('previewVariation'),previewRate=by('previewRate');
 const motionCompareOptions=new URLSearchParams(globalThis.location?.search??'').get('motionLab')==='1';
 let COMPARE_MOVE,COMPARE_ANCHOR,COMPARE_STEP,compareFrame,candidateClipTime,comparisonView,compareTargetPoint,replayComparisonSamples,loadCompareAsset;
 const compareUI={ root:by('motionCompareControls'), frame:by('motionCompareFrame'), time:by('motionCompareTime'),
@@ -665,7 +668,7 @@ attackButtons.forEach((button,slot)=>{
  });
 });
 addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);
-document.addEventListener('visibilitychange',()=>{clearInput();prev=performance.now();if(document.hidden)traceDodge(firstDodge,'hidden',prev);accum=0;});
+document.addEventListener('visibilitychange',()=>{clearInput();playerHitArt.reset();prev=performance.now();if(document.hidden)traceDodge(firstDodge,'hidden',prev);accum=0;});
 const key=(a,b)=>keys.has(a)||keys.has(b);
 const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote');
 let protocolId=spellId(preferences.protocolId),protocol=makeSpellState();
@@ -690,7 +693,7 @@ function clearCombat(){
  protocol=makeSpellState();castPerformance.reset();
  contactFX.clear();mobPose.setTarget(null);opponents.presentCombat(null,0,0,0,0,null,0,0);
  lab.drill=null;lab.mob=null;lab.heroFrame=null;lab.mobFrame=null;lab.event='';lab.notice=0;lab.mark='';lab.checks=lab.deferrals=lab.hits=lab.dodges=0;
- fieldFootwork.reset();resetCombatant(combatant);resetForgeBody(heroDrive);resetChassisWeight(heroWeight);gripWeight.value=gripWeight.velocity=0;
+ fieldFootwork.reset();resetCombatant(combatant);resetForgeBody(heroDrive);resetChassisWeight(heroWeight);playerHitArt.reset();gripWeight.value=gripWeight.velocity=0;
  lab.variant=0;performanceSelector.reset();
 }
 function announceCombat(text){
@@ -892,7 +895,13 @@ function stepDuel(oldX,oldZ,wasRolling){
   if(result.damage>0){protocol.pending=null;if(forgeCharge.hold)clearAttackInput();}
   if(result.dodged)lab.dodges++;const yaw=lab.mobFrame.yaw;
   contactFX.emit(state.x+Math.sin(yaw)*.36,.92,state.z+Math.cos(yaw)*.36,yaw,result.dodged?'dodged':(lab.mobFrame?.move?.id??'impact'),'player');
-  if(!result.dodged){weaponSound.hit('impact');impulseChassisWeight(heroWeight,'praetor',Math.min(1,.30+m.body.profile.mass*.22));}
+  if(!result.dodged){
+   weaponSound.hit('impact');impulseChassisWeight(heroWeight,'praetor',Math.min(1,.30+m.body.profile.mass*.22));
+   if(result.damage>0&&!result.defeated){
+    const heading=lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading);
+    playerHitArt.hit({yaw,heading,damage:result.damage,mass:m.body.profile.mass,guarded:protectedHit});
+   }
+  }
   announceCombat(result.dodged?'Dodged · Reposition before the next windup':lab.mobFrame.move.name+' · −'+result.damage+' integrity'+(protectedHit?' · Shell absorbed part':''));
   if(result.defeated){returnToSpawnAfterDefeat();return true;}
  }
@@ -952,7 +961,7 @@ function advance(){
   const heldTorque=torqueForSwing(lab.heroFrame);
   stepDampedSpring(gripWeight,(lean*.30+heldTorque)*load.inertia,dtFixed,load.springHz,load.maxDeflection);
  }
- gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null);
+ gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null,!!locked);
  rollQueued=false;const started=state.rolls>previous;if(started){rolled=true;traceDodge(firstDodge,'commit',performance.now());}
  if(wasRolling&&state.rollTime===null)traceDodge(firstDodge,'finish',performance.now());if(state.move>.32)moved=true;
  if(!inLab)stepPractice(practice,{x:state.x,z:state.z,lock:locked?.id??null,started,finished:wasRolling&&state.rollTime===null});
@@ -1007,14 +1016,15 @@ function torqueForSwing(frame){
   frame?.phase==='active'?.092*Math.sin(Math.PI*u):frame?.phase==='recovery'?.028*Math.sin(Math.PI*u):0;
 }
 function resetArmoryMotion(){
- armoryMotion.frame=null;armoryMotion.clock=0;armoryMotion.variant=0;armoryMotion.next=0;armoryMotion.wide=false;
+ armoryMotion.frame=null;armoryMotion.clock=0;armoryMotion.variant=0;armoryMotion.next=0;armoryMotion.lastSlot=-1;armoryMotion.wide=false;armorySelector.reset();
  armoryMotion.spring.value=armoryMotion.spring.velocity=0;armoryFootwork.reset();
- playSwing.disabled=false;playSwing.textContent='Play move';
+ playSwing.disabled=false;playSwing.textContent='Play move';replaySwing.disabled=true;
 }
 function advanceArmoryMotion(dt){
  const f=armoryMotion.frame,id=armoryIds[armoryIndex],p=armamentPhysics(id);
  if(!f){stepDampedSpring(armoryMotion.spring,0,dt,p.springHz,p.maxDeflection);return;}
- armoryMotion.clock+=dt;
+ const rate=[.5,1,1.25].includes(Number(previewRate.value))?Number(previewRate.value):1;
+ const playDt=dt*rate;armoryMotion.clock+=playDt;
  // Isolated preview only: never enters combat state, debug inputs or damage.
  const t=Math.min(f.move.duration,armoryMotion.clock);
  const {windup,active,recovery}=f.move;
@@ -1022,23 +1032,27 @@ function advanceArmoryMotion(dt){
  if(t<windup){f.phase='windup';f.phaseProgress=t/windup;}
  else if(t<windup+active){f.phase='active';f.phaseProgress=(t-windup)/active;}
  else{f.phase='recovery';f.phaseProgress=(t-windup-active)/recovery;}
- stepDampedSpring(armoryMotion.spring,torqueForSwing(f)*p.inertia,dt,p.springHz,p.maxDeflection);
+ stepDampedSpring(armoryMotion.spring,torqueForSwing(f)*p.inertia,playDt,p.springHz,p.maxDeflection);
  if(t>=f.move.duration){
-  armoryMotion.frame=null;playSwing.disabled=false;playSwing.textContent='Next move';
+  armoryMotion.frame=null;playSwing.disabled=false;playSwing.textContent='Next move';replaySwing.disabled=false;
  }
 }
-playSwing.addEventListener('click',()=>{
- if(armoryIndex<0||armoryMotion.frame)return;
- const id=armoryIds[armoryIndex],variant=armoryMotion.next++%FORGE_MOVES[id].length;
- armoryMotion.variant=variant;armoryMotion.clock=0;
+function playArmoryMove(replay=false){
+ if(armoryIndex<0||armoryMotion.frame||replay&&armoryMotion.lastSlot<0)return;
+ const id=armoryIds[armoryIndex],slot=replay?armoryMotion.lastSlot:armoryMotion.next++%FORGE_MOVES[id].length;
+ const spec=forgeMoveFor(id,slot),chosen=previewVariation.value;
+ const variation=chosen==='0'||chosen==='1'||chosen==='2'?Number(chosen):armorySelector.take(spec.action);
+ armoryMotion.variant=slot;armoryMotion.lastSlot=slot;armoryMotion.clock=0;
  if(!armoryMotion.wide){armoryMotion.wide=true;viewSnap=true;}
  armoryGait.reset({x:state.x,z:state.z,heading:lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading)});
- armoryMotion.frame={move:forgeMoveFor(id,variant),phase:'windup',phaseProgress:0,t:0};
- const label=armoryMotion.frame.move.name;
- playSwing.disabled=true;playSwing.textContent='Playing';
- by('modelHint').textContent=label+' · '+(variant+1)+' / '+FORGE_MOVES[id].length;
- practiceLive.textContent=label+' preview.';
-});
+ armoryMotion.frame={move:spec,phase:'windup',phaseProgress:0,t:0,presentationVariant:variation};
+ const label=spec.name,variationLabel='ABC'[variation];
+ playSwing.disabled=true;replaySwing.disabled=true;playSwing.textContent='Playing';
+ by('modelHint').textContent=label+' · variation '+variationLabel+' · '+(slot+1)+' / '+FORGE_MOVES[id].length;
+ practiceLive.textContent=label+' variation '+variationLabel+' preview.';
+}
+playSwing.addEventListener('click',()=>playArmoryMove());
+replaySwing.addEventListener('click',()=>playArmoryMove(true));
 function chooseArmory(index){
  resetArmoryMotion();
  armoryIndex=(index+armoryIds.length)%armoryIds.length;
@@ -1049,7 +1063,7 @@ function chooseArmory(index){
 }
 function toggleModels(){
  if(modelIndex>=0){
-  const wasComparison=motionCompare.open;closeComparison();const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;resetArmoryMotion();
+  const wasComparison=motionCompare.open;closeComparison();const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;previewOptions.hidden=true;resetArmoryMotion();
   if(wasArmory)weaponPose.equip(lab.weapon);
   by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;
   if(wasArmory&&!by('report').open){by('report').showModal();(wasComparison?compareUI.entry:by('inspectWeapon')).focus?.();}
@@ -1059,7 +1073,7 @@ function toggleModels(){
  clearInput();presentedIso=null;bob=0;
 }
 function inspectionLabels(isArmory){
- playSwing.hidden=!isArmory;
+ playSwing.hidden=!isArmory;previewOptions.hidden=!isArmory;
  by('modelHint').textContent=isArmory?'Drag to orbit · arrows preview other weapons':'Drag to inspect the armor';
  by('modelExit').textContent=isArmory?'EXIT ARMORY':'EXIT MODEL';
  by('modelExit').setAttribute('aria-label',isArmory?'Exit weapon inspector':'Exit model viewer');
@@ -1155,7 +1169,8 @@ function render(now){
  else body.quaternion.identity();
  const inArmory=armoryIndex>=0,motionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
  const castArt=castPerformance.sample(protocol.pending,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
- const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&gait.data.move<.045&&!gait.data.active});
+ const hitArt=playerHitArt.sample(dt,{enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!document.hidden&&!graphicsPaused,reduced:reduce.matches,paused:isPaused(),suppressed:!!r||!!motionFrame||castArt.active});
+ const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&!hitArt.active&&gait.data.move<.045&&!gait.data.active});
  let leanX=0,leanZ=0,stanceY=0,stanceTurn=0;stance.x=stance.z=stance.crouch=stance.turn=0;
  if(actor.visible){
   const staged=modelIndex>=0,move=staged||r?0:(solveFeet?gait.data.move:state.move);
@@ -1174,8 +1189,8 @@ function render(now){
    }
    const grounded=staged?armoryGait.data:gait.data;
    const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
-   const castCrouch=castArt.active?castArt.channels[6]:0;
-   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch)??0;
+   const castCrouch=castArt.active?castArt.channels[6]:0,hitCrouch=hitArt.active?hitArt.channels[5]:0;
+   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch+hitCrouch)??0;
    if(brace){
     const p=motionFrame.phaseProgress,u=p*p*(3-2*p);
     const envelope=motionFrame.phase==='windup'?u:motionFrame.phase==='active'?1:1-u;
@@ -1192,13 +1207,17 @@ function render(now){
      leanX+=c[0];leanZ+=c[2];hero.rig.torso.rotation.y+=c[1];
      hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];
     }
+    if(hitArt.active){
+     const c=hitArt.channels;leanX+=c[0];leanZ+=c[1];
+     hero.rig.head.rotation.x+=c[2];hero.rig.head.rotation.y+=c[3];hero.rig.head.rotation.z+=c[4];
+    }
     hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
    }
   }
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
   rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing?0:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,carryLateral:gait.data.lateral,carryForward:gait.data.forward,carryPace:gait.data.carryPace,carryThreat:gait.data.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
  contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;

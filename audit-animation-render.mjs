@@ -47,15 +47,23 @@ async function get(prefix){
   if(t<move.windup+move.active)return {move,t,phase:'active',phaseProgress:(t-move.windup)/move.active,yaw:0};
   return {move,t,phase:'recovery',phaseProgress:(t-move.windup-move.active)/move.recovery,yaw:0};
  }
- function select(action,t,angle){
+ let seqAction=null,seqTime=-Infinity,seqGait=null,seqFoot=null,seqSt=null;
+ function select(action,t,angle,sequential=false){
   const move=items.find(m=>m.action===action);
   if(!move)throw Error('unknown '+action);
-  pose.equip(move.id);
-  const gait=makeGait(),foot=makeForgeFootwork();gait.reset({x:0,z:0,heading:0});
-  const st={x:0,z:0,crouch:0};
-  const n=Math.max(1,Math.ceil(Math.max(0,t)*60));
-  for(let i=0;i<=n;i++){
-   const time=t<0?t:i===n?t:Math.max(0,i/60),f=frameAt(move,time);
+  let gait,foot,st,times=[];
+  if(sequential){
+   if(seqAction!==action||t<seqTime-1e-8){
+    pose.equip(move.id);seqAction=action;seqTime=-Infinity;seqGait=makeGait();seqFoot=makeForgeFootwork();seqSt={x:0,z:0,crouch:0};seqGait.reset({x:0,z:0,heading:0});
+   }
+   gait=seqGait;foot=seqFoot;st=seqSt;
+   if(t>seqTime+1e-8){const first=Number.isFinite(seqTime)?Math.round(seqTime*60)+1:Math.round(t*60);for(let i=first;i<=Math.round(t*60);i++)times.push(i/60);seqTime=t;}
+  }else{
+   pose.equip(move.id);gait=makeGait();foot=makeForgeFootwork();gait.reset({x:0,z:0,heading:0});st={x:0,z:0,crouch:0};
+   const n=Math.max(1,Math.ceil(Math.max(0,t)*60));for(let i=0;i<=n;i++)times.push(t<0?t:i===n?t:Math.max(0,i/60));
+  }
+  for(const time of times){
+   const f=frameAt(move,time);
    hero.rig.hips.position.x=hero.rig.hips.position.z=0;
    hero.pose({time:.4+time,grounded:true,move:0,strideBalance:!f});
    const authored=hero.rig.hips.position.y;
@@ -98,12 +106,12 @@ window.makePlaybackFrame=async (action,t)=>{
  for(const [row,angle] of [Math.PI/5,-Math.PI*.65].entries())for(const [col,api] of [before,after].entries()){
   const x=col*width,y=24+row*(height+header);
   ctx.fillStyle='#c7d8dd';ctx.fillText(labels[col]+' • '+(row?'reverse':'front'),x+6,y+19);
-  ctx.drawImage(api.select(action,t,angle),x,y+header,width,height);
+  ctx.drawImage(api.select(action,t,angle,true),x,y+header,width,height);
  }
  return panel.toDataURL('image/png').split(',')[1];
 };
 `;
-if(process.env.IRON_PLAYBACK==='1')script=script.replace('const width=220,height=220','const width=320,height=320');
+if(process.env.IRON_PLAYBACK==='1'){const size=Math.round(Math.max(160,Math.min(400,Number(process.env.IRON_PLAYBACK_SIZE)||220)));script=script.replace('const width=220,height=220','const width='+size+',height='+size);}
 const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');

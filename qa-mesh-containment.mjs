@@ -77,3 +77,28 @@ export function checkSpatial(assembly,first,id,{pace,step,variant,weight,reactio
    }
   }
 }
+
+// Test-only unoccupied articulated forearm vs torso volume; shoulder pivot
+// attachments are deliberately omitted because they are physical joints.
+export function checkUnoccupiedArm(rig,id,label=''){
+ if(id!=='rivet'&&id!=='aegis')return 0;
+ const arm=rig.legs.find(a=>a.s===(id==='rivet'?-1:1));
+ const chest=rig.torso.children.filter(n=>n.isMesh&&n.visible).map(n=>{
+  if(!collisionBounds.has(n.geometry)){
+   if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+   collisionBounds.set(n.geometry,n.geometry.boundingBox.clone().expandByScalar(-.007));
+  }
+  return {n,box:collisionBounds.get(n.geometry),inv:n.matrixWorld.clone().invert()};
+ });
+ for(const mesh of arm.elbow.children.filter(n=>n.isMesh&&n.visible)){
+  const a=mesh.geometry.getAttribute('position');
+  for(let i=0;i<a.count;i++){
+   localPoint.fromBufferAttribute(a,i).applyMatrix4(mesh.matrixWorld);
+   for(const b of chest){
+    bodyPoint.copy(localPoint).applyMatrix4(b.inv);
+    if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(label+' unoccupied arm enters chest: '+mesh.name+' / '+b.n.name);
+   }
+  }
+ }
+ return 1;
+}

@@ -1,3 +1,4 @@
+import {makePlayerHitArt} from './dist/player-hit-art.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as Three from './dist/vendor/three.module.min.js';
@@ -69,13 +70,13 @@ import * as ForgeCharge from './dist/forge-charge.js';
 import {spellVisuals} from './dist/spell-fx.js';
 import {makeForgeCastArt} from './dist/forge-cast-art.js';
 import {makePerformanceSelector} from './dist/forge-performance-variants.js';
-const globals={makePerformanceSelector,makeForgeCastArt,spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -242,6 +243,13 @@ try{
   frame(78);assert.equal(state().armoryMotion.frame,null);
  }
  assert.equal(state().combatant.hp,labBefore);assert.equal(new Set(previewMoves).size,3);
+ assert.equal(els.get('armoryPreviewOptions').hidden,false);
+ const armoryHp=state().combatant.hp,armoryRoot=[state().state.x,state().state.z];
+ els.get('previewVariation').value='2';els.get('previewRate').value='0.5';
+ els.get('replaySwing').events.click();frame(6);assert.equal(state().armoryMotion.frame.move.action,'rivet-return');assert.equal(state().armoryMotion.frame.presentationVariant,2);
+ assert(state().armoryMotion.clock>0&&state().armoryMotion.clock<.1);frame(200);assert.equal(state().armoryMotion.frame,null);
+ assert.equal(state().combatant.hp,armoryHp);assert.deepEqual([state().state.x,state().state.z],armoryRoot);
+ els.get('previewVariation').value='auto';els.get('previewRate').value='1';
  els.get('modelNext').events.click();frame(2);assert.equal(els.get('modelName').textContent,'Anvil Driver');assert.equal(state().lab.weapon,'rivet');
  els.get('playSwing').events.click();frame(12);
  assert.equal(state().armoryMotion.frame?.move.id,'anvil');
@@ -270,8 +278,14 @@ try{
  const beforePause=state().lab.mob.actor.attack.elapsed;
  els.get('audit').events.click();frame(40);
  assert.equal(state().lab.mob.actor.attack.elapsed,beforePause,'Debug pauses the combat timeline');
- els.get('close').events.click();frame(170);
+ els.get('close').events.click();
+ let hitWait=0;while(state().combatant.hp===100&&hitWait++<170)frame(1);
  assert(state().combatant.hp<100,'machine can hit the stationary player');
+ assert(state().playerHitArt.peek().active,'confirmed actual hit triggers directional body presentation');
+ const beforeHitMove={x:state().state.x,z:state().state.z};
+ down('KeyD');frame(7);up('KeyD');
+ assert(Math.hypot(state().state.x-beforeHitMove.x,state().state.z-beforeHitMove.z)>.01,'visual recoil does not disable movement');
+ frame(25);assert(!state().playerHitArt.peek().active,'hit presentation settles without lingering state');
  els.get('audit').events.click();els.get('clearEnemy').events.click();frame(1);assert.equal(state().locked,null);
  assert.equal(state().combatant.hp,100);assert.equal(state().lab.mob,null);assert.equal(els.get('objective').hidden,false);
  const variety={rook:['rook-nod','rook-sweep'],kilnback:['kilnback-vent','kilnback-stamp'],

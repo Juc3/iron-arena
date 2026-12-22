@@ -1,0 +1,2659 @@
+{
+  "scope": "Only Aegis Drop presentation variant 2 non-contact windup x display coefficient; original .017 to -.060 candidate. Active paths unchanged.",
+  "coefficientBefore": 0.017,
+  "coefficientAfter": -0.06,
+  "maxPresentationOffset": 0.07473323534735442,
+  "variantChecks": 18522,
+  "propContacts": 42,
+  "meshContainmentCasesPerTier": 90,
+  "rowsPerRun": 2646,
+  "newRowsVersusOriginal": 0,
+  "newRowsVersusCheckpoint2": 0,
+  "candidateTierRowsEqual": true,
+  "runs": {
+    "original-dense-expanded": {
+      "affectedRows": 75,
+      "windupRows": 51,
+      "activeRows": 24,
+      "cases": [
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    },
+    "current-dense-expanded": {
+      "affectedRows": 85,
+      "windupRows": 61,
+      "activeRows": 24,
+      "cases": [
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.96,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.96,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.96,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.96,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.72,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.74,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.74,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.76,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.76,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.76,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 0.4,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.78,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 0.4,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.8,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.4,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.82,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.84,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.86,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    },
+    "final-dense-standard": {
+      "affectedRows": 29,
+      "windupRows": 5,
+      "activeRows": 24,
+      "cases": [
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    },
+    "final-dense-ultra": {
+      "affectedRows": 29,
+      "windupRows": 5,
+      "activeRows": 24,
+      "cases": [
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.88,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.9,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.92,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.94,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.04,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.6,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.06,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.08,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.1,
+          "variant": 2,
+          "pace": 1,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    }
+  }
+}

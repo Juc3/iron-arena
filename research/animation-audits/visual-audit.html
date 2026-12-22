@@ -4,10 +4,13 @@ const params=new URLSearchParams(location.search),base=params.get('root')??'mega
 const mod=file=>import('/'+base+'/dist/'+file);
 const T=await mod('vendor/three.module.min.js'),{loadRoster}=await mod('roster-assets.js'),{makeFoundryHero}=await mod('roster-runtime.js');
 const {createArmament,poseArmamentDetail}=await mod('combat-art.js'),{makeCombatPose}=await mod('combat-pose.js');
+const {isoFrame}=await mod('isometric.js');
+const {makeHeroLinkages}=await mod('hero-linkages.js');
 const {FORGE_MOVES}=await mod('forge-moves.js'),{sampleForgeStance}=await mod('forge-stance.js'),{makeForgeFootwork}=await mod('forge-footwork.js'),{makeGait,buildFootIK}=await mod('foot-gait.js');
 const roster=await loadRoster(()=>{},undefined,tier),hero=makeFoundryHero(T,roster.praetor),scene=new T.Scene(),actor=new T.Group();
 scene.add(actor);actor.add(hero.group);
 const pose=makeCombatPose(T,hero.rig,createArmament,poseArmamentDetail),solve=buildFootIK(T,hero.rig),st={x:0,z:0,crouch:0},gait=makeGait();
+const mounts=hero.group.children.slice(-2),linkages=makeHeroLinkages(T,hero);
 const cam=new T.OrthographicCamera(-1.9,1.9,1.9,-1.9,.1,100),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);renderer.setSize(300,300);renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.setClearColor(0x22252b,1);document.body.append(renderer.domElement);
@@ -36,7 +39,7 @@ function sample(t,d){
  let y=solve(feet,0,st.crouch)??0;
  if(brace){const p=f.phaseProgress,u=p*p*(3-2*p),env=f.phase==='windup'?u:f.phase==='active'?1:1-u;y+=(hero.rig.hips.position.y-initialY-y)*env;}
  pose.draw({frame:f,time:.4+t,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
- scene.updateMatrixWorld(true);
+ linkages.update();scene.updateMatrixWorld(true);
 }
 function seek(name,t){
  if(!move||name!==move.action||t<currentTime-1e-9){set(name);sample(0,0);}
@@ -45,14 +48,27 @@ function seek(name,t){
  else sample(t,0);
 }
 function view(angle,mask){
- const yaw=angle==='side'?Math.PI/2:angle==='rear'?Math.PI:Math.PI*.23,raise=angle==='side'?1.2:4.25;
- cam.position.set(Math.sin(yaw)*7,raise,Math.cos(yaw)*7);cam.lookAt(0,1.13,.10);cam.updateProjectionMatrix();
+ if(angle==='game'){
+   if(renderer.domElement.width!==390||renderer.domElement.height!==844)renderer.setSize(390,844,false);
+   const f=isoFrame({x:0,z:0,aspect:390/844,target:{x:0,z:3},zoom:100});
+   cam.left=-f.halfWidth;cam.right=f.halfWidth;cam.top=f.halfHeight;cam.bottom=-f.halfHeight;cam.near=4;cam.far=f.far;
+   cam.position.fromArray(f.camera);cam.lookAt(...f.aim);
+ }else{
+   if(renderer.domElement.width!==300||renderer.domElement.height!==300)renderer.setSize(300,300,false);
+   cam.left=-1.9;cam.right=1.9;cam.top=1.9;cam.bottom=-1.9;cam.near=.1;cam.far=100;
+   const yaw=angle==='side'?Math.PI/2:angle==='rear'?Math.PI:Math.PI*.23,raise=angle==='side'?1.2:4.25;
+   cam.position.set(Math.sin(yaw)*7,raise,Math.cos(yaw)*7);cam.lookAt(0,1.13,.10);
+ }
+ cam.updateProjectionMatrix();
+ const visibility=mounts.map(n=>n.visible);
+ if(mask==='body')for(const n of mounts)n.visible=false;
  if(mask){
    renderer.setClearColor(0x000000,1);
    hero.group.traverseVisible(n=>{if(n.isMesh){saved.set(n,n.material);n.material=white;}});
  }else renderer.setClearColor(0x22252b,1);
  renderer.render(scene,cam);const img=renderer.domElement.toDataURL('image/png'),info={...renderer.info.render};
  if(mask){for(const [n,m] of saved)n.material=m;saved.clear();}
+ if(mask==='body')mounts.forEach((n,i)=>n.visible=visibility[i]);
  return {img,info};
 }
 window.audit={moves:Object.values(FORGE_MOVES).flat().map(m=>({action:m.action,windup:m.windup,active:m.active,recovery:m.recovery,duration:m.duration,contactFrom:m.contactFrom,contactTo:m.contactTo})),render(name,t,angle,mask=false){seek(name,t);return view(angle,mask);},reset(){move=null;currentTime=0;},three:T.REVISION};

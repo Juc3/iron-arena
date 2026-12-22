@@ -46,6 +46,11 @@
 #modelControls button{min-height:44px;min-width:44px;font-size:23px}
 #modelControls #playSwing{font:700 13px system-ui,sans-serif;margin-top:6px;padding-inline:14px;border-color:#aa7d48;color:#ffe2a5}
 #modelControls #playSwing:disabled{opacity:.72}
+#modelControls #armoryPreviewOptions{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center;margin-top:5px}
+#modelControls #armoryPreviewOptions[hidden]{display:none}
+#modelControls #armoryPreviewOptions select,#modelControls #replaySwing{min-width:0;width:100%;font:600 11px system-ui,sans-serif;min-height:44px;padding:4px 5px}
+#modelControls #replaySwing{grid-column:1/-1;font-size:13px;border-color:#7b7366;color:#d7c8ac}
+
 .inspecting :is(#objective,#stamina,#reticle,#help,#touchHint,#controls,#viewMode,#lock,#cycle){display:none!important}
 .motion-options{display:flex;gap:6px;margin:0 0 9px}.motion-options button{padding:0 12px;min-height:44px}.motion-options button[aria-pressed=true]{border-color:#76bbb1}
 @media(max-width:375px){#tools button#models{font-size:8px;min-width:44px}.brand .crest{display:none}}

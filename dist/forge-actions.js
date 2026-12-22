@@ -98,9 +98,9 @@ export const FORGE_TRANSITION_ART=Object.freeze({
  'anvil-drop':transition(1.82,.51,[ .018, .045,-.019,-.091,-.012,.016,-.016],[ .015,-.046,.014,.079,-.018,.022,.029]),
  'anvil-ram':transition(1.33,.44,[ .021,-.026,-.036, .060,-.038,-.015,.020],[ .020, .023,-.052,-.043,-.020,-.020,.016]),
  'anvil-upper':transition(1.57,.53,[ .024,-.035, .013, .076,-.028,-.028,.024],[ .020, .043,-.022,-.074,.021,-.012,-.019]),
- 'survey-thrust':transition(1.13,.33,[ .023,.019,-.037, .037,.021,.016,.019],[ .022, .010,-.044,-.027,-.022,.031,.006]),
+ 'survey-thrust':transition(1.13,.48,[ .023,.019,-.037, .037,.021,.016,.019],[ .018,.007,-.022,-.008,-.005,.009,.003]),
  'survey-rake':transition(1.24,.42,[ .033,.039,-.011,-.048,-.055,-.050,.022],[ .018,-.028,.012,.046,.063,.035,-.021]),
- 'survey-jab':transition(.89,.28,[ .026,-.017,-.026,.043,.031,.016,.017],[ .024,.017,-.022,-.034,-.031,.013,-.019]),
+ 'survey-jab':transition(.89,.48,[ .026,-.017,-.026,.043,.031,.016,.017],[ .015,.011,-.016,-.008,-.006,.006,-.004]),
  'weavers-cross':transition(.96,.29,[ .071,.019,-.020,-.059,-.061,-.092,-.035],[ .044,-.029,.021,.060,.049,.050,.019]),
  'weavers-shear':transition(1.19,.35,[ .044,.047,-.015,-.085,-.028,-.047,-.022],[ .055,-.036,-.015,.045,.035,.064,.026]),
  'weavers-double':transition(1.09,.32,[ .055,-.025,-.025,.058,-.060,-.087,-.024],[ .065,.025,-.012,-.058,.021,.044,.022]),
@@ -194,8 +194,22 @@ export function sampleForgeAction(frame,pose,first=false,offhand=false){
   const absolute=a[i]+(b[i]-a[i])*u+(bow?bow[i]*bump*split:0);
   pose[i]=first?eye[i]+(absolute-rest[i])*eyeProjection[i]:absolute;
  }
+ // Original game's Cleave load path: two bounded non-contact envelopes.
+ // Both are zero from the existing contact start onward; archived view and
+ // offhand do not use this display-only correction.
+ if(!first&&!offhand&&frame.move.action==='rivet-cleave'&&(frame.phase==='windup'||frame.phase==='active')){
+  const end=frame.move.hitWindows?.[0]?.[0]??frame.move.contactFrom;
+  if(end>0){
+   const q=frame.phase==='windup'?0:clamp(p/end,0,1);
+   const bump=frame.phase==='active'?16*q*q*(1-q)*(1-q):0;
+   const t=frame.phase==='windup'?p:1-q,e=t*t*(3-2*t);
+   for(let i=0;i<6;i++)pose[i]+=cleavePre[i]*bump+cleaveLoad[i]*e;
+  }
+ }
  return true;
 }
+const cleavePre=Object.freeze([0.014152509674012893,-0.03834887399924226,0.15,0.15338305638250146,0.07460192402522794,-0.20279248355751975]);
+const cleaveLoad=Object.freeze([-0.04561906618468231,-0.15,0.15,0.31562930717347193,-0.1817434955753386,-0.04075987804120457]);
 const eyeProjection=Object.freeze([.67,.43,-.85,-.83,.71,-1]);
 
 // Contact-plane adjustment in radians around the visible prop's grip axis.
