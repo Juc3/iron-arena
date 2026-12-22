@@ -1,3 +1,4 @@
+import {sampleArsenalStance} from './arsenal-motion.js';
 import {samplePraetorMotion} from './praetor-motion.js';
 import {visualRecoveryProgress} from './forge-actions.js';
 const authoredCenter=new Float32Array(7);
@@ -35,6 +36,7 @@ const bodyTurn=Object.freeze({
 });
 const clip=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 export function sampleForgeStance(frame,out,authoredMotion=true){
+ if(sampleArsenalStance(frame,out))return true;
  const id=frame?.move?.action,spec=Object.hasOwn(profiles,id)?profiles[id]:null;
  out.turn=0;
  if(!spec){out.x=out.crouch=out.z=0;return false;}

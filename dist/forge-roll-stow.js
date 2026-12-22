@@ -57,7 +57,9 @@ export function makeRollStow(T,root,rig,mounts){
    position.fromArray(slot).sub(center);
    transform.compose(position,rot,s).premultiply(relative).decompose(mount.position,mount.quaternion,mount.scale);
    const rail=rails[i],pins=cfg.rail[i];
-   if(rail&&pins&&strength>.65){
+   // New cast-only relics levitate toward the compact stow instead of
+   // using a physical latch shaped for the original melee equipment.
+   if(rail&&pins&&strength>.65&&!prop.userData.arcanaFocus){
     const [x,y,bodyZ,propZ,pad=.004]=pins,anchor=bodyZ+.014,
       tip=anchor+(propZ+pad-anchor)*ease((strength-.65)/.35);
     const length=anchor-tip;rail.visible=length>.008;rail.position.set(x,y,(anchor+tip)*.5);rail.scale.set(1,Math.max(.008,length),1);

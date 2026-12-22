@@ -58,6 +58,59 @@ function materials(T){
   lumin:new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false}),
  };
 }
+// Only material swatches and Codex page artwork are baked from the
+// original generated sheets. Texture coordinates attach to real surfaces;
+// no photo plane, full-item texture billboard, or runtime image tracing.
+const loadStates=new WeakMap();
+export function arcanaTextureStatus(T){const x=loadStates.get(T);return x?{pending:x.pending,failed:x.failed,loaded:x.loaded}:{pending:0,failed:0,loaded:0};}
+function fallbackSurface(name){
+ // A small intentional material placeholder exists immediately, so slow,
+ // missing or offline art files never turn a prop into a white block or
+ // leave a hidden scene. The loaded atlas replaces it atomically.
+ const book=name.startsWith('codex-');const canvas=document.createElement('canvas');
+ canvas.width=book?128:128;canvas.height=book?64:128;const ctx=canvas.getContext('2d');
+ if(name.includes('normal')){ctx.fillStyle='#8080ff';ctx.fillRect(0,0,canvas.width,canvas.height);return canvas;}
+ if(name==='orm'){const kinds=[0,1,2,0,1,2,0,2,0,1,0,2,2,1,2,1];
+  kinds.forEach((kind,i)=>{ctx.fillStyle=kind===0?'rgb(255,108,28)':kind===1?'rgb(255,106,180)':'rgb(255,150,26)';ctx.fillRect((i%4)*32,Math.floor(i/4)*32,32,32);});return canvas;}
+ if(name==='codex-emission'){ctx.fillStyle='#000';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#dd8a35';}
+ else if(name==='codex-pages'){ctx.fillStyle='#252221';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#a76d36';}
+ else{
+  const colors=['#5b9296','#886337','#29292f','#a34314','#71502e','#c1ae8f','#8249a8','#c8b698','#223d89','#8c693c','#52c3da','#29282c','#252327','#886337','#2e2a26','#54316e'];
+  colors.forEach((color,i)=>{const x=(i%4)*32,y=Math.floor(i/4)*32;ctx.fillStyle=color;ctx.fillRect(x,y,32,32);ctx.strokeStyle='rgba(220,192,140,.13)';ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+27,y+28);ctx.stroke();});return canvas;
+ }
+ for(let tile=0;tile<2;tile++){const x=tile*64+32;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,29,9,0,Math.PI*2);ctx.moveTo(x,14);ctx.lineTo(x,44);ctx.moveTo(x-14,29);ctx.lineTo(x+14,29);ctx.stroke();for(let row=0;row<8;row++){const y=5+row*7;if(y>18&&y<40)continue;for(let k=0;k<7;k++){const p=tile*64+5+k*8;ctx.beginPath();ctx.moveTo(p,y+2);ctx.lineTo(p+2,y);ctx.lineTo(p+4,y+2);ctx.stroke();}}}
+ return canvas;
+}
+function preparePhotoMaterials(T,mats,id){
+ if(!mats.sourceMetal){
+  const state={pending:0,failed:0,loaded:0};loadStates.set(T,state);
+  const get=(name,color=false)=>{
+   if(typeof document==='undefined')return null;
+   state.pending++;
+   const tx=new T.TextureLoader().load(new URL('./arsenal-textures/arcana/'+name+'.webp',import.meta.url).href,
+    ()=>{state.pending--;state.loaded++;},undefined,()=>{state.pending--;state.failed++;});
+   tx.image=fallbackSurface(name);tx.needsUpdate=true;
+   tx.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;tx.magFilter=T.LinearFilter;tx.minFilter=T.LinearMipmapLinearFilter;tx.anisotropy=2;
+   return tx;
+  };
+  Object.defineProperty(state,'get',{value:get});
+  const albedo=get('surface',true),normalMap=get('normal'),orm=get('orm');
+  const standard={color:0xffffff,vertexColors:true,map:albedo,normalMap,roughnessMap:orm,metalnessMap:orm};
+  mats.sourceMetal=new T.MeshStandardMaterial({...standard,roughness:.91,metalness:.94,normalScale:new T.Vector2(.60,.60),envMapIntensity:1.16});
+  mats.sourceStone=new T.MeshStandardMaterial({...standard,roughness:.96,metalness:.85,normalScale:new T.Vector2(.55,.55)});
+  mats.sourceCrystal=new T.MeshPhysicalMaterial({...standard,metalness:.9,roughness:.95,clearcoat:.49,clearcoatRoughness:.24,ior:1.45,normalScale:new T.Vector2(.48,.48),envMapIntensity:1.35});
+ }
+ if(id==='sable-codex'&&!mats.sourcePage){
+  const get=loadStates.get(T).get;
+  mats.sourcePage=new T.MeshStandardMaterial({map:get('codex-pages',true),emissiveMap:get('codex-emission',true),normalMap:get('codex-normal'),vertexColors:true,color:0xffffff,metalness:.08,roughness:.62,normalScale:new T.Vector2(.46,.46),emissive:0x654722,emissiveIntensity:.34});
+ }
+}
+const clamp01=x=>Math.max(0,Math.min(1,x));
+function rectUv(tile,u,v){return [((tile%4)*256+3+250*clamp01(u))/1024,1-(Math.floor(tile/4)*256+3+250*(1-clamp01(v)))/1024];}
+function bookUv(tile,u,v){return [(tile*512+4+504*clamp01(u))/1024,(4+504*clamp01(v))/512];}
+const xy=(x0,x1,y0,y1)=>(v,n)=>[(v.x-x0)/(x1-x0),(v.y-y0)/(y1-y0)];
+const cylindrical=(r,y0,y1)=>(v,n)=>[(.5+(Math.abs(n.x)>Math.abs(n.z)?v.z:v.x)/(2*r)),(v.y-y0)/(y1-y0)];
+const spherical=(r)=>(v,n)=>[(.5+(Math.abs(n.x)>Math.abs(n.z)?v.z:v.x)/(2*r)),(.5+v.y/(2*r))];
 function model(T,id,mats,mirror){
  const root=new T.Group(),batch=new Map(),nodes=new Map([['base',root]]);
  const points=arr=>arr.map(a=>new T.Vector3(...a));
@@ -68,12 +121,12 @@ function model(T,id,mats,mirror){
  }
  // Preserve authored normals and color facets while batching by material
  // and optional moving group; no extra shadow pass on mobile.
- function add(geometry,role,c,pos=[0,0,0],rot=[0,0,0],scale=[1,1,1],s='base',variation=.11){
+ function add(geometry,role,c,pos=[0,0,0],rot=[0,0,0],scale=[1,1,1],s='base',variation=.11,tex=null){
   const src=geometry.index?geometry.toNonIndexed():geometry;
   if(!src.attributes.normal)src.computeVertexNormals();
   const matrix=new T.Matrix4().compose(new T.Vector3(...pos),new T.Quaternion().setFromEuler(new T.Euler(...rot)),new T.Vector3(...scale));
   const normalM=new T.Matrix3().getNormalMatrix(matrix),baseC=new T.Color(c);
-  const p=src.attributes.position,n=src.attributes.normal;
+  const p=src.attributes.position,n=src.attributes.normal,uv=src.attributes.uv;
   const tag=s+'/'+role;
   let b=batch.get(tag);if(!b)batch.set(tag,b={s,role,p:[],n:[],c:[],uv:[]});
   const v=new T.Vector3(),nm=new T.Vector3();
@@ -81,29 +134,30 @@ function model(T,id,mats,mirror){
   // different facet tint per triangle on crystal. No per-frame work.
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(matrix);nm.fromBufferAttribute(n,i).applyMatrix3(normalM).normalize();
-   const facet=role==='glass'?.5+.5*Math.sin(Math.floor(i/3)*124.9898):.5+.27*Math.sin(v.y*45.9+v.x*31.5)+.19*Math.sin(v.z*61.4-v.y*12.9);
+   const facet=role==='glass'||role==='sourceCrystal'?.5+.5*Math.sin(Math.floor(i/3)*124.9898):.5+.27*Math.sin(v.y*45.9+v.x*31.5)+.19*Math.sin(v.z*61.4-v.y*12.9);
    const tint=role==='lumin'?1:(1-variation*facet);
    b.p.push(v.x,v.y,v.z);b.n.push(nm.x,nm.y,nm.z);b.c.push(baseC.r*tint,baseC.g*tint,baseC.b*tint);
    const x=Math.abs(nm.x),y=Math.abs(nm.y),z=Math.abs(nm.z);
-   if(y>x&&y>z)b.uv.push(v.x*4.5,v.z*4.5);else if(x>z)b.uv.push(v.z*4.5,v.y*4.5);else b.uv.push(v.x*4.5,v.y*4.5);
+   if(tex){const coords=tex.project?tex.project(v,nm,i):uv?[uv.getX(i),uv.getY(i)]:[.5,.5];b.uv.push(...(tex.book?bookUv(tex.tile,...coords):rectUv(tex.tile,...coords)));}
+   else if(y>x&&y>z)b.uv.push(v.x*4.5,v.z*4.5);else if(x>z)b.uv.push(v.z*4.5,v.y*4.5);else b.uv.push(v.x*4.5,v.y*4.5);
   }
   if(src!==geometry)src.dispose();geometry.dispose();
  }
- function gTri(verts,triangles){const p=[];for(const t of triangles)for(const i of t)p.push(...verts[i]);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();return g;}
+ function gTri(verts,triangles,texcoords=null){const p=[],uv=[];for(const t of triangles)for(const i of t){p.push(...verts[i]);if(texcoords)uv.push(...texcoords[i]);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));if(texcoords)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;}
  function poly(pts,depth=.025,bevel=.004){
   const sh=new T.Shape();sh.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)sh.lineTo(...pts[i]);sh.closePath();
   return new T.ExtrudeGeometry(sh,{depth,steps:1,curveSegments:1,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel*.65,bevelSegments:2}).translate(0,0,-depth*.5);
  }
- function panel(pts,depth,bevel,c,role='alloy',pos=[0,0,0],rot=[0,0,0],s='base'){add(poly(pts,depth,bevel),role,c,pos,rot,[1,1,1],s);}
+ function panel(pts,depth,bevel,c,role='alloy',pos=[0,0,0],rot=[0,0,0],s='base',tex=null){add(poly(pts,depth,bevel),role,c,pos,rot,[1,1,1],s,.09,tex);}
  function torus(r,t,c,pos,rot=[0,0,0],role='alloy',s='base',arc=INT,scale=[1,1,1],segments=32,radial=6){add(new T.TorusGeometry(r,t,radial,arc===INT?segments:Math.min(segments,24),arc),role,c,pos,rot,scale,s);}
- function sphere(r,c,pos,scale=[1,1,1],role='glass',s='base',detail=2){add(new T.IcosahedronGeometry(r,detail),role,c,pos,[0,0,0],scale,s,role==='glass'?.29:.1);}
- function facetSphere(r,c,s,detail=2){
+ function sphere(r,c,pos,scale=[1,1,1],role='glass',s='base',detail=2,tex=null){add(new T.IcosahedronGeometry(r,detail),role,c,pos,[0,0,0],scale,s,role==='glass'?.29:.1,tex);}
+ function facetSphere(r,c,s,detail=2,tex=null){
   // Fully faceted solid with actual triangular planar sections, allowing
   // a surface-bound fracture path to follow the mesh, not a sphere decal.
   const g=new T.IcosahedronGeometry(r,detail);const p=g.attributes.position,tri=[];
   const a=new T.Vector3(),b=new T.Vector3(),v=new T.Vector3();
   for(let i=0;i<p.count;i+=3)tri.push([a.fromBufferAttribute(p,i).clone(),b.fromBufferAttribute(p,i+1).clone(),v.fromBufferAttribute(p,i+2).clone()]);
-  g.computeVertexNormals();add(g,'glass',c,[0,0,0],[0,0,0],[1,1,1],s,.34);
+  g.computeVertexNormals();add(g,tex?'sourceCrystal':'glass',c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??.23,tex);
   const ray=new T.Ray(new T.Vector3(),new T.Vector3()),hit=new T.Vector3();
   return xyz=>{
    ray.direction.set(...xyz).normalize();let best=Infinity;const out=new T.Vector3();
@@ -126,7 +180,7 @@ function model(T,id,mats,mirror){
   add(new T.TubeGeometry(path,n,r,6,false),role,c,[0,0,0],[0,0,0],[1,1,1],s);
  }
  function line(arr,r,c,role='alloy',s='base'){const a=new T.Vector3(...arr[0]),b=new T.Vector3(...arr[1]),v=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());const e=new T.Euler().setFromQuaternion(q);add(new T.CylinderGeometry(r,r,v.length(),6),role,c,a.add(b).multiplyScalar(.5).toArray(),[e.x,e.y,e.z],[1,1,1],s);}
- function pathRibbon(path,widths,depths,c,role='alloy',s='base',nSides=8,offsetZ=0,refine=3,irregular=false){
+ function pathRibbon(path,widths,depths,c,role='alloy',s='base',nSides=8,offsetZ=0,refine=3,irregular=false,tex=null){
   // Curved centerline is refined along the actual shape, not merely flat
   // subdivision. Vary radial width and profile depth independently.
   const centerline=new T.CatmullRomCurve3(points(path)),pts=[],ww=[],dd=[];
@@ -144,33 +198,26 @@ function model(T,id,mats,mirror){
   }
   for(let i=0;i<l-1;i++)for(let j=0;j<nSides;j++){let k=(j+1)%nSides,a=i*nSides+j,b=i*nSides+k,d=(i+1)*nSides+j,e=(i+1)*nSides+k;if(irregular&&(i+j)%2===0)tri.push([a,b,e],[a,e,d]);else tri.push([a,b,d],[b,e,d]);}
   for(let j=1;j<nSides-1;j++){tri.push([0,j+1,j],[(l-1)*nSides,(l-1)*nSides+j,(l-1)*nSides+j+1]);}
-  add(gTri(verts,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,role==='glass'?.35:.16);
+  add(gTri(verts,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??(role==='glass'?.35:.16),tex);
  }
- function loft(rings,c,role='alloy',s='base',seg=12){
+ function loft(rings,c,role='alloy',s='base',seg=12,tex=null){
   const vertices=[],tri=[];
   for(let i=0;i<rings.length;i++){const [y,r,rz=r]=rings[i];for(let j=0;j<seg;j++){const a=INT*j/seg;vertices.push([Math.cos(a)*r,y,Math.sin(a)*rz]);}}
   for(let i=0;i<rings.length-1;i++)for(let j=0;j<seg;j++){const k=(j+1)%seg,a=i*seg+j,b=i*seg+k,d=(i+1)*seg+j,e=(i+1)*seg+k;tri.push([a,d,e],[a,e,b]);}
   for(let j=1;j<seg-1;j++){tri.push([0,j,j+1],[(rings.length-1)*seg,(rings.length-1)*seg+j+1,(rings.length-1)*seg+j]);}
-  add(gTri(vertices,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s);
+  add(gTri(vertices,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,.09,tex);
  }
  function diamond(x,y,z,w,h,c,role='alloy',s='base'){panel([[0,h],[w,0],[0,-h],[-w,0]],.001,0,c,role,[x,y,z],[0,0,0],s);}
  function grip(y0,y1,{ceramic=false,wide=.047,faceted=false}={}){
-  loft([[y0,.039],[y0+.028,wide],[y1-.025,wide],[y1,.039]],ceramic?BLACK:DARK,'stone','base',faceted?8:12);
-  if(!faceted){for(let i=1;i<=8;i++){const y=y0+(y1-y0)*i/9;cyl(wide*1.03,wide*1.03,.009,y,BLACK,'stone',12);}}
+  const gripTile=faceted?2:11;
+  loft([[y0,.039],[y0+.028,wide],[y1-.025,wide],[y1,.039]],0xffffff,'sourceStone','base',faceted?8:12,{tile:gripTile,project:cylindrical(wide,y0,y1)});
+  if(!faceted&&id==='null-canticle'){for(let i=1;i<=7;i++){const y=y0+(y1-y0)*i/8;cyl(wide*1.01,wide*1.01,.004,y,BLACK,'stone',16);}}
   for(const y of [y0,y1])ring(wide*1.18,.020,y);
-  if(faceted){for(const z of [-wide*.94,wide*.94]){diamond(0,(y0+y1)/2,z,.013,.038,BRIGHT);line([[0,y0+.04,z],[0,y1-.04,z]],.0014,BRIGHT);}}
  }
  function ferrule(y,width=.061){
-  loft([[y-.045,width*.80],[y-.024,width],[y+.020,width],[y+.045,width*.86]],BR,'alloy');
+  loft([[y-.045,width*.80],[y-.024,width],[y+.020,width],[y+.045,width*.86]],0xffffff,'sourceMetal','base',20,{tile:1,project:cylindrical(width,y-.045,y+.045)});
   ring(width*1.05,.014,y+.04);ring(width*1.05,.014,y-.04);
-  // Gold arch-shaped etchwork around the dark band. Fine fillets
-  // follow the cylindrical wall rather than sitting on a flat decal.
-  for(let i=0;i<6;i++){
-   const a=INT*i/6,rt=width*1.006,pts=[];
-   for(let j=0;j<=5;j++){const t=j/5,an=a-.23+t*.46;pts.push([Math.cos(an)*rt,y-.024+Math.sin(Math.PI*t)*.041,Math.sin(an)*rt]);}
-   tube(pts,.0017,BRIGHT,'alloy','base',6);
-   const p=[Math.cos(a)*rt,y-.022,Math.sin(a)*rt];sphere(.005,AU,p,[1,.65,1],'alloy','base',0);
-  }
+  for(let i=0;i<6;i++){const a=INT*i/6,rt=width*1.009;sphere(.004,AU,[Math.cos(a)*rt,y-.026,Math.sin(a)*rt],[1,.65,1],'alloy','base',0);}
  }
  function ornamentOnXY(x,y,z,w=.016,h=.032,c=AU,role='alloy',s='base'){
   const p=[[x,y+h,z],[x+w,y,z],[x,y-h,z],[x-w,y,z],[x,y+h,z]];tube(p,.0018,c,role,s,12);
@@ -178,21 +225,21 @@ function model(T,id,mats,mirror){
  if(id==='glass-choir'){
   root.name='Glass Choir';
   grip(-.16,.16,{faceted:true,wide:.045});
-  ferrule(-.19,.052);ferrule(.25,.064);
+  ferrule(-.19,.052);ferrule(.25,.064);loft([[.145,.043],[.182,.049],[.212,.056]],BR,'alloy','base',20);ring(.057,.013,.183);
   loft([[-.29,.006],[-.276,.034],[-.253,.046],[-.227,.052]],BLACK,'stone');ring(.053,.012,-.231);
   loft([[.281,.047],[.311,.055],[.336,.061],[.368,.066],[.398,.079],[.425,.085]],BR,'alloy','base',20);ring(.076,.019,.392);ring(.072,.015,.355);
-  const path=[[-.207,.825,0],[-.222,.741,0],[-.205,.644,0],[-.164,.554,0],[-.095,.489,0],[.001,.468,0],[.096,.49,0],[.167,.548,0],[.205,.62,0],[.182,.665,0]];
-  const wide=[.003,.032,.052,.068,.075,.078,.069,.058,.032,.002],deep=[.003,.035,.048,.054,.061,.056,.054,.042,.025,.002];
-  pathRibbon(path,wide,deep,0x649d9b,'glass','base',9,0,4,true);
+  const path=[[.018,.825,0],[-.062,.777,0],[-.119,.718,0],[-.151,.649,0],[-.151,.58,0],[-.11,.519,0],[-.052,.483,0],[.017,.468,0],[.09,.484,0],[.143,.524,0],[.165,.592,0],[.126,.663,0]];
+  const wide=[.002,.020,.044,.057,.065,.068,.069,.068,.063,.052,.029,.002],deep=[.002,.020,.036,.052,.061,.063,.058,.059,.052,.042,.022,.002];
+  pathRibbon(path,wide,deep,0xffffff,'sourceCrystal','base',9,0,4,true,{tile:0,project:xy(-.22,.21,.41,.83),variation:.17});
   // Metallic cradle follows the underside and ascends the two horn bases.
-  pathRibbon([[-.236,.711,0],[-.226,.59,0],[-.165,.497,0],[-.085,.431,0],[0,.417,0],[.109,.441,0],[.204,.516,0],[.232,.595,0]],
-    [.006,.017,.025,.025,.029,.025,.015,.003],[.004,.018,.029,.032,.038,.029,.016,.003],BR);
+  pathRibbon([[-.194,.679,0],[-.209,.58,0],[-.15,.488,0],[-.078,.43,0],[.013,.414,0],[.094,.441,0],[.177,.505,0],[.187,.591,0]],
+    [.002,.017,.025,.025,.029,.024,.015,.002],[.003,.018,.029,.032,.038,.029,.016,.003],BR);
   for(const side of [-1,1]){
    const z=side*.068;
    const ribs=[
-    [[-.211,.718,side*.014],[-.202,.62,z*.75],[-.154,.54,z],[-.073,.454,z*.6]],
-    [[-.088,.609,side*.054],[-.127,.546,z],[-.102,.477,z*.8],[-.024,.424,side*.02]],
-    [[.189,.608,side*.026],[.158,.541,z*.77],[.087,.475,z],[.026,.424,side*.018]]
+    [[-.139,.668,side*.015],[-.181,.608,z*.75],[-.133,.528,z],[-.066,.454,z*.6]],
+    [[-.060,.577,side*.054],[-.109,.529,z],[-.089,.467,z*.8],[-.018,.424,side*.02]],
+    [[.156,.603,side*.026],[.149,.535,z*.77],[.083,.475,z],[.026,.424,side*.018]]
    ];
    for(const r of ribs){pathRibbon(r,[.002,.027,.030,.016],[.002,.011,.016,.008],BR,'alloy','base',10,0,5);tube(r.map(([x,y,zz],i)=>[x+.006,y,zz+side*.010]),.0030,BRIGHT,'alloy','base',20);const [a,b,c,d]=r;ornamentOnXY(b[0],b[1]-.018,b[2]+side*.013,.006,.012,AU);}
    torus(.045,.008,BRIGHT,[0,.435,side*.071]);torus(.052,.004,BR,[0,.435,side*.064]);
@@ -202,31 +249,32 @@ function model(T,id,mats,mirror){
   // Small asymmetrical fracture glints, residing near the crystal faces
   // rather than detached particles (the actual crystal is solid geometry).
   for(const z of [-1,1]){
-   const streaks=[[[ -.205,.704,z*.032],[-.174,.653,z*.044],[-.195,.614,z*.042]],
-   [[-.148,.588,z*.060],[-.105,.55,z*.068],[-.061,.49,z*.062]],
-   [[.020,.513,z*.065],[.063,.494,z*.06],[.113,.543,z*.05]]];
+   const streaks=[[[ -.098,.724,z*.032],[-.133,.653,z*.044],[-.146,.614,z*.042]],
+   [[-.124,.58,z*.060],[-.084,.55,z*.059],[-.051,.49,z*.055]],
+   [[.020,.513,z*.055],[.063,.494,z*.054],[.105,.533,z*.043]]];
    for(const st of streaks)for(let i=1;i<st.length;i++)line([st[i-1],st[i]],.0016,0xaad9d3,'glass');
   }
  }else if(id==='cinder-orrery'){
   root.name='Cinder Orrery';grip(-.18,.095,{wide:.044});
   ferrule(-.205,.054);loft([[-.28,.010],[-.254,.034],[-.226,.050]],IVORY,'stone');ring(.046,.014,-.245);
-  loft([[.10,.041],[.14,.049],[.35,.047],[.39,.058]],BLACK,'stone');
-  ring(.055,.020,.122);ring(.061,.020,.373);ring(.053,.012,.338);
-  for(const z of [-.045,.045]){ornamentOnXY(0,.251,z,.012,.062,BRIGHT);diamond(0,.251,z,.005,.035,AU);}
+  loft([[.10,.041],[.14,.028],[.35,.027],[.39,.050]],0xffffff,'sourceStone','base',12,{tile:14,project:cylindrical(.032,.10,.39)});
+  ring(.041,.020,.122);ring(.053,.020,.373);ring(.036,.012,.338);
+
   // Four rounded ivory chalice ribs open toward the orrery core.
-  const petals=[[.029,.393,0],[.039,.427,0],[.053,.466,0],[.081,.503,0],[.099,.53,0]];
+  loft([[.383,.044],[.402,.058],[.425,.062],[.442,.052]],BR,'alloy','base',24);ring(.055,.013,.398);
+  const petals=[[.029,.399,0],[.051,.423,0],[.067,.463,0],[.083,.497,0],[.114,.523,0]];
   for(let i=0;i<4;i++){const a=INT*i/4,q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a);
    const petal=petals.map(p=>new T.Vector3(...p).applyQuaternion(q).toArray());
    // A lathed profile repeats in four directions on the support collar.
-   const sh=new T.Shape();sh.moveTo(.018,.39);sh.bezierCurveTo(.034,.410,.049,.464,.094,.523);
-   sh.quadraticCurveTo(.104,.539,.094,.543);sh.quadraticCurveTo(.070,.510,.037,.453);sh.quadraticCurveTo(.013,.416,.008,.408);sh.closePath();
-   add(new T.ExtrudeGeometry(sh,{depth:.018,steps:1,curveSegments:12,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:3}).translate(0,0,-.009),'stone',IVORY,[0,0,0],[0,a,0]);
+   const sh=new T.Shape();sh.moveTo(.028,.395);sh.bezierCurveTo(.052,.409,.076,.455,.113,.512);
+   sh.quadraticCurveTo(.125,.532,.113,.537);sh.quadraticCurveTo(.061,.514,.042,.462);sh.quadraticCurveTo(.011,.421,.008,.405);sh.closePath();
+   add(new T.ExtrudeGeometry(sh,{depth:.018,steps:1,curveSegments:12,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:3}).translate(0,0,-.009),'sourceStone',0xffffff,[0,0,0],[0,a,0],[1,1,1],'base',.09,{tile:5,project:cylindrical(.115,.395,.54)});
    tube(petal,.0032,AU,'alloy','base',20);
    sphere(.009,BRIGHT,petal.at(-1),[1,1,1],'alloy','base',0);
   }
-  const center=[0,.655,0],rad=.134;
+  const center=[0,.666,0],rad=.138;
   section('orrery-sun-core',center,{axis:'y',speed:.32,phase:0,mode:'rotate',amplitude:0});
-  const sunSurface=facetSphere(rad,0x9c3b0e,'orrery-sun-core',3);
+  const sunSurface=facetSphere(rad,0xffffff,'orrery-sun-core',3,{tile:3,project:spherical(rad),variation:.12});
   // Fine molten contour streams wrap around the solid orb. Their vertices
   // project onto the actual facets; narrow seams branch with decreasing width.
   for(let j=0;j<8;j++){
@@ -241,30 +289,34 @@ function model(T,id,mats,mirror){
    sphere(.016,0xffdf7e,[0,0,sign*(rad+.002)],[1,1,.27],'lumin','orrery-sun-core',1);
    for(const a of [0,Math.PI*.5,Math.PI,Math.PI*1.5]){const r=.083,rr=.036;line([[Math.cos(a)*rr,Math.sin(a)*rr,sign*rad],[Math.cos(a)*r,Math.sin(a)*r,sign*rad*.88]],.0024,0xffb93b,'lumin','orrery-sun-core');}
   }
-  const orbitR=[.159,.179,.197],orbitAngles=[[.45,.16,.2],[1.13,-.62,.4],[1.58,.55,-.10]];
+  const orbitR=[.164,.187,.207],orbitAngles=[[.15,.1,.02],[1.28,.22,.04],[.24,1.32,.08]];
   for(let i=0;i<3;i++){
    // Section pivot at the sphere center; each latitudinal ring is modeled
    // as a flat, beveled bronze band, not a torus tube or painted circle.
    const name='orrery-copper-orbit-'+i;
    section(name,center,{axis:i===0?'y':i===1?'x':'z',speed:[.18,-.13,.1][i],phase:i*.7,mode:'rotate',amplitude:0});
-   const r=orbitR[i],rot=orbitAngles[i];
-   const bandPoints=[],tris=[],n=56,w=.015,d=.013;
+   const r=orbitR[i],rot=orbitAngles[i],w=.015,d=.013;
    const cross=[[r-w,-d*.7],[r-w+.003,-d],[r+w-.003,-d],[r+w,-d*.7],[r+w,d*.7],[r+w-.003,d],[r-w+.003,d],[r-w,d*.7]];
-   for(let j=0;j<n;j++){const a=INT*j/n;for(const [rr,zz] of cross)bandPoints.push([Math.cos(a)*rr,Math.sin(a)*rr,zz]);}
-   for(let j=0;j<n;j++)for(let k=0;k<8;k++){let a=j*8+k,b=j*8+(k+1)%8,cc=((j+1)%n)*8+k,dd=((j+1)%n)*8+(k+1)%8;tris.push([a,cc,b],[b,cc,dd]);}
-   add(gTri(bandPoints,tris),'alloy',AU,[0,0,0],rot,[1,1,1],name);
+   for(let quarter=0;quarter<4;quarter++){
+    const v=[],tri=[],uv=[],n=16;
+    for(let j=0;j<=n;j++){const a=INT*(quarter+j/n)/4;for(const [rr,zz] of cross){v.push([Math.cos(a)*rr,Math.sin(a)*rr,zz]);uv.push([j/n,(rr-r+w)/(2*w)]);}}
+    for(let j=0;j<n;j++)for(let k=0;k<8;k++){let a=j*8+k,b=j*8+(k+1)%8,cc=(j+1)*8+k,dd=(j+1)*8+(k+1)%8;tri.push([a,cc,b],[b,cc,dd]);}
+    add(gTri(v,tri,uv),'sourceMetal',0xffffff,[0,0,0],rot,[1,1,1],name,.05,{tile:4});
+   }
    for(const z of [-.011,.011])for(const sign of [-1,1]){const q1=new T.Quaternion().setFromEuler(new T.Euler(...rot));const pos=new T.Vector3(0,0,z).applyQuaternion(q1).toArray();torus(r+sign*.011,.0023,BRIGHT,pos,rot,'alloy',name,INT,[1,1,1],36,5);}
    const q=new T.Quaternion().setFromEuler(new T.Euler(...rot));
-   for(const side of [-1,1])for(let k=0;k<12;k++){
-    const a=INT*k/12+i*.23;
-    const p=(ang,rad,z)=>new T.Vector3(Math.cos(ang)*rad,Math.sin(ang)*rad,z).applyQuaternion(q).toArray();
-    const rh=.0065,ah=.052,z=side*.0135;
-    const pp=[p(a-ah,r,z),p(a,r-rh,z),p(a+ah,r,z),p(a,r+rh,z),p(a-ah,r,z)];
-    const normal=new T.Vector3(0,0,side).applyQuaternion(q),verts=[],tri=[];
-    for(let j=0;j<pp.length-1;j++){const a0=new T.Vector3(...pp[j]),b0=new T.Vector3(...pp[j+1]),wvec=new T.Vector3().subVectors(b0,a0).normalize().cross(normal).multiplyScalar(.0010);
-     const n=verts.length;verts.push(a0.clone().add(wvec).toArray(),a0.clone().sub(wvec).toArray(),b0.clone().add(wvec).toArray(),b0.clone().sub(wvec).toArray());tri.push([n,n+2,n+1],[n+1,n+2,n+3]);}
-    add(gTri(verts,tri),'alloy',BRIGHT,[0,0,0],[0,0,0],[1,1,1],name);
-    if(k%6===0){sphere(.009,BR,p(a,r,z),[1,1,.70],'alloy',name,0);sphere(.005,AU,p(a,r,z+side*.004),[1,1,.75],'alloy',name,0);}
+   for(const ang of [Math.PI/2,Math.PI*1.5]){
+    const radial=new T.Vector3(Math.cos(ang),Math.sin(ang),0).applyQuaternion(q),p=radial.clone().multiplyScalar(r+.014);
+    const rr=i===1?.029:.014;
+    const rQ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),radial);
+    const rrE=new T.Euler().setFromQuaternion(rQ),rotor=[rrE.x,rrE.y,rrE.z];
+    add(new T.CylinderGeometry(rr,rr,.011,24,1), 'alloy', BR, p.toArray(), rotor,[1,1,1],name);
+    const tQ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),radial);const tE=new T.Euler().setFromQuaternion(tQ);
+    const point=p.clone().addScaledVector(radial,.007);
+    torus(rr*.78,.0025,BRIGHT,point.toArray(),[tE.x,tE.y,tE.z],'alloy',name,INT,[1,1,1],24,5);
+    if(i===1){
+     for(let j=0;j<9;j++){const a=INT*j/9,u=new T.Vector3(rr*.22*Math.cos(a),rr*.22*Math.sin(a),0).applyQuaternion(tQ).add(point),v=new T.Vector3(rr*.68*Math.cos(a),rr*.68*Math.sin(a),0).applyQuaternion(tQ).add(point);line([u.toArray(),v.toArray()],.0014,AU,'alloy',name);}
+    }
    }
   }
  }else if(id==='null-canticle'){
@@ -277,7 +329,7 @@ function model(T,id,mats,mirror){
   for(const [lo,hi] of [[-.42,-.18],[.42,.88]]){
    for(let i=0;i<6;i++){const a=INT*i/6;
     const p=[[0,lo],[.020,lo+.04],[.020,hi-.045],[0,hi],[-.020,hi-.045],[-.020,lo+.04]];
-    panel(p,.007,.002,0xe1cfaf,'stone',[Math.sin(a)*.041,0,Math.cos(a)*.041],[0,a,0]);
+    panel(p,.007,.002,0xffffff,'sourceStone',[Math.sin(a)*.041,0,Math.cos(a)*.041],[0,a,0],'base',{tile:7,project:cylindrical(.05,lo,hi)});
     panel([[0,lo+.03],[.004,lo+.08],[.004,hi-.06],[0,hi-.025],[-.003,hi-.06],[-.003,lo+.08]],.001,0,BRIGHT,'alloy',[Math.sin(a)*.047,0,Math.cos(a)*.047],[0,a,0]);
    }
   }
@@ -285,10 +337,10 @@ function model(T,id,mats,mirror){
   ferrule(.94,.067);loft([[.975,.066],[1.00,.075],[1.028,.082]],BR,'alloy');
   for(const sign of [-1,1]){
    const edge=[[sign*.052,1.006,0],[sign*.109,1.084,0],[sign*.169,1.215,0],[sign*.184,1.337,0],[sign*.163,1.457,0],[sign*.066,1.58,0]];
-   pathRibbon(edge,[.017,.032,.046,.036,.019,.002],[.024,.030,.041,.034,.018,.002],BLACK,'stone','base',8,0,4);
+   pathRibbon(edge,[.017,.032,.046,.036,.019,.002],[.024,.030,.041,.034,.018,.002],0xffffff,'sourceMetal','base',8,0,4,false,{tile:15,project:xy(sign<0?-.22:.035,sign<0?-.035:.22,1.0,1.59),variation:.08});
    for(const s of [-1,1]){tube(edge.map(([x,y,z],j)=>[x+sign*(j===5?0:.023),y,z+s*.022]),.004,AU,'alloy','base',24);}
    const ivory=[[sign*.051,1.017,0],[sign*.084,1.095,0],[sign*.122,1.19,0],[sign*.103,1.26,0],[sign*.096,1.348,0],[sign*.061,1.43,0]];
-   pathRibbon(ivory,[.023,.031,.042,.028,.021,.003],[.032,.039,.042,.033,.027,.002],IVORY,'stone','base',8,0,4);
+   pathRibbon(ivory,[.023,.031,.042,.028,.021,.003],[.032,.039,.042,.033,.027,.002],0xffffff,'sourceStone','base',8,0,4,false,{tile:5,project:xy(sign<0?-.16:.02,sign<0?-.02:.16,1.0,1.45),variation:.10});
    for(const z of [-.035,.035]){tube(ivory.map(([x,y])=>[x+sign*.015,y,z]),.003,BR,'alloy','base',20);
    for(let k=0;k<5;k++){const y=1.14+k*.072,x=sign*(.156+.008*Math.min(k,2)-.022*Math.max(0,k-2));ornamentOnXY(x,y,z*1.04,.006,.009,0x9c63e4,'lumin');}}
   }
@@ -296,7 +348,7 @@ function model(T,id,mats,mirror){
   cyl(.014,.027,.115,1.465,BRIGHT,'alloy',12);ring(.023,.014,1.415);ring(.023,.012,1.51);
   section('null-suspended-crystal',[0,1.284,0],{axis:'y',speed:.22,phase:0,mode:'rotate',amplitude:0});
   const cr=[[-.155,.002],[-.082,.038],[.012,.049],[.083,.037],[.144,.003]];
-  loft(cr,0x8751b8,'glass','null-suspended-crystal',6);
+  loft(cr,0xffffff,'sourceCrystal','null-suspended-crystal',6,{tile:6,project:cylindrical(.050,-.155,.144)});
   for(const s of [-1,1]){line([[0,-.085,s*.031],[.018,.01,s*.039]],.0028,0x9251d8,'lumin','null-suspended-crystal');line([[.018,.01,s*.039],[-.006,.082,s*.026]],.0024,0x9251d8,'lumin','null-suspended-crystal');}
  }else if(id==='sable-codex'){
   root.name='Sable Codex';root.userData.arcanaHover=true;
@@ -308,7 +360,7 @@ function model(T,id,mats,mirror){
   function pageSurface(sign,layer,cover=false,s='base'){
    const width=w-(cover?0:.022)-Math.max(0,layer)*.0060,ht=h-(cover?0:.016)-Math.max(0,layer)*.0015;
    const thickness=cover?.024:.0040,base=bz+(cover?-.016:.005+layer*.002);
-   const n=16,m=4,vs=[],tri=[];
+   const n=16,m=4,vs=[],tri=[],frontTri=[],uv=[];
    // Moving outward from the central spine, leaves fan apart in depth,
    // the outer corners naturally sweep upward. Each page has genuine
    // thickness, a curved surface and independently sculpted boundaries.
@@ -319,11 +371,11 @@ function model(T,id,mats,mirror){
     const cross=.009*(u*u)*Math.sin(Math.PI*t)+.003*u*Math.sin(t*Math.PI);
     return [sign*(.012+width*t),y,base+bow+cross+zOff];
    };
-   for(let side=0;side<2;side++)for(let i=0;i<=n;i++)for(let j=0;j<=m;j++)vs.push(pos(i/n,-1+2*j/m,side?thickness:0));
+   for(let side=0;side<2;side++)for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){vs.push(pos(i/n,-1+2*j/m,side?thickness:0));uv.push([i/n,j/m]);}
    const count=(n+1)*(m+1),at=(side,i,j)=>side*count+i*(m+1)+j;
-   const face=(a,b,c,reverse=false)=>tri.push((reverse!==(sign<0))?[a,c,b]:[a,b,c]);
+   const face=(a,b,c,reverse=false,dst=tri)=>dst.push((reverse!==(sign<0))?[a,c,b]:[a,b,c]);
    for(let side=0;side<2;side++)for(let i=0;i<n;i++)for(let j=0;j<m;j++){
-    const a=at(side,i,j),b=at(side,i+1,j),c=at(side,i,j+1),d=at(side,i+1,j+1);face(a,b,c,side===0);face(c,b,d,side===0);
+    const a=at(side,i,j),b=at(side,i+1,j),c=at(side,i,j+1),d=at(side,i+1,j+1);const target=layer===6&&side===1?frontTri:tri;face(a,b,c,side===0,target);face(c,b,d,side===0,target);
    }
    for(let i=0;i<n;i++)for(const j of [0,m]){
     const a=at(0,i,j),b=at(0,i+1,j),c=at(1,i,j),d=at(1,i+1,j);face(a,b,c,j===m);face(c,b,d,j===m);
@@ -331,7 +383,8 @@ function model(T,id,mats,mirror){
    for(let j=0;j<m;j++)for(const i of [0,n]){
     const a=at(0,i,j),b=at(0,i,j+1),c=at(1,i,j),d=at(1,i,j+1);face(a,b,c,i===0);face(c,b,d,i===0);
    }
-   add(gTri(vs,tri),'stone',cover?0x222328:0x312a22,[0,0,0],[0,0,0],[1,1,1],s,.18);
+   add(gTri(vs,tri,uv),cover?'sourceStone':'stone',cover?0xffffff:0x312a22,[0,0,0],[0,0,0],[1,1,1],s,.12,cover?{tile:12}:null);
+   if(frontTri.length)add(gTri(vs,frontTri,uv),'sourcePage',0xffffff,[0,0,0],[0,0,0],[1,1,1],s,.016,{tile:sign<0?0:1,book:true});
    // Raised copper line along the page outlines, with subdued dark faces.
    for(const v of [-1,1]){
     const pp=[];for(let i=0;i<=n;i++)pp.push(pos(i/n,v,thickness+.0005));
@@ -350,39 +403,8 @@ function model(T,id,mats,mirror){
     torus(.047,.0025,BR,emblem,[0,0,0],'alloy',s,INT,[.9,1,1],24,5);
     ornamentOnXY(emblem[0],emblem[1],emblem[2]-.003,.028,.054,AU,'alloy',s);
    }
-   if(layer===6){
-    // Each glyph is laid on the bowed page surface. Strokes in the
-    // main sigil arc and pseudo-rune script remain attached from every
-    // angle and use a muted old-copper glow.
-    const pp=(u,v)=>pos(u,v,thickness+.002);
-    const mark=(pts,r=.0010,c=0xcb792f)=>{
-     const verts=[],faces=[];
-     for(let j=1;j<pts.length;j++){const a=new T.Vector3(...pp(...pts[j-1])),b=new T.Vector3(...pp(...pts[j]));const offset=new T.Vector3().subVectors(b,a).normalize().cross(new T.Vector3(0,0,1)).multiplyScalar(r),n=verts.length;
-      verts.push(a.clone().add(offset).toArray(),a.clone().sub(offset).toArray(),b.clone().add(offset).toArray(),b.clone().sub(offset).toArray());faces.push([n,n+2,n+1],[n+1,n+2,n+3]);}
-     if(verts.length)add(gTri(verts,faces),'lumin',c,[0,0,0],[0,0,0],[1,1,1],s);
-    };
-    const ring=(rt,rv,c)=>{
-     const arr=[];for(let j=0;j<=28;j++){const a=j*INT/28;arr.push(pp(.54+Math.cos(a)*rt,.20+Math.sin(a)*rv));}
-     tube(arr,.0013,c,'lumin',s,28);
-    };
-    ring(.19,.30,0xd99646);ring(.115,.185,0xd99646);
-    mark([[.54,-.13],[.54,.53]],.0013,0xd99646);mark([[.33,.2],[.75,.2]],.0013,0xd99646);
-    for(const [u,v] of [[.54,.49],[.54,-.10],[.35,.20],[.73,.20]])mark([[u-.025,v],[u,v+.035],[u+.025,v],[u,v-.035],[u-.025,v]],.0009,0xebb46c);
-    for(let row=0;row<11;row++){
-     const v=-.93+row*.175;
-     for(let j=0;j<9;j++){
-      const u=.06+j*.104+(row%2)*.011;if(v>-.13&&v<.57&&u>.30&&u<.78)continue;
-      const d=.032+((row*7+j*3)%4)*.008,q=.026+((row+j)%3)*.014;
-      const glyph=(row*11+j)%5;
-      const g=glyph===0?[[u,v],[u+d,v+q],[u+d*.75,v-q]]:
-       glyph===1?[[u,v-q],[u+d,v+q],[u+d*1.4,v-q],[u+d*.3,v-q]]:
-       glyph===2?[[u,v+q],[u+d*.45,v-q],[u+d,v+q]]:
-       glyph===3?[[u,v-q],[u,v+q],[u+d,v+q],[u+d,v]]:
-                  [[u,v],[u+d,v],[u+d*.5,v+q],[u+d*.5,v-q]];
-      mark(g,.00072,((row+j)%4===0)?0xdfa358:0xae692d);
-     }
-    }
-   }
+   // Front glyphs come from the exact source page designs, rather than
+   // generic procedural text. Rear/inner page geometry remains authored.
   }
   for(const sign of [-1,1]){pageSurface(sign,-1,true);for(let i=0;i<=6;i++){pageSurface(sign,i);}}
   cyl(.031,.031,.391,0,BLACK,'stone',20,0,.096);
@@ -401,31 +423,31 @@ function model(T,id,mats,mirror){
   // unpictured handle extending beneath the art-identical form.
   root.userData.arcanaHover=true;
   section('reliquary-orb',center,{axis:'y',speed:.24,phase:mirror?1.2:0,mode:'float',amplitude:.009});
-  const orbSurface=facetSphere(r,COBALT,'reliquary-orb',2);
+  const orbSurface=facetSphere(r,0xffffff,'reliquary-orb',2,{tile:8,project:spherical(r),variation:.16});
   const front=r*.966;
   torus(r*.285,r*.054,AU,[0,0,front],[0,0,0],'alloy','reliquary-orb',INT,[1,1,1],40,7);
   torus(r*.346,r*.013,BRIGHT,[0,0,front-r*.018],[0,0,0],'alloy','reliquary-orb');
   torus(r*.244,r*.016,BR,[0,0,front+r*.022],[0,0,0],'alloy','reliquary-orb');
-  sphere(r*.238,0x2ca9e5,[0,0,front],[1,1,.30],'glass','reliquary-orb',2);
+  sphere(r*.238,0xffffff,[0,0,front],[1,1,.30],'sourceCrystal','reliquary-orb',2,{tile:10,project:xy(-r*.238,r*.238,-r*.238,r*.238)});
   sphere(r*.090,0x6bdaee,[0,0,r*1.045],[1,1,.23],'lumin','reliquary-orb',1);
   // Three thick beveled bronze plates conform to the orb like curved
   // bands in the concept reference. Width is independent of thickness.
   for(let i=0;i<3;i++){
-   const a=Math.PI*.5+i*INT/3,rows=22,verts=[],faces=[];
+   const a=Math.PI*.5+i*INT/3,rows=22,verts=[],faces=[],uv=[];
    function band(t,edge=0,R=1.023){
     const theta=.292+t*(Math.PI-.575);
     const w=(.087+.034*Math.cos(t*INT)+.032*Math.cos((t-.5)*Math.PI))/(Math.max(.29,Math.sin(theta)));
     const phi=a+edge*w;
     return [Math.cos(phi)*Math.sin(theta)*r*R,Math.sin(phi)*Math.sin(theta)*r*R,Math.cos(theta)*r*R];
    }
-   for(let j=0;j<=rows;j++)for(const [edge,R] of [[-1,1.002],[-.90,1.039],[.90,1.039],[1,1.002]])verts.push(band(j/rows,edge,R));
+   for(let j=0;j<=rows;j++)for(const [edge,R] of [[-1,1.002],[-.90,1.039],[.90,1.039],[1,1.002]]){verts.push(band(j/rows,edge,R));uv.push([j/rows,(edge+1)*.5]);}
    // outward winding corrected empirically with spherical surface normal
    const tri=(a,b,c)=>{
     const v=new T.Vector3(...verts[a]),n=new T.Vector3(...verts[b]).sub(v).cross(new T.Vector3(...verts[c]).sub(v));
     faces.push(n.dot(v)>0?[a,b,c]:[a,c,b]);
    };
    for(let j=0;j<rows;j++)for(let k=0;k<3;k++){const a=j*4+k,b=a+1,c=a+4,d=b+4;tri(a,b,c);tri(b,d,c);}
-   add(gTri(verts,faces),'alloy',BR,[0,0,0],[0,0,0],[1,1,1],'reliquary-orb');
+   add(gTri(verts,faces,uv),'sourceMetal',0xffffff,[0,0,0],[0,0,0],[1,1,1],'reliquary-orb',.06,{tile:9});
    // Raised gilded border follows the sculpted curvature along both sides.
    for(const edge of [-.83,.83]){
     const pts=Array.from({length:13},(_,j)=>band(j/12,edge,1.045));
@@ -476,6 +498,7 @@ function model(T,id,mats,mirror){
 }
 export function createArcanaProp(T,id,{mirror=false}={}){
  let c=templates.get(T);if(!c){c={mats:materials(T),byId:new Map()};templates.set(T,c);}
+ preparePhotoMaterials(T,c.mats,id);
  const key=id+'|'+mirror;if(!c.byId.has(key))c.byId.set(key,model(T,id,c.mats,mirror));
  return c.byId.get(key).clone(true);
 }

@@ -1,0 +1,86 @@
+{
+  "tier": "standard",
+  "count": 55,
+  "grips": 77,
+  "maxError": 5.79553433516819e-16,
+  "minDot": 0.9999999999999998,
+  "geometryRows": [
+    {
+      "id": "glass-choir",
+      "triangles": 13514,
+      "meshes": 7,
+      "depth": 0.18337999284267426
+    },
+    {
+      "id": "cinder-orrery",
+      "triangles": 21976,
+      "meshes": 12,
+      "depth": 0.43506017327308655
+    },
+    {
+      "id": "null-canticle",
+      "triangles": 14548,
+      "meshes": 7,
+      "depth": 0.164000004529953
+    },
+    {
+      "id": "sable-codex",
+      "triangles": 15480,
+      "meshes": 6,
+      "depth": 0.1721157431602478
+    },
+    {
+      "id": "thunder-reliquary",
+      "triangles": 23264,
+      "meshes": 10,
+      "depth": 0.344932496547699
+    }
+  ],
+  "rows": [
+    {
+      "id": "glass-choir",
+      "family": "rivet",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "cinder-orrery",
+      "family": "rivet",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "null-canticle",
+      "family": "survey",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "sable-codex",
+      "family": "aegis",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "thunder-reliquary",
+      "family": "weavers",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

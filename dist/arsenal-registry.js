@@ -7,7 +7,7 @@ const row=(id,name,family,role,affinity,story,parts,cost,damage,spells=null)=>Ob
 export const NEW_ARSENAL=Object.freeze([
  row('sunken-crown','Sunken Crown','rivet','Compact relic greatblade','waltz','Dredged from beneath the silent western gate, this scarlet crown was carried back upright by the forge apprentices.',[['Pierced bronze lattice','Four open voids distinguish the crown from a solid slab.'],['Scarlet armor cheeks','Weathered overlapping plates flank its pale tapered silhouette.'],['Circular crown seal','A bronze halo marks the recovered relic.']],1.13,1.10),
  row('ashglass-crescent','Ashglass Crescent','rivet','Curved relic blade','waltz','A kiln cooled around a crescent of azure glass. Its light never quite went out.',[['Azure glass crescent','A luminous translucent-looking field follows the ornamented curve.'],['Fan-shaped bronze collar','Ivory fan plates edged in bronze frame the hand lane.'],['Curved black grip','Dark binding contrasts with the copper-colored fittings.']],.92,.91),
- row('oathglass-rapier','Oathglass Rapier','rivet','Duelist relic · shared one-hand gestures','halo','A duelist of the eastern gallery sealed an oath inside a fragment of luminous glass.',[['Crystal cage','An open geometric guard frames the luminous oath crest.'],['Narrow silver profile','A fine tapered decorative silhouette reads against the arena floor.'],['Roman bust finial','A marble-colored sculpted effigy tops the dark grip.']],.84,.80),
+ row('oathglass-rapier','Oathglass Rapier','rivet','Duelist relic · original point protocol','halo','A duelist of the eastern gallery sealed an oath inside a fragment of luminous glass.',[['Crystal cage','An open geometric guard frames the luminous oath crest.'],['Narrow silver profile','A fine tapered decorative silhouette reads against the arena floor.'],['Roman bust finial','A marble-colored sculpted effigy tops the dark grip.']],.84,.80),
  row('eclipse-talon','Eclipse Talon','weavers','Paired crescent relics','waltz','The Loom Room recovered these twin crescents after the eclipse. Their violet light returns when both are together.',[['Matched curved silhouettes','The right and left halves are distinct mirrored pieces.'],['Bronze circular centers','Bright hubs separate the dark body layers.'],['Magenta veins','Small luminous magenta accents follow the carved profile.']],1.05,1.03),
  row('thornwheel','Thornwheel','survey','Long ornamental reaper','halo','A ruined garden observatory offered its thorn-shaped relic to the ring.',[['Open wheel ornament','The bronze ring keeps its interior visible.'],['Sweeping segmented crescent','Ivory-metal and dark carved sections with cyan head insets define the tall silhouette.'],['Long red-bound stave','The crimson wrapping distinguishes the carrying section.']],1.12,1.08),
  row('carillon-maul','Carillon Maul','anvil','Twin-bell heavy relic','waltz','Two ceremonial bells recovered from the South Gate still carry the sound of the last shift.',[['Twin bronze bells','Separate bronze bell silhouettes with laurel relief make its visual mass legible.'],['Architectural yoke','Arched dark supports and an open crown link the bells visually.'],['Circular pommel','A ring ornament completes the silhouette.']],1.17,1.13),
@@ -30,16 +30,29 @@ export const arsenalFamily=id=>arsenalEntry(id)?.family??id;
 export const arsenalIsNew=id=>Object.hasOwn(newById,id);
 export const arsenalIsFocus=id=>!!arsenalEntry(id)?.spells;
 export const arsenalFocusSlots=id=>arsenalEntry(id)?.spells??null;
-const focusPoints=Object.freeze({'glass-choir':[0,.70,0],'cinder-orrery':[0,.71,0],'null-canticle':[0,1.284,0],'sable-codex':[0,0,.23],'thunder-reliquary':[0,.16,.16]});
+const focusPoints=Object.freeze({'glass-choir':[0,.70,0],'cinder-orrery':[0,.71,0],'null-canticle':[0,1.284,0],'sable-codex':[0,0,.345],'thunder-reliquary':[0,.355,.243]});
 export const arsenalFocusPoint=id=>Object.hasOwn(focusPoints,id)?focusPoints[id]:null;
-// Only adjust affordable reserve / fictional damage. Exact pose family,
-// action, timing, contact phase, angle and reach are unchanged on all items.
+// Preserve family and original clocks. Oathglass opts into a new fictional
+// narrow light-point presentation; other props keep family footprint.
 // Cached by original move object to avoid per-frame allocations.
 const variants=new WeakMap();
+// One authored flourish per relic gives the shared motion families an
+// original anticipation/recovery accent without changing contact clocks.
+const signatureActions=Object.freeze({
+ 'sunken-crown':['rivet-cleave','crown-rise'],
+ 'ashglass-crescent':['rivet-return','ash-orbit'],
+ 'eclipse-talon':['weavers-double','eclipse-open'],
+ 'thornwheel':['survey-rake','thorn-wheel'],
+ 'carillon-maul':['anvil-drop','carillon-toll'],
+ 'caldera-axe':['anvil-upper','caldera-bloom'],
+ 'lantern-glaive':['survey-thrust','lantern-guide'],
+ gateward:['aegis-drop','gateward-seal'],
+ 'rift-talons':['weavers-shear','rift-glimmer']
+});
 const moveLabels=Object.freeze({
  'sunken-crown':['Crown Sweep','Falling Crown','Royal Return'],
  'ashglass-crescent':['Ash Sweep','Glassfall','Cinder Return'],
- 'oathglass-rapier':['Oath Arc','Shard Fall','Vow Return'],
+ 'oathglass-rapier':['Oath Point','Shard Fall','Vow Return'],
  'eclipse-talon':['Eclipse Cross','Night Shear','Twin Return'],
  'thornwheel':['Thorn Extension','Wheel Rake','Briar Check'],
  'carillon-maul':['Great Toll','Bell Drive','Resonant Lift'],
@@ -55,7 +68,9 @@ export function arsenalMove(id,base){
  let entries=variants.get(base);if(!entries){entries=new Map();variants.set(base,entries);}
  if(!entries.has(id)){
   const slot=FORGE_MOVES[item.family]?.indexOf(base)??-1,name=slot>=0?moveLabels[id]?.[slot]:null;
-  entries.set(id,Object.freeze({...base,...(name?{name}:{}),cost:Math.max(1,Math.round(base.cost*item.cost)),damage:Math.max(1,Math.round(base.damage*item.damage))}));
+  const skill=signatureActions[id];
+  const gesture=id==='oathglass-rapier'&&base.action==='rivet-sweep'?{arsenalGesture:'oath-point',short:'Point',pose:'thrust',angle:.50,width:.48}:skill?.[0]===base.action?{arsenalGesture:skill[1]}:{};
+  entries.set(id,Object.freeze({...base,...(name?{name}:{}),...gesture,cost:Math.max(1,Math.round(base.cost*item.cost)),damage:Math.max(1,Math.round(base.damage*item.damage))}));
  }
  return entries.get(id);
 }

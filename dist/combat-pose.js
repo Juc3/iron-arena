@@ -1,3 +1,4 @@
+import {sampleArsenalPose} from './arsenal-motion.js';
 import {makeRollStow,rollStowPhase} from './forge-roll-stow.js';
 import {applyForgeChargeGrip,applyForgeChargeFreeArm} from './forge-charge-art.js';
 import {applyArmedIdleGrip} from './armed-idle-art.js';
@@ -269,7 +270,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  const v=Array(7).fill(0),vo=Array(7).fill(0),vf=Array(6).fill(0),vfo=Array(6).fill(0);
  const leadPhase=[0,0,0],pairedPhase=[0,0,0],propShaft=new T.Vector3(0,1,0),contactQ=new T.Quaternion();
  const indexContact=(object,frame,offhand=false)=>{
-  const angle=forgeContactTwist(frame,offhand);
+  const angle=frame?.move?.arsenalGesture==='oath-point'?0:forgeContactTwist(frame,offhand);
   if(angle)object.quaternion.multiply(contactQ.setFromAxisAngle(propShaft,angle));
  };
  const performancePose=new Float32Array(7),activeBodyPose=new Float32Array(3),counterPose=new Float32Array(4);
@@ -483,6 +484,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false,variationAllowed=true){
   // Genuine moves author the requested handle and body path. Legacy drills
   // still use the audited original path; both share the exact same grip solve.
+  if(sampleArsenalPose(frame,buffer,first,other)){if(variationAllowed&&frame.move.arsenalGesture!=='oath-point')applyPerformanceGrip(buffer,frame,first,other);return;}
   if(sampleForgeAction(frame,buffer,first,other)){if(variationAllowed)applyPerformanceGrip(buffer,frame,first,other);return;}
   const [i,j,u]=phase;for(let k=0;k<buffer.length;k++)buffer[k]=mix(data[i][k],data[j][k],u);
   applyForgeSwing(equipped,frame,buffer,variant,first,other);
@@ -607,7 +609,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
   if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
   if(variationAllowed&&!first){applyArmedIdleGrip(v,armedIdle);applyForgeChargeGrip(v,equipped,chargeArt);}
-  const animateCast=!poseFrame&&!staged&&authoredMotion&&!reduced&&castArt?.active;
+  const animateCast=!poseFrame&&(!staged||preview)&&authoredMotion&&!reduced&&castArt?.active;
   if(animateCast)applyForgeCastGrip(v,equipped,castArt);
   const [x,y,z,rx,ry,rz,twist]=v;
   if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion,variationAllowed);
@@ -618,8 +620,8 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
   // Sample the body acting against the authoritative animation phase. Carry
   // the same chest correction into the prop and solve both wrists afterward.
-  let correctionX=!staged&&!reduced&&Number.isFinite(leanX)?leanX:0;
-  let correctionZ=!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0;
+  let correctionX=(!staged||preview&&animateCast)&&!reduced&&Number.isFinite(leanX)?leanX:0;
+  let correctionZ=(!staged||preview&&animateCast)&&!reduced&&Number.isFinite(leanZ)?leanZ:0;
   if(authoredMotion&&!reduced&&(!staged||preview)&&samplePraetorMotion(poseFrame,performancePose)){
    // A bounded non-contact expression pulse adds anticipation/recovery
    // silhouette without changing the active contact pose.

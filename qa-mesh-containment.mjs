@@ -32,7 +32,7 @@ function holdNode(o,stop,predicate){
 }
 const localPoint=new T.Vector3(),propPoint=new T.Vector3(),bodyPoint=new T.Vector3(),
  instance=new T.Matrix4(),instanceScale=new T.Vector3();
-export function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction,action=null}){
+export function checkSpatial(assembly,first,id,{pace,step,variant,weight,reaction,action=null,collect=null}){
   assembly.updateWorldMatrix(true,true);
   const geometry=[];const pieces=[];
   assembly.traverseVisible(n=>{
@@ -77,7 +77,12 @@ export function checkSpatial(assembly,first,id,{pace,step,variant,weight,reactio
      const intentionalGrip=b.hand&&radial<.066&&(Math.abs(axial)<.069||(gripY!==0&&Math.abs(axial-gripY)<.069));
      if(intentionalGrip)continue;
      bodyPoint.copy(localPoint).applyMatrix4(b.inv);
-     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint))assert.fail(`${first?'viewmodel':'world'} ${action??id} variant ${variant} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace} (weight ${weight}, reaction ${reaction}): ${a.n.name} enters ${b.n.name}`);
+     const pair=collect?a.n.name+' enters '+b.n.name:null;
+     if(collect?.has(pair))continue;
+     if(b.box.containsPoint(bodyPoint)&&intersectVolume(b.n.geometry,bodyPoint)){
+      if(collect)collect.add(pair);
+      else assert.fail(`${first?'viewmodel':'world'} ${action??id} variant ${variant} ${step?.phase??'idle'} ${step?.phaseProgress??0}/${pace} (weight ${weight}, reaction ${reaction}): ${a.n.name} enters ${b.n.name}`);
+     }
     }
    }
   }

@@ -1,0 +1,83 @@
+{
+  "sunken-crown": {
+    "source": "01-sunken-crown.png",
+    "faceCrop": [
+      265,
+      980
+    ],
+    "maskPixels": 89929,
+    "atlasBytes": {
+      "face": 93984,
+      "normal": 64130,
+      "orm": 12948,
+      "emission": 872,
+      "edge": 11184,
+      "wrap": 11006
+    }
+  },
+  "ashglass-crescent": {
+    "source": "02-ashglass-crescent.png",
+    "faceCrop": [
+      240,
+      890
+    ],
+    "maskPixels": 54733,
+    "atlasBytes": {
+      "face": 84124,
+      "normal": 57378,
+      "orm": 11182,
+      "emission": 6556,
+      "edge": 12518,
+      "wrap": 9900
+    }
+  },
+  "oathglass-rapier": {
+    "source": "03-oathglass-rapier.png",
+    "faceCrop": [
+      181,
+      942
+    ],
+    "maskPixels": 21110,
+    "atlasBytes": {
+      "face": 28700,
+      "normal": 21012,
+      "orm": 3676,
+      "emission": 604,
+      "edge": 9770,
+      "wrap": 9628,
+      "rear-finial": 27012
+    }
+  },
+  "eclipse-talon": {
+    "source": "04-eclipse-talon.png",
+    "faceCrop": [
+      240,
+      605
+    ],
+    "maskPixels": 40445,
+    "atlasBytes": {
+      "face": 71856,
+      "normal": 50508,
+      "orm": 9694,
+      "emission": 490,
+      "edge": 12440,
+      "wrap": 16704
+    }
+  },
+  "thornwheel": {
+    "source": "05-thornwheel.png",
+    "faceCrop": [
+      440,
+      834
+    ],
+    "maskPixels": 42157,
+    "atlasBytes": {
+      "face": 56872,
+      "normal": 36654,
+      "orm": 7964,
+      "emission": 778,
+      "edge": 15484,
+      "wrap": 31266
+    }
+  }
+}

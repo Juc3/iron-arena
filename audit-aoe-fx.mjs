@@ -19,7 +19,7 @@ for(const [id,spec] of Object.entries(AOE_SPELLS))for(const reduced of [false,tr
    for(const o of moths.children){o.getMatrixAt(i,mat);assert(mat.elements.every(Number.isFinite));sparkTransforms++;}
   }
  }else if(id==='waltz'){
-  assert(waltz.visible);assert.equal(waltz.children[4].visible,reduced);assert.equal(waltz.children[3].visible,!reduced);assert(Math.abs(waltz.rotation.y-(reduced?0:waltzAngle(a,age)))<1e-12);assert.equal(waltz.position.x,x);assert.equal(waltz.position.z,z);
+  assert(waltz.visible);assert.equal(waltz.children[4].visible,true);assert.equal(waltz.children[3].visible,!reduced);assert(Math.abs(waltz.rotation.y-(reduced?0:waltzAngle(a,age)))<1e-12);assert.equal(waltz.position.x,x);assert.equal(waltz.position.z,z);
  }else{
   assert(halo.visible);assert.equal(halo.children[3].visible,!reduced);assert.equal(halo.scale.x,haloRadius(a,age));assert.equal(halo.scale.y,1);assert.equal(halo.scale.z,haloRadius(a,age));
  }

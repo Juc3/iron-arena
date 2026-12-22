@@ -16,71 +16,71 @@ const palette={
  lemon:0xffd37a, green:0x8cff9e, crystalGreen:0x53c884, crystalLilac:0xa575da,
  paleCrystal:0xeedaff
 };
-function hash(x,y,s){let v=Math.sin(x*127.13+y*311.69+s*41.79)*43758.5453;return v-Math.floor(v);}
-function noise(x,y,s) {
- const a=Math.floor(x), b=Math.floor(y); let f=x-a,g=y-b; f=f*f*(3-2*f);g=g*g*(3-2*g);
- return (1-g)*((1-f)*hash(a,b,s)+f*hash(a+1,b,s))+g*((1-f)*hash(a,b+1,s)+f*hash(a+1,b+1,s));
+// Four generated albedo surface studies and their baked relief derivatives
+// live locally with the game. TextureLoader returns a stable Texture immediately;
+// its asynchronous image update doesn't require rebuilding either the material or
+// geometry. Node-only audits use neutral placeholders and make no visual claims.
+const materialSets=new WeakMap();
+const projected={
+ 'carillon-bell':{box:[892,230,1077,393],uv:(x,y)=>[984+(x-(x<0?-.206:.206))*570,230+(.868-y)*650]},
+ 'carillon-yoke':{box:[907,150,1284,337],uv:(x,y)=>[1095+x*548,150+(.942-y)*724]},
+ 'caldera-head':{box:[1096,62,1401,414],uv:(x,y)=>[1307-x*552,62+(1.008-y)*809]},
+ 'lantern-head':{box:[992,22,1284,301],uv:(x,y)=>[1140+x*891,22+(1.588-y)*708]},
+ 'gate-front':{box:[1182,26,1592,410],uv:(x,y)=>[1387+x*539,216-y*497]},
+ 'gate-back':{box:[1177,420,1600,835],uv:(x,y)=>[1387+x*542,628-y*526]},
+ 'rift-cuff':{box:[1165,23,1356,263],uv:(x,y)=>[1260+(x-.017)*768,31+(y-.074)*724]}
+};
+const ordinary={
+ metal:['bronze',.52,.67,.90], shell:['charcoal',.24,.82,.84],
+ ceramic:['ceramic',.06,.83,.95], redPaint:['burgundy',.28,.78,.86], grip:['charcoal',.01,.91,.35]
+};
+function neutral(T,normal=false){
+ const t=new T.DataTexture(new Uint8Array(normal?[128,128,255,255]:[255,255,255,255]),1,1);t.needsUpdate=true;return t;
 }
-// Deterministic tiny, tileable weathering maps; all artifacts share them. No DOM,
-// fetch or dynamic GPU generation; this also works in the Node model audits.
-function weather(T,kind) {
- // Tileable 256px authored surface detail. Deterministic Voronoi boundaries
- // create hairline fracture networks, with directional abrasion on metal.
- const n=256,c=new Uint8Array(n*n*4),b=new Uint8Array(n*n*4),r=new Uint8Array(n*n*4),h=new Float32Array(n*n);
- const ceramic=kind==='ceramic',metal=kind==='metal',grip=kind==='grip';
- const grid=10, seeds=Array.from({length:grid*grid},(_,i)=>[hash(i%grid,Math.floor(i/grid),21),hash(i%grid,Math.floor(i/grid),29)]);
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-  const u=x/n,v=y/n,p=TAU*u,q=TAU*v,px=u*grid,py=v*grid,cx=Math.floor(px),cy=Math.floor(py);
-  let f1=99,f2=99;
-  if(ceramic)for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
-   const xx=cx+i,yy=cy+j,st=seeds[((yy+grid)%grid)*grid+((xx+grid)%grid)];
-   const d=(xx+.18+.64*st[0]-px)**2+(yy+.18+.64*st[1]-py)**2;
-   if(d<f1){f2=f1;f1=d;}else if(d<f2)f2=d;
+function getSet(T){if(!materialSets.has(T))materialSets.set(T,{mats:{},pending:[],maps:new Map()});return materialSets.get(T);}
+function getMat(T,key){
+ const set=getSet(T);
+ if(set.mats[key])return set.mats[key];
+ function tex(kind,type,projection=false){
+  const k=kind+'/'+type;if(set.maps.has(k))return set.maps.get(k);
+  const color=type==='color'||type==='projection';
+  let t;
+  if(typeof document==='undefined'){t=neutral(T,!color);if(color)t.colorSpace=T.SRGBColorSpace;}
+  else{
+   let settle;set.pending.push(new Promise(resolve=>{settle=resolve;}));
+   t=new T.TextureLoader().load(new URL('./arsenal/materials/heavy-'+kind+'-'+type+'.webp',import.meta.url).href,
+    ()=>settle(true),undefined,()=>settle(false));
+   t.wrapS=t.wrapT=projection?T.ClampToEdgeWrapping:T.RepeatWrapping;
+   t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=2;
+   if(color)t.colorSpace=T.SRGBColorSpace;
   }
-  const crack=ceramic?Math.max(0,1-Math.abs(f2-f1)/.047):0;
-  const broad=.50+.14*Math.sin(p*3+Math.sin(q*5))+.13*Math.cos(q*7+Math.sin(p*9))+.10*Math.sin(p*11+q*13);
-  const grit=hash(x,y,13), grain=.04*Math.sin(p*63+q*87)+.025*Math.sin(p*130-q*73);
-  // Stochastic localized wear and oxidized surface, not broad rubber blobs.
-  const scratch=Math.max(0,Math.sin(p*104+q*23+.4*Math.sin(q*9))-.993)*65*(.25+.75*hash(Math.floor(x/8),Math.floor(y/32),33));
-  const pit=grit>.994?.18:0;
-  const cell=.10*hash(cx,cy,39), fracture=ceramic?crack*.22:crack*.025;
-  const surface=broad+cell+grain*.45-fracture-pit+scratch*.05;
-  h[y*n+x]=surface+grain*.36+(grit-.5)*.024;
-  let tint=.77+.19*broad+grain*.30+cell*.30-fracture-pit+scratch*.10;
-  if(metal)tint-=Math.max(0,.33-broad)*.25;
-  if(grip)tint=.76+broad*.16+Math.sin(p*54+q*54)*.025;
-  tint=Math.round(255*Math.min(1,Math.max(.20,tint)));
-  const z=(y*n+x)*4; c[z]=tint;c[z+1]=Math.round(tint*.986);c[z+2]=Math.round(tint*.967);c[z+3]=255;
-  const rough=Math.round(255*Math.max(.55,Math.min(1,.84+(1-surface)*.13-scratch*.12)));
-  r[z]=r[z+1]=r[z+2]=rough;r[z+3]=255;
+  set.maps.set(k,t);return t;
  }
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-  const dx=(h[y*n+((x+1)%n)]-h[y*n+((x+n-1)%n)])*(ceramic?2.2:metal?1.65:.75);
-  const dy=(h[((y+1)%n)*n+x]-h[((y+n-1)%n)*n+x])*(ceramic?2.2:metal?1.65:.75);
-  const m=Math.hypot(dx,dy,1),j=(y*n+x)*4;
-  b[j]=Math.round(127.5*(1-dx/m));b[j+1]=Math.round(127.5*(1-dy/m));b[j+2]=Math.round(127.5*(1+1/m));b[j+3]=255;
- }
- function tx(data,srgb=false){const t=new T.DataTexture(data,n,n,T.RGBAFormat,T.UnsignedByteType);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;}
- return {map:tx(c,true),normalMap:tx(b),roughnessMap:tx(r)};
+ const std=(kind,metalness,roughness,bump)=>new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,map:tex(kind,'color'),normalMap:tex(kind,'normal'),metalness,roughness,normalScale:new T.Vector2(bump,bump)});
+ let mat;
+ if(ordinary[key])mat=std(...ordinary[key]);
+ else if(projected[key]){
+  const map=tex(key,'projection',true);
+  mat=new T.MeshStandardMaterial({vertexColors:false,color:0xffffff,map,normalMap:tex(key,'relief',true),metalness:.26,roughness:.75,normalScale:new T.Vector2(.82,.82),emissive:0xffffff,emissiveMap:map,emissiveIntensity:.075});
+ }else if(key==='crystal')mat=new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.14,roughness:.18,emissive:0x37104f,emissiveIntensity:.48});
+ else if(key==='jadeCrystal')mat=new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.09,roughness:.20,emissive:0x075728,emissiveIntensity:.42});
+ else if(key==='hot')mat=new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false});
+ else throw Error('Unknown ceremonial material '+key);
+ set.mats[key]=mat;return mat;
 }
-const allMaterials=new WeakMap();
-function materials(T){
- if(allMaterials.has(T))return allMaterials.get(T);
- const metalTex=weather(T,'metal'),ceramicTex=weather(T,'ceramic'),gripTex=weather(T,'grip');
- const basic={vertexColors:true,color:0xffffff};
- const std=(tex,metalness,roughness,bump)=>new T.MeshStandardMaterial({...basic,...tex,metalness,roughness,normalScale:new T.Vector2(bump,bump)});
- const m={
-  metal:std(metalTex,.55,.71,.59), shell:std(metalTex,.22,.84,.55), ceramic:std(ceramicTex,.06,.90,.63), grip:std(gripTex,.01,.95,.22),
-  crystal:new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.16,roughness:.23,emissive:0x493360,emissiveIntensity:.34}),
-  jadeCrystal:new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.11,roughness:.22,emissive:0x09522a,emissiveIntensity:.55}),
-  hot:new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false})
- };
- allMaterials.set(T,m);return m;
+export async function heavyTexturesReady(T,id=null){
+ // Optional prewarm can target one artifact. Audit calls without an ID
+ // intentionally await all authored 3D surface textures before capture.
+ if(id)createHeavyProp(T,id);
+ else for(const key of [...Object.keys(ordinary),...Object.keys(projected)])getMat(T,key);
+ return (await Promise.all(getSet(T).pending)).every(Boolean);
 }
 function template(T,id){
  const batches=new Map(),root=new T.Group(),rotY=new T.Matrix4().makeRotationY(-PI/2);
- root.name=titles[id];let clockHead=false;
+ root.name=titles[id];let clockHead=false,liftRiftCuff=false,projection=null;
  function add(role,c,g,x=0,y=0,z=0,o={}){
+  if(role==='shell'&&(c==='terra'||c==='red'))role='redPaint';
+  if(projection&&role!=='hot'&&role!=='crystal'&&role!=='jadeCrystal')role=projection;
   const {rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,section='base'}=o;
   const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),indices=g.index;
   const key=section+'/'+role;let b=batches.get(key);
@@ -88,17 +88,27 @@ function template(T,id){
   const baseVertex=b.p.length/3;
   const mx=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz));
   if(clockHead)mx.premultiply(rotY);
+  if(liftRiftCuff)mx.premultiply(new T.Matrix4().makeTranslation(0,.172,0));
   const nm=new T.Matrix3().getNormalMatrix(mx),v=new T.Vector3(),normal=new T.Vector3(),rgb=new T.Color(typeof c==='string'?palette[c]:c);
   const oxide=role==='hot'?0:role==='crystal'||role==='jadeCrystal'?.20:.23;
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(mx);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
+   const projX=clockHead?v.z:v.x,projY=v.y;
    if(id==='lantern-glaive'&&v.y>=1.24){
     const t=Math.min(1,Math.max(0,(v.y-1.24)/.045)),wide=1+.61*t*t*(3-2*t);
     v.x*=wide;normal.x/=wide;normal.normalize();
    }
    const patina=1-oxide*(.50+.27*Math.sin(v.y*69.9+v.x*27.4-v.z*31.1)+.13*Math.sin(v.x*93.6-v.z*54.6+v.y*31)+.10*Math.cos(v.z*119.8+v.y*29));
-   b.p.push(v.x,v.y,v.z);b.n.push(normal.x,normal.y,normal.z);b.rgb.push(rgb.r*patina,rgb.g*patina,rgb.b*patina);
-   if(uv){const scale=g.type==='ExtrudeGeometry'?6:1.3;b.uv.push(uv.getX(i)*scale,uv.getY(i)*scale);}else b.uv.push(v.x*2.6+v.y*1.4,v.z*2.6+v.y*1.8);
+   b.p.push(v.x,v.y,v.z);b.n.push(normal.x,normal.y,normal.z);
+   if(role==='crystal'||role==='jadeCrystal'){
+    const facet=.52+.48*Math.abs(Math.sin(normal.x*6.1+normal.y*4.7+normal.z*9.4)),gleam=Math.pow(Math.abs(Math.cos(normal.x*4.2-normal.z*7.1)),8)*.28;
+    b.rgb.push(rgb.r*facet+gleam*.56,rgb.g*facet+gleam*.56,rgb.b*facet+gleam*.52);
+   }else b.rgb.push(rgb.r*patina,rgb.g*patina,rgb.b*patina);
+   if(projected[role]){
+    const {box,uv:project}=projected[role],q=project(projX,projY);
+    b.uv.push(Math.max(0,Math.min(1,(q[0]-box[0])/(box[2]-box[0]))),Math.max(0,Math.min(1,1-(q[1]-box[1])/(box[3]-box[1]))));
+   }else if(uv){const scale=g.type==='ExtrudeGeometry'?3.2:1;b.uv.push(uv.getX(i)*scale,uv.getY(i)*scale);}
+   else b.uv.push(v.x*2.6+v.y*1.4,v.z*2.6+v.y*1.8);
   }
   // Preserve original indices, skip collapsed source triangles. This avoids
   // expanding and hashing every repeated vertex on iPhone's main thread.
@@ -192,11 +202,13 @@ function template(T,id){
   // Sculpted stepped crossbar and central shrine cap.
   const beam=[[-.338,.846],[-.33,.896],[-.255,.896],[-.245,.923],[-.164,.923],[-.157,.94],[.157,.94],[.164,.923],[.245,.923],[.255,.896],[.33,.896],[.338,.846],[.27,.832],[.215,.851],[.13,.855],[.084,.802],[.084,.70],[-.084,.70],[-.084,.802],[-.13,.855],[-.215,.851],[-.27,.832]];
   panel('metal','darkBronze',beam,.111,.006);
-  panel('shell','graphite',beam.map(([x,y])=>[x*.95,.82+(y-.82)*.91]),.12,.004);
+  projection='carillon-yoke';
+  for(const side of [-1,1])panel('shell','graphite',beam.map(([x,y])=>[x*.965,.82+(y-.82)*.95]),.009,.003,0,0,side*.058);
+  projection=null;
   for(const side of [-1,1]){
    curve('metal','brass',[[side*.32,.875,.066],[side*.25,.896,.066],[side*.18,.919,.066],[side*.08,.925,.066],[0,.925,.066]],.009,{},16);
    curve('metal','bronze',[[side*.306,.842,-.065],[side*.20,.856,-.065],[side*.127,.878,-.065],[side*.07,.817,-.065]],.007,{},12);
-   panel('ceramic','bone',[[side*.174,.909],[side*.115,.902],[side*.076,.878],[side*.061,.851],[side*.107,.86]],.008,.002,0,0,.072);
+   projection='carillon-yoke';panel('ceramic','bone',[[side*.174,.909],[side*.115,.902],[side*.076,.878],[side*.061,.851],[side*.107,.86]],.004,.001,0,0,.063);projection=null;
    for(let k=0;k<3;k++){
     const xx=side*(.103+.014*k),yy=.906-.014*k;
     curve('hot','magma',[[xx,yy,.069],[xx+side*.011,yy-.012,.07],[xx+side*.005,yy-.019,.071]],.0018,{},5);
@@ -210,15 +222,18 @@ function template(T,id){
    // Closed curved lathe profile doubles back on itself to create actual visible
    // bell cavity, rather than an opaque cone. Distinct relief sits outside it.
    const p=[[.052,.868],[.058,.839],[.079,.824],[.092,.812],[.097,.763],[.105,.710],[.124,.666],[.143,.637],[.146,.620],[.136,.616],[.124,.625],[.120,.642],[.098,.691],[.087,.75],[.078,.805],[.05,.816],[.05,.868],[.052,.868]];
-   lathe('metal','bronze',p,x);
+   projection='carillon-bell';lathe('metal','bronze',p.slice(0,9),x);projection=null;
+   lathe('metal','darkBronze',[p[8],...p.slice(9),p[0]],x);
    tube('metal','darkBronze',.069,.085,.022,x,.82,0);
    for(const [y,r] of [[.8,.096],[.775,.101],[.661,.134],[.64,.146]])ring('metal','brass',r,.004,x,y,0,{rx:PI/2},TAU,30);
    // Ivory panels around bell lips, accented with arch-shaped strips.
+   projection='carillon-bell';
    for(let k=0;k<10;k++){
     const a=k*TAU/10, rr=.130, pts=[[-.029,-.012],[.029,-.012],[.027,.013],[.015,.022],[-.015,.022],[-.027,.013]];
     panel('ceramic','bone',pts,.008,.002,x+rr*Math.sin(a),.654,rr*Math.cos(a),{ry:a});
     panel('shell','darkBronze',[[-.011,-.012],[-.011,.005],[0,.014],[.011,.005],[.011,-.012]],.004,.001,x+(rr+.006)*Math.sin(a),.654,(rr+.006)*Math.cos(a),{ry:a});
    }
+   projection=null;
    // Recessed dark patina line and relief vines above the engraved base band.
    for(let k=0;k<8;k++){
     const a=k*TAU/8,co=Math.cos(a),si=Math.sin(a);
@@ -229,6 +244,7 @@ function template(T,id){
    // Glowing suspended clapper (visual only), molded helmet relief and wreath.
    bead('metal','darkBronze',.043,x,.607,0,{sy:.85},1);
    bead('hot','warm',.015,x,.599,.032,{sz:.45});
+   projection='carillon-bell';
    for(const face of [-1,1]){
     const z=face*.102;
     bead('metal','bronze',.045,x,.758,z,{sx:.66,sy:1.12,sz:.39},1);
@@ -238,6 +254,7 @@ function template(T,id){
     laurel(x-.013,.704,z+face*.008,.088,.095,-1);laurel(x+.013,.704,z+face*.008,.088,.095,1);
     curve('hot','magma',[[x,.735,face*.113],[x+.005,.709,face*.125],[x,.687,face*.137]],.003,{},8);
    }
+   projection=null;
   }
   cageArch(0,.716,.067,.083,.14,.013);
   curve('hot','warm',[[0,.753,.085],[0,.825,.085]],.006,{},8);
@@ -259,9 +276,12 @@ function template(T,id){
   clockHead=true;
   const p=[[-.075,.683],[-.015,.706],[.035,.742],[.062,.77],[.087,.824],[.087,.867],[.068,.915],[.03,.952],[-.028,.98],[.085,1.008],[.185,1.005],[.264,.979],[.326,.93],[.367,.863],[.379,.798],[.366,.724],[.341,.665],[.296,.615],[.225,.58],[.236,.621],[.244,.665],[.218,.705],[.17,.729],[.112,.73],[.065,.71],[.016,.673],[-.025,.661],[-.072,.671],[-.117,.70],[-.139,.748],[-.118,.775],[-.098,.745],[-.099,.704]];
   panel('metal','darkBronze',p,.083,.006);
-  panel('shell','graphite',p.map(([x,y])=>[x*.97,.8+(y-.8)*.965]),.085,.004);
+  projection='caldera-head';
+  for(const side of [-1,1])panel('shell','graphite',p.map(([x,y])=>[x*.98,.8+(y-.8)*.976]),.008,.003,0,0,side*.046);
+  projection=null;
   for(const side of [-1,1]){
    const z=side*.052;
+   projection='caldera-head';
    // Crisp molten edge is a deliberately art-only energy effect.
    const rim=[[.035,.978,z],[.09,.999,z],[.185,.994,z],[.262,.97,z],[.322,.922,z],[.361,.862,z],[.371,.802,z],[.358,.726,z],[.335,.667,z],[.292,.617,z],[.23,.585,z]];
    curve('hot','magma',rim,.006,{},32);
@@ -289,6 +309,7 @@ function template(T,id){
     const yy=.795+.044*i;curve('hot','magma',[[.127+.01*i,yy,z+side*.010],[.181+.017*i,yy+.011,z+side*.012],[.206+.023*i,yy-.002,z+side*.010]],.0027,{},9);
    }
    laurel(.261,.66,z+side*.019,.069,.074,-1);laurel(-.051,.687,z+side*.014,.064,.065,-1);
+   projection=null;
   }
   medallion(0,.721,.059,.059,'magma');
   medallion(0,.721,-.059,.059,'magma');
@@ -315,8 +336,11 @@ function template(T,id){
   // Broad crescent negative space opens to +X; kept near pike's original head scale.
   const cres=[[-.137,1.45],[-.151,1.49],[-.122,1.536],[-.073,1.568],[-.011,1.588],[.049,1.583],[.106,1.554],[.150,1.504],[.119,1.524],[.069,1.542],[.018,1.545],[-.025,1.53],[-.052,1.498],[-.072,1.45],[-.072,1.39],[-.051,1.342],[-.015,1.31],[.04,1.301],[.090,1.316],[.135,1.355],[.151,1.386],[.135,1.329],[.095,1.286],[.034,1.259],[-.032,1.258],[-.093,1.289],[-.135,1.34],[-.149,1.391]];
   panel('metal','darkBronze',cres,.069,.006);
-  panel('shell','jade',cres.map(([x,y])=>[x*.96,1.42+(y-1.42)*.95]),.071,.004);
+  projection='lantern-head';
+  for(const side of [-1,1])panel('shell','jade',cres.map(([x,y])=>[x*.978,1.42+(y-1.42)*.97]),.006,.002,0,0,side*.037);
+  projection=null;
   for(const s of [-1,1]){
+   projection='lantern-head';
    curve('metal','brass',cres.map(([x,y])=>[x,y,s*.043]).concat([[cres[0][0],cres[0][1],s*.043]]),.005,{},60);
    laurel(-.067,1.473,s*.046,.047,.068,1);laurel(-.077,1.301,s*.046,.055,.060,1);
    // Sculptural helmet crest relief, matching the art's Roman guardian theme.
@@ -328,10 +352,24 @@ function template(T,id){
     rod('metal','bronze',[x,1.353,s*.037],[x,1.439,s*.037],.007,10);
     for(let y of [1.352,1.438])tube('metal','brass',.011,.010,.012,x,y,s*.037,{},10);
    }
+   projection=null;
   }
   // Inner luminous crystal with pointed facets and layered lantern crown.
-  bead('jadeCrystal','crystalGreen',.073,.026,1.42,0,{sx:.59,sy:1.18,sz:.62},1);
-  bead('hot','green',.039,.026,1.416,.034,{sx:.33,sy:1.30,sz:.31});
+  {
+   const pts=[[-.005,1.342],[.023,1.383],[.039,1.437],[.030,1.479],[.009,1.482]];
+   // Distinct asymmetric tapered shard faces rather than rounded primitive.
+   const data=[],rings=pts.map(([r,y],i)=>Array.from({length:6},(_,j)=>{
+    const a=j*TAU/6+i*.17,rad=Math.max(.0015,r);
+    return [.026+Math.cos(a)*rad*(1+.10*Math.sin(j*4+i)),y,.013*Math.sin(i*.8)+Math.sin(a)*rad*.79];
+   }));
+   for(let i=0;i<rings.length-1;i++)for(let j=0;j<6;j++){
+    const k=(j+1)%6;data.push(...rings[i][j],...rings[i+1][j],...rings[i][k],...rings[i][k],...rings[i+1][j],...rings[i+1][k]);
+   }
+   for(let j=1;j<5;j++){data.push(...rings[0][0],...rings[0][j],...rings[0][j+1],...rings.at(-1)[0],...rings.at(-1)[j+1],...rings.at(-1)[j]);}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.computeVertexNormals();
+   add('jadeCrystal','crystalGreen',g,0,0,0,{section:'lantern-crystal'});
+   for(const j of [0,2,4])curve('hot','green',rings.map(r=>r[j]),.0016,{section:'lantern-crystal'},12);
+  }
   ring('metal','brass',.038,.004,.026,1.49,0,{rx:PI/2},TAU,18);
   ring('metal','bronze',.033,.004,.026,1.505,0,{rx:PI/2},TAU,18);
   for(let k=0;k<6;k++){
@@ -364,6 +402,7 @@ function template(T,id){
   panel('shell','graphite',outline.map(([x,y])=>[x*.98,y*.98]),.056,.006,0,0,.133);
   const z=.196;
   for(let k=0;k<8;k++){
+   projection='gate-front';
    const q=outline[k],r=outline[(k+1)%8],n=[(q[0]+r[0])*.5,(q[1]+r[1])*.5],a=Math.atan2(n[1],n[0])-PI/2;
    const mix=(p,t)=>[p[0]*t+n[0]*(1-t),p[1]*t+n[1]*(1-t)];
    const l=mix(q,.92),rr=mix(r,.92),p0=l.map(v=>v*.305),p1=rr.map(v=>v*.305),p2=rr.map(v=>v*.875),p3=l.map(v=>v*.875);
@@ -381,8 +420,9 @@ function template(T,id){
    const [cx,cy]=n;
    const rot=(x,y)=>[cx+x*Math.cos(a)-y*Math.sin(a),cy+x*Math.sin(a)+y*Math.cos(a)];
    const pad=[[-.071,-.028],[-.076,.004],[-.050,.021],[.050,.021],[.076,.004],[.071,-.028]].map(([u,v])=>rot(u,v));
-   panel('metal','bronze',pad,.061,.005,0,0,.118);
+   projection=null;panel('metal','bronze',pad,.061,.005,0,0,.118);
    panel('metal','brass',pad.map(([u,v])=>[cx+(u-cx)*.91,cy+(v-cy)*.88]),.050,.003,0,0,.144);
+   projection='gate-front';
    const red=[[-.053,-.027],[-.049,.007],[.049,.007],[.053,-.027]].map(([u,v])=>rot(u,v));
    panel('shell','red',red,.018,.003,0,0,.195);
    // Edge bolts connect the segmented trim visually.
@@ -407,6 +447,7 @@ function template(T,id){
     }
    }
   }
+  projection='gate-front';
   // Top centered Roman crest and raised ceremonial helmet silhouette.
   const helmY=.239,helmZ=.215;
   const helm=[[-.047,.012],[-.045,.033],[-.021,.047],[.022,.047],[.047,.031],[.044,.008],[.022,-.005],[.021,-.035],[.010,-.053],[-.012,-.045],[-.020,-.014],[-.031,-.004]];
@@ -418,15 +459,17 @@ function template(T,id){
    const p=[[.047*Math.cos(a0),.047*Math.sin(a0)],[.077*Math.cos(a0),.077*Math.sin(a0)],[.077*Math.cos(a1),.077*Math.sin(a1)],[.047*Math.cos(a1),.047*Math.sin(a1)]];
    panel('metal',i%2?'bronze':'brass',p,.011,.002,0,helmY+.020,helmZ+.007);
   }
+  projection=null;
   const hub=.103;
   tube('metal','darkBronze',hub,hub*1.06,.025,0,0,.232,{rx:PI/2},28);
   ring('metal','bronze',hub*.95,.007,0,0,.252,{},TAU,28);
   ring('metal','brass',hub*.83,.0048,0,0,.258,{},TAU,28);
   for(let i=0;i<12;i++){
    const a=i*TAU/12,pts=[.031,.051,.074,.089].map((r,j)=>[r*Math.cos(a+(j/3)*.68),r*Math.sin(a+(j/3)*.68),.260+.004*Math.sin(j*1.1)]);
-   curve('metal','bronze',pts,.0058,{},10);
+   curve('metal','bronze',pts,.0058,{section:'gate-swirl'},10);
   }
   medallion(0,0,.267,.033,'warm');
+  projection='gate-back';panel('metal','bronze',outline.map(p=>p.map(v=>v*.94)),.006,.001,0,0,.053);projection=null;
   // Rear relief ribs, medallion and leather straps; plate rear is in front
   // of the same unchanged transverse grip station.
   ring('metal','bronze',.064,.007,0,0,.047,{},TAU,22);
@@ -448,19 +491,22 @@ function template(T,id){
   // Distinct from a blade-on-handle silhouette: a real hollow ornate cuff
   // surrounding the existing hand grip, with three hovering claw projections.
   // The underlying rod still seats on the old rig's grip station.
-  grip(-.095,.102,.031);
+  grip(-.066,.082,.031);
+  liftRiftCuff=true;
   const cx=.017;
-  const cuff=[[.076,-.098],[.088,-.091],[.090,-.062],[.086,-.023],[.078,.020],[.084,.071],[.105,.112],[.108,.16],[.097,.203],[.084,.216],[.071,.208],[.085,.164],[.085,.12],[.067,.087],[.062,.02],[.070,-.029],[.071,-.064],[.070,-.091],[.076,-.098]];
-  lathe('metal','darkBronze',cuff,cx,0,0,{},26);
+  const cuff=[[.057,-.098],[.067,-.091],[.080,-.062],[.086,-.023],[.078,.020],[.084,.071],[.105,.112],[.108,.16],[.097,.203],[.084,.216],[.071,.208],[.085,.164],[.085,.12],[.067,.087],[.062,.02],[.070,-.029],[.062,-.064],[.052,-.091],[.057,-.098]];
+  projection='rift-cuff';lathe('metal','darkBronze',cuff.slice(0,10),cx,0,0,{},26);projection=null;
+  lathe('metal','darkBronze',[cuff[9],...cuff.slice(10),cuff[0]],cx,0,0,{},26);
   // Open lip and wide ornamental bronze ring with laurel crest.
-  for(const [y,r] of [[-.088,.086],[-.057,.09],[.164,.108],[.207,.084]])ring('metal','brass',r,.0055,cx,y,0,{rx:PI/2},TAU,28);
+  for(const [y,r] of [[-.088,.065],[-.057,.078],[.164,.108],[.207,.084]])ring('metal','brass',r,.0055,cx,y,0,{rx:PI/2},TAU,28);
   for(let k=0;k<10;k++){
    const q=k*TAU/10;
    // small gilded leaf reliefs run round the open base, not a flat tube image.
-   panel('metal',k%2?'bronze':'edge',[[-.020,-.008],[-.009,-.013],[.023,.009],[.009,.015],[-.005,.007]],.005,.001,cx+.088*Math.sin(q),-.073,.088*Math.cos(q),{ry:q,rz:.31});
+   panel('metal',k%2?'bronze':'edge',[[-.020,-.008],[-.009,-.013],[.023,.009],[.009,.015],[-.005,.007]],.005,.001,cx+.073*Math.sin(q),-.073,.073*Math.cos(q),{ry:q,rz:.31});
   }
   // Cream fractured outer armor, central purple window, architectural tier.
   for(const side of [-1,1]){
+   projection='rift-cuff';
    const z=side*.086;
    const border=[[-.073,-.048],[-.090,.015],[-.081,.070],[-.055,.125],[-.035,.184],[.045,.200],[.082,.162],[.092,.107],[.068,.064],[.060,-.008],[.033,-.050]];
    panel('metal','bronze',border,.016,.004,cx,0,z);
@@ -477,11 +523,13 @@ function template(T,id){
    laurel(cx-.021,-.018,z+side*.021,.055,.056,-1);
    laurel(cx+.036,.055,z+side*.023,.047,.067,1);
    medallion(cx+.015,.192,z+side*.023,.033,'purple');
+   projection=null;
   }
-  // Separate curved crystalline claws. Five radial vertices per section
+  liftRiftCuff=false;
+  // Separate curved crystalline claws. Six radial vertices per section
   // preserve faceted gradients and visible thickness from every angle.
   for(let k=0;k<3;k++){
-   const x=-.062+k*.083, start=.203+.009*(k%2), length=[.330,.446,.352][k],hook=[.075,.124,.091][k];
+   const x=-.062+k*.083, start=.373+.009*(k%2), length=[.235,.290,.247][k],hook=[.075,.124,.091][k];
    const rings=Array.from({length:13},(_,i)=>{
     const t=i/12,w=(1-t)**.8*(.029+(k===1?.007:0))+.0015;
     const xx=x+.026*Math.sin(t*PI)+hook*t*t+.034*Math.sin(t*PI*.5);
@@ -498,23 +546,33 @@ function template(T,id){
     const end=rings.at(-1);data.push(...end[j],...end[i],end.reduce((s,p)=>s+p[0],0)/6,end[0][1],end.reduce((s,p)=>s+p[2],0)/6);
    }
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.computeVertexNormals();
-   add('crystal',k===1?'paleCrystal':'crystalLilac',g);
-   curve('hot','lilac',rings.map(p=>p[0]),.0020,{},24);
-   curve('hot','purple',rings.filter((_,i)=>i%2===0).map(p=>p[3]),.0026,{},20);
+   add('crystal',k===1?'lilac':'crystalLilac',g,0,0,0,{section:'rift-light'});
+   curve('hot','lilac',rings.map(p=>p[0]),.0020,{section:'rift-light'},24);
+   curve('hot','purple',rings.filter((_,i)=>i%2===0).map(p=>p[3]),.0026,{section:'rift-light'},20);
    for(let i=1;i<rings.length-2;i+=2){
-    curve('hot','lilac',[rings[i][1],rings[i+1][3],rings[i+2][1]],.0012,{},5);
+    for(const f of [1,2,4,5]){
+     curve('hot',i%4===1?'lilac':'purple',[rings[i][f],rings[i+1][(f+1)%6],rings[i+2][f]],.0012,{section:'rift-light'},5);
+    }
    }
   }
   break;
  }
 
  }
- const mats=materials(T);
+ const nodes=new Map([['base',root]]);
+ const motion=[];
+ const details={
+  'lantern-glaive':[{'name':'lantern-crystal','mode':'float','axis':'y','amplitude':.006,'speed':1.3}],
+  'gateward':[{'name':'gate-swirl','mode':'rotate','axis':'z','speed':.22}],
+  'rift-talons':[{'name':'rift-light','mode':'float','axis':'y','amplitude':.003,'speed':1.9}]
+ }[id]??[];
+ for(const d of details){const node=new T.Group();node.name=d.name;root.add(node);nodes.set(d.name,node);motion.push({...d,base:0});}
+ if(motion.length)root.userData.arsenalIdleMotion=motion;
  for(const [key,b] of batches){
   const g0=new T.BufferGeometry();g0.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g0.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g0.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g0.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3));
   const g=g0;g.setIndex(b.index);
   g.computeBoundingBox();g.computeBoundingSphere();
-  const mesh=new T.Mesh(g,mats[b.role]);mesh.name=key;mesh.castShadow=false;mesh.receiveShadow=b.role!=='hot';root.add(mesh);
+  const mesh=new T.Mesh(g,getMat(T,b.role));mesh.name=key;mesh.castShadow=false;mesh.receiveShadow=b.role!=='hot';(nodes.get(b.section)??root).add(mesh);
  }
  return root;
 }

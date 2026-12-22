@@ -43,9 +43,9 @@ const run=(family,id,sample)=>{
  let castArt=null;
  if(castId){const spec=ALL_SPELLS[castId];castArt=cast.sample(visualSpellPending({id:castId,left:spec.windup*(1-phaseProgress)}));const c=castArt.channels;leanX=c[0];leanZ=c[2];hero.rig.torso.rotation.y+=c[1];hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;}
  pose.draw({frame,move:pace,time,stanceX:stance.x,stanceZ:stance.z,stanceY,stanceTurn,leanX,leanZ,castArt,variant:sample.variant??0});scene.updateMatrixWorld(true);
- const grips=gripCheck(family);let collision=null;
- if(process.env.IRON_SKIP_MESH_QA!=='1'){try{checkSpatial(hero.group,false,family,{pace,step:{phase:frame?.phase??'idle',phaseProgress},variant:sample.variant??0,weight:0,reaction:0,action:id+' '+(frame?.move?.action??castId??'ready')});}catch(e){collision=e.message;}}
- const prop=pose.traceProp();assert(prop&&prop.userData.armamentId===id,`wrong mounted asset ${id}`);return {collision,...grips};
+ const grips=gripCheck(family);let collision=null,components=null;
+ if(process.env.IRON_SKIP_MESH_QA!=='1'){try{const collect=process.env.IRON_COMPONENT_QA==='1'?new Set():null;checkSpatial(hero.group,false,family,{collect,pace,step:{phase:frame?.phase??'idle',phaseProgress},variant:sample.variant??0,weight:0,reaction:0,action:id+' '+(frame?.move?.action??castId??'ready')});if(collect?.size){components=[...collect];collision=components.join('; ');}}catch(e){collision=e.message;}}
+ const prop=pose.traceProp();assert(prop&&prop.userData.armamentId===id,`wrong mounted asset ${id}`);return {collision,components,...grips};
 };
 let count=0,grips=0,maxError=0,minDot=1,geometryRows=[];const rows=[];
 for(const item of NEW_ARSENAL.filter(x=>!filter||filter.includes(x.id))){
@@ -59,7 +59,7 @@ for(const item of NEW_ARSENAL.filter(x=>!filter||filter.includes(x.id))){
  for(const sample of samples){
   const old=run(item.family,item.family,{...sample,frame:sample.frame&&{...sample.frame,move:FORGE_MOVES[item.family].find(m=>m.action===sample.frame.move.action)}}),actual=run(item.family,item.id,sample);
   maxError=Math.max(maxError,actual.err);minDot=Math.min(minDot,actual.minDot);grips+=actual.stations;count++;
-  if(old.collision)oldFailures.push(old.collision);if(actual.collision)failures.push({message:actual.collision,inheritedPossible:!!old.collision});
+  if(old.collision)oldFailures.push(old.collision);if(actual.collision){const oldBodies=new Set((old.components??[]).map(x=>x.split(' enters ')[1]));failures.push({message:actual.collision,inheritedPossible:!!old.collision,components:actual.components,oldComponents:old.components,newBodies:actual.components?.filter(x=>!oldBodies.has(x.split(' enters ')[1]))??null});}
  }
  rows.push({id:item.id,family:item.family,samples:samples.length,oldFailures:oldFailures.length,flags:failures.length,newOnly:failures.filter(x=>!x.inheritedPossible).length,flagsDetail:failures});
  console.error(item.id,rows.at(-1).flags,rows.at(-1).newOnly);

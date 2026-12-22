@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Arsenal concept-first integration, checkpoint R2 (0.0.2 experimental branch)
+
+- Fifteen original art sheets completed and approved before any new model authoring. Fifteen volumetric props now selectable with their own records, lazily requested reference images, and family-aware carry/grip constraints. Art surfaces remain under active visual refinement.
+- New cast-only foci use direct labeled protocol shortcuts on J/K/L and inspectable spell previews without spending live reserve. Three original area protocols use bounded hit budgets, equipment hues, pooled meshes and quiet Reduce Motion treatment.
+- Initial candidate grip/cuff flags were corrected on four new art models. Compact roll stow of cast-only foci now levitates, avoiding the inherited physical latch. Added actual mounted and per-component roll probes, pure move/authority comparison and actual phone-width browser QA.
+- Added original Oathglass Point narrow virtual gesture and nine distinct noncontact anticipation/recovery accents. The existing five weapon specs, input, active hit ticks and former spells remain unchanged. Further adversarial clearance and browser checks precede release.
+- [Design plan](research/arsenal-expansion-plan.md) · [Area protocol research](research/arsenal-aoe-design.md). No physical iPhone performance claim.
+
 ## 2026-12-22 — Final adversarial holdout refinement (0.0.2 lab branch)
 
 - A late seeded lifecycle found a new Aegis entry-pose fixed-ray containment flag that did not occur with the original empty-roll presentation. Independent five-direction and signed solid-angle winding checks indicate the sampled point was actually outside (nearest actual triangle about 16cm); this is a QA ray-parity ambiguity, not evidence of a large physical penetration. Retain the existing strict release gate conservatively rather than change tolerances for a hand-picked edge case.

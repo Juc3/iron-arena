@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {ARSENAL,NEW_ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './dist/arsenal-registry.js';
-import {WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit} from './dist/combat-core.js';
+import {WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,inAttackFootprint} from './dist/combat-core.js';
 import {FORGE_MOVES} from './dist/forge-moves.js';
 import {forgeFollowupFor} from './dist/forge-combos.js';
 import {forgeChargedMoveFor} from './dist/forge-charge.js';
@@ -18,13 +18,13 @@ const clock=move=>{
  while(p.attack){let f=advanceCombat(p,1/60);samples++;if(f.canHit){hits.push(samples);const hit=resolveHit(f,{x:0,z:0},t,{x:0,z:1});if(hit)paid+=hit.damage;}}
  return {hits,samples,paid};
 };
-let compared=0,focuses=0;const rows=[];const without=(m)=>Object.fromEntries(Object.entries(m).filter(([k])=>!['cost','damage','name'].includes(k)));
+let compared=0,focuses=0;const rows=[];const without=(m,gesture)=>Object.fromEntries(Object.entries(m).filter(([k])=>!['cost','damage','name','arsenalGesture',...(gesture?['short','pose','angle','width']:[])].includes(k)));
 for(const item of NEW_ARSENAL){
  assert(arsenalIsNew(item.id));assert(WEAPONS[item.family]);assert(ALL_SPELLS[item.affinity]);assert(existsSync(new URL('./dist/'+item.concept.slice(2),import.meta.url)));assert(item.story&&item.parts.length===3);
  if(item.spells){focuses++;assert.equal(arsenalFocusSlots(item.id).length,3);assert(new Set(item.spells).size===3);for(const s of item.spells)assert(ALL_SPELLS[s]);continue;}
  const baseMoves=FORGE_MOVES[item.family],variants=arsenalMoves(item.id);assert.equal(variants.length,3);let cost=0,damage=0,bCost=0,bDamage=0;
  for(const [i,base] of baseMoves.entries())for(const move of [base,forgeFollowupFor(base.action)?.move,i===2?forgeChargedMoveFor(item.family):null].filter(Boolean)){
-  const v=arsenalMove(item.id,move);assert.deepEqual(without(v),without(move),'invariant '+item.id+' '+move.action);assert.equal(arsenalMove(item.id,move),v);assert.equal(v.cost,Math.round(move.cost*item.cost));assert.equal(v.damage,Math.round(move.damage*item.damage));
+  const v=arsenalMove(item.id,move);const gesture=item.id==='oathglass-rapier'&&move.action==='rivet-sweep';assert.deepEqual(without(v,gesture),without(move,gesture),'invariant '+item.id+' '+move.action);if(gesture){assert.equal(v.arsenalGesture,'oath-point');assert(inAttackFootprint(v,0,{x:0,z:0},{x:0,z:1}));assert(!inAttackFootprint(v,0,{x:0,z:0},{x:.75,z:1}));assert(inAttackFootprint(move,0,{x:0,z:0},{x:.75,z:1}));}assert.equal(arsenalMove(item.id,move),v);assert.equal(v.cost,Math.round(move.cost*item.cost));assert.equal(v.damage,Math.round(move.damage*item.damage));
   const a=clock(move),b=clock(v);assert.deepEqual(b.hits,a.hits);assert.equal(b.samples,a.samples);assert.equal(b.paid,a.paid?Math.round(move.damage*item.damage)*(a.paid/move.damage):0);
   if(move===base){cost+=v.cost;damage+=v.damage;bCost+=base.cost;bDamage+=base.damage;}
   compared++;

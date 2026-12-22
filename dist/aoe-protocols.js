@@ -20,14 +20,14 @@ export function visualSpellPending(pending){
 }
 export function legacyVisualState(s){const v=s.legacyVisual;v.bolt=s.bolt;v.mark=s.mark;v.shell=s.shell;v.pending=visualSpellPending(s.pending);return v;}
 export function cancelAoe(s){s.aoe=null;if(isAoe(s.pending?.id))s.pending=null;}
-export function requestAllSpell(s,id,p,m,locked,busy){
+export function requestAllSpell(s,id,p,m,locked,busy,options=null){
  id=allSpellId(id);
  if(!isAoe(id))return requestSpell(s,spellId(id),p,m,locked,busy);
  const spec=AOE_SPELLS[id];
  if(busy||s.pending)return 'Wait for the current action';
  if(s.cooldown>0||s.aoe)return 'Protocol recharging';
  if(p.stamina<spec.cost)return 'Not enough reserve';
- s.pending={id,target:null,left:spec.windup,visual:{id:spec.gesture,left:SPELLS[spec.gesture].windup}};return null;
+ s.pending={id,target:null,left:spec.windup,palette:typeof options?.equipment==='string'?options.equipment:null,visual:{id:spec.gesture,left:SPELLS[spec.gesture].windup}};return null;
 }
 // Deterministic virtual glyph tracks: same path in simulation and rendering.
 // Mirror any beyond-ring sample radially at the arena visual boundary.
@@ -89,6 +89,6 @@ export function stepAllSpell(s,p,m,dt,locked=m?.target){
  s.pending=null;const spec=AOE_SPELLS[c.id];
  if(p.stamina<spec.cost)return {kind:'lost'};
  p.stamina-=spec.cost;s.cooldown=spec.cooldown;s.aoeSerial++;
- s.aoe={id:c.id,target:live(m)?m:null,age:0,duration:spec.duration,x:p.x,z:p.z,phase:(Number.isFinite(p.heading)?p.heading:0)+s.aoeSerial*.381966,hits:0,nextHit:0,epsilon:1e-9};
+ s.aoe={id:c.id,palette:c.palette,target:live(m)?m:null,age:0,duration:spec.duration,x:p.x,z:p.z,phase:(Number.isFinite(p.heading)?p.heading:0)+s.aoeSerial*.381966,hits:0,nextHit:0,epsilon:1e-9};
  return {kind:'cast',id:c.id};
 }
