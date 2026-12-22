@@ -20,7 +20,7 @@ async function run(root){
  const {ISO_YAW,isoFrame,isoScreen}=await mod('isometric.js');let support;try{support=(await mod('forge-support-balance.js')).applyForgeSupportBalance;}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;}
  const asset=await readRosterAsset(new GLTFLoader(),'praetor',async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);},detail);
  const hero=makeFoundryHero(T,asset),scene=new T.Scene();scene.add(hero.group);const rig=hero.rig,pose=makeCombatPose(T,rig,createArmament,poseArmamentDetail),feetIK=buildFootIK(T,rig),links=makeHeroLinkages(T,hero);
- const mounts=hero.group.children.slice(-2),views=[];
+ const mounts=hero.group.children.filter(o=>o.type==='Group'&&o.name==='');assert.equal(mounts.length,2,'expected two original unnamed prop-mount groups');const views=[];
  for(const zoom of [100,145])for(const [name,yaw] of [['iso',ISO_YAW],['orbit90',ISO_YAW+Math.PI/2]])views.push({key:zoom+'-'+name,zoom,name,frame:isoFrame({x:0,z:0,aspect:390/844,yaw,zoom})});
  const local=(node,x=0,y=0,z=0)=>node.localToWorld(new T.Vector3(x,y,z));
  const specs=Object.values(FORGE_MOVES).flat(),rows=[];
