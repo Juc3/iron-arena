@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, fourth integrated milestone A (0.0.2 lab branch)
+
+- Stronger active whole-body performance without moving the audited mounted prop or hand contact stations. Preparatory support transfer aligns the visual core over the real planted sole.
+- Optional subtle prop traces use actual visible surface geometry (off by default, Reduce Motion disabled), and a concise cast-focus cue reuses the existing FX pool.
+- Lantern Ray fin bank and brief body clearance now preserve the visible flying silhouette instead of slicing through the arena floor; gameplay root, warning and timing are unchanged.
+- Faster local mechanical linkage transform preparation and a test-only exact broad phase; no new character assets in the shipped build. Armory carry state no longer inherits field movement, and offline Blender review adds studio angles/floor and compressed storage.
+- [Measured evidence and limitations](research/animation-megaswarm-implementation.md).
+
 ## 2026-12-22 — Animation mega-swarm, third integrated milestone (0.0.2 lab branch)
 
 - Stable whole-body motion through hard gait reversals and strike handoffs; optional lowered unlocked carry versus locked ready posture. Separate visual-only carry smoothing, exact hand/foot/weapon constraints and original combat timing.

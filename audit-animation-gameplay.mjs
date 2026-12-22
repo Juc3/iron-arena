@@ -16,14 +16,16 @@ const actions=wanted.length?wanted:all;
 function instrument(source){
  const original=source;
  source=source.replace('function advance(){','function advance(){if(window.qaFreeze)return;');
- source=source.replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaCompositeDone=(window.qaCompositeDone??0)+1;}');
+ source=source.replace('requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;','requestAnimationFrame(render);if(document.hidden||graphicsPaused||(window.qaFreeze&&!window.qaPoseRequested))return;if(window.qaFreeze)window.qaPoseRequested=false;');
+ source=source.replace('const dt=Math.min(.062,Math.max(0,ms/1000));elapsed+=dt;','const dt=window.qaFreeze?1/60:Math.min(.062,Math.max(0,ms/1000));if(window.qaFreeze)elapsed=1+Math.max(0,window.qaPoseTime??0);else elapsed+=dt;');
+ source=source.replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaCompositeDone=(window.qaCompositeDone??0)+1;}if(window.qaFreeze)window.qaPoseDone=(window.qaPoseDone??0)+1;');
  source=source.replace(/sky\.update\(visualTime,eye,state,\{[^;]+\);/,m=>'if(!loading.hidden||window.qaForceComposite)'+m);
  source=source.replace('silhouette.renderMask(renderer,eye);','if(!loading.hidden||window.qaForceComposite)silhouette.renderMask(renderer,eye);');
  if(source===original||!source.includes('window.qaCompositeDone'))throw Error('fixture route did not match renderer/advance');
  source+=`
 window.qaAnimationFixture=({action,t,reset=false,composite=false,variant=0})=>{
  if(!gameplayReady)return null;
- window.qaFreeze=true;
+ window.qaFreeze=true;window.qaPoseRequested=true;window.qaPoseTime=t;
  const spec=Object.values(FORGE_MOVES).flat().find(m=>m.action===action);if(!spec)throw Error('missing action');
  if(lab.weapon!==spec.id)setWeapon(spec.id);
  if(reset){fieldFootwork.reset();gait.reset({x:state.x,z:state.z,heading:state.heading});lab.heroFrame=null;}
@@ -54,7 +56,7 @@ await mkdir(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.
 let browser;
 try{
  browser=await chromium.launch({...(process.env.BROWSER_BINARY?{executablePath:process.env.BROWSER_BINARY}:{}),args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- for(const revision of ['before','after']){
+ for(const revision of (process.env.IRON_GAMEPLAY_REVISION?[process.env.IRON_GAMEPLAY_REVISION]:['before','after'])){
   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},screen:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'no-preference'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+revision+'/');
@@ -65,7 +67,7 @@ try{
   const folder=resolve(out,revision);await mkdir(folder,{recursive:true});
   let total=0;
   for(const action of actions){
-   const spec=await page.evaluate(a=>window.qaAnimationFixture({action:a,t:-.01,reset:true}),action);
+   const beforeReset=await page.evaluate(()=>window.qaPoseDone??0);const spec=await page.evaluate(a=>window.qaAnimationFixture({action:a,t:-.01,reset:true}),action);await page.waitForFunction(v=>(window.qaPoseDone??0)>v,beforeReset,{timeout:120000});
    const [first,last]=spec.contact;
    const keyFrames=[['ready',-.01],['load',spec.windup*.94],['contact',spec.windup+spec.active*(first+last)*.5],['follow',spec.windup+spec.active*.95],['release',spec.windup+spec.active+spec.recovery*.50]];
    let prior=0;
@@ -74,11 +76,12 @@ try{
      // Feed every fixed simulation phase into the same actual game footwork,
      // rather than jumping straight to a pose that never planted its lead foot.
      for(let k=prior;k<t-1e-5;k+=1/60){
-      await page.evaluate(({action,t})=>{window.qaAnimationFixture({action,t});return new Promise(r=>requestAnimationFrame(r));},{action,t:k});
+      const old=await page.evaluate(()=>window.qaPoseDone??0);await page.evaluate(({action,t})=>window.qaAnimationFixture({action,t}),{action,t:k});await page.waitForFunction(v=>(window.qaPoseDone??0)>v,old,{timeout:120000});
      }
     }
-    const prev=await page.evaluate(()=>window.qaCompositeDone??0);
+    const prev=await page.evaluate(()=>window.qaCompositeDone??0),done=await page.evaluate(()=>window.qaPoseDone??0);
     await page.evaluate(({action,t,composite})=>window.qaAnimationFixture({action,t,composite}),{action,t,composite});
+    await page.waitForFunction(v=>(window.qaPoseDone??0)>v,done,{timeout:120000});
     if(composite){await page.waitForFunction(v=>(window.qaCompositeDone??0)>v,prev,{timeout:120000});}
     prior=Math.max(0,t);
    }

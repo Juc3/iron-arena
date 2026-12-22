@@ -127,3 +127,45 @@ export function samplePraetorMotion(frame,out){
  }
  return true;
 }
+
+// Contact-preserving visual acting. These counter accents are applied only to
+// the visible torso after the original prop transform has been determined;
+// hands are solved back to the original requested mount, not the new body yaw.
+// [chest pitch, yaw, bank] are fictional rig art channels, not game reach.
+const activeAccent=(a,b=null)=>Object.freeze([Object.freeze(a),b?Object.freeze(b):null]);
+export const ACTIVE_BODY_ACCENTS=Object.freeze({
+ 'rivet-sweep':activeAccent([.025,.14,-.040]),
+ 'rivet-cleave':activeAccent([.068,-.035,.014]),
+ 'rivet-return':activeAccent([-.044,-.12,.035]),
+ 'anvil-drop':activeAccent([.080,.025,.016]),
+ 'anvil-ram':activeAccent([.049,.075,.014]),
+ 'anvil-upper':activeAccent([-.073,.055,-.014]),
+ 'survey-thrust':activeAccent([.032,-.065,.012]),
+ 'survey-rake':activeAccent([.010,-.095,.020]),
+ 'survey-jab':activeAccent([-.022,.055,.016]),
+ 'weavers-cross':activeAccent([.016,.060,.016]),
+ 'weavers-shear':activeAccent([.014,.065,-.018]),
+ 'weavers-double':activeAccent([.035,.118,-.040],[.049,-.118,.037]),
+ 'aegis-shove':activeAccent([.047,-.075,.018]),
+ 'aegis-swipe':activeAccent([.030,-.14,.036]),
+ 'aegis-drop':activeAccent([.072,-.05,.016])
+});
+function beatWeight(p,start,peak,end){
+ const q=p<=peak?(p-start)/Math.max(.001,peak-start):(end-p)/Math.max(.001,end-peak);
+ const u=clamp(q,0,1);return u*u*(3-2*u);
+}
+export function sampleActiveBody(frame,out){
+ out[0]=out[1]=out[2]=0;
+ const id=frame?.move?.action;
+ if(frame?.phase!=='active'||!Object.hasOwn(ACTIVE_BODY_ACCENTS,id))return false;
+ const row=ACTIVE_BODY_ACCENTS[id],m=frame.move,p=phaseU(frame);
+ const first=center(m.hitWindows?.[0],clamp(((m.contactFrom??.40)+(m.contactTo??.80))*.5,.06,.94));
+ let w=0,a=row[0];
+ if(row[1]&&m.hitWindows?.length>1){
+  const second=center(m.hitWindows[1],.73),mid=(first+second)*.5;
+  if(p<=mid)w=beatWeight(p,0,first,mid);
+  else{a=row[1];w=beatWeight(p,mid,second,1);}
+ }else w=beatWeight(p,0,first,1);
+ for(let i=0;i<3;i++)out[i]=a[i]*w;
+ return true;
+}

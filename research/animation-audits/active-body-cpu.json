@@ -1,0 +1,635 @@
+{
+  "notes": "Standard GLB actual mount draw, 60 Hz fixed active ticks duplicated per render at 120Hz; same pose setup both; CPU test shared host, not GPU/iPhone",
+  "groups": {
+    "single-60Hz": {
+      "baseline": {
+        "posesPerBatch": 432,
+        "drawWallMedian": 0.11197221759258962,
+        "cpuMedian": 0.1457037037037037,
+        "wallMedian": 0.3046387638888872,
+        "raw": [
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.11197221759258962,
+            "batchCpuPerFrame": 0.18162268518518518,
+            "batchWallPerFrame": 0.304946840277778
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.7553761921296314,
+            "batchCpuPerFrame": 0.8545925925925927,
+            "batchWallPerFrame": 1.0296622800925934
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.078803831018486,
+            "batchCpuPerFrame": 0.1457037037037037,
+            "batchWallPerFrame": 0.12796019907407466
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.06582886342592971,
+            "batchCpuPerFrame": 0.1451851851851852,
+            "batchWallPerFrame": 0.07476686805555514
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 1.0009163981481346,
+            "batchCpuPerFrame": 0.9334166666666667,
+            "batchWallPerFrame": 1.5463147870370377
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.0382129583333187,
+            "batchCpuPerFrame": 0.04858564814814815,
+            "batchWallPerFrame": 0.08548047916666603
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.28097148148149415,
+            "batchCpuPerFrame": 0.0811111111111111,
+            "batchWallPerFrame": 0.3046387638888872
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 432,
+        "drawWallMedian": 0.21232518749998572,
+        "cpuMedian": 0.25378240740740743,
+        "wallMedian": 0.3240585810185179,
+        "raw": [
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.741612578703702,
+            "batchCpuPerFrame": 0.896724537037037,
+            "batchWallPerFrame": 0.9450767245370373
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.2985267430555546,
+            "batchCpuPerFrame": 0.4200162037037037,
+            "batchWallPerFrame": 0.3871850763888902
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.14301643750000206,
+            "batchCpuPerFrame": 0.17726157407407406,
+            "batchWallPerFrame": 0.1677975810185183
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.10070466898148593,
+            "batchCpuPerFrame": 0.25378240740740743,
+            "batchWallPerFrame": 0.19572224768518676
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.3271990740740623,
+            "batchCpuPerFrame": 0.19716203703703705,
+            "batchWallPerFrame": 0.583517254629629
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.21232518749998572,
+            "batchCpuPerFrame": 0.36042824074074076,
+            "batchWallPerFrame": 0.3240585810185179
+          },
+          {
+            "poses": 432,
+            "drawWallPerFrame": 0.15581596527778174,
+            "batchCpuPerFrame": 0.052238425925925924,
+            "batchWallPerFrame": 0.16576171759259153
+          }
+        ]
+      },
+      "deltaCpuMs": 0.10807870370370373,
+      "deltaDrawWallMs": 0.1003529699073961,
+      "cpuPercentChange": 74.17704626334523
+    },
+    "single-120Hz": {
+      "baseline": {
+        "posesPerBatch": 864,
+        "drawWallMedian": 0.09885788657403635,
+        "cpuMedian": 0.06591666666666667,
+        "wallMedian": 0.14034083217592508,
+        "raw": [
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.09885788657403635,
+            "batchCpuPerFrame": 0.04745486111111111,
+            "batchWallPerFrame": 0.14637642476851961
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.08661642129625012,
+            "batchCpuPerFrame": 0.03757638888888889,
+            "batchWallPerFrame": 0.09415501273148223
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.13221477199077838,
+            "batchCpuPerFrame": 0.08893171296296297,
+            "batchWallPerFrame": 0.14034083217592508
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.020385168981483223,
+            "batchCpuPerFrame": 0.044905092592592594,
+            "batchWallPerFrame": 0.030531035879629666
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.02081624421294203,
+            "batchCpuPerFrame": 0.07138310185185184,
+            "batchWallPerFrame": 0.03444579050925835
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.144273837962986,
+            "batchCpuPerFrame": 0.07613310185185185,
+            "batchWallPerFrame": 0.18427363541666686
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.11662683217588841,
+            "batchCpuPerFrame": 0.06591666666666667,
+            "batchWallPerFrame": 0.15082553472222393
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 864,
+        "drawWallMedian": 0.13836470833332357,
+        "cpuMedian": 0.08851041666666666,
+        "wallMedian": 0.14765361226851695,
+        "raw": [
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.23991286342590842,
+            "batchCpuPerFrame": 0.17625925925925928,
+            "batchWallPerFrame": 0.29536862731481506
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.3406614884259364,
+            "batchCpuPerFrame": 0.08851041666666666,
+            "batchWallPerFrame": 0.35800749999999987
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.13836470833332357,
+            "batchCpuPerFrame": 0.10627662037037036,
+            "batchWallPerFrame": 0.14754778124999904
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.03482520486108519,
+            "batchCpuPerFrame": 0.05143981481481482,
+            "batchWallPerFrame": 0.03880180092592674
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.1599453263888727,
+            "batchCpuPerFrame": 0.16908449074074075,
+            "batchWallPerFrame": 0.18994605902777814
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.07094394791665258,
+            "batchCpuPerFrame": 0.05926388888888889,
+            "batchWallPerFrame": 0.12273308564814694
+          },
+          {
+            "poses": 864,
+            "drawWallPerFrame": 0.13553050462963223,
+            "batchCpuPerFrame": 0.08033796296296297,
+            "batchWallPerFrame": 0.14765361226851695
+          }
+        ]
+      },
+      "deltaCpuMs": 0.022593749999999996,
+      "deltaDrawWallMs": 0.039506821759287214,
+      "cpuPercentChange": 34.276232616940575
+    },
+    "twoHand-60Hz": {
+      "baseline": {
+        "posesPerBatch": 440,
+        "drawWallMedian": 0.04318195227277267,
+        "cpuMedian": 0.057415909090909094,
+        "wallMedian": 0.06687544318181773,
+        "raw": [
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.17251420681821567,
+            "batchCpuPerFrame": 0.24065454545454545,
+            "batchWallPerFrame": 0.3081474863636355
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.12753594318189493,
+            "batchCpuPerFrame": 0.08331136363636363,
+            "batchWallPerFrame": 0.21003190000000027
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.053709711363626414,
+            "batchCpuPerFrame": 0.07525454545454546,
+            "batchWallPerFrame": 0.079801968181817
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.03293241590903232,
+            "batchCpuPerFrame": 0.04232045454545454,
+            "batchWallPerFrame": 0.04863578181817833
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.03506195227269845,
+            "batchCpuPerFrame": 0.057415909090909094,
+            "batchWallPerFrame": 0.03885807954545519
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.02190645909088909,
+            "batchCpuPerFrame": 0.018954545454545453,
+            "batchWallPerFrame": 0.06494734999999888
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.04318195227277267,
+            "batchCpuPerFrame": 0.033461363636363636,
+            "batchWallPerFrame": 0.06687544318181773
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 440,
+        "drawWallMedian": 0.11894575909095692,
+        "cpuMedian": 0.10929772727272727,
+        "wallMedian": 0.12383190681818054,
+        "raw": [
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.4316573318181492,
+            "batchCpuPerFrame": 0.32785681818181817,
+            "batchWallPerFrame": 0.6920419522727281
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.272181977272732,
+            "batchCpuPerFrame": 0.22449318181818181,
+            "batchWallPerFrame": 0.3529873522727278
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.12601547727268056,
+            "batchCpuPerFrame": 0.05408409090909091,
+            "batchWallPerFrame": 0.1507871431818165
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.06773395681814443,
+            "batchCpuPerFrame": 0.10929772727272727,
+            "batchWallPerFrame": 0.07253571818181709
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.11894575909095692,
+            "batchCpuPerFrame": 0.11931363636363636,
+            "batchWallPerFrame": 0.12383190681818054
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.10093208636361106,
+            "batchCpuPerFrame": 0.054425,
+            "batchWallPerFrame": 0.11795459545454916
+          },
+          {
+            "poses": 440,
+            "drawWallPerFrame": 0.0409911181817072,
+            "batchCpuPerFrame": 0.04925681818181818,
+            "batchWallPerFrame": 0.07669527727272742
+          }
+        ]
+      },
+      "deltaCpuMs": 0.051881818181818175,
+      "deltaDrawWallMs": 0.07576380681818426,
+      "cpuPercentChange": 90.3613980920714
+    },
+    "twoHand-120Hz": {
+      "baseline": {
+        "posesPerBatch": 880,
+        "drawWallMedian": 0.051015220454554436,
+        "cpuMedian": 0.06421249999999999,
+        "wallMedian": 0.06908690795454607,
+        "raw": [
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.043494890909098353,
+            "batchCpuPerFrame": 0.029152272727272728,
+            "batchWallPerFrame": 0.06908690795454607
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.051015220454554436,
+            "batchCpuPerFrame": 0.06421249999999999,
+            "batchWallPerFrame": 0.06572724545454672
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.05939970113630062,
+            "batchCpuPerFrame": 0.09064545454545454,
+            "batchWallPerFrame": 0.08627537386363532
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.03765305454546706,
+            "batchCpuPerFrame": 0.020595454545454545,
+            "batchWallPerFrame": 0.040595762499999015
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.03525791249998168,
+            "batchCpuPerFrame": 0.018797727272727275,
+            "batchWallPerFrame": 0.03859200681818038
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.2639828340908955,
+            "batchCpuPerFrame": 0.35232386363636364,
+            "batchWallPerFrame": 0.2898482636363641
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.13115246022722535,
+            "batchCpuPerFrame": 0.1131034090909091,
+            "batchWallPerFrame": 0.1419496272727284
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 880,
+        "drawWallMedian": 0.1638105704545565,
+        "cpuMedian": 0.1262943181818182,
+        "wallMedian": 0.22427055568181956,
+        "raw": [
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.08388204318185176,
+            "batchCpuPerFrame": 0.049384090909090905,
+            "batchWallPerFrame": 0.09850060795454696
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.1638105704545565,
+            "batchCpuPerFrame": 0.06277954545454546,
+            "batchWallPerFrame": 0.16867690795454357
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.2609934977272401,
+            "batchCpuPerFrame": 0.153975,
+            "batchWallPerFrame": 0.31554053636363566
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.201226970454596,
+            "batchCpuPerFrame": 0.1262943181818182,
+            "batchWallPerFrame": 0.22427055568181956
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.056582730681830895,
+            "batchCpuPerFrame": 0.03328977272727273,
+            "batchWallPerFrame": 0.06727862386363664
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.16106419090908936,
+            "batchCpuPerFrame": 0.15007727272727275,
+            "batchWallPerFrame": 0.23660097499999996
+          },
+          {
+            "poses": 880,
+            "drawWallPerFrame": 0.4194321250000175,
+            "batchCpuPerFrame": 0.14031363636363636,
+            "batchWallPerFrame": 0.43120927954545424
+          }
+        ]
+      },
+      "deltaCpuMs": 0.062081818181818196,
+      "deltaDrawWallMs": 0.11279535000000206,
+      "cpuPercentChange": 96.68182703027948
+    },
+    "paired-60Hz": {
+      "baseline": {
+        "posesPerBatch": 384,
+        "drawWallMedian": 0.23106628906265314,
+        "cpuMedian": 0.06968489583333333,
+        "wallMedian": 0.26608876822916727,
+        "raw": [
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.4982402682292104,
+            "batchCpuPerFrame": 0.22744791666666667,
+            "batchWallPerFrame": 0.604449476562498
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.48150672135416056,
+            "batchCpuPerFrame": 0.20682291666666666,
+            "batchWallPerFrame": 0.603197544270832
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.05637057812505001,
+            "batchCpuPerFrame": 0.034953125,
+            "batchWallPerFrame": 0.07225862499999873
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.6716112005207625,
+            "batchCpuPerFrame": 0.19303385416666666,
+            "batchWallPerFrame": 0.6915175026041709
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.23106628906265314,
+            "batchCpuPerFrame": 0.06968489583333333,
+            "batchWallPerFrame": 0.26608876822916727
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.020316614583398025,
+            "batchCpuPerFrame": 0.020710937500000002,
+            "batchWallPerFrame": 0.03651800000000094
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.037867697916775946,
+            "batchCpuPerFrame": 0.021716145833333336,
+            "batchWallPerFrame": 0.04863565104165938
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 384,
+        "drawWallMedian": 0.11698175520841876,
+        "cpuMedian": 0.071546875,
+        "wallMedian": 0.15148619791666343,
+        "raw": [
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.09586239843752271,
+            "batchCpuPerFrame": 0.07219791666666667,
+            "batchWallPerFrame": 0.1032742473958308
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.4209347005208694,
+            "batchCpuPerFrame": 0.11146875,
+            "batchWallPerFrame": 0.42560046614583297
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.09228747395836005,
+            "batchCpuPerFrame": 0.05911458333333333,
+            "batchWallPerFrame": 0.15148619791666343
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.4282775052083423,
+            "batchCpuPerFrame": 0.18111197916666666,
+            "batchWallPerFrame": 0.43643557552083695
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.1666226093749875,
+            "batchCpuPerFrame": 0.06671354166666667,
+            "batchWallPerFrame": 0.2103329114583327
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.11698175520841876,
+            "batchCpuPerFrame": 0.071546875,
+            "batchWallPerFrame": 0.1408351249999953
+          },
+          {
+            "poses": 384,
+            "drawWallPerFrame": 0.049011934895891805,
+            "batchCpuPerFrame": 0.026106770833333334,
+            "batchWallPerFrame": 0.05289343489583113
+          }
+        ]
+      },
+      "deltaCpuMs": 0.0018619791666666663,
+      "deltaDrawWallMs": -0.11408453385423438,
+      "cpuPercentChange": 2.6719982062110015
+    },
+    "paired-120Hz": {
+      "baseline": {
+        "posesPerBatch": 768,
+        "drawWallMedian": 0.075548941406268,
+        "cpuMedian": 0.07551432291666667,
+        "wallMedian": 0.0850792395833319,
+        "raw": [
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.026458787760470653,
+            "batchCpuPerFrame": 0.021052083333333332,
+            "batchWallPerFrame": 0.032044914062500617
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.075548941406268,
+            "batchCpuPerFrame": 0.07551432291666667,
+            "batchWallPerFrame": 0.0850792395833319
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.06894387369787107,
+            "batchCpuPerFrame": 0.08695182291666666,
+            "batchWallPerFrame": 0.07811164453124775
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.9889730208333892,
+            "batchCpuPerFrame": 0.5294192708333333,
+            "batchWallPerFrame": 1.1158689609374999
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.3252592330729224,
+            "batchCpuPerFrame": 0.12279036458333333,
+            "batchWallPerFrame": 0.3910145624999994
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.04991076822911585,
+            "batchCpuPerFrame": 0.0217578125,
+            "batchWallPerFrame": 0.06449589583333193
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.08297095442706375,
+            "batchCpuPerFrame": 0.026595052083333334,
+            "batchWallPerFrame": 0.08609122265625047
+          }
+        ]
+      },
+      "candidate": {
+        "posesPerBatch": 768,
+        "drawWallMedian": 0.08849394531256394,
+        "cpuMedian": 0.05321614583333333,
+        "wallMedian": 0.10360357421875221,
+        "raw": [
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.09447351692710981,
+            "batchCpuPerFrame": 0.031111979166666665,
+            "batchWallPerFrame": 0.13293310937499805
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.08849394531256394,
+            "batchCpuPerFrame": 0.035937500000000004,
+            "batchWallPerFrame": 0.10360357421875221
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.06453623828124459,
+            "batchCpuPerFrame": 0.06329166666666666,
+            "batchWallPerFrame": 0.06793090234374688
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.5001955026040766,
+            "batchCpuPerFrame": 0.25849479166666667,
+            "batchWallPerFrame": 0.7678447317708361
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.2687832851563077,
+            "batchCpuPerFrame": 0.09371875,
+            "batchWallPerFrame": 0.2978008632812485
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.056760342447906474,
+            "batchCpuPerFrame": 0.05321614583333333,
+            "batchWallPerFrame": 0.06559530468750079
+          },
+          {
+            "poses": 768,
+            "drawWallPerFrame": 0.04484509635427022,
+            "batchCpuPerFrame": 0.032454427083333334,
+            "batchWallPerFrame": 0.05965204296875015
+          }
+        ]
+      },
+      "deltaCpuMs": -0.022298177083333336,
+      "deltaDrawWallMs": 0.012945003906295938,
+      "cpuPercentChange": -29.528407621346673
+    }
+  }
+}

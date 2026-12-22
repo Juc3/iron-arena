@@ -4,7 +4,7 @@ import {applyPerformanceGrip,applyPerformanceCounterarm,applyPerformanceHead} fr
 import {applyForgeCastGrip,applyForgeCastFreeArm} from './forge-cast-art.js';
 import {sampleCounterarm} from './forge-counterarm.js';
 import {applyWeaponReady} from './weapon-ready.js';
-import {samplePraetorMotion} from './praetor-motion.js';
+import {samplePraetorMotion,sampleActiveBody} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
 import {sampleForgeAction,forgeContactTwist} from './forge-actions.js';
 // Authored phase landmarks; one simulation drives both camera representations.
@@ -268,7 +268,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const angle=forgeContactTwist(frame,offhand);
   if(angle)object.quaternion.multiply(contactQ.setFromAxisAngle(propShaft,angle));
  };
- const performancePose=new Float32Array(7),counterPose=new Float32Array(4);
+ const performancePose=new Float32Array(7),activeBodyPose=new Float32Array(3),counterPose=new Float32Array(4);
  // First-person finger sleeves are in the same prop frame and use the same
  // attachment stations as the world solver. The forearms are staged only.
  const eyeHands=[right,left].map((arm,k)=>{
@@ -402,6 +402,77 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const sleeve=id==='aegis'?.87:1;
   wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;armed(a);
  }
+ // Active body variation must not move an already-audited mounted prop.
+ // Reuse the original solve, retain both actual mount world transforms, and
+ // only add torso accent inside the remaining reach of all armed wrists.
+ // No new mesh, no input/hit change, no extra animation clock.
+ const activeTargets=[new T.Vector3(),new T.Vector3()],activeOffsets=[new T.Vector3(),new T.Vector3()],
+  activeShoulder=new T.Vector3(),activeBase=new T.Euler();
+ function activeArmTarget(index,arm,holder,station=0){
+  socketOffset(activeOffsets[index],arm,holder,equipped);
+  holder.localToWorld(activeTargets[index].set(0,station,0)).add(activeOffsets[index]);
+ }
+ function activeBodyWithinReach(arm,target){
+  arm.shoulder.getWorldPosition(activeShoulder);
+  const d=activeShoulder.distanceTo(target),maximum=arm.elbow.position.length()+foreLength-.007;
+  return d>=.075&&d<=maximum+1e-9;
+ }
+ function activeReachSlack(arm,target){
+  arm.shoulder.getWorldPosition(activeShoulder);
+  return arm.elbow.position.length()+foreLength-.007-activeShoulder.distanceTo(target);
+ }
+ function activeSet(torso,rx,ry,rz,scale){
+  torso.rotation.set(activeBase.x+rx*scale,activeBase.y+ry*scale,activeBase.z+rz*scale,activeBase.order);
+ }
+ function activeSafe(torso,rx,ry,rz,scale,main,other,multiple){
+  activeSet(torso,rx,ry,rz,scale);
+  return activeBodyWithinReach(main,activeTargets[0])&&(!multiple||activeBodyWithinReach(other,activeTargets[1]));
+ }
+ function applyActivePerformance(frame,main,other,twoHands,pace=0){
+  if(!sampleActiveBody(frame,activeBodyPose))return;
+  const paired=equipped==='weavers',multiple=twoHands||paired;
+  const supportHolder=paired?mounts[1]:mounts[0],supportStation=twoHands?GRIP_OFFSETS[equipped]:0;
+  activeArmTarget(0,main,mounts[0]);
+  if(multiple)activeArmTarget(1,other,supportHolder,supportStation);
+  const torso=rig.torso,head=rig.head,rx=activeBodyPose[0],ry=activeBodyPose[1],rz=activeBodyPose[2];
+  if(Math.abs(rx)+Math.abs(ry)+Math.abs(rz)<1e-6)return;
+  activeBase.copy(torso.rotation);
+  // Leave a continuous reserve near full extension. Exploiting a favorable
+  // body rotation only on the exact reach boundary can alternate gain
+  // abruptly as the hand path crosses it. Scale by baseline slack first.
+  const slack=Math.min(activeReachSlack(main,activeTargets[0]),multiple?activeReachSlack(other,activeTargets[1]):Infinity);
+  const u=clamp(slack/.038,0,1);
+  // A moving attack already uses locomotion's body counter-motion; the
+  // additional acting beat is deliberately quieter while stepping, avoiding
+  // abrupt gain changes when either paired wrist approaches full extension.
+  const moving=clamp(Number.isFinite(pace)?pace:0,0,1),motionGain=1-moving*(multiple?.72:.48);
+  // The paired Double's offhand enters its constrained first stroke near
+  // the first beat. Ease the extra body turn out *before* that reach edge,
+  // then restore the second, opposite performance later in the active pose.
+  let pairedGate=1;
+  if(frame.move.action==='weavers-double'&&frame.move.hitWindows?.[0]){
+   const first=(frame.move.hitWindows[0][0]+frame.move.hitWindows[0][1])*.5,p=clamp(frame.phaseProgress??0,0,1);
+   const q=clamp((p-(first-.12))/.07,0,1),r=clamp((p-(first+.05))/.10,0,1);
+   pairedGate=clamp(1-ease(q)+ease(r),0,1);
+  }
+  const reserve=u*u*(3-2*u)*motionGain*pairedGate;
+  if(reserve<.02)return;
+  let gain=reserve;
+  if(!activeSafe(torso,rx,ry,rz,reserve,main,other,multiple)){
+   let lo=0,hi=reserve;
+   for(let i=0;i<5;i++){const q=(lo+hi)*.5;if(activeSafe(torso,rx,ry,rz,q,main,other,multiple))lo=q;else hi=q;}
+   gain=lo;
+  }
+  if(gain<.02){torso.rotation.copy(activeBase);return;}
+  activeSet(torso,rx,ry,rz,gain);
+  head.rotation.x-=rx*.72*gain;head.rotation.y-=ry*.84*gain;head.rotation.z-=rz*.72*gain;
+  // Body changes are resolved against the retained mount, never by replacing
+  // its orientation or re-projecting its actual location toward the body.
+  wristTarget.copy(activeTargets[0]);aimArm(main,wristTarget,main.s,activeOffsets[0]);braceGrip(main,mounts[0],equipped);
+  if(multiple){
+   wristTarget.copy(activeTargets[1]);aimArm(other,wristTarget,other.s,activeOffsets[1]);braceGrip(other,supportHolder,equipped,supportStation);
+  }
+ }
  function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false,variationAllowed=true){
   // Genuine moves author the requested handle and body path. Legacy drills
   // still use the audited original path; both share the exact same grip solve.
@@ -529,6 +600,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   root.updateWorldMatrix(true,false);
   stance.set(Number.isFinite(stanceX)?stanceX:0,Number.isFinite(stanceY)?stanceY:0,Number.isFinite(stanceZ)?stanceZ:0);
   setChassisLean(correctionX,correctionZ,stanceTurn);
+
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
@@ -570,7 +642,10 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    mounts[1].position.copy(off);
    braceGrip(other,mounts[1],equipped);
   }
+  if(authoredMotion&&!reduced&&(!staged||preview)&&poseFrame?.phase==='active')applyActivePerformance(poseFrame,main,other,twoHands,move);
  }
  equip(equipped);
- return {viewmodel,equip,draw};
+ return {viewmodel,equip,draw,traceProp(lane=0){
+  const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
+ }};
 }

@@ -1,3 +1,5 @@
+import {makeForgeMotionTrace} from './dist/forge-motion-trace.js';
+import {applyForgeSupportBalance} from './dist/forge-support-balance.js';
 import {makePlayerHitArt} from './dist/player-hit-art.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -67,10 +69,10 @@ import {normalizeGameTempo,gameTempoForMode} from './dist/game-tempo.js';
 import * as Spell from './dist/combat-spells.js';
 import * as ForgeCombo from './dist/forge-combos.js';
 import * as ForgeCharge from './dist/forge-charge.js';
-import {spellVisuals} from './dist/spell-fx.js';
+import {spellVisuals,spellFocus} from './dist/spell-fx.js';
 import {makeForgeCastArt} from './dist/forge-cast-art.js';
 import {makePerformanceSelector} from './dist/forge-performance-variants.js';
-const globals={makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
@@ -229,7 +231,14 @@ try{
  stick.events.pointercancel(moveTouch);assert(!stick.captures.has(23));
  
  els.get('audit').events.click();assert.equal(els.get('recordName').textContent,'Rivet Edge');
+ const previousCarry={pace:state().gait.data.carryPace,threat:state().gait.data.carryThreat};
+ state().gait.data.carryPace=.91;state().gait.data.carryThreat=.87;
+ const originalDraw=state().weaponPose.draw;let previewDraw=null;
+ state().weaponPose.draw=p=>{if(p.preview)previewDraw=p;return originalDraw(p);};
  els.get('inspectWeapon').events.click();frame(2);assert.equal(state().armoryIndex,0);assert(worldEye.isPerspectiveCamera);
+ assert(previewDraw&&previewDraw.move===0&&previewDraw.carryPace===0&&previewDraw.carryThreat===0,'Armory must not inherit live travel posture');
+ assert.equal(state().gait.data.carryPace,.91);assert.equal(state().gait.data.carryThreat,.87);
+ state().weaponPose.draw=originalDraw;state().gait.data.carryPace=previousCarry.pace;state().gait.data.carryThreat=previousCarry.threat;
  const labBefore=state().combatant.hp;
  const previewMoves=[];
  for(let i=0;i<3;i++){
@@ -495,6 +504,8 @@ try{
   assert(state().protocol.pending,'entry must still be in the real spell windup');
   const staged=castPoseSignature();
   assert(staged.every(Number.isFinite)&&poseDelta(rest,staged)>.035,'cast entry did not animate actual game rig and held prop');
+  const cue=state().world.getObjectByName('Cast windup'),mark=cue.children[2];
+  assert(cue.visible&&cue.children[0].visible&&mark.visible&&mark.position.y>.75,'game cast origin cue must follow posed hero while floor cue stays visible');
   return staged;
  };
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();

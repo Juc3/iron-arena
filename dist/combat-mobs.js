@@ -165,7 +165,13 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
     const parts=changing.map(n=>({n,q:(n.userData.enemyNeutral?.q??n.quaternion).clone(),p:(n.userData.enemyNeutral?.p??n.position).clone()}));
     const fins=isRay?['fin_L','fin_R'].map(name=>asset.getObjectByName(name)).filter(Boolean).map((n,i)=>({n,q:n.quaternion.clone(),side:i?1:-1})):[];
     const rig=opponents.rigs?.find(r=>r.t===target);
-    const data={target,prop,spec,parts,actuators,fins,rig};
+    const rayBoxes=[];
+    if(isRay)asset.traverse(n=>{
+      if(!n.isMesh||!n.geometry?.getAttribute('position'))return;
+      if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+      rayBoxes.push({n,positions:n.geometry.getAttribute('position'),c:n.geometry.boundingBox.getCenter(new T.Vector3()),h:n.geometry.boundingBox.getSize(new T.Vector3()).multiplyScalar(.5)});
+    });
+    const data={target,prop,spec,parts,actuators,fins,rig,asset,rayBoxes};
     caches.set(target,data);
     return data;
   }
@@ -216,12 +222,35 @@ export function makeCombatMobs(T,scene,opponents,createArmament){
       s.prop.position.copy(delta.fromArray(s.spec.anchor).sub(pivot).applyQuaternion(q).add(pivot)).add(original.set(0,dy,dz));
     }
     for(const {n,side,q:base} of s.fins){
-      n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(0,side*.24*angles.fan,side*angles.fan)));
+      // Stabilize the hinged fins against the chassis bank during the
+      // machine's own authored load/drive/recovery. Zero at idle joins;
+      // the body/iris attack silhouette and original game clock survive.
+      const work=clamp(Math.max(Math.abs(angles.load),Math.abs(angles.drive),Math.abs(angles.echo)));
+      const bankComp=.95*work;
+      n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(0,side*.24*angles.fan,side*angles.fan-bankComp*rz)));
     }
     for(const {n,p,q:base} of s.actuators){
       sampleSignature(frame,n.name,signature,reduced);
       n.rotation.set(0,0,0);n.quaternion.copy(base).multiply(q.setFromEuler(euler.set(signature[0],signature[1],signature[2])));
       n.position.copy(p).add(original.set(signature[3],signature[4],signature[5]));
+    }
+    if(target.id==='lanternray'){
+      // Existing root and hazard stay on the game floor. Correct only
+      // this visible airborne assembly, using actual transformed supports.
+      s.asset.updateWorldMatrix(true,true);
+      let lowest=.18;
+      for(const {n,positions:p,c,h} of s.rayBoxes){
+        if(!n.visible)continue;
+        const e=n.matrixWorld.elements;
+        const bound=e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13]-Math.abs(e[1])*h.x-Math.abs(e[5])*h.y-Math.abs(e[9])*h.z;
+        // The local AABB is a safe lower bound; actual vertex support only
+        // needed for parts whose bound beats the best known support.
+        if(bound>=lowest)continue;
+        for(let i=0;i<p.count;i++)lowest=Math.min(lowest,e[1]*p.getX(i)+e[5]*p.getY(i)+e[9]*p.getZ(i)+e[13]);
+      }
+      const gap=.12-lowest;
+      const lift=gap<=-.06?0:gap>=.06?gap:(gap+.06)*(gap+.06)/.24;
+      s.asset.position.y+=lift;
     }
     if(move&&s.rig?.feet.signature){
       sampleSignatureFeet(frame,signatureFeet,reduced);

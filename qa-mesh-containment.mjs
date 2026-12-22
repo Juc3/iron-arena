@@ -48,24 +48,29 @@ export function checkSpatial(assembly,first,id,{pace,step,variant,weight,reactio
      n.getMatrixAt(i,instance);instanceScale.setFromMatrixScale(instance);
      // Mechanisms stowed by reveal() intentionally have no visible radius.
      if(Math.min(instanceScale.x,instanceScale.y,instanceScale.z)<.006)continue;
-     const part={name:n.name+' instance '+i,geometry:n.geometry};
-     geometry.push({n:part,prop:null,hand:null,box:collisionBounds.get(n.geometry),inv:instance.clone().premultiply(n.matrixWorld).invert()});
+     const part={name:n.name+' instance '+i,geometry:n.geometry},matrix=instance.clone().premultiply(n.matrixWorld),box=collisionBounds.get(n.geometry);
+     geometry.push({n:part,prop:null,hand:null,box,worldBounds:box.clone().applyMatrix4(matrix).expandByScalar(1e-7),inv:matrix.invert()});
     }
     return;
    }
-   const data={n,prop,hand,box:collisionBounds.get(n.geometry),inv:n.matrixWorld.clone().invert()};
+   const box=collisionBounds.get(n.geometry),data={n,prop,hand,box,worldBounds:box.clone().applyMatrix4(n.matrixWorld).expandByScalar(1e-7),inv:n.matrixWorld.clone().invert()};
    geometry.push(data);if(prop)pieces.push(data);
   });
   const roots=new Map();
   for(const a of pieces)if(!roots.has(a.prop))roots.set(a.prop,a.prop.matrixWorld.clone().invert());
   for(const a of pieces){
    const p=a.n.geometry.getAttribute('position'),inverse=roots.get(a.prop);
+   // Broad phase only: containing a transformed vertex requires the whole
+   // primitive's full world AABB to intersect the body's inset world AABB.
+   // Keep the same inverse transform, exact inset box/ray parity and grip
+   // exclusions on every candidate. The expansion covers FP roundoff.
+   const pieceBounds=a.n.geometry.boundingBox.clone().applyMatrix4(a.n.matrixWorld).expandByScalar(1e-7);
+   const candidates=geometry.filter(b=>b.prop!==a.prop&&pieceBounds.intersectsBox(b.worldBounds));
    for(let j=0;j<p.count;j++){
     localPoint.fromBufferAttribute(p,j).applyMatrix4(a.n.matrixWorld);
     propPoint.copy(localPoint).applyMatrix4(inverse);
     const axial=id==='aegis'?propPoint.x:propPoint.y,radial=id==='aegis'?Math.hypot(propPoint.y,propPoint.z):Math.hypot(propPoint.x,propPoint.z);
-    for(const b of geometry){
-     if(b.prop===a.prop)continue;
+    for(const b of candidates){
      // Hand-centered grasp is the one intended contact; metal cuff and
      // all volume outside the wrist zone must remain physically separate.
      const gripY=id==='survey'?.31:id==='anvil'?-.23:0;

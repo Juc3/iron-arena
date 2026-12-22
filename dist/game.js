@@ -1,9 +1,10 @@
 import {makePlayerHitArt} from './player-hit-art.js';
+import {makeForgeMotionTrace} from './forge-motion-trace.js';
 import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {SPELLS,spellId,makeSpellState,spellMode,requestSpell,stepSpell,redeemFlux,guardedHit} from './combat-spells.js';
 import {makeForgeCastArt} from './forge-cast-art.js';
-import {spellVisuals} from './spell-fx.js';
+import {spellVisuals,spellFocus} from './spell-fx.js';
 import {forgeLink,forgeLinkWait,forgeFollowupFor} from './forge-combos.js';
 import * as T from './vendor/three.module.min.js';
 import {normalizeGameTempo,gameTempoForMode} from './game-tempo.js';
@@ -40,6 +41,7 @@ import {ARMORY_RECORDS} from './armory-records.js';
 import {makeCombatPose} from './combat-pose.js';
 import {FORGE_MOVES,forgeMoveFor} from './forge-moves.js';
 import {sampleForgeStance} from './forge-stance.js';
+import {applyForgeSupportBalance} from './forge-support-balance.js';
 import {makeForgeFootwork} from './forge-footwork.js';
 import {forgePreviewRange} from './forge-inspection.js';
 import {FORGE_DT,createForgeBody,resetForgeBody,armamentPhysics,createForgeSpring,stepDampedSpring,createChassisWeight,resetChassisWeight,stepChassisWeight,impulseChassisWeight,separateBodies} from './forge-physics.js';
@@ -69,11 +71,11 @@ try{const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');if(saved&&typeof
 const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(prefKey,JSON.stringify(preferences));}catch{}};
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
-let renderer,graphicsPaused=false,gameplayReady=false;
+let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null;
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
 canvas.addEventListener('webglcontextlost',e=>{
- e.preventDefault();graphicsPaused=true;gameplayReady=false;traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
+ e.preventDefault();graphicsPaused=true;gameplayReady=false;motionTrace?.clear();traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
  screenWeather.draw(0,{visible:false});
  if(practiceDialog.open)practiceDialog.close();if(by('report').open)by('report').close();
  loading.hidden=false;loadingMeter.hidden=true;reload.hidden=false;
@@ -84,7 +86,7 @@ canvas.addEventListener('webglcontextrestored',()=>{
  if(!graphicsPaused)return;
  // Three restores its GPU caches before this handler (registered first).
  // Restart the rendering clock, never replay stale touches or apply catch-up.
- graphicsPaused=false;clearInput();accum=0;prev=performance.now();traceDodge(firstDodge,'restored',prev);viewSnap=true;
+ graphicsPaused=false;motionTrace?.clear();clearInput();accum=0;prev=performance.now();traceDodge(firstDodge,'restored',prev);viewSnap=true;
  sky.invalidateGPU?.();graphics.invalidateGPU?.();
  reload.hidden=true;loadingLabel.textContent='RESTORING THE ARENA…';
 });
@@ -172,6 +174,7 @@ const pendingStyledProps=[];
 function styledArmament(...args){const prop=createArmament(...args);if(styles)styles.registerProp(prop);else pendingStyledProps.push(prop);return prop;}
 const mobPose=makeCombatMobs(T,world,opponents,styledArmament);
 const contactFX=makeCombatFX(T,world),soundButton=by('weaponSound');
+motionTrace=makeForgeMotionTrace(T,world);
 let soundPending=false,soundRequest=0;
 const weaponSound=makeWeaponSound(window,state=>{
  soundButton.textContent=state==='on'?'Impact sound on':state==='resume'?'Resume impact sound':'Impact sound off';
@@ -358,6 +361,7 @@ function updateArmoryRecord(id){
 }
 function setWeapon(id){
  if(!WEAPONS[id])return;
+ motionTrace.clear();
  clearAttackInput();
  cancelAttack(combatant);lab.heroFrame=null;attackQueued=false;clearBuffer(combatInput);lab.weapon=id;equip.value=id;
  weaponPose.equip(id);gripWeight.value=gripWeight.velocity=0;updateArmoryRecord(id);
@@ -367,7 +371,7 @@ function setWeapon(id){
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch,deferUpload:true});
 let surfaceUploadAt=0;
-styles=makeArtStyles(T,{arena,exterior:horizon,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim,layers:[sky,screenWeather,contactFX,nightFx]});
+styles=makeArtStyles(T,{arena,exterior:horizon,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim,layers:[sky,screenWeather,contactFX,nightFx,motionTrace]});
 for(const prop of pendingStyledProps)styles.registerProp(prop);
 pendingStyledProps.length=0;
 const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArmamentDetail);
@@ -409,7 +413,7 @@ const gait=makeGait(),armoryGait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
 const stance={x:0,z:0,crouch:0,turn:0},fieldFootwork=makeForgeFootwork(),armoryFootwork=makeForgeFootwork();
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false};
+const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false,trace:preferences.trace===true};
 const lockRingPaint=new T.ShaderMaterial({
  transparent:true,depthWrite:false,toneMapped:false,
  uniforms:{pulse:{value:.42}},
@@ -667,12 +671,12 @@ attackButtons.forEach((button,slot)=>{
   clearAttackInput();
  });
 });
-addEventListener('blur',clearInput);addEventListener('orientationchange',clearInput);
-document.addEventListener('visibilitychange',()=>{clearInput();playerHitArt.reset();prev=performance.now();if(document.hidden)traceDodge(firstDodge,'hidden',prev);accum=0;});
+addEventListener('blur',()=>{motionTrace.clear();clearInput();});addEventListener('orientationchange',()=>{motionTrace.clear();clearInput();});
+document.addEventListener('visibilitychange',()=>{motionTrace.clear();clearInput();playerHitArt.reset();prev=performance.now();if(document.hidden)traceDodge(firstDodge,'hidden',prev);accum=0;});
 const key=(a,b)=>keys.has(a)||keys.has(b);
 const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote');
 let protocolId=spellId(preferences.protocolId),protocol=makeSpellState();
-const castPerformance=makeForgeCastArt();
+const castPerformance=makeForgeCastArt(),castFocusPoint=new T.Vector3();
 const drawProtocol=spellVisuals(T,world);
 function updateProtocolChoice(){
  protocolSelect.value=protocolId;const spec=SPELLS[protocolId];
@@ -974,6 +978,7 @@ function returnToSpawnAfterDefeat(){
  if(lab.weapon!==weapon)setWeapon(weapon);
 }
 function restart(mode=practice.mode){
+ motionTrace.clear();
  if(mode==='rail'&&!railPriorWeapon)railPriorWeapon=lab.weapon;
  const restore=mode==='rail'?null:railPriorWeapon;
  if(restore)railPriorWeapon=null;
@@ -1056,6 +1061,7 @@ replaySwing.addEventListener('click',()=>playArmoryMove(true));
 function chooseArmory(index){
  resetArmoryMotion();
  armoryIndex=(index+armoryIds.length)%armoryIds.length;
+ armoryGait.reset({x:state.x,z:state.z,heading:lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading)});
  const id=armoryIds[armoryIndex],spec=WEAPONS[id];
  weaponPose.equip(id);by('modelName').textContent=spec.name;
  by('modelJob').textContent=ARMORY_RECORDS[id].handling;
@@ -1090,9 +1096,9 @@ for(const [id,delta] of [['modelPrev',-1],['modelNext',1]])by(id).addEventListen
  if(armoryIndex>=0)chooseArmory(armoryIndex+delta);
  else if(modelIndex>=0)chooseModel(modelIndex+delta);
 });
-for(const k of ['bob','blur']){
- const opt=by(k+'Opt'), sync=()=>{opt.textContent=(k==='bob'?'Camera bob ':'Roll accent ')+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));};
- sync();opt.addEventListener('click',()=>{toggles[k]=!toggles[k];remember(k,toggles[k]);sync();});
+for(const [k,label] of [['bob','Camera bob '],['blur','Roll accent '],['trace','Weapon traces ']]){
+ const opt=by(k+'Opt'), sync=()=>{opt.textContent=label+(toggles[k]?'on':'off');opt.setAttribute('aria-pressed',String(toggles[k]));};
+ sync();opt.addEventListener('click',()=>{toggles[k]=!toggles[k];remember(k,toggles[k]);if(k==='trace'&&!toggles[k])motionTrace.clear();sync();});
 }
 lockBtn.addEventListener('click',toggleLock);
 switchBtn.addEventListener('click',()=>changeTarget());
@@ -1168,6 +1174,7 @@ function render(now){
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
  const inArmory=armoryIndex>=0,motionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
+ const carryGait=inArmory?armoryGait.data:gait.data;
  const castArt=castPerformance.sample(protocol.pending,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
  const hitArt=playerHitArt.sample(dt,{enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!document.hidden&&!graphicsPaused,reduced:reduce.matches,paused:isPaused(),suppressed:!!r||!!motionFrame||castArt.active});
  const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&!hitArt.active&&gait.data.move<.045&&!gait.data.active});
@@ -1189,6 +1196,9 @@ function render(now){
    }
    const grounded=staged?armoryGait.data:gait.data;
    const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
+   if(brace&&(!comparing&&!reduce.matches)&&motionFrame.phase!=='active'&&applyForgeSupportBalance(stance,leadFoot,actor.position.x,actor.position.z,actualHeading,motionFrame)){
+    hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
+   }
    const castCrouch=castArt.active?castArt.channels[6]:0,hitCrouch=hitArt.active?hitArt.channels[5]:0;
    stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch+hitCrouch)??0;
    if(brace){
@@ -1216,8 +1226,12 @@ function render(now){
   }
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
-  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing?0:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,carryLateral:gait.data.lateral,carryForward:gait.data.forward,carryPace:gait.data.carryPace,carryThreat:gait.data.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
+  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.stride,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+ // Use rendered mount transforms, never abstract reach or target positions.
+ motionTrace.update(lab.heroFrame,{weapon:lab.weapon,propAt:weaponPose.traceProp,reduced:reduce.matches,
+  enabled:toggles.trace&&actor.visible&&inLab&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&combatant.hp>0&&!viewSnap&&!hitArt.active,
+  moving:gait.data.move,x:state.x,z:state.z,rolling:!!r});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
  contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
@@ -1281,7 +1295,8 @@ function render(now){
   if(protocolCast.dataset.readout!==label){protocolCast.dataset.readout=label;protocolCast.setAttribute('aria-label',label);}
   if(by('protocolReadout').textContent!==cost)by('protocolReadout').textContent=cost;
  }
- drawProtocol(protocol,state,protocolActive,reduce.matches,elapsed);
+ const castFocus=protocol.pending&&protocolActive&&actor.visible&&!r&&!reduce.matches?spellFocus(hero.rig,protocol.pending.id,lab.weapon,castFocusPoint):null;
+ drawProtocol(protocol,state,protocolActive,reduce.matches,elapsed,castFocus,eye);
  annexMarker.draw(annex,{visible:annexActive&&modelIndex<0,reduced:reduce.matches});
  paintCombat();
  // Live duels already show the current instruction in the top combat cue.

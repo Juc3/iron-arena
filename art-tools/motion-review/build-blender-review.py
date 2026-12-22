@@ -41,16 +41,32 @@ def light(scene,name,pos,power,size,color):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.shape='DISK';d.size=size;d.color=color
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(Vector((0,0,1))-o.location).to_track_quat('-Z','Y').to_euler()
 def studio(scene):
-    d=bpy.data.cameras.new('review camera');d.type='ORTHO';d.ortho_scale=4.9
-    o=bpy.data.objects.new('review camera',d);scene.collection.objects.link(o);o.location=(4,5,3.3);o.rotation_euler=(Vector((0,0,1))-o.location).to_track_quat('-Z','Y').to_euler();scene.camera=o
+    def camera(name,pos,scale,point):
+        d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale
+        o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(Vector(point)-o.location).to_track_quat('-Z','Y').to_euler();return o
+    scene.camera=camera('Review front 3/4',(4,-5,3.3),4.9,(0,0,1.0))
+    camera('Review rear 3/4',(-4,5,3.3),4.9,(0,0,1))
+    camera('Review side',(5,0,2.3),4.9,(0,0,1))
+    camera('Review isometric',(5,-5,6.7),5.2,(0,0,.9))
+    # Ground plane and metric grid stay separate from original sampled objects.
+    if 'Review floor' not in bpy.data.meshes:
+        mesh=bpy.data.meshes.new('Review floor');mesh.from_pydata([(-5,-5,-.006),(5,-5,-.006),(5,5,-.006),(-5,5,-.006)],[],[(0,1,2,3)]);mesh.update()
+        mat=bpy.data.materials.new('Review floor');mat.diffuse_color=(.12,.15,.19,1);mat.use_nodes=True
+        mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.12,.15,.19,1)
+        mat.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.85
+        mesh.materials.append(mat)
+    floor=bpy.data.objects.new('Studio floor — z=0 contact',bpy.data.meshes['Review floor']);scene.collection.objects.link(floor)
     light(scene,'warm key',(3,4,5),850,4,(1,.81,.64));light(scene,'cool fill',(-4,1,4),650,4,(.62,.79,1));light(scene,'rim',(0,-4,4),950,3,(.77,.88,1))
     world=bpy.data.worlds.new('review world');world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.08,.09,.12,1);world.node_tree.nodes['Background'].inputs[1].default_value=.5;scene.world=world
-    scene.render.engine='BLENDER_EEVEE_NEXT';scene.render.resolution_x=1024;scene.render.resolution_y=768;scene.render.resolution_percentage=100
+    scene.render.engine='BLENDER_EEVEE_NEXT';
+    if '--cpu-review' in args:
+        scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=32;scene.cycles.use_denoising=False
+    scene.render.resolution_x=1024;scene.render.resolution_y=768;scene.render.resolution_percentage=100
     scene.render.fps=data['fps']
 audit={'scenes':0,'objectKeys':0,'maxLocalError':0.,'maxWorldError':0.,'visibilityMismatch':0}
 for family in data['families']:
     for action in family['actions']:
-        scene=bpy.data.scenes.new(action['action']);scene['source']=data['sourceRevision'];scene['source_hashes']=json.dumps(data['hashes']);scene['review_only']=True
+        scene=bpy.data.scenes.new(action['action']);scene['source']=data['sourceRevision'];scene['source_hashes']=json.dumps(data['hashes']);scene['review_only']=True;scene['sampling']=data.get('sampling','authored review');scene['presentation_variant']=action.get('variant',0)
         objs={};helpers={}
         for node in family['nodes']:
             mesh=mesh_for(node['geometry'],node['materials']) if node['geometry'] is not None else None
@@ -99,9 +115,12 @@ for family in data['families']:
         for i,phase in enumerate(action['phases']):
             if phase!=old:scene.timeline_markers.new(phase,frame=i+1);old=phase
         w,active,recovery=action['durations']
-        for k,(a,b) in enumerate(action['hitWindows']):
-            scene.timeline_markers.new('Contact %s IN'%k,frame=round((w+a*active)*data['fps'])+2)
-            scene.timeline_markers.new('Contact %s OUT'%k,frame=round((w+b*active)*data['fps'])+2)
+        if 'contactTicks' in action:
+            for hit in action['contactTicks']:scene.timeline_markers.new('Exact hit-eligible tick '+str(hit['strikeIndex']),frame=hit['frame'])
+        else:
+            for k,(a,b) in enumerate(action['hitWindows']):
+                scene.timeline_markers.new('Contact %s IN'%k,frame=round((w+a*active)*data['fps'])+2)
+                scene.timeline_markers.new('Contact %s OUT'%k,frame=round((w+b*active)*data['fps'])+2)
         studio(scene)
         bpy.context.window.scene=scene
         for i in range(count):
@@ -123,6 +142,6 @@ assert audit['maxLocalError']<5e-5 and audit['maxWorldError']<1e-4 and audit['vi
 bpy.context.window.scene=bpy.data.scenes[[s.name for s in bpy.data.scenes if s.get('review_only')][0]]
 for scene in list(bpy.data.scenes):
     if not scene.get('review_only'):bpy.data.scenes.remove(scene)
-bpy.ops.wm.save_as_mainfile(filepath=str(out.resolve()))
+bpy.ops.wm.save_as_mainfile(filepath=str(out.resolve()),compress=True)
 out.with_suffix('.audit.json').write_text(json.dumps(audit,indent=2))
 print('Review validation:',audit)
