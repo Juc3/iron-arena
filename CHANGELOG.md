@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Arsenal Lab (0.0.2, in progress)
+
+- Concept-art-first 15-prop and area-effect research trial, based on the verified Animation Lab. Source and incremental changes: [lab/arsenal-mega](https://github.com/Juc3/iron-arena/tree/lab/arsenal-mega), [plan and audit gates](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-mega-plan.md).
+- Current public runtime unchanged. All 15 art references precede 3D asset authoring; subsequent modeling, ability behavior, and mobile QA will be recorded on the lab branch.
+
+
 
 ## 2026-12-21 — Isometric Field Study (0.0.2)
 
