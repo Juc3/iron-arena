@@ -1,0 +1,92 @@
+[
+  {
+    "path": "arsenal-art/arcana/cinder-orrery.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "4cc3059fdd70139c31befdc52ab49a749e95db8356376a2918a6be418cd9d750"
+  },
+  {
+    "path": "arsenal-art/arcana/glass-choir.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b5f6c2080e9dec64b0396bf63a0e0c12b68ba26bcef67bdd28246d558cc9aea3"
+  },
+  {
+    "path": "arsenal-art/arcana/null-canticle.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "59556a9f3729d414a80f7f0830d7adf44a289f6082f4a1e4e021f0057ee096be"
+  },
+  {
+    "path": "arsenal-art/arcana/sable-codex.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "28a0141eedc1af40e5027f764c1baaf3879e0fc5fe0c78dff7053e4035c3bdfa"
+  },
+  {
+    "path": "arsenal-art/arcana/thunder-reliquary.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "e6740df4857b5ff3127c59c3fdc86c5773c9e6706f53fbed60f113d96bac0e77"
+  },
+  {
+    "path": "arsenal-art/blades/01-sunken-crown.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ecf89c12dda31bd7782acc9cf1d6d2b15ee1ca80105d859d4ece8740febbde01"
+  },
+  {
+    "path": "arsenal-art/blades/02-ashglass-crescent.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "5de76cf08fdfb4016cd911620016834bc1a56576fdc073ea15dfff9ac4c98487"
+  },
+  {
+    "path": "arsenal-art/blades/03-oathglass-rapier.png",
+    "width": 1568,
+    "height": 1003,
+    "sha256": "1b20384337c68271795e3500bf361522bc73f80e89d37938dfeac5a2c074d7bb"
+  },
+  {
+    "path": "arsenal-art/blades/04-eclipse-talon.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "0c636c98a804529d17806a94c2c17b84add48f655c7bca688f3b88befa66cd7d"
+  },
+  {
+    "path": "arsenal-art/blades/05-thornwheel.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "e291ccfb106e36f6608ee6389271b3f36b2f68d38f424df2f685107b038e4d33"
+  },
+  {
+    "path": "arsenal-art/heavy/caldera-axe.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "bfcbbee42ec8b3d0b2a53c386fcd7ed5054908bb8eddf7a65b2e0e3a3cb3dcee"
+  },
+  {
+    "path": "arsenal-art/heavy/carillon-maul.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "82ef6d97c8183b48656d0d09cc198c1ed3dcf98f8f56b8f9a7f2ee44a08b3bb2"
+  },
+  {
+    "path": "arsenal-art/heavy/gateward.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "05333c498ba4b1f47c2125ee7c9191860cfca58635f18b6a92b1e13ce4230f8d"
+  },
+  {
+    "path": "arsenal-art/heavy/lantern-glaive.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "4ae6fba33df57027983d8b5bef7e462852443c412de56e470f7dd0b143455686"
+  },
+  {
+    "path": "arsenal-art/heavy/rift-talons.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "6d90d0636920835714c2420dc06c415b9ddb6077e0b664733aaaa8f12db10ee3"
+  }
+]
