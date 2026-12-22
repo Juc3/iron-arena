@@ -1,12 +1,11 @@
 // Original magical art props for Iron Arena, modeled after the generated
 // Arcana reference sheets. Game-scene units/tints, not physical specs.
-import {mergeVertices} from './vendor/addons/utils/BufferGeometryUtils.js';
 const templates=new WeakMap();
 const AU=0xc9a26b,BR=0x70513a,BRIGHT=0xeac387,DARK=0x24252b,BLACK=0x161822,IVORY=0xcab994;
 const CYAN=0x65d7ec,AMBER=0xff9b25,PURPLE=0xb67df9,COBALT=0x1c357c;
 const INT=Math.PI*2;
 function grain(T){
- const N=192,data=new Uint8Array(N*N*4),bump=new Uint8Array(N*N*4);
+ const N=96,data=new Uint8Array(N*N*4),bump=new Uint8Array(N*N*4);
  const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
   const i=(y*N+x)*4;
@@ -19,42 +18,12 @@ function grain(T){
  function make(buf,srgb=false){const t=new T.DataTexture(buf,N,N,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;}
  return {map:make(data,true),bumpMap:make(bump)};
 }
-function mineral(T){
- // Authored periodic cellular micro-fracture and coarse cloud bands.
- // One pair of tiny shared 256px textures across all five Arcana, avoiding
- // separate large concept-art images or transparency render targets.
- const N=256,buf=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4);
- const hash=(x,y)=>{let h=Math.imul(x+91,42553)^Math.imul(y+171,96893);h=Math.imul(h^(h>>>13),0x5bd1e995);return ((h^(h>>>16))>>>0)/4294967295;};
- const lerp=(a,b,t)=>a+(b-a)*t,wrap=(i,n)=>(i%n+n)%n;
- function noise(x,y,n){
-  const u=x*n,v=y*n,a=Math.floor(u),b=Math.floor(v);
-  const sx=(u-a)**2*(3-2*(u-a)),sy=(v-b)**2*(3-2*(v-b));
-  return lerp(lerp(hash(wrap(a,n),wrap(b,n)),hash(wrap(a+1,n),wrap(b,n)),sx),lerp(hash(wrap(a,n),wrap(b+1,n)),hash(wrap(a+1,n),wrap(b+1,n)),sx),sy);
- }
- function cells(x,y,n){const u=x*n,v=y*n,a=Math.floor(u),b=Math.floor(v);let near=Infinity,second=Infinity;
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
-   const nx=a+i,ny=b+j,cx=nx+.18+.64*hash(wrap(nx,n),wrap(ny,n)),cy=ny+.18+.64*hash(wrap(nx,n)+31,wrap(ny,n)+71);
-   const d=Math.hypot(u-cx,v-cy);if(d<near){second=near;near=d;}else if(d<second)second=d;
-  }return Math.max(0,second-near);
- }
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const u=x/N,v=y/N,i=(y*N+x)*4;
-  const warpX=(noise(u,v,5)-.5)*.055,warpY=(noise(v,u,7)-.5)*.055;
-  const e=cells(u+warpX,v+warpY,9),fracture=Math.exp(-e*e*2500);
-  const cloud=.55*noise(u,v,4)+.28*noise(u,v,12)+.11*noise(u,v,24)+.06*hash(x,y);
-  const val=Math.round(Math.min(255,154+cloud*82+fracture*44));
-  const roughness=Math.round(135+cloud*56+fracture*48);
-  buf.set([val,val,val,255],i);rough.set([roughness,roughness,roughness,255],i);
- }
- function tex(arr,space=false){const t=new T.DataTexture(arr,N,N,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;if(space)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;}
- return {map:tex(buf,true),roughnessMap:tex(rough)};
-}
 function materials(T){
- const g=grain(T),m=mineral(T);
+ const g=grain(T);
  return {
   alloy:new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:.74,roughness:.35,...g,bumpScale:.010,envMapIntensity:1.15}),
   stone:new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:.13,roughness:.63,...g,bumpScale:.006}),
-  glass:new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,...m,metalness:.10,roughness:.46,clearcoat:.43,clearcoatRoughness:.31,ior:1.46,envMapIntensity:1.4,emissive:0x14161a,emissiveIntensity:.14}),
+  glass:new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.10,roughness:.46,clearcoat:.43,clearcoatRoughness:.31,ior:1.46,envMapIntensity:1.4,emissive:0x14161a,emissiveIntensity:.14}),
   lumin:new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false}),
  };
 }
@@ -122,13 +91,17 @@ function model(T,id,mats,mirror){
  // Preserve authored normals and color facets while batching by material
  // and optional moving group; no extra shadow pass on mobile.
  function add(geometry,role,c,pos=[0,0,0],rot=[0,0,0],scale=[1,1,1],s='base',variation=.11,tex=null){
-  const src=geometry.index?geometry.toNonIndexed():geometry;
+  // Preserve original indexed primitives, transform each shared vertex
+  // once, then concatenate their index lists. Avoid expensive deindex +
+  // string-keyed mergeVertices on first selection of a mobile asset.
+  const src=geometry;
   if(!src.attributes.normal)src.computeVertexNormals();
   const matrix=new T.Matrix4().compose(new T.Vector3(...pos),new T.Quaternion().setFromEuler(new T.Euler(...rot)),new T.Vector3(...scale));
   const normalM=new T.Matrix3().getNormalMatrix(matrix),baseC=new T.Color(c);
   const p=src.attributes.position,n=src.attributes.normal,uv=src.attributes.uv;
   const tag=s+'/'+role;
-  let b=batch.get(tag);if(!b)batch.set(tag,b={s,role,p:[],n:[],c:[],uv:[]});
+  let b=batch.get(tag);if(!b)batch.set(tag,b={s,role,p:[],n:[],c:[],uv:[],indices:[]});
+  const offset=b.p.length/3;
   const v=new T.Vector3(),nm=new T.Vector3();
   // Smooth low-amplitude patina on the metallic/fabric forms plus a
   // different facet tint per triangle on crystal. No per-frame work.
@@ -141,9 +114,14 @@ function model(T,id,mats,mirror){
    if(tex){const coords=tex.project?tex.project(v,nm,i):uv?[uv.getX(i),uv.getY(i)]:[.5,.5];b.uv.push(...(tex.book?bookUv(tex.tile,...coords):rectUv(tex.tile,...coords)));}
    else if(y>x&&y>z)b.uv.push(v.x*4.5,v.z*4.5);else if(x>z)b.uv.push(v.z*4.5,v.y*4.5);else b.uv.push(v.x*4.5,v.y*4.5);
   }
-  if(src!==geometry)src.dispose();geometry.dispose();
+  const ix=src.index;if(ix){for(let k=0;k<ix.count;k++)b.indices.push(offset+ix.getX(k));}else for(let k=0;k<p.count;k++)b.indices.push(offset+k);
+  geometry.dispose();
  }
  function gTri(verts,triangles,texcoords=null){const p=[],uv=[];for(const t of triangles)for(const i of t){p.push(...verts[i]);if(texcoords)uv.push(...texcoords[i]);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));if(texcoords)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;}
+ function gSmooth(verts,triangles,texcoords=null){
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts.flat(),3));g.setIndex(triangles.flat());
+  if(texcoords)g.setAttribute('uv',new T.Float32BufferAttribute(texcoords.flat(),2));g.computeVertexNormals();return g;
+ }
  function poly(pts,depth=.025,bevel=.004){
   const sh=new T.Shape();sh.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)sh.lineTo(...pts[i]);sh.closePath();
   return new T.ExtrudeGeometry(sh,{depth,steps:1,curveSegments:1,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel*.65,bevelSegments:2}).translate(0,0,-depth*.5);
@@ -189,30 +167,33 @@ function model(T,id,mats,mirror){
    ww.push(T.MathUtils.lerp(widths[i],widths[i+1],t));dd.push(T.MathUtils.lerp(depths[i],depths[i+1],t));
   }
   pts.push(new T.Vector3(...path.at(-1)));ww.push(widths.at(-1));dd.push(depths.at(-1));
-  const verts=[],tri=[],l=pts.length;
+  const verts=[],tri=[],uv=[],l=pts.length;
   for(let i=0;i<l;i++){
    const diff=pts[Math.min(l-1,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize(),u=new T.Vector3(-diff.y,diff.x,0);
    for(let j=0;j<nSides;j++){
-    const jitter=irregular&&i>0&&i<l-1?Math.sin(i*17.49+j*11.47)*.12:0;const a=INT*j/nSides+jitter,pt=pts[i].clone().addScaledVector(u,Math.cos(a)*ww[i]*(1+jitter*.72));pt.z+=Math.sin(a)*dd[i]*(1-jitter*.9)+offsetZ;verts.push(pt.toArray());
+    const jitter=irregular&&i>0&&i<l-1?Math.sin(i*17.49+j*11.47)*.12:0;const a=INT*j/nSides+jitter,pt=pts[i].clone().addScaledVector(u,Math.cos(a)*ww[i]*(1+jitter*.72));pt.z+=Math.sin(a)*dd[i]*(1-jitter*.9)+offsetZ;verts.push(pt.toArray());uv.push([.5+.5*Math.cos(a),i/(l-1)]);
    }
   }
   for(let i=0;i<l-1;i++)for(let j=0;j<nSides;j++){let k=(j+1)%nSides,a=i*nSides+j,b=i*nSides+k,d=(i+1)*nSides+j,e=(i+1)*nSides+k;if(irregular&&(i+j)%2===0)tri.push([a,b,e],[a,e,d]);else tri.push([a,b,d],[b,e,d]);}
   for(let j=1;j<nSides-1;j++){tri.push([0,j+1,j],[(l-1)*nSides,(l-1)*nSides+j,(l-1)*nSides+j+1]);}
-  add(gTri(verts,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??(role==='glass'?.35:.16),tex);
+  const faceted=role==='glass'||role==='sourceCrystal';add((faceted?gTri:gSmooth)(verts,tri,uv),role,c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??(faceted?.24:.12),tex);
  }
  function loft(rings,c,role='alloy',s='base',seg=12,tex=null){
   const vertices=[],tri=[];
   for(let i=0;i<rings.length;i++){const [y,r,rz=r]=rings[i];for(let j=0;j<seg;j++){const a=INT*j/seg;vertices.push([Math.cos(a)*r,y,Math.sin(a)*rz]);}}
   for(let i=0;i<rings.length-1;i++)for(let j=0;j<seg;j++){const k=(j+1)%seg,a=i*seg+j,b=i*seg+k,d=(i+1)*seg+j,e=(i+1)*seg+k;tri.push([a,d,e],[a,e,b]);}
   for(let j=1;j<seg-1;j++){tri.push([0,j,j+1],[(rings.length-1)*seg,(rings.length-1)*seg+j+1,(rings.length-1)*seg+j]);}
-  add(gTri(vertices,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,.09,tex);
+  add((seg>=16&&role!=='sourceCrystal'&&role!=='glass'?gSmooth:gTri)(vertices,tri),role,c,[0,0,0],[0,0,0],[1,1,1],s,.09,tex);
  }
  function diamond(x,y,z,w,h,c,role='alloy',s='base'){panel([[0,h],[w,0],[0,-h],[-w,0]],.001,0,c,role,[x,y,z],[0,0,0],s);}
  function grip(y0,y1,{ceramic=false,wide=.047,faceted=false}={}){
   const gripTile=faceted?2:11;
-  loft([[y0,.039],[y0+.028,wide],[y1-.025,wide],[y1,.039]],0xffffff,'sourceStone','base',faceted?8:12,{tile:gripTile,project:cylindrical(wide,y0,y1)});
+  const shaped=id==='cinder-orrery';
+  const rings=shaped?[[y0,.051],[y0+.025,.055],[y0+.080,.050],[0,.044],[y1-.03,.038],[y1,.036]]:
+   [[y0,.039],[y0+.028,wide],[y1-.025,wide],[y1,.039]];
+  loft(rings,0xffffff,'sourceStone','base',faceted?8:20,{tile:gripTile,project:cylindrical(shaped?.055:wide,y0,y1)});
   if(!faceted&&id==='null-canticle'){for(let i=1;i<=7;i++){const y=y0+(y1-y0)*i/8;cyl(wide*1.01,wide*1.01,.004,y,BLACK,'stone',16);}}
-  for(const y of [y0,y1])ring(wide*1.18,.020,y);
+  if(shaped){ring(.054,.020,y0);ring(.040,.020,y1);}else for(const y of [y0,y1])ring(wide*1.18,.020,y);
  }
  function ferrule(y,width=.061){
   loft([[y-.045,width*.80],[y-.024,width],[y+.020,width],[y+.045,width*.86]],0xffffff,'sourceMetal','base',20,{tile:1,project:cylindrical(width,y-.045,y+.045)});
@@ -224,13 +205,13 @@ function model(T,id,mats,mirror){
  }
  if(id==='glass-choir'){
   root.name='Glass Choir';
-  grip(-.16,.16,{faceted:true,wide:.045});
-  ferrule(-.19,.052);ferrule(.25,.064);loft([[.145,.043],[.182,.049],[.212,.056]],BR,'alloy','base',20);ring(.057,.013,.183);
+  grip(-.16,.266,{faceted:true,wide:.045});
+  ferrule(-.19,.052);ferrule(.319,.065);loft([[.255,.042],[.274,.055],[.292,.060]],BR,'alloy','base',20);
   loft([[-.29,.006],[-.276,.034],[-.253,.046],[-.227,.052]],BLACK,'stone');ring(.053,.012,-.231);
-  loft([[.281,.047],[.311,.055],[.336,.061],[.368,.066],[.398,.079],[.425,.085]],BR,'alloy','base',20);ring(.076,.019,.392);ring(.072,.015,.355);
+  loft([[.351,.056],[.378,.067],[.400,.079],[.425,.085]],BR,'alloy','base',20);ring(.076,.017,.396);
   const path=[[.018,.825,0],[-.062,.777,0],[-.119,.718,0],[-.151,.649,0],[-.151,.58,0],[-.11,.519,0],[-.052,.483,0],[.017,.468,0],[.09,.484,0],[.143,.524,0],[.165,.592,0],[.126,.663,0]];
   const wide=[.002,.020,.044,.057,.065,.068,.069,.068,.063,.052,.029,.002],deep=[.002,.020,.036,.052,.061,.063,.058,.059,.052,.042,.022,.002];
-  pathRibbon(path,wide,deep,0xffffff,'sourceCrystal','base',9,0,4,true,{tile:0,project:xy(-.22,.21,.41,.83),variation:.17});
+  pathRibbon(path,wide,deep,0xc2d3ce,'sourceCrystal','base',9,0,4,true,{tile:0,project:xy(-.22,.21,.41,.83),variation:.17});
   // Metallic cradle follows the underside and ascends the two horn bases.
   pathRibbon([[-.194,.679,0],[-.209,.58,0],[-.15,.488,0],[-.078,.43,0],[.013,.414,0],[.094,.441,0],[.177,.505,0],[.187,.591,0]],
     [.002,.017,.025,.025,.029,.024,.015,.002],[.003,.018,.029,.032,.038,.029,.016,.003],BR);
@@ -256,7 +237,7 @@ function model(T,id,mats,mirror){
   }
  }else if(id==='cinder-orrery'){
   root.name='Cinder Orrery';grip(-.18,.095,{wide:.044});
-  ferrule(-.205,.054);loft([[-.28,.010],[-.254,.034],[-.226,.050]],IVORY,'stone');ring(.046,.014,-.245);
+  ring(.057,.018,-.188);loft([[-.268,.028],[-.252,.040],[-.227,.051],[-.203,.053]],0xffffff,'sourceStone','base',20,{tile:13,project:cylindrical(.054,-.268,-.203)});ring(.030,.012,-.267);loft([[-.29,.002],[-.276,.014],[-.266,.025]],AU,'alloy','base',16);
   loft([[.10,.041],[.14,.028],[.35,.027],[.39,.050]],0xffffff,'sourceStone','base',12,{tile:14,project:cylindrical(.032,.10,.39)});
   ring(.041,.020,.122);ring(.053,.020,.373);ring(.036,.012,.338);
 
@@ -335,21 +316,53 @@ function model(T,id,mats,mirror){
   }
   for(const y of [-.42,-.19,.415,.88,.99])ring(.056,.018,y);
   ferrule(.94,.067);loft([[.975,.066],[1.00,.075],[1.028,.082]],BR,'alloy');
+  // Trace both nested orthographic source-art prongs into genuine beveled
+  // relief solids. The hooked arc, taper and ivory negative spaces follow
+  // original artwork; no floating glyph geometry or shader billboard.
+  const artScale=.574/242;
   for(const sign of [-1,1]){
-   const edge=[[sign*.052,1.006,0],[sign*.109,1.084,0],[sign*.169,1.215,0],[sign*.184,1.337,0],[sign*.163,1.457,0],[sign*.066,1.58,0]];
-   pathRibbon(edge,[.017,.032,.046,.036,.019,.002],[.024,.030,.041,.034,.018,.002],0xffffff,'sourceMetal','base',8,0,4,false,{tile:15,project:xy(sign<0?-.22:.035,sign<0?-.035:.22,1.0,1.59),variation:.08});
-   for(const s of [-1,1]){tube(edge.map(([x,y,z],j)=>[x+sign*(j===5?0:.023),y,z+s*.022]),.004,AU,'alloy','base',24);}
-   const ivory=[[sign*.051,1.017,0],[sign*.084,1.095,0],[sign*.122,1.19,0],[sign*.103,1.26,0],[sign*.096,1.348,0],[sign*.061,1.43,0]];
-   pathRibbon(ivory,[.023,.031,.042,.028,.021,.003],[.032,.039,.042,.033,.027,.002],0xffffff,'sourceStone','base',8,0,4,false,{tile:5,project:xy(sign<0?-.16:.02,sign<0?-.02:.16,1.0,1.45),variation:.10});
-   for(const z of [-.035,.035]){tube(ivory.map(([x,y])=>[x+sign*.015,y,z]),.003,BR,'alloy','base',20);
-   for(let k=0;k<5;k++){const y=1.14+k*.072,x=sign*(.156+.008*Math.min(k,2)-.022*Math.max(0,k-2));ornamentOnXY(x,y,z*1.04,.006,.009,0x9c63e4,'lumin');}}
+   const artPoint=(x,y)=>[sign*(x-1128)*artScale,1.006+(334-y)*artScale];
+   const silhouette=(draw)=>{
+    const sh=new T.Shape(),M=(x,y)=>sh.moveTo(...artPoint(x,y)),B=(x1,y1,x2,y2,x3,y3)=>sh.bezierCurveTo(...artPoint(x1,y1),...artPoint(x2,y2),...artPoint(x3,y3));
+    draw(M,B);sh.closePath();return sh;
+   };
+   const outer=silhouette((M,B)=>{
+    M(1141,333);B(1149,306,1160,280,1173,267);B(1184,253,1194,251,1190,284);
+    B(1212,250,1213,199,1198,168);B(1189,140,1168,112,1145,92);
+    B(1170,121,1192,158,1197,193);B(1203,226,1198,246,1186,251);
+    B(1171,253,1158,270,1149,293);B(1144,311,1140,326,1141,333);
+   });
+   const ivory=silhouette((M,B)=>{
+    M(1159,331);B(1142,312,1144,286,1156,263);B(1162,251,1185,238,1185,213);
+    B(1181,190,1161,173,1145,151);B(1144,168,1144,177,1145,185);
+    B(1156,191,1176,206,1170,218);B(1167,225,1159,219,1155,222);
+    B(1160,235,1150,244,1144,259);B(1135,279,1133,310,1146,331);B(1150,333,1156,333,1159,331);
+   });
+   const proj=(which)=>(v,n)=>{
+    const x=Math.abs(v.x)/artScale+1128,y=334-(v.y-1.006)/artScale;
+    const u=which?Math.max(.004,Math.min(.996,(x-1137)/52)):Math.max(.004,Math.min(.996,(x-1138)/72));
+    const vv=which?(335-y)/185:(335-y)/245;
+    return [which?.5+.5*u:.5*u,vv];
+   };
+   for(const [shape,role,which,depth] of [[outer,'sourceMetal',0,.038],[ivory,'sourceStone',1,.044]]){
+    add(new T.ExtrudeGeometry(shape,{depth,steps:1,curveSegments:22,bevelEnabled:true,bevelSize:.004,bevelThickness:.006,bevelSegments:3}).translate(0,0,-depth*.5),
+     role,0xffffff,[0,0,0],[0,0,0],[1,1,1],'base',.04,{tile:15,project:proj(which)});
+   }
+   // Restrained real gold rim follows the dark crescent's outer contour.
+   // Inner ivory incantation/rune detail is the matching artwork projection.
+   for(const face of [-1,1]){
+    const gold=[[1145,93],[1164,114],[1182,138],[1198,172],[1206,207],[1205,238],[1199,261],[1192,276]].map(([x,y])=>[...artPoint(x,y),face*.022]);
+    tube(gold,.0018,BRIGHT,'alloy','base',36);
+   }
   }
-  loft([[1.02,.053],[1.08,.032],[1.13,.028],[1.153,.016]],BR,'alloy');ring(.043,.015,1.065);
-  cyl(.014,.027,.115,1.465,BRIGHT,'alloy',12);ring(.023,.014,1.415);ring(.023,.012,1.51);
-  section('null-suspended-crystal',[0,1.284,0],{axis:'y',speed:.22,phase:0,mode:'rotate',amplitude:0});
-  const cr=[[-.155,.002],[-.082,.038],[.012,.049],[.083,.037],[.144,.003]];
-  loft(cr,0xffffff,'sourceCrystal','null-suspended-crystal',6,{tile:6,project:cylindrical(.050,-.155,.144)});
-  for(const s of [-1,1]){line([[0,-.085,s*.031],[.018,.01,s*.039]],.0028,0x9251d8,'lumin','null-suspended-crystal');line([[.018,.01,s*.039],[-.006,.082,s*.026]],.0024,0x9251d8,'lumin','null-suspended-crystal');}
+  loft([[1.02,.053],[1.067,.038],[1.096,.020],[1.119,.012],[1.134,.025],[1.144,.018],[1.158,.007],[1.169,.005]],BR,'alloy','base',20);ring(.043,.015,1.065);ring(.022,.009,1.134);
+  loft([[1.358,.006],[1.371,.014],[1.383,.023],[1.396,.019],[1.409,.009],[1.437,.006],[1.449,.022],[1.461,.017],[1.485,.006],[1.513,.003],[1.528,.002]],BR,'alloy','base',20);for(const y of [1.383,1.449,1.485])ring(.019,.009,y,BRIGHT);
+  section('null-suspended-crystal',[0,1.263,0],{axis:'y',speed:.22,phase:0,mode:'rotate',amplitude:0});
+  // Source crystal is a compact hexagonal prism with tapered ends, rather
+  // than an overlong generic gem. Real facets catch scene lights separately.
+  const cr=[[-.096,.002],[-.056,.036],[.049,.036],[.096,.002]];
+  loft(cr,0xffffff,'sourceCrystal','null-suspended-crystal',6,{tile:6,project:cylindrical(.036,-.096,.096)});
+
  }else if(id==='sable-codex'){
   root.name='Sable Codex';root.userData.arcanaHover=true;
   // A spellbook floats before the palm: no added handle in the source
@@ -358,14 +371,14 @@ function model(T,id,mats,mirror){
   // spine-band ornaments and orange incantation linework.
   const w=.315,h=.188,bz=.074;
   function pageSurface(sign,layer,cover=false,s='base'){
-   const width=w-(cover?0:.022)-Math.max(0,layer)*.0060,ht=h-(cover?0:.016)-Math.max(0,layer)*.0015;
+   const width=w-(cover?0:.022)-Math.max(0,layer)*.0060+(cover?0:Math.sin(layer*2.14+sign)*.0025),ht=h-(cover?0:.016)-Math.max(0,layer)*.0015+(cover?0:Math.sin(layer*1.7-sign)*.0018);
    const thickness=cover?.024:.0040,base=bz+(cover?-.016:.005+layer*.002);
    const n=16,m=4,vs=[],tri=[],frontTri=[],uv=[];
    // Moving outward from the central spine, leaves fan apart in depth,
    // the outer corners naturally sweep upward. Each page has genuine
    // thickness, a curved surface and independently sculpted boundaries.
    const pos=(t,u,zOff=0)=>{
-    const rise=(cover?.018:.036+layer*.0048)*t*t-.012*Math.sin(Math.PI*t);
+    const rise=(cover?.018:.036+layer*.0048)*t*t-.012*Math.sin(Math.PI*t)+(cover?0:.003*Math.sin(layer*2.27+sign)*t);
     const y=rise+u*ht*(1-.035*Math.sin(Math.PI*t));
     const bow=.019*Math.sin(Math.PI*t)+t*(.031+Math.max(0,layer)*.017);
     const cross=.009*(u*u)*Math.sin(Math.PI*t)+.003*u*Math.sin(t*Math.PI);
@@ -454,9 +467,9 @@ function model(T,id,mats,mirror){
     tube(pts,r*.014,BRIGHT,'alloy','reliquary-orb',24);
    }
    const stud=band(.54,0,1.027);
-   sphere(r*.116,AU,stud,[1,1,1],'alloy','reliquary-orb',1);
+   sphere(r*.128,AU,stud,[1,1,1],'alloy','reliquary-orb',1);
    const dir=new T.Vector3(...stud).normalize();
-   sphere(r*.090,IVORY,new T.Vector3(...stud).addScaledVector(dir,r*.035).toArray(),[1,1,1],'stone','reliquary-orb',2);
+   sphere(r*.103,0xe3d7b7,new T.Vector3(...stud).addScaledVector(dir,r*.058).toArray(),[1,1,1],'stone','reliquary-orb',2);
    // Narrow engraved ornaments run through the middle of the bronze band.
    for(const t of [.20,.36,.70,.84]){
     const pts=[band(t-.033,0,1.048),band(t,-.35,1.048),band(t+.033,0,1.048),band(t,.35,1.048),band(t-.033,0,1.048)];
@@ -486,8 +499,8 @@ function model(T,id,mats,mirror){
  for(const b of batch.values()){
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
-  const merged=mergeVertices(g,1e-6);g.dispose();merged.computeBoundingBox();merged.computeBoundingSphere();
-  const m=new T.Mesh(merged,mats[b.role]);m.name=b.s+'-'+b.role;m.receiveShadow=b.role!=='lumin';m.castShadow=false;
+  g.setIndex(b.indices);g.computeBoundingBox();g.computeBoundingSphere();
+  const m=new T.Mesh(g,mats[b.role]);m.name=b.s+'-'+b.role;m.receiveShadow=b.role!=='lumin';m.castShadow=false;
   nodes.get(b.s).add(m);
  }
  if(id==='sable-codex'){const hover=new T.Group();hover.name='codex-levitation';hover.position.z=.115;for(const ch of [...root.children])hover.add(ch);root.add(hover);}
@@ -496,10 +509,112 @@ function model(T,id,mats,mirror){
  if(mirror)root.scale.x=-1;
  return root;
 }
+export const ARCANA_PROP_IDS=Object.freeze(['glass-choir','cinder-orrery','null-canticle','sable-codex','thunder-reliquary']);
+function getCache(T,id){
+ let c=templates.get(T);if(!c){c={mats:materials(T),byId:new Map(),pending:new Map(),primeStats:new Map()};templates.set(T,c);}
+ preparePhotoMaterials(T,c.mats,id);return c;
+}
 export function createArcanaProp(T,id,{mirror=false}={}){
- let c=templates.get(T);if(!c){c={mats:materials(T),byId:new Map()};templates.set(T,c);}
- preparePhotoMaterials(T,c.mats,id);
- const key=id+'|'+mirror;if(!c.byId.has(key))c.byId.set(key,model(T,id,c.mats,mirror));
+ if(!ARCANA_PROP_IDS.includes(id))throw RangeError('Unknown Arcana prop '+id);
+ const c=getCache(T,id),key=id+'|'+mirror;
+ if(!c.byId.has(key))c.byId.set(key,model(T,id,c.mats,mirror));
  return c.byId.get(key).clone(true);
 }
-export const ARCANA_PROP_IDS=Object.freeze(['glass-choir','cinder-orrery','null-canticle','sable-codex','thunder-reliquary']);
+// Bake format: one gzip-compressed immutable geometry packet per focus.
+// No JavaScript executable payload, exact 32-bit source attributes and
+// named motion nodes. The authoring functions above remain deterministic
+// as a tested offline/missing-file fallback.
+export const ARCANA_BAKE_REVISION='r3c';
+const BAKE_MAGIC='IARCAV01',BAKE_LIMIT=12*1024*1024;
+function decodeBake(T,id,raw,mats){
+ const buf=raw instanceof ArrayBuffer?raw:raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);
+ if(buf.byteLength<16||buf.byteLength>BAKE_LIMIT)throw Error('Arcana geometry packet size');
+ const bytes=new Uint8Array(buf),dv=new DataView(buf),dec=new TextDecoder();
+ if(dec.decode(bytes.subarray(0,8))!==BAKE_MAGIC)throw Error('Arcana geometry packet header');
+ const headLen=dv.getUint32(8,true),dataStart=(12+headLen+3)&~3;
+ if(!headLen||dataStart>buf.byteLength)throw Error('Arcana geometry packet header length');
+ const head=JSON.parse(dec.decode(bytes.subarray(12,12+headLen)));
+ if(head.schema!==1||head.revision!==ARCANA_BAKE_REVISION||head.id!==id||!Array.isArray(head.templates)||head.templates.length!==(id==='thunder-reliquary'?2:1))throw Error('Arcana geometry packet identity');
+ const types={f32:Float32Array,u16:Uint16Array,u32:Uint32Array};
+ function typed(spec,item,possible){
+  if(!spec||spec.itemSize!==item||!possible.includes(spec.type)||!Number.isInteger(spec.offset)||!Number.isInteger(spec.length)||spec.length<1||spec.offset<0)throw Error('Arcana buffer metadata');
+  const C=types[spec.type],offset=dataStart+spec.offset,byteLength=spec.length*C.BYTES_PER_ELEMENT;
+  if(offset%C.BYTES_PER_ELEMENT||offset+byteLength>buf.byteLength||byteLength>BAKE_LIMIT)throw Error('Arcana buffer bounds');
+  return new C(buf,offset,spec.length);
+ }
+ function node(n){
+  let o;
+  if(n.mesh){
+   const m=n.mesh,geo=new T.BufferGeometry(),material=mats[m.role];
+   if(!material||!m.attrs)throw Error('Arcana material role');
+   let count=0;for(const [name,size] of [['position',3],['normal',3],['color',3],['uv',2]]){
+    const a=typed(m.attrs[name],size,['f32']);if(a.length%size||!a.every(Number.isFinite))throw Error('Arcana geometry attribute');
+    if(name==='position')count=a.length/size;else if(a.length/size!==count)throw Error('Arcana geometry attributes mismatch');
+    geo.setAttribute(name,new T.BufferAttribute(a,size));
+   }
+   const idx=typed(m.index,1,['u16','u32']);if(idx.length%3||!idx.every(v=>v<count))throw Error('Arcana geometry index');
+   geo.setIndex(new T.BufferAttribute(idx,1));
+   if(m.bounds?.min?.length!==3||m.bounds.max?.length!==3||!m.bounds.min.every(Number.isFinite)||!m.bounds.max.every(Number.isFinite)||m.bounds.min.some((v,i)=>v>m.bounds.max[i]))throw Error("Arcana bounds invalid");
+   geo.boundingBox=new T.Box3(new T.Vector3(...m.bounds.min),new T.Vector3(...m.bounds.max));
+   if(m.sphere?.center?.length!==3||!m.sphere.center.every(Number.isFinite)||!Number.isFinite(m.sphere.radius)||m.sphere.radius<0)throw Error("Arcana sphere invalid");
+   geo.boundingSphere=new T.Sphere(new T.Vector3(...m.sphere.center),m.sphere.radius);
+   o=new T.Mesh(geo,material);o.receiveShadow=!!m.receiveShadow;o.castShadow=!!m.castShadow;
+  }else o=new T.Group();
+  if(typeof n.name!=='string'||!Array.isArray(n.position)||n.position.length!==3||!Array.isArray(n.quaternion)||n.quaternion.length!==4||!Array.isArray(n.scale)||n.scale.length!==3||![...n.position,...n.quaternion,...n.scale].every(Number.isFinite))throw Error('Arcana node transform');
+  o.name=n.name;o.position.fromArray(n.position);o.quaternion.fromArray(n.quaternion);o.scale.fromArray(n.scale);o.visible=n.visible!==false;o.userData=n.userData??{};
+  if(!Array.isArray(n.children))throw Error('Arcana node children');for(const ch of n.children)o.add(node(ch));return o;
+ }
+ const rows=[];
+ for(const entry of head.templates){
+  if(entry.mirror!==false&&entry.mirror!==true)throw Error('Arcana mirror state');
+  const root=node(entry.tree);if(root.userData.arcanaConcept!==id)throw Error('Arcana root identity');
+  rows.push({mirror:entry.mirror,root});
+ }
+ if(rows[0].mirror!==false||rows.length===2&&!rows[1].mirror)throw Error('Arcana mirror order');
+ return rows;
+}
+// Exposed for reproducible offline byte-parity QA. Returns only exact
+// matching authored templates, never mutates an already-equipped instance.
+export function hydrateArcanaGeometry(T,id,raw){
+ if(!ARCANA_PROP_IDS.includes(id))throw RangeError('Unknown Arcana prop '+id);
+ const c=getCache(T,id),rows=decodeBake(T,id,raw,c.mats);
+ for(const row of rows){const key=id+'|'+row.mirror;if(!c.byId.has(key))c.byId.set(key,row.root);}
+ return rows.length;
+}
+export function arcanaPrimeStatus(T,id){return templates.get(T)?.primeStats.get(id)??null;}
+export async function primeArcana(T,id){
+ if(!ARCANA_PROP_IDS.includes(id))return true;
+ const c=getCache(T,id),done=()=>c.byId.has(id+'|false')&&(id!=='thunder-reliquary'||c.byId.has(id+'|true'));
+ if(done())return true;
+ if(c.pending.has(id))return c.pending.get(id);
+ // Node tests and older browsers retain the original sync authoring path.
+ if(typeof document==='undefined'||typeof fetch==='undefined'||typeof DecompressionStream==='undefined')return false;
+ const begin=performance.now();
+ const action=(async()=>{
+  const abort=typeof AbortController!=='undefined'?new AbortController():null;
+  const timeout=abort?setTimeout(()=>abort.abort(),15000):null;
+  async function bounded(stream,label){
+   const reader=stream.getReader();let total=0,parts=[];
+   try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;
+     if(total>BAKE_LIMIT){await reader.cancel('Arcana geometry exceeds bound');throw Error(label+' Arcana geometry exceeds bound');}parts.push(value);}
+    const all=new Uint8Array(total);let at=0;for(const p of parts){all.set(p,at);at+=p.byteLength;}return all.buffer;
+   }finally{reader.releaseLock();}
+  }
+  try{
+   const r=await fetch(new URL('./arsenal-models/arcana/'+id+'.'+ARCANA_BAKE_REVISION+'.arcana',import.meta.url),{credentials:'same-origin',signal:abort?.signal});
+   if(!r.ok)throw Error('Missing Arcana geometry '+r.status);
+   const contentLength=Number(r.headers.get('content-length'));
+   if(Number.isFinite(contentLength)&&contentLength>BAKE_LIMIT)throw Error('Arcana compressed geometry size');
+   let bytes=r.body?await bounded(r.body,'Compressed'):await r.arrayBuffer();const packedBytes=bytes.byteLength;
+   if(packedBytes<=0||packedBytes>BAKE_LIMIT)throw Error('Arcana compressed geometry size');
+   const magic=new Uint8Array(bytes,0,Math.min(2,bytes.byteLength));
+   if(magic[0]===31&&magic[1]===139)bytes=await bounded(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),'Expanded');
+   hydrateArcanaGeometry(T,id,bytes);
+   c.primeStats.set(id,{source:'baked',packedBytes,rawBytes:bytes.byteLength,elapsedMs:performance.now()-begin});
+   return done();
+  }catch(e){
+   c.primeStats.set(id,{source:'authoring-fallback',reason:String(e?.message??e).slice(0,100),elapsedMs:performance.now()-begin});return false;
+  }finally{if(timeout!==null)clearTimeout(timeout);c.pending.delete(id);}
+ })();
+ c.pending.set(id,action);return action;
+}

@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_ROOT||'playwright');
 const out=resolve(process.argv[2]||'/tmp/iron-heavy-turntable');await mkdir(out,{recursive:true});
 const root=resolve('dist');
-const html=`<!doctype html><style>html,body{margin:0;background:#211d1b;color:#ddd;font:16px system-ui;overflow:hidden;}#name{position:fixed;top:14px;left:20px;letter-spacing:.2em;font-weight:600;}#labels{position:absolute;bottom:14px;display:flex;width:100%;text-align:center;}#labels span{flex:1;}</style><div id="name"></div><div id="labels"><span>3/4</span><span>FRONT</span><span>PROFILE</span></div>
+const html=`<!doctype html><style>html,body{margin:0;background:#211d1b;color:#ddd;font:16px system-ui;overflow:hidden;}#name{position:fixed;top:14px;left:20px;letter-spacing:.2em;font-weight:600;}#labels{position:absolute;bottom:14px;display:flex;width:100%;text-align:center;}#labels span{flex:1;}</style><div id="name"></div><div id="labels"><span>3/4</span><span>FRONT</span><span>PROFILE</span><span>BACK</span><span>UNDERSIDE 3/4</span></div>
 <script type="module">
 import * as T from '/vendor/three.module.min.js';import {createHeavyProp,HEAVY_PROP_IDS,heavyTexturesReady} from '/arsenal-heavy.js';
-const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(1350,720);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.autoClear=false;document.body.appendChild(renderer.domElement);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(2250,720);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.autoClear=false;document.body.appendChild(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0x201c1a);
 const hemi=new T.HemisphereLight(0xe4e7ff,0x8d6d52,1.5);scene.add(hemi);
 const key=new T.DirectionalLight(0xffdeb0,3.3);key.position.set(-3,5,6);scene.add(key);
@@ -24,7 +24,7 @@ window.draw=id=>{
  if(id==='carillon-maul'||id==='caldera-axe')group.rotation.y=Math.PI/2;
  scene.add(group);
  const h=Math.max(size.y,Math.min(1.6,Math.max(size.x,size.z)*1.5))*.66;
- const views=[[.65,.25,1],[0,0,1],[1,0,0]];
+ const views=[[.65,.25,1],[0,0,1],[1,0,0],[0,0,-1],[-.6,-.4,-1]];
  renderer.setScissorTest(true);
  views.forEach(([x,y,z],i)=>{
    const camera=new T.OrthographicCamera(-h*450/720,h*450/720,h,-h,.01,30);
@@ -47,7 +47,7 @@ const server=createServer(async(req,res)=>{
 let browser;
 try{
  browser=await chromium.launch({...(process.env.BROWSER_BINARY?{executablePath:process.env.BROWSER_BINARY}:{}),args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const page=await browser.newPage({viewport:{width:1350,height:720},deviceScaleFactor:1});
+ const page=await browser.newPage({viewport:{width:2250,height:720},deviceScaleFactor:1});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
  await page.goto('http://127.0.0.1:'+server.address().port+'/');await page.waitForFunction(()=>window.draw!==undefined&&window.texturesReady===true);
  const rows=[];

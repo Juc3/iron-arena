@@ -71,10 +71,10 @@
       "index": 6,
       "source": "null-canticle",
       "crop": [
-        1117,
-        201,
-        1141,
-        245
+        1113,
+        184,
+        1145,
+        267
       ],
       "role": "crystal"
     },
@@ -93,10 +93,10 @@
       "index": 8,
       "source": "thunder-reliquary",
       "crop": [
-        220,
-        353,
-        321,
-        449
+        200,
+        376,
+        264,
+        440
       ],
       "role": "crystal"
     },
@@ -137,23 +137,23 @@
       "index": 12,
       "source": "sable-codex",
       "crop": [
-        117,
-        495,
-        162,
-        557
+        130,
+        506,
+        155,
+        545
       ],
       "role": "stone"
     },
-    "codex-bronze": {
+    "cinder-pommel": {
       "index": 13,
-      "source": "sable-codex",
+      "source": "cinder-orrery",
       "crop": [
-        480,
-        634,
-        537,
-        652
+        1037,
+        790,
+        1079,
+        828
       ],
-      "role": "metal"
+      "role": "stone"
     },
     "orrery-shaft": {
       "index": 14,
@@ -184,9 +184,9 @@
   ],
   "bookPadding": 4,
   "bytes": {
-    "surface": 131276,
-    "normal": 53090,
-    "orm": 7578,
+    "surface": 129480,
+    "normal": 56066,
+    "orm": 7762,
     "codex-pages": 83230,
     "codex-emission": 32912,
     "codex-normal": 27584

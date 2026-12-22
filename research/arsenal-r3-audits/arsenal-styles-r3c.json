@@ -1,0 +1,697 @@
+{
+  "engine": "chromium",
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "preset": "ink-and-brass",
+      "field": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 28
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armory": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": 5,
+        "preview": "sunken-crown",
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 28
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armoryBounds": {
+        "minX": 52.46963740680895,
+        "minY": 316.9432783458657,
+        "maxX": 354.6011882605576,
+        "maxY": 625.9254755795504,
+        "width": 302.13155085374865,
+        "height": 308.9821972336847,
+        "panelTop": 562
+      },
+      "mapCount": 7
+    },
+    {
+      "id": "sunken-crown",
+      "preset": "original",
+      "field": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "original",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armory": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": 5,
+        "preview": "sunken-crown",
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "original",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armoryBounds": {
+        "minX": 64.75590783885526,
+        "minY": 310.7599025739699,
+        "maxX": 354.5022555865253,
+        "maxY": 630.7981666774147,
+        "width": 289.74634774767003,
+        "height": 320.03826410344476,
+        "panelTop": 562
+      },
+      "mapCount": 7
+    },
+    {
+      "id": "sunken-crown",
+      "preset": "cobalt-noir",
+      "field": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "cobalt-noir",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armory": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": 5,
+        "preview": "sunken-crown",
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "cobalt-noir",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armoryBounds": {
+        "minX": 51.104846693339084,
+        "minY": 317.754440704102,
+        "maxX": 354.5729194170756,
+        "maxY": 625.2355519737347,
+        "width": 303.4680727237365,
+        "height": 307.48111126963266,
+        "panelTop": 562
+      },
+      "mapCount": 7
+    },
+    {
+      "id": "sunken-crown",
+      "preset": "ivory-monument",
+      "field": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ivory-monument",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armory": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": 5,
+        "preview": "sunken-crown",
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ivory-monument",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armoryBounds": {
+        "minX": 51.364017596954774,
+        "minY": 317.57865165632575,
+        "maxX": 354.59241992497755,
+        "maxY": 625.4053895430361,
+        "width": 303.22840232802275,
+        "height": 307.82673788671036,
+        "panelTop": 562
+      },
+      "mapCount": 7
+    },
+    {
+      "id": "sunken-crown",
+      "preset": "ember-graphic",
+      "field": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ember-graphic",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armory": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": 5,
+        "preview": "sunken-crown",
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "studio": false,
+        "style": "ember-graphic",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 4,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 8,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 112,
+          "textures": 25,
+          "materials": 57,
+          "programs": 45
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "armoryBounds": {
+        "minX": 51.17613709115682,
+        "minY": 317.6959511798464,
+        "maxX": 354.58518638059564,
+        "maxY": 625.3008893111844,
+        "width": 303.4090492894388,
+        "height": 307.604938131338,
+        "panelTop": 562
+      },
+      "mapCount": 7
+    }
+  ],
+  "conceptRequests": [],
+  "textureRequests": 6
+}

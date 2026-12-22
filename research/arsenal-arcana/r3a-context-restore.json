@@ -1,0 +1,112 @@
+{
+  "renderer": "Chromium WebGL2 SwiftShader",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "mesh": 7,
+      "tri": 12482,
+      "primeMs": 2698.7999999970198,
+      "geometryMs": 72.20000000298023,
+      "textureWaitMs": 0.09999999403953552,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 3
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 244172,
+        "rawBytes": 649992,
+        "elapsedMs": 2413.5
+      }
+    },
+    {
+      "id": "cinder-orrery",
+      "mesh": 10,
+      "tri": 21548,
+      "primeMs": 464.19999998807907,
+      "geometryMs": 0.800000011920929,
+      "textureWaitMs": 0.7999999970197678,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 3
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 479523,
+        "rawBytes": 1543788,
+        "elapsedMs": 464
+      }
+    },
+    {
+      "id": "null-canticle",
+      "mesh": 7,
+      "tri": 18796,
+      "primeMs": 175.29999999701977,
+      "geometryMs": 0.20000000298023224,
+      "textureWaitMs": 0.09999999403953552,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 3
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 363535,
+        "rawBytes": 1386384,
+        "elapsedMs": 175.1000000089407
+      }
+    },
+    {
+      "id": "sable-codex",
+      "mesh": 6,
+      "tri": 15480,
+      "primeMs": 388,
+      "geometryMs": 12,
+      "textureWaitMs": 0.10000000894069672,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 6
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 421506,
+        "rawBytes": 1135984,
+        "elapsedMs": 382
+      }
+    },
+    {
+      "id": "thunder-reliquary",
+      "mesh": 10,
+      "tri": 23264,
+      "primeMs": 483.5,
+      "geometryMs": 0.4000000059604645,
+      "textureWaitMs": 0,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 6
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 450494,
+        "rawBytes": 1146972,
+        "elapsedMs": 483.20000000298023
+      }
+    }
+  ],
+  "restore": {
+    "supported": true,
+    "first": {
+      "textures": 10,
+      "geometries": 54
+    },
+    "last": {
+      "textures": 8,
+      "geometries": 11
+    },
+    "pngByteIdentical": true
+  }
+}

@@ -12,6 +12,15 @@ const paletteByItem=Object.freeze({
  gateward:[0x584326,0xc6994c,0xffd781,0xffedb1]
 });
 const warm=[0x462320,0xd07e44,0xffc477,0xffe3a5];
+// Cast cue colors come from the same palette as the visually active field.
+export const FOCUS_PERSPECTIVE_CUE=Object.freeze({perspective:true});
+const areaDefaultCues=Object.freeze({
+ sparks:Object.freeze({rim:0x71e3ff,focus:0xc7ffff,perspective:true}),
+ waltz:Object.freeze({rim:0xffc477,focus:0xffe3a5,perspective:true}),
+ halo:Object.freeze({rim:0xffc477,focus:0xffe3a5,perspective:true})
+});
+const areaItemCues=new Map(Object.entries(paletteByItem).map(([id,p])=>[id,Object.freeze({rim:p[2],focus:p[3],perspective:true})]));
+export function areaCueStyle(id,item){return Object.hasOwn(areaDefaultCues,id)?areaItemCues.get(item)??areaDefaultCues[id]:null;}
 const TAU=Math.PI*2,clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 export function aoeVisuals(T,world){
  const root=new T.Group();root.name='Foundry area protocol effects';world.add(root);
@@ -47,6 +56,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  const glyph=planar([[-.22,-1],[.53,-.16],[.04,-.16],[.31,.24],[-.17,1],[.02,.29],[-.56,.29],[-.13,-.26],[-.50,-.26]]);
  const trail=planarMulti([[[0,-.56],[.17,.18],[.03,.70],[-.17,.18]],[[-.06,-.10],[-.56,.36],[-.11,.24],[-.02,.66]],[[.05,-.05],[.48,.31],[.12,.19],[.04,.58]]]);
  const mothLight=inst(sparks,wings,mothGlow),mothGlyph=inst(sparks,glyph,mothCore),mothStreak=inst(sparks,trail,mothTrail);
+ const mothAll=[mothBacking,mothLight,mothGlyph,mothStreak],mothQuiet=[mothBacking,mothGlyph];
  for(let i=0;i<AOE_SPARKS;i++){mothLight.setColorAt(i,new T.Color(i%2?0x9c86ff:0x71e3ff));mothStreak.setColorAt(i,new T.Color(i%2?0x906ef2:0x54d8eb));mothGlyph.setColorAt(i,new T.Color(i%2?0xe2d1ff:0xc7ffff));}
  for(const o of [mothLight,mothStreak,mothGlyph])o.instanceColor.needsUpdate=true;
  const sectorInk=material(0x462320,.22),sectorFill=material(0xd07e44,.11),sectorHot=material(0xffc477,.86),sectorBand=material(0xff994f,.57),quietWaltz=material(0xffc477,.72);
@@ -60,7 +70,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   if(i<40){const b=i*3,n=b+3;for(let j=0;j<2;j++)ribbonIndices.push(b+j,b+j+1,n+j,n+j,b+j+1,n+j+1);}
  }
  const ribbonGeo=new T.BufferGeometry();ribbonGeo.setAttribute('position',new T.Float32BufferAttribute(ribbonPositions,3));ribbonGeo.setAttribute('color',new T.Float32BufferAttribute(ribbonColors,3));ribbonGeo.setIndex(ribbonIndices);ribbonGeo.computeBoundingSphere();sectorBand.color.setHex(0xffffff);sectorBand.vertexColors=true;
- const ribbon=mesh(waltz,ribbonGeo,sectorBand);
+ const ribbon=mesh(waltz,ribbonGeo,sectorBand),sectorParts=[sector,sectorEdge,sectorRim,ribbon];
  const quietGeo=ring(WALTZ_RADIUS-.145,WALTZ_RADIUS+.025,TAU,0,64);
  // Custom multiband ring keeps a dark edge under the bright virtual range mark.
  const rangeP=[],rangeC=[],rangeI=[],rangeR=[WALTZ_RADIUS-.145,WALTZ_RADIUS-.10,WALTZ_RADIUS-.025,WALTZ_RADIUS+.025],rangeV=[.13,.70,1,.15];
@@ -96,20 +106,19 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
     sparkAt(a,i,a.age,a1);sparkAt(a,i,Math.max(0,a.age-.20),a0);
     const dx=a1.x-a0.x,dz=a1.z-a0.z,d=Math.hypot(dx,dz),yaw=Math.atan2(dx,dz);
     set(mothBacking,i,a1.x,a1.z,.068,yaw,SPARK_RADIUS,SPARK_RADIUS);
-    set(mothLight,i,a1.x,a1.z,.078,yaw,.22,.24);
     set(mothGlyph,i,a1.x,a1.z,.090,yaw,.135,.19);
-    set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.095,Math.max(.05,d*1.06));
+    if(!reduced){set(mothLight,i,a1.x,a1.z,.078,yaw,.22,.24);set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.095,Math.max(.05,d*1.06));}
    }
-   for(const o of [mothBacking,mothLight,mothGlyph,mothStreak])o.instanceMatrix.needsUpdate=true;
+   for(const o of reduced?mothQuiet:mothAll)o.instanceMatrix.needsUpdate=true;
   }
   if(waltz.visible){
    waltz.position.set(a.x,0,a.z);waltz.rotation.y=reduced?0:waltzAngle(a,a.age);
-   for(const o of [sector,sectorEdge,sectorRim,ribbon])o.visible=!reduced;quiet.visible=true;
+   for(const o of sectorParts)o.visible=!reduced;quiet.visible=true;
    sectorInk.opacity=.20*fade;sectorFill.opacity=.14*fade;sectorHot.opacity=.84*fade;sectorBand.opacity=.62*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
   }
   if(halo.visible){
    const radius=haloRadius(a,a.age);halo.position.set(a.x,0,a.z);halo.scale.set(radius,1,radius);
-   haloTrace.visible=!reduced;haloDark.opacity=.33*fade;haloWarm.opacity=.21*fade;haloRim.opacity=.84*fade;haloEtch.opacity=.68*fade;
+   haloTrace.visible=!reduced;haloField.visible=!reduced;haloDark.opacity=.33*fade;haloWarm.opacity=.21*fade;haloRim.opacity=.84*fade;haloEtch.opacity=.68*fade;
   }
  }
  draw.root=root;draw(root,null,false);return draw;

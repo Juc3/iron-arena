@@ -1,0 +1,519 @@
+{
+  "engine": "Chromium software GPU",
+  "phoneDimensions": [
+    390,
+    844
+  ],
+  "fallback": false,
+  "requests": [
+    "surface.webp",
+    "normal.webp",
+    "orm.webp",
+    "codex-pages.webp",
+    "codex-emission.webp",
+    "codex-normal.webp"
+  ],
+  "responses": [
+    {
+      "name": "surface.webp",
+      "status": 200
+    },
+    {
+      "name": "normal.webp",
+      "status": 200
+    },
+    {
+      "name": "orm.webp",
+      "status": 200
+    },
+    {
+      "name": "codex-pages.webp",
+      "status": 200
+    },
+    {
+      "name": "codex-emission.webp",
+      "status": 200
+    },
+    {
+      "name": "codex-normal.webp",
+      "status": 200
+    }
+  ],
+  "badResponses": [],
+  "rows": [
+    {
+      "id": "glass-choir",
+      "mountedMs": 2909,
+      "readyMs": 2976,
+      "field": {
+        "equipment": "glass-choir",
+        "family": "rivet",
+        "mounted": "glass-choir",
+        "offhand": null,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 115,
+          "textures": 26,
+          "materials": 59,
+          "programs": 30
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "preview": {
+        "equipment": "glass-choir",
+        "family": "rivet",
+        "mounted": "glass-choir",
+        "offhand": null,
+        "preview": "glass-choir",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 115,
+          "textures": 26,
+          "materials": 59,
+          "programs": 30
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "casting": {
+        "equipment": "glass-choir",
+        "family": "rivet",
+        "mounted": "glass-choir",
+        "offhand": null,
+        "preview": "glass-choir",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 118,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "cinder-orrery",
+      "mountedMs": 2761,
+      "readyMs": 2829,
+      "field": {
+        "equipment": "cinder-orrery",
+        "family": "rivet",
+        "mounted": "cinder-orrery",
+        "offhand": null,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 130,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "preview": {
+        "equipment": "cinder-orrery",
+        "family": "rivet",
+        "mounted": "cinder-orrery",
+        "offhand": null,
+        "preview": "cinder-orrery",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 130,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "casting": {
+        "equipment": "cinder-orrery",
+        "family": "rivet",
+        "mounted": "cinder-orrery",
+        "offhand": null,
+        "preview": "cinder-orrery",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 130,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "null-canticle",
+      "mountedMs": 2811,
+      "readyMs": 2931,
+      "field": {
+        "equipment": "null-canticle",
+        "family": "survey",
+        "mounted": "null-canticle",
+        "offhand": null,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 139,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "preview": {
+        "equipment": "null-canticle",
+        "family": "survey",
+        "mounted": "null-canticle",
+        "offhand": null,
+        "preview": "null-canticle",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 139,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "casting": {
+        "equipment": "null-canticle",
+        "family": "survey",
+        "mounted": "null-canticle",
+        "offhand": null,
+        "preview": "null-canticle",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 3
+        },
+        "resources": {
+          "geometry": 139,
+          "textures": 26,
+          "materials": 59,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "sable-codex",
+      "mountedMs": 3723,
+      "readyMs": 3789,
+      "field": {
+        "equipment": "sable-codex",
+        "family": "aegis",
+        "mounted": "sable-codex",
+        "offhand": null,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 147,
+          "textures": 29,
+          "materials": 60,
+          "programs": 33
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "preview": {
+        "equipment": "sable-codex",
+        "family": "aegis",
+        "mounted": "sable-codex",
+        "offhand": null,
+        "preview": "sable-codex",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 147,
+          "textures": 29,
+          "materials": 60,
+          "programs": 33
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "casting": {
+        "equipment": "sable-codex",
+        "family": "aegis",
+        "mounted": "sable-codex",
+        "offhand": null,
+        "preview": "sable-codex",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "halo",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 147,
+          "textures": 29,
+          "materials": 60,
+          "programs": 33
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "thunder-reliquary",
+      "mountedMs": 1733,
+      "readyMs": 1752,
+      "field": {
+        "equipment": "thunder-reliquary",
+        "family": "weavers",
+        "mounted": "thunder-reliquary",
+        "offhand": "thunder-reliquary",
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 150,
+          "textures": 27,
+          "materials": 60,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "preview": {
+        "equipment": "thunder-reliquary",
+        "family": "weavers",
+        "mounted": "thunder-reliquary",
+        "offhand": "thunder-reliquary",
+        "preview": "thunder-reliquary",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 150,
+          "textures": 27,
+          "materials": 60,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      },
+      "casting": {
+        "equipment": "thunder-reliquary",
+        "family": "weavers",
+        "mounted": "thunder-reliquary",
+        "offhand": "thunder-reliquary",
+        "preview": "thunder-reliquary",
+        "previewCast": null,
+        "previewBusy": false,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "reserve": 100,
+        "cooldown": 0,
+        "attack": null,
+        "mode": "combat",
+        "textureStatus": {
+          "pending": 0,
+          "failed": 0,
+          "loaded": 6
+        },
+        "resources": {
+          "geometry": 150,
+          "textures": 27,
+          "materials": 60,
+          "programs": 32
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "geometry": 150,
+      "textures": 27,
+      "materials": 60,
+      "programs": 32
+    },
+    {
+      "geometry": 150,
+      "textures": 27,
+      "materials": 60,
+      "programs": 32
+    }
+  ]
+}

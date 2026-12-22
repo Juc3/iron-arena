@@ -4,13 +4,15 @@ This is a game-art texture projection only. The generated image reference is
 retained independently; procedural faceted surfaces contain real depth.
 """
 from pathlib import Path
-import json
+import json,os
 import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 from PIL import Image, ImageDraw
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT.parent/'arsenal-art'/'blades'
-OUT=ROOT/'dist'/'arsenal-textures'/'blades'
+SRC=Path(os.environ.get('IRON_BLADE_ART_SRC',ROOT.parent/'arsenal-art'/'blades'))
+OUT=Path(os.environ.get('IRON_BLADE_ART_OUT',ROOT/'dist'/'arsenal-textures'/'blades'))
+READABLE=os.environ.get('IRON_BLADE_ART_PROFILE','readable')=='readable'
+COMPACT=os.environ.get('IRON_BLADE_ART_COMPACT','1')=='1'
 OUT.mkdir(parents=True,exist_ok=True)
 data=json.load(open(Path(__file__).with_name('trace-data.json')))
 stats={}
@@ -32,13 +34,13 @@ for id, spec in data.items():
     # art's oxidation, engraving and hue; this is a stylized albedo estimate.
     smooth=gaussian_filter(lum,8)
     gain=np.clip((.50/(smooth+.17))**.20,.86,1.31)
-    albedo=np.clip(filled*gain[...,None]*1.12,0,1)
+    albedo=np.clip((filled**(.81 if READABLE else 1.0))*gain[...,None]*(1.10 if READABLE else 1.12),0,1)
     # Surface roughness and metallic variation from visible art regions.
     # Dark grips stay matte; pale/bronze cheeks read metallic, crystal is
     # less metal and glossy. No claim of actual inverse rendering.
     maxc=filled.max(2);minc=filled.min(2);sat=(maxc-minc)/np.maximum(maxc,.001)
     greenblue=np.maximum(filled[:,:,1],filled[:,:,2])-filled[:,:,0]
-    glow=((greenblue>.12)&(sat>.23)&(lum>.25))|((filled[:,:,0]-filled[:,:,1]>.19)&(filled[:,:,2]-filled[:,:,1]>.09)&(sat>.4)&(lum>.21))
+    glow=((greenblue>(.085 if READABLE else .12))&(sat>.23)&(lum>.20))|((filled[:,:,0]-filled[:,:,1]>(.12 if READABLE else .19))&(filled[:,:,2]-filled[:,:,1]>.05)&(sat>.36)&(lum>.18))
     matte=(lum<.19)
     metal=np.clip(.72-.45*matte-.42*glow,0.12,.82)
     rough=np.clip(.42+.20*matte-.14*glow + .08*(1-sat),.2,.8)
@@ -49,7 +51,7 @@ for id, spec in data.items():
     normals=np.stack([-dx*3.5, dy*3.5, np.ones_like(dx)],axis=-1)
     normals/=np.linalg.norm(normals,axis=-1,keepdims=True)
     packed=np.stack([np.ones_like(lum),rough,metal],axis=-1)
-    emission=np.where(glow[...,None],filled*np.clip((lum[...,None]-.21)*2.2,0,1),0)
+    emission=np.where(glow[...,None],filled*np.clip((lum[...,None]-.16)*2.5,0,1),0)
     # Use artist original side-view crop for real side material color. Fill
     # each side row with nearest sample within reference side width polygon,
     # using the registered side profile. Front/back both share the face art.
@@ -61,19 +63,33 @@ for id, spec in data.items():
     xn=np.arange(sw)[None,:]
     coords=np.clip(xn,np.maximum(0,np.ceil(cent-hw+1)).astype(int)[:,None],np.minimum(sw-1,np.floor(cent+hw-1)).astype(int)[:,None]).astype(int)
     side=side[np.arange(sh)[:,None],coords]
+    if READABLE:
+        # The side-photo background can leak into artist-estimated profile
+        # margins. Fill only low-contrast backdrop-like samples with nearest
+        # genuine side surface colors. Deliberately dark metal remains dark.
+        raw_side=np.asarray(src.crop(spec['side']),dtype=np.float64)/255.
+        backdrop=np.median(np.concatenate([raw_side[:,:3],raw_side[:,-3:]],axis=1),axis=1)
+        in_range=(xn>=cent[:,None]-hw[:,None])&(xn<=cent[:,None]+hw[:,None])
+        contrast=np.linalg.norm(raw_side-backdrop[:,None,:],axis=2)
+        good=in_range&(contrast>.075)
+        if good.any():
+            _,nearest=distance_transform_edt(~good,return_indices=True)
+            recovered=raw_side[tuple(nearest)]
+            low=(np.linalg.norm(side-backdrop[:,None,:],axis=2)<.055)
+            side=np.where(low[...,None],.70*recovered+.30*side,side)
     side_lum=side@np.array([.2126,.7152,.0722])
     side_blur=gaussian_filter(side_lum,6)
-    side=np.clip(side*np.clip((.50/(side_blur+.17))**.20,.86,1.31)[...,None]*1.14,0,1)
+    side=np.clip((side**(.79 if READABLE else 1.0))*np.clip((.50/(side_blur+.17))**.20,.86,1.31)[...,None]*(1.11 if READABLE else 1.14),0,1)
     def bake(name,a,size,quality=89):
         out=OUT/(id+'-'+name+'.webp')
         i=Image.fromarray(np.uint8(np.clip(a,0,1)*255+.5))
         i.resize(size,Image.Resampling.LANCZOS).save(out,'WEBP',quality=quality,method=6)
         return out.stat().st_size
-    fw=512 if w>200 else 256
+    fw=512 if w>330 else 256
     fh=1024
     sizes={}
     sizes['face']=bake('face',albedo,(fw,fh),91)
-    sizes['normal']=bake('normal',normals*.5+.5,(fw,fh),88)
+    sizes['normal']=bake('normal',normals*.5+.5,(fw,512 if COMPACT else fh),88)
     sizes['orm']=bake('orm',packed,(max(fw//2,128),512),84)
     sizes['emission']=bake('emission',emission,(max(fw//2,128),512),84)
     sizes['edge']=bake('edge',side,(128,1024),89)
@@ -102,7 +118,7 @@ for id, spec in data.items():
         # Extrapolate rows only beyond the sleeve; they never appear in
         # runtime UVs but prevent sampling dark texels at material seams.
         wrap[row]=albedo[iy,fx]*wf[:,None]+side[sy,sx]*(1-wf[:,None])
-    sizes['wrap']=bake('wrap',wrap,(256,1024),90)
+    sizes['wrap']=bake('wrap',wrap[start:end+1] if COMPACT else wrap,(256,512 if end-start>230 else 256) if COMPACT else (256,1024),90)
     if id=='oathglass-rapier':
         # The original side view shows the sculpted bust's hair behind its
         # face. Reconstruct a matching neutral rear ivory hair surface from
@@ -117,9 +133,9 @@ for id, spec in data.items():
             sx=np.clip(np.rint(cent[sy]+hw[sy]*(.25+.67*tt)).astype(int),0,sw-1)
             a=min(1,max(0,(78-row)/9))
             rear[row]=albedo[row]*(1-a)+side[sy,sx]*a
-        sizes['rear-finial']=bake('rear-finial',rear,(fw,fh),91)
+        sizes['rear-finial']=bake('rear-finial',rear[:79] if COMPACT else rear,(256,128) if COMPACT else (fw,fh),91)
 
     
     stats[id]={'source':spec['source'],'faceCrop':[w,h],'maskPixels':int(mask.sum()),'atlasBytes':sizes}
 print(json.dumps(stats,indent=2))
-(ROOT/'research'/'arsenal-blades'/'texture-bake-stats.json').write_text(json.dumps(stats,indent=2)+'\n')
+(Path(os.environ.get('IRON_BLADE_ART_STATS',ROOT/'research'/'arsenal-blades'/'texture-bake-stats.json'))).write_text(json.dumps(stats,indent=2)+'\n')

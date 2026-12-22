@@ -47,7 +47,7 @@ export function spellVisuals(T,world){
  const focusInk=mat(PALETTE.arc,.90,T.DoubleSide);
  const ticks=mesh(cue,ring(.33,.055,3),focusInk);ticks.rotation.x=-Math.PI/2;
  const towardView=new T.Vector3();
- return (s,p,active,reduced=false,time=0,focus=null,camera=null)=>{
+ return (s,p,active,reduced=false,time=0,focus=null,camera=null,cueStyle=null)=>{
   bolt.visible=!!(active&&s.bolt);mark.visible=!!(active&&s.mark);
   shell.visible=!!(active&&s.shell>0);cue.visible=!!(active&&s.pending);
   root.visible=bolt.visible||mark.visible||shell.visible||cue.visible;
@@ -62,7 +62,7 @@ export function spellVisuals(T,world){
    crown.rotation.z=reduced?0:-time*.53;field.visible=!reduced;
   }
   if(cue.visible){
-   cue.position.set(p.x,.078,p.z);cueInk.color.setHex(PALETTE[s.pending.id]??PALETTE.arc);
+   cue.position.set(p.x,.078,p.z);cueInk.color.setHex(cueStyle?.rim??PALETTE[s.pending.id]??PALETTE.arc);
    const duration=SPELLS[s.pending.id]?.windup??.4;
    const q=reduced?0:1-Math.min(1,Math.max(0,s.pending.left/duration));
    rim.scale.setScalar(1-.26*q);ticks.visible=!reduced;
@@ -70,15 +70,16 @@ export function spellVisuals(T,world){
    // rim and backing remain on the arena floor for unmistakable cast status.
    // Billboard toward the presented camera, gently forward of the chosen
    // body point so the opaque armor does not swallow the tiny cue.
-   if(!reduced&&focus&&camera?.isOrthographicCamera&&Number.isFinite(focus.x+focus.y+focus.z)){
+   if(!reduced&&focus&&(camera?.isOrthographicCamera||cueStyle?.perspective&&camera?.isPerspectiveCamera)&&Number.isFinite(focus.x+focus.y+focus.z)){
     ticks.position.set(focus.x-p.x,focus.y-.078+.055,focus.z-p.z);
     // Orthographic depth-only offset keeps the projection attached to
     // the grip/chest even when the armor surface would hide the glyph.
-    towardView.set(0,0,1.12).applyQuaternion(camera.quaternion);
+    if(camera.isPerspectiveCamera){towardView.copy(camera.position).sub(focus);towardView.y-=.055;const distance=towardView.length();if(distance>1e-5)towardView.multiplyScalar(Math.min(.40,distance*.10)/distance);}
+    else towardView.set(0,0,1.12).applyQuaternion(camera.quaternion);
     ticks.position.add(towardView);
     ticks.quaternion.copy(camera.quaternion);ticks.rotateZ(q*Math.PI/2);
     ticks.scale.setScalar(.77+.10*Math.sin(Math.PI*q));
-    focusInk.color.setHex(s.pending.id==='flux'?0xe4caff:s.pending.id==='shell'?0xffe4b2:0xc3ffff);focusInk.opacity=.90;
+    focusInk.color.setHex(cueStyle?.focus??(s.pending.id==='flux'?0xe4caff:s.pending.id==='shell'?0xffe4b2:0xc3ffff));focusInk.opacity=.90;
    }else{
     ticks.position.set(0,0,0);ticks.rotation.set(-Math.PI/2,0,q*Math.PI/2);ticks.scale.setScalar(1);focusInk.color.copy(cueInk.color);focusInk.opacity=.82;
    }

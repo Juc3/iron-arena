@@ -46,6 +46,9 @@
 #modelControls button{min-height:44px;min-width:44px;font-size:23px}
 #modelControls #playSwing{font:700 13px system-ui,sans-serif;margin-top:6px;padding-inline:14px;border-color:#aa7d48;color:#ffe2a5}
 #modelControls #playSwing:disabled{opacity:.72}
+#modelControls #armoryStudio,#modelControls #armoryConcept{display:inline-block;min-height:44px;min-width:44px;font:600 12px system-ui,sans-serif;margin:6px 0 0 4px;padding-inline:7px;color:#d5eee7;border-color:#668f86}
+#modelControls #armoryStudio[hidden],#modelControls #armoryConcept[hidden]{display:none}
+#modelControls #armoryStudio[aria-pressed=true]{background:#28574a;color:#fff;border-color:#95d7c6}
 #modelControls #armoryPreviewOptions{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center;margin-top:5px}
 #modelControls #armoryPreviewOptions[hidden]{display:none}
 #modelControls #armoryPreviewOptions select,#modelControls #replaySwing{min-width:0;width:100%;font:600 11px system-ui,sans-serif;min-height:44px;padding:4px 5px}
@@ -321,3 +324,8 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #recordConcept[hidden]{display:none}#recordConcept:not([open]){padding-bottom:0}
 #recordConceptImage{display:block;width:100%;height:auto;border:1px solid #bba77c44;border-radius:4px;margin:4px 0 7px}
 #recordConceptLink:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+#armoryConceptDialog{width:min(95vw,720px);max-height:92dvh;overflow:auto;padding:10px 12px;background:#1a2826;color:#ede1c2;border:1px solid #8a9b8d;border-radius:12px}
+#armoryConceptDialog::backdrop{background:#0a1319c9}
+#armoryConceptImage{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;margin:8px auto 0;background:#12191c}
+#armoryConceptClose{min-width:44px;min-height:44px}

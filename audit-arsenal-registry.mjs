@@ -20,7 +20,7 @@ const clock=move=>{
 };
 let compared=0,focuses=0;const rows=[];const without=(m,gesture)=>Object.fromEntries(Object.entries(m).filter(([k])=>!['cost','damage','name','arsenalGesture',...(gesture?['short','pose','angle','width']:[])].includes(k)));
 for(const item of NEW_ARSENAL){
- assert(arsenalIsNew(item.id));assert(WEAPONS[item.family]);assert(ALL_SPELLS[item.affinity]);assert(existsSync(new URL('./dist/'+item.concept.slice(2),import.meta.url)));assert(item.story&&item.parts.length===3);
+ assert(arsenalIsNew(item.id));assert(WEAPONS[item.family]);const recordSpec=arsenalBase(item.id);assert(recordSpec&&recordSpec.id===item.family&&Number.isFinite(recordSpec.damage)&&Number.isFinite(recordSpec.cost));assert(recordSpec.range===WEAPONS[item.family].range);assert(ALL_SPELLS[item.affinity]);assert(existsSync(new URL('./dist/'+item.concept.slice(2),import.meta.url)));assert(item.story&&item.parts.length===3);
  if(item.spells){focuses++;assert.equal(arsenalFocusSlots(item.id).length,3);assert(new Set(item.spells).size===3);for(const s of item.spells)assert(ALL_SPELLS[s]);continue;}
  const baseMoves=FORGE_MOVES[item.family],variants=arsenalMoves(item.id);assert.equal(variants.length,3);let cost=0,damage=0,bCost=0,bDamage=0;
  for(const [i,base] of baseMoves.entries())for(const move of [base,forgeFollowupFor(base.action)?.move,i===2?forgeChargedMoveFor(item.family):null].filter(Boolean)){

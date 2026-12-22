@@ -1,10 +1,12 @@
 // Factory dispatch only; every new geometry is authored by its own art group.
 import {createArmament,poseArmamentDetail} from './combat-art.js';
-import {createBladeProp} from './arsenal-blades.js';
-import {createHeavyProp} from './arsenal-heavy.js';
-import {createArcanaProp} from './arsenal-arcana.js';
+import * as BladeAssets from './arsenal-blades.js';
+import * as HeavyAssets from './arsenal-heavy.js';
+import * as ArcanaAssets from './arsenal-arcana.js';
 import {NEW_ARSENAL,arsenalIsFocus} from './arsenal-registry.js';
-const creators=new Map(NEW_ARSENAL.map((item,i)=>[item.id,i<5?createBladeProp:i<10?createHeavyProp:createArcanaProp]));
+const creators=new Map(NEW_ARSENAL.map((item,i)=>[item.id,i<5?BladeAssets.createBladeProp:i<10?HeavyAssets.createHeavyProp:ArcanaAssets.createArcanaProp]));
+const primers=new Map(NEW_ARSENAL.map((item,i)=>[item.id,i<5?BladeAssets.primeBlade:i<10?HeavyAssets.primeHeavy:ArcanaAssets.primeArcana]));
+export function primeArsenalProp(T,id){const prime=primers.get(id);return typeof prime==='function'?prime(T,id):null;}
 export function createArsenalProp(T,id,options={}){
  const factory=creators.get(id);
  if(!factory)return createArmament(T,id,options);

@@ -30,6 +30,11 @@ void main(){
  float t=texture(coverage,uv+vec2(0.,px.y)).r;
  // Original triangle rasterization provides the outside cut, so do not
  // depend on the softer mask's self sample to draw beyond an edge.
+ float within=max(max(l,r),max(b,t));
+ // Fail safely if a freshly resized/temporarily invalid coverage target
+ // has no supporting neighborhood. A missing mask must never turn the
+ // whole visible original armor surface into solid ink.
+ if(within<.12)discard;
  float edge=1.-min(min(l,r),min(b,t));
  if(edge<.38)discard;
  gl_FragColor=vec4(inkColor,1.);

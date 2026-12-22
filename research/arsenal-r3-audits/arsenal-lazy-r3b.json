@@ -1,0 +1,26 @@
+{
+  "engine": "chromium",
+  "packets": [
+    "glass-choir.r3a.arcana",
+    "cinder-orrery.r3a.arcana",
+    "sable-codex.r3a.arcana",
+    "null-canticle.r3a.arcana"
+  ],
+  "expectedFailures": [
+    "null-canticle.r3a.arcana"
+  ],
+  "conceptRequests": [
+    "glass-choir.webp"
+  ],
+  "checks": [
+    "cold",
+    "Oathglass selection",
+    "latest selection",
+    "stale cancellation",
+    "offline fallback",
+    "drag-off cancel",
+    "BFCache clear",
+    "isolated Armory cast",
+    "Studio restoration"
+  ]
+}

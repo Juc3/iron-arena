@@ -6,10 +6,10 @@ const world=new T.Scene(),draw=aoeVisuals(T,world),root=draw.root;
 const [moths,waltz,halo]=root.children;
 const all=[];root.traverse(o=>{if(o.isMesh){all.push(o);assert.equal(o.material.depthWrite,false);assert.equal(o.material.depthTest,true);assert(o.geometry.getAttribute('position').array.every(Number.isFinite));}});assert.equal(all.length,13);
 const ids=all.map(o=>[o.uuid,o.geometry.uuid,o.material.uuid]),mat=new T.Matrix4(),pos=new T.Vector3();
-let frames=0,visibleMax=0,reducedMax=0,sparkTransforms=0;
+let frames=0,visibleMax=0,reducedMax=0,sparkTransforms=0,matrixWrites=0;for(const o of moths.children){const set=o.setMatrixAt.bind(o);o.setMatrixAt=(...v)=>{matrixWrites++;return set(...v);};}
 for(const [id,spec] of Object.entries(AOE_SPELLS))for(const reduced of [false,true])for(const [x,z] of [[0,0],[12,-7]])for(let s=0;s<=60;s++){
  const age=spec.duration*s/60,a={id,x,z,age,duration:spec.duration,phase:.42,hits:0,nextHit:0},state={aoe:a};const before=JSON.stringify(state);
- draw(state,{x,z},true,reduced,age);world.updateMatrixWorld(true);assert.equal(JSON.stringify(state),before);assert(root.visible);assert.equal(root.children.filter(o=>o.visible).length,1);
+ const writesBefore=matrixWrites;draw(state,{x,z},true,reduced,age);assert.equal(matrixWrites-writesBefore,id==='sparks'?AOE_SPARKS*(reduced?2:4):0);world.updateMatrixWorld(true);assert.equal(JSON.stringify(state),before);assert(root.visible);assert.equal(root.children.filter(o=>o.visible).length,1);
  const visible=[];root.traverseVisible(o=>{assert(o.matrixWorld.elements.every(Number.isFinite));if(o.isMesh){assert(Number.isFinite(o.material.opacity));assert(o.material.opacity>=0&&o.material.opacity<=1);visible.push(o);}});
  visibleMax=Math.max(visibleMax,visible.length);if(reduced)reducedMax=Math.max(reducedMax,visible.length);assert(visible.length<=5);
  if(id==='sparks'){
@@ -21,9 +21,9 @@ for(const [id,spec] of Object.entries(AOE_SPELLS))for(const reduced of [false,tr
  }else if(id==='waltz'){
   assert(waltz.visible);assert.equal(waltz.children[4].visible,true);assert.equal(waltz.children[3].visible,!reduced);assert(Math.abs(waltz.rotation.y-(reduced?0:waltzAngle(a,age)))<1e-12);assert.equal(waltz.position.x,x);assert.equal(waltz.position.z,z);
  }else{
-  assert(halo.visible);assert.equal(halo.children[3].visible,!reduced);assert.equal(halo.scale.x,haloRadius(a,age));assert.equal(halo.scale.y,1);assert.equal(halo.scale.z,haloRadius(a,age));
+  assert(halo.visible);assert.equal(halo.children[3].visible,!reduced);assert.equal(halo.children[1].visible,!reduced);assert.equal(halo.scale.x,haloRadius(a,age));assert.equal(halo.scale.y,1);assert.equal(halo.scale.z,haloRadius(a,age));
  }
  frames++;
 }
 assert.deepEqual(all.map(o=>[o.uuid,o.geometry.uuid,o.material.uuid]),ids,'frame updates cannot allocate replacement resources');draw({aoe:null},null,true);assert(!root.visible&&root.children.every(o=>!o.visible));draw({aoe:{id:'halo'}},null,false);assert(!root.visible);
-console.log(JSON.stringify({frames,totalMeshes:all.length,visibleMax,reducedMax,sparkTransforms,unchangedResourceIdentities:true}));
+console.log(JSON.stringify({frames,totalMeshes:all.length,visibleMax,reducedMax,sparkTransforms,matrixWrites,unchangedResourceIdentities:true}));

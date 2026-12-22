@@ -1,5 +1,14 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Arsenal R3 runtime and inspection refinement (0.0.2 experimental branch)
+
+- Fixed an independently reproduced Oathglass record selection exception (undefined signature label on base stat lookup), with regression covering every equipment record. The previous equipment remains intact if a new mount cannot prepare.
+- Lazy pre-baked original prop packets avoid heavy synchronous mesh authoring on first selection; requests are deduplicated and last-intent-wins. Old gear remains playable while preparing, failed/canceled requests cannot commit later.
+- Bounded recent-four custom asset GPU residency releases inactive unique geometry/material/texture resources, retaining shared ownership and CPU sources for reactivation.
+- Inspect new gear with Studio light and Concept art directly from the Armory. New-only adaptive camera fit keeps actual mounted prop bounds inside the canvas; world art selection and settings restore on exit.
+- Three new distinct whole-body area cast gestures, consistent cue/release tints, perspective focus marker and optional synthesized combat sounds on actual commit/contact only. Reduced Motion skips hidden Moth matrix updates and one decorative Halo fill.
+- Candidate stale-mask fail-safe for attached ink avoids solid-black armor if the coverage target is empty. All changes remain experimental until repeated actual current browser and deep pose/asset audits pass.
+
 ## 2026-12-22 — Arsenal concept-first integration, checkpoint R2 (0.0.2 experimental branch)
 
 - Fifteen original art sheets completed and approved before any new model authoring. Fifteen volumetric props now selectable with their own records, lazily requested reference images, and family-aware carry/grip constraints. Art surfaces remain under active visual refinement.

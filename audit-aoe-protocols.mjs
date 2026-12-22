@@ -31,7 +31,7 @@ for(const [id,spec] of Object.entries(AOE_SPELLS)){
  const h=run(s,p,m,180).filter(e=>e.kind==='hit');assert(h.length>=1&&h.length<=spec.maxHits,id+' near target contact');assert(h.every(e=>e.id===id&&e.damage===spec.damage));assert(!s.aoe);damageMax[id]=h.length*spec.damage;
  for(const d of [.9,2,3,4.5,8])for(const angle of [0,.42,1.7,Math.PI,4.8])for(const freq of [30,60,120]){
   const f=()=>{const st=makeAllSpellState(),player=hero(),mob=machine(Math.sin(angle)*d,Math.cos(angle)*d);assert.equal(requestAllSpell(st,id,player,mob,null,false),null);const events=run(st,player,mob,Math.ceil((spec.cooldown+spec.windup+1)*freq),null,1/freq);return {st,player,events};};
-  const x=f(),y=f();assert.deepEqual(x.events,y.events);const hits=x.events.filter(e=>e.kind==='hit');assert(hits.length<=spec.maxHits);assert(hits.every(e=>e.damage===spec.damage));if(d===8)assert.equal(hits.length,0);assert.equal(x.player.stamina,100-spec.cost);assert.equal(x.st.aoe,null);assert.equal(x.st.pending,null);assert.equal(x.st.cooldown,0);hitTotals[id]=(hitTotals[id]??0)+hits.length;cases++;
+  const x=f(),y=f();assert.deepEqual(x.events,y.events);const hits=x.events.filter(e=>e.kind==='hit');assert(hits.length<=spec.maxHits);assert(hits.every(e=>e.damage===spec.damage));if(d===8)assert.equal(hits.length,0);assert.equal(x.player.stamina,100-spec.cost);assert.equal(x.st.aoe,null);assert.equal(x.st.pending,null);assert.equal(x.st.cooldown,0);hitTotals[id]=(hitTotals[id]??0)+hits.length;damageMax[id]=Math.max(damageMax[id],hits.length*spec.damage);cases++;
  }
  for(const scenario of ['replaced','dead','cancelled','empty-then-live']){
   const st=makeAllSpellState(),pl=hero(),mob=machine(0,.9);const old=scenario==='empty-then-live'?null:mob;
@@ -41,6 +41,11 @@ for(const [id,spec] of Object.entries(AOE_SPELLS)){
  }
  const empty=makeAllSpellState(),ep=hero();assert.equal(requestAllSpell(empty,id,ep,null,null,false),null);run(empty,ep,null,n);assert(empty.aoe);assert.deepEqual(run(empty,ep,null,180),[]);assert(!empty.aoe);
 }
+// Boundary reflections exercise the second distinct same-cast contact cap.
+const boundaryPlayer={x:15.8,z:0,heading:0,stamina:100},boundaryMachine=machine(15.8,1.2),boundaryState=makeAllSpellState();
+assert.equal(requestAllSpell(boundaryState,'sparks',boundaryPlayer,boundaryMachine,null,false),null);
+const boundaryHits=run(boundaryState,boundaryPlayer,boundaryMachine,240).filter(e=>e.kind==='hit');
+assert.deepEqual(boundaryHits.map(e=>e.tick),[29,73]);assert.equal(boundaryHits.reduce((n,e)=>n+e.damage,0),24);damageMax.sparks=Math.max(damageMax.sparks,24);
 let sparkSamples=0,maxSparkDist=0,maxSparkJump=0;
 for(const [x,z] of [[0,0],[16.8,0],[11,12]])for(const phase of [0,1.3,2.4,4.6]){
  const a={x,z,phase,duration:1.8};
@@ -49,4 +54,4 @@ for(const [x,z] of [[0,0],[16.8,0],[11,12]])for(const phase of [0,1.3,2.4,4.6]){
  }
 }
 assert(maxSparkJump<.22);const a={phase:.4,duration:1.5};assert(Math.abs(waltzAngle(a,1.5)-waltzAngle(a,0)-Math.PI*4)<1e-9);assert(WALTZ_RADIUS>2);assert(WALTZ_HALF_ARC<Math.PI);const h={duration:1.05};assert(haloRadius(h,h.duration)>4&&haloWidth(haloRadius(h,h.duration))>0);
-console.log(JSON.stringify({legacyProtocols:3,newProtocols:3,cases,damageMax,hitTotals,sparkSamples,maxSparkDist,maxSparkJump}));
+console.log(JSON.stringify({legacyProtocols:3,newProtocols:3,cases,damageMax,hitTotals,boundarySparkTicks:boundaryHits.map(x=>x.tick),sparkSamples,maxSparkDist,maxSparkJump}));

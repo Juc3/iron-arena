@@ -1,0 +1,26 @@
+{
+  "tier": "ultra",
+  "count": 110,
+  "grips": 110,
+  "maxError": 7.108895957933346e-16,
+  "minDot": 0.9999999999999998,
+  "geometryRows": [
+    {
+      "id": "oathglass-rapier",
+      "triangles": 4042,
+      "meshes": 6,
+      "depth": 0.19352228939533234
+    }
+  ],
+  "rows": [
+    {
+      "id": "oathglass-rapier",
+      "family": "rivet",
+      "samples": 110,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

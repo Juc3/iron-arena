@@ -7,7 +7,7 @@ const root=resolve('dist'),output=resolve(process.argv[2]??'/tmp/arsenal-blades-
 await mkdir(output,{recursive:true});
 const html=`<!doctype html><html><head><style>html,body{margin:0;background:#121518;color:white;font-family:system-ui}canvas{display:block}</style></head><body><script type="module">
 import * as T from '/vendor/three.module.min.js';
-import {createBladeProp,BLADE_PROP_IDS} from '/arsenal-blades.js';
+import * as B from '/arsenal-blades.js';const {createBladeProp,BLADE_PROP_IDS}=B;
 const scene=new T.Scene();scene.background=new T.Color(0x222225);
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(440,720);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.3;document.body.append(r.domElement);
 scene.add(new T.HemisphereLight(0xe9f1ff,0x998572,2.3));
@@ -17,7 +17,9 @@ for(const sign of [-1,1]){
 }
 const prop=new T.Group();scene.add(prop);const p=new T.OrthographicCamera(-1,1,1,-1,.01,30);p.position.set(0,0,7);
 let assetsLoaded=false;T.DefaultLoadingManager.onLoad=()=>window.assetsLoaded=true;
+if(B.primeBlade)await Promise.all(BLADE_PROP_IDS.map(id=>B.primeBlade(T,id)));
 const assets=Object.fromEntries(BLADE_PROP_IDS.map(id=>[id,createBladeProp(T,id)]));
+window.allMapsReady=()=>Object.values(assets).every(a=>{let ok=true;a.traverse(o=>{if(o.isMesh)for(const t of Object.values(o.material))if(t?.isTexture){const im=t.image;if(!im||!(im.naturalWidth??im.width)||(im.complete!==undefined&&!im.complete))ok=false;}});return ok;});
 window.ids=BLADE_PROP_IDS;
 window.show=(id,yaw,pitch=0,roll=0,small=false,pair=false)=>{
  prop.clear();prop.rotation.set(0,0,0);prop.updateMatrixWorld(true);
@@ -44,7 +46,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:440,height:720},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&r.url().includes('arsenal-'))errors.push('HTTP '+r.status()+' '+r.url())});
 try{
- await page.goto('http://127.0.0.1:'+server.address().port+'/review');await page.waitForFunction(()=>window.ready&&window.assetsLoaded,{timeout:60000});
+ await page.goto('http://127.0.0.1:'+server.address().port+'/review');await page.waitForFunction(()=>window.ready&&window.allMapsReady(),{timeout:60000});
  const ids=await page.evaluate(()=>window.ids);
  const results=[];
  for(const id of ids){

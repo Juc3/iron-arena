@@ -87,7 +87,7 @@ function relief(id,x,y){
  case 'ashglass-crescent':return medal(174,205,25,.013)+medal(74,338,8,.006)+medal(210,22,14,.005);
  case 'oathglass-rapier':{
   let tx=Math.abs(x-91)/21,ty=Math.abs(y-241)/35;
-  return Math.max(0,1-tx-ty)*.035+medal(91,30,19,.004);
+  return Math.max(0,1-tx-ty)*.019+medal(91,30,19,.004);
  }
  case 'eclipse-talon':return medal(102,266,29,.016);
  case 'thornwheel':return medal(130,165,49,.009)+medal(140,776,15,.007);
@@ -96,10 +96,16 @@ function relief(id,x,y){
 }
 function depthAt(spec,id,p,boundary){
  const [x,y]=p,ring=[spec.outline,...spec.holes];
- let half=sample(spec.thickness,y);const gy=sample(spec.yMap,y);
+ let half=sample(spec.thickness,y);const gy=sample(spec.yMap,y),range=spec.wrapRange;
+ // Match source side profile directly outside the game-specific palm adapter.
+ // The art's narrow grip is deliberately thickened where Praetor holds it;
+ // shoulder, head and tip depth otherwise follow the photographed side.
+ const gripBlend=smooth((y-range[0]+7)/13)*smooth((range[1]+7-y)/13);
+ const measured=sample(spec.sideW,y)*spec.xScale*1.04;
+ half=lerp(half,Math.min(half,Math.max(.001,measured)),(id==='thornwheel'?.18:.80)*(1-gripBlend));
  if(id==='eclipse-talon'&&gy<-.048)half*=1-.40*smooth((-gy-.048)/.039);
  if(id==='ashglass-crescent'&&gy<-.058)half*=1-.31*smooth((-gy-.058)/.048);
- if(id==='oathglass-rapier'&&gy<-.090)half*=1-.36*smooth((-gy-.090)/.044);
+ if(id==='oathglass-rapier'){if(Math.abs(gy)<.10)half*=.93;if(gy<-.090)half*=1-.36*smooth((-gy-.090)/.044);}
  // Actual source side references show thinner outskirts of the ivory fan,
  // bronze hook and long crescent than at the central shoulders.
  if(id==='ashglass-crescent'&&x<141&&y>119&&y<267){
@@ -138,13 +144,13 @@ function depthAt(spec,id,p,boundary){
   const dome=base+amp*(.35*Math.max(0,1-q*q)+.65*Math.exp(-(((q-.77)/.10)**2)));
   zmax=lerp(zmax,dome,mix);
  }
- if(id==='sunken-crown')boss(136,257,44,.066,.020);
- if(id==='ashglass-crescent')boss(174,205,22,.060,.013);
- if(id==='eclipse-talon')boss(102,266,25,.063,.012);
+ if(id==='sunken-crown')boss(136,257,44,.043,.013);
+ if(id==='ashglass-crescent')boss(174,205,22,.035,.010);
+ if(id==='eclipse-talon')boss(102,266,25,.044,.011);
  if(id==='thornwheel'){
   const q=Math.hypot((x-132)/49,(y-165)/49);
   const raised=Math.exp(-(((q-.92)/.08)**2))*edgeRise;
-  zmax=lerp(zmax,.043+.009*raised,raised*.72);
+  zmax=lerp(zmax,.027+.007*raised,raised*.72);
  }
  if(id==='ashglass-crescent'&&x<147&&y>120&&y<270){
   const segs=[[[42,149],[144,186]],[[27,201],[134,208]],[[36,250],[129,231]]];
@@ -258,7 +264,7 @@ function geometry(T,spec,id){
  function uvWrap(index){
   const i=index%V,sign=index<V?1:-1,[x,y]=pts[i],s=wrapSpan(spec,y);
   const sn=clamp(2*(x-s[0])/Math.max(.01,s[1]-s[0])-1,-1,1),cs=sign*Math.sqrt(Math.max(0,1-sn*sn));
-  return [(Math.atan2(sn,cs)+Math.PI)/(2*Math.PI),1-y/fh];
+  return [(Math.atan2(sn,cs)+Math.PI)/(2*Math.PI),1-(y-spec.wrapRange[0])/(spec.wrapRange[1]-spec.wrapRange[0])];
  }
  function add(target,index,uv,key){
   if(!target.map.has(key)){
@@ -271,7 +277,7 @@ function geometry(T,spec,id){
   if(tri.every(i=>isWrap(spec,pts[i%V]))){
    const uv=tri.map(uvWrap),spread=Math.max(...uv.map(v=>v[0]))-Math.min(...uv.map(v=>v[0]));
    for(let j=0;j<3;j++){const u=uv[j];if(spread>.5&&u[0]<.5)u[0]+=1;add(wrap,tri[j],u,tri[j]+'|'+(u[0]>=1?1:0));}
-  }else {const target=id==='oathglass-rapier'&&tri.every(i=>i>=V&&pts[i%V][1]<78)?rear:body;for(const i of tri)add(target,i,[fu[i*2],fu[i*2+1]],i);}
+  }else {const target=id==='oathglass-rapier'&&tri.every(i=>i>=V&&pts[i%V][1]<78)?rear:body;for(const i of tri)add(target,i,[fu[i*2],target===rear?1-pts[i%V][1]/78:fu[i*2+1]],i);}
  }
  all.dispose();
  const meshes={faces:out(body.p,body.u,body.i,body.n)};
@@ -279,6 +285,49 @@ function geometry(T,spec,id){
  if(edgeSlots.outer.i.length){const e=edgeSlots.outer;meshes.edges=out(e.p,e.u,e.i);}
  if(edgeSlots.inner.i.length){const e=edgeSlots.inner;meshes.apertures=out(e.p,e.u,e.i);}
  return {...meshes,info:{openWindows:spec.holes.length,polygonVertices:rings.flat().length,faceTriangles:fi.length/3,edgeTriangles:(edgeSlots.outer.i.length+edgeSlots.inner.i.length)/3,wrappedTriangles:wrap.i.length/3}};
+}
+/** Artist-conforming raised circular medallion rims. Each is a closed
+ * decorative game mesh; the metal sits partly within the face surface and
+ * projects a little above it. The artist's original engraving UV remains
+ * contiguous rather than stretching a whole side photo around the emblem.
+ */
+function medallionRims(T,spec,id){
+ const style={
+  'sunken-crown':[136,257,40,3.3,.0044],
+  'ashglass-crescent':[174,205,20,2.5,.0038],
+  'eclipse-talon':[102,266,25,2.5,.0038]
+ }[id];
+ if(!style)return null;
+ const [cx,cy,major,minor,zMinor]=style,fw=spec.front[2]-spec.front[0],fh=spec.front[3]-spec.front[1];
+ const P=[],U=[],I=[],N=48,M=8;
+ for(const sign of [1,-1]){
+  const base=P.length/3;
+  for(let i=0;i<N;i++){
+   const a=i/N*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);
+   const c=[cx+dx*major,cy+dy*major],half=depthAt(spec,id,c,false);
+   for(let j=0;j<M;j++){
+    const b=j/M*Math.PI*2,r=major+minor*Math.cos(b);
+    const p=[cx+dx*r,cy+dy*r],m=transformedPoint(spec,p);
+    P.push(m[0],m[1],half[1]+sign*(half[0]-.0009+zMinor*Math.sin(b)));
+    U.push(p[0]/fw,1-p[1]/fh);
+   }
+  }
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+   const a=base+i*M+j,b=base+((i+1)%N)*M+j,c=base+((i+1)%N)*M+(j+1)%M,d=base+i*M+(j+1)%M;
+   // The screen-to-game transform may reverse winding; orient the closed
+   // surface consistently by radial normal after constructing faces.
+   I.push(a,b,c,a,c,d);
+  }
+  // Correct orientation sign using signed volume for this closed shell.
+  let vol=0;
+  const from=I.length-N*M*6;
+  for(let k=from;k<I.length;k+=3){
+   const [a,b,c]=[I[k]*3,I[k+1]*3,I[k+2]*3];
+   vol+=P[a]*(P[b+1]*P[c+2]-P[b+2]*P[c+1])-P[a+1]*(P[b]*P[c+2]-P[b+2]*P[c])+P[a+2]*(P[b]*P[c+1]-P[b+1]*P[c]);
+  }
+  if(vol<0)for(let k=from;k<I.length;k+=3){const x=I[k+1];I[k+1]=I[k+2];I[k+2]=x;}
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
 function textures(T,id,onError){
  // Node audits intentionally don't need a DOM or asynchronous PNG decode.
@@ -314,13 +363,14 @@ function template(T,id){
  if(tex)sleeveMaterial.map=tex.wrap;
  sleeveMaterial.name=id+' rounded artist-textured grip';
  const rearMaterial=new T.MeshStandardMaterial({color:tex?0xffffff:0xb5ab97,metalness:.15,roughness:.52,envMapIntensity:.6});if(tex?.rear)rearMaterial.map=tex.rear;rearMaterial.name=id+' rear effigy ivory';
- const innerColor=id==='sunken-crown'?0x79634a:id==='thornwheel'?0x987144:0xa58a60;
- const apertureMaterial=new T.MeshStandardMaterial({color:innerColor,metalness:.64,roughness:.48,envMapIntensity:.7});
+ const innerColor=id==='sunken-crown'?0x514737:id==='thornwheel'?0x72512d:0x8b704e;
+ const apertureMaterial=new T.MeshStandardMaterial({color:innerColor,metalness:.52,roughness:.58,envMapIntensity:.7});
  apertureMaterial.name=id+' exposed aperture inner metal';
  for(const [key,m] of [['faces',faceMaterial],['edges',edgeMaterial],['wrap',sleeveMaterial],['apertures',apertureMaterial],['rear',rearMaterial]]){
   if(!built[key])continue;
   const mesh=new T.Mesh(built[key],m);mesh.name='arsenal-'+id+'-'+key;mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  }
+ const rims=medallionRims(T,spec,id);if(rims){const m=new T.Mesh(rims,faceMaterial);m.name='arsenal-'+id+'-raised-medallion-rims';m.receiveShadow=true;root.add(m);}
  // Explicit faceted crystal volume: the artist's duelist cage has genuine
  // openings, not black painted holes. The central jewel emerges on both
  // visible sides and remains joined to the illustrated central structure.

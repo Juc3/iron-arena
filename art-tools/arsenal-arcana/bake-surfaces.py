@@ -26,14 +26,14 @@ SPECS=[
  ("orrery-amber","cinder-orrery",(634,236,661,259),"crystal"),
  ("orrery-band","cinder-orrery",None,"metal"),
  ("orrery-ivory","cinder-orrery",(1009,350,1022,362),"stone"),
- ("null-crystal","null-canticle",(1117,201,1141,245),"crystal"),
+ ("null-crystal","null-canticle",(1113,184,1145,267),"crystal"),
  ("null-ivory-panel","null-canticle",(1119,398,1140,489),"stone"),
- ("thunder-cobalt","thunder-reliquary",(220,353,321,449),"crystal"),
+ ("thunder-cobalt","thunder-reliquary",(200,376,264,440),"crystal"),
  ("thunder-band","thunder-reliquary",(397,327,425,407),"metal"),
  ("thunder-lens","thunder-reliquary",(424,505,496,586),"crystal"),
  ("orrery-grip","cinder-orrery",(1042,665,1078,780),"stone"),
- ("codex-cover","sable-codex",(117,495,162,557),"stone"),
- ("codex-bronze","sable-codex",(480,634,537,652),"metal"),
+ ("codex-cover","sable-codex",(130,506,155,545),"stone"),
+ ("cinder-pommel","cinder-orrery",(1037,790,1079,828),"stone"),
  ("orrery-shaft","cinder-orrery",(1044,437,1071,603),"stone"),
  ("null-horn","null-canticle",(1054,178,1072,255),"metal"),
 ]
@@ -47,6 +47,21 @@ def strap(im):
  xx=535+174*u;yc=336+5*np.sin(np.pi*u)+6*u
  yy=yc[None,:]+v[:,None]*10
  xx=np.broadcast_to(xx[None,:],yy.shape)
+ return np.stack([map_coordinates(a[...,k],[yy,xx],order=1,mode='nearest') for k in range(3)],axis=-1)
+def null_horn_parts(im):
+ # Actual right-side orthographic crescent and ivory prong are kept as
+ # two separate local projections. Cropped background stays outside the
+ # traced volumetric contour; no rune ornament floats in negative space.
+ a=im.crop((1138,90,1210,335)).resize((125,250),Image.Resampling.LANCZOS)
+ b=im.crop((1137,150,1189,335)).resize((125,250),Image.Resampling.LANCZOS)
+ return np.asarray(a,dtype=float)/255,np.asarray(b,dtype=float)/255
+def thunder_band(im):
+ a=np.asarray(im,dtype=float)/255
+ u=np.linspace(0,1,SIZE-2*PAD);v=np.linspace(-1,1,SIZE-2*PAD)
+ yy=305+123*u
+ cx=398+18*u
+ xx=cx[None,:]+v[:,None]*8.5
+ yy=np.broadcast_to(yy[None,:],xx.shape)
  return np.stack([map_coordinates(a[...,k],[yy,xx],order=1,mode='nearest') for k in range(3)],axis=-1)
 def estimate(rgb,role):
  lum=rgb@np.array([.2126,.7152,.0722])
@@ -69,9 +84,13 @@ def pad(a):return np.pad(a,((PAD,PAD),(PAD,PAD),(0,0)),mode="edge")
 atlasA=np.zeros((SIZE*4,SIZE*4,3),dtype=float);atlasN=atlasA.copy();atlasO=atlasA.copy()
 tile_info={}
 for i,(name,id,box,role) in enumerate(SPECS):
- im=src(id);rgb=strap(im) if name=="orrery-band" else sample_rect(im,box)
- if name=="thunder-band":rgb=np.rot90(rgb)
- albedo,norm,orm=estimate(rgb,role)
+ im=src(id)
+ if name=="null-horn":
+  parts=null_horn_parts(im);m=estimate(parts[0],"metal");v=estimate(parts[1],"stone")
+  albedo,norm,orm=tuple(np.concatenate([a,b],axis=1) for a,b in zip(m,v))
+ else:
+  rgb=strap(im) if name=="orrery-band" else thunder_band(im) if name=="thunder-band" else sample_rect(im,box)
+  albedo,norm,orm=estimate(rgb,role)
  x=(i%4)*SIZE;y=(i//4)*SIZE
  for canvas,data in ((atlasA,albedo),(atlasN,norm),(atlasO,orm)):canvas[y:y+SIZE,x:x+SIZE]=pad(data)
  tile_info[name]={"index":i,"source":id,"crop":box,"role":role}

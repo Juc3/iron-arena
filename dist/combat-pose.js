@@ -1,3 +1,4 @@
+import {makeArsenalResidency} from './arsenal-residency.js';
 import {sampleArsenalPose} from './arsenal-motion.js';
 import {makeRollStow,rollStowPhase} from './forge-roll-stow.js';
 import {applyForgeChargeGrip,applyForgeChargeFreeArm} from './forge-charge-art.js';
@@ -106,7 +107,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  const mounts=[new T.Group(),new T.Group()];for(const m of mounts)root.add(m);
  const rollStow=makeRollStow(T,root,rig,mounts),stowPhase={};
  const R=rig.legs.find(a=>a.s===1),L=rig.legs.find(a=>a.s===-1);
- const cache=new Map();
+ const cache=new Map(),residency=makeArsenalResidency(4);
  const firstMatCache=new Map();
  let equipped='rivet',entry;
  const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3(),poleBase=new T.Vector3(),poleSide=new T.Vector3();
@@ -323,16 +324,17 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  function equip(id,propId=id){
   if(!IDS.includes(id))return false;
-  equipped=id;
   const cacheId=propId===id?id:id+':'+propId;
   if(!cache.has(cacheId)){
    const a=createArmament(T,propId);
    const second=id==='weavers'?createArmament(T,propId,{mirror:true}):null;
+   if(!a?.isGroup||id==='weavers'&&!second?.isGroup)throw Error('Missing prepared virtual prop '+propId);
    rollStow.prepare(a);rollStow.prepare(second);
    const archived=propId===id;
-   cache.set(cacheId,{a,second,eye:archived?prepFirst(a.clone(true)):null,eye2:archived&&second?prepFirst(second.clone(true)):null});
+   cache.set(cacheId,{cacheId,custom:!archived,a,second,eye:archived?prepFirst(a.clone(true)):null,eye2:archived&&second?prepFirst(second.clone(true)):null});
   }
-  entry=cache.get(cacheId);rollStow.reset();mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
+  const prepared=cache.get(cacheId);residency.activate(cacheId,[prepared.a,prepared.second,prepared.eye,prepared.eye2],!prepared.custom);
+  equipped=id;entry=prepared;rollStow.reset();mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
   mounts[0].add(entry.a);if(entry.second)mounts[1].add(entry.second);
   if(entry.eye)(id==='aegis'?left:right).payload.add(entry.eye);
   if(entry.eye2)left.payload.add(entry.eye2);
@@ -564,14 +566,14 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    poseArmamentDetail(entry.a,propPhase,progress,reduced,time);
    if(entry.second)poseArmamentDetail(entry.second,propPhase,progress,reduced,time);
    if(first&&!staged){
-    if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}}
+    if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}residency.activate(entry.cacheId,[entry.a,entry.second,entry.eye,entry.eye2],!entry.custom);}
     poseArmamentDetail(entry.eye,propPhase,progress,reduced,time);
     if(entry.eye2)poseArmamentDetail(entry.eye2,propPhase,progress,reduced,time);
    }
   }
   if(first&&!staged){
    if(!viewmodel.visible)return;
-   if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}}
+   if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}residency.activate(entry.cacheId,[entry.a,entry.second,entry.eye,entry.eye2],!entry.custom);}
    sampleRequested(eyePoses[equipped],phase,vf,poseFrame,variant,true);
    const aspect=viewmodel.parent?.aspect??1.4;
    const fov=viewmodel.parent?.fov??55;
@@ -695,7 +697,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   }
  }
  equip(equipped);
- return {viewmodel,equip,draw,traceProp(lane=0){
+ return {viewmodel,equip,draw,residencyStats:residency.stats,traceProp(lane=0){
   const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
  }};
 }

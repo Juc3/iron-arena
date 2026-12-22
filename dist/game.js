@@ -1,3 +1,5 @@
+import {makeLatestSelection} from './arsenal-selection.js';
+import {fitArsenalRange} from './arsenal-inspection.js';
 import {makeForgePresentationClock} from './forge-presentation-clock.js';
 import {makePlayerHitArt} from './player-hit-art.js';
 import {makeForgeMotionTrace} from './forge-motion-trace.js';
@@ -5,8 +7,8 @@ import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {spellMode,redeemFlux,guardedHit} from './combat-spells.js';
 import {AOE_SPELLS,ALL_SPELLS,allSpellId,makeAllSpellState,requestAllSpell,stepAllSpell,cancelAoe,visualSpellPending,legacyVisualState} from './aoe-protocols.js';
-import {aoeVisuals} from './aoe-protocol-fx.js';
-import {makeForgeCastArt} from './forge-cast-art.js';
+import {aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE} from './aoe-protocol-fx.js';
+import {makeAllCastArt} from './aoe-cast-art.js';
 import {makeForgeChargeArt} from './forge-charge-art.js';
 import {spellVisuals,spellFocus} from './spell-fx.js';
 import {forgeLink,forgeLinkWait,forgeFollowupFor} from './forge-combos.js';
@@ -42,8 +44,8 @@ import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,r
 import {ART_STYLES,makeArtStyles} from './art-styles.js';
 import {makeModelDensity} from './model-density.js';
 import {ARMAMENT_ART} from './combat-art.js';
-import {createArsenalProp,poseArsenalDetail} from './arsenal-props.js';
-import {ARSENAL,arsenalEntry,arsenalFamily,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
+import {createArsenalProp,poseArsenalDetail,primeArsenalProp} from './arsenal-props.js';
+import {ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
 import {makeCombatPose} from './combat-pose.js';
 import {FORGE_MOVES,forgeMoveFor} from './forge-moves.js';
 import {sampleForgeStance} from './forge-stance.js';
@@ -183,7 +185,7 @@ const contactFX=makeCombatFX(T,world),soundButton=by('weaponSound');
 motionTrace=makeForgeMotionTrace(T,world);
 let soundPending=false,soundRequest=0;
 const weaponSound=makeWeaponSound(window,state=>{
- soundButton.textContent=state==='on'?'Impact sound on':state==='resume'?'Resume impact sound':'Impact sound off';
+ soundButton.textContent=state==='on'?'Combat sound on':state==='resume'?'Resume combat sound':'Combat sound off';
  soundButton.setAttribute('aria-pressed',String(state==='on'));
 });
 soundButton.disabled=!weaponSound.supported;
@@ -197,7 +199,7 @@ const combatant=createCombatant('praetor');
 const heroDrive=createForgeBody(),heroWeight=createChassisWeight(),gripWeight=createForgeSpring();
 const playerHitArt=makePlayerHitArt();
 const armoryMotion={frame:null,cast:null,clock:0,variant:0,next:0,lastSlot:-1,wide:false,spring:createForgeSpring()};
-const armorySelector=makePerformanceSelector();
+const armorySelector=makePerformanceSelector(),armoryFitBox=new T.Box3(),armoryFitOther=new T.Box3(),armoryFitCenter=new T.Vector3();
 const playSwing=by('playSwing'),replaySwing=by('replaySwing'),previewOptions=by('armoryPreviewOptions'),previewVariation=by('previewVariation'),previewRate=by('previewRate');
 const motionCompareOptions=new URLSearchParams(globalThis.location?.search??'').get('motionLab')==='1';
 let COMPARE_MOVE,COMPARE_ANCHOR,COMPARE_STEP,compareFrame,candidateClipTime,comparisonView,compareTargetPoint,replayComparisonSamples,loadCompareAsset;
@@ -380,22 +382,47 @@ function updateArmoryRecord(id){
  conceptPanel.open=false;conceptPanel.hidden=!art.concept;conceptImage.removeAttribute('src');conceptLink.removeAttribute('href');
  conceptImage.setAttribute('alt',art.name+' original concept reference, hero and profile views');
 }
+const equipmentSelection=makeLatestSelection(),armorySelection=makeLatestSelection();
+function equipmentNote(entry){const id=entry.id;return entry.spells?'Cast-only focus · J/K/L protocol shortcuts · no physical strikes':(weaponTips[id]??entry.role)+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');}
+function cancelEquipmentSelection(){equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;if(lab.equipment)by('equipNote').textContent=equipmentNote(equippedEntry());}
 function setWeapon(id){
- const entry=arsenalEntry(id);if(!entry)return;
- const old=lab.equipment;motionTrace.clear();
+ equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;
+ const entry=arsenalEntry(id);if(!entry)return false;
+ const old=lab.equipment;
+ // Stage the new immutable mount first. Failed lazy loads must leave the
+ // entire old equipment, record, attack state and rig family intact.
+ try{arsenalBase(id);arsenalMoves(id);if(!weaponPose.equip(entry.family,id))throw Error('mount failed');}
+ catch{equip.value=old;by('equipNote').textContent='Could not prepare '+entry.name+'. '+equippedEntry().name+' remains equipped. Select again to retry.';return false;}
+ motionTrace.clear();
  clearAttackInput();cancelAttack(combatant);lab.heroFrame=null;attackQueued=false;clearBuffer(combatInput);
  lab.equipment=id;lab.weapon=entry.family;equip.value=id;
- weaponPose.equip(entry.family,id);gripWeight.value=gripWeight.velocity=0;updateArmoryRecord(id);
+ gripWeight.value=gripWeight.velocity=0;updateArmoryRecord(id);
  if(old!==id){protocol.pending=null;cancelAoe(protocol);}
  if(entry.affinity){protocolId=allSpellId(entry.affinity);updateProtocolChoice();}
  chargeControl.disabled=!!entry.spells;
- by('equipNote').textContent=entry.spells?'Cast-only focus · J/K/L protocol shortcuts · no physical strikes':(weaponTips[id]??entry.role)+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');
+ by('equipNote').textContent=equipmentNote(entry);
  for(let i=0;i<attackButtons.length;i++){
   const button=attackButtons[i];const move=arsenalMoveFor(id,i);const cast=entry.spells?.[i];
   button.dataset.link='';button.dataset.linkName='';button.dataset.charge='';
   button.setAttribute('aria-label',(cast?abilityName(cast):move.name)+' with '+entry.name);
   attackLabels[i].textContent=cast?({sparks:'Moths',halo:'Halo',arc:'Lance',flux:'Pin',shell:'Shell',waltz:'Waltz'}[cast]??abilityName(cast)):move.short;
  }
+ return true;
+}
+function commitReadyWeapon(){
+ const pending=equipmentSelection.pending();if(!pending?.ready)return;
+ if(practice.mode==='rail'){cancelEquipmentSelection();return;}
+ // During a live action preserve the current equipment until an idle seam.
+ // In Debug, selecting equipment intentionally replaces the paused action.
+ if(modelIndex>=0||!by('report').open&&(state.rollTime!==null||combatant.attack||rollQueued||attackQueued||protocol.pending))return;
+ const next=equipmentSelection.take();if(next)setWeapon(next.id);
+}
+function requestWeapon(id){
+ const entry=arsenalEntry(id);if(!entry)return;
+ const next=equipmentSelection.request(id,key=>primeArsenalProp(T,key));
+ if(!next.loading){setWeapon(id);return;}
+ equip.value=lab.equipment;equip.dataset.pending=id;equip.setAttribute('aria-busy','true');by('equipNote').textContent='Preparing '+entry.name+'… current equipment remains ready.';
+ next.promise.then(valid=>{if(valid)commitReadyWeapon();});
 }
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch,deferUpload:true});
@@ -416,7 +443,34 @@ const styleSelect=by('artStyle');
 for(const style of ART_STYLES){const o=document.createElement('option');o.value=style.id;o.textContent=style.label;styleSelect.append(o);}
 function setArtStyle(id){const style=styles.set(id);comicOn=style.id==='ink-and-brass';comic.set(comicOn);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);}
 setArtStyle(preferences.art??'ink-and-brass');
-styleSelect.addEventListener('change',()=>setArtStyle(styleSelect.value));
+styleSelect.addEventListener('change',()=>{if(armoryStudioOn)exitArmoryStudio();setArtStyle(styleSelect.value);});
+// Optional inspection-only light: preserve the selected world style and
+// preferences. Lights are allocated once and attached only during review.
+const conceptReview=by('armoryConceptDialog'),conceptReviewButton=by('armoryConcept'),conceptReviewImage=by('armoryConceptImage');
+const studioButton=by('armoryStudio'),studioKey=new T.DirectionalLight(0xeaf2ff,2.0),studioFill=new T.HemisphereLight(0xf6f8ff,0xc1aa91,1.32);
+let armoryStudioOn=false,studioPrior=null;
+function setArmoryStudio(on){
+ const next=!!on;if(next===armoryStudioOn)return;
+ if(next){
+  if(armoryIndex<0||motionCompare.open)return;
+  studioPrior={style:styleSelect.value,comic:comicOn};armoryStudioOn=true;
+  styles.set('original');comicOn=false;comic.set(false);
+  world.add(studioKey,studioKey.target,studioFill);
+ }else{
+  armoryStudioOn=false;world.remove(studioKey,studioKey.target,studioFill);
+  if(studioPrior){styles.set(studioPrior.style);comicOn=studioPrior.comic;comic.set(comicOn);studioPrior=null;}
+ }
+ studioButton.setAttribute('aria-pressed',String(armoryStudioOn));studioButton.textContent=armoryStudioOn?'World light':'Studio light';
+}
+function exitArmoryStudio(){setArmoryStudio(false);}
+studioButton.addEventListener('click',()=>setArmoryStudio(!armoryStudioOn));
+conceptReviewButton.addEventListener('click',()=>{
+ const entry=arsenalEntry(armoryIds[armoryIndex]);if(!entry?.concept)return;
+ by('armoryConceptTitle').textContent=entry.name;conceptReviewImage.setAttribute('alt',entry.name+' original front and profile concept artwork');conceptReviewImage.setAttribute('src',entry.concept);
+ conceptReview.showModal();clearInput();
+});
+by('armoryConceptClose').addEventListener('click',()=>conceptReview.close());
+conceptReview.addEventListener('close',()=>{conceptReviewImage.removeAttribute('src');conceptReviewButton.focus?.();});
 const meshSelect=by('meshLevel'),meshStatus=by('meshStatus');
 const formatCount=n=>n.toLocaleString('en-US');
 function densityDescription(){
@@ -513,7 +567,7 @@ let patrolTime=0,accum=0,prev=performance.now(),elapsed=0,viewX=state.x,viewZ=st
 const perspective='iso';
 let viewSnap=true,bob=0;
 const rollAxis=new T.Vector3();
-let modelIndex=-1,armoryIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
+let modelIndex=-1,armoryIndex=-1,armoryRequestedIndex=-1,modelYaw=.52,modelPitch=.12,shadowAt=0;
 let mode=['auto','steady','detail'].includes(preferences.quality)?preferences.quality:'auto',scale=1,lastAudit=0,lastW=0,lastH=0,lastScale=0;
 const activeProfile={scale:touch?.87:.96,tuned:0,frames:[],hitches:0};
 const dtFixed=FORGE_DT, tmp=new T.Vector3();
@@ -712,7 +766,7 @@ const key=(a,b)=>keys.has(a)||keys.has(b);
 const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote');
 let protocolId=allSpellId(preferences.protocolId),protocol=makeAllSpellState();
 for(const [id,spec] of Object.entries(AOE_SPELLS))addOption(protocolSelect,id,spec.name);
-const castPerformance=makeForgeCastArt(),armoryCastPerformance=makeForgeCastArt(),castFocusPoint=new T.Vector3();
+const castPerformance=makeAllCastArt(),armoryCastPerformance=makeAllCastArt(),castFocusPoint=new T.Vector3();
 const drawProtocol=spellVisuals(T,world),drawAoe=aoeVisuals(T,world);
 function updateProtocolChoice(){
  protocolSelect.value=protocolId;const spec=ALL_SPELLS[protocolId];
@@ -763,7 +817,7 @@ function paintCombat(){
  for(let i=0;i<attackButtons.length;i++){
   const button=attackButtons[i],focus=focusIds();
   if(focus){
-   const spec=ALL_SPELLS[focus[i]],ready=String(able&&!combatant.attack&&protocol.cooldown<=0&&!protocol.aoe&&state.stamina>=spec.cost);
+   const spec=ALL_SPELLS[focus[i]],targetReady=!spec.reach||!!(m?.hp&&locked===mob.target&&Math.hypot(mob.target.x-state.x,mob.target.z-state.z)<=spec.reach),ready=String(able&&targetReady&&!combatant.attack&&protocol.cooldown<=0&&!protocol.aoe&&state.stamina>=spec.cost);
    if(button.dataset.ready!==ready)button.dataset.ready=ready;
    continue;
   }
@@ -872,10 +926,11 @@ function stepDuel(oldX,oldZ,wasRolling){
  if(spellMode(practice.mode)){
   const effect=stepAllSpell(protocol,state,m,dtFixed,locked);
   if(effect?.kind==='lost')announceCombat('Channel interrupted · No reserve spent');
-  if(effect?.kind==='cast')announceCombat(ALL_SPELLS[effect.id].name+' · Cast');
+  if(effect?.kind==='cast'){announceCombat(ALL_SPELLS[effect.id].name+' · Cast');if(Object.hasOwn(AOE_SPELLS,effect.id))weaponSound.hit(effect.id+'-cast');}
   if(effect?.kind==='hit'){
    if(!m?.actor.hp)return;
    const damage=Math.min(effect.damage,m.actor.hp);m.actor.hp-=damage;
+   if(damage>0&&Object.hasOwn(AOE_SPELLS,effect.id))weaponSound.hit(effect.id+'-hit');
    contactFX.emit(m.target.x,Math.max(.55,m.target.height*.7),m.target.z,state.heading,({sparks:'weavers',waltz:'rivet',halo:'anvil'})[effect.id]??'survey','foe');
    announceCombat((ALL_SPELLS[effect.id??'arc']?.name??'Protocol')+' · '+damage+' integrity');
    if(!m.actor.hp){cancelAttack(m.actor);finishMachine(m);return;}
@@ -1023,7 +1078,7 @@ function returnToSpawnAfterDefeat(){
  if(lab.equipment!==weapon)setWeapon(weapon);
 }
 function restart(mode=practice.mode){
- motionTrace.clear();
+ if(equipmentSelection.pending())cancelEquipmentSelection();motionTrace.clear();
  if(mode==='rail'&&!railPriorWeapon)railPriorWeapon=lab.equipment;
  const restore=mode==='rail'?null:railPriorWeapon;
  if(restore)railPriorWeapon=null;
@@ -1126,18 +1181,27 @@ function playArmoryMove(replay=false){
 playSwing.addEventListener('click',()=>playArmoryMove());
 replaySwing.addEventListener('click',()=>playArmoryMove(true));
 function chooseArmory(index){
+ armoryRequestedIndex=(index+armoryIds.length)%armoryIds.length;
+ const id=armoryIds[armoryRequestedIndex],next=armorySelection.request(id,key=>primeArsenalProp(T,key));
+ if(!next.loading){applyArmorySelection(id);return;}
+ playSwing.disabled=true;replaySwing.disabled=true;by('modelHint').textContent='Preparing '+arsenalEntry(id).name+'…';
+ next.promise.then(valid=>{if(!valid||modelIndex<0)return;const ready=armorySelection.take();if(ready)applyArmorySelection(ready.id);});
+}
+function applyArmorySelection(id){
+ const entry=arsenalEntry(id);if(!entry)return;
+ const prior=armoryIndex;
+ try{if(!weaponPose.equip(entry.family,id))throw Error('mount failed');}catch{armoryIndex=prior;armoryRequestedIndex=armoryIds.indexOf(id);by('modelHint').textContent='Could not prepare '+entry.name+'. Use arrows to try another or return.';playSwing.disabled=prior<0;return;}
  resetArmoryMotion();
- armoryIndex=(index+armoryIds.length)%armoryIds.length;
+ armoryIndex=armoryIds.indexOf(id);armoryRequestedIndex=armoryIndex;
  armoryGait.reset({x:state.x,z:state.z,heading:lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading)});
- const id=armoryIds[armoryIndex],entry=arsenalEntry(id);
- weaponPose.equip(entry.family,id);by('modelName').textContent=entry.name;
+ by('modelName').textContent=entry.name;
  by('modelJob').textContent=entry.role;
- playSwing.hidden=false;previewOptions.hidden=false;previewVariation.hidden=!!entry.spells;playSwing.textContent=entry.spells?'Play protocol':'Play move';
+ playSwing.hidden=false;previewOptions.hidden=false;previewVariation.hidden=!!entry.spells;conceptReviewButton.hidden=!entry.concept;playSwing.textContent=entry.spells?'Play protocol':'Play move';
  by('modelHint').textContent=entry.spells?'Drag to orbit · three protocol previews':'Drag to orbit · three move previews';
 }
 function toggleModels(){
  if(modelIndex>=0){
-  const wasComparison=motionCompare.open;closeComparison();const wasArmory=armoryIndex>=0;modelIndex=-1;armoryIndex=-1;viewSnap=true;playSwing.hidden=true;previewOptions.hidden=true;resetArmoryMotion();
+  const wasComparison=motionCompare.open;if(conceptReview.open)conceptReview.close();exitArmoryStudio();closeComparison();const wasArmory=armoryIndex>=0||armoryRequestedIndex>=0;armorySelection.cancel();modelIndex=-1;armoryIndex=-1;armoryRequestedIndex=-1;viewSnap=true;playSwing.hidden=true;previewOptions.hidden=true;resetArmoryMotion();
   if(wasArmory)weaponPose.equip(lab.weapon,lab.equipment);
   by('game').classList.remove('inspecting');by('modelControls').hidden=true;by('modelExit').hidden=true;
   if(wasArmory&&!by('report').open){by('report').showModal();(wasComparison?compareUI.entry:by('inspectWeapon')).focus?.();}
@@ -1147,7 +1211,7 @@ function toggleModels(){
  clearInput();presentedIso=null;bob=0;
 }
 function inspectionLabels(isArmory){
- playSwing.hidden=!isArmory;previewOptions.hidden=!isArmory;
+ playSwing.hidden=!isArmory;previewOptions.hidden=!isArmory;studioButton.hidden=!isArmory;conceptReviewButton.hidden=true;if(!isArmory)exitArmoryStudio();
  by('modelHint').textContent=isArmory?'Drag to orbit · arrows preview other weapons':'Drag to inspect the armor';
  by('modelExit').textContent=isArmory?'EXIT ARMORY':'EXIT MODEL';
  by('modelExit').setAttribute('aria-label',isArmory?'Exit weapon inspector':'Exit model viewer');
@@ -1161,7 +1225,7 @@ by('inspectWeapon').addEventListener('click',()=>{
 });
 by('modelExit').addEventListener('click',()=>{if(modelIndex>=0)toggleModels();});
 for(const [id,delta] of [['modelPrev',-1],['modelNext',1]])by(id).addEventListener('click',()=>{
- if(armoryIndex>=0)chooseArmory(armoryIndex+delta);
+ if(armoryRequestedIndex>=0)chooseArmory(armoryRequestedIndex+delta);
  else if(modelIndex>=0)chooseModel(modelIndex+delta);
 });
 for(const [k,label] of [['bob','Camera bob '],['blur','Roll accent '],['trace','Weapon traces ']]){
@@ -1198,7 +1262,7 @@ for(const mode of ['combat','circuit','timing','free','annex','rail','endless'])
 by('retryRail').addEventListener('click',()=>{if(practice.mode==='rail')restart('rail');});
 by('dock').addEventListener('click',()=>{restart();practiceDialog.close();});
 by('reset').addEventListener('click',()=>{restart();by('report').close();});
-equip.addEventListener('change',()=>{if(practice.mode!=='rail')setWeapon(equip.value);});
+equip.addEventListener('change',()=>{if(practice.mode!=='rail')requestWeapon(equip.value);});
 by('spawnEnemy').addEventListener('click',()=>startDuel(enemyType.value));
 by('clearEnemy').addEventListener('click',()=>{
  if(practice.mode!=='combat')restart('combat');
@@ -1227,7 +1291,7 @@ function render(now){
  for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  const comparing=motionCompare.open;
  if(comparing&&!by('report').open)advanceComparison(dt);
- else if(armoryIndex>=0&&!by('report').open)advanceArmoryMotion(dt);
+ else if(armoryIndex>=0&&!by('report').open&&!conceptReview.open)advanceArmoryMotion(dt);
  if(inLab){
   const m=lab.mob;
   const y=m?.id==='ray'?.11*Math.sin(m.age*2.1):0;
@@ -1242,12 +1306,13 @@ function render(now){
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
+ if(equipmentSelection.pending()?.ready)commitReadyWeapon();
  const inArmory=armoryIndex>=0,authoritativeMotionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
  // Only fill duplicate fast render frames, never change actual simulation or contact.
  const motionFrame=presentationClock(authoritativeMotionFrame,accum,dtFixed,!inArmory&&!comparing&&!r&&!reduce.matches&&!isPaused()&&!simAdvanced&&ms>0&&ms<12);
  const carryGait=inArmory?armoryGait.data:gait.data;
  const castPreview=inArmory?armoryMotion.cast:null;
- const castArt=castPreview?armoryCastPerformance.sample(visualSpellPending(castPreview.protocol.pending),{dt,enabled:true,reduced:reduce.matches,paused:by('report').open}):castPerformance.sample(visualSpellPending(protocol.pending),{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
+ const castArt=castPreview?armoryCastPerformance.sample(castPreview.protocol.pending,{dt,enabled:true,reduced:reduce.matches,paused:by('report').open||conceptReview.open}):castPerformance.sample(protocol.pending,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
  const hitArt=playerHitArt.sample(dt,{enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!document.hidden&&!graphicsPaused,reduced:reduce.matches,paused:isPaused(),suppressed:!!r||!!motionFrame||castArt.active});
  const holdCue=forgeCharge.hold?.weapon===lab.weapon?forgeChargeCue(forgeCharge,performance.now()/1000):null;
  const chargeArt=chargePerformance.sample(holdCue,lab.weapon,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!castArt.active&&!hitArt.active&&!protocol.pending&&!document.hidden&&!graphicsPaused&&!isPaused(),reduced:reduce.matches,frame:motionFrame});
@@ -1339,11 +1404,29 @@ function render(now){
  }else{
   cutaway(null);presentedIso=null;
   const t=modelIndex?opponents.targets[modelIndex-1]:null,x=t?.x??state.x,z=t?.z??state.z,center=t?Math.max(.72,t.height*.77):armoryIndex>=0?1.53:1.14;
-  const range=inArmory?(armoryMotion.wide?forgePreviewRange(arsenalFamily(armoryIds[armoryIndex]),camera.aspect,camera.fov):camera.aspect<.89?3.50:3.25):t?.id==='lanternray'?6.4:innerWidth/innerHeight<.89?3.95:3.37,ang=modelYaw+(t?.group?.rotation?.y??actualHeading);
-  tmp.set(x+Math.sin(ang)*range,center+.28+modelPitch*range,z+Math.cos(ang)*range);
-  if(viewSnap)eye.position.copy(tmp);else eye.position.lerp(tmp,1-Math.exp(-dt*13));
-  aim.set(x,center,z);eye.lookAt(aim);
+  let range=inArmory?(armoryMotion.wide?forgePreviewRange(arsenalFamily(armoryIds[armoryIndex]),camera.aspect,camera.fov):camera.aspect<.89?3.50:3.25):t?.id==='lanternray'?6.4:innerWidth/innerHeight<.89?3.95:3.37;
+  const ang=modelYaw+(t?.group?.rotation?.y??actualHeading);let fit=false;
+  aim.set(x,center,z);
+  if(inArmory&&arsenalIsNew(armoryIds[armoryIndex])){
+   const prop=weaponPose.traceProp(),other=weaponPose.traceProp(1);
+   if(prop){
+    armoryFitBox.setFromObject(prop);if(other)armoryFitBox.union(armoryFitOther.setFromObject(other));
+    armoryFitBox.getCenter(armoryFitCenter);
+    // Tiny camera-target bias keeps original hero central while making the
+    // larger artifact readable against the actual posed chassis.
+    aim.x+=Math.max(-.16,Math.min(.16,(armoryFitCenter.x-x)*.16));aim.z+=Math.max(-.16,Math.min(.16,(armoryFitCenter.z-z)*.16));
+    const required=fitArsenalRange(armoryFitBox,aim,ang,modelPitch,range,camera.fov,camera.aspect);
+    fit=required>range+.001;range=required;
+   }
+  }
+  tmp.set(aim.x+Math.sin(ang)*range,center+.28+modelPitch*range,aim.z+Math.cos(ang)*range);
+  // Never ease inward through a newly required safe range during an
+  // inspection move. No changes to ordinary field camera or old props.
+  const outward=fit&&Math.hypot(eye.position.x-aim.x,eye.position.z-aim.z)<range-.02;
+  if(viewSnap||outward)eye.position.copy(tmp);else eye.position.lerp(tmp,1-Math.exp(-dt*13));
+  eye.lookAt(aim);
  }
+ if(armoryStudioOn){studioKey.target.position.set(state.x,1.3,state.z);studioKey.position.set(eye.position.x+1.6,eye.position.y+2,eye.position.z-.7);}
  viewSnap=false;
  if(inLab){
   const m=lab.mob,visibleTarget=modelIndex>=0?selected:m?.target;
@@ -1382,7 +1465,8 @@ function render(now){
   const point=arsenalFocusPoint(shownId),prop=point?weaponPose.traceProp():null;
   castFocus=prop?prop.localToWorld(castFocusPoint.fromArray(point)):spellFocus(hero.rig,visualSpellPending(shownProtocol.pending).id,shownFamily,castFocusPoint);
  }
- drawProtocol(legacyVisualState(shownProtocol),shownPlayer,showProtocol,reduce.matches,elapsed,castFocus,eye);
+ const cueStyle=areaCueStyle(shownProtocol.pending?.id,shownProtocol.pending?.palette)??(arsenalIsFocus(shownId)?FOCUS_PERSPECTIVE_CUE:null);
+ drawProtocol(legacyVisualState(shownProtocol),shownPlayer,showProtocol,reduce.matches,elapsed,castFocus,eye,cueStyle);
  drawAoe(shownProtocol,shownPlayer,showProtocol,reduce.matches,elapsed);
  annexMarker.draw(annex,{visible:annexActive&&modelIndex<0,reduced:reduce.matches});
  paintCombat();

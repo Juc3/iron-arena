@@ -17,7 +17,7 @@ const camera=new T.OrthographicCamera();
 assert(ink.mesh.material.depthTest&&!ink.mesh.material.depthWrite);
 assert.equal(ink.mesh.material.vertexShader,ink.stamp.material.vertexShader);
 assert.doesNotMatch(ink.mesh.material.vertexShader,/inkNormal|cssWidth/);
-assert.doesNotMatch(ink.mesh.material.fragmentShader,/fwidth|crease|depth/);
+assert.doesNotMatch(ink.mesh.material.fragmentShader,/fwidth|crease|depth/);assert.match(ink.mesh.material.fragmentShader,/within<\.12/);
 let draws=0,target=null,color=new T.Color(0x987654),alpha=.7;
 const mock={isWebGLRenderer:true,getDrawingBufferSize:v=>v.set(780,1688),getRenderTarget:()=>target,
  setRenderTarget:v=>{target=v;},getClearAlpha:()=>alpha,getClearColor:v=>v.copy(color),setClearColor:(c,a)=>{color.set(c);alpha=a;},
@@ -53,4 +53,5 @@ for(let y=0;y<12;y++)for(let x=0;x<20;x++){
  if(inside&&!neighbor&&weapon&&!outline)occluded++;
 }
 assert.equal(outside,0);assert.equal(seams,0);assert(inkCount>0&&occluded>0);
+const shaderInk=neighbors=>Math.max(...neighbors)>=.12&&1-Math.min(...neighbors)>=.38;assert.equal(shaderInk([0,0,0,0]),false);assert.equal(shaderInk([1,1,1,1]),false);assert.equal(shaderInk([0,1,1,1]),true);
 console.log('Attached outline: '+inkCount+' inward fixture pixels, no overhang/solid-pixel seams, '+occluded+' depth-hidden pixels. Matrix/GLB, bounded mask and draw-state contract pass; no GPU pixel claim.');
