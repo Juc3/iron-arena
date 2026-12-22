@@ -74,10 +74,42 @@ for(const move of moveList){
 // Actual mesh-space foot clearance, standard and optional Ultra. Verify every
 // normal authored step has visible ankle rocker, level contact, fixed support,
 // no added render geometry, no below-ground vertices in the physical boots.
-let poses=0,vertices=0,minFloor=Infinity,maxPitch=0,maxAnchor=0;
+// Conservative 3D OBB audit from the actual physical boot geometry. This
+// certifies separation of bounding volumes (not just ankle center distance).
+function bootVolumeAudit(hero){
+ hero.group.updateWorldMatrix(true,true);
+ const inv=new T.Matrix4(),m=new T.Matrix4(),q=new T.Vector3(),cross=new T.Vector3();
+ const boots=hero.rig.legs.map(l=>{
+  const box=new T.Box3().makeEmpty();inv.copy(l.ankle.matrixWorld).invert();
+  l.ankle.traverse(mesh=>{if(mesh.isMesh){mesh.geometry.computeBoundingBox();box.union(mesh.geometry.boundingBox.clone().applyMatrix4(m.copy(inv).multiply(mesh.matrixWorld)));}});
+  // Geometry budget: exact mesh union bound must match authored solver margin.
+  assert(box.min.x>=-.126&&box.max.x<=.126&&box.min.y>=-.165&&box.max.y<=.054&&box.min.z>=-.154&&box.max.z<=.240);
+  const corners=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new T.Vector3(x,y,z));
+  return {l,corners,axes:Array.from({length:3},()=>new T.Vector3())};
+ });
+ return ()=>{
+  hero.group.updateWorldMatrix(true,true);
+  for(const {l,axes} of boots)for(let i=0;i<3;i++)axes[i].setFromMatrixColumn(l.ankle.matrixWorld,i).normalize();
+  const axisSet=[...boots[0].axes,...boots[1].axes];
+  for(const a of boots[0].axes)for(const b of boots[1].axes){cross.crossVectors(a,b);if(cross.lengthSq()>1e-8)axisSet.push(cross.clone().normalize());}
+  let best=-Infinity;
+  for(const axis of axisSet){
+   const [[loA,hiA],[loB,hiB]]=boots.map(({l,corners})=>{
+    let lo=Infinity,hi=-Infinity;
+    for(const c of corners){const v=q.copy(c).applyMatrix4(l.ankle.matrixWorld).dot(axis);lo=Math.min(lo,v);hi=Math.max(hi,v);}
+    return [lo,hi];
+   });
+   best=Math.max(best,loA-hiB,loB-hiA);
+  }
+  return best;
+ };
+}
+
+let poses=0,vertices=0,minFloor=Infinity,maxPitch=0,maxAnchor=0,attackGap=Infinity,attackOverlap=0;
 for(const tier of ['standard','ultra']){
  const asset=await readRosterAsset(new GLTFLoader(),'praetor',reader,tier),hero=makeFoundryHero(T,asset),
   solve=buildFootIK(T,hero.rig),tip=new T.Vector3(),stance={x:0,z:0,crouch:0},p=new T.Vector3();
+ const separation=bootVolumeAudit(hero);
  const boots=hero.rig.legs.map(l=>{const meshes=[];l.ankle.traverse(o=>{if(o.isMesh)meshes.push(o);});return {l,meshes};});
  for(const move of moveList){
   const root={x:0,z:0,heading:-.61},g=makeGait(),f=makeForgeFootwork();g.reset(root);
@@ -99,6 +131,7 @@ for(const tier of ['standard','ultra']){
      vertices+=pos.count;
     }
    }
+   const sep=separation();attackGap=Math.min(attackGap,sep);if(sep<0)attackOverlap++;
    poses++;
   }
   assert(rocker>.05,move.action+' boot lift should articulate');maxPitch=Math.max(maxPitch,rocker);
@@ -106,6 +139,109 @@ for(const tier of ['standard','ultra']){
 }
 assert(maxAnchor<.019,'reachable anchor: '+maxAnchor);
 assert(minFloor>=-.004,'actual boot vertex crossed floor: '+minFloor);
-console.log(JSON.stringify({cancelCases,chainCases,rollEpochs,maxCancelJump,maxHeightLoss,maxChainJump,maxSettle,poses,vertices,minFloor,maxAnchor,maxPitch},null,2));
+assert.equal(attackOverlap,0,'attack boot bounding volumes overlap');
+console.log(JSON.stringify({cancelCases,chainCases,rollEpochs,maxCancelJump,maxHeightLoss,maxChainJump,maxSettle,poses,vertices,minFloor,maxAnchor,maxPitch,attackGap,attackOverlap},null,2));
 console.log('PASS: cut-aware footsteps and continuous release at three frame cadences, 15 move rhythms, combo transitions, and glTF boot-rocker clearance in Standard/Ultra.');
 
+// Direction changes exercise the real motion integrator, not hand-edited
+// coordinates. A fixed-support point must remain exactly planted in world
+// space, while the renderer gets a reachable boot target.
+{
+ const asset=await readRosterAsset(new GLTFLoader(),'praetor',reader,'standard'),hero=makeFoundryHero(T,asset),
+  solve=buildFootIK(T,hero.rig),tip=new T.Vector3(),target=new T.Vector3();
+ const {createState,step}=await import('./dist/motion.js');
+ const {applyGroundedArt}=await import('./dist/foot-gait.js');
+ const {createCombatant,startAttack,advanceCombat,cancelAttack}=await import('./dist/combat-core.js');
+ const {armamentPhysics}=await import('./dist/forge-physics.js');
+ const dt=1/60;
+ const paths={
+  'reversals':t=>({x:0,z:Math.sign(Math.cos(t*7))}),
+  'circle':t=>({x:Math.cos(t*3),z:Math.sin(t*3)}),
+  'turning lock-strafe':t=>({x:Math.sign(Math.cos(t*4)),z:0,faceYaw:Math.sin(t*2)*Math.PI*.65}),
+  'rapid lock turn':t=>({x:0,z:0,faceYaw:Math.PI*(Math.floor(t*4)%2)}),
+  'tap start stop':t=>({x:(Math.floor(t*60)%28<14?1:0),z:0}),
+  'walk':t=>({x:0,z:1})
+ };
+ const summary=[],separation=bootVolumeAudit(hero);
+ for(const [name,input] of Object.entries(paths)){
+  const s=createState(),g=makeGait(),plants=new Map();s.x=s.z=0;g.reset(s);
+  let error=0,bad=0,frames=0,minBootGap=Infinity,overlap=0,maxAnkleStep=0;const previousTips=new Map();
+  for(let i=0;i<720;i++){
+   const x=s.x,z=s.z;
+   step(s,input(i*dt),dt,17);g.step(s,dt,s.x-x,s.z-z);
+   hero.group.position.set(s.x,0,s.z);hero.group.rotation.y=s.heading;
+   hero.rig.hips.position.x=hero.rig.hips.position.z=0;
+   hero.pose({phase:g.data.stride,move:g.data.move});
+   const crouch=applyGroundedArt(hero.rig,g.data);solve(g.data,s.heading,crouch);
+   const bootGap=separation();minBootGap=Math.min(minBootGap,bootGap);if(bootGap<0)overlap++;
+   for(const l of hero.rig.legs){
+    const f=g.data.feet.find(x=>x.side===l.s),previous=plants.get(l.s);
+    if(f!==g.data.active&&previous?.plant===f.plant)assert.equal(Math.hypot(f.x-previous.x,f.z-previous.z),0,'same planted contact moved');
+    if(f!==g.data.active)plants.set(l.s,{x:f.x,z:f.z,plant:f.plant});
+    else plants.delete(l.s);
+    l.ankle.getWorldPosition(tip);
+    const priorTip=previousTips.get(l.s);if(priorTip)maxAnkleStep=Math.max(maxAnkleStep,tip.distanceTo(priorTip));previousTips.set(l.s,tip.clone());
+    const e=tip.distanceTo(target.set(f.x,.163+f.y,f.z));
+    error=Math.max(error,e);if(e>.03)bad++;
+    frames++;
+   }
+  }
+  assert.equal(bad,0,name+' excessive IK target gap');
+  assert(error<.03,name+' continuous motion foot error');
+  assert.equal(overlap,0,name+' conservative boot volumes overlap');
+  assert(maxAnkleStep<.30,name+' angular swing discontinuity');
+  summary.push({name,maxAnchorError:error,bad,frames,landings:g.data.landings,minBootGap,overlap,maxAnkleStep});
+ }
+ console.log('Direction stress: '+JSON.stringify(summary));
+
+ // Live handoff: fixed-step rules at the actual tempo, rendering every 1/30s.
+ // Exercise strafe restart while loaded, cancellation at peak lift, and moving
+ // unconfirmed recovery. No scene meshes/collision roots are edited by gait.
+ let maxLive=0,maxTurnover=0,liveSamples=0,handoffs=0,liveDetails=null,turnDetails=null,lastContact=null,liveBootGap=Infinity,liveOverlap=0;
+ const first={x:0,z:0,heading:0};
+ for(const move of moveList)for(const tempo of [1,1.15,1.25])for(const cancel of [false,true]){
+  const s=createState(),g=makeGait(),service=makeForgeFootwork(),fighter=createCombatant('p');
+  s.x=first.x;s.z=first.z;s.heading=first.heading;g.reset(s);
+  startAttack(fighter,move,s.heading);
+  let accum=0,simTime=0,current=null,prev=null;
+  const stance={x:0,z:0,crouch:0},renderDt=1/30;
+  for(let i=0;i<60;i++){
+   accum+=renderDt*tempo;
+   while(accum>=dt-1e-9){
+    accum-=dt;simTime+=dt;
+    const attack=fighter.attack;
+    if(cancel&&attack&&simTime>=move.windup*.66){cancelAttack(fighter);current=null;}
+    const freedom=fighter.attack?(current?.phase==='recovery'?.38:.12)*(1-armamentPhysics(move.id).mass*.21):1;
+    const moveInput=simTime>=move.windup*.45?{x:.8*freedom,z:.6*freedom}: {x:0,z:0};
+    const x=s.x,z=s.z;step(s,{...moveInput,faceYaw:0},dt,17);g.step(s,dt,s.x-x,s.z-z);
+    current=advanceCombat(fighter,dt);
+   }
+   const heading=current?.yaw??s.heading;
+   hero.group.position.set(s.x,0,s.z);hero.group.rotation.y=heading;
+   hero.rig.hips.position.x=hero.rig.hips.position.z=0;
+   hero.pose({phase:g.data.stride,move:g.data.move,strideBalance:!current});
+   const crouch=current?0:applyGroundedArt(hero.rig,g.data);
+   const braced=sampleForgeStance(current,stance);
+   if(braced){hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;}
+   const feet=service.sample(braced?current:null,g.data,heading,renderDt);
+   solve(feet,heading,stance.crouch+crouch);
+   const sep=separation();liveBootGap=Math.min(liveBootGap,sep);if(sep<0)liveOverlap++;
+   if(feet.contact==='gait turnover'){
+    handoffs++;
+    if(prev&&gap(prev,copy(feet))>maxTurnover){maxTurnover=gap(prev,copy(feet));turnDetails={move:move.action,tempo,cancel,i,simTime,side:feet.active?.side,previous:lastContact,prev,feet:copy(feet),gait:copy(g.data)};}
+   }
+   for(const l of hero.rig.legs){
+    const f=feet.feet.find(x=>x.side===l.s);l.ankle.getWorldPosition(tip);
+    const e=tip.distanceTo(target.set(f.x,.163+f.y,f.z));
+    if(e>maxLive){maxLive=e;liveDetails={action:move.action,tempo,cancel,i,simTime,phase:current?.phase,contact:feet.contact,side:l.s,root:[s.x,s.z],target:[f.x,f.y,f.z],gaitActive:g.data.active?.side,gaitU:g.data.active?.swing,pelvis:hero.rig.hips.position.toArray(),stance:{...stance}};}liveSamples++;
+   }
+   prev=copy(feet);lastContact=feet.contact??null;
+  }
+ }
+ console.log('Live 30Hz/three tempo movement handoffs: '+JSON.stringify({maxLive,maxTurnover,liveSamples,handoffs,liveBootGap,liveOverlap}));
+ assert(handoffs>0,'test exercised genuine footwork handoff');
+ assert.equal(liveOverlap,0,'moving handoff boot bounding volumes overlap');
+ assert(maxLive<.03,'unreachable foot during realized movement: '+JSON.stringify({maxLive,liveDetails}));
+ // At 30Hz the same airborne swing covers roughly twice the 60Hz interval.
+ assert(maxTurnover<.24,'visible handoff jump: '+JSON.stringify({maxTurnover,turnDetails}));
+}

@@ -67,13 +67,15 @@ import * as Spell from './dist/combat-spells.js';
 import * as ForgeCombo from './dist/forge-combos.js';
 import * as ForgeCharge from './dist/forge-charge.js';
 import {spellVisuals} from './dist/spell-fx.js';
-const globals={spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+import {makeForgeCastArt} from './dist/forge-cast-art.js';
+import {makePerformanceSelector} from './dist/forge-performance-variants.js';
+const globals={makePerformanceSelector,makeForgeCastArt,spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -135,6 +137,22 @@ try{
   assert.equal(canvas.dataset.attackMove,moves[slot].action);
   assert.equal(state().state.stamina,100-moves[slot].cost);
  }
+ els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(3);
+ const variations=[];
+ for(let i=0;i<4;i++){
+  state().state.stamina=100;
+  down('KeyJ');up('KeyJ');frame(2);
+  assert.equal(state().lab.heroFrame?.move?.action,'rivet-sweep');
+  variations.push(state().lab.heroFrame.presentationVariant);
+  // A second same attack during committed windup cannot advance the visual bag.
+  down('KeyJ');up('KeyJ');frame(1);
+  assert.equal(state().lab.heroFrame.presentationVariant,i%3);
+  let guard=0;while((state().combatant.attack||state().combatant.cooldown>1e-8)&&guard++<150)frame(1);
+  assert(guard<150);
+ }
+ assert.deepEqual(variations,[0,1,2,0]);
+ els.get('reset').events.click();frame(2);
+ down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.presentationVariant,0);
  els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(3);
  down('KeyL');up('KeyL');frame(2);assert.equal(canvas.dataset.attackMove,'rivet-return');
  const alternate=els.get('attackAlt1'),altTouch=pointer(90,250,690);
@@ -453,6 +471,18 @@ try{
  chargeToggle.checked=false;chargeToggle.events.change();
  console.log('PASS alternate attack touch charge: opt-in, capture, ready cue, cancellation and charged release.');
  // Exercise Combat Cast through the same DOM handlers as a phone tap.
+ const castPoseSignature=()=>{
+  const h=state().hero,m=h.group.children.at(-2);
+  return [...h.rig.torso.rotation.toArray().slice(0,3),...h.rig.head.rotation.toArray().slice(0,3),h.rig.hips.position.y,...m.position.toArray(),...m.quaternion.toArray()];
+ };
+ const poseDelta=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+ const castEntry=(trigger)=>{
+  const rest=castPoseSignature();trigger();frame(9);
+  assert(state().protocol.pending,'entry must still be in the real spell windup');
+  const staged=castPoseSignature();
+  assert(staged.every(Number.isFinite)&&poseDelta(rest,staged)>.035,'cast entry did not animate actual game rig and held prop');
+  return staged;
+ };
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();
  assert.equal(els.get('protocolCast').hidden,false);
  els.get('protocolCast').events.click();frame(5);
@@ -461,17 +491,27 @@ try{
  const foe=state().lab.mob;foe.target.x=0;foe.target.z=-3;foe.grace=20;
  state().state.x=0;state().state.z=-7;frame(2);
  assert.equal(state().locked,foe.target);
- els.get('protocolCast').events.click();frame(45);
+ const arcPose=castEntry(()=>els.get('protocolCast').events.click());frame(36);
  assert.equal(foe.actor.hp,foe.actor.maxHp-15);
  assert.match(els.get('protocolReadout').textContent,/s$/);
+ // A second protocol through the same touch entry has its own visible pose.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ els.get('protocolSelect').value='flux';els.get('protocolSelect').events.change();
+ els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame();
+ const marked=state().lab.mob;marked.target.x=0;marked.target.z=-3;marked.grace=20;
+ state().state.x=0;state().state.z=-7;frame(2);assert.equal(state().locked,marked.target);
+ const fluxPose=castEntry(()=>els.get('protocolCast').events.click());frame(21);
+ assert.equal(state().protocol.mark.target,marked);assert(poseDelta(arcPose,fluxPose)>.035);
  // Cancel a paid-looking windup via dodge without charging the spell.
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();
  els.get('protocolSelect').value='shell';els.get('protocolSelect').events.change();
  down('KeyC');up('KeyC');assert(state().protocol.pending);
  down('Space');up('Space');frame(2);
  assert.equal(state().protocol.pending,null);assert.equal(state().protocol.cooldown,0);
- frame(60);down('KeyC');up('KeyC');frame(24);
+ frame(60);
+ const shellPose=castEntry(()=>{down('KeyC');up('KeyC');});frame(15);
  assert(state().protocol.shell>0);
+ assert(poseDelta(shellPose,arcPose)>.035&&poseDelta(shellPose,fluxPose)>.035);
  els.get('practice').events.click();els.get('mode-endless').events.click();frame(2);
  assert.equal(state().protocol.shell,0);
  els.get('protocolSelect').value='arc';els.get('protocolSelect').events.change();
@@ -483,7 +523,7 @@ try{
  frame(38);assert.notEqual(state().lab.mob,wave);assert(state().lab.mob);
  els.get('practice').events.click();els.get('mode-rail').events.click();frame();
  assert.equal(els.get('protocolCast').hidden,true);
- console.log('PASS Combat Cast touch entry: lock is distinct from cast, Arc hits once, cooldown indicator, hidden in guided drills.');
+ console.log('PASS Combat Cast touch/keyboard entry: all three real body/held-prop windups differ; Arc hits once, Flux marks, Shell guards; cancel/cooldown and drill hiding unchanged.');
  let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
  const lastFrame=rendered,x=state().state.x;frame(70);
  assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);

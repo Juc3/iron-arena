@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, second integrated milestone (0.0.2 lab branch)
+
+- More articulated windup/recovery pelvis, chest and head performance, preserving grounded feet and exact held-prop compensation. Three deterministic non-contact visual variations per accepted original action, including links/charges; zero variant offsets throughout active strikes.
+- More responsive world-planted direction changes, airborne boot separation and exact equivalent Three.js world-matrix optimization. Posture verified in matched before/after render sheets, not device FPS.
+- Original distinct body performances for Arc, Flux and Shell casts with planted feet, exact hands, no protocol timing/effect changes and interruption/Reduce Motion handling.
+- Narrow active-only elbow-pole corrections for Rivet Sweep/Cleave and Weaver Cross/Double; Cleave cuff standoff resolves the known old sampled dense contact collision. Unvalidated broad alternatives discarded. Four selected moves improve peak sampled rotations over 30–120 Hz; further scrutiny of other motion trajectories continues.
+- [Research, measured improvements, rejected candidates and limits](research/animation-megaswarm-implementation.md).
+
 ## 2026-12-22 — Animation mega-swarm, first integrated milestone (0.0.2 lab branch)
 
 - Weapon-specific authored secondary-arm performance for all six single-weapon sword/plate actions; separate anticipation, contact, follow and release, blending the unarmed limb without driving gameplay.

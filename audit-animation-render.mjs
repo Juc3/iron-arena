@@ -3,14 +3,14 @@
 // Usage: PLAYWRIGHT_ROOT=... node audit-animation-render.mjs <baseline repo> <output dir> [action ...]
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
-import {readFile, mkdir} from 'node:fs/promises';
+import {readFile, mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_ROOT||'playwright');
 const old=resolve(process.argv[2]||'.'),out=resolve(process.argv[3]||'/tmp/iron-animation-sheets');
 const root=resolve(fileURLToPath(new URL('.',import.meta.url))), requested=process.argv.slice(4);
-const script=String.raw`
+let script=String.raw`
 const panel=document.querySelector('#sheet'),ctx=panel.getContext('2d');
 const status=document.querySelector('#status');
 const width=220,height=220,header=30;
@@ -60,11 +60,12 @@ async function get(prefix){
    hero.pose({time:.4+time,grounded:true,move:0,strideBalance:!f});
    const authored=hero.rig.hips.position.y;
    const brace=sampleForgeStance(f,st,true);
-   if(brace){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;}
+   const stanceTurn=brace?(st.turn??0):0;
+   if(brace){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;}
    const g=foot.sample(brace?f:null,gait.data,0,1/60);
    let y=solve(g,0,st.crouch)??0;
    if(brace){const p=f.phaseProgress,u=p*p*(3-2*p);const env=f.phase==='windup'?u:f.phase==='active'?1:1-u;y+=(hero.rig.hips.position.y-authored-y)*env;}
-   pose.draw({frame:f,time:.4+time,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
+   pose.draw({frame:f,time:.4+time,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,stanceTurn,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
   }
   camera.position.set(Math.sin(angle)*5,3.6,Math.cos(angle)*5);camera.lookAt(0,1.35,.12);
   renderer.render(scene,camera);return renderer.domElement;
@@ -87,7 +88,22 @@ window.makeSheet=async action=>{
  status.textContent=action+' • matched rig/camera/phase/light';return {name:action,frames:20};
 };
 window.listActions=async()=> (await get('after')).items.map(v=>v.action);
+window.playbackCatalog=async()=> (await get('after')).items.map(v=>({action:v.action,name:v.name,duration:v.duration}));
+window.makePlaybackFrame=async (action,t)=>{
+ const before=await get('before'),after=await get('after'),m=after.items.find(v=>v.action===action);
+ const left='Public baseline',right='Candidate',labels=[left,right];
+ panel.width=width*2;panel.height=(height+header)*2+24;
+ ctx.fillStyle='#17212b';ctx.fillRect(0,0,panel.width,panel.height);
+ ctx.font='13px system-ui';ctx.fillStyle='#c7d8dd';ctx.fillText(m.name+' • '+Math.max(0,Math.min(m.duration,t)).toFixed(2)+' / '+m.duration.toFixed(2)+' seconds',7,17);
+ for(const [row,angle] of [Math.PI/5,-Math.PI*.65].entries())for(const [col,api] of [before,after].entries()){
+  const x=col*width,y=24+row*(height+header);
+  ctx.fillStyle='#c7d8dd';ctx.fillText(labels[col]+' • '+(row?'reverse':'front'),x+6,y+19);
+  ctx.drawImage(api.select(action,t,angle),x,y+header,width,height);
+ }
+ return panel.toDataURL('image/png').split(',')[1];
+};
 `;
+if(process.env.IRON_PLAYBACK==='1')script=script.replace('const width=220,height=220','const width=320,height=320');
 const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
@@ -111,7 +127,20 @@ let browser;try{
  await page.goto('http://127.0.0.1:'+server.address().port);
  await page.waitForFunction(()=>typeof window.listActions==='function');
  const actions=requested.length?requested:await page.evaluate(()=>window.listActions());
- for(const action of actions){
+ if(process.env.IRON_PLAYBACK==='1'){
+  const catalog=await page.evaluate(()=>window.playbackCatalog()),fps=Number(process.env.IRON_PLAYBACK_FPS)||30;
+  let frame=0;
+  for(const action of actions){
+   const spec=catalog.find(v=>v.action===action);if(!spec)throw Error('unknown '+action);
+   // A brief ready and released guard bookend the authored duration; the
+   // interval between them is captured at native normalized gameplay time.
+   for(let i=-Math.round(.18*fps);i<=Math.ceil((spec.duration+.15)*fps);i++){
+    const data=await page.evaluate(({action,t})=>window.makePlaybackFrame(action,t),{action,t:i/fps});
+    await writeFile(resolve(out,String(frame++).padStart(5,'0')+'.png'),Buffer.from(data,'base64'));
+   }
+   console.log(JSON.stringify({action,duration:spec.duration,fps,frame}));
+  }
+ }else for(const action of actions){
   const result=await page.evaluate(a=>window.makeSheet(a),action);
   await page.locator('#sheet').screenshot({path:resolve(out,action+'.png'),timeout:60000});
   console.log(JSON.stringify(result));

@@ -1,51 +1,106 @@
 import {TOP_SPEED} from './motion.js';
 const C=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=t=>t*t*(3-2*t);
+// Continuous angular velocity, with short acceleration/deceleration ramps
+// to limit the peak speed of a wide crossover arc instead of a midstep whip.
+const arcPhase=t=>t<.16?t*t/.2688:t>.84?1-(1-t)*(1-t)/.2688:(t-.08)/.84;
 const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+// Praetor's armoured boot extents in its ankle-local coordinates, with
+// 2mm mesh allowance and 4mm separating margin (Standard and Ultra match).
+const bootExtent=(yaw,pitch,x,z)=>{
+ const side=x*Math.cos(yaw)-z*Math.sin(yaw),fore=x*Math.sin(yaw)+z*Math.cos(yaw);
+ const sin=Math.sin(pitch),cos=Math.cos(pitch);
+ const back=.154*cos-Math.min(-.165*sin,.054*sin),front=.240*cos+Math.max(-.165*sin,.054*sin);
+ return Math.abs(side)*.126+Math.abs(fore)*(fore>=0?front:back);
+};
+function separatingDistance(supportYaw,swingYaw,theta,pitch=0){
+ const x=Math.cos(theta),z=Math.sin(theta);
+ return bootExtent(supportYaw,0,x,z)+bootExtent(swingYaw,pitch,-x,-z)+.004;
+}
 const neutral=(foot,root)=>{
  const c=Math.cos(root.heading),s=Math.sin(root.heading);
  return {x:root.x+foot.side*.172*c+.032*s,z:root.z-foot.side*.172*s+.032*c};
 };
 export function makeGait(){
- const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0}));
- const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0};
+ const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,arcStart:0,arcEnd:0}));
+ const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,agility:0};
  function reset(root){
   // A new contact epoch invalidates presentation anchors retained before
   // a roll, respawn or explicit reset, even if rendering skipped the cut.
   g.generation++;
   for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.age=0;f.plant++;}
-  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
+  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.lastHeading=root.heading;g.agility=0;g.lastSpeed=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
+ }
+ function safeEndpoint(f,root,initial=false){
+  const support=feet.find(x=>x!==f),ex=f.endX-support.x,ez=f.endZ-support.z,len=Math.hypot(ex,ez);
+  const yaw=root.heading,ux=len>.001?ex/len:f.side*Math.cos(yaw),uz=len>.001?ez/len:-f.side*Math.sin(yaw);
+  const candidate=Math.atan2(uz,ux),target=f.arcStart+C(wrap(candidate-f.arcStart),-2.4,2.4);
+  f.arcEnd=initial?target:f.arcEnd+C(target-f.arcEnd,-.055,.055);
+  const required=separatingDistance(support.yaw,f.endYaw,f.arcEnd);
+  const r=Math.max(required,len);
+  f.endX=support.x+Math.cos(f.arcEnd)*r;f.endZ=support.z+Math.sin(f.arcEnd)*r;
  }
  function step(root,dt,dx,dz,rolling=false){
   if(rolling){g.valid=false;g.active=null;g.impulse=0;return;}
   if(!g.valid)reset(root);
   const distance=Math.hypot(dx,dz),speed=distance/Math.max(dt,.001),moving=speed>.045;
+  const turnSpeed=Math.abs(wrap(root.heading-(g.lastHeading??root.heading)))/Math.max(dt,.001);g.lastHeading=root.heading;
+  const turnUrgency=C(turnSpeed*.26,0,1);
+  const reversal=moving&&g.move>.12?C((1-(dx*g.dx+dz*g.dz)/distance)*2.5,0,1):0;
+  const acceleration=C((speed-(g.lastSpeed??speed))/Math.max(dt,.001)/8,0,1);g.lastSpeed=speed;
+  g.agility=Math.max(turnUrgency,reversal,acceleration,(g.agility??0)*Math.exp(-dt*3));
+  const agility=g.agility;
   g.travel+=distance;g.stride+=distance*(Math.PI*2/1.43);
   g.move+=(C(speed/TOP_SPEED,0,1)-g.move)*(1-Math.exp(-dt*13));
   if(moving){g.dx=dx/distance;g.dz=dz/distance;}
   g.impulse*=Math.exp(-dt*13);
   for(const f of feet)f.age+=dt;
   if(g.active){
-   const f=g.active;f.swing=C(f.swing+dt/f.duration,0,1);
-   const u=smooth(f.swing);f.x=f.startX+(f.endX-f.startX)*u;f.z=f.startZ+(f.endZ-f.startZ)*u;
-   f.yaw=f.startYaw+wrap(f.endYaw-f.startYaw)*u;
+   const f=g.active;
+   // Retarget airborne feet only, during the first 2/3 of the swing.
+   // Bounded endpoint correction follows the observed turn/reversal without
+   // dragging the previously planted stance foot or changing actor motion.
+   // A step started during a slow commitment cannot monopolize the
+   // next support transfer once movement accelerates after recovery.
+   if(moving){const planned=C((.30-speed*.043)*(1-agility)+(.20-speed*.029)*agility,.11,.27);
+    f.duration=Math.min(f.duration,Math.max(planned,f.duration-dt*.9));}
+   if(f.swing<.68&&agility>.02&&moving){
+    const remaining=Math.max(0,(1-f.swing)*f.duration),n=neutral(f,root),lead=C(speed*(remaining+.035),.035,.33);
+    const blend=(1-Math.exp(-dt*10))*agility*(1-smooth(C((f.swing-.44)/.24,0,1)));
+    const wantX=n.x+g.dx*lead,wantZ=n.z+g.dz*lead;
+    const ex=wantX-f.endX,ez=wantZ-f.endZ,ed=Math.hypot(ex,ez),max=dt*2.5;
+    const k=ed>max?Math.min(blend,max/ed):blend;
+    f.endX+=ex*k;f.endZ+=ez*k;f.endYaw+=wrap(root.heading-f.endYaw)*blend;safeEndpoint(f,root);
+   }
+   f.swing=C(f.swing+dt/f.duration,0,1);
+   const u=smooth(f.swing),support=feet.find(x=>x!==f);
    // Pick the boot up before passing it through, then level it for the plant.
    const q=f.swing,crest=f.drive<-.25?.56:.43;
    const lift=q<crest?smooth(q/crest):1-smooth((q-crest)/(1-crest));
    f.y=lift*f.height;
    const pitch=(q<.48?-.32:.20)*Math.sin(Math.PI*(q<.48?q/.48:(q-.48)/.52))*Math.abs(f.drive);
    f.pitch=C(pitch,-f.y/.31,f.y/.31);
+   const px=f.startX+(f.endX-f.startX)*u,pz=f.startZ+(f.endZ-f.startZ)*u;
+   // Preserve a clear lane around the immovable support boot. Retain the
+   // straight path's radial distance while using a stable angular arc; only
+   // enlarge the radius when the pitched/yawed armor bounds need clearance.
+   const r=Math.hypot(px-support.x,pz-support.z);
+   const theta=f.arcStart+(f.arcEnd-f.arcStart)*arcPhase(f.swing);
+   f.yaw=f.startYaw+wrap(f.endYaw-f.startYaw)*u;
+   const safeR=Math.max(r,separatingDistance(support.yaw,f.yaw,theta,f.pitch));
+   f.x=support.x+Math.cos(theta)*safeR;f.z=support.z+Math.sin(theta)*safeR;
    if(f.swing>=1){f.y=f.pitch=0;f.age=0;f.plant++;g.active=null;g.next=-f.side;g.impulse=moving?C(speed*.30,.28,1):.20;g.landings++;}
   }
   if(!g.active){
    const candidates=feet.map(f=>{const n=neutral(f,root);const d=Math.hypot(f.x-n.x,f.z-n.z);return {f,n,d,turn:Math.abs(wrap(root.heading-f.yaw))};})
       .sort((a,b)=>(b.d+(b.f.side===g.next?.035:0))-(a.d+(a.f.side===g.next?.035:0)));
-   const m=candidates[0],threshold=moving?C(.100+speed*.045,.10,.23):.125;
+   const m=candidates[0],threshold=moving?C((.100+speed*.045)*(1-agility)+(.072+speed*.026-.025)*agility,.06,.23):.125;
    if(m.d>threshold||m.turn>.62){
-    const f=m.f,lead=moving?C(speed*.172,.065,.49):0;
-    f.duration=moving?C(.30-speed*.043,.12,.27):.22;
+    const f=m.f,lead=moving?C(speed*(.172-agility*.06),.045,.49):0;
+    f.duration=moving?C((.30-speed*.043)*(1-agility)+(.20-speed*.029)*agility,.11,.27):C(.22-agility*.05,.15,.22);
     f.startX=f.x;f.startZ=f.z;f.startYaw=f.yaw;
     f.endX=m.n.x+g.dx*lead;f.endZ=m.n.z+g.dz*lead;f.endYaw=root.heading;
+    const support=feet.find(x=>x!==f);f.arcStart=Math.atan2(f.startZ-support.z,f.startX-support.x);f.arcEnd=f.arcStart;safeEndpoint(f,root,true);
     f.drive=g.dx*Math.sin(root.heading)+g.dz*Math.cos(root.heading);
     f.height=moving?C(.055+speed*.024,.065,.155):.065;
     f.swing=0;g.active=f;
@@ -86,7 +141,9 @@ export function buildFootIK(T,rig){
  return function solve(g,heading,crouch=0){
   if(!g.valid||!rootOfRig)return;
   // Measure reach using the real standing joint chain and lower the hip only when necessary.
-  rootOfRig.updateWorldMatrix(true,true);
+  // Three.js r180 getWorldPosition/worldToLocal update their own ancestor
+  // chains. Do not walk the entire roster hierarchy twice before IK.
+  rootOfRig.updateWorldMatrix(true,false);
   let safe=1.061;
   for(const leg of rig.legs){
    const f=g.feet.find(x=>x.side===leg.s);if(!f)continue;
@@ -97,7 +154,7 @@ export function buildFootIK(T,rig){
   }
   const height=C(safe-.024*g.move,.76,1.061);
   hipRig.position.y=C(height-C(crouch,0,.12),.76,1.061);
-  rootOfRig.updateWorldMatrix(true,true);
+  rootOfRig.updateWorldMatrix(true,false);
   for(const leg of rig.legs){
    const f=g.feet.find(x=>x.side===leg.s);if(!f)continue;
    const a=leg.knee.position.length(),b=leg.ankle.position.length();

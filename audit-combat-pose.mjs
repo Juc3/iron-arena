@@ -14,7 +14,7 @@ import {makeGait,buildFootIK} from './dist/foot-gait.js';
 import {viewFov} from './dist/view-mode.js';
 import {WEAPONS,createCombatant,startAttack,advanceCombat} from './dist/combat-core.js';
 
-const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
+const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);},process.env.IRON_ROSTER_DETAIL??false);
 const hero=makeFoundryHero(T,roster.praetor),scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1.4,.1,122);
 const observedDetail=[];
 const originalArmGeometry=hero.rig.legs.flatMap(a=>a.elbow.children.filter(n=>n.isMesh).map(n=>[n,n.geometry]));
@@ -300,12 +300,13 @@ for(const [id,moves] of Object.entries(FORGE_MOVES)){
     hero.pose({move:pace,phase:2.4,time:.61,strideBalance:false});
     sampleForgeStance(frame,stance);
     const stanceX=stance.x,stanceZ=stance.z;
-    hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;actionGait.data.move=pace;
+    hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;
+    const stanceTurn=(stance.turn??0)*(1-.5*pace);hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;actionGait.data.move=pace;
     const grounded=pace===0?footwork.sample(frame,actionGait.data,0):actionGait.data;
     const authored=hero.rig.hips.position.y,crouchApplied=actionFeet(fullGrounding?grounded:actionGait.data,0,stance.crouch)??0;
     const stanceY=crouchApplied+(fullGrounding?(hero.rig.hips.position.y-authored-crouchApplied)*groundBlend:0);
     hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
-    pose.draw({frame,move:pace,time:.61,weight,reaction,leanX,leanZ,stanceX,stanceY,stanceZ});
+    pose.draw({frame,move:pace,time:.61,weight,reaction,leanX,leanZ,stanceX,stanceY,stanceZ,stanceTurn});
     actionLinkages.update();
     checkSpatial(hero.group,false,id,{pace,step,variant:0,weight,reaction,action:move.action+(fullGrounding?' grounded':' crouch-only')});
     if(fullGrounding)actionGrounded++;else actionWorld++;

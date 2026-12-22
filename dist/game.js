@@ -1,5 +1,7 @@
+import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {SPELLS,spellId,makeSpellState,spellMode,requestSpell,stepSpell,redeemFlux,guardedHit} from './combat-spells.js';
+import {makeForgeCastArt} from './forge-cast-art.js';
 import {spellVisuals} from './spell-fx.js';
 import {forgeLink,forgeLinkWait,forgeFollowupFor} from './forge-combos.js';
 import * as T from './vendor/three.module.min.js';
@@ -314,6 +316,7 @@ function presentComparisonCandidate(){
 const annex=createAnnexCast(),annexMarker=makeAnnexMarker(T,world),castButton=by('cast'),castNote=by('castNote'),castCount=by('castCount');
 const combatInput=makeInputBuffer();
 let railPriorWeapon=null;
+const performanceSelector=makePerformanceSelector();
 const lab={drill:null,weapon:'rivet',mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0,variant:0};
 const chargeControl=by('forgeCharge'),forgeCharge=makeForgeCharge();
 chargeControl.checked=preferences.forgeCharge===true;
@@ -400,7 +403,7 @@ meshSelect.addEventListener('change',async()=>{
  }
 });
 const gait=makeGait(),armoryGait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
-const stance={x:0,z:0,crouch:0},fieldFootwork=makeForgeFootwork(),armoryFootwork=makeForgeFootwork();
+const stance={x:0,z:0,crouch:0,turn:0},fieldFootwork=makeForgeFootwork(),armoryFootwork=makeForgeFootwork();
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false};
@@ -666,6 +669,7 @@ document.addEventListener('visibilitychange',()=>{clearInput();prev=performance.
 const key=(a,b)=>keys.has(a)||keys.has(b);
 const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote');
 let protocolId=spellId(preferences.protocolId),protocol=makeSpellState();
+const castPerformance=makeForgeCastArt();
 const drawProtocol=spellVisuals(T,world);
 function updateProtocolChoice(){
  protocolSelect.value=protocolId;const spec=SPELLS[protocolId];
@@ -683,11 +687,11 @@ function castAction(){
  if(practice.mode==='annex'&&!isPaused()&&state.rollTime===null)requestAnnexCast(annex);}
 castButton.addEventListener('click',castAction);
 function clearCombat(){
- protocol=makeSpellState();
+ protocol=makeSpellState();castPerformance.reset();
  contactFX.clear();mobPose.setTarget(null);opponents.presentCombat(null,0,0,0,0,null,0,0);
  lab.drill=null;lab.mob=null;lab.heroFrame=null;lab.mobFrame=null;lab.event='';lab.notice=0;lab.mark='';lab.checks=lab.deferrals=lab.hits=lab.dodges=0;
  fieldFootwork.reset();resetCombatant(combatant);resetForgeBody(heroDrive);resetChassisWeight(heroWeight);gripWeight.value=gripWeight.velocity=0;
- lab.variant=0;
+ lab.variant=0;performanceSelector.reset();
 }
 function announceCombat(text){
  lab.event=text;lab.notice=1.25;
@@ -799,7 +803,7 @@ function beginPlayerAttack(heading){
  if(state.stamina<spec.cost){announceCombat('Low reserve · Step back and recover');return;}
  if(startAttack(combatant,spec,heading,{replace:link?combatant.attack:null})){
   state.heading=heading;state.stamina-=spec.cost;if(link||charged)announceCombat(spec.name);
-  lab.variant=0;
+  lab.variant=performanceSelector.take(spec.action);
  }
 }
 function finishMachine(m){
@@ -813,6 +817,7 @@ function stepDuel(oldX,oldZ,wasRolling){
  lab.notice=Math.max(0,lab.notice-dtFixed);
  const m=lab.mob,drill=lab.drill;
  lab.heroFrame=advanceCombat(combatant,dtFixed);
+ if(lab.heroFrame?.move?.action)lab.heroFrame.presentationVariant=lab.variant;
  if(spellMode(practice.mode)){
   const effect=stepSpell(protocol,state,m,dtFixed,locked);
   if(effect?.kind==='lost')announceCombat('Channel interrupted · No reserve spent');
@@ -1148,9 +1153,10 @@ function render(now){
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
- const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&gait.data.move<.045&&!gait.data.active});
  const inArmory=armoryIndex>=0,motionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
- let leanX=0,leanZ=0,stanceY=0;stance.x=stance.z=stance.crouch=0;
+ const castArt=castPerformance.sample(protocol.pending,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
+ const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&gait.data.move<.045&&!gait.data.active});
+ let leanX=0,leanZ=0,stanceY=0,stanceTurn=0;stance.x=stance.z=stance.crouch=stance.turn=0;
  if(actor.visible){
   const staged=modelIndex>=0,move=staged||r?0:(solveFeet?gait.data.move:state.move);
   hero.rig.hips.position.x=hero.rig.hips.position.z=0;
@@ -1163,10 +1169,13 @@ function render(now){
    const brace=solveFeet&&sampleForgeStance(motionFrame,stance,!comparing&&!reduce.matches);
    if(brace){
     hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
+    stanceTurn=stance.turn*(1-.5*move);
+    hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;
    }
    const grounded=staged?armoryGait.data:gait.data;
    const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
-   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch)??0;
+   const castCrouch=castArt.active?castArt.channels[6]:0;
+   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch)??0;
    if(brace){
     const p=motionFrame.phaseProgress,u=p*p*(3-2*p);
     const envelope=motionFrame.phase==='windup'?u:motionFrame.phase==='active'?1:1-u;
@@ -1178,9 +1187,10 @@ function render(now){
     const attackLoad=torqueForSwing(lab.heroFrame);
     leanX=Math.max(-.052,Math.min(.052,heroWeight.forward.value*.54-heroWeight.impact.value*.65+attackLoad*.54));
     leanZ=Math.max(-.055,Math.min(.055,heroWeight.side.value*.57+attackLoad*(lab.weapon==='aegis'?-.36:.22)));
-    if(protocol.pending){
-     const load=SPELLS[protocol.pending.id],u=1-protocol.pending.left/load.windup;
-     leanX+=Math.sin(Math.PI*u)*(protocol.pending.id==='shell'?-.13:.10);
+    if(castArt.active){
+     const c=castArt.channels;
+     leanX+=c[0];leanZ+=c[2];hero.rig.torso.rotation.y+=c[1];
+     hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];
     }
     hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
    }
@@ -1188,7 +1198,7 @@ function render(now){
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
   rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing?0:gait.data.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,authoredMotion:!comparing,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,carryPhase:gait.data.stride,carrySupport:gait.data.support,carryLoad:gait.data.load,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
  contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;

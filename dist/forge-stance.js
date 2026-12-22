@@ -22,9 +22,21 @@ const zero=pose(), profiles=Object.freeze({
  'aegis-swipe':map(pose(-.046,.033,-.009),pose(.043,.057,.031),pose(.039,.046,.020)),
  'aegis-drop':map(pose(-.014,.012,-.014),pose(-.021,.105,.043),pose(-.018,.092,.030)),
 });
+// Articulated pelvis yaw accent in preparation and recovery. Degrees are
+// intentionally modest: the shoulders still carry the larger authored twist.
+// The actual fighter heading, target bearing, foot anchors and hit footprint
+// remain authoritative. The same visual delta must reach the held prop.
+const bodyTurn=Object.freeze({
+ 'rivet-sweep':[-.20,.14], 'rivet-cleave':[-.11,.08], 'rivet-return':[.17,-.13],
+ 'anvil-drop':[-.06,.08], 'anvil-ram':[.12,.10], 'anvil-upper':[.15,-.07],
+ 'survey-thrust':[.18,.10], 'survey-rake':[-.18,.13], 'survey-jab':[.08,-.06],
+ 'weavers-cross':[-.16,.11], 'weavers-shear':[-.13,.15], 'weavers-double':[-.16,.10],
+ 'aegis-shove':[.12,-.08], 'aegis-swipe':[.19,-.15], 'aegis-drop':[.08,-.07]
+});
 const clip=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 export function sampleForgeStance(frame,out,authoredMotion=true){
  const id=frame?.move?.action,spec=Object.hasOwn(profiles,id)?profiles[id]:null;
+ out.turn=0;
  if(!spec){out.x=out.crouch=out.z=0;return false;}
  const raw=clip(frame.phaseProgress),p=frame.phase==='recovery'?visualRecoveryProgress(frame,raw):raw;
  let a=zero,b=zero,n=0;
@@ -49,7 +61,9 @@ export function sampleForgeStance(frame,out,authoredMotion=true){
   // active contact. Compression develops in preparation and settling,
   // where the planted rig has room to articulate.
   const compressionEnvelope=frame.phase==='active'?0:16*p*p*(1-p)*(1-p);
-  out.crouch=Math.max(0,Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078+authoredCenter[2]*.28*compressionEnvelope));
+  out.x+=authoredCenter[5]*.45*compressionEnvelope;out.z+=authoredCenter[6]*.45*compressionEnvelope;
+  const turn=bodyTurn[id];if(turn)out.turn=turn[frame.phase==='windup'?0:1]*compressionEnvelope;
+  out.crouch=Math.max(0,Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078+authoredCenter[2]*.50*compressionEnvelope));
  }
  return true;
 }

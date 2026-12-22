@@ -13,11 +13,11 @@ const {FORGE_MOVES}=await mod('forge-moves.js');
 const {sampleForgeStance}=await mod('forge-stance.js');
 const {makeForgeFootwork}=await mod('forge-footwork.js');
 const {makeGait,buildFootIK}=await mod('foot-gait.js');
-const roster=await loadRoster(()=>{},async url=>{const b=await readFile(url);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
+const roster=await loadRoster(()=>{},async url=>{const b=await readFile(url);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);},process.env.IRON_GEOMETRY||'standard');
 const hero=makeFoundryHero(T,roster.praetor),world=new T.Group(),actor=new T.Group();
 world.add(actor);actor.add(hero.group);
 const pose=makeCombatPose(T,hero.rig,createArmament,poseArmamentDetail),solve=buildFootIK(T,hero.rig);
-const dt=1/60,point=()=>new T.Vector3(),q=()=>new T.Quaternion(),root={x:0,z:0,heading:0};
+const hz=Number(process.env.IRON_POSE_HZ)||60,dt=1/hz,point=()=>new T.Vector3(),q=()=>new T.Quaternion(),root={x:0,z:0,heading:0};
 const nodes=[hero.rig.hips,hero.rig.torso,hero.rig.head,...hero.rig.legs.flatMap(a=>[a.shoulder,a.elbow,a.thigh,a.knee,a.ankle])];
 const snap=id=>{
  world.updateMatrixWorld(true);
@@ -38,11 +38,12 @@ for(const [id,moves] of Object.entries(FORGE_MOVES)){
     hero.pose({grounded:true,time:.4+t,move:0,strideBalance:!frame});
     const authored=hero.rig.hips.position.y;
     const brace=sampleForgeStance(frame,st,true);
-    if(brace){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;}
+    const stanceTurn=brace?(st.turn??0):0;
+    if(brace){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;}
     const g=footwork.sample(brace?frame:null,gait.data,0,dt);
     let y=solve(g,0,st.crouch)??0;
     if(brace){const p=frame.phaseProgress,u=p*p*(3-2*p);const envelope=frame.phase==='windup'?u:frame.phase==='active'?1:1-u;y+=(hero.rig.hips.position.y-authored-y)*envelope;}
-    pose.draw({frame,time:.4+t,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
+    pose.draw({frame,time:.4+t,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,stanceTurn,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
     world.updateMatrixWorld(true);
     for(const leg of hero.rig.legs){const f=g.feet.find(a=>a.side===leg.s);if(f.y<.001){const p=leg.ankle.getWorldPosition(point());let e=p.distanceTo(point().set(f.x,.163,f.z));minAnchor=Math.min(minAnchor,e);maxAnchor=Math.max(maxAnchor,e);}}
     return snap(id);

@@ -41,17 +41,39 @@ export const PRAETOR_TIMING=Object.freeze({
  'rivet-cleave':timing([.11,.36,-.16,.20],[-.25,-.20,.42,-.08],.18),
  'rivet-return':timing([-.12,.48,.12,.26],[.14,-.23,.26,.07],-.22),
  'anvil-drop':timing([-.10,.54,-.25,-.06],[-.36,-.40,.44,-.32],.26),
- 'anvil-ram':timing([.17,.46,-.30,.34],[-.23,-.26,.35,-.18],.16),
- 'anvil-upper':timing([-.16,.44,.22,.17],[-.32,.22,.36,-.28],-.20),
- 'survey-thrust':timing([.15,.28,-.35,.37],[.19,.14,.40,-.03],.18),
+ 'anvil-ram':timing([-.12,.72,-.30,.34],[-.23,-.26,.35,-.18],.16),
+ 'anvil-upper':timing([-.16,.62,.22,.17],[-.32,.22,.36,-.28],-.20),
+ 'survey-thrust':timing([.15,.48,-.35,.37],[.19,.14,.40,-.03],.18),
  'survey-rake':timing([-.08,.31,-.29,.23],[-.20,.10,.45,-.16],.20),
- 'survey-jab':timing([.29,.22,-.12,.04],[.32,.17,.42,.20],-.18),
- 'weavers-cross':timing([.15,.30,-.24,.09],[.10,.12,.36,-.04],.26),
+ 'survey-jab':timing([.29,.58,-.48,.04],[.32,.17,.42,.20],-.18),
+ 'weavers-cross':timing([.15,.49,-.24,.09],[.10,.12,.36,-.04],.26),
  'weavers-shear':timing([-.05,.33,-.38,.24],[-.09,.14,.41,-.09],-.22),
  'weavers-double':timing([.19,.32,-.19,.15],[-.12,-.12,.47,-.06],.28),
- 'aegis-shove':timing([.04,.52,-.29,.27],[-.22,-.28,.39,-.22],.22),
+ 'aegis-shove':timing([.04,.69,-.29,.27],[-.22,-.28,.39,-.22],.22),
  'aegis-swipe':timing([-.14,.29,-.25,.28],[-.06,.18,.38,-.04],.20),
  'aegis-drop':timing([-.12,.45,-.38,.11],[-.34,-.37,.45,-.29],.24)
+});
+// Mid-phase acting accents deform the whole visual silhouette rather than
+// shifting the actual collision root. They have zero position and velocity
+// at the phase boundaries, so the audited contact/guard landmarks survive.
+// [windup accent, recovery accent]; same seven channels as the pose keys.
+const accent=(windup,recovery)=>Object.freeze([Object.freeze(windup),Object.freeze(recovery)]);
+export const PRAETOR_ACCENTS=Object.freeze({
+ 'rivet-sweep':accent([-0.04463,-0.03104,0.0291,0.0262,0.01844,0.00815,-0.0097],[0.02426,0.03202,0.00582,-0.01456,-0.02328,-0.0097,0.0068]),
+ 'rivet-cleave':accent([-0.04463,-0.01456,0.03396,0.01213,0.01456,0.00388,-0.0097],[0.0524,0.00776,0.02522,-0.0262,-0.0097,0.00582,0.0097]),
+ 'rivet-return':accent([0.04269,0.03104,0.0226,-0.02038,-0.02134,-0.0097,-0.0097],[-0.05046,-0.02426,-0.02038,0.02134,0.01746,0.0068,0.00388]),
+ 'anvil-drop':accent([-0.06112,-0.01456,0.0388,0.02232,0.01164,0.00292,-0.01164],[0.0524,0.01164,0.0291,-0.02522,-0.01456,0.00388,0.0097]),
+ 'anvil-ram':accent([-0.05046,-0.02232,0.02609,0.02426,0.01262,0.00388,-0.01746],[0.04754,0.01164,0.03104,-0.02328,-0.01262,0.00582,0.01068]),
+ 'anvil-upper':accent([0.04754,0.0291,0.0104,-0.01844,-0.01746,0.00582,-0.01262],[-0.04657,-0.01456,-0.02038,0.02522,0.01164,0.0068,0.00874]),
+ 'survey-thrust':accent([-0.04948,-0.01068,0.03008,0.02814,0.01164,0.00292,-0.0165],[0.03298,0.01456,0.00776,-0.01746,-0.01164,-0.00194,0.0097]),
+ 'survey-rake':accent([-0.03686,-0.03202,0.02522,0.01844,0.0194,0.00773,-0.00874],[0.02716,0.03396,0.02232,-0.0165,-0.02134,-0.0068,0.00582]),
+ 'survey-jab':accent([0.01844,0.01552,0.01746,-0.01164,-0.01456,0.00388,0.00486],[-0.02232,0.01746,0.01164,0.01844,-0.01068,-0.0097,-0.00486]),
+ 'weavers-cross':accent([-0.0359,-0.02328,0.0262,0.01456,0.01552,0.0068,-0.00874],[0.0262,0.02038,0.01262,-0.01552,-0.01552,-0.00388,0.00776]),
+ 'weavers-shear':accent([-0.03008,-0.03978,0.02814,0.02038,0.02426,0.0097,-0.0097],[0.03008,0.0291,0.0165,-0.01746,-0.02232,-0.0068,0.0068]),
+ 'weavers-double':accent([-0.03202,-0.03686,0.02426,0.0194,0.02038,0.00874,-0.00776],[0.0291,-0.03202,0.02232,-0.01844,0.02134,0.0097,0.00776]),
+ 'aegis-shove':accent([-0.04172,0.02426,0.02814,0.02038,-0.01552,-0.00874,-0.01164],[0.03202,-0.02328,0.02426,-0.02522,0.0194,-0.0068,0.0097]),
+ 'aegis-swipe':accent([-0.03686,0.03202,0.02134,0.01552,-0.0194,-0.00874,-0.00776],[0.02814,-0.03008,0.01552,-0.01456,0.02134,0.00874,0.00776]),
+ 'aegis-drop':accent([-0.04948,0.02038,0.03784,0.0262,-0.01358,-0.00388,-0.01164],[0.05142,-0.01746,0.03008,-0.02232,0.0165,-0.00776,0.0097])
 });
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const phaseU=frame=>clamp(Number.isFinite(frame.phaseProgress)?frame.phaseProgress:Number.isFinite(frame.u)?frame.u:0,0,1);
@@ -91,6 +113,17 @@ export function samplePraetorMotion(frame,out){
    else blend(out,clip.second,clip.follow,(p-c2)/(1-c2),timing.contact);
   }else if(p<=c1)blend(out,clip.load,clip.contact,p/c1,timing.contact);
   else blend(out,clip.contact,clip.follow,(p-c1)/(1-c1),timing.contact);
+ }
+ // A separate low-frequency acting beat, not an impact clock. At p=0
+ // and p=1 both offset and slope vanish, including early valid links.
+ if(frame.phase==='windup'||frame.phase==='recovery'){
+  const d=PRAETOR_ACCENTS[name][frame.phase==='windup'?0:1];
+  const lead=timing[frame.phase];
+  for(let i=0;i<7;i++){
+   const group=i<2?0:i===2?1:i<5?2:3;
+   const u=p+lead[group]*p*(1-p),w=16*u*u*(1-u)*(1-u);
+   out[i]+=d[i]*w;
+  }
  }
  return true;
 }

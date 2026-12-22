@@ -1,3 +1,6 @@
+import {usesForgePole,sampleForgePole,forgeGripStandoff} from './forge-pole-art.js';
+import {applyPerformanceGrip,applyPerformanceCounterarm,applyPerformanceHead} from './forge-performance-variants.js';
+import {applyForgeCastGrip,applyForgeCastFreeArm} from './forge-cast-art.js';
 import {sampleCounterarm} from './forge-counterarm.js';
 import {applyWeaponReady} from './weapon-ready.js';
 import {samplePraetorMotion} from './praetor-motion.js';
@@ -100,7 +103,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  const cache=new Map();
  const firstMatCache=new Map();
  let equipped='rivet',entry;
- const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3();
+ const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3(),poleBase=new T.Vector3(),poleSide=new T.Vector3();
  const gripLocal=new T.Vector3(...HERO_SOCKET),foreLength=gripLocal.length();
  const visualShell=makeGripShell(T),grips=new Map(),forearms=new Map(),trimmed=new WeakMap();
  // The source's resting fists are baked into the same indexed elbow meshes
@@ -230,23 +233,26 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  function socketOffset(out,a,holder,id){
   // The arm ends at the back of the palm, not inside the handle bore.
   // Work in the prop frame so each pose retains the same hand station.
-  return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114);
+  return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114+forgeGripStandoff(poleFrame));
  }
 
- const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),
+ const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),unturned=new T.Euler(),
   chassisPivot=new T.Vector3(),stance=new T.Vector3();
- let tiltGrip=false;
- function setChassisLean(leanX,leanZ){
+ let tiltGrip=false,poleFrame=null;
+ function setChassisLean(leanX,leanZ,hipYaw=0){
   // The supplied deltas are only those already applied to the current torso.
   // They do not replace the procedural twist or the GLB locomotion pose.
-  tiltGrip=Math.abs(leanX)+Math.abs(leanZ)>1e-7;
+  tiltGrip=Math.abs(leanX)+Math.abs(leanZ)+Math.abs(hipYaw)>1e-7;
   if(!tiltGrip)return;
   const torso=rig.torso,hips=rig.hips;
   unlean.set(torso.rotation.x-leanX,torso.rotation.y,torso.rotation.z-leanZ,torso.rotation.order);
   chassisLean.copy(torso.quaternion).multiply(leanInv.setFromEuler(unlean).invert());
   // The chassis tilt shifts the whole loaded assembly, preserving distance
   // to moving chest armor without sending either hand off its fixed sleeve.
-  chassisLean.premultiply(hips.quaternion).multiply(leanInv.copy(hips.quaternion).invert());
+  // The visible pelvis has already turned before planted-foot IK. Carry its
+  // delta exactly once into the rigid prop assembly and then solve both wrists.
+  unturned.set(hips.rotation.x,hips.rotation.y-hipYaw,hips.rotation.z,hips.rotation.order);
+  chassisLean.premultiply(hips.quaternion).multiply(leanInv.setFromEuler(unturned).invert());
   chassisPivot.copy(torso.position).applyQuaternion(hips.quaternion).add(hips.position).sub(stance);
  }
  function worldGrip(point){
@@ -343,9 +349,21 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   // Keep the forearm on the palm side of the sleeve. This shoulder-space
   // pole correction prevents the inner cuff from folding across the heel
   // when the strike sweeps or a support hand crosses the chassis center.
+  // A selected active move uses its authored projection basis. Keep the
+  // usual palm-side IK pole on all other grounded and legacy paths.
+  const guided=usesForgePole(poleFrame,s);
+  if(guided){poleBase.copy(bend).addScaledVector(axis,-bend.dot(axis));if(poleBase.lengthSq()>1e-7){poleBase.normalize();poleSide.crossVectors(axis,poleBase).normalize();}}
   if(palmBack)bend.addScaledVector(palmBack,equipped==='aegis'?8:12);
-  bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<.0001)bend.set(chassis[8],chassis[9],chassis[10]);
+  bend.addScaledVector(axis,-bend.dot(axis));
+  if(bend.lengthSq()<.0001){
+   bend.set(chassis[8],chassis[9],chassis[10]);bend.addScaledVector(axis,-bend.dot(axis));
+   if(bend.lengthSq()<1e-7){bend.set(chassis[0]*s,chassis[1]*s,chassis[2]*s);bend.addScaledVector(axis,-bend.dot(axis));}
+  }
   bend.normalize();
+  if(guided&&poleBase.lengthSq()>.9&&poleSide.lengthSq()>.9){
+   const raw=Math.atan2(bend.dot(poleSide),bend.dot(poleBase)),angle=sampleForgePole(poleFrame,s,raw);
+   bend.copy(poleBase).multiplyScalar(Math.cos(angle)).addScaledVector(poleSide,Math.sin(angle)).normalize();
+  }
   const proj=(upper*upper-foreLength*foreLength+d*d)/(2*d);
   elbow.copy(start).addScaledVector(axis,proj).addScaledVector(bend,Math.sqrt(Math.max(0,upper*upper-proj*proj)));
   target.copy(start).addScaledVector(axis,d);
@@ -383,19 +401,20 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const sleeve=id==='aegis'?.87:1;
   wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;armed(a);
  }
- function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false){
+ function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false,variationAllowed=true){
   // Genuine moves author the requested handle and body path. Legacy drills
   // still use the audited original path; both share the exact same grip solve.
-  if(sampleForgeAction(frame,buffer,first,other))return;
+  if(sampleForgeAction(frame,buffer,first,other)){if(variationAllowed)applyPerformanceGrip(buffer,frame,first,other);return;}
   const [i,j,u]=phase;for(let k=0;k<buffer.length;k++)buffer[k]=mix(data[i][k],data[j][k],u);
   applyForgeSwing(equipped,frame,buffer,variant,first,other);
  }
  // Rivet and Aegis do not use the second glove. Give that shoulder the
  // counterweight of the move while keeping its path on the outside of the
  // chassis. This modifies only the visible upper body, never attack movement.
- function freeArmCounter(frame,other,requested,base,authoredMotion){
+ function freeArmCounter(frame,other,requested,base,authoredMotion,variationAllowed){
   if(!frame?.move?.action)return;
   if(authoredMotion&&sampleCounterarm(frame,counterPose)){
+   if(variationAllowed)applyPerformanceCounterarm(counterPose,frame);
    // Drive the unattached arm from an authored, phase-locked counter pose.
    // The gripping arm is still solved from the prop; it never uses these offsets.
    const [pitch,outward,yaw,bend]=counterPose;
@@ -420,7 +439,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,authoredMotion=true,carryPhase=null,carrySupport=0,carryLoad=0}={}){
+ function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,carryPhase=null,carrySupport=0,carryLoad=0}={}){
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -429,7 +448,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    source.visible=true;cuff.visible=false;
   }
   if(!visible||rolling)return;
-  const poseFrame=staged&&!preview?null:frame;
+  const poseFrame=staged&&!preview?null:frame;poleFrame=authoredMotion?poseFrame:null;
   const phase=forgeSwingBlend(equipped,poseFrame,variant,false,leadPhase)??combatPosePhase(poseFrame);
   const settle=!reduced&&(!staged||preview)&&Number.isFinite(weight)?clamp(weight,-1,1):0;
   const impact=!reduced&&!staged&&Number.isFinite(reaction)?clamp(reaction,-1,1):0;
@@ -477,26 +496,37 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    }
    return;
   }
-  sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant);
+  const variationAllowed=authoredMotion&&!reduced&&!staged;
+  sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
   if(!staged&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad);
+  const animateCast=!poseFrame&&!staged&&authoredMotion&&!reduced&&castArt?.active;
+  if(animateCast)applyForgeCastGrip(v,equipped,castArt);
   const [x,y,z,rx,ry,rz,twist]=v;
-  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion);
+  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion,variationAllowed);
+  if(animateCast)applyForgeCastFreeArm(rig,equipped,castArt);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
   // Sample the body acting against the authoritative animation phase. Carry
   // the same chest correction into the prop and solve both wrists afterward.
   let correctionX=!staged&&!reduced&&Number.isFinite(leanX)?leanX:0;
   let correctionZ=!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0;
   if(authoredMotion&&!reduced&&(!staged||preview)&&samplePraetorMotion(poseFrame,performancePose)){
-   const pitch=clamp(performancePose[0]*.68,-.095,.095),bank=clamp(performancePose[1]*.72,-.06,.06);
+   // A bounded non-contact expression pulse adds anticipation/recovery
+   // silhouette without changing the active contact pose.
+   const p=clamp(Number.isFinite(poseFrame?.phaseProgress)?poseFrame.phaseProgress:0,0,1);
+   const expression=poseFrame?.phase==='active'?0:16*p*p*(1-p)*(1-p);
+   const pitchLimit=.095+.085*expression,bankLimit=.06+.07*expression;
+   const pitch=clamp(performancePose[0]*(.68+.66*expression),-pitchLimit,pitchLimit),
+    bank=clamp(performancePose[1]*(.72+.78*expression),-bankLimit,bankLimit);
    rig.torso.rotation.x+=pitch;rig.torso.rotation.z+=bank;
    rig.head.rotation.x+=performancePose[3]*.66;rig.head.rotation.z+=performancePose[4]*.66;
    correctionX+=pitch;correctionZ+=bank;
   }
+  if(authoredMotion&&!reduced&&(!staged||preview)&&poseFrame)applyPerformanceHead(rig.head,poseFrame);
   // Descendant world transforms are resolved on demand by the IK queries.
   // Do not traverse all visible prop/GLB surfaces again before the renderer.
   root.updateWorldMatrix(true,false);
   stance.set(Number.isFinite(stanceX)?stanceX:0,Number.isFinite(stanceY)?stanceY:0,Number.isFinite(stanceZ)?stanceZ:0);
-  setChassisLean(correctionX,correctionZ);
+  setChassisLean(correctionX,correctionZ,stanceTurn);
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
@@ -525,8 +555,9 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(twoHands)braceGrip(other,mounts[0],equipped,GRIP_OFFSETS[equipped]);
   if(!twoHands&&equipped==='weavers'){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
-   sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true);
+   sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true,variationAllowed);
    if(!staged&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad);
+   if(animateCast)applyForgeCastGrip(vo,equipped,castArt,true);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
    indexContact(mounts[1],poseFrame,true);
    if(tiltGrip)mounts[1].quaternion.premultiply(chassisLean);
