@@ -1243,7 +1243,7 @@ function render(now){
   }
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
-  rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
+  rolling:!!r,rollArt:r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
   leanX:leanX+armedIdle.leanX,leanZ:leanZ+armedIdle.leanZ,idleLeanY:armedIdle.leanY+(chargeArt.active?chargeArt.channels[1]:0),armedIdle,chargeArt,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.contactPhase,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  // Use rendered mount transforms, never abstract reach or target positions.
  motionTrace.update(lab.heroFrame,{weapon:lab.weapon,propAt:weaponPose.traceProp,reduced:reduce.matches,

@@ -1,0 +1,186 @@
+{
+  "id": "anvil",
+  "tier": "standard",
+  "n": 1050,
+  "oldProp": 0,
+  "newProp": 0,
+  "addedProp": 0,
+  "oldArm": 1050,
+  "newArm": 694,
+  "addedArm": 0,
+  "maxGrip": 7.529898907871222e-16,
+  "maxActive": 5.960464477539063e-8,
+  "maxStepOld": 0.14665468431629883,
+  "maxStepNew": 0.16306506683654898,
+  "oldPairs": 12408,
+  "newPairs": 7953,
+  "addedPairs": 197,
+  "addedPairsFrames": 156,
+  "pairExamples": [
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.55,
+      "pace": 0,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.68,
+      "pace": 0,
+      "variant": 2,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜bronze_terminals"
+        },
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.43,
+      "pace": 0.8,
+      "variant": 0,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.43,
+      "pace": 0.8,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜aged_ivory_witness_mark"
+        },
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.55,
+      "pace": 0.8,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.68,
+      "pace": 0.8,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "windup",
+      "p": 0.68,
+      "pace": 0.8,
+      "variant": 2,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜oxblood_vitreous_enamel"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "recovery",
+      "p": 0.24,
+      "pace": 0,
+      "variant": 0,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜aged_ivory_witness_mark / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "recovery",
+      "p": 0.34,
+      "pace": 0,
+      "variant": 0,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "recovery",
+      "p": 0.24,
+      "pace": 0,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜aged_ivory_witness_mark / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "recovery",
+      "p": 0.34,
+      "pace": 0,
+      "variant": 1,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    },
+    {
+      "move": "Die Drop",
+      "phase": "recovery",
+      "p": 0.34,
+      "pace": 0,
+      "variant": 2,
+      "pairs": [
+        {
+          "side": -1,
+          "pair": "elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜bronze_terminals"
+        }
+      ]
+    }
+  ],
+  "added": []
+}

@@ -36,7 +36,7 @@ window.qaStatus=()=>{
    steerTo={x:(dx*a.x+dz*a.z)/len,y:-(dx*b.x+dz*b.z)/len,distance:len};
   }
  }
- return {x:state.x,z:state.z,rollTime:state.rollTime,rolls:state.rolls,heading:state.heading,hp:combatant.hp,stamina:state.stamina,phase:lab.heroFrame?.phase??'idle',action:lab.heroFrame?.move?.action??null,confirmedHit:combatant.attack?.confirmedHit??false,enemy:lab.mob?.id??null,enemyHP:lab.mob?.actor?.hp??null,enemyScreen,steerTo,locked:locked?.id??null,cameraYaw,cameraZoom,cameraElevation,stickX,stickZ,stickHeld:stick.classList.contains('held'),castPending:!!protocol.pending,castEffect:protocol.mark?.target?.id??null,hitCount:lab.hits};
+ return {weapon:lab.weapon,x:state.x,z:state.z,rollTime:state.rollTime,rolls:state.rolls,heading:state.heading,hp:combatant.hp,stamina:state.stamina,phase:lab.heroFrame?.phase??'idle',action:lab.heroFrame?.move?.action??null,confirmedHit:combatant.attack?.confirmedHit??false,enemy:lab.mob?.id??null,enemyHP:lab.mob?.actor?.hp??null,enemyScreen,steerTo,locked:locked?.id??null,cameraYaw,cameraZoom,cameraElevation,stickX,stickZ,stickHeld:stick.classList.contains('held'),castPending:!!protocol.pending,castEffect:protocol.mark?.target?.id??null,hitCount:lab.hits,renderer:{programs:renderer.info.programs?.length??null,geometries:renderer.info.memory?.geometries??null,textures:renderer.info.memory?.textures??null,calls:renderer.info.render?.calls??null}};
 };
 window.qaTick=({n,composite=false})=>{
  if(!window.qaManual||!gameplayReady)throw Error('game not ready');
@@ -77,8 +77,10 @@ try{
  outcome.checks.joystick={pointer:'mouse drag through actual PointerEvent/capture handlers',held:moved.stickHeld,distance:Math.hypot(moved.x-before.x,moved.z-before.z),analog:[moved.stickX,moved.stickZ],released:!(await status()).stickHeld};
  assert(outcome.checks.joystick.held&&outcome.checks.joystick.distance>.05&&outcome.checks.joystick.released,'joystick did not move/release');
  await tick(20);
- const preRoll=await status();await tap('roll');const rolling=await tick(2),afterRoll=await tick(70);
- outcome.checks.roll={touch:true,started:rolling.rolls===preRoll.rolls+1&&rolling.rollTime!==null,ended:afterRoll.rollTime===null,distance:Math.hypot(afterRoll.x-preRoll.x,afterRoll.z-preRoll.z)};
+ const preRoll=await tick(1,true);await tap('roll');const rolling=await tick(2,true),releasedRoll=await tick(3,true),midRoll=await tick(11,true);
+ if(process.env.IRON_WEBKIT_ROLL_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_ROLL_SCREENSHOT,timeout:120000});
+ const afterRoll=await tick(56,true);
+ outcome.checks.roll={touch:true,started:rolling.rolls===preRoll.rolls+1&&rolling.rollTime!==null,ended:afterRoll.rollTime===null,distance:Math.hypot(afterRoll.x-preRoll.x,afterRoll.z-preRoll.z),realComposites:['before','first','release','mid','after'],rendererResources:{before:preRoll.renderer,first:rolling.renderer,release:releasedRoll.renderer,mid:midRoll.renderer,after:afterRoll.renderer}};
  assert(outcome.checks.roll.started&&outcome.checks.roll.ended,'roll failed');
  const preZoom=await status(),zoom=await drag('orbit',0,-66,2);
  outcome.checks.camera={pointer:'mouse drag through actual PointerEvent handler',before:preZoom.cameraZoom,after:zoom.cameraZoom,yawUnchanged:Math.abs(zoom.cameraYaw-preZoom.cameraYaw)<1e-9,elevationUnchanged:zoom.cameraElevation===preZoom.cameraElevation};
@@ -98,8 +100,21 @@ try{
   const v=x.steerTo;x=await drag('stick',v.x*40,v.y*40,10);x=await tick(1);
  }
  outcome.checks.approach={distanceToEnemy:x.steerTo?.distance};
- await tap('attack');const phases=new Set();for(let i=0;i<14;i++){x=await tick(4);phases.add(x.phase);}
- outcome.checks.attack={touch:true,phases:[...phases],last:x.action,confirmedHit:x.confirmedHit,hitCount:x.hitCount};
+ const beforeAttack=x;await tap('attack');const phases=new Set();let confirmed=false,linkAttempted=false,linkObserved=false,linkMoves=[];
+ for(let i=0;i<130;i++){
+  x=await tick(1,i%16===0);phases.add(x.phase);confirmed ||= x.confirmedHit;
+  if(x.action&&!linkMoves.includes(x.action))linkMoves.push(x.action);
+  if(!linkAttempted&&confirmed&&x.phase==='recovery'){
+   for(const id of ['attackAlt1','attackAlt2','attack']){
+    if(await page.locator('#'+id).isVisible()&&await page.locator('#'+id).getAttribute('data-link')==='true'){
+     await tap(id);linkAttempted=true;break;
+    }
+   }
+  }
+  linkObserved ||= linkMoves.length>1;
+  if(x.phase==='idle'&&i>15&&(linkAttempted||confirmed))break;
+ }
+ outcome.checks.attack={touch:true,phases:[...phases],last:x.action,confirmedDuringAction:confirmed,hitDelta:x.hitCount-beforeAttack.hitCount,enemyHPBefore:beforeAttack.enemyHP,enemyHPAfter:x.enemyHP,linkAttempted,linkObserved,linkMoves};
  assert(phases.has('windup')&&phases.has('active'),'attack phase failed');
  // Optional cast: user-visible button, no artificial reserve/state edits.
  if(await page.locator('#protocolCast').isVisible()&&x.locked){
@@ -108,6 +123,20 @@ try{
  }
  await tick(1,true);
  outcome.checks.final=await status();
+ // Representative heavy compact-only stow path, actual Debug equip/clear.
+ if(process.env.IRON_WEBKIT_HEAVY==='1'){
+  await tap('audit');await tap('debugCombat');await page.locator('#equipWeapon').selectOption('anvil');
+  if(await page.locator('#clearEnemy').isEnabled())await tap('clearEnemy');
+  if(await page.locator('#report').isVisible())await tap('close');
+  let heavyReady=await tick(8);for(let i=0;i<10&&heavyReady.stamina<80;i++)heavyReady=await tick(18);
+  const pre=await tick(1,true);assert(pre.weapon==='anvil','Debug heavy equip failed');
+  await tap('roll');const early=await tick(2,true),release=await tick(3,true),mid=await tick(11,true);
+  if(process.env.IRON_WEBKIT_HEAVY_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_HEAVY_SCREENSHOT,timeout:120000});
+  const post=await tick(56,true);
+  outcome.checks.heavyRoll={equipped:'anvil',touch:true,started:early.rolls===pre.rolls+1&&early.rollTime!==null,ended:post.rollTime===null,distance:Math.hypot(post.x-pre.x,post.z-pre.z),rendererResources:{before:pre.renderer,first:early.renderer,release:release.renderer,mid:mid.renderer,after:post.renderer}};
+  assert(outcome.checks.heavyRoll.started&&outcome.checks.heavyRoll.ended,'heavy roll failed');
+ }
+
  // Optional inspection screenshot path; no need to produce one in default smoke.
  if(process.env.IRON_WEBKIT_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_SCREENSHOT,timeout:120000});
  assert(outcome.errors.length===0,outcome.errors.join('\n'));

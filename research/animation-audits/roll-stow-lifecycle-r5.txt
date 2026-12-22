@@ -1,0 +1,2 @@
+standard 50 cold/midroll equip/reset/archive/hidden/determinism checks
+ultra 50 cold/midroll equip/reset/archive/hidden/determinism checks

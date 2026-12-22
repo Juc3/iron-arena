@@ -1,0 +1,81 @@
+{
+  "controlledVisualPhase": true,
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "zoom": 145
+  },
+  "softwareRenderer": true,
+  "records": [
+    {
+      "weapon": "anvil",
+      "phase": null,
+      "direction": null,
+      "programs": 26,
+      "calls": 163,
+      "triangles": 329062,
+      "label": "ready",
+      "yaw": 0.785
+    },
+    {
+      "weapon": "anvil",
+      "phase": 0.35,
+      "direction": "forward",
+      "programs": 26,
+      "calls": 159,
+      "triangles": 332376,
+      "label": "docked",
+      "yaw": 0.785
+    },
+    {
+      "weapon": "survey",
+      "phase": null,
+      "direction": null,
+      "programs": 26,
+      "calls": 161,
+      "triangles": 328014,
+      "label": "ready",
+      "yaw": 0.785
+    },
+    {
+      "weapon": "survey",
+      "phase": 0.35,
+      "direction": "forward",
+      "programs": 26,
+      "calls": 157,
+      "triangles": 331328,
+      "label": "docked",
+      "yaw": 0.785
+    },
+    {
+      "weapon": "aegis",
+      "phase": null,
+      "direction": null,
+      "programs": 26,
+      "calls": 160,
+      "triangles": 330140,
+      "label": "ready",
+      "yaw": -2.356
+    },
+    {
+      "weapon": "aegis",
+      "phase": 0.045,
+      "direction": "forward",
+      "programs": 26,
+      "calls": 159,
+      "triangles": 330138,
+      "label": "release",
+      "yaw": -2.356
+    },
+    {
+      "weapon": "aegis",
+      "phase": 0.16,
+      "direction": "forward",
+      "programs": 26,
+      "calls": 158,
+      "triangles": 331812,
+      "label": "docked",
+      "yaw": 0.785
+    }
+  ]
+}

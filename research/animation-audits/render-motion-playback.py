@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Native-duration matched, actual-mesh, project-camera playback fixture.
-Produces lossless PNG frames and MP4 review clips at selected tempo. 
+Produces lossless PNG frames and MP4 review clips at selected tempo.
 This is isolated visual QA; it does not use the complete playable scene.
 """
 from pathlib import Path

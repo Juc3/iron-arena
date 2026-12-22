@@ -1,0 +1,8 @@
+{
+  "files": {
+    "final-webkit-anvil-roll.png": "e996b5f70d08448a889e633f26a5a226d771c28a685e6aa8647eed307a250016",
+    "final-webkit-combat.png": "cec8cc6c02a7a7d3b0a3fb38aa5b20cf0a4730d374706871a1c511126d9c010a",
+    "final-webkit-rivet-roll.png": "1f53d3a379a7339f119401c3b09f8d1637e8031a4ed7787260671022c493b8a2"
+  },
+  "note": "Actual browser composites retained in review environment; not runtime asset downloads. Reproduce using audit-webkit-game-smoke.mjs."
+}

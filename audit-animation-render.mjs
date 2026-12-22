@@ -152,8 +152,10 @@ let browser;try{
     await writeFile(resolve(out,String(frame++).padStart(5,'0')+'.png'),Buffer.from(data,'base64'));
    }
    const row={action,duration:spec.duration,wallDuration:spec.duration/tempo,tempo,fps,start,count:frame-start};manifest.push(row);console.log(JSON.stringify(row));
+   // Save complete action checkpoints so long software-rendered reviews can
+   // be split across runs without losing the actual timing evidence.
+   await writeFile(resolve(out,'playback-manifest.json'),JSON.stringify({reference:process.env.IRON_REFERENCE_REVISION??'unspecified reference',candidate:process.env.IRON_SOURCE_REVISION??'working candidate',fps,tempo,oneAngle:process.env.IRON_PLAYBACK_ONE_ANGLE==='1',frames:frame,actions:manifest},null,2));
   }
-  await writeFile(resolve(out,'playback-manifest.json'),JSON.stringify({reference:process.env.IRON_REFERENCE_REVISION??'unspecified reference',candidate:process.env.IRON_SOURCE_REVISION??'working candidate',fps,tempo,oneAngle:process.env.IRON_PLAYBACK_ONE_ANGLE==='1',frames:frame,actions:manifest},null,2));
  }else for(const action of actions){
   const result=await page.evaluate(a=>window.makeSheet(a),action);
   await page.locator('#sheet').screenshot({path:resolve(out,action+'.png'),timeout:60000});

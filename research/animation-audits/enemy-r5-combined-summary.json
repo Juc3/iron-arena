@@ -1,0 +1,99 @@
+{
+  "standard": {
+    "allCases": 120,
+    "frames": 13152,
+    "actualVertices": 272550312,
+    "maxRootDelta": 0,
+    "maxNonSignatureSupportDelta": 0,
+    "machines": {
+      "bellrook": {
+        "frames": 2400,
+        "actualVertices": 71925600,
+        "minFloor": 0.014499977231025668,
+        "maxMovablePartStep": 0.2733880166458838,
+        "maxMovablePartAngular": 0.8610791432005124
+      },
+      "kilnback": {
+        "frames": 2988,
+        "actualVertices": 30160872,
+        "minFloor": -1.0943482706174064e-16,
+        "maxMovablePartStep": 0.39014381366148726,
+        "maxMovablePartAngular": 0.5691918024132866
+      },
+      "lanternray": {
+        "frames": 2640,
+        "actualVertices": 80530560,
+        "minFloor": 0.11999999999999988,
+        "maxMovablePartStep": 0.4558717903150776,
+        "maxMovablePartAngular": 0.9393120832967476
+      },
+      "loomstalker": {
+        "frames": 2340,
+        "actualVertices": 22894560,
+        "minFloor": -2.4306310795286797e-16,
+        "maxMovablePartStep": 0.3554973104015641,
+        "maxMovablePartAngular": 0.8038384213487896
+      },
+      "trunnion": {
+        "frames": 2784,
+        "actualVertices": 67038720,
+        "minFloor": 0.017500001937150955,
+        "maxMovablePartStep": 0.247188446155478,
+        "maxMovablePartAngular": 0.2268610590329918
+      }
+    },
+    "rookNod": {
+      "maxStep": 0.2733880166458838,
+      "maxAngular": 0.8610791432005124
+    }
+  },
+  "ultra": {
+    "allCases": 120,
+    "frames": 13152,
+    "actualVertices": 435935100,
+    "maxRootDelta": 0,
+    "maxNonSignatureSupportDelta": 0,
+    "machines": {
+      "bellrook": {
+        "frames": 2400,
+        "actualVertices": 114012000,
+        "minFloor": 0.014499977231025668,
+        "maxMovablePartStep": 0.2733880166458838,
+        "maxMovablePartAngular": 0.8610791432005124
+      },
+      "kilnback": {
+        "frames": 2988,
+        "actualVertices": 48656592,
+        "minFloor": -1.0943482706174064e-16,
+        "maxMovablePartStep": 0.39014381366148726,
+        "maxMovablePartAngular": 0.5691918024132866
+      },
+      "lanternray": {
+        "frames": 2640,
+        "actualVertices": 128098080,
+        "minFloor": 0.11999999999999988,
+        "maxMovablePartStep": 0.4558717903150776,
+        "maxMovablePartAngular": 0.9393120832967476
+      },
+      "loomstalker": {
+        "frames": 2340,
+        "actualVertices": 37241100,
+        "minFloor": -2.4306310795286797e-16,
+        "maxMovablePartStep": 0.3554973104015641,
+        "maxMovablePartAngular": 0.8038384213487896
+      },
+      "trunnion": {
+        "frames": 2784,
+        "actualVertices": 107927328,
+        "minFloor": 0.017500001937150955,
+        "maxMovablePartStep": 0.247188446155478,
+        "maxMovablePartAngular": 0.2268610590329918
+      }
+    },
+    "rookNod": {
+      "maxStep": 0.2733880166458838,
+      "maxAngular": 0.8610791432005124
+    }
+  },
+  "limitations": "Exact R4B-final source plus Rook surgical patch, actual combined enemy rig vertices under 2 headings, full/reduced, 3 perturb states (+/- chassis lean/impact/neutral); no GPU frame claim. Floor margin applies to visible Lantern Ray; gameplay roots and non-signature planted supports must remain exact."
+}

@@ -72,6 +72,7 @@ function weights(phase,u,snap){
  }
  return [0,0,0];
 }
+const ROOK_PRE_RELEASE=Object.freeze(P['rook-nod'].primary[0].map((x,i)=>x+(P['rook-nod'].primary[1][i]-x)*.55));
 export const SIGNATURE_MOVES=Object.freeze(Object.keys(P));
 export function sampleSignature(frame,joint,out,reduced=false){
  const p=P[frame?.move?.id],phase=frame?.phase;
@@ -82,6 +83,17 @@ export function sampleSignature(frame,joint,out,reduced=false){
  const delayed=secondary?p.delay??0:leaf>=0&&frame.move.id==='ray-sweep'?leaf*.036:0;
  const snap=Math.min(.86,p.snap+delayed);
  const [a,b,g]=weights(phase,u,snap),strength=reduced?.74:1;
+ // The heavy original clapper gathers during the warning, then begins
+ // a controlled preparation release. Its actual active peak remains exact.
+ if(frame.move.id==='rook-nod'&&joint==='actuator'){
+  const load=p.primary[0],contact=p.primary[1];
+  if(phase==='windup'){
+   if(u<=.72)return blend(out,ZERO,load,ease(clamp((u-.085)/(.72-.085))),strength);
+   if(u<=.78)return blend(out,load,load,0,strength);
+   return blend(out,load,ROOK_PRE_RELEASE,ease(clamp((u-.78)/.22)),strength);
+  }
+  if(phase==='active'&&u<snap)return blend(out,ROOK_PRE_RELEASE,contact,ease(clamp(u/snap)),strength);
+ }
  if(leaf>=0){
   const curve=p.iris;if(!curve)return blend(out,ZERO,ZERO,0,1);
   const k=(a?curve[a-1]:0)*(1-g)+(b?curve[b-1]:0)*g;

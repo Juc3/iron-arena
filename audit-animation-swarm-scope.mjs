@@ -9,13 +9,13 @@ const baseline=resolve(process.argv[2]??'');
 if(!process.argv[2])throw Error('Usage: node audit-animation-swarm-scope.mjs <pre-swarm checkout>');
 const current=resolve(fileURLToPath(new URL('.',import.meta.url)));
 const pathScope=[
- 'annex-cast.js','combat-core.js','combat-input.js','combat-lab.js','combat-spells.js',
- 'dodge-trace.js','enemies.js','forge-charge.js','forge-combos.js','forge-machines.js',
- 'forge-moves.js','forge-physics.js','forge-swings.js','game-tempo.js','isometric.js',
+ 'annex-cast.js','combat-core.js','combat-input.js','combat-lab.js','combat-spells.js','combat-art.js','combat-fx.js',
+ 'dodge-trace.js','enemies.js','enemy-motion.js','forge-charge.js','forge-combos.js','forge-machines.js','forge-dodge-rig.js','forge-inspection.js',
+ 'forge-moves.js','forge-physics.js','forge-swings.js','game-tempo.js','isometric.js','motion.js','weapon-sound.js','armory-records.js',
  'lock.js','proximity-lock.js','practice.js','rail-drill.js','touch-layout.js','view-mode.js',
  'roster-assets.js','hero-idles.js','armor-materials.js','art-styles.js',
  'cel-materials.js','character-ink-outline.js','arena.js','arena-horizon.js','arena-lights.js',
- 'weather-sky.js','sky-presets.js','screen-weather.js','ios-graphics.js',
+ 'weather-sky.js','sky-presets.js','screen-weather.js','ios-graphics.js','model-density.js','night-fx.js','midnight-readability.js',
  'vendor/three.module.min.js'
 ];
 async function walk(dir,base){
@@ -44,6 +44,9 @@ for(const p of oldAssets){
 }
 result.assetInventoryDigest=digest.digest('hex');
 const oldFiles=new Set(await walk(rootA,rootA)),newFiles=new Set(await walk(rootB,rootB));
+const manifest=createHash('sha256');result.finalRuntimeManifest={};
+for(const p of [...newFiles].sort()){const f=resolve(rootB,p),hash=await sha(f),bytes=(await stat(f)).size;result.finalRuntimeManifest[p]={sha256:hash,bytes};manifest.update(p+'\0'+hash+'\0'+bytes+'\n');}
+result.finalRuntimeManifestDigest=manifest.digest('hex');
 for(const p of [...new Set([...oldFiles,...newFiles])].sort()){
  if(!oldFiles.has(p)||!newFiles.has(p)){result.changedRuntimeFiles.push({path:p,status:oldFiles.has(p)?'removed':'added'});continue;}
  const [a,b]=await Promise.all([sha(resolve(rootA,p)),sha(resolve(rootB,p))]);

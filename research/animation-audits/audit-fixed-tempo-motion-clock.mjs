@@ -1,4 +1,4 @@
-/* Actual Three.js r180 stationary rig + fixed 60 Hz game clock. 
+/* Actual Three.js r180 stationary rig + fixed 60 Hz game clock.
    Render-sampling cadence and game tempo are independent. No actual GPU benchmark.
    node audit-fixed-tempo-motion.mjs /absolute/checkout standard > results.json */
 import path from 'node:path';

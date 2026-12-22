@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, final integrated refinement (0.0.2 lab branch)
+
+- Original phase-stow visual during rolls: Rivet and Twin Weavers keep audited hand stations during the entry/exit retraction, Aegis has a distinct deliberate outboard phase release, and Anvil/Survey show a compact chassis-mounted form only during the middle while their original empty-roll body and hidden edges remain exact. No new roll timing, iframe, reserve, root travel or hit state.
+- Bell Rook clapper preparation distributes the visual motion across late warning while preserving original active peak and hazard timing; Lantern Ray flying silhouette retains measured floor clearance.
+- Expanded independent holdout review rejected the experimental two-handed ready and active support-arm fits that introduced new material-pair intersections. Original ready support code remains byte-identical to R4B; known occupied support-arm limitation documented rather than hidden.
+- Independent real fixed-step cold and high-carry roll lifecycles, both geometry tiers, no new visible dock/prop/body intersections within accepted sampled scope, warmed allocation identity and exact gameplay trace comparisons. [Implementation and limits](research/animation-megaswarm-implementation.md) · [roll research](research/roll-stow-animation.md).
+- Offline editable Blender inspection and pinned Three.js r180 runtime; reusable test-only motion, mesh, CPU and browser fixtures retained. No claim of physical iPhone FPS or universal continuous collision clearance.
+
 ## 2026-12-22 — Animation mega-swarm, fourth integrated milestone B (0.0.2 lab branch)
 
 - Distinct paired/hammer preparation and recovery body levels, stronger single-weapon free-arm acting, and verified clearance of formerly intersecting exposed forearms.

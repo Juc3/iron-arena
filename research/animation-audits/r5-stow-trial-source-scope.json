@@ -1,0 +1,159 @@
+{
+  "unchangedAuthoritativeModules": {
+    "annex-cast.js": "62af01ac987690be7f6dfd5119c301f4f2eb44a362080122d45c0a808950ac19",
+    "combat-core.js": "069d803fb0e5ea65ad04aef59e3a36a534b3ca78d14140179f6a1df2e3391e34",
+    "combat-input.js": "49ee7f87780ed735d1d5f13ed16d789e409e92c386deda557ff06402ef76ae87",
+    "combat-lab.js": "6763574d8f1f344260e452a3e14408950e956d8e2f1949a3d3739b654e7d2e96",
+    "combat-spells.js": "d1adeb27223eb0f4fb27ee7956725b222d36e0892167c8247fb47d8071c18394",
+    "combat-art.js": "7acba5283788505b34c3e86a605bcbe1527c664e590a974aa173c96f832274dc",
+    "combat-fx.js": "298d16e381d75a38d0215b942438db2a937aac511b4357a5e7d40f9f54cf808f",
+    "dodge-trace.js": "4170f649ab09ebd569ef936058757a9a1a0f82fad4769e29d617cea8f576a9df",
+    "enemies.js": "20e7d221d9ad9a3b6f2e042899c4b505d2f3b1bf4fd903f1e79b4ad6b3c58e2a",
+    "enemy-motion.js": "b33d52a49201c64901dfe1e46a3e74e03aa451755fad3d917dadc573e338e48d",
+    "forge-charge.js": "d3cdb156beb9ebc837a2d4b12691183f746e390901453f70f16fd18809091028",
+    "forge-combos.js": "b4f2c0c0c31a77eaf70b165764e569189e3f6ead350d39fe01a682cad305186a",
+    "forge-machines.js": "122cdd05daaf8e2dcfdb4a1b2622c83b57b5f9e2797ce0f2335770c0583eb9bd",
+    "forge-dodge-rig.js": "a684b9c6c82ced79d51bf49e02fd587995d4616f7ec142f8b0de02ef3a64ee8a",
+    "forge-inspection.js": "fb382627fce1ad843589e834730b2cace4789f178efe7af999732ab48a0e8de8",
+    "forge-moves.js": "519ddbaafdd14e72896106f211bc311dd0bb5c7b44ff39fd00af91658611fce7",
+    "forge-physics.js": "7a99e0a85835d93da4c20011e1d1f3d1cd43f8f424ec746c7d5f311b2fe84703",
+    "forge-swings.js": "2b43cffa7d42861272c6f568de5c0829f65bb2403e7f281183f7370cb1ccc645",
+    "game-tempo.js": "ac216e820d98548fec5744ccfc9ca1d71354da2c0776075998e9199cadf1b697",
+    "isometric.js": "613280c02d17e2f0e65214e3cb3b46e232f24d08ce6cfd43d507669498faa53b",
+    "motion.js": "d6369dc4422a4f1017b7f025459405ff1cd64089eec80e3f3bd87304b89f3acc",
+    "weapon-sound.js": "057e6fb0091c53adc453223ea99a2ff141ca50cbc5b33d74b07b6f681d4aebf3",
+    "armory-records.js": "e39f1211e9e72e09cef703d76c6891deab8fe748a8dafd1f040acaf86e2cf3d8",
+    "lock.js": "e5274b52b0456ab126c15f32ec2b5d2911ce9dc6928ae68c45479ad92e36f897",
+    "proximity-lock.js": "70b0458fcaf7539f8f3a58eb6ba03dbde0974e5ed8a043c1f84938d07e786365",
+    "practice.js": "0a055cf5b685465c5e1cc9fcd10937f91f8b5a838fae95ada99ef3bddfd6c190",
+    "rail-drill.js": "84ac1894217d4b9f455404d01497916ab13aaacf761d93a77a66a4917a3b08b3",
+    "touch-layout.js": "29852399cac4e77f87b9efc64947ac1cd736d8ca33f72d170e0fef628525c063",
+    "view-mode.js": "7c03545448c9966f9dbf4f478feabe002535c03a5b22bbc561293fcd8546706a",
+    "roster-assets.js": "77a10fea8853e4ebfc6de73a440e8569606e7ac61def2e1d691b03b73f2e46de",
+    "hero-idles.js": "8e44c94f9a42dcfb2367bd1648a5bb4627da0a24020055126e8e5e2f386e5ed3",
+    "armor-materials.js": "7696f1e17ce26e3e8d78117bc80e6854a39090a0d6725a16587f5fcd8a33f078",
+    "art-styles.js": "35483ef3a0d76d29f4d5e6791877afb85482f5677aee8f9c97510492bbbff387",
+    "cel-materials.js": "81c5a10429b618f9195374018b0699d631800c368c7de66875e103d7a2177b29",
+    "character-ink-outline.js": "41e082311a982bbc89902adac540130030cda0ee53aeead7f6843f5dbfba3fdf",
+    "arena.js": "f2926bf420cdfd66a9cda30180467c1cf68da1fab37989a1289c6c9d0a790c43",
+    "arena-horizon.js": "c6130f419f6b70a96dec8251d254e0e5849e516adb1631fe93f247731057fb58",
+    "arena-lights.js": "4e590ef0dddd94f23bcb25d566af3a8f1a1c49b81d7cc6bf041fcc3eb31ab4de",
+    "weather-sky.js": "ab6ca28f2cc6debe9f5dca504f90e84a23bc82847b4a48f6402dcc4fa8c1afa7",
+    "sky-presets.js": "84a97b85a86a5b5dbe5d89b297f99e475eb248e1d8291d886ab83d955e1d729d",
+    "screen-weather.js": "2b6313181b7572bb160a82520bc2dedb2ceb51b94350efa957f39a39402d408c",
+    "ios-graphics.js": "f35f6a9bd17d4f145486aff8c2d8cb06c67f71a567a2db2ea26eab1ad5facb45",
+    "model-density.js": "8e965e3593e5e021c822b08e6a1ad789ffbfcd24be157eada7b89c1d407170a4",
+    "night-fx.js": "8f5c66c17e7755e47f85de22d15380ce31d5d66c7c44bdea5cb64f3267711f3e",
+    "midnight-readability.js": "cafb8f249a6fc225184ea841034d60b6952d03aa737274ab518d94c5ade9dcdf",
+    "vendor/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+  },
+  "unchangedRosterAssetCount": 23,
+  "assetBytes": 22799742,
+  "assetInventoryDigest": "1a08756b105ad06813fa8bb834415f570ddca16a2b21da5d9e3ca63cd2eb91e3",
+  "changedRuntimeFiles": [
+    {
+      "path": "arena.css",
+      "status": "changed"
+    },
+    {
+      "path": "armed-idle-art.js",
+      "status": "added"
+    },
+    {
+      "path": "combat-mobs.js",
+      "status": "changed"
+    },
+    {
+      "path": "combat-pose.js",
+      "status": "changed"
+    },
+    {
+      "path": "foot-gait.js",
+      "status": "changed"
+    },
+    {
+      "path": "forge-actions.js",
+      "status": "changed"
+    },
+    {
+      "path": "forge-cast-art.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-charge-art.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-counterarm.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-footwork.js",
+      "status": "changed"
+    },
+    {
+      "path": "forge-motion-trace.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-performance-variants.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-pole-art.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-presentation-clock.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-roll-stow.js",
+      "status": "added"
+    },
+    {
+      "path": "forge-stance.js",
+      "status": "changed"
+    },
+    {
+      "path": "forge-support-balance.js",
+      "status": "added"
+    },
+    {
+      "path": "game.js",
+      "status": "changed"
+    },
+    {
+      "path": "hero-linkages.js",
+      "status": "changed"
+    },
+    {
+      "path": "index.html",
+      "status": "changed"
+    },
+    {
+      "path": "machine-signature.js",
+      "status": "changed"
+    },
+    {
+      "path": "player-hit-art.js",
+      "status": "added"
+    },
+    {
+      "path": "praetor-motion.js",
+      "status": "changed"
+    },
+    {
+      "path": "roster-runtime.js",
+      "status": "changed"
+    },
+    {
+      "path": "spell-fx.js",
+      "status": "changed"
+    },
+    {
+      "path": "weapon-ready.js",
+      "status": "changed"
+    }
+  ]
+}
