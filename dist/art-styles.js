@@ -81,7 +81,7 @@ export function makeArtStyles(T,{arena,exterior,armor,subject,scene,renderer,sun
     const base={
      material:mat, color:mat.color.clone(), normalScale:mat.normalScale?.clone(),bumpScale:mat.bumpScale,
      roughness:mat.roughness, metalness:mat.metalness, env:mat.envMapIntensity,
-     ao:mat.aoMapIntensity,role,emissive,protectedTint
+     ao:mat.aoMapIntensity,role,emissive,protectedTint,conceptColor:mat.userData?.arsenalConceptColor===true
     };
     let type='masonry';
     if(role==='actor'||role==='prop')type=mat.metalness>=.37?'metal':'plate';
@@ -146,7 +146,7 @@ export function makeArtStyles(T,{arena,exterior,armor,subject,scene,renderer,sun
    if(b.normalScale)m.normalScale.copy(b.normalScale);
    if(b.bumpScale!==undefined)m.bumpScale=b.bumpScale;
    const inCel=current?.id==='ink-and-brass';
-   if(!look||b.protectedTint||(b.emissive&&!inCel)||(b.role==='prop'&&!inCel))return;
+   if(!look||b.protectedTint||b.conceptColor||(b.emissive&&!inCel)||(b.role==='prop'&&!inCel))return;
    const [col,amount,saturation,roughness,normal,reflect,metal,metMix]=look.surface[b.type];
    b.color.getHSL(hsl);
    // Vertex-colored armor/props already carry authored part contrast.

@@ -1,0 +1,527 @@
+/**
+ * Iron Arena • Concept-first ceremonial artifacts.
+ * Original fictional digital inventory props; all coordinates are game units.
+ * Five baked, batched models from the generated concept sheets, using shared PBR
+ * weathering and authored relief. No collision/timing/input policy lives here.
+ */
+export const HEAVY_PROP_IDS=Object.freeze(['carillon-maul','caldera-axe','lantern-glaive','gateward','rift-talons']);
+const titles={'carillon-maul':'Carillon Maul','caldera-axe':'Caldera Axe','lantern-glaive':'Lantern Glaive','gateward':'Gateward','rift-talons':'Rift Talons'};
+const cache=new WeakMap(), PI=Math.PI, TAU=2*PI;
+const palette={
+ bronze:0x996439, brass:0xd5a26a, edge:0xc4a07d, darkBronze:0x50311d,
+ graphite:0x393a3d, ash:0x515159, charcoal:0x1f2023, red:0x812f22,
+ terra:0x6d3426, bone:0xcfc0a3, salt:0xe1d2b8, faded:0xaaa18f, leather:0x322927,
+ jade:0x22594e, moss:0x458168, violet:0x4c2874, plum:0x663c8b,
+ purple:0xc47cfa, lilac:0xe2bafa, warm:0xffaf43, magma:0xff7020,
+ lemon:0xffd37a, green:0x8cff9e, crystalGreen:0x53c884, crystalLilac:0xa575da,
+ paleCrystal:0xeedaff
+};
+function hash(x,y,s){let v=Math.sin(x*127.13+y*311.69+s*41.79)*43758.5453;return v-Math.floor(v);}
+function noise(x,y,s) {
+ const a=Math.floor(x), b=Math.floor(y); let f=x-a,g=y-b; f=f*f*(3-2*f);g=g*g*(3-2*g);
+ return (1-g)*((1-f)*hash(a,b,s)+f*hash(a+1,b,s))+g*((1-f)*hash(a,b+1,s)+f*hash(a+1,b+1,s));
+}
+// Deterministic tiny, tileable weathering maps; all artifacts share them. No DOM,
+// fetch or dynamic GPU generation; this also works in the Node model audits.
+function weather(T,kind) {
+ // Tileable 256px authored surface detail. Deterministic Voronoi boundaries
+ // create hairline fracture networks, with directional abrasion on metal.
+ const n=256,c=new Uint8Array(n*n*4),b=new Uint8Array(n*n*4),r=new Uint8Array(n*n*4),h=new Float32Array(n*n);
+ const ceramic=kind==='ceramic',metal=kind==='metal',grip=kind==='grip';
+ const grid=10, seeds=Array.from({length:grid*grid},(_,i)=>[hash(i%grid,Math.floor(i/grid),21),hash(i%grid,Math.floor(i/grid),29)]);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=x/n,v=y/n,p=TAU*u,q=TAU*v,px=u*grid,py=v*grid,cx=Math.floor(px),cy=Math.floor(py);
+  let f1=99,f2=99;
+  if(ceramic)for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+   const xx=cx+i,yy=cy+j,st=seeds[((yy+grid)%grid)*grid+((xx+grid)%grid)];
+   const d=(xx+.18+.64*st[0]-px)**2+(yy+.18+.64*st[1]-py)**2;
+   if(d<f1){f2=f1;f1=d;}else if(d<f2)f2=d;
+  }
+  const crack=ceramic?Math.max(0,1-Math.abs(f2-f1)/.047):0;
+  const broad=.50+.14*Math.sin(p*3+Math.sin(q*5))+.13*Math.cos(q*7+Math.sin(p*9))+.10*Math.sin(p*11+q*13);
+  const grit=hash(x,y,13), grain=.04*Math.sin(p*63+q*87)+.025*Math.sin(p*130-q*73);
+  // Stochastic localized wear and oxidized surface, not broad rubber blobs.
+  const scratch=Math.max(0,Math.sin(p*104+q*23+.4*Math.sin(q*9))-.993)*65*(.25+.75*hash(Math.floor(x/8),Math.floor(y/32),33));
+  const pit=grit>.994?.18:0;
+  const cell=.10*hash(cx,cy,39), fracture=ceramic?crack*.22:crack*.025;
+  const surface=broad+cell+grain*.45-fracture-pit+scratch*.05;
+  h[y*n+x]=surface+grain*.36+(grit-.5)*.024;
+  let tint=.77+.19*broad+grain*.30+cell*.30-fracture-pit+scratch*.10;
+  if(metal)tint-=Math.max(0,.33-broad)*.25;
+  if(grip)tint=.76+broad*.16+Math.sin(p*54+q*54)*.025;
+  tint=Math.round(255*Math.min(1,Math.max(.20,tint)));
+  const z=(y*n+x)*4; c[z]=tint;c[z+1]=Math.round(tint*.986);c[z+2]=Math.round(tint*.967);c[z+3]=255;
+  const rough=Math.round(255*Math.max(.55,Math.min(1,.84+(1-surface)*.13-scratch*.12)));
+  r[z]=r[z+1]=r[z+2]=rough;r[z+3]=255;
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const dx=(h[y*n+((x+1)%n)]-h[y*n+((x+n-1)%n)])*(ceramic?2.2:metal?1.65:.75);
+  const dy=(h[((y+1)%n)*n+x]-h[((y+n-1)%n)*n+x])*(ceramic?2.2:metal?1.65:.75);
+  const m=Math.hypot(dx,dy,1),j=(y*n+x)*4;
+  b[j]=Math.round(127.5*(1-dx/m));b[j+1]=Math.round(127.5*(1-dy/m));b[j+2]=Math.round(127.5*(1+1/m));b[j+3]=255;
+ }
+ function tx(data,srgb=false){const t=new T.DataTexture(data,n,n,T.RGBAFormat,T.UnsignedByteType);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;}
+ return {map:tx(c,true),normalMap:tx(b),roughnessMap:tx(r)};
+}
+const allMaterials=new WeakMap();
+function materials(T){
+ if(allMaterials.has(T))return allMaterials.get(T);
+ const metalTex=weather(T,'metal'),ceramicTex=weather(T,'ceramic'),gripTex=weather(T,'grip');
+ const basic={vertexColors:true,color:0xffffff};
+ const std=(tex,metalness,roughness,bump)=>new T.MeshStandardMaterial({...basic,...tex,metalness,roughness,normalScale:new T.Vector2(bump,bump)});
+ const m={
+  metal:std(metalTex,.55,.71,.59), shell:std(metalTex,.22,.84,.55), ceramic:std(ceramicTex,.06,.90,.63), grip:std(gripTex,.01,.95,.22),
+  crystal:new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.16,roughness:.23,emissive:0x493360,emissiveIntensity:.34}),
+  jadeCrystal:new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.11,roughness:.22,emissive:0x09522a,emissiveIntensity:.55}),
+  hot:new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false})
+ };
+ allMaterials.set(T,m);return m;
+}
+function template(T,id){
+ const batches=new Map(),root=new T.Group(),rotY=new T.Matrix4().makeRotationY(-PI/2);
+ root.name=titles[id];let clockHead=false;
+ function add(role,c,g,x=0,y=0,z=0,o={}){
+  const {rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,section='base'}=o;
+  const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),indices=g.index;
+  const key=section+'/'+role;let b=batches.get(key);
+  if(!b)batches.set(key,b={role,section,p:[],n:[],uv:[],rgb:[],index:[]});
+  const baseVertex=b.p.length/3;
+  const mx=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz));
+  if(clockHead)mx.premultiply(rotY);
+  const nm=new T.Matrix3().getNormalMatrix(mx),v=new T.Vector3(),normal=new T.Vector3(),rgb=new T.Color(typeof c==='string'?palette[c]:c);
+  const oxide=role==='hot'?0:role==='crystal'||role==='jadeCrystal'?.20:.23;
+  for(let i=0;i<p.count;i++){
+   v.fromBufferAttribute(p,i).applyMatrix4(mx);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
+   if(id==='lantern-glaive'&&v.y>=1.24){
+    const t=Math.min(1,Math.max(0,(v.y-1.24)/.045)),wide=1+.61*t*t*(3-2*t);
+    v.x*=wide;normal.x/=wide;normal.normalize();
+   }
+   const patina=1-oxide*(.50+.27*Math.sin(v.y*69.9+v.x*27.4-v.z*31.1)+.13*Math.sin(v.x*93.6-v.z*54.6+v.y*31)+.10*Math.cos(v.z*119.8+v.y*29));
+   b.p.push(v.x,v.y,v.z);b.n.push(normal.x,normal.y,normal.z);b.rgb.push(rgb.r*patina,rgb.g*patina,rgb.b*patina);
+   if(uv){const scale=g.type==='ExtrudeGeometry'?6:1.3;b.uv.push(uv.getX(i)*scale,uv.getY(i)*scale);}else b.uv.push(v.x*2.6+v.y*1.4,v.z*2.6+v.y*1.8);
+  }
+  // Preserve original indices, skip collapsed source triangles. This avoids
+  // expanding and hashing every repeated vertex on iPhone's main thread.
+  const count=indices?.count??p.count;
+  for(let i=0;i<count;i+=3){
+   const ia=baseVertex+(indices?indices.getX(i):i),ib=baseVertex+(indices?indices.getX(i+1):i+1),ic=baseVertex+(indices?indices.getX(i+2):i+2);
+   const u=ia*3,v=ib*3,w=ic*3,
+    ax=b.p[v]-b.p[u],ay=b.p[v+1]-b.p[u+1],az=b.p[v+2]-b.p[u+2],
+    bx=b.p[w]-b.p[u],by=b.p[w+1]-b.p[u+1],bz=b.p[w+2]-b.p[u+2];
+   if((ay*bz-az*by)**2+(az*bx-ax*bz)**2+(ax*by-ay*bx)**2>1e-20)b.index.push(ia,ib,ic);
+  }
+  g.dispose();
+ }
+ function panel(role,c,pts,d,b,x=0,y=0,z=0,o={}){
+  const sh=new T.Shape(pts.map(p=>new T.Vector2(...p)));
+  const g=new T.ExtrudeGeometry(sh,{depth:d,steps:1,curveSegments:1,bevelEnabled:b>0,bevelThickness:b*.65,bevelSize:b,bevelSegments:id==='carillon-maul'?1:2}).translate(0,0,-d/2);
+  add(role,c,g,x,y,z,o);
+ }
+ function tube(role,c,r1,r2,h,x,y,z,o={},s=16){add(role,c,new T.CylinderGeometry(r1,r2,h,s),x,y,z,o);}
+ function bead(role,c,r,x,y,z,o={},detail=0){add(role,c,new T.IcosahedronGeometry(r,detail),x,y,z,o);}
+ function ring(role,c,r,t,x,y,z,o={},arc=TAU,n=32){add(role,c,new T.TorusGeometry(r,t,id==='carillon-maul'?5:6,id==='carillon-maul'?Math.max(12,Math.floor(n*.83)):n,arc),x,y,z,o);}
+ function curve(role,c,pts,r,o={},segments=16){if(id==='carillon-maul')segments=Math.max(4,Math.floor(segments*.76));add(role,c,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>new T.Vector3(...a))),segments,r,5,false),0,0,0,o);}
+ function rod(role,c,a,b,r,s=10){
+  const d=new T.Vector3(...b).sub(new T.Vector3(...a));const mid=new T.Vector3(...a).addScaledVector(d,.5);
+  const e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()));
+  tube(role,c,r,r,d.length(),mid.x,mid.y,mid.z,{rx:e.x,ry:e.y,rz:e.z},s);
+ }
+ function lathe(role,c,profile,x=0,y=0,z=0,o={},segments=24){add(role,c,new T.LatheGeometry(profile.map(a=>new T.Vector2(...a)),segments),x,y,z,o);}
+ function oval(role,c,x,y,z,rx,ry,rz=0){
+  // A faceted sculptural foil in the object's XY plane.
+  panel(role,c,[[0,-1],[-.45,-.55],[-.64,0],[-.39,.56],[0,1],[.39,.56],[.64,0],[.45,-.55]].map(([u,v])=>[u*rx,v*ry]),.003,.001,x,y,z,{rz});
+ }
+ function laurel(x,y,z,w,h,sign=1){
+  // Raised symbolic laurel relief. Broad leaf shapes remain readable at phone zoom.
+  const a=[[0,0],[.32,.16],[.57,.43],[.68,.75],[.62,1]].map(([u,v])=>[x+sign*u*w,y+v*h,z]);
+  curve('metal','darkBronze',a,.0028,{},8);
+  for(let i=0;i<4;i++){
+   const t=(i+.55)/4.7, u=Math.sin(t*PI*.78)*.62;
+   const px=x+sign*u*w,py=y+t*h;
+   oval('metal','brass',px+sign*.013,py,z,.012*h/.11,.027*h/.11,-sign*.64);
+   if(i>0)oval('metal','edge',px-sign*.009,py-.005,z+.001,.009*h/.11,.022*h/.11,sign*.64);
+  }
+ }
+ function medallion(x,y,z,r,hot='warm'){
+  tube('metal','darkBronze',r*1.08,r*1.1,r*.40,x,y,z,{rx:PI/2},20);
+  ring('metal','brass',r*.84,r*.115,x,y,z+r*.22,{},TAU,22);
+  bead('hot',hot,r*.60,x,y,z+r*.27,{sz:.48},1);
+ }
+ function grip(y0,y1,r=.041){
+  tube('grip','charcoal',r*.98,r*.98,y1-y0,0,(y0+y1)/2,0,{},14);
+  const loops=Math.max(4,Math.round((y1-y0)/.06));
+  const pts=Array.from({length:loops*8+1},(_,i)=>{
+    const t=i/(loops*8),a=TAU*loops*t;
+    return [r*.98*Math.cos(a),y0+(y1-y0)*t,r*.98*Math.sin(a)];
+  });
+  curve('grip','leather',pts,.006,{},loops*12);
+ }
+ function collar(y,r=.056,h=.027,color='brass'){
+  tube('metal','darkBronze',r*.97,r*.97,h*1.16,0,y,0,{},16);
+  tube('metal',color,r,r,h*.56,0,y,0,{},16);
+  ring('metal','edge',r*.94,.0035,0,y+h*.40,0,{rx:PI/2},TAU,20);
+ }
+ function decorativeShaft(y0,y1,r=.041){
+  grip(y0,y1,r);
+  collar(y0,r*1.22,.023);collar(y1,r*1.22,.024);
+  for(let i=1;i<=2;i++)collar(y0+(y1-y0)*i/3,r*1.12,.014,'bronze');
+ }
+ function cageArch(x,y,z,w,h,depth=.012,side=1){
+  // Gothic Roman-fantasy miniature arch in relief, with a graphite shadow inset.
+  const p=[[-w*.5,0],[-w*.5,h*.62],[-w*.34,h*.85],[0,h], [w*.34,h*.85],[w*.5,h*.62],[w*.5,0]];
+  panel('shell','charcoal',p,depth,.001,x,y,z);
+  curve('metal','brass',p.map(([u,v])=>[x+u,y+v,z+side*.008]),.0026,{},10);
+ }
+ switch(id){
+ case 'carillon-maul':{
+  // Art identity: paired flared bells, visible cavities, center shrine,
+  // double halo crest, medallion grip and ivory-ring counterweight.
+  decorativeShaft(-.312,.53,.041);
+  lathe('metal','darkBronze',[[.043,.527],[.052,.552],[.057,.585],[.066,.62],[.079,.658],[.087,.701],[.078,.736]]);
+  for(const [y,r] of [[.562,.055],[.626,.068],[.692,.082]])collar(y,r,.023);
+  for(const q of [-.28,-.12,.18,.38,.55])collar(q,.052,.025);
+  // The negative space in the pommel is retained even at this compact rig scale.
+  clockHead=true;
+  ring('metal','darkBronze',.048,.012,0,-.34,0,{sx:1.38,sy:.86},TAU,28);
+  ring('metal','brass',.048,.006,0,-.34,.012,{sx:1.38,sy:.86},TAU,28);
+  ring('metal','edge',.033,.003,0,-.34,.015,{sx:1.45,sy:.86},TAU,24);
+  for(let i=0;i<8;i++){let a=i*TAU/8;const x=.053*Math.cos(a),y=-.34+.033*Math.sin(a);panel('ceramic','bone',[[-.008,-.011],[.010,-.010],[.010,.011],[-.008,.01]],.007,.001,x,y,.012,{rz:a});}
+  clockHead=false;
+  // Head uses the family's existing quarter-turn for the contact-axis framing.
+  clockHead=true;
+  // Sculpted stepped crossbar and central shrine cap.
+  const beam=[[-.338,.846],[-.33,.896],[-.255,.896],[-.245,.923],[-.164,.923],[-.157,.94],[.157,.94],[.164,.923],[.245,.923],[.255,.896],[.33,.896],[.338,.846],[.27,.832],[.215,.851],[.13,.855],[.084,.802],[.084,.70],[-.084,.70],[-.084,.802],[-.13,.855],[-.215,.851],[-.27,.832]];
+  panel('metal','darkBronze',beam,.111,.006);
+  panel('shell','graphite',beam.map(([x,y])=>[x*.95,.82+(y-.82)*.91]),.12,.004);
+  for(const side of [-1,1]){
+   curve('metal','brass',[[side*.32,.875,.066],[side*.25,.896,.066],[side*.18,.919,.066],[side*.08,.925,.066],[0,.925,.066]],.009,{},16);
+   curve('metal','bronze',[[side*.306,.842,-.065],[side*.20,.856,-.065],[side*.127,.878,-.065],[side*.07,.817,-.065]],.007,{},12);
+   panel('ceramic','bone',[[side*.174,.909],[side*.115,.902],[side*.076,.878],[side*.061,.851],[side*.107,.86]],.008,.002,0,0,.072);
+   for(let k=0;k<3;k++){
+    const xx=side*(.103+.014*k),yy=.906-.014*k;
+    curve('hot','magma',[[xx,yy,.069],[xx+side*.011,yy-.012,.07],[xx+side*.005,yy-.019,.071]],.0018,{},5);
+   }
+  }
+  ring('metal','brass',.101,.006,0,.908,0,{},PI,28);
+  ring('metal','bronze',.067,.006,0,.908,0,{},PI,22);
+  rod('metal','brass',[0,.92,0],[0,1.003,0],.006);
+  for(const s of [-1,1]){
+   let x=s*.206;
+   // Closed curved lathe profile doubles back on itself to create actual visible
+   // bell cavity, rather than an opaque cone. Distinct relief sits outside it.
+   const p=[[.052,.868],[.058,.839],[.079,.824],[.092,.812],[.097,.763],[.105,.710],[.124,.666],[.143,.637],[.146,.620],[.136,.616],[.124,.625],[.120,.642],[.098,.691],[.087,.75],[.078,.805],[.05,.816],[.05,.868],[.052,.868]];
+   lathe('metal','bronze',p,x);
+   tube('metal','darkBronze',.069,.085,.022,x,.82,0);
+   for(const [y,r] of [[.8,.096],[.775,.101],[.661,.134],[.64,.146]])ring('metal','brass',r,.004,x,y,0,{rx:PI/2},TAU,30);
+   // Ivory panels around bell lips, accented with arch-shaped strips.
+   for(let k=0;k<10;k++){
+    const a=k*TAU/10, rr=.130, pts=[[-.029,-.012],[.029,-.012],[.027,.013],[.015,.022],[-.015,.022],[-.027,.013]];
+    panel('ceramic','bone',pts,.008,.002,x+rr*Math.sin(a),.654,rr*Math.cos(a),{ry:a});
+    panel('shell','darkBronze',[[-.011,-.012],[-.011,.005],[0,.014],[.011,.005],[.011,-.012]],.004,.001,x+(rr+.006)*Math.sin(a),.654,(rr+.006)*Math.cos(a),{ry:a});
+   }
+   // Recessed dark patina line and relief vines above the engraved base band.
+   for(let k=0;k<8;k++){
+    const a=k*TAU/8,co=Math.cos(a),si=Math.sin(a);
+    const pts=[[x+.093*si,.799,.093*co],[x+.098*si,.764,.098*co],[x+.110*si,.707,.110*co]];
+    curve('metal','darkBronze',pts,.0028,{},8);
+    if(k%2===0)curve('hot','magma',[[x+.098*si,.761,.098*co],[x+.104*si,.737,.104*co],[x+.116*si,.698,.116*co]],.0016,{},8);
+   }
+   // Glowing suspended clapper (visual only), molded helmet relief and wreath.
+   bead('metal','darkBronze',.043,x,.607,0,{sy:.85},1);
+   bead('hot','warm',.015,x,.599,.032,{sz:.45});
+   for(const face of [-1,1]){
+    const z=face*.102;
+    bead('metal','bronze',.045,x,.758,z,{sx:.66,sy:1.12,sz:.39},1);
+    panel('metal','darkBronze',[[-.025,.015],[-.018,.035],[.020,.035],[.027,.016],[.014,.005],[-.015,.005]],.006,.002,x,.769,z+face*.017);
+    panel('metal','brass',[[-.027,.035],[0,.048],[.027,.035],[.031,.019],[.018,.021],[.016,.005],[-.010,.005],[-.018,.021],[-.031,.019]],.006,.002,x,.769,z+face*.021);
+    panel('metal','brass',[[-.014,.009],[.015,.009],[.009,-.017],[0,-.025],[-.009,-.017]],.005,.002,x,.743,z+face*.019);
+    laurel(x-.013,.704,z+face*.008,.088,.095,-1);laurel(x+.013,.704,z+face*.008,.088,.095,1);
+    curve('hot','magma',[[x,.735,face*.113],[x+.005,.709,face*.125],[x,.687,face*.137]],.003,{},8);
+   }
+  }
+  cageArch(0,.716,.067,.083,.14,.013);
+  curve('hot','warm',[[0,.753,.085],[0,.825,.085]],.006,{},8);
+  clockHead=false;
+  collar(.57,.060,.031);
+  medallion(0,.235,.044,.026);
+  break;
+ }
+ case 'caldera-axe':{
+  // Solid high-relief obsidian crescent. Three raised, irregular terraces,
+  // ivory shard rows, inlaid molten arc, Roman arcade and amber hub.
+  decorativeShaft(-.308,.67,.041);
+  for(const y of [-.3,-.11,.18,.42,.59])collar(y,.053,.025);
+  bead('metal','darkBronze',.068,0,-.338,0,{sx:.78,sy:.77,sz:.68},1);
+  for(const z of [-1,1]){
+   bead('shell','terra',.048,0,-.338,z*.041,{sx:.72,sy:.72,sz:.38},1);
+   curve('hot','magma',[[0,-.369,z*.060],[-.007,-.347,z*.061],[.008,-.328,z*.061],[0,-.309,z*.06]],.003,{},10);
+  }
+  clockHead=true;
+  const p=[[-.075,.683],[-.015,.706],[.035,.742],[.062,.77],[.087,.824],[.087,.867],[.068,.915],[.03,.952],[-.028,.98],[.085,1.008],[.185,1.005],[.264,.979],[.326,.93],[.367,.863],[.379,.798],[.366,.724],[.341,.665],[.296,.615],[.225,.58],[.236,.621],[.244,.665],[.218,.705],[.17,.729],[.112,.73],[.065,.71],[.016,.673],[-.025,.661],[-.072,.671],[-.117,.70],[-.139,.748],[-.118,.775],[-.098,.745],[-.099,.704]];
+  panel('metal','darkBronze',p,.083,.006);
+  panel('shell','graphite',p.map(([x,y])=>[x*.97,.8+(y-.8)*.965]),.085,.004);
+  for(const side of [-1,1]){
+   const z=side*.052;
+   // Crisp molten edge is a deliberately art-only energy effect.
+   const rim=[[.035,.978,z],[.09,.999,z],[.185,.994,z],[.262,.97,z],[.322,.922,z],[.361,.862,z],[.371,.802,z],[.358,.726,z],[.335,.667,z],[.292,.617,z],[.23,.585,z]];
+   curve('hot','magma',rim,.006,{},32);
+   curve('hot','lemon',rim.filter((_,i)=>i<5||i>8),.0022,{},24);
+   // Weathered red lower armor and arched bronze terrace trim.
+   panel('metal','bronze',[[.023,.728],[.119,.777],[.225,.785],[.291,.759],[.322,.699],[.297,.647],[.253,.612],[.264,.665],[.242,.723],[.174,.751],[.102,.736],[.055,.692]],.014,.003,0,0,z);
+   panel('shell','terra',[[.027,.727],[.121,.769],[.225,.777],[.287,.75],[.309,.704],[.294,.66],[.267,.633],[.273,.669],[.25,.723],[.175,.744],[.103,.73],[.061,.696]],.010,.004,0,0,z+side*.011);
+   for(let i=0;i<2;i++){
+    let yy=.80+i*.07;
+    const arc=[[.085,yy-.04,z+side*.014],[.163,yy+.015,z+side*.014],[.233,yy+.023,z+side*.014],[.293,yy+.004,z+side*.014]];
+    curve('metal','brass',arc,.006,{},13);
+    for(let k=0;k<4;k++){let x=.122+.043*k;let y=yy-.028+.044*Math.sin(k/3*PI*.75);cageArch(x,y,z+side*.009,.026,.033,.009,side);}
+   }
+   const shards=[[[.080,.952],[.133,.973],[.185,.968],[.191,.948],[.152,.929],[.106,.931]],
+    [[.184,.939],[.239,.958],[.282,.937],[.297,.914],[.266,.9],[.219,.912]],
+    [[.263,.887],[.315,.899],[.341,.861],[.333,.837],[.282,.847]],
+    [[.285,.821],[.328,.828],[.349,.799],[.327,.77],[.292,.781]],
+    [[.287,.737],[.321,.748],[.329,.722],[.303,.69],[.28,.708]]];
+   for(let i=0;i<shards.length;i++){
+    panel('ceramic',i%2?'salt':'bone',shards[i],.012,.003,0,0,z+side*.015);
+    const s=shards[i],a=s[0],b=s[2],c=s.at(-1);
+    curve('metal','darkBronze',[[a[0],a[1],z+side*.024],[(a[0]+b[0])*.5+.008,(a[1]+b[1])*.5,z+side*.024],[c[0],c[1],z+side*.023]],.0014,{},7);
+   }
+   for(let i=0;i<4;i++){
+    const yy=.795+.044*i;curve('hot','magma',[[.127+.01*i,yy,z+side*.010],[.181+.017*i,yy+.011,z+side*.012],[.206+.023*i,yy-.002,z+side*.010]],.0027,{},9);
+   }
+   laurel(.261,.66,z+side*.019,.069,.074,-1);laurel(-.051,.687,z+side*.014,.064,.065,-1);
+  }
+  medallion(0,.721,.059,.059,'magma');
+  medallion(0,.721,-.059,.059,'magma');
+  clockHead=false;
+  break;
+ }
+ case 'lantern-glaive':{
+  // Art silhouette: tall dark shaft, green jade teardrop pommel, ivory
+  // collar, architectural crescent cage, crystalline luminous center.
+  decorativeShaft(-.41,1.04,.032);
+  // Preserve original socket thickness at both fixed grip stations.
+  for(const y of [0,.31]){
+   tube('grip','charcoal',.044,.044,.12,0,y,0,{},12);
+   for(const e of [-.058,.058])collar(y+e,.050,.016);
+  }
+  for(const y of [-.36,.49,.80,.97])collar(y,.044,.022);
+  lathe('metal','bronze',[[.018,-.544],[.038,-.52],[.056,-.49],[.06,-.462],[.046,-.431],[.026,-.411],[.024,-.410]]);
+  lathe('shell','jade',[[.025,-.536],[.042,-.515],[.058,-.481],[.055,-.46],[.041,-.435],[.023,-.416]]);
+  for(let k=0;k<6;k++){
+   const a=k*TAU/6;
+   curve('metal','brass',[[.023*Math.sin(a),-.531,.023*Math.cos(a)],[.059*Math.sin(a),-.479,.059*Math.cos(a)],[.022*Math.sin(a),-.417,.022*Math.cos(a)]],.004,{},10);
+  }
+  collar(-.417,.044,.02);
+  // Broad crescent negative space opens to +X; kept near pike's original head scale.
+  const cres=[[-.137,1.45],[-.151,1.49],[-.122,1.536],[-.073,1.568],[-.011,1.588],[.049,1.583],[.106,1.554],[.150,1.504],[.119,1.524],[.069,1.542],[.018,1.545],[-.025,1.53],[-.052,1.498],[-.072,1.45],[-.072,1.39],[-.051,1.342],[-.015,1.31],[.04,1.301],[.090,1.316],[.135,1.355],[.151,1.386],[.135,1.329],[.095,1.286],[.034,1.259],[-.032,1.258],[-.093,1.289],[-.135,1.34],[-.149,1.391]];
+  panel('metal','darkBronze',cres,.069,.006);
+  panel('shell','jade',cres.map(([x,y])=>[x*.96,1.42+(y-1.42)*.95]),.071,.004);
+  for(const s of [-1,1]){
+   curve('metal','brass',cres.map(([x,y])=>[x,y,s*.043]).concat([[cres[0][0],cres[0][1],s*.043]]),.005,{},60);
+   laurel(-.067,1.473,s*.046,.047,.068,1);laurel(-.077,1.301,s*.046,.055,.060,1);
+   // Sculptural helmet crest relief, matching the art's Roman guardian theme.
+   bead('metal','brass',.035,-.091,1.478,s*.041,{sx:.72,sy:.93,sz:.30},1);
+   panel('metal','edge',[[0,.036],[-.032,.020],[-.030,-.004],[-.017,.003],[0,.017],[.024,.001],[.034,.018],[.023,.032]],.006,.002,-.093,1.495,s*.052);
+   // Open architecture: three separate columns leave a true see-through space.
+   for(let k=-1;k<=1;k++){
+    const x=-.105+k*.026;
+    rod('metal','bronze',[x,1.353,s*.037],[x,1.439,s*.037],.007,10);
+    for(let y of [1.352,1.438])tube('metal','brass',.011,.010,.012,x,y,s*.037,{},10);
+   }
+  }
+  // Inner luminous crystal with pointed facets and layered lantern crown.
+  bead('jadeCrystal','crystalGreen',.073,.026,1.42,0,{sx:.59,sy:1.18,sz:.62},1);
+  bead('hot','green',.039,.026,1.416,.034,{sx:.33,sy:1.30,sz:.31});
+  ring('metal','brass',.038,.004,.026,1.49,0,{rx:PI/2},TAU,18);
+  ring('metal','bronze',.033,.004,.026,1.505,0,{rx:PI/2},TAU,18);
+  for(let k=0;k<6;k++){
+   const a=k*TAU/6;
+   rod('metal','brass',[.026+.036*Math.sin(a),1.488,.036*Math.cos(a)],[.026+.019*Math.sin(a),1.521,.019*Math.cos(a)],.0028,8);
+  }
+  rod('metal','bronze',[.026,1.521,0],[.018,1.548,0],.004);
+  ring('metal','darkBronze',.021,.006,.026,1.336,0,{rx:PI/2},TAU,18);
+  rod('metal','bronze',[.026,1.343,0],[.026,1.302,0],.006);
+  collar(1.063,.054,.034,'bronze');
+  lathe('ceramic','bone',[[.040,1.078],[.064,1.103],[.066,1.134],[.062,1.168],[.043,1.185]]);
+  lathe('metal','bronze',[[.038,1.183],[.053,1.213],[.056,1.239],[.057,1.27]]);
+  for(const side of [-1,1]){
+   panel('shell','jade',[[-.045,1.187],[-.071,1.235],[-.085,1.279],[-.033,1.284],[-.015,1.22]],.015,.003,0,0,side*.030);
+   curve('metal','brass',[[-.041,1.184,side*.035],[-.061,1.228,side*.042],[-.084,1.278,side*.04]],.004,{},12);
+  }
+  for(const y of [1.088,1.17,1.203])collar(y,y>1.2?.052:.062,.014);
+  for(let k=0;k<6;k++){
+    const a=k*TAU/6;oval('metal','brass',.071*Math.sin(a),1.139,.071*Math.cos(a),.009,.020,a);
+  }
+  break;
+ }
+ case 'gateward':{
+  // Shield's dominant art motif: dark 8-way face, smaller bronze spiral
+  // central medallion with amber glow, embossed helmet and golden laurel.
+  // Thick red-inlaid corner pads interrupt the ivory perimeter silhouette.
+  const point=(r,a)=>[r*Math.sin(a),r*Math.cos(a)];
+  const outline=Array.from({length:8},(_,i)=>point(.374,(i+.5)*TAU/8));
+  panel('metal','darkBronze',outline,.071,.010,0,0,.095);
+  panel('shell','graphite',outline.map(([x,y])=>[x*.98,y*.98]),.056,.006,0,0,.133);
+  const z=.196;
+  for(let k=0;k<8;k++){
+   const q=outline[k],r=outline[(k+1)%8],n=[(q[0]+r[0])*.5,(q[1]+r[1])*.5],a=Math.atan2(n[1],n[0])-PI/2;
+   const mix=(p,t)=>[p[0]*t+n[0]*(1-t),p[1]*t+n[1]*(1-t)];
+   const l=mix(q,.92),rr=mix(r,.92),p0=l.map(v=>v*.305),p1=rr.map(v=>v*.305),p2=rr.map(v=>v*.875),p3=l.map(v=>v*.875);
+   panel('metal','darkBronze',[p0,p1,p2,p3],.015,.004,0,0,z-.014);
+   panel('shell','graphite',[p0.map(v=>v*.97),p1.map(v=>v*.97),p2.map(v=>v*.979),p3.map(v=>v*.979)],.015,.003,0,0,z+.001);
+   for(const t of [0,1]){
+    const pa=t?p1:p0,pb=t?p2:p3;
+    curve('metal','bronze',[[pa[0],pa[1],z+.012],[pb[0],pb[1],z+.012]],.0036,{},6);
+   }
+   // Two linear perimeter strips meet a stepped art block. Their isolated
+   // surfaces are beveled depth solids, not flat outlines.
+   const topA=q.map(v=>v*.93),topB=r.map(v=>v*.93),inA=q.map(v=>v*.84),inB=r.map(v=>v*.84);
+   panel('ceramic','bone',[topA,topB,inB,inA],.025,.004,0,0,.205);
+   curve('metal','brass',[[q[0]*.973,q[1]*.973,.218],[r[0]*.973,r[1]*.973,.218]],.004,{},7);
+   const [cx,cy]=n;
+   const rot=(x,y)=>[cx+x*Math.cos(a)-y*Math.sin(a),cy+x*Math.sin(a)+y*Math.cos(a)];
+   const pad=[[-.071,-.028],[-.076,.004],[-.050,.021],[.050,.021],[.076,.004],[.071,-.028]].map(([u,v])=>rot(u,v));
+   panel('metal','bronze',pad,.061,.005,0,0,.118);
+   panel('metal','brass',pad.map(([u,v])=>[cx+(u-cx)*.91,cy+(v-cy)*.88]),.050,.003,0,0,.144);
+   const red=[[-.053,-.027],[-.049,.007],[.049,.007],[.053,-.027]].map(([u,v])=>rot(u,v));
+   panel('shell','red',red,.018,.003,0,0,.195);
+   // Edge bolts connect the segmented trim visually.
+   for(const u of [-.054,.054]){
+    const p=rot(u,.001);
+    bead('metal','bronze',.009,p[0],p[1],.221,{sz:.45},1);
+   }
+   for(const e of [p2,p3])bead('metal','bronze',.012,e[0]*.91,e[1]*.91,z+.015,{sz:.51},1);
+   // Art laurels point outward from the hub. Gold foliage is long enough
+   // to read at isometric zoom, with an embossed center stem.
+   if(Math.abs(n[0])>.05||n[1]<0){
+    const toward=new T.Vector2(n[0],n[1]).normalize();
+    const origin=new T.Vector2(n[0]*.39,n[1]*.39);
+    for(const side of [-1,1]){
+     const local=(u,v)=>[origin.x+u*Math.cos(a)-v*Math.sin(a),origin.y+u*Math.sin(a)+v*Math.cos(a),z+.017];
+     const path=[[0,0],[side*.019,.035],[side*.027,.073],[side*.014,.118]].map(([u,v])=>local(u,v));
+     curve('metal','darkBronze',path,.0028,{},10);
+     for(let i=0;i<5;i++){
+      const v=.015+i*.021,u=side*(.004+.024*Math.sin(i/4*PI*.8)),p=local(u,v);
+      oval('metal',i%2?'edge':'brass',p[0]+side*.002*Math.cos(a),p[1]+side*.002*Math.sin(a),p[2]+.004,.011,.020,a-side*.72);
+     }
+    }
+   }
+  }
+  // Top centered Roman crest and raised ceremonial helmet silhouette.
+  const helmY=.239,helmZ=.215;
+  const helm=[[-.047,.012],[-.045,.033],[-.021,.047],[.022,.047],[.047,.031],[.044,.008],[.022,-.005],[.021,-.035],[.010,-.053],[-.012,-.045],[-.020,-.014],[-.031,-.004]];
+  panel('metal','darkBronze',helm,.012,.005,0,helmY,helmZ);
+  panel('metal','brass',helm.map(([x,y])=>[x*.91,y*.91]),.010,.004,0,helmY,helmZ+.009);
+  panel('metal','darkBronze',[[-.031,.012],[.031,.012],[.020,-.002],[.007,.003],[-.006,-.017],[-.015,-.002],[-.024,-.004]],.006,.001,0,helmY,helmZ+.017);
+  for(let i=0;i<9;i++){
+   const a0=PI*.06+PI*.88*i/9,a1=PI*.06+PI*.88*(i+1)/9;
+   const p=[[.047*Math.cos(a0),.047*Math.sin(a0)],[.077*Math.cos(a0),.077*Math.sin(a0)],[.077*Math.cos(a1),.077*Math.sin(a1)],[.047*Math.cos(a1),.047*Math.sin(a1)]];
+   panel('metal',i%2?'bronze':'brass',p,.011,.002,0,helmY+.020,helmZ+.007);
+  }
+  const hub=.103;
+  tube('metal','darkBronze',hub,hub*1.06,.025,0,0,.232,{rx:PI/2},28);
+  ring('metal','bronze',hub*.95,.007,0,0,.252,{},TAU,28);
+  ring('metal','brass',hub*.83,.0048,0,0,.258,{},TAU,28);
+  for(let i=0;i<12;i++){
+   const a=i*TAU/12,pts=[.031,.051,.074,.089].map((r,j)=>[r*Math.cos(a+(j/3)*.68),r*Math.sin(a+(j/3)*.68),.260+.004*Math.sin(j*1.1)]);
+   curve('metal','bronze',pts,.0058,{},10);
+  }
+  medallion(0,0,.267,.033,'warm');
+  // Rear relief ribs, medallion and leather straps; plate rear is in front
+  // of the same unchanged transverse grip station.
+  ring('metal','bronze',.064,.007,0,0,.047,{},TAU,22);
+  for(let i=0;i<8;i++){
+   const a=i*TAU/8;
+   const p=point(.072,a),q=point(.285,a);
+   rod('metal','bronze',[p[0],p[1],.052],[q[0],q[1],.050],.0064,10);
+  }
+  for(const sign of [-1,1]){
+   curve('metal','bronze',[[sign*.106,-.24,.046],[sign*.143,-.1,.044],[sign*.138,.10,.044],[sign*.107,.24,.046]],.012,{},14);
+   panel('grip','leather',[[-.023,-.125],[-.023,.125],[.023,.125],[.023,-.125]],.013,.003,sign*.16,0,.037);
+   for(const y of [-.124,.124])panel('metal','brass',[[-.033,-.014],[.033,-.014],[.033,.014],[-.033,.014]],.014,.004,sign*.16,y,.033);
+  }
+  tube('grip','charcoal',.037,.037,.186,0,0,0,{rz:PI/2},12);
+  for(const x of [-.099,.099])tube('metal','bronze',.046,.046,.025,x,0,0,{rz:PI/2},12);
+  break;
+ }
+ case 'rift-talons':{
+  // Distinct from a blade-on-handle silhouette: a real hollow ornate cuff
+  // surrounding the existing hand grip, with three hovering claw projections.
+  // The underlying rod still seats on the old rig's grip station.
+  grip(-.095,.102,.031);
+  const cx=.017;
+  const cuff=[[.076,-.098],[.088,-.091],[.090,-.062],[.086,-.023],[.078,.020],[.084,.071],[.105,.112],[.108,.16],[.097,.203],[.084,.216],[.071,.208],[.085,.164],[.085,.12],[.067,.087],[.062,.02],[.070,-.029],[.071,-.064],[.070,-.091],[.076,-.098]];
+  lathe('metal','darkBronze',cuff,cx,0,0,{},26);
+  // Open lip and wide ornamental bronze ring with laurel crest.
+  for(const [y,r] of [[-.088,.086],[-.057,.09],[.164,.108],[.207,.084]])ring('metal','brass',r,.0055,cx,y,0,{rx:PI/2},TAU,28);
+  for(let k=0;k<10;k++){
+   const q=k*TAU/10;
+   // small gilded leaf reliefs run round the open base, not a flat tube image.
+   panel('metal',k%2?'bronze':'edge',[[-.020,-.008],[-.009,-.013],[.023,.009],[.009,.015],[-.005,.007]],.005,.001,cx+.088*Math.sin(q),-.073,.088*Math.cos(q),{ry:q,rz:.31});
+  }
+  // Cream fractured outer armor, central purple window, architectural tier.
+  for(const side of [-1,1]){
+   const z=side*.086;
+   const border=[[-.073,-.048],[-.090,.015],[-.081,.070],[-.055,.125],[-.035,.184],[.045,.200],[.082,.162],[.092,.107],[.068,.064],[.060,-.008],[.033,-.050]];
+   panel('metal','bronze',border,.016,.004,cx,0,z);
+   panel('ceramic','bone',[[-.074,-.040],[-.081,.017],[-.063,.052],[-.015,.029],[.029,-.015],[.024,-.052]],.012,.003,cx,0,z+side*.011);
+   panel('ceramic','salt',[[-.043,.112],[-.035,.169],[.013,.192],[.052,.174],[.056,.139],[.011,.109]],.013,.004,cx,0,z+side*.012);
+   panel('shell','violet',[[-.053,.052],[-.056,.106],[-.014,.131],[.032,.102],[.065,.073],[.048,.032],[.015,.012]],.012,.003,cx,0,z+side*.014);
+   curve('metal','brass',[[cx-.065,.049,z+side*.018],[cx-.069,.103,z+side*.018],[cx-.016,.142,z+side*.018],[cx+.037,.11,z+side*.017],[cx+.069,.073,z+side*.018]],.004,{},16);
+   for(let k=0;k<4;k++){
+    const x=-.036+k*.023;
+    curve('hot','purple',[[cx+x,.050,z+side*.022],[cx+x+.014,.078,z+side*.022],[cx+x,.108,z+side*.022]],.0019,{},7);
+   }
+   // Roman arcade visible across the upper cuff edge.
+   for(let k=0;k<4;k++)cageArch(cx-.055+.035*k,.171,z+side*.013,.028,.023,.006,side);
+   laurel(cx-.021,-.018,z+side*.021,.055,.056,-1);
+   laurel(cx+.036,.055,z+side*.023,.047,.067,1);
+   medallion(cx+.015,.192,z+side*.023,.033,'purple');
+  }
+  // Separate curved crystalline claws. Five radial vertices per section
+  // preserve faceted gradients and visible thickness from every angle.
+  for(let k=0;k<3;k++){
+   const x=-.062+k*.083, start=.203+.009*(k%2), length=[.330,.446,.352][k],hook=[.075,.124,.091][k];
+   const rings=Array.from({length:13},(_,i)=>{
+    const t=i/12,w=(1-t)**.8*(.029+(k===1?.007:0))+.0015;
+    const xx=x+.026*Math.sin(t*PI)+hook*t*t+.034*Math.sin(t*PI*.5);
+    const yy=start+length*t,zz=(k-1)*.026+.054*Math.sin(t*PI*1.26);
+    return Array.from({length:6},(_,j)=>[xx+Math.cos(j*TAU/6)*w,yy,zz+Math.sin(j*TAU/6)*w*.78]);
+   });
+   const data=[];
+   for(let i=0;i<rings.length-1;i++)for(let j=0;j<6;j++){
+    const q=(j+1)%6,a=rings[i][j],b=rings[i][q],c=rings[i+1][j],d=rings[i+1][q];data.push(...a,...c,...b,...b,...c,...d);
+   }
+   for(let i=0;i<6;i++){
+    let j=(i+1)%6;
+    data.push(x,start,(k-1)*.026,...rings[0][i],...rings[0][j]);
+    const end=rings.at(-1);data.push(...end[j],...end[i],end.reduce((s,p)=>s+p[0],0)/6,end[0][1],end.reduce((s,p)=>s+p[2],0)/6);
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.computeVertexNormals();
+   add('crystal',k===1?'paleCrystal':'crystalLilac',g);
+   curve('hot','lilac',rings.map(p=>p[0]),.0020,{},24);
+   curve('hot','purple',rings.filter((_,i)=>i%2===0).map(p=>p[3]),.0026,{},20);
+   for(let i=1;i<rings.length-2;i+=2){
+    curve('hot','lilac',[rings[i][1],rings[i+1][3],rings[i+2][1]],.0012,{},5);
+   }
+  }
+  break;
+ }
+
+ }
+ const mats=materials(T);
+ for(const [key,b] of batches){
+  const g0=new T.BufferGeometry();g0.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g0.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g0.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g0.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3));
+  const g=g0;g.setIndex(b.index);
+  g.computeBoundingBox();g.computeBoundingSphere();
+  const mesh=new T.Mesh(g,mats[b.role]);mesh.name=key;mesh.castShadow=false;mesh.receiveShadow=b.role!=='hot';root.add(mesh);
+ }
+ return root;
+}
+export function createHeavyProp(T,id,{mirror=false}={}){
+ if(!HEAVY_PROP_IDS.includes(id))throw new RangeError('Unknown heavy concept: '+id);
+ let byId=cache.get(T);if(!byId){byId=new Map();cache.set(T,byId);}
+ if(!byId.has(id))byId.set(id,template(T,id));
+ const p=byId.get(id).clone(true);if(mirror)p.scale.x=-1;
+ p.userData.armamentId=id; p.userData.conceptId=id;return p;
+}

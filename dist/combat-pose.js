@@ -320,18 +320,20 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    mesh.castShadow=false;mesh.receiveShadow=false;mesh.renderOrder=53;mesh.frustumCulled=false;
   });return object;
  }
- function equip(id){
+ function equip(id,propId=id){
   if(!IDS.includes(id))return false;
   equipped=id;
-  if(!cache.has(id)){
-   const a=createArmament(T,id);
-   const second=id==='weavers'?createArmament(T,id,{mirror:true}):null;
+  const cacheId=propId===id?id:id+':'+propId;
+  if(!cache.has(cacheId)){
+   const a=createArmament(T,propId);
+   const second=id==='weavers'?createArmament(T,propId,{mirror:true}):null;
    rollStow.prepare(a);rollStow.prepare(second);
-   cache.set(id,{a,second,eye:prepFirst(a.clone(true)),eye2:second?prepFirst(second.clone(true)):null});
+   const archived=propId===id;
+   cache.set(cacheId,{a,second,eye:archived?prepFirst(a.clone(true)):null,eye2:archived&&second?prepFirst(second.clone(true)):null});
   }
-  entry=cache.get(id);rollStow.reset();mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
+  entry=cache.get(cacheId);rollStow.reset();mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
   mounts[0].add(entry.a);if(entry.second)mounts[1].add(entry.second);
-  (id==='aegis'?left:right).payload.add(entry.eye);
+  if(entry.eye)(id==='aegis'?left:right).payload.add(entry.eye);
   if(entry.eye2)left.payload.add(entry.eye2);
   return true;
  }
@@ -542,7 +544,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   }
   if(!visible||rolling&&!stow)return;
   if(stow){
-   if(dockOnly||!stow.solve){poseArmamentDetail?.(entry.a,'idle',0,reduced);if(entry.second)poseArmamentDetail?.(entry.second,'idle',0,reduced);rollStow.dock(equipped,entry,stow.dock);return;}
+   if(dockOnly||!stow.solve){poseArmamentDetail?.(entry.a,'idle',0,reduced,time);if(entry.second)poseArmamentDetail?.(entry.second,'idle',0,reduced,time);rollStow.dock(equipped,entry,stow.dock);return;}
    rollStow.capture();mounts[0].visible=true;mounts[1].visible=equipped==='weavers';
    frame=null;move*=stow.carry;weight*=stow.carry;reaction*=stow.carry;leanX=leanZ=idleLeanY=stanceX=stanceY=stanceZ=stanceTurn=0;castArt=hitArt=armedIdle=chargeArt=null;
    carrySupport*=stow.carry;carryLoad*=stow.carry;
@@ -557,15 +559,17 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const impact=!reduced&&!staged&&Number.isFinite(reaction)?clamp(reaction,-1,1):0;
   if(poseArmamentDetail){
    const propPhase=poseFrame?.phase??'idle',progress=poseFrame?.phaseProgress??0;
-   poseArmamentDetail(entry.a,propPhase,progress,reduced);
-   if(entry.second)poseArmamentDetail(entry.second,propPhase,progress,reduced);
+   poseArmamentDetail(entry.a,propPhase,progress,reduced,time);
+   if(entry.second)poseArmamentDetail(entry.second,propPhase,progress,reduced,time);
    if(first&&!staged){
-    poseArmamentDetail(entry.eye,propPhase,progress,reduced);
-    if(entry.eye2)poseArmamentDetail(entry.eye2,propPhase,progress,reduced);
+    if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}}
+    poseArmamentDetail(entry.eye,propPhase,progress,reduced,time);
+    if(entry.eye2)poseArmamentDetail(entry.eye2,propPhase,progress,reduced,time);
    }
   }
   if(first&&!staged){
    if(!viewmodel.visible)return;
+   if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}}
    sampleRequested(eyePoses[equipped],phase,vf,poseFrame,variant,true);
    const aspect=viewmodel.parent?.aspect??1.4;
    const fov=viewmodel.parent?.fov??55;

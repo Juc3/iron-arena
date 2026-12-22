@@ -316,3 +316,8 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 
 #attackAlt2[data-charge="holding"]{border-color:#e1ae6a}
 #attackAlt2[data-charge="release"]{outline:2px solid #ffc679;outline-offset:2px}
+
+#recordConcept{margin:8px 0;border:1px solid #97b39a40;border-radius:6px;padding:0 8px 8px}
+#recordConcept[hidden]{display:none}#recordConcept:not([open]){padding-bottom:0}
+#recordConceptImage{display:block;width:100%;height:auto;border:1px solid #bba77c44;border-radius:4px;margin:4px 0 7px}
+#recordConceptLink:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
