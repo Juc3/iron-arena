@@ -134,6 +134,12 @@ function createTemplate(T,id){
     [.026,.81,side*.027]],.007,hot);
    for(const [x,y,z] of [[-.051,.29,.063],[-.044,.46,.061],[-.034,.625,.054]])jewel('base','brass',.021,x,y,side*z,metal,{sz:.48});
   }
+  // Forged blade cheeks carry segmented deep-blue enamel between the
+  // functional ridge and the silver cutting faces. No extras on the grip.
+  for(const z of [-1,1]){
+   panel('base','enamel',[[.013,.30],[.048,.336],[.048,.595],[.025,.674],[.01,.599]],.009,.004,0,0,z*.040);
+   panel('base','tide',[[.017,.41],[.037,.434],[.036,.502],[.016,.475]],.008,.002,0,0,z*.049);
+  }
   tube('base','gunmetal',.063,.091,0,.20,0,metal,{},.065,8);
   tube('detail-ferrule','bronze',.072,.039,0,.182,0,metal,{},.075,8);
   for(const z of [-.073,.073])jewel('detail-ferrule','silver',.025,0,.183,z,metal,{sz:.43});
@@ -163,6 +169,12 @@ function createTemplate(T,id){
   for(const sign of [-1,1]){
    tube('base','ruby',.198,.159,sign*.213,.817,0,shell,xrod,.183,8);
    tube('base','gunmetal',.143,.103,sign*.143,.817,0,metal,xrod,.152,8);
+   // Heat-sink flutes are broad enough to read from the isometric view.
+   // Keep the flat working dies and their original axial stroke.
+   for(let i=0;i<8;i++){
+    const a=i*Math.PI*.25, y=.817+.181*Math.cos(a), z=.181*Math.sin(a);
+    draw('base',metal,i%2?'graphite':'bronze',shape(T,[[-.033,-.011],[.019,-.014],[.041,0],[.018,.013],[-.034,.011]],.020,.004),sign*.212,y,z,{rx:a-Math.PI*.5});
+   }
    const die=sign<0?'detail-die-left':'detail-die-right';
    tube('base','edge',.163,.056,sign*.306,.817,0,metal,xrod,.178,8);
    tube(die,'steel',.126,.062,sign*.351,.817,0,metal,xrod,.149,8);
@@ -199,6 +211,7 @@ function createTemplate(T,id){
   const fin=[[.038,1.058],[.113,1.11],[.152,1.248],[.112,1.333],[.016,1.468],[.048,1.241]];
   for(const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
    draw('base',metal,'edge',shape(T,fin,.029,.011),0,0,0,{ry:angle});
+   draw('base',shell,'enamel',shape(T,[[.060,1.10],[.099,1.135],[.130,1.249],[.095,1.316],[.056,1.35],[.069,1.24]],.012,.004),Math.sin(angle)*.020,0,Math.cos(angle)*.020,{ry:angle});
    draw('base',hot,'cyan',shape(T,[[.051,1.144],[.078,1.187],[.086,1.272],[.064,1.3],[.057,1.213]],.007,0),Math.sin(angle)*.04,0,Math.cos(angle)*.04,{ry:angle});
   }
   break;
@@ -213,6 +226,9 @@ function createTemplate(T,id){
     [.122,.314,sign*.051,.041,.028],[.218,.396,sign*.041,.038,.025],
     [.236,.493,sign*.025,.035,.026],[.195,.596,sign*.015,.027,.019],[.136,.675,0,.008,.005]],metal,6);
    curve('detail-pressure-rails','purple',[[.005,.16,sign*.067],[.057,.267,sign*.084],[.157,.351,sign*.079],[.211,.443,sign*.063],[.198,.532,sign*.049]],.022,shell);
+   // Two tapered leaf springs carry load between the hub and the rail.
+   // They move with the rail mechanism, and don't fill its open silhouette.
+   loft('detail-pressure-rails','ruby',[[.026,.194,sign*.059,.019,.014],[.063,.267,sign*.065,.019,.015],[.135,.334,sign*.058,.014,.013]],shell,6);
    curve('detail-pressure-rails','violet',[[.037,.242,sign*.102],[.131,.329,sign*.101],[.205,.406,sign*.084],[.217,.497,sign*.069]],.008,hot);
   }
   curve('base','brass',[[-.121,.13,0],[-.074,.161,.045],[.006,.174,.039],[.106,.16,0]],.025);
@@ -246,6 +262,14 @@ function createTemplate(T,id){
    for(const y of [-.125,.147])jewel('base','silver',.027,sign*.127,y,.014,metal,{sz:.52});
    curve('base','silver',[[sign*.029,.035,.242],[sign*.144,.154,.214],[sign*.225,.237,.170]],.017);
    curve('base','cyan',[[sign*.071,-.19,.195],[sign*.141,-.11,.217],[sign*.217,-.019,.182]],.010,hot);
+  }
+  // Three-tone enamel and raised rivet rows put a readable load path
+  // between the tucked outer rim and the domed knockback lens.
+  for(const sign of [-1,1]){
+   panel('base','gunmetal',[[sign*.080,-.055],[sign*.193,-.035],[sign*.242,-.069],[sign*.186,-.129],[sign*.104,-.146]],.012,.006,0,0,.213);
+   for(const [x,y,z] of [[.218,.178,.182],[.270,.094,.172],[.222,-.136,.174]]){
+    jewel('base','brass',.024,sign*x,y,z,metal,{sz:.56});
+   }
   }
   tube('base','ink',.040,.192,0,0,0,shell,xrod,.040,10);
   for(const x of [-.10,.10])tube('base','bronze',.056,.048,x,0,0,metal,xrod,.056,8);
@@ -310,7 +334,8 @@ function createTemplate(T,id){
   for(const x of [-.106,.106])jewel('base','cyan',.031,x,-.114,.153,hot,{sz:.45});
   for(let i=0;i<6;i++){
    const a=i*Math.PI/3;
-   box('iris-'+i,'steel',.070,.11,.032,Math.cos(a)*.090,Math.sin(a)*.090,.165,metal,{rz:a+Math.PI*.25});
+   const plate=shape(T,[[-.032,-.045],[-.024,-.063],[.031,-.038],[.020,.038],[-.010,.057],[-.035,.031]],.021,.004);
+   draw('iris-'+i,metal,'steel',plate,Math.cos(a)*.090,Math.sin(a)*.090,.165,{rz:a+Math.PI*.25});
   }
   jewel('actuator','violet',.102,0,0,.163,hot,{sz:.37});
   break;

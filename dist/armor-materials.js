@@ -79,7 +79,21 @@ export function applyArmorMaterials(T,roots,{touch=false,deferUpload=false,loadT
  for(const root of roots)root.traverse(mesh=>{
   const m=mesh.material;
   if(!mesh.isMesh||!m?.isMeshStandardMaterial||Array.isArray(m)||m.emissiveIntensity>.50&&m.emissive?.getHex()!==0||m.transparent)return;
-  // Keep very dark gasket interiors unpainted. Preserve the artist's color, including vertex colors.
+  // A maker's painted or baked surface takes priority over the shared finish.
+  if(m.map||m.normalMap||m.roughnessMap||m.metalnessMap||m.aoMap)return;
+  // Bellows, seals and rubber housings are not scratched steel. Keep the
+  // underlying authored color and make them a subdued dielectric finish.
+  const role=(m.name||'').toLowerCase();
+  if(/graphite|bellows|rubber|gasket|(?:^|[^a-z])seal(?:$|[^a-z])/.test(role)){
+   if(!originals.has(m)){
+    const copy=m.clone();copy.name=(m.name||'Seal')+' / matte elastomer';
+    copy.metalness=Math.min(.16,copy.metalness);copy.roughness=Math.max(.74,copy.roughness);
+    copy.envMapIntensity=.46;originals.set(m,copy);
+   }
+   mesh.material=originals.get(m);return;
+  }
+  // Preserve the artist's color and let mechanically distinct polished trim,
+  // glazed enamel and cast housings keep their different roughness.
   const type=m.metalness>=.37?'alloy':'ceramic';
   if(!uvForMesh(T,mesh,type))return;
   mapped++;
@@ -88,7 +102,10 @@ export function applyArmorMaterials(T,roots,{touch=false,deferUpload=false,loadT
   if(map){
    copy.map=map; copy.normalMap=normal; copy.roughnessMap=orm;copy.metalnessMap=orm;copy.aoMap=orm;
    copy.normalScale.setScalar(type==='alloy'?.86:.68);copy.aoMapIntensity=.57;
-   copy.roughness=Math.max(.40,copy.roughness); copy.envMapIntensity=type==='alloy'?1.12:.86;
+   const polished=/anodized|titanium|bronze|terminal|glazed|vitreous|enamel/.test(role);
+   const rugged=/cast|undercarriage|liner/.test(role);
+   copy.roughness=Math.max(rugged?.42:polished?.29:.36,copy.roughness);
+   copy.envMapIntensity=type==='alloy'?(polished?1.2:1.07):(polished?1.02:.82);
   }
   copy.name=(m.name?m.name+' · ':'')+type+' / etched finish';
   originals.set(m,copy);mesh.material=copy;

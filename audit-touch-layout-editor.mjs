@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {cleanTouchLayout,fitTouchControl,installTouchLayout,sharesTouchView,TOUCH_LAYOUT_CONTROLS,touchLayoutConflict} from './dist/touch-layout.js';
-const required=['stick','orbit','roll','attack','attackAlt1','attackAlt2','cast','practice','lock','cycle','audit','retryEndless','retryRail','modelExit','modelPrev','modelNext','playSwing'];
+const required=['stick','orbit','roll','attack','attackAlt1','attackAlt2','protocolCast','cast','practice','lock','cycle','audit','retryEndless','retryRail','modelExit','modelPrev','modelNext','playSwing'];
 assert.deepEqual(TOUCH_LAYOUT_CONTROLS.map(x=>x.id),required);
 const clean=cleanTouchLayout({landscape:{attack:{x:99,y:-2,size:10},noise:{x:1,y:1,size:120}},portrait:{stick:{x:0,y:0,size:500},roll:{x:'0',y:1,size:50}}});
 assert.deepEqual(clean,{landscape:{attack:{x:1,y:0,size:44}},portrait:{stick:{x:0,y:0,size:126}}});
@@ -48,3 +48,26 @@ assert(get('stick').classList.contains('touch-relocated'));
 get('editTouchLayout').ev.click();get('touchLayoutReset').ev.click();get('touchLayoutSave').ev.click();
 assert(!get('stick').classList.contains('touch-relocated'));
 console.log('PASS touch editor: coverage, safe bounds, overlap block, drag, resize, persistence, cancel/reset and orientation separation.');
+
+// The editor can open from a mode where both controls are hidden. Its
+// fallback must reconstruct the same safe-area right rail as the runtime.
+const {readFileSync}=await import('node:fs');
+const css=readFileSync(new URL('./dist/arena.css',import.meta.url),'utf8');
+assert.match(css,/#lock\{[^}]*bottom:var\(--touch-lock-bottom\)[^}]*min-height:48px/);
+assert.match(css,/#protocolCast\{[^}]*bottom:calc\(var\(--touch-lock-bottom\) \+ 66px\)[^}]*min-height:48px/);
+get('editTouchLayout').ev.click();
+for(const [w,h,left,right,bottom] of [[320,568,0,0,0],[390,844,0,0,34],[499,856,0,0,0],[844,390,44,44,21],[568,320,0,0,0]]){
+ doc.documentElement={clientWidth:w,clientHeight:h};
+ safe.rect={left,top:0,width:w-left-right,height:h-bottom};resize();
+ const read=id=>{
+  const el=area.children[required.indexOf(id)],style=el.style;
+  return {x:parseFloat(style.left)/100,y:parseFloat(style.top)/100,size:parseFloat(style.width)/100*safe.rect.width};
+ };
+ const cast=read('protocolCast'),lock=read('lock');
+ assert(Math.abs((lock.y-cast.y)*safe.rect.height-66)<1e-7);
+ assert.equal(touchLayoutConflict('protocolCast',cast,{lock},safe.rect.width,safe.rect.height),null);
+}
+get('touchLayoutCancel').ev.click();
+const priorLayout={portrait:{roll:{x:.8,y:.75,size:65}},landscape:{lock:{x:.8,y:.2,size:59}}};
+assert.deepEqual(cleanTouchLayout(priorLayout),priorLayout);
+console.log('PASS right-rail Cast/Unlock separation at five phone viewports with safe areas; legacy layouts unchanged.');

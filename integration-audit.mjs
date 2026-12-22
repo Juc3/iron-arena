@@ -62,13 +62,18 @@ const auditedResolveHit=(frame,origin,...rest)=>{
  if(frame?.canHit)inspectEnemyHit?.(frame,origin,...rest);
  return resolveHit(frame,origin,...rest);
 };
-const globals={...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+import {normalizeGameTempo,gameTempoForMode} from './dist/game-tempo.js';
+import * as Spell from './dist/combat-spells.js';
+import * as ForgeCombo from './dist/forge-combos.js';
+import * as ForgeCharge from './dist/forge-charge.js';
+import {spellVisuals} from './dist/spell-fx.js';
+const globals={spellVisuals,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -316,7 +321,7 @@ try{
  els.get('models').events.click();frame(1);assert.equal(state().modelIndex,0);els.get('modelNext').events.click();frame(1);assert.equal(state().modelIndex,1);els.get('modelExit').events.click();assert.equal(state().modelIndex,-1);
  els.get('audit').events.click();assert(els.get('report').open);
  const oldPos=state().state.x,oldRolls=state().state.rolls,baseCount=state().density.stats().triangles;
- assert.equal(baseCount,131840);assert.equal(state().density.stats().cached,false);
+ assert.equal(baseCount,144440);assert.equal(state().density.stats().cached,false);
  const swapped=[];
  for(const id of ['cobalt-noir','ivory-monument','ember-graphic','ink-and-brass','original']){
   els.get('artStyle').value=id;els.get('artStyle').events.change();assert.equal(state().styles.stats().style,id);swapped.push(els.get('styleDescription').textContent);
@@ -407,6 +412,78 @@ try{
  frame(1);assertDockAfterDeath();frame(90);assertDockAfterDeath();
  console.log('PASS Endless: real defeat, pause-safe next enemy, preserved reserves; lethal hits in both modes automatically clear the arena and return to dock.');
 
+ // Test the actual Debug selector and game loop with one second of input at
+ // each pace. Guided drills retain the same number of scored ticks.
+ assert.equal(els.get('gameTempo').value,'115');
+ const measureTempo=(mode,value)=>{
+  const control=els.get('gameTempo');control.value=String(value);control.events.change();
+  els.get('practice').events.click();els.get('mode-'+mode).events.click();
+  const {x,z}=state().state;down('KeyW');frame(60);up('KeyW');
+  const data=state();return {distance:Math.hypot(data.state.x-x,data.state.z-z),ticks:data.practice.ticks};
+ };
+ const original=measureTempo('combat',100),faster=measureTempo('combat',115),fastest=measureTempo('combat',125);
+ assert(faster.distance>original.distance*1.10&&faster.distance<original.distance*1.25);
+ assert(fastest.distance>faster.distance);
+ assert.equal(measureTempo('timing',100).ticks,measureTempo('timing',125).ticks);
+ console.log('PASS game tempo: movement in one second (original/faster/fastest)',[original,faster,fastest].map(r=>r.distance.toFixed(2)).join('/'),'meters; guided drill ticks unchanged.');
+ // Verify the hit-confirmed route's actual button cue and input.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();
+ const opener=forgeMoveFor('rivet',0),next=ForgeCombo.forgeFollowupFor(opener.action);
+ assert(startAttack(state().combatant,opener,state().state.heading));
+ const opening=state().combatant.attack;opening.confirmedHit=true;
+ opening.elapsed=opener.windup+opener.active+opener.recovery*next.finish-.02;
+ const linkButton=els.get(attackControls[next.slot]);
+ state().state.stamina=0;frame(1);assert.equal(linkButton.dataset.link,'false');
+ opening.elapsed=opener.windup+opener.active+opener.recovery*next.finish+.001;
+ state().state.stamina=100;paint(0);assert.equal(linkButton.dataset.link,'true');assert.equal(linkButton.dataset.ready,'true');
+ const follow=pointer(91,250,690);linkButton.events.pointerdown(follow);linkButton.events.pointerup(follow);frame(1);
+ assert.equal(state().combatant.attack.spec.name,next.move.name);
+ assert.equal(state().combatant.attack.spec.combo,true);assert.equal(linkButton.dataset.link,'false');
+ // The optional charge must use the real Attack 3 touch capture/release.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ const chargeToggle=els.get('forgeCharge'),third=els.get('attackAlt2');
+ chargeToggle.checked=true;chargeToggle.events.change();const press=pointer(92,255,690);
+ third.events.pointerdown(press);frame(3);assert.equal(state().combatant.attack,null);
+ assert.equal(third.dataset.charge,'holding');third.events.pointercancel(press);frame(2);
+ assert.equal(state().combatant.attack,null);assert.equal(state().forgeCharge.hold,null);
+ third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(1);
+ assert.equal(third.dataset.charge,'release');third.events.pointerup(press);frame(2);
+ assert.equal(state().combatant.attack.spec.charged,true);assert.equal(state().combatant.attack.spec.name,ForgeCharge.forgeChargedMoveFor(state().lab.weapon).name);
+ chargeToggle.checked=false;chargeToggle.events.change();
+ console.log('PASS alternate attack touch charge: opt-in, capture, ready cue, cancellation and charged release.');
+ // Exercise Combat Cast through the same DOM handlers as a phone tap.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ assert.equal(els.get('protocolCast').hidden,false);
+ els.get('protocolCast').events.click();frame(5);
+ assert.match(els.get('combatCue').textContent,/Lock a live machine first/);
+ els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame();
+ const foe=state().lab.mob;foe.target.x=0;foe.target.z=-3;foe.grace=20;
+ state().state.x=0;state().state.z=-7;frame(2);
+ assert.equal(state().locked,foe.target);
+ els.get('protocolCast').events.click();frame(45);
+ assert.equal(foe.actor.hp,foe.actor.maxHp-15);
+ assert.match(els.get('protocolReadout').textContent,/s$/);
+ // Cancel a paid-looking windup via dodge without charging the spell.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ els.get('protocolSelect').value='shell';els.get('protocolSelect').events.change();
+ down('KeyC');up('KeyC');assert(state().protocol.pending);
+ down('Space');up('Space');frame(2);
+ assert.equal(state().protocol.pending,null);assert.equal(state().protocol.cooldown,0);
+ frame(60);down('KeyC');up('KeyC');frame(24);
+ assert(state().protocol.shell>0);
+ els.get('practice').events.click();els.get('mode-endless').events.click();frame(2);
+ assert.equal(state().protocol.shell,0);
+ els.get('protocolSelect').value='arc';els.get('protocolSelect').events.change();
+ const wave=state().lab.mob;
+ wave.target.x=0;wave.target.z=-3;wave.grace=20;wave.actor.hp=12;
+ state().state.x=0;state().state.z=-7;frame(2);
+ els.get('protocolCast').events.click();frame(39);
+ assert.equal(wave.actor.hp,0);assert.equal(wave.target.group.visible,false);
+ frame(38);assert.notEqual(state().lab.mob,wave);assert(state().lab.mob);
+ els.get('practice').events.click();els.get('mode-rail').events.click();frame();
+ assert.equal(els.get('protocolCast').hidden,true);
+ console.log('PASS Combat Cast touch entry: lock is distinct from cast, Arc hits once, cooldown indicator, hidden in guided drills.');
  let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
  const lastFrame=rendered,x=state().state.x;frame(70);
  assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);

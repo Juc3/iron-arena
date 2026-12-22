@@ -25,10 +25,10 @@ const maskRenderer={isWebGLRenderer:true,getDrawingBufferSize:v=>v.set(390,844),
 outline.update(true,390,844);outline.renderMask(maskRenderer,maskCamera);
 assert.equal(outline.stats().draws,2);
 const standard=outline.stats();
-assert.deepEqual(density.stats(),{level:'base',cached:false,triangles:131840});
+assert.deepEqual(density.stats(),{level:'base',cached:false,triangles:before.reduce((n,[,g])=>n+triangleCount(g),0)});
 assert.equal(hits.length,6);
 assert.equal(await density.set('detail'),'detail');
-assert.deepEqual(density.stats(),{level:'detail',cached:true,triangles:263680});
+assert.deepEqual(density.stats(),{level:'detail',cached:true,triangles:before.reduce((n,[,g])=>n+2*triangleCount(g),0)});
 assert.equal(hits.length,12);assert(hits.slice(6).every(p=>/\/ultra\/[^/]+\.glb$/.test(p)));
 outline.update(true,390,844);outline.renderMask(maskRenderer,maskCamera);
 const ultra=outline.stats();
@@ -57,6 +57,6 @@ for(const [m,g,material,name,matrix] of before){
 await density.set('base');
 assert(before.every(([m,g])=>m.geometry===g));assert.equal(hits.length,12);
 await density.set('detail');assert.equal(hits.length,12);
-console.log('PASS new default: 131,840 triangles; Ultra: 263,680, exact 2× on each of '+before.length+' unchanged meshes. 6 Standard reads, 6 lazy Ultra, cache and exact rollback.');
+console.log('PASS new default and Ultra: exact 2× on each of '+before.length+' unchanged meshes. 6 Standard reads, 6 lazy Ultra, cache and exact rollback.');
 console.log('Outline (Standard / Ultra):',standard,ultra);
 assert.equal(ultra.draws,2,'Ultra must preserve visible outline');

@@ -6,6 +6,8 @@ import {makeFoundryHero} from './dist/roster-runtime.js';
 import {ARMAMENT_ART,createArmament,poseArmamentDetail} from './dist/combat-art.js';
 import {makeCombatPose} from './dist/combat-pose.js';
 import {forgeContactTwist} from './dist/forge-actions.js';
+import {forgeChargedMoveFor} from './dist/forge-charge.js';
+import {forgeFollowupFor} from './dist/forge-combos.js';
 import {FORGE_MOVES} from './dist/forge-moves.js';
 
 const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
@@ -40,7 +42,10 @@ function sample(move,p,off=false){
  return {dir,center:prop.localToWorld(pt(center[move.id]))};
 }
 const results=[];
-for(const moves of Object.values(FORGE_MOVES))for(const move of moves)for(const off of move.id==='weavers'?[false,true]:[false]){
+const moves=Object.values(FORGE_MOVES).flat();
+const links=moves.map(move=>forgeFollowupFor(move.action).move);
+const charges=Object.keys(FORGE_MOVES).map(weapon=>forgeChargedMoveFor(weapon));
+for(const move of [...moves,...links,...charges])for(const off of move.id==='weavers'?[false,true]:[false]){
  const [a,b]=move.hitWindows?.[off?1:0]??[move.contactFrom,move.contactTo],p=(a+b)/2;
  pose.equip(move.id);
  const before=sample(move,p-.12,off),impact=sample(move,p,off);
@@ -51,7 +56,7 @@ for(const moves of Object.values(FORGE_MOVES))for(const move of moves)for(const 
  const twist=(phase,p)=>forgeContactTwist({move,phase,phaseProgress:p},off);
  assert.ok(twist('windup',0)===0);assert.ok(twist('recovery',1)===0);
  assert.equal(twist('windup',1),twist('active',0));assert.equal(twist('active',1),twist('recovery',0));
- results.push([move.action,off,centerDot]);
+ results.push([move.action,off,centerDot,move.combo]);
 }
 
 const hammer=createArmament(T,'anvil');hammer.updateMatrixWorld(true);
@@ -69,7 +74,7 @@ for(const [name,sign] of [['detail-die-left',-1],['detail-die-right',1]]){
  });
  assert.ok(points>8,name+' needs a real flat outward contact face');
 }
-assert.equal(results.length,18);
+assert.equal(results.length,42);
 const lo=Math.min(...results.map(x=>x[2]));
-const face=results.filter(x=>x[0].startsWith('anvil')).map(x=>x[2]);
-console.log('Prop contacts: '+results.length+' actual held poses across 15 moves, lead/off-hand and two-hand grips. Signed working-surface alignment ≥ '+lo.toFixed(3)+'; three Anvil flat dies '+face.map(x=>x.toFixed(3)).join(' / ')+'.');
+const face=results.filter(x=>x[0].startsWith('anvil')&&!x[3]).map(x=>x[2]);
+console.log('Prop contacts: '+results.length+' actual held poses across 15 moves, 15 links and five charges, lead/off-hand and two-hand grips. Signed working-surface alignment ≥ '+lo.toFixed(3)+'; three Anvil flat dies '+face.map(x=>x.toFixed(3)).join(' / ')+'.');

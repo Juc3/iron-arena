@@ -147,6 +147,12 @@ def rook():
         for yy in (-.49,-.40,-.31):
             block(root,"seal",(x*.342,yy,1.691),(.069,.029,.023),.004,side*.42)
         oval(root,"iron",(side*.338,.16,1.29),(.116,.213,.156),12,7)
+    slab(root,"seal",[(-.24,-.50),(.24,-.50),(.29,-.28),(.15,.06),(-.15,.06),(-.29,-.28)],1.811,.072,.014)
+    for side in (-1,1):
+        for i in range(3):
+            y=-.465+i*.140
+            slab(root,"ceramic",[(side*.047,y),(side*.216,y-.026),(side*.246,y+.052),(side*.071,y+.103)],1.851-i*.026,.057,.012)
+        tube(root,"oxide",[(side*.15,-.36,1.78),(side*.248,-.18,1.747),(side*.191,.035,1.66)],.027)
     # Central swan-like neck linkage with a long sensor pod, not a face on shoulders.
     cylinder(root,"seal",(0,-.42,1.68),(0,-.91,2.03),.115,.091,13)
     cylinder(root,"iron",(0,-.44,1.67),(0,-.88,1.98),.061,.058,12)
@@ -220,6 +226,15 @@ def ray():
         slab(fin,"rubber",black,.114,.022,.011)
         for j in range(4):
             block(fin,"metal",(side*(.37+j*.121),-.19-j*.036,.128),(.048,.083,.018),.004,side*-.34)
+        # Segmented encaustic flight markings span each wing without extra materials.
+        for i in range(3):
+            x=.78+i*.245
+            bands=[(side*(x+u),v) for u,v in [(0,-.104),(.17,-.035),(.22,.359),(.07,.455),(.047,.121)]]
+            if side<0:bands.reverse()
+            slab(fin,"ink",bands,.117,.018,.006)
+            tab=[(side*(x+u),v) for u,v in [(.041,.26),(.174,.303),(.182,.353),(.06,.374)]]
+            if side<0:tab.reverse()
+            slab(fin,"amber",tab,.131,.015,.003)
         # A skewed tip skid and side machine-readable amber separators.
         vane=[(side*x,y) for x,y in [(1.576,.318),(1.884,.251),(2.112,.280),(1.87,.435),(1.616,.568)]]
         if side<0:vane.reverse()

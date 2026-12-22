@@ -54,6 +54,9 @@ export function makeArena(T, scene) {
       const url=new URL('./roster/environment/stone-'+name+'.jpg',import.meta.url);
       loader.load(url.href,t=>{if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;done(t);photographed.needsUpdate=true;},undefined,()=>{});
     }
+    loader.load(new URL('./roster/environment/carved-limestone.webp',import.meta.url).href,t=>{
+      crust.image=t.image;crust.anisotropy=4;crust.needsUpdate=true;t.dispose();texAudit.carving='512 px authored limestone';
+    },undefined,()=>{});
     stream('Diffuse',true,t=>{photographed.map=t;noteMap('768px diffuse');});
     stream('nor_gl',false,t=>{photographed.normalMap=t;photographed.normalScale.set(.76,.76);noteMap('768px normal');});
     stream('Rough',false,t=>{photographed.roughnessMap=t;photographed.roughness=1;noteMap('512px roughness');});
@@ -174,9 +177,22 @@ export function makeArena(T, scene) {
      at(B,dark,a,side*3.28,1.115,R-1.05,1.15,.49,1.19,.9,'r');
    }
    at(gate?tunnelArch:nicheArch,weatheredArches,a,0,gate?4.38:3.91,R,1,1,1,high?1.09:.95,'sr');
+   // Raised pilaster panels and dentils pick out the masonry at touch-screen scale.
+   // All use existing batches; no new shadow casters or collision surfaces.
+   for(const side of [-1,1]){
+     const x=side*(gate?2.61:2.40);
+     at(B,dark,a,x,2.73,R-.768,.66,1.63,.12,.66,'r');
+     at(B,lime,a,x,2.73,R-.819,.53,1.48,.12,.86,'r');
+     for(const dx of [-.15,0,.15])at(B,brass,a,x+dx,2.73,R-.883,.037,1.17,.065,.87,'r');
+     for(const y of [1.96,3.50])at(B,lime,a,x,y,R-.826,.72,.105,.22,1.12,'r');
+   }
    const lintel=gate?7.24:6.47;
    at(B,lime,a,0,lintel,R,bay+.12,.31,1.84,1.02,'sr');
    at(B,dark,a,0,lintel+.224,R,bay+.12,.16,2.13,.9,'r');
+   for(let j=-5;j<=5;j++){
+     // Seat each tooth into the lintel's front face and under its coping.
+     at(B,lime,a,j*.56,lintel+.012,R-.935,.23,.24,.26,1.12,'r');
+   }
    if(gate) {
       // The gate apron and structures stop outside the 18m movement disc.
       at(B,photographed,a,0,1.00,25.03,5.6,2.,.45,.76,'r');
@@ -190,6 +206,14 @@ export function makeArena(T, scene) {
       }
       at(B,dark,a,0,lintel+.09,R-.926,3.0,.31,.11,.8,'r');
       for(let j=-3;j<=3;j++)at(B,brass,a,j*.24,lintel+.08,R-.989,.11,j%2?.15:.22,.026,1.05,'r');
+      // Bronze hinge brackets and gussets actually meet the gate's vertical pier.
+      for(const side of [-1,1]){
+        at(B,iron,a,side*2.13,2.84,R+.40,.38,2.34,.23,.92,'r');
+        for(const y of [1.75,2.83,3.95]){
+          at(B,brass,a,side*2.10,y,R+.23,.46,.17,.27,.95,'r');
+          at(B,rust,a,side*2.10,y,R+.074,.15,.152,.10,1.05,'r');
+        }
+      }
       at(B,coals,a,0,1.62,24.49,3.78,.24,.95,.86,'r');
       at(B,lamp,a,0,1.65,24.15,3.48,.034,.16,.8,'r');
    } else if(shed) {
@@ -273,7 +297,7 @@ export function makeArena(T, scene) {
  const particles=new T.Points(sparkGeometry,new T.PointsMaterial({color:0xff7e44,size:.038,opacity:.42,transparent:true,depthWrite:false}));
  group.add(particles);
  let frame=0;
- return {radius:18,group,applyBakedFloor,audit:{masonry:'seated arches, copings, fittings and rubble',bays:COUNT,batchCount:bins.size+1,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Foundry Court'},update(t){
+ return {radius:18,group,applyBakedFloor,audit:{masonry:'seated arches, raised pilasters, dentil cornices, gate hinge brackets and grounded rubble',bays:COUNT,batchCount:bins.size+1,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Foundry Court'},update(t){
   if(++frame%4!==0)return;
   const attr=sparkGeometry.attributes.position;
   for(let i=0;i<count;i++){

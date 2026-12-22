@@ -44,11 +44,11 @@ export function createCombatant(id, hp = 100) {
   return {id, hp, maxHp: hp, attack: null, cooldown: 0, generation: 0};
 }
 
-export function startAttack(actor, spec, yaw) {
-  if (actor.hp <= 0 || actor.attack || actor.cooldown > EPS || !Number.isFinite(yaw) ||
+export function startAttack(actor, spec, yaw, {replace = null} = {}) {
+  if (actor.hp <= 0 || (actor.attack && actor.attack !== replace) || actor.cooldown > EPS || !Number.isFinite(yaw) ||
       !spec || !Number.isFinite(spec.duration) || spec.duration <= 0) return false;
   actor.generation++;
-  actor.attack = {spec, yaw, elapsed: 0, observed: new Set(), contacts:spec.hitWindows?.map(()=>new Set())};
+  actor.attack = {spec, yaw, elapsed: 0, confirmedHit: false, observed: new Set(), contacts:spec.hitWindows?.map(()=>new Set())};
   return true;
 }
 
@@ -136,6 +136,7 @@ export function resolveHit(frame, attackerPosition, target, targetPosition, {inv
   frame.observed.add(target);
   const damage = invulnerable ? 0 : Math.min(target.hp, frame.move.damage);
   target.hp -= damage;
+  if (damage > 0 && frame.actor.attack?.spec === frame.move) frame.actor.attack.confirmedHit = true;
   if (target.hp === 0) cancelAttack(target);
   return {move: frame.move.id, damage, dodged: Boolean(invulnerable), defeated: target.hp === 0};
 }

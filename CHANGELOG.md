@@ -1,5 +1,24 @@
 # Iron Arena changelog
 
+## 2026-12-21 — Foundry combat depth test (0.0.2, test branch)
+
+- Fifteen weapon-specific hit-confirmed follow-up routes reward landing an opener and choosing a different move during its recovery. The correct button gets a distinct cue; misses, repeated buttons, insufficient reserve and charged attacks cannot trigger a free chain.
+- Optional **Debug → Combat → Hold third attack to charge** adds five heavier finishers. Quick taps keep the original action; charging spends additional reserve and lengthens commitment. Cancels on roll, damage, pointer cancellation, focus loss or weapon change.
+- **Debug → Combat → Protocol** equips Arc Lance (non-homing ranged bolt), Flux Pin (temporary slow and one melee reserve refund) or Temper Shell (one reduced-damage hit, no healing). CAST in Combat/Endless performs the equipped protocol. Target lock is still independent; interrupted channels consume no reserve.
+- New bounded original spell effects and a configurable Cast touch control; guided drills unchanged.
+- [Protocol and combo design, controls and audit](research/protocol-combat-preview.md). Original attacks and gameplay modes retained. No real iPhone performance claim.
+
+## 2026-12-21 — Asset & tempo lab (0.0.2, test branch)
+
+- Original Blender-authored redesign pass for Praetor and all five machines; Praetor now has a recessed split visor, segmented respirator and two-tone chest and shoulder armor: laminated armor, articulated housings, refractory tiles, jacquard cage, tiedown spine, plated dorsal casing and segmented wing markings.
+- Standard roster 144,440 triangles (previously 131,840); Ultra 288,880 and loaded only on request. All 107 named non-mesh node transforms and resting bounds match. Added one roster mesh batch.
+- Five fantasy weapon props have inset tooling, layered head geometry, reinforced surfaces and more coherent mechanical accents. Flat striking faces, grip transforms and all original contact windows are unchanged.
+- Foundry Court has seated limestone pilasters and cornices, bronze gate hardware and a new original stone map. Same playable footprint, 38 main batches and 26,300 shadow triangles.
+- Armor uses distinct polished, cast and elastomer finishes, with a lighter shared six-texture set (480,961 bytes).
+- Free, Combat and Endless now default to 115% fixed-step tempo; Debug → System offers 100%, 115% and 125%. Guided timing and rail drills and camera controls remain baseline.
+- [Asset and tempo research / audits](research/asset-tempo-study-002.md). Automated suite passed. Desktop WebGL preview reached the arena; no physical iPhone performance measurement. Public build remains unchanged.
+
+
 
 ## 2026-12-21 — Isometric Field Study (0.0.2)
 

@@ -94,3 +94,20 @@ try{
  if(originalImageData===undefined)delete globalThis.ImageData;
  else globalThis.ImageData=originalImageData;
 }
+
+// Mechanical finish identities are selected by the original authored slots.
+// A bespoke texture must not be silently overwritten by the shared atlas.
+{
+ const T={...Three,TextureLoader:class{load(){return new Three.Texture();}}},root=new T.Group();
+ const rubber=new T.MeshStandardMaterial({name:'Praetor | graphite chamber and bellows',metalness:.39,roughness:.57});
+ const alloy=new T.MeshStandardMaterial({name:'Anodized edge',metalness:.74,roughness:.27});
+ const cast=new T.MeshStandardMaterial({name:'Cast 66836E',metalness:.54,roughness:.34});
+ const baked=new T.MeshStandardMaterial({name:'Artist baked',map:new T.Texture()});
+ for(const m of [rubber,alloy,cast,baked])root.add(new T.Mesh(new T.BoxGeometry(),m));
+ applyArmorMaterials(T,[root],{touch:true,loadTextures:true});
+ const [seal,edge,housing,bespoke]=root.children.map(o=>o.material);
+ assert.equal(seal.map,null);assert(seal.metalness<=.16&&seal.roughness>=.74);
+ assert.equal(edge.map,housing.map);assert(edge.roughness<housing.roughness);
+ assert.equal(bespoke,baked);assert.equal(bespoke.map,baked.map);
+ console.log('Finish identities: subdued bellows, polished trim, rough cast housings, bespoke maps preserved.');
+}

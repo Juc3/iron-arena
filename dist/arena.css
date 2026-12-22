@@ -20,10 +20,11 @@
  #roll[data-ready="false"]:not(.held) {color:#cab28c; border-color:#b39a7275;}
 }
 
+#game{--touch-lock-bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 12px)}
 #lock[aria-pressed=true]{border-color:#74d6cc;color:#adf3e8;box-shadow:inset 0 0 15px #47acaa44}
 @media(max-width:410px){#tools button{padding:0 5px;min-width:44px;font-size:9px}.brand small{font-size:8px;letter-spacing:.11em}.brand{gap:5px}.crest{width:30px;height:34px}}
 @media(pointer:coarse),(max-width:670px){
- #lock{position:fixed;z-index:2;right:max(17px,env(safe-area-inset-right));bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 12px);min-width:70px;min-height:48px;border-radius:999px;pointer-events:auto;touch-action:manipulation}
+ #lock{position:fixed;z-index:2;right:max(17px,env(safe-area-inset-right));bottom:var(--touch-lock-bottom);min-width:70px;min-height:48px;border-radius:999px;pointer-events:auto;touch-action:manipulation}
 }
 #cycle[hidden]{display:none}
 #cycle{color:#a9dbc9}
@@ -300,3 +301,13 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #touchLayoutEditor footer{display:flex;gap:8px}
 #touchLayoutEditor footer button{flex:1;padding-inline:6px}
 #touchLayoutSave{background:#604b3e;border-color:#ebc98c}
+
+#protocolCast{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--touch-lock-bottom) + 66px);min-width:48px;min-height:48px;pointer-events:auto;padding:4px 7px;display:grid;place-items:center;background:#233f45;border:1px solid #92c7c6;border-radius:7px;color:#e1ffef}
+#protocolCast small{font:650 .69rem system-ui;color:#a3d5cb}
+#protocolCast[hidden],.inspecting #protocolCast{display:none}
+@media (pointer:fine) and (min-width:671px){#protocolCast{right:22px;bottom:204px}}
+
+#controls button[data-link="true"]{outline:2px solid #91e3cc;outline-offset:2px}
+
+#attackAlt2[data-charge="holding"]{border-color:#e1ae6a}
+#attackAlt2[data-charge="release"]{outline:2px solid #ffc679;outline-offset:2px}

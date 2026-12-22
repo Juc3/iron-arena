@@ -11,3 +11,14 @@ The renderer uses a locally generated color texture before load and if file load
 All other arena geometry, material textures, and markings are original procedural work.
 
 Architectural revisions preserve the existing original arena footprint. The fitted vaults, spandrels and footing use the game's procedural geometry rather than downloaded meshes.
+
+## Carved limestone
+
+`carved-limestone.webp`: original 512 × 512 tile baked with
+`python art-tools/make-carved-limestone.py` (Pillow), with layered sediment bands,
+low-frequency color variation and sparse abrasion. It replaces the placeholder
+image in the existing limestone texture after load, without adding any material
+or sampler. The photographed wall surfaces retain their separate CC0 maps.
+
+Raised pilasters, dentil cornices and cast hinge brackets use existing instanced
+batches following the [Three.js InstancedMesh reference](https://threejs.org/docs/pages/InstancedMesh.html).

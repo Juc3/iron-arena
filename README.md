@@ -1,5 +1,9 @@
 # Iron Arena — The Proving Ring
 
+**Combat depth test (0.0.2):** Land an opener, then tap the highlighted alternative move for an optional combo. Equip one of three Protocols in Debug → Combat, then CAST. Optional hold-to-charge is also under Combat. Debug → System offers 100%, 115% and 125% tempo. [Combat research and audit](research/protocol-combat-preview.md).
+
+**Asset & tempo test (0.0.2):** Six refined roster models, five prop redesigns, detailed Foundry stonework and 115% default game tempo. **Debug → System** offers original or faster speed. [Change details and audit](research/asset-tempo-study-002.md) and [version history](CHANGELOG.md).
+
 **Latest 0.0.2 pass:** Open **Debug → Visuals → Cel-Shaded · Ink & Brass** for Praetor’s original comic armor and bold outer ink. **Foundry Midnight** adds a restrained armor rim, and enemy warning edges are easier to separate from the red lock ring. See the [changelog](CHANGELOG.md) and [isometric field study](research/isometric-field-study-002.md).
 
 **Current version: 0.0.2 · Isometric Foundry**

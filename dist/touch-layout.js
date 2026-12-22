@@ -6,6 +6,7 @@ export const TOUCH_LAYOUT_CONTROLS=Object.freeze([
  one('roll','Dodge roll',.88,.88,82,'field'),
  one('attack','Main attack',.65,.90,56,'combat'),
  one('attackAlt1','Attack 2',.57,.79,46,'combat'),one('attackAlt2','Attack 3',.71,.79,46,'combat'),
+ one('protocolCast','Combat cast',.89,.71,48,'combat'),
  one('cast','Cast',.68,.89,54,'annex'),
  one('practice','Practice',.11,.135,54),one('lock','Lock',.72,.055,48,'field'),
  one('cycle','Next target',.55,.055,48,'field'),
@@ -81,6 +82,19 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    el.style.setProperty('--touch-size',p.size+'px');el.classList.add('touch-relocated');
   }
  }
+ // When editing from a guided drill, the Combat control is hidden. Match
+ // its real right-rail anchors rather than guessing from portrait fractions.
+ function hiddenRightRailDefault(id,r,w,h){
+  if(id!=='protocolCast'&&id!=='lock')return null;
+  const vw=doc.documentElement?.clientWidth||w,vh=doc.documentElement?.clientHeight||h;
+  const safeR=Math.max(0,vw-r.left-w),safeB=Math.max(0,vh-r.top-h);
+  const desktop=vw>670&&globalThis.matchMedia?.('(pointer:fine)').matches;
+  if(desktop)return null;
+  const bottom=Math.max(45,safeB+20)+Math.max(72,Math.min(vw*.19,105))+12;
+  const cast=id==='protocolCast',size=cast?48:70;
+  return {x:(vw-Math.max(cast?16:17,safeR)-size/2-r.left)/w,
+   y:(vh-bottom-(cast?66:0)-24-r.top)/h,size:cast?48:70};
+ }
  function measure(){
   const {r,w,h,side}=screen();
   area.style.aspectRatio=w+'/'+h;
@@ -92,7 +106,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    const box=get(spec.id)?.getBoundingClientRect();
    const live=box?.width>0&&box?.height>0;
    const r0=live?
-    {x:(box.left+box.width/2-r.left)/w,y:(box.top+box.height/2-r.top)/h,size:Math.max(box.width,box.height)}:spec;
+    {x:(box.left+box.width/2-r.left)/w,y:(box.top+box.height/2-r.top)/h,size:Math.max(box.width,box.height)}:(hiddenRightRailDefault(spec.id,r,w,h)??spec);
    defaults[spec.id]=fitTouchControl(r0,w,h);
    points[spec.id]=fitTouchControl(draft[side][spec.id]??defaults[spec.id],w,h);
   }
@@ -134,7 +148,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  for(const spec of TOUCH_LAYOUT_CONTROLS){
   const option=doc.createElement('option');option.value=spec.id;option.textContent=spec.label;select.append(option);
   const b=doc.createElement('button');b.type='button';b.textContent=({
-   stick:'✥',orbit:'↻',roll:'ROLL',attack:'ATK',attackAlt1:'2',attackAlt2:'3',cast:'CAST',
+   stick:'✥',orbit:'↻',roll:'ROLL',attack:'ATK',attackAlt1:'2',attackAlt2:'3',cast:'CAST',protocolCast:'CAST',
    practice:'P',lock:'L',cycle:'N',audit:'D',retryEndless:'E',retryRail:'R',modelExit:'×',modelPrev:'‹',modelNext:'›',playSwing:'▶'
   })[spec.id];b.setAttribute('aria-label',spec.label);
   b.addEventListener('pointerdown',e=>{
