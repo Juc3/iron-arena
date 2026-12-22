@@ -16,7 +16,7 @@ Scope: original fictional video-game characters and movement. The existing weapo
 
 The fifteen original actions already have authored additive channels in `dist/praetor-motion.js`, and `dist/forge-swings.js` defines variant-specific phase curves without changing hit timing. `dist/forge-footwork.js` creates distinct lead-foot paths, `dist/foot-gait.js` solves analytical leg IK and grounds boot positions. Do not replace these wholesale or add random motion. The existing additive keys use smoothstep for every segment, resulting in zero local derivative at every key boundary; visually this can create pause-like beats, especially for active contact and paired swings. Test continuous swept motion across active keyframes using finite differences, preserve endpoints and authored contact window, avoid unsupported overshoot.
 
-Directly observed in baseline source: `copyFoot` in forge-footwork copies side/x/z/yaw/plant but not **y**. The moving-gait interruption captures `release` from a raised visual foot and blends toward gait while reading release.y (still 0); this can cause a visible pop. Fix and regress raised-foot handoff specifically. No-spec branch resets directly rather than handing off; check cancellation/roll/reset separately so a new visual blend cannot override an authoritative dodge.
+Earlier working-copy inspection suggested `copyFoot` omitted y, but the pinned Git object was checked and **does copy y**. Do not report that as a published defect. The confirmed issue is the direct no-spec reset during an unfinished visual step. Build-lead gait audit measured cancellation snap up to 0.284 m at 60 Hz; candidate first gap 0.00846 m at 60 Hz, exact at dt=0. Independently rerun and check cancellation/roll/reset separately so a visual blend cannot override an authoritative dodge.
 
 ## Acceptance gates proposed to build lead
 
@@ -27,3 +27,25 @@ Directly observed in baseline source: `copyFoot` in forge-footwork copies side/x
 5. Foot anchors may not slide when designated planted, swing up and down with bounded toe rotation, no ground penetration beyond existing tolerance; test gait starts/stops, strafes, reverse, lock-on and wall collision based on realized movement.
 6. Whole-body visual design: pelvis/chest/head, shoulder/elbow, knee/ankle have deliberate staging and counter-motion. Different action silhouettes must be visually identifiable at mobile gameplay zoom; use contact-sheet blind comparison if practical. Heavy fictional machine moves read as heavier via anticipation/follow-through; light moves read quicker/coiled without adding ungrounded body movement. Shields/pike/twins retain distinct visual props and side clearances.
 7. Allocation/draw-call budget: no additional always-on animation renderer, physics engine, or large downloads solely for pose blending. Test current iPhone-like browser dimensions, note physical iPhone remains unverified. Audit no NaN, quaternion normalized, deterministic at 30/60Hz simulation cross-check, and reset restores original controls/settings.
+
+## R2 — game feel, contact handoff and real-rig motion continuity
+
+- [Game developers on God of War combat](https://blog.playstation.com/2022/10/04/game-developers-explain-what-makes-god-of-war-2018s-combat-tick). Developers emphasize readable animation, impact feedback, camera/combat feel, and deliberate tuning of individual actions; apply that as a visual-design principle. Avoid changing timing and hit rules simply to make the animation look stronger.
+- [Santa Monica Studio's art/animation excerpts](https://blog.playstation.com/archive/2018/06/22/celebrating-the-incredible-art-of-god-of-war). Secondary torso motion and exaggerated body shifts convey mass. For rigid robots, articulate visible linkages and chassis over planted anchors without warping plated meshes.
+- [GDC Animation Bootcamp](https://gdcvault.com/play/1020575/Animation-Bootcamp-Fluid-and-Powerful), Skullgirls team discusses strong key poses and animation timing within gameplay frame restrictions. Strong readable holds and poses are more important than uniformly increasing key count. Isometric silhouette, camera-scale visibility, and clear anticipation/recovery are scoring targets.
+- [Inverse Kinematics and Foot Locking](https://www.theorangeduck.com/page/inverse-kinematics-foot-locking) and [Code vs Data Driven Displacement](https://theorangeduck.com/page/code-vs-data-driven-displacement). Distinguish a planted heel/toe contact from the moving ankle and blend in/out of contact. Avoid double-locking heel and toe during articulation. Existing world-space anchors need reset generation to invalidate stale pose after roll or respawn.
+
+### Discovered live pose defect: arm IK near-singular projected pole
+
+Offline actual Three.js rig fixture at 60 Hz, with the same 15 actions, Standard model, a stationary actor and authored stance/foot IK. Measures world node transforms and weapon tip, not abstract targets. Baseline maximum one-frame shoulder angle and associated motion:
+
+| Action | Max joint angle per frame | Largest node or tip motion |
+|---|---:|---:|
+| Rivet sweep | 1.747 rad | 0.445 m (elbow) |
+| Rivet cleave | 2.278 rad | 0.739 m (weapon tip) |
+| Weaver cross | 1.461 rad | 0.416 m (elbow) |
+| Weaver shear | 1.289 rad | 0.396 m (elbow) |
+
+Isolated diagnostic instrumentation of the projected bend vector found Rivet Cleave pole length 0.363→0.066→0.293 over adjacent frames at 0.417/0.433/0.450 s. Pole x reverses sign; corresponding max joint changes are 0.772→2.278→0.873 rad. Sweep and Weavers exhibit similar near-zero projected poles. This identifies an abrupt normalized-vector direction change, not floating-point quaternion drift. Existing hand-seat audit alone can pass while the elbow jumps.
+
+Tested reducing palm correction gain from 12 to 0, 2, 4, 6, 8 and 10 in an isolated diagnostic copy; all alternatives hit existing actual mesh intersection failures despite improved peak rotations in some moves. **Reject blanket gain reduction.** Build lead is developing constrained continuous pole selection and rechecking actual containment. The script `audit-motion-baseline.mjs` alongside this study can be executed with an absolute repo path; its fixture records all 15 moves at 60 Hz; it does not replace realtime browser tests or attest physical iPhone frame rates.
