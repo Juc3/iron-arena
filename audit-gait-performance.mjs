@@ -171,7 +171,7 @@ console.log('PASS: cut-aware footsteps and continuous release at three frame cad
    step(s,input(i*dt),dt,17);g.step(s,dt,s.x-x,s.z-z);
    hero.group.position.set(s.x,0,s.z);hero.group.rotation.y=s.heading;
    hero.rig.hips.position.x=hero.rig.hips.position.z=0;
-   hero.pose({phase:g.data.stride,move:g.data.move});
+   hero.pose({phase:g.data.contactPhase,move:g.data.move});
    const crouch=applyGroundedArt(hero.rig,g.data);solve(g.data,s.heading,crouch);
    const bootGap=separation();minBootGap=Math.min(minBootGap,bootGap);if(bootGap<0)overlap++;
    for(const l of hero.rig.legs){
@@ -220,7 +220,7 @@ console.log('PASS: cut-aware footsteps and continuous release at three frame cad
    const heading=current?.yaw??s.heading;
    hero.group.position.set(s.x,0,s.z);hero.group.rotation.y=heading;
    hero.rig.hips.position.x=hero.rig.hips.position.z=0;
-   hero.pose({phase:g.data.stride,move:g.data.move,strideBalance:!current});
+   hero.pose({phase:g.data.contactPhase,move:g.data.move,strideBalance:!current});
    const crouch=current?0:applyGroundedArt(hero.rig,g.data);
    const braced=sampleForgeStance(current,stance);
    if(braced){hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;}

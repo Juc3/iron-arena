@@ -22,13 +22,13 @@ const neutral=(foot,root)=>{
  return {x:root.x+foot.side*.172*c+.032*s,z:root.z-foot.side*.172*s+.032*c};
 };
 export function makeGait(){
- const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,arcStart:0,arcEnd:0,poseU:0,pathLength:0,pathX:0,pathZ:0,pathYaw:0,pathArc:0,path:new Float32Array(9)}));
+ const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,arcStart:0,arcEnd:0,poseU:0,phaseBias:0,phaseStart:0,phaseDirection:1,pathLength:0,pathX:0,pathZ:0,pathYaw:0,pathArc:0,path:new Float32Array(9)}));
  const swingPoint={x:0,y:0,z:0,yaw:0,pitch:0};
- const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,agility:0,carryPace:0,carryThreat:0};
+ const g={feet,active:null,travel:0,move:0,stride:0,contactPhase:Math.PI,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,agility:0,carryPace:0,carryThreat:0};
  function reset(root){
   // A new contact epoch invalidates presentation anchors retained before
   // a roll, respawn or explicit reset, even if rendering skipped the cut.
-  g.generation++;
+  g.generation++;g.contactPhase=Math.PI;
   for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.poseU=0;f.pathLength=0;f.age=0;f.plant++;}
   g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.lastHeading=root.heading;g.agility=0;g.lastSpeed=0;g.carryPace=g.carryThreat=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
  }
@@ -118,6 +118,10 @@ export function makeGait(){
    }
    f.swing=C(f.swing+dt/f.duration,0,1);
    f.poseU=pathPhase(f);pathPoint(f,feet.find(x=>x!==f),f.poseU,f);
+   const u=f.poseU,target=f.phaseStart+f.phaseDirection*Math.PI*u+f.phaseBias*(1-smooth(u));
+   // Prop-swing phase follows the actual airborne boot. It has no
+   // authority over actors, feet, attacks or resource clocks.
+   g.contactPhase+=C(wrap(target-g.contactPhase),-dt*22,dt*22);
    if(f.swing>=1){f.y=f.pitch=0;f.age=0;f.plant++;g.active=null;g.next=-f.side;g.impulse=moving?C(speed*.30,.28,1):.20;g.landings++;}
   }
   if(!g.active){
@@ -132,7 +136,13 @@ export function makeGait(){
     const support=feet.find(x=>x!==f);f.arcStart=Math.atan2(f.startZ-support.z,f.startX-support.x);f.arcEnd=f.arcStart;safeEndpoint(f,root,true);
     f.drive=g.dx*Math.sin(root.heading)+g.dz*Math.cos(root.heading);
     f.height=moving?C(.055+speed*.024,.065,.155):.065;
-    f.swing=0;f.poseU=0;rebuildPath(f);g.active=f;
+    f.swing=0;f.poseU=0;
+    const canonical=f.side>0?Math.PI:0,near=wrap(g.contactPhase-canonical),far=wrap(g.contactPhase-(canonical+Math.PI));
+    // A corrective repeat of the same boot can traverse its half-wave
+    // backward from the nearer endpoint; never jump the arm pose by π.
+    const reverse=Math.abs(far)<Math.abs(near);
+    f.phaseStart=canonical+(reverse?Math.PI:0);f.phaseDirection=reverse?-1:1;f.phaseBias=reverse?far:near;
+    rebuildPath(f);g.active=f;
    }
   }
   const c=Math.cos(root.heading),s=Math.sin(root.heading);
@@ -158,17 +168,49 @@ export function makeGait(){
 export function buildFootIK(T,rig){
  if(!rig?.hips||!rig?.legs?.length)return null;
  const point=new T.Vector3(),pole=new T.Vector3(),start=new T.Vector3(),end=new T.Vector3(),axis=new T.Vector3(),side=new T.Vector3(),joint=new T.Vector3(),rest=new T.Vector3(),local=new T.Vector3();
- const q=new T.Quaternion(), footQ=new T.Quaternion(), pitchQ=new T.Quaternion(), up=new T.Vector3(0,1,0), pitchAxis=new T.Vector3(1,0,0);
+ const q=new T.Quaternion(), footQ=new T.Quaternion(), pitchQ=new T.Quaternion(), pelvisTurn=new T.Quaternion(),inversePelvisTurn=new T.Quaternion(), up=new T.Vector3(0,1,0), pitchAxis=new T.Vector3(1,0,0);
  const reach=T.MathUtils;
  const hipRig=rig.hips;
  const rootOfRig=hipRig.parent;
- function orient(node,child,dest){
+ function orient(node,child,dest,swivel=false){
   node.parent.worldToLocal(local.copy(dest));local.sub(node.position).normalize();
+  if(swivel)local.applyQuaternion(inversePelvisTurn);
   rest.copy(child.position).normalize();node.quaternion.setFromUnitVectors(rest,local);
+  if(swivel)node.quaternion.premultiply(pelvisTurn);
   node.updateWorldMatrix(false,true);
  }
  return function solve(g,heading,crouch=0){
   if(!g.valid||!rootOfRig)return;
+  let legHeading=heading,swiveling=false;
+  // The robot's lower socket carriage can turn under the rigid upper
+  // and hip shell. Keep terminal armor and weapon clearance unrotated;
+  // only the actual leg sockets and bend plane follow planted footprints.
+  // The normal pose restores authored socket positions for roll/preview.
+  const articulated=rig.legs.every(l=>l.hipSocketRest);
+  if(articulated)for(const leg of rig.legs)leg.thigh.position.copy(leg.hipSocketRest);
+  if(!g.profile&&articulated){
+   const left=g.feet.find(f=>f.side<0),right=g.feet.find(f=>f.side>0);
+   if(left&&right){
+    const dx=right.x-left.x,dz=right.z-left.z,c=Math.cos(heading),s=Math.sin(heading);
+    const error=Math.atan2(-(dx*s+dz*c),dx*c-dz*s);
+    // Sharper changes in footprint bearing require more lower articulation;
+    // retain mild torso/counterstep intent during ordinary walking.
+    const pivotUrgency=C(g.agility??(g.contact==='gait turnover'?.92:0),0,1);
+    const stationaryPivot=pivotUrgency*C(1-(g.move??0)/.35,0,1);
+    const yaw=error-(1-.72*pivotUrgency)*(1-.85*stationaryPivot)*Math.sin(error);
+    if(Math.abs(yaw)>1e-5){
+     pelvisTurn.setFromAxisAngle(up,yaw);inversePelvisTurn.copy(pelvisTurn).invert();
+     // Confine the sockets to the real chassis depth, keeping the
+     // junction seated even at a roughly sideways lower chassis.
+     const seat=.023*Math.abs(Math.sin(yaw));
+     for(const leg of rig.legs){
+      leg.thigh.position.applyQuaternion(pelvisTurn);
+      leg.thigh.position.z*=.68;leg.thigh.position.y+=seat;
+     }
+     legHeading+=yaw;swiveling=true;
+    }
+   }
+  }
   // Measure reach using the real standing joint chain and lower the hip only when necessary.
   // Three.js r180 getWorldPosition/worldToLocal update their own ancestor
   // chains. Do not walk the entire roster hierarchy twice before IK.
@@ -191,13 +233,13 @@ export function buildFootIK(T,rig){
    axis.copy(end).sub(start);const raw=axis.length();
    if(raw<.001)continue;
    const d=reach.clamp(raw,.055,a+b-.006);axis.multiplyScalar(1/raw);
-   pole.set(Math.sin(heading),.045,Math.cos(heading));side.copy(pole).addScaledVector(axis,-pole.dot(axis));
-   if(side.lengthSq()<.005)side.set(Math.cos(heading),0,-Math.sin(heading)).addScaledVector(axis,-(Math.cos(heading)*axis.x-Math.sin(heading)*axis.z));
+   pole.set(Math.sin(legHeading),.045,Math.cos(legHeading));side.copy(pole).addScaledVector(axis,-pole.dot(axis));
+   if(side.lengthSq()<.005)side.set(Math.cos(legHeading),0,-Math.sin(legHeading)).addScaledVector(axis,-(Math.cos(legHeading)*axis.x-Math.sin(legHeading)*axis.z));
    side.normalize();
    const along=(a*a-b*b+d*d)/(2*d);
    joint.copy(start).addScaledVector(axis,along).addScaledVector(side,Math.sqrt(Math.max(0,a*a-along*along)));
    point.copy(start).addScaledVector(axis,d);
-   orient(leg.thigh,leg.knee,joint);orient(leg.knee,leg.ankle,point);
+   orient(leg.thigh,leg.knee,joint,swiveling);orient(leg.knee,leg.ankle,point);
    footQ.setFromAxisAngle(up,f.yaw);
    if(f===g.active&&Number.isFinite(f.pitch)&&f.y>0)footQ.multiply(pitchQ.setFromAxisAngle(pitchAxis,f.pitch));
    leg.ankle.parent.getWorldQuaternion(q);

@@ -102,3 +102,5 @@ export function checkUnoccupiedArm(rig,id,label=''){
  }
  return 1;
 }
+
+export {intersectVolume};

@@ -1,9 +1,11 @@
+import {makeForgePresentationClock} from './forge-presentation-clock.js';
 import {makePlayerHitArt} from './player-hit-art.js';
 import {makeForgeMotionTrace} from './forge-motion-trace.js';
 import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {SPELLS,spellId,makeSpellState,spellMode,requestSpell,stepSpell,redeemFlux,guardedHit} from './combat-spells.js';
 import {makeForgeCastArt} from './forge-cast-art.js';
+import {makeForgeChargeArt} from './forge-charge-art.js';
 import {spellVisuals,spellFocus} from './spell-fx.js';
 import {forgeLink,forgeLinkWait,forgeFollowupFor} from './forge-combos.js';
 import * as T from './vendor/three.module.min.js';
@@ -33,6 +35,7 @@ import {applyArmorMaterials} from './armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './foot-gait.js';
 import {motionCues,isoRollAccent} from './motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './hero-idles.js';
+import {makeArmedIdleArt} from './armed-idle-art.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './practice.js';
 import {ART_STYLES,makeArtStyles} from './art-styles.js';
 import {makeModelDensity} from './model-density.js';
@@ -411,6 +414,8 @@ meshSelect.addEventListener('change',async()=>{
 });
 const gait=makeGait(),armoryGait=makeGait(),solveFeet=buildFootIK(T,hero.rig);
 const stance={x:0,z:0,crouch:0,turn:0},fieldFootwork=makeForgeFootwork(),armoryFootwork=makeForgeFootwork();
+const presentationClock=makeForgePresentationClock();
+const armedIdleArt=makeArmedIdleArt(),chargePerformance=makeForgeChargeArt();
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false,trace:preferences.trace===true};
@@ -643,7 +648,7 @@ addEventListener('keyup',e=>keys.delete(e.code));
 function clearAttackInput(){
  const id=attackID,owner=attackOwner;attackID=null;attackOwner=null;clearForgeCharge(forgeCharge);releaseCapture(owner,id);
 }
-function clearInput(){if(rollQueued||combatInput.action==='roll')traceDodge(firstDodge,'cancel',performance.now());keys.clear();clearStick();clearLook();clearRoll();clearOrbit();clearAttackInput();clearBuffer(combatInput);rollQueued=false;attackQueued=false;attackSlot=0;attackCharged=false;cancelAnnexCast(annex);protocol.pending=null;}
+function clearInput(){chargePerformance.reset();if(rollQueued||combatInput.action==='roll')traceDodge(firstDodge,'cancel',performance.now());keys.clear();clearStick();clearLook();clearRoll();clearOrbit();clearAttackInput();clearBuffer(combatInput);rollQueued=false;attackQueued=false;attackSlot=0;attackCharged=false;cancelAnnexCast(annex);protocol.pending=null;}
 function requestAttack(slot,charged=false){
  if(isPaused()||!combatMode()||lab.drill&&slot!==0)return false;
  attackSlot=slot;attackCharged=charged;attackQueued=true;return true;
@@ -694,7 +699,7 @@ function castAction(){
  if(practice.mode==='annex'&&!isPaused()&&state.rollTime===null)requestAnnexCast(annex);}
 castButton.addEventListener('click',castAction);
 function clearCombat(){
- protocol=makeSpellState();castPerformance.reset();
+ protocol=makeSpellState();castPerformance.reset();chargePerformance.reset();
  contactFX.clear();mobPose.setTarget(null);opponents.presentCombat(null,0,0,0,0,null,0,0);
  lab.drill=null;lab.mob=null;lab.heroFrame=null;lab.mobFrame=null;lab.event='';lab.notice=0;lab.mark='';lab.checks=lab.deferrals=lab.hits=lab.dodges=0;
  fieldFootwork.reset();resetCombatant(combatant);resetForgeBody(heroDrive);resetChassisWeight(heroWeight);playerHitArt.reset();gripWeight.value=gripWeight.velocity=0;
@@ -984,7 +989,7 @@ function restart(mode=practice.mode){
  if(restore)railPriorWeapon=null;
  state=spawnPractice();practice=makePractice(mode);clearCombat();resetAnnexCast(annex);annexMarker.clear();
  by('game').dataset.training=mode;patrolTime=0;opponents.update(0);accum=0;
- idleDirector.reset();gait.reset(state);bob=0;presentedIso=null;
+ idleDirector.reset();chargePerformance.reset();gait.reset(state);bob=0;presentedIso=null;
  viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(null);clearInput();
  practiceLive.textContent='Returned to the dock.';
  equip.disabled=mode==='rail';
@@ -1153,7 +1158,8 @@ function render(now){
  const playDt=dt*gameTempoForMode(practice.mode,gameTempo);
  if(!isPaused()){patrolTime+=playDt;if(!combatMode()&&practice.mode!=='annex')opponents.update(patrolTime);}
  const selected=modelIndex>0?opponents.targets[modelIndex-1]:null;
- if(!isPaused()){accum+=playDt;while(accum>=dtFixed&&!isPaused()){accum-=dtFixed;advance();}}
+ let simAdvanced=false;
+ if(!isPaused()){accum+=playDt;while(accum>=dtFixed&&!isPaused()){accum-=dtFixed;advance();simAdvanced=true;}}
  const inLab=combatMode();
  for(const t of opponents.targets)t.group.visible=modelIndex>=0?t===selected:practice.mode!=='annex'&&(!inLab||t===lab.mob?.target);
  const comparing=motionCompare.open;
@@ -1173,20 +1179,26 @@ function render(now){
  actor.rotation.y=actualHeading;
  if(r){const deltaYaw=Math.atan2(state.rollX,state.rollZ)-actualHeading;rollAxis.set(Math.cos(deltaYaw),0,-Math.sin(deltaYaw));body.quaternion.setFromAxisAngle(rollAxis,r.angle);}
  else body.quaternion.identity();
- const inArmory=armoryIndex>=0,motionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
+ const inArmory=armoryIndex>=0,authoritativeMotionFrame=inArmory?armoryMotion.frame:lab.heroFrame;
+ // Only fill duplicate fast render frames, never change actual simulation or contact.
+ const motionFrame=presentationClock(authoritativeMotionFrame,accum,dtFixed,!inArmory&&!comparing&&!r&&!reduce.matches&&!isPaused()&&!simAdvanced&&ms>0&&ms<12);
  const carryGait=inArmory?armoryGait.data:gait.data;
  const castArt=castPerformance.sample(protocol.pending,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!motionFrame,reduced:reduce.matches,paused:isPaused()});
  const hitArt=playerHitArt.sample(dt,{enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!document.hidden&&!graphicsPaused,reduced:reduce.matches,paused:isPaused(),suppressed:!!r||!!motionFrame||castArt.active});
- const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&!hitArt.active&&gait.data.move<.045&&!gait.data.active});
+ const holdCue=forgeCharge.hold?.weapon===lab.weapon?forgeChargeCue(forgeCharge,performance.now()/1000):null;
+ const chargeArt=chargePerformance.sample(holdCue,lab.weapon,{dt,enabled:actor.visible&&modelIndex<0&&!comparing&&inLab&&combatant.hp>0&&!r&&!castArt.active&&!hitArt.active&&!protocol.pending&&!document.hidden&&!graphicsPaused&&!isPaused(),reduced:reduce.matches,frame:motionFrame});
+ const idlePose=idleDirector.update({dt,active:actor.visible&&modelIndex<0&&!by('report').open&&!r&&!locked&&!lab.heroFrame&&!castArt.active&&!hitArt.active&&!chargeArt.active&&!forgeCharge.hold&&!reduce.matches&&gait.data.move<.045&&!gait.data.active});
+ const armedIdle=armedIdleArt.sample(idlePose,lab.weapon,{enabled:inLab&&!comparing&&modelIndex<0&&!r,reduced:reduce.matches,frame:motionFrame,suppressed:hitArt.active,cast:castArt.active?castArt:chargeArt});
+ const idleView=inLab?armedIdle.view:idlePose;
  let leanX=0,leanZ=0,stanceY=0,stanceTurn=0;stance.x=stance.z=stance.crouch=stance.turn=0;
  if(actor.visible){
   const staged=modelIndex>=0,move=staged||r?0:(solveFeet?gait.data.move:state.move);
   hero.rig.hips.position.x=hero.rig.hips.position.z=0;
-  hero.pose({phase:solveFeet?gait.data.stride:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true,strideBalance:!motionFrame});
+  hero.pose({phase:solveFeet?carryGait.contactPhase:state.phase,move,roll:r?.u??null,time:elapsed,grounded:true,strideBalance:!motionFrame});
   if(r)applyForgeDodgeRig(hero.rig,r);
   if(!r&&(!staged||inArmory&&motionFrame)){
-   if(!staged)applyIdleArt(hero.rig,idlePose);
-   const gaitCrouch=!staged&&!motionFrame&&solveFeet&&!reduce.matches?applyGroundedArt(hero.rig,gait.data,idlePose):0;
+   if(!staged&&!reduce.matches)applyIdleArt(hero.rig,idleView);
+   const gaitCrouch=!staged&&!motionFrame&&solveFeet&&!reduce.matches?applyGroundedArt(hero.rig,gait.data,idleView):0;
    const authoredHipY=hero.rig.hips.position.y;
    const brace=solveFeet&&sampleForgeStance(motionFrame,stance,!comparing&&!reduce.matches);
    if(brace){
@@ -1195,12 +1207,12 @@ function render(now){
     hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;
    }
    const grounded=staged?armoryGait.data:gait.data;
-   const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?motionFrame:null,grounded,actualHeading,dt);
+   const leadFoot=comparing?motionCompare.feet:(staged?armoryFootwork:fieldFootwork).sample(brace?authoritativeMotionFrame:null,grounded,actualHeading,dt);
    if(brace&&(!comparing&&!reduce.matches)&&motionFrame.phase!=='active'&&applyForgeSupportBalance(stance,leadFoot,actor.position.x,actor.position.z,actualHeading,motionFrame)){
     hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
    }
-   const castCrouch=castArt.active?castArt.channels[6]:0,hitCrouch=hitArt.active?hitArt.channels[5]:0;
-   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch+hitCrouch)??0;
+   const castCrouch=castArt.active?castArt.channels[6]:0,chargeCrouch=chargeArt.active?chargeArt.channels[6]:0,hitCrouch=hitArt.active?hitArt.channels[5]:0;
+   stanceY=solveFeet?.(leadFoot,actualHeading,stance.crouch+gaitCrouch+castCrouch+chargeCrouch+hitCrouch)??0;
    if(brace){
     const p=motionFrame.phaseProgress,u=p*p*(3-2*p);
     const envelope=motionFrame.phase==='windup'?u:motionFrame.phase==='active'?1:1-u;
@@ -1217,6 +1229,11 @@ function render(now){
      leanX+=c[0];leanZ+=c[2];hero.rig.torso.rotation.y+=c[1];
      hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];
     }
+    if(chargeArt.active){
+     const c=chargeArt.channels;
+     leanX+=c[0];leanZ+=c[2];hero.rig.torso.rotation.y+=c[1];
+     hero.rig.head.rotation.x+=c[3];hero.rig.head.rotation.y+=c[4];hero.rig.head.rotation.z+=c[5];
+    }
     if(hitArt.active){
      const c=hitArt.channels;leanX+=c[0];leanZ+=c[1];
      hero.rig.head.rotation.x+=c[2];hero.rig.head.rotation.y+=c[3];hero.rig.head.rotation.z+=c[4];
@@ -1227,7 +1244,7 @@ function render(now){
  }
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
   rolling:!!r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
-  leanX,leanZ,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.stride,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+  leanX:leanX+armedIdle.leanX,leanZ:leanZ+armedIdle.leanZ,idleLeanY:armedIdle.leanY+(chargeArt.active?chargeArt.channels[1]:0),armedIdle,chargeArt,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.contactPhase,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  // Use rendered mount transforms, never abstract reach or target positions.
  motionTrace.update(lab.heroFrame,{weapon:lab.weapon,propAt:weaponPose.traceProp,reduced:reduce.matches,
   enabled:toggles.trace&&actor.visible&&inLab&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&combatant.hp>0&&!viewSnap&&!hitArt.active,

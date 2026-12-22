@@ -36,14 +36,15 @@ export function makeForgeFootwork(){
  const previous=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const seed=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const out={feet,valid:false,move:0,stride:0,active:null,contact:null,profile:null,lead:0};
+ const liftVelocity=[0,0],releaseVelocity=[0,0];
  const end={x:0,z:0,yaw:0},returnTo={x:0,z:0,yaw:0};
- let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1,source=null,generation=null,handoffDuration=.145,leadIndex=0,arcStart=0,arcEnd=0;
- function reset(){move=actor=action=plan=null;time=-1;using=returning=false;handoff=-1;source=generation=null;out.active=out.contact=out.profile=null;}
+ let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1,source=null,generation=null,handoffDuration=.145,leadIndex=0,arcStart=0,arcEnd=0,liftClock=0;
+ function reset(){move=actor=action=plan=null;time=-1;using=returning=false;handoff=-1;source=generation=null;liftClock=0;liftVelocity.fill(0);releaseVelocity.fill(0);out.active=out.contact=out.profile=null;}
  function beginHandoff(gait,dt){
   let gap=0;
   const distances=[0,0];
   for(let i=0;i<2;i++){
-   copyFoot(release[i],feet[i]);distances[i]=displacement(release[i],targetFoot(gait,i,feet[i].side));gap=Math.max(gap,distances[i]);
+   copyFoot(release[i],feet[i]);releaseVelocity[i]=release[i].y>.018?liftVelocity[i]:0;distances[i]=displacement(release[i],targetFoot(gait,i,feet[i].side));gap=Math.max(gap,distances[i]);
   }
   using=false;
   if(gap<.00001){handoff=-1;return gait;}
@@ -79,6 +80,11 @@ export function makeForgeFootwork(){
    const f=feet[i],start=release[i],end=targetFoot(gait,i,f.side);
    f.x=start.x+(end.x-start.x)*w;f.z=start.z+(end.z-start.z)*w;f.y=start.y+(end.y-start.y)*w;
    f.y+=Math.min(.047,Math.hypot(end.x-start.x,end.z-start.z)*.26)*arc(u);
+   // Carry existing vertical velocity briefly into a canceled raised boot.
+   // This inertial offset has zero value/derivative at completion. A
+   // bounded negative correction never grounds a foot early mid-transfer.
+   const offset=releaseVelocity[i]*handoffDuration*u*(1-u)*(1-u)*(1-u);
+   f.y+=clamp(offset,-.82*f.y,.036);
    f.yaw=previous[i].yaw+clamp(wrap(start.yaw+wrap(end.yaw-start.yaw)*w-previous[i].yaw),-yawStep,yawStep);f.plant=end.plant;
    f.pitch=clamp(start.pitch+((end.pitch??0)-start.pitch)*w,-f.y/.34,f.y/.34);
    if(f.y>1e-5&&(!out.active||f.y>out.active.y))out.active=f;
@@ -150,7 +156,7 @@ export function makeForgeFootwork(){
   const phase=frame.phase;
   const t=Number.isFinite(frame.t)?frame.t:(phase==='windup'?0:phase==='active'?spec.windup:spec.windup+spec.active)+
    clamp(frame.phaseProgress??0)*(phase==='windup'?spec.windup:phase==='active'?spec.active:spec.recovery);
-  const rising=spec!==move||id!==action||frame.actor!==actor||t+1e-7<time;
+  const priorTime=time,rising=spec!==move||id!==action||frame.actor!==actor||t+1e-7<time;
   time=t;
   if(rising){
    // A confirmed link can enter during the preceding leg's return.
@@ -159,7 +165,7 @@ export function makeForgeFootwork(){
     move=actor=action=null;time=-1;
     return beginHandoff(gait,dt);
    }
-   move=spec;action=id;actor=frame.actor;plan=pass;returning=false;
+   move=spec;action=id;actor=frame.actor;plan=pass;returning=false;liftClock=0;liftVelocity.fill(0);
    // Never interrupt a step already planted by the running/strafe gait, or a
    // presentation that is first sampled halfway through its strike.
    using=!gait.active&&gait.move<=.115&&phase==='windup'&&t<=spec.windup*.38;
@@ -178,8 +184,9 @@ export function makeForgeFootwork(){
   if(!rising&&(gait.active||gait.move>.135)){
    return beginHandoff(gait,dt);
   }
-  for(let i=0;i<2;i++)copyFoot(feet[i],seed[i]);
-  const i=plan.side<0?0:1,f=feet[i],from=seed[i];
+  const i=plan.side<0?0:1,oldLift=feet[i].y;
+  for(let k=0;k<2;k++)copyFoot(feet[k],seed[k]);
+  const f=feet[i],from=seed[i];
   let u=0, lift=0,ax=from.x,az=from.z,ay=from.yaw,bx=end.x,bz=end.z,by=end.yaw;
   if(phase==='windup'){
    const blend=(clamp(t/spec.windup)-plan.peel)/(plan.plant-plan.peel);
@@ -202,6 +209,13 @@ export function makeForgeFootwork(){
   }
   const blend=smooth(u);
   f.x=ax+(bx-ax)*blend;f.z=az+(bz-az)*blend;f.y=lift*arc(u);f.yaw=ay+wrap(by-ay)*blend;
+  if(!rising){
+   // Presentation dt, not attack clock: a 125% tempo has a faster
+   // rendered lift, while duplicate 120 Hz renders share one sim step.
+   liftClock+=clamp(Number.isFinite(dt)?dt:1/60,0,.067);
+   if(t-priorTime>1e-6){liftVelocity[i]=clamp((f.y-oldLift)/Math.max(.004,liftClock),-3,3);liftClock=0;}
+  }
+  liftVelocity[1-i]=0;
   // A raised boot carries a small heel/toe rocker, synchronized to its
   // path. It returns exactly level at contact; its lowest armor point
   // cannot extend more than the clearance allowed by the sole lift.

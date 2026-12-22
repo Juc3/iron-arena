@@ -8,14 +8,14 @@ const zero=pose(0,0,0,0);
 export const COUNTERARM_CLIPS=Object.freeze({
  // A trailing counterweight, a high chest recovery, and a compact release
  // read differently even when the weapon path is outside the phone viewport.
- 'rivet-sweep':clip(pose(.22,.39,.12,-.31),pose(-.13,.51,-.09,-.43),pose(.08,.54,-.13,-.26),pose(.18,.28,-.04,-.17)),
- 'rivet-cleave':clip(pose(-.28,.32,.07,-.52),pose(.20,.49,.12,-.27),pose(.29,.44,.14,-.20),pose(.14,.23,.05,-.10)),
- 'rivet-return':clip(pose(.27,.49,-.08,-.36),pose(-.31,.56,.07,-.50),pose(-.20,.50,.10,-.38),pose(.10,.25,.02,-.21)),
+ 'rivet-sweep':clip(pose(.43,.53,.16,-.20),pose(-.27,.57,-.12,-.40),pose(.20,.56,-.15,-.19),pose(.23,.30,-.04,-.17)),
+ 'rivet-cleave':clip(pose(-.55,.37,.05,-.59),pose(.37,.45,.16,-.24),pose(.42,.38,.18,-.16),pose(.20,.24,.07,-.10)),
+ 'rivet-return':clip(pose(.35,.34,-.12,-.42),pose(-.52,.47,.10,-.56),pose(-.32,.44,.13,-.43),pose(.08,.23,.02,-.21)),
  // Plate mechanisms have a bracing counter-arm with three clearly separate
  // gestures: compact compression, delayed lateral release, and vertical tuck.
- 'aegis-shove':clip(pose(.25,.36,.10,-.52),pose(.38,.52,.15,-.44),pose(.29,.42,.14,-.28),pose(.12,.20,.07,-.15)),
- 'aegis-swipe':clip(pose(.31,.54,-.14,-.32),pose(-.16,.57,.11,-.42),pose(-.11,.50,.12,-.29),pose(.12,.26,.05,-.18)),
- 'aegis-drop':clip(pose(-.29,.40,.13,-.61),pose(.32,.56,-.08,-.36),pose(.39,.46,.05,-.29),pose(.17,.26,.02,-.16)),
+ 'aegis-shove':clip(pose(.38,.32,.13,-.58),pose(.53,.45,.17,-.49),pose(.42,.37,.16,-.33),pose(.15,.20,.07,-.15)),
+ 'aegis-swipe':clip(pose(.48,.57,-.17,-.22),pose(-.29,.58,.14,-.38),pose(-.24,.54,.16,-.25),pose(.15,.30,.05,-.18)),
+ 'aegis-drop':clip(pose(-.58,.47,.14,-.61),pose(.48,.54,-.10,-.34),pose(.52,.45,.07,-.26),pose(.22,.29,.02,-.16)),
 });
 const clamp=x=>Math.max(0,Math.min(1,x));
 function blend(out,a,b,p){

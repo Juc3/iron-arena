@@ -1,3 +1,4 @@
+import {makeForgePresentationClock} from './dist/forge-presentation-clock.js';
 import {makeForgeMotionTrace} from './dist/forge-motion-trace.js';
 import {applyForgeSupportBalance} from './dist/forge-support-balance.js';
 import {makePlayerHitArt} from './dist/player-hit-art.js';
@@ -57,7 +58,7 @@ const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},ca
  addEventListener(k,f){this.events[k]=f;},setPointerCapture(id){this.captures.add(id);},hasPointerCapture(id){return this.captures.has(id);},releasePointerCapture(id){this.captures.delete(id);},
  getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},querySelector(){return mock()},append(){},replaceChildren(){},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
 });
-const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(){},hidden:false};
+const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(k,f){if(k==='visibilitychange')events.visibilitychange=f;},hidden:false};
 let rendered=0,worldEye=null;
 class Renderer{constructor(){this.shadowMap={};this.info={render:{calls:135}};}setPixelRatio(){}setSize(){}render(scene,camera){rendered++;if(scene.name!=='weapon-foreground'&&camera!==worldEye)worldEye=camera;assert(scene.name==='weapon-foreground'||scene.children.length>8);assert(Number.isFinite(camera.position.x));scene.updateMatrixWorld();}}
 let inspectEnemyHit=null;
@@ -72,8 +73,15 @@ import * as ForgeCharge from './dist/forge-charge.js';
 import {spellVisuals,spellFocus} from './dist/spell-fx.js';
 import {makeForgeCastArt} from './dist/forge-cast-art.js';
 import {makePerformanceSelector} from './dist/forge-performance-variants.js';
-const globals={makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
- document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
+import {makeArmedIdleArt as realArmedIdleArt} from './dist/armed-idle-art.js';
+const reducedMedia={matches:false};
+let lastArmedIdle=null;
+const makeArmedIdleArt=()=>{const impl=realArmedIdleArt();return {sample(...args){const got=impl.sample(...args);lastArmedIdle=got;return got;}};};
+import {makeForgeChargeArt as realForgeChargeArt} from './dist/forge-charge-art.js';
+let lastChargeArt=null;
+const makeForgeChargeArt=()=>{const impl=realForgeChargeArt();return {...impl,sample(...args){const got=impl.sample(...args);lastChargeArt=got;return got;}};};
+const globals={makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+ document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>q.includes('prefers-reduced-motion')?reducedMedia:({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
@@ -488,9 +496,31 @@ try{
  third.events.pointerdown(press);frame(3);assert.equal(state().combatant.attack,null);
  assert.equal(third.dataset.charge,'holding');third.events.pointercancel(press);frame(2);
  assert.equal(state().combatant.attack,null);assert.equal(state().forgeCharge.hold,null);
- third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(1);
- assert.equal(third.dataset.charge,'release');third.events.pointerup(press);frame(2);
+ const chargePose=()=>{const h=state().hero,m=h.group.children.find(g=>g.children.some(o=>o.userData.armamentId===state().lab.weapon));assert(m);return [...m.position.toArray(),...m.quaternion.toArray(),...h.rig.torso.rotation.toArray().slice(0,3)];};
+ const steady=chargePose(),reserve=state().state.stamina;
+ third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(8);
+ assert.equal(third.dataset.charge,'release');assert.equal(state().combatant.attack,null);assert(state().state.stamina>=reserve);
+ assert(lastChargeArt.active&&Math.hypot(...lastChargeArt.channels)>.08);
+ assert(Math.hypot(...chargePose().map((v,k)=>v-steady[k]))>.035,'hold must animate the actual held prop/body before release');
+ third.events.pointerup(press);frame(2);
  assert.equal(state().combatant.attack.spec.charged,true);assert.equal(state().combatant.attack.spec.name,ForgeCharge.forgeChargedMoveFor(state().lab.weapon).name);
+ frame(60);assert(!lastChargeArt.active);
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ state().state.stamina=0;
+ third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(6);third.events.pointerup(press);frame(12);
+ assert.equal(state().combatant.attack,null);assert(!lastChargeArt.active,'denied release should return to guard');
+ state().state.stamina=100;
+ // A held visual is not allowed to survive a browser/app lifecycle cut.
+ // Ordinary pointerup/cancel still use the smooth presentation release.
+ for(const eventName of ['blur','orientationchange','visibilitychange']){
+  third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(6);
+  assert(lastChargeArt.active&&state().forgeCharge.hold);
+  if(eventName==='visibilitychange')doc.hidden=true;
+  events[eventName]();
+  assert.equal(state().forgeCharge.hold,null);assert(!lastChargeArt.active,'lifecycle must immediately reset held visual');assert.equal(state().combatant.attack,null);
+  if(eventName==='visibilitychange'){doc.hidden=false;events.visibilitychange();}
+  frame(1);assert(!lastChargeArt.active);
+ }
  chargeToggle.checked=false;chargeToggle.events.change();
  console.log('PASS alternate attack touch charge: opt-in, capture, ready cue, cancellation and charged release.');
  // Exercise Combat Cast through the same DOM handlers as a phone tap.
@@ -549,6 +579,17 @@ try{
  els.get('practice').events.click();els.get('mode-rail').events.click();frame();
  assert.equal(els.get('protocolCast').hidden,true);
  console.log('PASS Combat Cast touch/keyboard entry: all three real body/held-prop windups differ; Arc hits once, Flux marks, Shell guards; cancel/cooldown and drill hiding unchanged.');
+ // Actual entry: selected armed idle reaches held assembly and respects
+ // reduced motion and dodge, not merely its pure pose table.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame();
+ let idleFrames=0;
+ while(idleFrames++<540&&!(lastArmedIdle?.active&&lastArmedIdle.view.variant!==null&&Math.hypot(...lastArmedIdle.grip)>.014))frame();
+ assert(idleFrames<540,'actual unlocked armed idle did not reach prop layer');
+ assert(state().locked===null&&state().lab.heroFrame===null);
+ reducedMedia.matches=true;frame(3);assert(!lastArmedIdle.active);
+ reducedMedia.matches=false;frame(3);
+ down('Space');up('Space');frame(2);assert(!lastArmedIdle.active&&state().state.rollTime!==null);
+ console.log('PASS armed idle actual entry: selected seeded gesture reaches equipped prop; Reduced Motion and roll suppress it.');
  let prevented=false;els.get('view').events.webglcontextlost({preventDefault(){prevented=true}});
  const lastFrame=rendered,x=state().state.x;frame(70);
  assert(prevented);assert.equal(rendered,lastFrame);assert.equal(state().state.x,x);

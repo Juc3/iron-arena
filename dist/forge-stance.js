@@ -64,6 +64,14 @@ export function sampleForgeStance(frame,out,authoredMotion=true){
   out.x+=authoredCenter[5]*.45*compressionEnvelope;out.z+=authoredCenter[6]*.45*compressionEnvelope;
   const turn=bodyTurn[id];if(turn)out.turn=turn[frame.phase==='windup'?0:1]*compressionEnvelope;
   out.crouch=Math.max(0,Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078+authoredCenter[2]*.50*compressionEnvelope));
+  // Paired prop families use three distinctly spaced visual body levels
+  // during preparation and settling, returning to their existing active key.
+  const twinLevels=id==='weavers-cross'?[-.032,-.020]:id==='weavers-shear'?[.027,.021]:id==='weavers-double'?[.054,.040]:null;
+  if(twinLevels&&frame.phase!=='active')out.crouch=Math.max(0,Math.min(.108,out.crouch+twinLevels[frame.phase==='windup'?0:1]*compressionEnvelope));
+  const heavyLevels=id==='anvil-drop'?[-.030,.060]:id==='anvil-ram'?[.041,.031]:id==='anvil-upper'?[.051,-.026]:null;
+  if(heavyLevels&&frame.phase!=='active')out.crouch=Math.max(0,Math.min(.108,out.crouch+heavyLevels[frame.phase==='windup'?0:1]*compressionEnvelope));
+
+
  }
  return true;
 }

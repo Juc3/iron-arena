@@ -34,8 +34,8 @@ for(const move of variants)for(const off of move.id==='weavers'?[false,true]:[fa
  for(let i=0;i<=120;i++){
   const f={move,phase:'active',phaseProgress:i/120};
   const q=sample(f,first,off),row=JSON.stringify([q,forgeContactTwist(f,off)]);active.update(row);
-  const preCleave=!first&&!off&&move.action==='rivet-cleave'&&f.phaseProgress<(move.hitWindows?.[0]?.[0]??move.contactFrom);
-  if(!preCleave){protectedActive.update(row);protectedSamples++;}
+  const reviewedLead=!first&&f.phaseProgress<(move.hitWindows?.[0]?.[0]??move.contactFrom)&&((!off&&move.action==='rivet-cleave')||move.action==='weavers-shear');
+  if(!reviewedLead){protectedActive.update(row);protectedSamples++;}
   const v=q.slice();applyWeaponReady(v,move.id,f,.7,.64,false,off,2.2,.4,.4);assert.deepEqual(v,q);
   activeSamples++;
  }
@@ -70,7 +70,8 @@ for(const move of moves){
  const art=FORGE_TRANSITION_ART[move.action],p=FORGE_ACTION_POSES[move.action];
  const frame=(phase,phaseProgress)=>({move,phase,phaseProgress});
  const neutral=sample(frame('windup',0)),load=sample(frame('windup',1)),follow=sample(frame('recovery',0)),settle=sample(frame('recovery',art.settleAt));
- const reviewedLoad=move.action==='rivet-cleave'?p.load.map((v,i)=>v+([-0.04561906618468231,-0.15,0.15,0.31562930717347193,-0.1817434955753386,-0.04075987804120457][i]??0)):p.load;
+ const reviewedOffset=move.action==='rivet-cleave'?[-0.04561906618468231,-0.15,0.15,0.31562930717347193,-0.1817434955753386,-0.04075987804120457]:move.action==='weavers-shear'?[-0.11644745422018168,-0.1369107719101635,0.15,-0.08526448920026306,-0.034478610697988174,0.341080912867398]:null;
+ const reviewedLoad=reviewedOffset?p.load.map((v,i)=>v+(reviewedOffset[i]??0)):p.load;
  for(const [got,want] of [[load,reviewedLoad],[follow,p.follow],[settle,p.settle]])assert(Math.hypot(...got.map((v,i)=>v-want[i]))<1e-12);
  let loadBend=0,recBend=0;
  for(let i=1;i<100;i++){
@@ -158,8 +159,10 @@ assert.equal(curved,15);
 assert.equal(variantDifferences,20);
 // Contact interpolation is pinned to the previous release for all 35 attacks
 // in both views; every phase of their active windows must be bit-identical.
-// Cleave's bounded lead-in alone is deliberately changed; independent previous-release hash below.
-assert.equal(protectedDigest,'d2fc9faa1c1f9b12e4eaf88e01bd34c1060ba96a377ff4270b3b4cbdeb90af07');
+// Only the independently reviewed Cleave/Shear lead-ins are changed. The
+// remaining previous-release digest is calculated directly from R3 source.
+assert.equal(protectedSamples,9814);
+assert.equal(protectedDigest,'772f26df7d6ce191826d31a410336a718d616d780d053e94fed5afaaaee1d888');
 assert(max.rawLinear<1e-10&&max.rawAngular<1e-10&&max.readyLinear<1e-10&&max.readyAngular<1e-10,'confirmed follow-up guard must be continuous');
 assert(max.twist<1e-10,'contact index must settle to the neutral angle by the link gate');
 assert(max.mountLinear<.01&&max.mountAngular<.06,'rendered grip/prop seam remains visibly continuous');

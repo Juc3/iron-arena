@@ -1,5 +1,14 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, fourth integrated milestone B (0.0.2 lab branch)
+
+- Distinct paired/hammer preparation and recovery body levels, stronger single-weapon free-arm acting, and verified clearance of formerly intersecting exposed forearms.
+- Shear preparation path refined for original mounted paired prop continuity without altering its contact window.
+- Robot lower socket/knee articulation through abrupt locked turns; actual foot-synchronized upper and carry motion, velocity-aware lifted-foot cancellation.
+- Armed idle gestures now survive the hand solver, with bounded transition into casts/attacks; optional held charge visually gathers before actual accepted release.
+- High-refresh duplicate non-contact presentation ticks use bounded authored sampling without advancing simulation. At active/contact and 30/60Hz fixed cadence the original keys remain authoritative.
+- [Research, evidence, known occupied-support intersections and limitations](research/animation-megaswarm-implementation.md).
+
 ## 2026-12-22 — Animation mega-swarm, fourth integrated milestone A (0.0.2 lab branch)
 
 - Stronger active whole-body performance without moving the audited mounted prop or hand contact stations. Preparatory support transfer aligns the visual core over the real planted sole.

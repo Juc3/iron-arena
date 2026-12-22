@@ -30,7 +30,7 @@ export function makeFoundryHero(T,asset){
   const thigh=joint('thigh_'+suffix,hips,s*.159,-.047,0);
   const knee=joint('knee_'+suffix,thigh,0,-.438,0);
   const ankle=joint('ankle_'+suffix,knee,0,-.426,.01);
-  legs.push({s,shoulder,elbow,thigh,knee,ankle});
+  legs.push({s,shoulder,elbow,thigh,knee,ankle,hipSocketRest:thigh.position.clone()});
  }
  for(const name of ROOT_PARTS){
   const source=asset.getObjectByName(name),joint=mounted[name];
@@ -59,7 +59,10 @@ export function makeFoundryHero(T,asset){
   hips.rotation.set((upright?.010:.039)*move,y*.065,-y*.044);
   torso.rotation.set((upright?.025:.083)*move+.23*fold,-y*.096,y*.034);
   head.rotation.set((upright?-.021:-.066)*move+.18*fold,y*.029,-y*.032);
-  for(const {s,shoulder,elbow,thigh,knee,ankle} of legs){
+  for(const {s,shoulder,elbow,thigh,knee,ankle,hipSocketRest} of legs){
+   // Gait IK may rotate the mechanical lower socket carriage; always
+   // restore authored socket placement before a new pose, including rolls.
+   thigh.position.copy(hipSocketRest);
    const stride=Math.sin(phase)*s,lift=Math.max(0,Math.cos(phase)*s);
    shoulder.rotation.set(-stride*.30*move-.96*fold-.25*brace,0,-s*(.10+.057*move-.11*fold));
    elbow.rotation.set(-.14-.18*move*(.39+.6*lift)-1.14*fold-.19*brace,0,0);

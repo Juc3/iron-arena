@@ -24,6 +24,7 @@ async function get(prefix){
  const {createArmament,poseArmamentDetail}=await mod('combat-art.js'),{makeCombatPose}=await mod('combat-pose.js');
  const {sampleForgeStance}=await mod('forge-stance.js'),{makeForgeFootwork}=await mod('forge-footwork.js');
  const {makeGait,buildFootIK}=await mod('foot-gait.js'),{FORGE_MOVES}=await mod('forge-moves.js');
+ const support=(await mod('forge-support-balance.js').catch(()=>({}))).applyForgeSupportBalance;
  const asset=await readRosterAsset(new GLTFLoader(),'praetor',undefined,'standard');
  const hero=makeFoundryHero(T,asset),scene=new T.Scene(),actor=new T.Group();
  scene.background=new T.Color(0x18242e);
@@ -71,6 +72,7 @@ async function get(prefix){
    const stanceTurn=brace?(st.turn??0):0;
    if(brace){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;}
    const g=foot.sample(brace?f:null,gait.data,0,1/60);
+   if(brace&&f.phase!=='active'&&support?.(st,g,0,0,0,f)){hero.rig.hips.position.x=st.x;hero.rig.hips.position.z=st.z;}
    let y=solve(g,0,st.crouch)??0;
    if(brace){const p=f.phaseProgress,u=p*p*(3-2*p);const env=f.phase==='windup'?u:f.phase==='active'?1:1-u;y+=(hero.rig.hips.position.y-authored-y)*env;}
    pose.draw({frame:f,time:.4+time,move:0,stanceX:st.x,stanceY:y,stanceZ:st.z,stanceTurn,authoredMotion:true,carryPhase:0,carrySupport:0,carryLoad:0});
@@ -99,11 +101,11 @@ window.listActions=async()=> (await get('after')).items.map(v=>v.action);
 window.playbackCatalog=async()=> (await get('after')).items.map(v=>({action:v.action,name:v.name,duration:v.duration}));
 window.makePlaybackFrame=async (action,t)=>{
  const before=await get('before'),after=await get('after'),m=after.items.find(v=>v.action===action);
- const left='Public baseline',right='Candidate',labels=[left,right];
- panel.width=width*2;panel.height=(height+header)*2+24;
+ const left='Public baseline',right='Candidate',labels=[left,right],angles=window.playbackOneAngle?[Math.PI/5]:[Math.PI/5,-Math.PI*.65];
+ panel.width=width*2;panel.height=(height+header)*angles.length+24;
  ctx.fillStyle='#17212b';ctx.fillRect(0,0,panel.width,panel.height);
  ctx.font='13px system-ui';ctx.fillStyle='#c7d8dd';ctx.fillText(m.name+' • '+Math.max(0,Math.min(m.duration,t)).toFixed(2)+' / '+m.duration.toFixed(2)+' seconds',7,17);
- for(const [row,angle] of [Math.PI/5,-Math.PI*.65].entries())for(const [col,api] of [before,after].entries()){
+ for(const [row,angle] of angles.entries())for(const [col,api] of [before,after].entries()){
   const x=col*width,y=24+row*(height+header);
   ctx.fillStyle='#c7d8dd';ctx.fillText(labels[col]+' • '+(row?'reverse':'front'),x+6,y+19);
   ctx.drawImage(api.select(action,t,angle,true),x,y+header,width,height);
@@ -111,7 +113,7 @@ window.makePlaybackFrame=async (action,t)=>{
  return panel.toDataURL('image/png').split(',')[1];
 };
 `;
-if(process.env.IRON_PLAYBACK==='1'){const size=Math.round(Math.max(160,Math.min(400,Number(process.env.IRON_PLAYBACK_SIZE)||220)));script=script.replace('const width=220,height=220','const width='+size+',height='+size);}
+if(process.env.IRON_PLAYBACK==='1'){if(process.env.IRON_PLAYBACK_ONE_ANGLE==='1')script='window.playbackOneAngle=true;'+script;const size=Math.round(Math.max(160,Math.min(400,Number(process.env.IRON_PLAYBACK_SIZE)||220)));script=script.replace('const width=220,height=220','const width='+size+',height='+size);}
 const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
@@ -137,17 +139,21 @@ let browser;try{
  const actions=requested.length?requested:await page.evaluate(()=>window.listActions());
  if(process.env.IRON_PLAYBACK==='1'){
   const catalog=await page.evaluate(()=>window.playbackCatalog()),fps=Number(process.env.IRON_PLAYBACK_FPS)||30;
-  let frame=0;
+  const tempo=Number(process.env.IRON_PLAYBACK_TEMPO)||1;let frame=0;const manifest=[];
+  if(!(tempo>0&&tempo<=1.5))throw Error('Invalid review tempo');
   for(const action of actions){
    const spec=catalog.find(v=>v.action===action);if(!spec)throw Error('unknown '+action);
-   // A brief ready and released guard bookend the authored duration; the
-   // interval between them is captured at native normalized gameplay time.
-   for(let i=-Math.round(.18*fps);i<=Math.ceil((spec.duration+.15)*fps);i++){
-    const data=await page.evaluate(({action,t})=>window.makePlaybackFrame(action,t),{action,t:i/fps});
+   const start=frame;
+   // Native wall duration at the stated simulation tempo. Each visible frame
+   // samples a real 60Hz authored tick (no interpolated video frames).
+   for(let i=-Math.round(.18*fps);i<=Math.ceil((spec.duration/tempo+.15)*fps);i++){
+    const t=Math.floor(i/fps*tempo*60+1e-8)/60;
+    const data=await page.evaluate(({action,t})=>window.makePlaybackFrame(action,t),{action,t});
     await writeFile(resolve(out,String(frame++).padStart(5,'0')+'.png'),Buffer.from(data,'base64'));
    }
-   console.log(JSON.stringify({action,duration:spec.duration,fps,frame}));
+   const row={action,duration:spec.duration,wallDuration:spec.duration/tempo,tempo,fps,start,count:frame-start};manifest.push(row);console.log(JSON.stringify(row));
   }
+  await writeFile(resolve(out,'playback-manifest.json'),JSON.stringify({reference:process.env.IRON_REFERENCE_REVISION??'unspecified reference',candidate:process.env.IRON_SOURCE_REVISION??'working candidate',fps,tempo,oneAngle:process.env.IRON_PLAYBACK_ONE_ANGLE==='1',frames:frame,actions:manifest},null,2));
  }else for(const action of actions){
   const result=await page.evaluate(a=>window.makeSheet(a),action);
   await page.locator('#sheet').screenshot({path:resolve(out,action+'.png'),timeout:60000});

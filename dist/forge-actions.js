@@ -206,8 +206,27 @@ export function sampleForgeAction(frame,pose,first=false,offhand=false){
    for(let i=0;i<6;i++)pose[i]+=cleavePre[i]*bump+cleaveLoad[i]*e;
   }
  }
+ // The paired Shear's preparation arcs avoid the elbow-pole singularity
+ // while preserving its original damaging/contact pose from contactFrom.
+ // Apply only to the original world rig, never the archived view.
+ if(!first&&frame.move.action==='weavers-shear'&&(frame.phase==='active'||frame.phase==='windup')){
+  const end=frame.move.hitWindows?.[0]?.[0]??frame.move.contactFrom;
+  if(end>0){
+   const d=offhand?shearPre.off:shearPre.lead,l=offhand?shearPre.windOff:shearPre.windLead;
+   const q=frame.phase==='windup'?0:clamp(p/end,0,1);
+   const bump=frame.phase==='active'?16*q*q*(1-q)*(1-q):0;
+   const t=frame.phase==='windup'?p:1-q,e=t*t*(3-2*t);
+   for(let i=0;i<6;i++)pose[i]+=d[i]*bump+l[i]*e;
+  }
+ }
  return true;
 }
+const shearPre=Object.freeze({
+ lead:Object.freeze([-0.02294882633990259,-0.04323500109321031,0.13070800762074475,-0.0454341615759593,-0.17162782809846105,-0.019331161063956104]),
+ off:Object.freeze([-0.02307783627131372,0.009018367498231237,0.028743903891607768,0,0.11144297989234328,-0.26789232682355796]),
+ windLead:Object.freeze([-0.11644745422018168,-0.1369107719101635,0.15,-0.08526448920026306,-0.034478610697988174,0.341080912867398]),
+ windOff:Object.freeze([-0.0211060529162694,0.018388426430085675,0.05323334793121903,0.18615440469324238,0.02715559921680251,-0.056124672433128575]),
+});
 const cleavePre=Object.freeze([0.014152509674012893,-0.03834887399924226,0.15,0.15338305638250146,0.07460192402522794,-0.20279248355751975]);
 const cleaveLoad=Object.freeze([-0.04561906618468231,-0.15,0.15,0.31562930717347193,-0.1817434955753386,-0.04075987804120457]);
 const eyeProjection=Object.freeze([.67,.43,-.85,-.83,.71,-1]);
