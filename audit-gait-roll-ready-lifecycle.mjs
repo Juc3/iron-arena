@@ -75,7 +75,7 @@ for(const id of ['rivet','anvil','survey','weavers','aegis'].filter(x=>!filter||
   }
   pose.draw({frame:motion,rolling:!!r,rollArt:process.env.IRON_NO_STOW==="1"?null:r,visible:true,time:sim,move:g.data.move,stanceX:stance.x,stanceY:sy,stanceZ:stance.z,stanceTurn:turn,carryPhase:g.data.contactPhase,carrySupport:g.data.support,carryLoad:g.data.load,carryLateral:g.data.lateral,carryForward:g.data.forward,carryPace:g.data.carryPace,carryThreat:g.data.carryThreat});links.update();actor.updateMatrixWorld(true);
   if(r)bodyTrace.update(JSON.stringify([h.rig.hips,h.rig.torso,h.rig.head,...h.rig.legs.flatMap(a=>[a.shoulder,a.elbow,a.thigh,a.knee,a.ankle])].map(o=>o.matrixWorld.elements)));
-  if(r&&process.env.IRON_LIFECYCLE_DOCK_ONLY==='1'&&['anvil','survey'].includes(id)){
+  if(r&&process.env.IRON_LIFECYCLE_DOCK_ONLY==='1'&&['anvil','survey','aegis'].includes(id)){
    const phase=rollStowPhase(r);
    const expected=process.env.IRON_NO_STOW!=='1'&&phase.dock>.015;
    assert.equal(mounts[0].visible,expected,'heavy compact dock leaked visible entry/exit');

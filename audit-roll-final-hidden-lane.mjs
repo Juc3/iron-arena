@@ -97,7 +97,7 @@ try{
 
  // Independent exact production-entry audit. Actual Three.js + GLBs, same DOM
  // handlers and render loop, but mocked DOM/GPU; no physical iPhone claim.
- const results=[],arms=['rivet','anvil','survey','weavers','aegis'],heavy=new Set(['anvil','survey']);
+ const results=[],arms=['rivet','anvil','survey','weavers','aegis'],heavy=new Set(['anvil','survey','aegis']);
  const mounted=()=>{const root=state().hero.group;
   const i=root.children.findIndex(n=>n.children.some(c=>c.userData.armamentId));
   assert(i>=0,'actual equipped mount root');return [root.children[i],root.children[i+1]];
@@ -125,7 +125,7 @@ try{
   }else{
    const u=rollPose(live.state.rollTime,live.state.rollSpec).u,edge=Math.min(u,1-u),smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
    const dock=smooth((edge-.09)/.09),width=Math.max(.012,1-smooth((edge-.008)/.082)),held=edge<=.09;
-   const show=heavy.has(id)?dock>.015:held?(id==='aegis'?Math.max(.012,width**1.5)>.015:width>.024):dock>.015;
+   const show=heavy.has(id)?dock>.015:held?width>.024:dock>.015;
    assert.equal(ms[0].visible,show,label+' correct visible phase '+u);assert.equal(ms[1].visible,id==='weavers'&&show,label+' twin phase');
    if(heavy.has(id)||!held)assert(gs.every(g=>!g.visible),label+' released/compact no occupied sleeves');
    if(dock<=.65)assert(rs.every(r=>!r.visible),label+' latch only extends seated');
@@ -138,10 +138,8 @@ try{
  assert(r.u>0&&r.u<.09);const [a,b]=mounted();assert.equal(b.visible,false);assert.equal(b.children.length,0);
  const vis=()=>[a.visible,...a.position.toArray(),...a.quaternion.toArray(),...a.scale.toArray()];
  const initial=vis(),start=b.position.clone();
- for(let i=0;i<600;i++){paint(0);assert.equal(state().state.rollTime,t);assert.equal(b.visible,false);assert.equal(b.children.length,0);assert.deepEqual(vis(),initial,'visible Aegis held pose stable at same time');}
- const drift=b.position.distanceTo(start),perPaint=drift/600;assert(drift>10,'known hidden lane drift reproduced');
- const invisibleBound2h120=120*2*3600*.22;
- assert(Number.isFinite(invisibleBound2h120)&&invisibleBound2h120<200000);
+ for(let i=0;i<600;i++){paint(0);assert.equal(state().state.rollTime,t);assert.equal(b.visible,false);assert.equal(b.children.length,0);assert.deepEqual(vis(),initial,'hidden shield edge stable at same time');}
+ const drift=b.position.distanceTo(start),perPaint=drift/600;assert.equal(drift,0,'unused shield mount does not drift under dock-only fallback');assert(!a.visible,'shield entry now uses original hidden edge');
  // New twin equip while still paused and rolling must solve both stations,
  // including the previously unused hidden lane. The old Aegis group detaches.
  const old=a.children[0];equip('weavers');assert.equal(old.parent,null);paint(0);
@@ -152,5 +150,5 @@ try{
  results.push(inspect('twin equip overwrites old unused lane'));
  click('close');frame(2);finishRoll();results.push(inspect('twin complete'));
  assert(mounted().every(n=>n.position.length()<4));
- console.log(JSON.stringify({phase:r.u,samePhasePaints:600,hiddenLaneDrift:drift,perPaint,upperBound2h120:invisibleBound2h120,initialVisiblePose:initial,visibleUnchanged:true,pairedGripAfterDrift:grip,pairedMountLengthAfterDrift:off.position.length(),results},null,2));
+ console.log(JSON.stringify({phase:r.u,samePhasePaints:600,hiddenLaneDrift:drift,perPaint,initialHiddenPose:initial,hiddenEdgeUnchanged:true,pairedGripAfterDrift:grip,pairedMountLengthAfterDrift:off.position.length(),results},null,2));
 }finally{global.document=before;}

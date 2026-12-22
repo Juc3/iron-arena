@@ -38,7 +38,7 @@ for(const id of ['rivet','anvil','survey','weavers','aegis'].filter(x=>!only||x=
   const f=floor(hero.group);min=Math.min(min,f.min);minProp=Math.min(minProp,f.prop);maxDraws=Math.max(maxDraws,f.draws);maxTris=Math.max(maxTris,f.triangles);if(!f.draws)hidden++;
   maxRailDraws=Math.max(maxRailDraws,rails.filter(r=>r.visible).length);
   const phase=rollStowPhase(r);
-  if(id!=='anvil'&&id!=='survey'&&phase.held&&(id!=='aegis'||phase.width===1)){
+  if(id!=='anvil'&&id!=='survey'&&id!=='aegis'&&phase.held){
    const stations=id==='aegis'?[[sleeves.L,0,0]]:id==='weavers'?[[sleeves.R,0,0],[sleeves.L,1,0]]:id==='anvil'?[[sleeves.R,0,0],[sleeves.L,0,-.23]]:id==='survey'?[[sleeves.R,0,0],[sleeves.L,0,.31]]:[[sleeves.R,0,0]];
    for(const [sleeve,mount,station] of stations){gripA.set(0,station,0);mounts[mount].localToWorld(gripA);sleeve.getWorldPosition(gripB);maxGrip=Math.max(maxGrip,gripA.distanceTo(gripB));gripChecks++;}
   }

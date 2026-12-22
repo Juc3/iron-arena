@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Final adversarial holdout refinement (0.0.2 lab branch)
+
+- A late seeded lifecycle found a new Aegis entry-pose fixed-ray containment flag that did not occur with the original empty-roll presentation. Independent five-direction and signed solid-angle winding checks indicate the sampled point was actually outside (nearest actual triangle about 16cm); this is a QA ray-parity ambiguity, not evidence of a large physical penetration. Retain the existing strict release gate conservatively rather than change tolerances for a hand-picked edge case.
+- Aegis now joins Anvil/Survey in middle-only compact stow, retaining the original roll body, hidden edges and no occupied hand solver. Rivet/Weavers retain the fully tested held-retraction treatment. Remove unused shield-only carry/pulse paths and hidden second-mount bookkeeping drift. Exact gameplay/roll clock, damage, reserve, input and original ordinary-ready pose remain unchanged.
+- [Adversarial containment and conservative decision](research/aegis-conservative-cross-audit.md), [final source manifest and implementation evidence](research/animation-megaswarm-implementation.md). The prior full-shield checkpoint below remains historical, not this final runtime's behavior.
+
 ## 2026-12-22 — Animation mega-swarm, final integrated refinement (0.0.2 lab branch)
 
 - Original phase-stow visual during rolls: Rivet and Twin Weavers keep audited hand stations during the entry/exit retraction, Aegis has a distinct deliberate outboard phase release, and Anvil/Survey show a compact chassis-mounted form only during the middle while their original empty-roll body and hidden edges remain exact. No new roll timing, iframe, reserve, root travel or hit state.

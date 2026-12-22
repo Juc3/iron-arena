@@ -1,0 +1,64 @@
+{
+  "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+  "candidate": "final frozen runtime digest 1272134575",
+  "fps": 15,
+  "tempo": 1.15,
+  "oneAngle": true,
+  "frames": 109,
+  "actions": [
+    {
+      "action": "weavers-cross",
+      "duration": 0.63,
+      "wallDuration": 0.5478260869565218,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 0,
+      "count": 15
+    },
+    {
+      "action": "weavers-shear",
+      "duration": 0.78,
+      "wallDuration": 0.6782608695652175,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 15,
+      "count": 17
+    },
+    {
+      "action": "weavers-double",
+      "duration": 0.99,
+      "wallDuration": 0.8608695652173913,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 32,
+      "count": 20
+    },
+    {
+      "action": "aegis-shove",
+      "duration": 0.8300000000000001,
+      "wallDuration": 0.7217391304347828,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 52,
+      "count": 18
+    },
+    {
+      "action": "aegis-swipe",
+      "duration": 0.75,
+      "wallDuration": 0.6521739130434783,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 70,
+      "count": 17
+    },
+    {
+      "action": "aegis-drop",
+      "duration": 1.1600000000000001,
+      "wallDuration": 1.0086956521739132,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 87,
+      "count": 22
+    }
+  ]
+}

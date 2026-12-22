@@ -34,7 +34,7 @@ for(const tier of ['standard','ultra']){
   // If external fixture bypasses the ordinary first frame, the existing cuff
   // trim may still be lazy. Compare it with the exact normal-first path.
   f=fresh(id);before=identities(f.hero,f.pose);f.draw(rollPose(ROLL.duration*.025,DIRECTIONAL_ROLLS.forward[1]));const directHeld=diff(before,identities(f.hero,f.pose));
-  assert.deepEqual(directHeld,id==='anvil'||id==='survey'?{objects:0,geometries:0,materials:0}:normalWarm,tier+' '+id+' direct held roll allocations differ from expected path');
+  assert.deepEqual(directHeld,id==='anvil'||id==='survey'||id==='aegis'?{objects:0,geometries:0,materials:0}:normalWarm,tier+' '+id+' direct held roll allocations differ from expected path');
   f=fresh(id);before=identities(f.hero,f.pose);f.draw(rollPose(ROLL.duration*.5,DIRECTIONAL_ROLLS.forward[1]));const directStow=diff(before,identities(f.hero,f.pose));
   assert.deepEqual(directStow,{objects:0,geometries:0,materials:0},tier+' '+id+' direct stow allocation');
   rows.push({id,normalWarm,directHeld,directStow,warmedRollFrames:17});

@@ -1,0 +1,85 @@
+{
+  "baseline": {
+    "triangles": 32776,
+    "meshes": 64,
+    "vertices": 62444,
+    "skins": 0
+  },
+  "pilot": {
+    "path": "praetor-hand-rigid-pilot.glb",
+    "triangles": 32776,
+    "meshes": 84,
+    "vertices": 62444,
+    "skins": 0
+  },
+  "restTriangleUnmatched": 0,
+  "maxRestWorldVertexError": 3.725290298461914e-09,
+  "maxRestUVError": 0,
+  "skinInfo": [],
+  "animation": [
+    {
+      "name": "wrist_LAction",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_L_0Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_L_1Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_L_2Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_L_3Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "thumb_LAction",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "wrist_RAction",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_R_0Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_R_1Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_R_2Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "finger_R_3Action",
+      "tracks": 1,
+      "duration": 1
+    },
+    {
+      "name": "thumb_RAction",
+      "tracks": 1,
+      "duration": 1
+    }
+  ],
+  "movedMeshSamples": 20,
+  "unchangedMeshSamples": 64,
+  "maxMotion": 0.019630912516737906,
+  "unwanted": 0
+}

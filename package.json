@@ -25,7 +25,7 @@
     "test:qa-broadphase-benchmark": "node audit-qa-broadphase-benchmark.mjs",
     "diagnose:occupied-arms": "IRON_ARM_SUPPORT=1 node audit-linked-charged-arm-chest.mjs standard",
     "test:animation-scope": "node audit-animation-swarm-scope.mjs",
-    "test:gait-roll-lifecycle": "node audit-gait-roll-ready-lifecycle.mjs",
+    "test:gait-roll-lifecycle": "node audit-gait-roll-final-suite.mjs",
     "test:roll-stow-deep": "node audit-roll-stow-body-delta.mjs standard && node audit-roll-stow-body-delta.mjs ultra",
     "test:roll-continuity": "node audit-roll-stow-continuity.mjs"
   }

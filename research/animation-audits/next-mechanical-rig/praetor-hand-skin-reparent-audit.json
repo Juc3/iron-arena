@@ -1,0 +1,10 @@
+{
+  "pilot": "praetor-hand-pilot.glb",
+  "poseCases": 48,
+  "handFaces": 1188,
+  "cornerWorldSamples": 171072,
+  "maxRestHandWorldErrorAfterReparent": 2.5726602675589593e-08,
+  "weightedFaces": 1188,
+  "uniformFaces": 1188,
+  "bodyCompatibility": "neutral hand only, no existing grip/cuff runtime integration"
+}

@@ -31,18 +31,6 @@ export function makeRollStow(T,root,rig,mounts){
  }
  const center=new T.Vector3(),position=new T.Vector3(),s=new T.Vector3(),rot=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);
  const transform=new T.Matrix4(),relative=new T.Matrix4();
- // Anvil and Aegis carries follow the folded torso, not a fixed root
- // coordinate. Cancel the actor/body spin, then the normal ready yaw,
- // exactly once before the shared wrist IK. Cache neutral reference.
- const neutralInverse=new T.Matrix4(),carryYaw=new T.Matrix4(),carryDelta=new T.Matrix4(),carryScale=new T.Vector3();
- rig.torso.updateWorldMatrix(true,false);
- neutralInverse.copy(root.matrixWorld).invert().multiply(rig.torso.matrixWorld).invert();
- function carryTransform(q,translation,readyTwist){
-  rig.torso.updateWorldMatrix(true,false);
-  carryDelta.copy(root.matrixWorld).invert().multiply(rig.torso.matrixWorld)
-   .multiply(carryYaw.makeRotationY(-readyTwist)).multiply(neutralInverse);
-  carryDelta.decompose(translation,q,carryScale);
- }
  function capture(){for(let i=0;i<parts.length;i++)original[i].copy(parts[i].quaternion);}
  function restore(ready){for(let i=0;i<parts.length;i++)parts[i].quaternion.slerp(original[i],1-ready);}
  function reset(){for(const m of mounts)m.scale.set(1,1,1);for(const rail of rails)rail.visible=false;}
@@ -53,15 +41,8 @@ export function makeRollStow(T,root,rig,mounts){
   prop.updateMatrixWorld(true);
   centers.set(prop,new T.Box3().setFromObject(prop).getCenter(new T.Vector3()));
  }
- function compressHeld(id,width){
-  for(const m of mounts){
-   // The shield's lens sits in front of the palm. Folding it inward
-   // through the grip would penetrate the articulated glove. Its phase
-   // release instead contracts toward the outboard lens, away from hand.
-   if(id==='aegis'){
-    const shieldWidth=Math.max(.012,Math.pow(width,1.5));m.scale.setScalar(shieldWidth);center.set(0,0,.22*(1-shieldWidth)).applyQuaternion(m.quaternion);m.position.add(center);m.visible=m.visible&&shieldWidth>.015;
-   }else {m.scale.set(width,1,width);m.visible=m.visible&&width>.024;}
-  }
+ function compressHeld(width){
+  for(const m of mounts){m.scale.set(width,1,width);m.visible=m.visible&&width>.024;}
  }
  function dock(id,entry,strength){
   const cfg=DOCKS[id];if(!cfg)return;
@@ -83,5 +64,5 @@ export function makeRollStow(T,root,rig,mounts){
    }
   }
  }
- return {capture,restore,reset,prepare,compressHeld,dock,carryTransform};
+ return {capture,restore,reset,prepare,compressHeld,dock};
 }

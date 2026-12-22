@@ -258,8 +258,8 @@
       "bytes": 15276
     },
     "combat-pose.js": {
-      "sha256": "06fcddea3b9ec0e47005e59eac4e534923a7bf4db1e28f78ea174280840bd9af",
-      "bytes": 41359
+      "sha256": "1ba9b2c58c4873f8eea0b23e0ed96f8e5b99aea25d9a31a8706efb7416e4c312",
+      "bytes": 40730
     },
     "combat-spells.js": {
       "sha256": "d1adeb27223eb0f4fb27ee7956725b222d36e0892167c8247fb47d8071c18394",
@@ -350,8 +350,8 @@
       "bytes": 1388
     },
     "forge-roll-stow.js": {
-      "sha256": "2e7d1bfd665915317f0f869606d8fe40e48811dd6af8ddc59b46563587bed94f",
-      "bytes": 5102
+      "sha256": "8c8813e4b6bccbd47ca8bc4a44e7978e48793fac501307c4654973e41520d48a",
+      "bytes": 3855
     },
     "forge-stance.js": {
       "sha256": "3388b374473af0f87214cad6b9fa9794ccf0deff17875a86b2dc6401a4a3efe2",
@@ -602,5 +602,5 @@
       "bytes": 11343
     }
   },
-  "finalRuntimeManifestDigest": "127213457555f7ee0af9b45ac70381b6d2ba82cc8e1f1d691171f471b64cf85b"
+  "finalRuntimeManifestDigest": "5de9b6e032b28885cf171b607fc3521acf398520a0c6e11b7be9568157af13b9"
 }

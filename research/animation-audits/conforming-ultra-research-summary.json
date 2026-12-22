@@ -1,0 +1,66 @@
+{
+  "scope": "read-only actual Standard original geometry, no asset writes or material export",
+  "asset": "praetor.glb",
+  "inputTriangles": 65552,
+  "outputTriangles": 131104,
+  "groups": 13,
+  "dualComponents": 299,
+  "largestDualComponentFaces": 1258,
+  "oneSplitEveryFace": true,
+  "originalLongestIndependentMismatchedEdges": 18886,
+  "candidateMismatchedEdges": 0,
+  "candidateBoundaryEdges": 0,
+  "candidateNonmanifoldEdges": 0,
+  "candidateOrientationMismatch": 0,
+  "surfaceAreaDeltaM2": 5.551115123125783e-16,
+  "boundsDeltaM": 0.0,
+  "qualityWeightedMeans": {
+    "triangleShapeQualityOriginal": 0.4301814484817553,
+    "triangleShapeQualityIndependentLongest": 0.4897444521315915,
+    "triangleShapeQualityConforming": 0.4250938665250507
+  },
+  "firstMilpFeasibility": {
+    "groupsExactOnePerFace": 6,
+    "groupsBalancedEdgeCountFallback": 7,
+    "allExact2x": true
+  },
+  "allSixMaterialSeamAudit": {
+    "bellrook.glb": {
+      "primitiveBoundaryEdgesSum": 96,
+      "groupBoundaryEdges": 96,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    },
+    "kilnback.glb": {
+      "primitiveBoundaryEdgesSum": 0,
+      "groupBoundaryEdges": 0,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    },
+    "lanternray.glb": {
+      "primitiveBoundaryEdgesSum": 28,
+      "groupBoundaryEdges": 28,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    },
+    "loomstalker.glb": {
+      "primitiveBoundaryEdgesSum": 0,
+      "groupBoundaryEdges": 0,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    },
+    "praetor.glb": {
+      "primitiveBoundaryEdgesSum": 0,
+      "groupBoundaryEdges": 0,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    },
+    "trunnion.glb": {
+      "primitiveBoundaryEdgesSum": 0,
+      "groupBoundaryEdges": 0,
+      "crossPrimitiveCoincidentEdges": 0,
+      "oppositeWindingCrossPrimitivePairs": 0
+    }
+  },
+  "limitations": "Positional weld 1\u00b5m, representative float64 midpoint construction. No Float32 per-attribute export safety check in independent grouped prototype; unweighted matching reduces shape quality relative to independent longest-edge. Collaborator per-primitive sliver-filtered and weighted route is preferred for actual authoring, with boundary-aware Rook/Ray extension. Conforming subdivision maintains geometric surface; it does not add silhouette detail or prove collision volume union."
+}

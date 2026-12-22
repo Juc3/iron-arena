@@ -15,7 +15,7 @@ for(const tier of tiers){
  const nodes=[hero.rig.hips,hero.rig.torso,hero.rig.head,...hero.rig.legs.flatMap(l=>[l.shoulder,l.elbow,l.thigh,l.knee,l.ankle])],axis=new T.Vector3();
  const state=()=>nodes.map(n=>n.matrixWorld.toArray([]));
  let count=0,max=0;
- for(const id of ['anvil','survey']){mount.equip(id);
+ for(const id of ['anvil','survey','aegis']){mount.equip(id);
  for(const d of Object.keys(axes))for(const v of [0,1,2])for(const u of [0,.025,.09,.1225490196078431,.18,.26,.5,.74,.857843137254902,.91,.925,.975,1]){
   const r=rollPose(ROLL.duration*u,DIRECTIONAL_ROLLS[d][v]);
   function draw(rollArt){

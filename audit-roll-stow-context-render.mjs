@@ -48,7 +48,7 @@ try{
  }
  await equip('anvil');await capture('anvil','ready',null);await capture('anvil','docked',.35);
  await equip('survey');await capture('survey','ready',null);await capture('survey','docked',.35);
- await equip('aegis');await capture('aegis','ready',null,-2.356);await capture('aegis','release',.045,-2.356);await capture('aegis','docked',.16);
+ await equip('aegis');await capture('aegis','ready',null,-2.356);await capture('aegis','entry-hidden',.045,-2.356);await capture('aegis','docked',.16);
  assert.deepEqual(errors,[]);assert.deepEqual(responses,[]);
  await writeFile(resolve(out,'context-frames.json'),JSON.stringify({controlledVisualPhase:true,viewport:{width:390,height:844,zoom:145},softwareRenderer:true,records},null,2));
  console.log('actual context controlled visual phases captured; no page errors. Gameplay simulation not modified by visual sampling.');

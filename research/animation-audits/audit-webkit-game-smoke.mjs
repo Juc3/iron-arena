@@ -25,7 +25,7 @@ function instrument(s){
  s+=`
 window.qaStartManual=()=>{window.qaManual=true;window.qaComposite=false;};
 window.qaStatus=()=>{
- const view=canvas.getBoundingClientRect(),m=lab.mob?.target;
+ const view=canvas.getBoundingClientRect(),m=lab.mob?.target,r=state.rollTime===null?null:rollPose(state.rollTime,state.rollSpec),visibleProp=weaponPose.traceProp?.(0);
  let enemyScreen=null,steerTo=null;
  if(m){
   const p=new T.Vector3(m.x,m.height*.58,m.z).project(isoCamera);
@@ -36,7 +36,7 @@ window.qaStatus=()=>{
    steerTo={x:(dx*a.x+dz*a.z)/len,y:-(dx*b.x+dz*b.z)/len,distance:len};
   }
  }
- return {weapon:lab.weapon,x:state.x,z:state.z,rollTime:state.rollTime,rolls:state.rolls,heading:state.heading,hp:combatant.hp,stamina:state.stamina,phase:lab.heroFrame?.phase??'idle',action:lab.heroFrame?.move?.action??null,confirmedHit:combatant.attack?.confirmedHit??false,enemy:lab.mob?.id??null,enemyHP:lab.mob?.actor?.hp??null,enemyScreen,steerTo,locked:locked?.id??null,cameraYaw,cameraZoom,cameraElevation,stickX,stickZ,stickHeld:stick.classList.contains('held'),castPending:!!protocol.pending,castEffect:protocol.mark?.target?.id??null,hitCount:lab.hits,renderer:{programs:renderer.info.programs?.length??null,geometries:renderer.info.memory?.geometries??null,textures:renderer.info.memory?.textures??null,calls:renderer.info.render?.calls??null}};
+ return {weapon:lab.weapon,x:state.x,z:state.z,rollTime:state.rollTime,rolls:state.rolls,heading:state.heading,hp:combatant.hp,stamina:state.stamina,phase:lab.heroFrame?.phase??'idle',action:lab.heroFrame?.move?.action??null,confirmedHit:combatant.attack?.confirmedHit??false,enemy:lab.mob?.id??null,enemyHP:lab.mob?.actor?.hp??null,enemyScreen,steerTo,locked:locked?.id??null,cameraYaw,cameraZoom,cameraElevation,stickX,stickZ,stickHeld:stick.classList.contains('held'),castPending:!!protocol.pending,castEffect:protocol.mark?.target?.id??null,hitCount:lab.hits,rollVisual:{u:r?.u??null,propVisible:!!visibleProp,propParentScale:visibleProp?.parent?.scale?.toArray()??null,grips:hero.rig.legs.map(a=>!!a.elbow.getObjectByName('combat-grip-'+(a.s>0?'R':'L'))?.visible)},renderer:{programs:renderer.info.programs?.length??null,geometries:renderer.info.memory?.geometries??null,textures:renderer.info.memory?.textures??null,calls:renderer.info.render?.calls??null}};
 };
 window.qaTick=({n,composite=false})=>{
  if(!window.qaManual||!gameplayReady)throw Error('game not ready');
@@ -80,7 +80,7 @@ try{
  const preRoll=await tick(1,true);await tap('roll');const rolling=await tick(2,true),releasedRoll=await tick(3,true),midRoll=await tick(11,true);
  if(process.env.IRON_WEBKIT_ROLL_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_ROLL_SCREENSHOT,timeout:120000});
  const afterRoll=await tick(56,true);
- outcome.checks.roll={touch:true,started:rolling.rolls===preRoll.rolls+1&&rolling.rollTime!==null,ended:afterRoll.rollTime===null,distance:Math.hypot(afterRoll.x-preRoll.x,afterRoll.z-preRoll.z),realComposites:['before','first','release','mid','after'],rendererResources:{before:preRoll.renderer,first:rolling.renderer,release:releasedRoll.renderer,mid:midRoll.renderer,after:afterRoll.renderer}};
+ outcome.checks.roll={touch:true,started:rolling.rolls===preRoll.rolls+1&&rolling.rollTime!==null,ended:afterRoll.rollTime===null,distance:Math.hypot(afterRoll.x-preRoll.x,afterRoll.z-preRoll.z),realComposites:['before','first','release','mid','after'],rendererResources:{before:preRoll.renderer,first:rolling.renderer,release:releasedRoll.renderer,mid:midRoll.renderer,after:afterRoll.renderer},rollVisual:{before:preRoll.rollVisual,first:rolling.rollVisual,release:releasedRoll.rollVisual,mid:midRoll.rollVisual,after:afterRoll.rollVisual}};
  assert(outcome.checks.roll.started&&outcome.checks.roll.ended,'roll failed');
  const preZoom=await status(),zoom=await drag('orbit',0,-66,2);
  outcome.checks.camera={pointer:'mouse drag through actual PointerEvent handler',before:preZoom.cameraZoom,after:zoom.cameraZoom,yawUnchanged:Math.abs(zoom.cameraYaw-preZoom.cameraYaw)<1e-9,elevationUnchanged:zoom.cameraElevation===preZoom.cameraElevation};
@@ -123,20 +123,21 @@ try{
  }
  await tick(1,true);
  outcome.checks.final=await status();
- // Representative heavy compact-only stow path, actual Debug equip/clear.
- if(process.env.IRON_WEBKIT_HEAVY==='1'){
-  await tap('audit');await tap('debugCombat');await page.locator('#equipWeapon').selectOption('anvil');
+ // Representative compact-only stow paths, actual Debug equip/clear.
+ const extras=process.env.IRON_WEBKIT_ROLL_WEAPONS?.split(',').filter(Boolean)??(process.env.IRON_WEBKIT_HEAVY==='1'?['anvil']:[]);
+ for(const id of extras){
+  await tap('audit');await tap('debugCombat');await page.locator('#equipWeapon').selectOption(id);
   if(await page.locator('#clearEnemy').isEnabled())await tap('clearEnemy');
   if(await page.locator('#report').isVisible())await tap('close');
-  let heavyReady=await tick(8);for(let i=0;i<10&&heavyReady.stamina<80;i++)heavyReady=await tick(18);
-  const pre=await tick(1,true);assert(pre.weapon==='anvil','Debug heavy equip failed');
+  let ready=await tick(8);for(let i=0;i<10&&ready.stamina<80;i++)ready=await tick(18);
+  const pre=await tick(1,true);assert(pre.weapon===id,'Debug equip failed '+id);
   await tap('roll');const early=await tick(2,true),release=await tick(3,true),mid=await tick(11,true);
-  if(process.env.IRON_WEBKIT_HEAVY_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_HEAVY_SCREENSHOT,timeout:120000});
+  const shot=process.env.IRON_WEBKIT_ROLL_EXTRA_PREFIX?process.env.IRON_WEBKIT_ROLL_EXTRA_PREFIX+'-'+id+'.png':id==='anvil'?process.env.IRON_WEBKIT_HEAVY_SCREENSHOT:null;
+  if(shot)await page.screenshot({path:shot,timeout:120000});
   const post=await tick(56,true);
-  outcome.checks.heavyRoll={equipped:'anvil',touch:true,started:early.rolls===pre.rolls+1&&early.rollTime!==null,ended:post.rollTime===null,distance:Math.hypot(post.x-pre.x,post.z-pre.z),rendererResources:{before:pre.renderer,first:early.renderer,release:release.renderer,mid:mid.renderer,after:post.renderer}};
-  assert(outcome.checks.heavyRoll.started&&outcome.checks.heavyRoll.ended,'heavy roll failed');
+  outcome.checks[id+'Roll']={equipped:id,touch:true,started:early.rolls===pre.rolls+1&&early.rollTime!==null,ended:post.rollTime===null,distance:Math.hypot(post.x-pre.x,post.z-pre.z),rendererResources:{before:pre.renderer,first:early.renderer,release:release.renderer,mid:mid.renderer,after:post.renderer},rollVisual:{before:pre.rollVisual,first:early.rollVisual,release:release.rollVisual,mid:mid.rollVisual,after:post.rollVisual}};
+  assert(outcome.checks[id+'Roll'].started&&outcome.checks[id+'Roll'].ended,id+' roll failed');
  }
-
  // Optional inspection screenshot path; no need to produce one in default smoke.
  if(process.env.IRON_WEBKIT_SCREENSHOT)await page.screenshot({path:process.env.IRON_WEBKIT_SCREENSHOT,timeout:120000});
  assert(outcome.errors.length===0,outcome.errors.join('\n'));

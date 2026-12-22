@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "8ed18206bf60d80be97936fff67e2f084516e321e53bef62ad48b2438afec87d",
+  "sourceSha256": "efcdae92dd5ef882d4cb8e04386a2f2ac950eb68540a7261c41b53364e6e1ebd",
   "cases": 1080,
   "families": {
     "rivet": {
@@ -61,15 +61,15 @@
     "aegis": {
       "peak": {
         "oldMax": 0.5566388682174144,
-        "newMax": 0.5547631462052173,
+        "newMax": 0.5566388682174144,
         "oldMean": 0.49637060684061624,
-        "newMean": 0.2847972567822087
+        "newMean": 0.49637060684061624
       },
       "seam": {
         "oldMax": 0.5371649892896672,
-        "newMax": 0.2838052686119838,
+        "newMax": 0.5371649892896672,
         "oldMean": 0.4766615914139755,
-        "newMean": 0.13960462146592348
+        "newMean": 0.4766615914139755
       },
       "grip": {
         "oldMax": 0,

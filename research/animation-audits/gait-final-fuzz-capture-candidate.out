@@ -1,0 +1,67 @@
+capture {"tick":1527,"id":"aegis","t":25.45,"inputX":-0.2564079933799803,"inputZ":-0.21999719738960266,"heading":1.90527341503961,"yaw":1.90527341503961,"move":0.24386870296766486,"pace":0.24049761182869298,"threat":0.9074494224896568,"phase":7.21208014317262,"support":0.23548002940924415,"load":0.12191370721589681,"lateral":0.07062429363395714,"forward":-0.19198082787642112,"root":{"x":-1.8863119827064945,"z":-2.9114803302491086,"vx":0,"vz":0,"heading":1.90527341503961,"phase":3.0162286802647813,"rollTime":0.05,"rollX":-0.7589363377545327,"rollZ":-0.6511648295445154,"rolls":2,"stamina":59.666666666666686,"iFrames":false,"move":0,"rollDirection":"left","rollVariant":0,"rollSpec":{"direction":"left","variant":0,"distance":2.876,"activeStart":0.055999999999999994,"activeEnd":0.47200000000000003,"bias":-0.06,"foldIn":0.18200000000000002,"foldOut":0.647,"spinIn":0.069,"spinEnd":0.825,"lift":0.08499999999999999,"bank":0.13,"twist":-0.053,"contour":-1},"rollPattern":17},"frame":null,"r":{"u":0.07352941176470588,"tuck":0.18844165931537146,"spin":0.00010725638196267738,"angle":0.0006739117232491361,"lift":0.00002864124769610396,"direction":"left","variant":0,"bank":0.006037797274313088,"twist":-0.003701918107996474},"hips":[0,1.0858243535765477,0],"torso":[0.04450156185868535,0.027498089581360647,-0.03182812287297526,0.9981234576223004],"left":[-0.28229239476232276,0.0034009137333417157,0.027126335730225593,0.958938788221116]}
+{
+  "seed": 123456789,
+  "tier": "standard",
+  "reduced": false,
+  "count": 1528,
+  "draws": 1389,
+  "skipped": 139,
+  "rollCount": 23,
+  "rollPoseFrames": 798,
+  "attackCount": 13,
+  "equips": 7,
+  "resets": 3,
+  "postRollChecks": 24,
+  "randomChecks": 1,
+  "bodyChecks": 1,
+  "maxAnchor": 0.033505204999078914,
+  "maxPlantAnchor": 4.5132477733686594e-15,
+  "worstAnchor": {
+    "tick": 849,
+    "id": "aegis",
+    "side": -1,
+    "hipHeight": 0.76,
+    "legReach": 0.8581173547275445,
+    "rawReach": 0.8916225597266234,
+    "rootFootDistance": 0.7982385989769294,
+    "swing": 0.06324165625492897,
+    "agility": 0.5221581260620525,
+    "phase": "idle",
+    "contact": "gait",
+    "profile": null,
+    "y": 0.004097327090778536,
+    "active": true,
+    "heading": 1.9164426570605153,
+    "move": 0.8351241848135539
+  },
+  "worstPlant": {
+    "tick": 471,
+    "id": "aegis",
+    "side": 1,
+    "hipHeight": 1.045567282238352,
+    "legReach": 0.8581173547275445,
+    "rawReach": 0.8351080668206154,
+    "rootFootDistance": 0.14815974503461882,
+    "swing": 0,
+    "agility": 1,
+    "phase": "idle",
+    "contact": "gait",
+    "profile": null,
+    "y": 0,
+    "active": false,
+    "heading": 0.6724370377245773,
+    "move": 0.20791818362235087
+  },
+  "anchorOver3cm": 1,
+  "maxWorldFootGap": 0.7982385989769294,
+  "minPropFloor": 1.1645774656981587,
+  "failures": [
+    {
+      "type": "arm",
+      "tick": 1527,
+      "id": "aegis",
+      "message": "seeded 123456789 tick1527 visible arm enters chest/hip: elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜titanium_load_frame",
+      "context": 0.07352941176470588
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "hands": [
+    {
+      "side": "L",
+      "pivots": 6,
+      "meshBatches": 10
+    },
+    {
+      "side": "R",
+      "pivots": 6,
+      "meshBatches": 10
+    }
+  ],
+  "maxRestVertexError": 7.450580596923828e-09,
+  "referenceOnly": true,
+  "triangles": 32776,
+  "meshBatches": 84,
+  "glbBytes": 2280104,
+  "blendBytes": 662258
+}

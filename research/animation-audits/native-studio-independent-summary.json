@@ -1,0 +1,116 @@
+{
+  "scope": "matched actual studio renderer frames at authored native wall duration, one camera. Pixel delta threshold 15 of max RGB in square view, text cropped. Distinctness uses normalized whole-action fractions (not equal gameplay phase); includes props, body and local lighting. Not real gameplay FPS, perceptual evaluation, or independent silhouette mask. Some sources are earlier R4B, exact revision listed.",
+  "sources": [
+    {
+      "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+      "candidate": "R4B-final heavy-retuned",
+      "fps": 24,
+      "tempo": 1.15,
+      "oneAngle": true,
+      "frames": 75
+    },
+    {
+      "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+      "candidate": "R4B-final heavy-retuned",
+      "fps": 15,
+      "tempo": 1.15,
+      "oneAngle": true,
+      "frames": 118
+    },
+    {
+      "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+      "candidate": "final frozen runtime digest 1272134575",
+      "fps": 15,
+      "tempo": 1.15,
+      "oneAngle": true,
+      "frames": 109
+    }
+  ],
+  "summary": {
+    "aegis": {
+      "original": {
+        "meanAdjacentFrameChangedPixels": 2675.510227272727,
+        "maxAdjacentFrameChangedPixels": 4718,
+        "meanSameFamilyNormalizedTimeChangedPixels": 3798.9166666666665
+      },
+      "candidate": {
+        "meanAdjacentFrameChangedPixels": 3248.1829545454543,
+        "maxAdjacentFrameChangedPixels": 4698,
+        "meanSameFamilyNormalizedTimeChangedPixels": 4323.083333333333
+      },
+      "relativeChangesPercent": {
+        "meanAdjacentFrameChangedPixels": 21.404243625578623,
+        "maxAdjacentFrameChangedPixels": -0.4239084357778755,
+        "meanSameFamilyNormalizedTimeChangedPixels": 13.797793230526235
+      }
+    },
+    "anvil": {
+      "original": {
+        "meanAdjacentFrameChangedPixels": 2502.880018674136,
+        "maxAdjacentFrameChangedPixels": 4295,
+        "meanSameFamilyNormalizedTimeChangedPixels": 3760.75
+      },
+      "candidate": {
+        "meanAdjacentFrameChangedPixels": 2956.9070028011206,
+        "maxAdjacentFrameChangedPixels": 4308,
+        "meanSameFamilyNormalizedTimeChangedPixels": 4284.25
+      },
+      "relativeChangesPercent": {
+        "meanAdjacentFrameChangedPixels": 18.14018174021377,
+        "maxAdjacentFrameChangedPixels": 0.30267753201396186,
+        "meanSameFamilyNormalizedTimeChangedPixels": 13.920095725586656
+      }
+    },
+    "rivet": {
+      "original": {
+        "meanAdjacentFrameChangedPixels": 2859.294736842105,
+        "maxAdjacentFrameChangedPixels": 5046,
+        "meanSameFamilyNormalizedTimeChangedPixels": 4876.5
+      },
+      "candidate": {
+        "meanAdjacentFrameChangedPixels": 3434.1377192982454,
+        "maxAdjacentFrameChangedPixels": 4985,
+        "meanSameFamilyNormalizedTimeChangedPixels": 5303.25
+      },
+      "relativeChangesPercent": {
+        "meanAdjacentFrameChangedPixels": 20.104362626534076,
+        "maxAdjacentFrameChangedPixels": -1.2088783194609598,
+        "meanSameFamilyNormalizedTimeChangedPixels": 8.751153491233477
+      }
+    },
+    "survey": {
+      "original": {
+        "meanAdjacentFrameChangedPixels": 2604.27207977208,
+        "maxAdjacentFrameChangedPixels": 3914,
+        "meanSameFamilyNormalizedTimeChangedPixels": 3875.3333333333335
+      },
+      "candidate": {
+        "meanAdjacentFrameChangedPixels": 2975.9173789173788,
+        "maxAdjacentFrameChangedPixels": 4060,
+        "meanSameFamilyNormalizedTimeChangedPixels": 4158.833333333333
+      },
+      "relativeChangesPercent": {
+        "meanAdjacentFrameChangedPixels": 14.270601832732632,
+        "maxAdjacentFrameChangedPixels": 3.7301992846193066,
+        "meanSameFamilyNormalizedTimeChangedPixels": 7.315499741957665
+      }
+    },
+    "weavers": {
+      "original": {
+        "meanAdjacentFrameChangedPixels": 2534.729677729678,
+        "maxAdjacentFrameChangedPixels": 3605,
+        "meanSameFamilyNormalizedTimeChangedPixels": 3456.3333333333335
+      },
+      "candidate": {
+        "meanAdjacentFrameChangedPixels": 2866.926406926407,
+        "maxAdjacentFrameChangedPixels": 3840,
+        "meanSameFamilyNormalizedTimeChangedPixels": 3751.9166666666665
+      },
+      "relativeChangesPercent": {
+        "meanAdjacentFrameChangedPixels": 13.105805014058646,
+        "maxAdjacentFrameChangedPixels": 6.518723994452147,
+        "meanSameFamilyNormalizedTimeChangedPixels": 8.551933648374966
+      }
+    }
+  }
+}

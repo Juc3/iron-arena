@@ -1,0 +1,9 @@
+{
+  "files": {
+    "final-dock-webkit-aegis.png": "7eb82b8f94f9b3b97f5d15858e2ac90930fff9f756e6d796f5911947116a3b02",
+    "final-dock-webkit-anvil.png": "32c650b1a91c223e89abd2652333a0851d635213557464b55ab51e98347d2f18",
+    "final-dock-webkit-combat.png": "eded9e185b02810f7ca15566ab9bf9b9f560103983b814465c34959a2d7e4128",
+    "final-dock-webkit-rivet.png": "e0bb0cb9fd3c4aa60d614dff5ab7dbedfb369f32b08efac3b381720adbcec261"
+  },
+  "note": "Actual browser composites retained in review environment; not startup assets."
+}

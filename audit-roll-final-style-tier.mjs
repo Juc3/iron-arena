@@ -97,7 +97,7 @@ try{
 
  // Independent exact production-entry audit. Actual Three.js + GLBs, same DOM
  // handlers and render loop, but mocked DOM/GPU; no physical iPhone claim.
- const results=[],arms=['rivet','anvil','survey','weavers','aegis'],heavy=new Set(['anvil','survey']);
+ const results=[],arms=['rivet','anvil','survey','weavers','aegis'],heavy=new Set(['anvil','survey','aegis']);
  const mounted=()=>{const root=state().hero.group;
   const i=root.children.findIndex(n=>n.children.some(c=>c.userData.armamentId));
   assert(i>=0,'actual equipped mount root');return [root.children[i],root.children[i+1]];
@@ -125,7 +125,7 @@ try{
   }else{
    const u=rollPose(live.state.rollTime,live.state.rollSpec).u,edge=Math.min(u,1-u),smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
    const dock=smooth((edge-.09)/.09),width=Math.max(.012,1-smooth((edge-.008)/.082)),held=edge<=.09;
-   const show=heavy.has(id)?dock>.015:held?(id==='aegis'?Math.max(.012,width**1.5)>.015:width>.024):dock>.015;
+   const show=heavy.has(id)?dock>.015:held?width>.024:dock>.015;
    assert.equal(ms[0].visible,show,label+' correct visible phase '+u);assert.equal(ms[1].visible,id==='weavers'&&show,label+' twin phase');
    if(heavy.has(id)||!held)assert(gs.every(g=>!g.visible),label+' released/compact no occupied sleeves');
    if(dock<=.65)assert(rs.every(r=>!r.visible),label+' latch only extends seated');

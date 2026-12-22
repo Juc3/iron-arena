@@ -1,0 +1,94 @@
+{
+  "clipSamples": 121,
+  "warning": "Derived union covers this proof clip only, not future gameplay hand ranges. Author approved joint envelopes for conservative culling.",
+  "rows": [
+    {
+      "mesh": "hand_L｜Praetor｜graphite_chamber_and_bellows",
+      "frames": 121,
+      "vertices": 106480,
+      "bindBoxOutside": 14011,
+      "bindSphereOutside": 130,
+      "maxOutside": 0.0025234706757398945,
+      "bindRadius": 0.09232622294503542,
+      "offlineUnionRadius": 0.11904736959297083,
+      "offlineUnionBox": [
+        [
+          -0.06858028492262803,
+          -0.4197058777151947,
+          -0.05707295930486503
+        ],
+        [
+          0.06747691635620923,
+          -0.29294248461720607,
+          0.09161659977201285
+        ]
+      ]
+    },
+    {
+      "mesh": "hand_L｜Praetor｜titanium_load_frame",
+      "frames": 121,
+      "vertices": 26499,
+      "bindBoxOutside": 3644,
+      "bindSphereOutside": 316,
+      "maxOutside": 0.008807272963158391,
+      "bindRadius": 0.09434417300311501,
+      "offlineUnionRadius": 0.1107793511887199,
+      "offlineUnionBox": [
+        [
+          -0.05929906866912479,
+          -0.4292994091012982,
+          0.001881202318998132
+        ],
+        [
+          0.09630757430584469,
+          -0.3077054467559308,
+          0.10232889807349863
+        ]
+      ]
+    },
+    {
+      "mesh": "hand_R｜Praetor｜graphite_chamber_and_bellows",
+      "frames": 121,
+      "vertices": 106480,
+      "bindBoxOutside": 14013,
+      "bindSphereOutside": 72,
+      "maxOutside": 0.0022038358163509464,
+      "bindRadius": 0.09232622294503542,
+      "offlineUnionRadius": 0.11849676016300659,
+      "offlineUnionBox": [
+        [
+          -0.06747691630211196,
+          -0.41979503717485683,
+          -0.057072959117165895
+        ],
+        [
+          0.06858028503419454,
+          -0.29294248461720607,
+          0.08976980219797907
+        ]
+      ]
+    },
+    {
+      "mesh": "hand_R｜Praetor｜titanium_load_frame",
+      "frames": 121,
+      "vertices": 26499,
+      "bindBoxOutside": 3596,
+      "bindSphereOutside": 553,
+      "maxOutside": 0.010187861068507581,
+      "bindRadius": 0.08265771626006477,
+      "offlineUnionRadius": 0.11121464342600551,
+      "offlineUnionBox": [
+        [
+          -0.09630757430584469,
+          -0.4291456103838704,
+          -0.00022759981554856812
+        ],
+        [
+          0.05928561014722617,
+          -0.3077054467559308,
+          0.10232889807349863
+        ]
+      ]
+    }
+  ]
+}
