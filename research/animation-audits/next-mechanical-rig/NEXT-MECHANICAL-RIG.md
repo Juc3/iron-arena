@@ -63,3 +63,15 @@ node audit-praetor-hand-pilot-reparent.mjs dist/roster/praetor-hand-pilot.glb
 node audit-praetor-hand-pilot-bounds.mjs dist/roster/praetor-hand-pilot.glb
 ```
 Source/PBR material structure is original project authored. These are next-version off-line research assets, not served under the live production asset manifest.
+
+### Additional skin-aware tier feasibility proof
+
+A separate offline script appends new vertex/index data for **only** the four prototype hand skin meshes, splitting each rigid triangle along its longest edge. Existing original glTF accessors, bufferViews, animation/skin/inverse bind/node/material metadata preserved verbatim; all three original face vertices must have the same rigid bone, and generated midpoint COPIES its joint index and one-hot weight rather than interpolating indices. Position/normal/UV use ordinary geometry interpolation. Hand triangles exactly 1,188 → 2,376, rest hand vertices 2,198 → 3,020; source proof GLB 2,322,416 → 2,497,056 bytes (append-only proof keeps old buffers). No new silhouette or texture detail; this is numerical feasibility, not a visual high-detail tier.
+
+Actual Three.js r180 GLTFLoader + frozen original body-pivot reparent + both true animation proof clips, 121 sampled frames while body gait varies: 365,420 original/deformed midpoint comparisons. Old vertices error exactly 0, new midpoint maximum distance from average of the two actual deformed endpoints 1.581e−8m. Thus this rigid-weight subset supports an exact skin-aware in-plane detail pass without changing its motion. Full asset tier builder still needs production engineering (compact buffer rewrite, authored geometry quality, validated mixed influences, matching skeleton/source schema). The existing frozen detail-build is not modified or bypassed in production.
+
+Reproduce only against the isolated hand skin proof GLB:
+```
+node research-rigid-hand-skin-lod-pilot.mjs dist/roster/praetor-hand-pilot.glb dist/roster/praetor-hand-skin-lod-pilot.glb
+node audit-rigid-hand-skin-lod-pilot.mjs dist/roster/praetor-hand-pilot.glb dist/roster/praetor-hand-skin-lod-pilot.glb
+```
