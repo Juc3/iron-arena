@@ -1,3 +1,4 @@
+import {sampleCounterarm} from './forge-counterarm.js';
 import {applyWeaponReady} from './weapon-ready.js';
 import {samplePraetorMotion} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
@@ -260,7 +261,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const angle=forgeContactTwist(frame,offhand);
   if(angle)object.quaternion.multiply(contactQ.setFromAxisAngle(propShaft,angle));
  };
- const performancePose=new Float32Array(7);
+ const performancePose=new Float32Array(7),counterPose=new Float32Array(4);
  // First-person finger sleeves are in the same prop frame and use the same
  // attachment stations as the world solver. The forearms are staged only.
  const eyeHands=[right,left].map((arm,k)=>{
@@ -392,8 +393,19 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  // Rivet and Aegis do not use the second glove. Give that shoulder the
  // counterweight of the move while keeping its path on the outside of the
  // chassis. This modifies only the visible upper body, never attack movement.
- function freeArmCounter(frame,other,requested,base){
+ function freeArmCounter(frame,other,requested,base,authoredMotion){
   if(!frame?.move?.action)return;
+  if(authoredMotion&&sampleCounterarm(frame,counterPose)){
+   // Drive the unattached arm from an authored, phase-locked counter pose.
+   // The gripping arm is still solved from the prop; it never uses these offsets.
+   const [pitch,outward,yaw,bend]=counterPose;
+   const shoulder=other.shoulder.rotation,elbow=other.elbow.rotation;
+   shoulder.x+=pitch;
+   shoulder.z+=other.s*outward;
+   shoulder.y+=other.s*yaw;
+   elbow.x+=bend;
+   return;
+  }
   const u=clamp(frame.phaseProgress??0,0,1);
   const effort=frame.phase==='windup'?ease(u):frame.phase==='active'?1:frame.phase==='recovery'?1-ease(u):0;
   if(effort<=0)return;
@@ -468,7 +480,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant);
   if(!staged&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad);
   const [x,y,z,rx,ry,rz,twist]=v;
-  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0]);
+  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
   // Sample the body acting against the authoritative animation phase. Carry
   // the same chest correction into the prop and solve both wrists afterward.

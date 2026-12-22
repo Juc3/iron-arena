@@ -1,6 +1,7 @@
 // Original digitized poses in the Foundry's imaginary robot rig.
 // Channels: grip lateral, height, reach, pitch, yaw, roll, torso twist.
 // Physics and active hit windows remain authoritative in combat-core.
+import {forgeFollowupFor} from './forge-combos.js';
 const neutral={
  rivet:[.42,1.42,.43,.55,.09,-.25,.04],
  anvil:[.19,1.44,.48,.60,-.16,-.17,.08],
@@ -81,6 +82,33 @@ export const FORGE_ACTION_POSES=Object.freeze({
   [-.24,1.24,.61,.39,.09,.06,-.08],[-.27,1.34,.60,.20,.11,.08,-.02])
 });
 
+
+// Art-directed non-contact path shapes. Every profile bends around the
+// straight chord between the original keys rather than merely re-timing
+// that chord. Dimensions match the existing fictional chassis coordinates;
+// the final world IK still seats both hands to the same solid prop.
+//                       load power, settle beat,   load bow XYZ / Euler / twist,     follow bow
+const transition=(power,settleAt,loadBow,reboundBow)=>Object.freeze({
+ power,settleAt,loadBow:Object.freeze(loadBow),reboundBow:Object.freeze(reboundBow)
+});
+export const FORGE_TRANSITION_ART=Object.freeze({
+ 'rivet-sweep':transition(1.04,.35,[ .052,-.034,-.018, .060,-.09,-.10,-.045],[ .037, .020,-.027,-.060,.025,.070,.025]),
+ 'rivet-cleave':transition(1.28,.46,[ .028, .043,-.026,-.099,-.02,-.05,-.024],[ .035,.014, .017, .093,.018,.040,.013]),
+ 'rivet-return':transition(.94,.32,[ .060,-.030,-.031,.060,.068,.052,.040],[ .032, .036,-.018,-.070,-.043,-.059,-.024]),
+ 'anvil-drop':transition(1.82,.51,[ .018, .045,-.019,-.091,-.012,.016,-.016],[ .015,-.046,.014,.079,-.018,.022,.029]),
+ 'anvil-ram':transition(1.33,.44,[ .021,-.026,-.036, .060,-.038,-.015,.020],[ .020, .023,-.052,-.043,-.020,-.020,.016]),
+ 'anvil-upper':transition(1.57,.53,[ .024,-.035, .013, .076,-.028,-.028,.024],[ .020, .043,-.022,-.074,.021,-.012,-.019]),
+ 'survey-thrust':transition(1.13,.33,[ .023,.019,-.037, .037,.021,.016,.019],[ .022, .010,-.044,-.027,-.022,.031,.006]),
+ 'survey-rake':transition(1.24,.42,[ .033,.039,-.011,-.048,-.055,-.050,.022],[ .018,-.028,.012,.046,.063,.035,-.021]),
+ 'survey-jab':transition(.89,.28,[ .026,-.017,-.026,.043,.031,.016,.017],[ .024,.017,-.022,-.034,-.031,.013,-.019]),
+ 'weavers-cross':transition(.96,.29,[ .071,.019,-.020,-.059,-.061,-.092,-.035],[ .044,-.029,.021,.060,.049,.050,.019]),
+ 'weavers-shear':transition(1.19,.35,[ .044,.047,-.015,-.085,-.028,-.047,-.022],[ .055,-.036,-.015,.045,.035,.064,.026]),
+ 'weavers-double':transition(1.09,.32,[ .055,-.025,-.025,.058,-.060,-.087,-.024],[ .065,.025,-.012,-.058,.021,.044,.022]),
+ 'aegis-shove':transition(1.14,.40,[-.030,-.026,-.024,.043,.031,-.026,.022],[-.016,.009,-.030,-.031,-.025,.021,-.015]),
+ 'aegis-swipe':transition(1.05,.38,[-.025,.040,.021,-.058,-.054,.065,.038],[-.036,-.018,.019,.037,.040,-.051,-.029]),
+ 'aegis-drop':transition(1.38,.51,[-.031,.038,-.016,-.039,.022,-.019,.017],[-.022,-.039,.013,.053,-.017,.025,-.012])
+});
+
 const clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
 const ease=n=>{const u=clamp(n,0,1);return u*u*(3-2*u);};
 const oneWindow=m=>Math.max(.15,Math.min(.85,((m.contactFrom??.40)+(m.contactTo??.78))*.5));
@@ -99,6 +127,21 @@ function unitPhase(frame){
  return clamp((t-m.windup-m.active)/Math.max(.001,m.recovery),0,1);
 }
 
+// Pure presentation clock. Only the actual hit-confirmed opener can reach
+// a linked neutral guard early; unmatched snapshots, misses, finishers, and
+// charge variants must retain their full ordinary recovery. No input gate,
+// combat heap state, or hit window is changed here.
+export function visualRecoveryEnd(frame){
+ const move=frame?.move;
+ const attack=frame?.actor?.attack;
+ if(frame?.phase!=='recovery'||!move?.action||move.combo||move.charged||
+    attack?.spec!==move||attack.confirmedHit!==true)return 1;
+ return forgeFollowupFor(move.action)?.finish??1;
+}
+export function visualRecoveryProgress(frame,progress=unitPhase(frame)){
+ return clamp(progress/visualRecoveryEnd(frame),0,1);
+}
+
 export function getForgeActionPose(frame){
  const id=frame?.move?.action??frame?.move?.id;
  return Object.hasOwn(FORGE_ACTION_POSES,id)?FORGE_ACTION_POSES[id]:null;
@@ -107,17 +150,29 @@ export function getForgeActionPose(frame){
 export function sampleForgeAction(frame,pose,first=false,offhand=false){
  const s=getForgeActionPose(frame);
  if(!s)return false;
- const id=s.family,rest=neutral[id],eye=eyeNeutral[id],p=unitPhase(frame);
- let a,b,u;
+ const id=s.family,rest=neutral[id],eye=eyeNeutral[id],p=frame.phase==='recovery'?visualRecoveryProgress(frame):unitPhase(frame);
+ const art=FORGE_TRANSITION_ART[frame.move.action];
+ let a,b,u,bow=null,bowGain=0,subPhase=0;
+ // Attack states keep the old exact damaging path. Charge/link only
+ // differentiate their preparation/settle, not contact, travel, or damage.
+ const charged=frame.move.charged===true,linked=frame.move.combo===true&&!charged;
+ const amp=charged?1.16:linked?.84:1;
  const load=offhand?s.offLoad??s.load:s.load;
  const contact=offhand?s.offContact??s.contact:s.contact;
  const follow=offhand?s.offFollow??s.follow:s.follow;
  const settle=offhand?s.offSettle??s.settle:s.settle;
  if(frame.phase==='windup'){
-  a=rest;b=load;u=id==='anvil'?p*p:p/(s.holdLoad??1);
+  a=rest;b=load;
+  if(art){
+   const hold=Math.min(s.holdLoad??1,charged?.83:1);
+   const raw=clamp(p/hold,0,1);
+   u=Math.pow(raw, art.power*(linked?1.08:1));
+   subPhase=raw;bow=art.loadBow;bowGain=amp;
+  }else u=id==='anvil'?p*p:p/(s.holdLoad??1);
  }else if(frame.phase==='recovery'){
-  if(p<=.42){a=follow;b=settle;u=p/.42;}
-  else{a=settle;b=rest;u=(p-.42)/.58;}
+  const at=art?Math.min(.61,art.settleAt+(charged?.045:0)):.42;
+  if(p<=at){a=follow;b=settle;u=p/at;subPhase=u;bow=art?.reboundBow;bowGain=amp;}
+  else{a=settle;b=rest;u=(p-at)/(1-at);subPhase=u;bow=art?.reboundBow;bowGain=-.30*amp;}
  }else if(frame.phase==='active'){
   let peak=oneWindow(frame.move),wait=0,exit=1;
   if(s.paired){
@@ -131,8 +186,12 @@ export function sampleForgeAction(frame,pose,first=false,offhand=false){
   else{a=contact;b=follow;u=(p-peak)/Math.max(.001,exit-peak);}
  }else return false;
  u=ease(u);
+ // 64 t³(1−t)³: zero displacement, velocity and acceleration at
+ // both key endpoints, with one stable signed non-contact arc between.
+ const bump=bow?64*subPhase**3*(1-subPhase)**3*bowGain:0;
  for(let i=0;i<pose.length;i++){
-  const absolute=a[i]+(b[i]-a[i])*u;
+  const split=id==='weavers'&&offhand?(i===1||i===3?-.6:i===0?.8:.72):1;
+  const absolute=a[i]+(b[i]-a[i])*u+(bow?bow[i]*bump*split:0);
   pose[i]=first?eye[i]+(absolute-rest[i])*eyeProjection[i]:absolute;
  }
  return true;
@@ -149,7 +208,7 @@ const contactTwist=Object.freeze({
 });
 export function forgeContactTwist(frame,offhand=false){
  const s=contactTwist[frame?.move?.action];if(!s)return 0;
- const p=unitPhase(frame),peak=frame.move.hitWindows?(offhand?beatCenter(frame.move,1):beatCenter(frame.move,0)):oneWindow(frame.move);
+ const p=frame.phase==='recovery'?visualRecoveryProgress(frame):unitPhase(frame),peak=frame.move.hitWindows?(offhand?beatCenter(frame.move,1):beatCenter(frame.move,0)):oneWindow(frame.move);
  let envelope=0;
  const offShear=offhand&&frame.move.action==='weavers-shear',carry=offShear?0:.47;
  if(frame.phase==='active'){

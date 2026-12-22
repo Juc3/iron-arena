@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Animation mega-swarm, first integrated milestone (0.0.2 lab branch)
+
+- Weapon-specific authored secondary-arm performance for all six single-weapon sword/plate actions; separate anticipation, contact, follow and release, blending the unarmed limb without driving gameplay.
+- Independent torso/head choreography and bounded hip/stance compression across all fifteen attacks, with original contact anchors and hit windows. Non-contact path curvature and recovery now vary by move, with meaningful windup and follow-through differences for link/charge variants.
+- Confirmed-hit combo recovery settles blade, shoulder, stance and foot posture at the exact eligible follow-up gate; misses retain the complete normal recovery. No free action, timing, damage, reserve or contact changes.
+- Interrupted stationary attack footwork no longer snaps a lifted boot to reset. Epoch-safe turnover preserves contact, blends the moving foot back to gait, and keeps true dodge/reset authoritative. Added bounded heel/toe articulation to attack steps.
+- Independent real-rig tests, matched before/after Chromium pose sheets, and [retained research / acceptance gates](research/animation-megaswarm.md). A candidate arm IK pole correction failed real mesh containment and was not accepted; further iterative work continues.
+
 ## 2026-12-21 — Foundry combat depth test (0.0.2, test branch)
 
 - Fifteen weapon-specific hit-confirmed follow-up routes reward landing an opener and choosing a different move during its recovery. The correct button gets a distinct cue; misses, repeated buttons, insufficient reserve and charged attacks cannot trigger a free chain.
@@ -156,9 +164,3 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - In a follow-up, moved the ink onto the actual inside edge of the visible model and unified Ink & Brass across the scene, sky, weather, weapons and impact effects.
 - Fixed Camera-button vertical drag: up zooms in, down zooms out, and horizontal drag rotates without changing the isometric tilt. The gesture shares the saved zoom and limits of the Debug zoom slider.
 - Zero player health now respawns Praetor at the main dock with a clear arena, full health and reserve, and no queued Endless spawn.
-
-## December 22, 2026 — animation mega-swarm (research in progress)
-
-- Started a separate research/implementation test branch from the verified 0.0.2 public combat-protocols build. The playable public build remains unchanged.
-- [Research and acceptance gates](research/animation-megaswarm.md) document original game-animation reference techniques, source and licensing constraints, and the independent pose-continuity audit.
-- Baseline motion harness: `node research/audit-motion-baseline.mjs .` (offline animation sampling; not physical iPhone validation).

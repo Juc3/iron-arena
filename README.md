@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Animation mega-swarm lab (0.0.2):** iterative, independently cross-audited original motion improvements. See the [changelog](CHANGELOG.md) and [animation research](research/animation-megaswarm.md). The first milestone introduces move-specific full-body and counter-arm posing, curved non-contact prop tracks, confirmed-hit follow-up seam recovery, cancellation-safe planted footwork, and heel/toe articulation. No gameplay clock or active hit-window changes. Browser/mesh QA is not a physical iPhone performance measurement.
+
 **Combat depth test (0.0.2):** Land an opener, then tap the highlighted alternative move for an optional combo. Equip one of three Protocols in Debug → Combat, then CAST. Optional hold-to-charge is also under Combat. Debug → System offers 100%, 115% and 125% tempo. [Combat research and audit](research/protocol-combat-preview.md).
 
 **Asset & tempo test (0.0.2):** Six refined roster models, five prop redesigns, detailed Foundry stonework and 115% default game tempo. **Debug → System** offers original or faster speed. [Change details and audit](research/asset-tempo-study-002.md) and [version history](CHANGELOG.md).
@@ -132,7 +134,3 @@ Add a dated entry here with each new release. Keep older entries and tag release
 ### 0.0.2 Endless & Ink test
 
 [Revisions, references and audits](research/endless-and-ink-002.md). Start with **Practice → Endless**. Hold **Camera** and drag up to zoom in or down to zoom out; sideways still rotates. The same zoom is available under **Debug → Visuals → Camera & motion**. To restore the verified upgraded stone files from this branch, run `npm run build:endless-stone`.
-
-### Animation research lab — December 22, 2026
-
-[Research, implementation criteria and audits](research/animation-megaswarm.md). This branch is a work-in-progress experiment; it does not replace the existing playable public build. Run `node research/audit-motion-baseline.mjs .` for the independent offline pose-continuity check.

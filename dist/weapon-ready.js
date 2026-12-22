@@ -1,5 +1,6 @@
 // Visual resting offsets for the isometric rig, relative to each attack's
 // matching neutral anchor. [lateral, height, reach, pitch, yaw, roll].
+import {visualRecoveryProgress} from './forge-actions.js';
 const carry=Object.freeze({
  rivet:Object.freeze({rest:[.030,-.145,.023,.29,.09,.10],mass:.94,beat:1.75}),
  anvil:Object.freeze({rest:[.015,-.115,.047,.31,-.08,.045],mass:1.82,beat:1.27}),
@@ -15,7 +16,7 @@ export function readyWeight(frame){
  if(!frame.move?.action||!Number.isFinite(frame.phaseProgress))return 0;
  const p=frame.phaseProgress;
  if(frame.phase==='windup')return 1-smooth(p/.43);
- if(frame.phase==='recovery')return smooth((p-.61)/.39);
+ if(frame.phase==='recovery')return smooth((visualRecoveryProgress(frame,p)-.61)/.39);
  return 0;
 }
 /**

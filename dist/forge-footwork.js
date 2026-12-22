@@ -1,5 +1,6 @@
 // Visual targets for two-link, world-space foot IK. Moving gait and the
 // authoritative attack origin are never changed by this authored footwork.
+import {visualRecoveryProgress} from './forge-actions.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{const t=clamp(x);return t*t*(3-2*t);};
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -25,41 +26,65 @@ export const FORGE_FOOTWORK=Object.freeze({
  'aegis-swipe':   profile(-1,.166,.155,.109,.065,.88,.17,.87,-.26),
  'aegis-drop':    profile( 1,-.115,.132,.158,.175,.95,.30,.96, .21)
 });
-function copyFoot(to,from){to.side=from.side;to.x=from.x;to.y=from.y;to.z=from.z;to.yaw=from.yaw;to.plant=from.plant;}
+function copyFoot(to,from){to.side=from.side;to.x=from.x;to.y=from.y;to.z=from.z;to.yaw=from.yaw;to.plant=from.plant;to.pitch=Number.isFinite(from.pitch)?from.pitch:0;}
+function targetFoot(gait,index,side){return gait.feet[index].side===side?gait.feet[index]:gait.feet[1-index];}
+function displacement(a,b){return Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)+Math.abs(wrap(a.yaw-b.yaw))*.12;}
 export function makeForgeFootwork(){
  const feet=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const release=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const seed=[{side:-1,x:0,y:0,z:0,yaw:0,plant:0},{side:1,x:0,y:0,z:0,yaw:0,plant:0}];
  const out={feet,valid:false,move:0,stride:0,active:null,contact:null,profile:null,lead:0};
  const end={x:0,z:0,yaw:0},returnTo={x:0,z:0,yaw:0};
- let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1;
- function reset(){move=actor=action=plan=null;time=-1;using=returning=false;handoff=-1;out.active=out.contact=out.profile=null;}
+ let move=null,actor=null,time=-1,action=null,plan=null,using=false,returning=false,handoff=-1,source=null,generation=null,handoffDuration=.145;
+ function reset(){move=actor=action=plan=null;time=-1;using=returning=false;handoff=-1;source=generation=null;out.active=out.contact=out.profile=null;}
+ function beginHandoff(gait,dt){
+  let gap=0;
+  for(let i=0;i<2;i++){
+   copyFoot(release[i],feet[i]);gap=Math.max(gap,displacement(release[i],targetFoot(gait,i,feet[i].side)));
+  }
+  using=false;
+  if(gap<.00001){handoff=-1;return gait;}
+  // A longer visual displacement needs more settle time, without delaying
+  // any attack, input or the simulator's authoritative movement.
+  handoffDuration=clamp(gap*.63,.145,.235);
+  handoff=0;return blendIntoGait(gait,dt);
+ }
  function blendIntoGait(gait,dt){
   handoff+=clamp(Number.isFinite(dt)?dt:1/60,0,.067);
-  const u=clamp(handoff/.145),w=smooth(u);
+  const u=clamp(handoff/handoffDuration),w=smooth(u);
   if(u>=1){handoff=-1;return gait;}
+  out.active=null;
   for(let i=0;i<2;i++){
-   const f=feet[i],start=release[i],end=gait.feet[i].side===f.side?gait.feet[i]:gait.feet[1-i];
+   const f=feet[i],start=release[i],end=targetFoot(gait,i,f.side);
    f.x=start.x+(end.x-start.x)*w;f.z=start.z+(end.z-start.z)*w;f.y=start.y+(end.y-start.y)*w;
    f.y+=Math.min(.047,Math.hypot(end.x-start.x,end.z-start.z)*.26)*arc(u);
    f.yaw=start.yaw+wrap(end.yaw-start.yaw)*w;f.plant=end.plant;
+   f.pitch=clamp(start.pitch+((end.pitch??0)-start.pitch)*w,-f.y/.34,f.y/.34);
+   if(f.y>1e-5&&(!out.active||f.y>out.active.y))out.active=f;
   }
-  out.valid=true;out.active=null;out.profile=null;out.contact='gait turnover';out.move=gait.move;out.stride=gait.stride;
+  out.valid=true;out.profile=null;out.contact='gait turnover';out.move=gait.move;out.stride=gait.stride;
   return out;
  }
  function sample(frame,gait,yaw=0,dt=1/60){
   const spec=frame?.move;
   if(!gait?.valid||gait.feet?.length!==2){reset();return gait;}
+  if(source!==gait||generation!==gait.generation){reset();source=gait;generation=gait.generation;}
   if(handoff>=0){const gaitBlend=blendIntoGait(gait,dt);if(!spec&&handoff<0)reset();return gaitBlend;}
-  if(!spec){reset();return gait;}
+  if(!spec){if(using)return beginHandoff(gait,dt);reset();return gait;}
   const id=spec.action, pass=Object.hasOwn(FORGE_FOOTWORK,id)?FORGE_FOOTWORK[id]:null;
-  if(!pass){reset();return gait;}
+  if(!pass){if(using)return beginHandoff(gait,dt);reset();return gait;}
   const phase=frame.phase;
   const t=Number.isFinite(frame.t)?frame.t:(phase==='windup'?0:phase==='active'?spec.windup:spec.windup+spec.active)+
    clamp(frame.phaseProgress??0)*(phase==='windup'?spec.windup:phase==='active'?spec.active:spec.recovery);
   const rising=spec!==move||id!==action||frame.actor!==actor||t+1e-7<time;
   time=t;
   if(rising){
+   // A confirmed link can enter during the preceding leg's return.
+   // Preserve its current visual position rather than teleport to neutral.
+   if(using&&feet.some((f,i)=>displacement(f,targetFoot(gait,i,f.side))>.00001)){
+    move=actor=action=null;time=-1;
+    return beginHandoff(gait,dt);
+   }
    move=spec;action=id;actor=frame.actor;plan=pass;returning=false;
    // Never interrupt a step already planted by the running/strafe gait, or a
    // presentation that is first sampled halfway through its strike.
@@ -77,8 +102,7 @@ export function makeForgeFootwork(){
   }
   if(!using)return gait;
   if(!rising&&(gait.active||gait.move>.135)){
-   for(let i=0;i<2;i++)copyFoot(release[i],feet[i]);
-   using=false;handoff=0;return blendIntoGait(gait,dt);
+   return beginHandoff(gait,dt);
   }
   for(let i=0;i<2;i++)copyFoot(feet[i],seed[i]);
   const i=plan.side<0?0:1,f=feet[i],from=seed[i];
@@ -90,7 +114,7 @@ export function makeForgeFootwork(){
   }else if(phase==='active'){
    u=1;out.contact='lead';
   }else{
-   const elapsed=(t-spec.windup-spec.active)/spec.recovery;
+   const elapsed=visualRecoveryProgress(frame,(t-spec.windup-spec.active)/spec.recovery);
    u=clamp((elapsed-plan.hold)/(plan.close-plan.hold));lift=plan.lift*.73;
    if(u>0&&!returning){
     // A newly moving gait may have reoriented underneath the attack. Sample
@@ -104,6 +128,11 @@ export function makeForgeFootwork(){
   }
   const blend=smooth(u);
   f.x=ax+(bx-ax)*blend;f.z=az+(bz-az)*blend;f.y=lift*arc(u);f.yaw=ay+wrap(by-ay)*blend;
+  // A raised boot carries a small heel/toe rocker, synchronized to its
+  // path. It returns exactly level at contact; its lowest armor point
+  // cannot extend more than the clearance allowed by the sole lift.
+  const dir=Math.sign((bx-ax)*Math.sin(f.yaw)+(bz-az)*Math.cos(f.yaw));
+  f.pitch=clamp(-Math.sin(2*Math.PI*u)*.18*dir,-f.y/.34,f.y/.34);
   if(out.contact==='lead')f.plant=from.plant+1;
   else if(out.contact==='neutral')f.plant=from.plant+2;
   out.valid=true;out.move=gait.move;out.stride=gait.stride;out.lead=plan.side;out.profile=action;

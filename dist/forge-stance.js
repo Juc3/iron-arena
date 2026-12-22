@@ -1,4 +1,5 @@
 import {samplePraetorMotion} from './praetor-motion.js';
+import {visualRecoveryProgress} from './forge-actions.js';
 const authoredCenter=new Float32Array(7);
 // Planted center-of-mass silhouettes for the fictional rig. All offsets live
 // inside the rendered chassis; movement, damage origin and camera stay put.
@@ -25,7 +26,7 @@ const clip=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 export function sampleForgeStance(frame,out,authoredMotion=true){
  const id=frame?.move?.action,spec=Object.hasOwn(profiles,id)?profiles[id]:null;
  if(!spec){out.x=out.crouch=out.z=0;return false;}
- const p=clip(frame.phaseProgress);
+ const raw=clip(frame.phaseProgress),p=frame.phase==='recovery'?visualRecoveryProgress(frame,raw):raw;
  let a=zero,b=zero,n=0;
  if(frame.phase==='windup'){b=spec[0];n=p;}
  else if(frame.phase==='active'){
@@ -41,7 +42,14 @@ export function sampleForgeStance(frame,out,authoredMotion=true){
   // Adjust the weight center inside the existing planted IK, never the
   // fighter position, collision capsule or attack origin.
   out.x+=authoredCenter[5]*.42;out.z+=authoredCenter[6]*.34;
-  out.crouch=Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078);
+  // The authored compression channel adds a small pelvis drop or lift.
+  // The two-link solve seats both soles after this; clamp to its existing
+  // maximum and never apply the compression directly to fighter position.
+  // Leave the previously audited rigid working-face path unchanged during
+  // active contact. Compression develops in preparation and settling,
+  // where the planted rig has room to articulate.
+  const compressionEnvelope=frame.phase==='active'?0:16*p*p*(1-p)*(1-p);
+  out.crouch=Math.max(0,Math.min(.108,out.crouch+Math.max(0,authoredCenter[0])*.078+authoredCenter[2]*.28*compressionEnvelope));
  }
  return true;
 }

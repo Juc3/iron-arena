@@ -8,8 +8,11 @@ const neutral=(foot,root)=>{
 };
 export function makeGait(){
  const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0}));
- const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0};
+ const g={feet,active:null,travel:0,move:0,stride:0,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0};
  function reset(root){
+  // A new contact epoch invalidates presentation anchors retained before
+  // a roll, respawn or explicit reset, even if rendering skipped the cut.
+  g.generation++;
   for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.age=0;f.plant++;}
   g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
  }
