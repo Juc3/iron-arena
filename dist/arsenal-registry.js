@@ -69,7 +69,7 @@ export function arsenalMove(id,base){
  if(!entries.has(id)){
   const slot=FORGE_MOVES[item.family]?.indexOf(base)??-1,name=slot>=0?moveLabels[id]?.[slot]:null;
   const skill=signatureActions[id];
-  const gesture=id==='oathglass-rapier'&&base.action==='rivet-sweep'?{arsenalGesture:'oath-point',short:'Point',pose:'thrust',angle:.50,width:.48}:skill?.[0]===base.action?{arsenalGesture:skill[1]}:{};
+  const gesture=id==='oathglass-rapier'&&base.action==='rivet-sweep'?{arsenalGesture:'oath-point',short:'Point',pose:'thrust',angle:.50,width:.48}:skill&&skill[0]===base.action?{arsenalGesture:skill[1]}:{};
   entries.set(id,Object.freeze({...base,...(name?{name}:{}),...gesture,cost:Math.max(1,Math.round(base.cost*item.cost)),damage:Math.max(1,Math.round(base.damage*item.damage))}));
  }
  return entries.get(id);
