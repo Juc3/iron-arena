@@ -5,7 +5,8 @@
  */
 import {writeFile,mkdir} from 'node:fs/promises';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 import * as T from '../../dist/vendor/three.module.min.js';
-const source=resolve(process.argv[2]??'dist/arsenal-blades.js'),out=resolve(process.argv[3]??'/tmp/arsenal-blades-baked.js'),dump=process.argv[4]&&resolve(process.argv[4]);
+if(!process.argv[2]||!process.argv[3])throw new Error('Usage: node export-geometry.mjs source-module output-module [raw-scene.json]');
+const source=resolve(process.argv[2]),out=resolve(process.argv[3]),dump=process.argv[4]&&resolve(process.argv[4]);
 const {createBladeProp,BLADE_PROP_IDS}=await import(pathToFileURL(source));
 function pack(values,scale,stride){
  const bytes=[],last=Array(stride).fill(0);

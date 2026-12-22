@@ -26,6 +26,7 @@ const projected={
  'carillon-yoke':{box:[907,150,1284,337],uv:(x,y)=>[1095+x*548,150+(.942-y)*724]},
  'carillon-shaft':{box:[1069,327,1123,750],uv:(x,y)=>[1096+x*547,327+(.57-y)*479]},
  'carillon-finial':{box:[1018,750,1175,902],uv:(x,y)=>[1095+x*730,825-(y+.361)*1050]},
+ 'carillon-clapper':{box:[958,371,1007,419],uv:(x,y)=>[982+(x-(x<0?-.206:.206))*515,395-(y-.607)*605],glow:.32},
  'carillon-side':{box:[1352,100,1509,405],uv:(x,y,z)=>[1430+z*523,100+(1.014-y)*747]},
  'caldera-head':{box:[1096,62,1401,414],uv:(x,y)=>[1307-x*552,62+(1.008-y)*809]},
  'caldera-shaft':{box:[1269,348,1340,752],uv:(x,y)=>[1306+x*666,348+(.67-y)*410]},
@@ -35,6 +36,8 @@ const projected={
  'lantern-head':{box:[992,22,1284,301],uv:(x,y)=>[1140+x*891,22+(1.588-y)*708]},
  'lantern-shaft':{box:[1132,345,1171,837],uv:(x,y)=>[1151+x*540,345+(.94-y)*360]},
  'lantern-crystal':{box:[1157,135,1204,204],uv:(x,y)=>[1181+(x-.026)*500,167-(y-1.412)*448],luminous:true},
+ 'lantern-neck':{box:[1102,263,1197,379],uv:(x,y)=>[1151+x*535,267+(1.279-y)*526]},
+ 'lantern-finial':{box:[1120,829,1184,972],uv:(x,y)=>[1152+x*501,833+(-.410-y)*997]},
  'lantern-side':{box:[1382,20,1467,321],uv:(x,y,z)=>[1424+z*920,20+(1.588-y)*735]},
  'gate-front':{box:[1182,26,1592,410],uv:(x,y)=>[1387+x*539,216-y*497]},
  'gate-back':{box:[1177,420,1600,835],uv:(x,y)=>[1387+x*542,628-y*526]},
@@ -55,14 +58,22 @@ function neutral(T,normal=false){
 function getSet(T){if(!materialSets.has(T))materialSets.set(T,{mats:{},maps:new Map(),records:new Map()});return materialSets.get(T);}
 // Stable texture identity allows one transient image load to be retried
 // without invalidating other selected artifacts or cached materials.
+const HEAVY_ASSET_TIMEOUT=12000;
 function ensureMap(T,r){
  if(r.status==='ready')return Promise.resolve(true);
  if(r.status==='loading')return r.pending;
  r.status='loading';
  r.pending=new Promise(resolve=>{
-  new T.ImageLoader().load(r.url,image=>{
-   r.texture.image=image;r.texture.needsUpdate=true;r.status='ready';resolve(true);
-  },undefined,()=>{r.status='failed';resolve(false);});
+  let finished=false;
+  const finish=(ok,image)=>{
+   if(finished)return;finished=true;clearTimeout(timer);
+   if(ok){r.texture.image=image;r.texture.needsUpdate=true;r.status='ready';}
+   else r.status='failed';
+   resolve(ok);
+  };
+  const timer=setTimeout(()=>finish(false),HEAVY_ASSET_TIMEOUT);
+  try{new T.ImageLoader().load(r.url,image=>finish(true,image),undefined,()=>finish(false));}
+  catch{finish(false);}
  });
  return r.pending;
 }
@@ -89,9 +100,9 @@ function getMat(T,key){
  if(ordinary[key])mat=std(...ordinary[key]);
  else if(projected[key]){
   const map=tex(key,'projection',true);
-  mat=new T.MeshStandardMaterial({vertexColors:false,color:0xffffff,map,normalMap:tex(key,'relief',true),metalness:.26,roughness:.75,normalScale:new T.Vector2(.82,.82),emissive:0xffffff,emissiveMap:map,emissiveIntensity:projected[key].luminous?.85:.17});
+  mat=new T.MeshStandardMaterial({vertexColors:false,color:0xffffff,map,normalMap:tex(key,'relief',true),metalness:.26,roughness:.75,normalScale:new T.Vector2(.82,.82),emissive:0xffffff,emissiveMap:map,emissiveIntensity:projected[key].glow??(projected[key].luminous?.85:.17)});
  }else if(key==='bell-interior')mat=new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,map:tex('bronze','color'),normalMap:tex('bronze','normal'),normalScale:new T.Vector2(.60,.60),metalness:.42,roughness:.77,emissive:0x77360e,emissiveIntensity:.20});
- else if(key==='rift-facet'){const map=tex('rift-facet','color');mat=new T.MeshPhysicalMaterial({color:0xffffff,map,normalMap:tex('rift-facet','normal'),metalness:.06,roughness:.19,clearcoat:.35,clearcoatRoughness:.26,normalScale:new T.Vector2(.44,.44),emissive:0xffffff,emissiveMap:map,emissiveIntensity:.61});}
+ else if(key==='rift-facet'){const map=tex('rift-facet','color');mat=new T.MeshPhysicalMaterial({color:0xffffff,map,normalMap:tex('rift-facet','normal'),metalness:.06,roughness:.19,clearcoat:.35,clearcoatRoughness:.26,normalScale:new T.Vector2(.44,.44),emissive:0xffffff,emissiveMap:map,emissiveIntensity:.36});}
  else if(key==='crystal')mat=new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.14,roughness:.18,emissive:0x37104f,emissiveIntensity:.48});
  else if(key==='jadeCrystal')mat=new T.MeshStandardMaterial({vertexColors:true,color:0xffffff,metalness:.09,roughness:.20,emissive:0x075728,emissiveIntensity:.42});
  else if(key==='hot')mat=new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,toneMapped:false});
@@ -192,6 +203,7 @@ function template(T,id){
  }
  function panel(role,c,pts,d,b,x=0,y=0,z=0,o={}){
   const sh=new T.Shape(pts.map(p=>new T.Vector2(...p)));
+  for(const opening of o.holes??[])sh.holes.push(new T.Path(opening.map(p=>new T.Vector2(...p))));
   const g=new T.ExtrudeGeometry(sh,{depth:d,steps:1,curveSegments:1,bevelEnabled:b>0,bevelThickness:b*.65,bevelSize:b,bevelSegments:id==='carillon-maul'?1:2}).translate(0,0,-d/2);
   add(role,c,g,x,y,z,o);
  }
@@ -317,7 +329,7 @@ function template(T,id){
    tube('metal','darkBronze',.069,.085,.022,x,.82,0);
    for(const [y,r] of [[.8,.096],[.775,.101],[.661,.134],[.64,.146]])ring('metal','brass',r,.004,x,y,0,{rx:PI/2},TAU,30);
    // Ivory panels around bell lips, accented with arch-shaped strips.
-   projection='carillon-bell';
+   projection=null;
    for(let k=0;k<10;k++){
     const a=k*TAU/10, rr=.130, pts=[[-.029,-.012],[.029,-.012],[.027,.013],[.015,.022],[-.015,.022],[-.027,.013]];
     panel('ceramic','bone',pts,.008,.002,x+rr*Math.sin(a),.654,rr*Math.cos(a),{ry:a});
@@ -332,7 +344,7 @@ function template(T,id){
     if(k%2===0)curve('hot','magma',[[x+.098*si,.761,.098*co],[x+.104*si,.737,.104*co],[x+.116*si,.698,.116*co]],.0016,{},8);
    }
    // Glowing suspended clapper (visual only), molded helmet relief and wreath.
-   bead('metal','darkBronze',.043,x,.607,0,{sy:.85,section:'carillon-chime'},1);
+   projection='carillon-clapper';bead('metal','darkBronze',.043,x,.607,0,{sy:.85,section:'carillon-chime'},2);projection=null;
    bead('hot','warm',.017,x,.599,.032,{sz:.45,section:'carillon-chime'});
    ring('hot','magma',.114,.0017,x,.648,0,{rx:PI/2},TAU,24);
    projection='carillon-bell';
@@ -422,13 +434,13 @@ function template(T,id){
   projection='lantern-shaft';grip(-.41,.94,.032);projection=null;
   // Preserve original socket thickness at both fixed grip stations.
   for(const y of [0,.31]){
-   tube('grip','charcoal',.044,.044,.12,0,y,0,{},12);
+   projection='lantern-shaft';tube('grip','charcoal',.044,.044,.12,0,y,0,{},12);projection=null;
    for(const e of [-.058,.058])collar(y+e,.050,.016);
   }
   for(const y of [-.36,.55,.94])collar(y,.044,.02);
-  lathe('metal','bronze',[[.018,-.544],[.036,-.526],[.042,-.508],[.024,-.49],[.022,-.438],[.027,-.411],[.024,-.410]]);
+  projection='lantern-finial';lathe('metal','bronze',[[.018,-.544],[.036,-.526],[.042,-.508],[.024,-.49],[.022,-.438],[.027,-.411],[.024,-.410]]);
   lathe('shell','jade',[[.026,-.528],[.047,-.510],[.059,-.481],[.057,-.46],[.041,-.435],[.023,-.416]]);
-  for(const a of [0,PI/2,PI,PI*1.5])oval('metal','bronze',.056*Math.sin(a),-.48,.056*Math.cos(a),.007,.026,a);
+  projection=null;
   for(let k=0;k<6;k++){
    const a=k*TAU/6;
    curve('metal','brass',[[.023*Math.sin(a),-.531,.023*Math.cos(a)],[.059*Math.sin(a),-.479,.059*Math.cos(a)],[.022*Math.sin(a),-.417,.022*Math.cos(a)]],.004,{},10);
@@ -436,9 +448,10 @@ function template(T,id){
   collar(-.417,.044,.02);
   // Broad crescent negative space opens to +X; kept near pike's original head scale.
   const cres=[[-.137,1.45],[-.151,1.49],[-.122,1.536],[-.073,1.568],[-.011,1.588],[.049,1.583],[.106,1.554],[.150,1.504],[.119,1.524],[.069,1.542],[.018,1.545],[-.025,1.53],[-.052,1.498],[-.072,1.45],[-.072,1.39],[-.051,1.342],[-.015,1.31],[.04,1.301],[.090,1.316],[.135,1.355],[.151,1.386],[.135,1.329],[.095,1.286],[.034,1.259],[-.032,1.258],[-.093,1.289],[-.135,1.34],[-.149,1.391]];
-  projection='lantern-side';panel('metal','darkBronze',cres,.069,.006);projection=null;
+  const arches=[-.118,-.092].map(cx=>[[cx-.008,1.364],[cx+.008,1.364],[cx+.008,1.420],[cx+.005,1.428],[cx,1.432],[cx-.005,1.428],[cx-.008,1.420]]);
+  projection='lantern-side';panel('metal','darkBronze',cres,.069,.0025,0,0,0,{holes:arches});projection=null;
   projection='lantern-head';
-  for(const side of [-1,1])panel('shell','jade',cres.map(([x,y])=>[x*.978,1.42+(y-1.42)*.97]),.006,.002,0,0,side*.037);
+  for(const side of [-1,1])panel('shell','jade',cres.map(([x,y])=>[x*.978,1.42+(y-1.42)*.97]),.006,.001,0,0,side*.037,{holes:arches.map(a=>a.map(([x,y])=>[x*.978,1.42+(y-1.42)*.97]))});
   projection=null;
   for(const s of [-1,1]){
    projection='lantern-head';
@@ -450,6 +463,7 @@ function template(T,id){
    // Open architecture: three separate columns leave a true see-through space.
    for(let k=-1;k<=1;k++){
     const x=-.105+k*.026;
+    projection=null;
     rod('metal','bronze',[x,1.353,s*.037],[x,1.439,s*.037],.007,10);
     for(let y of [1.352,1.438])tube('metal','brass',.011,.010,.012,x,y,s*.037,{},10);
    }
@@ -481,16 +495,14 @@ function template(T,id){
   ring('metal','darkBronze',.021,.006,.026,1.336,0,{rx:PI/2},TAU,18);
   rod('metal','bronze',[.026,1.343,0],[.026,1.302,0],.006);
   lanternNeck=true;collar(1.063,.054,.034,'bronze');
-  lathe('ceramic','bone',[[.040,1.078],[.064,1.103],[.066,1.134],[.062,1.168],[.043,1.185]]);
-  lathe('metal','bronze',[[.038,1.183],[.053,1.213],[.056,1.239],[.057,1.27]]);
+  projection=null;lathe('ceramic','bone',[[.040,1.078],[.064,1.103],[.066,1.134],[.062,1.168],[.043,1.185]]);
+  projection='lantern-neck';lathe('metal','bronze',[[.038,1.183],[.053,1.213],[.056,1.239],[.057,1.27]]);
   for(const side of [-1,1]){
-   panel('shell','jade',[[-.045,1.187],[-.071,1.235],[-.085,1.279],[-.033,1.284],[-.015,1.22]],.015,.003,0,0,side*.030);
-   curve('metal','brass',[[-.041,1.184,side*.035],[-.061,1.228,side*.042],[-.084,1.278,side*.04]],.004,{},12);
+   projection='lantern-neck';panel('shell','jade',[[-.045,1.187],[-.071,1.235],[-.085,1.279],[-.033,1.284],[-.015,1.22]],.015,.003,0,0,side*.030);
+   projection=null;curve('metal','brass',[[-.041,1.184,side*.035],[-.061,1.228,side*.042],[-.084,1.278,side*.04]],.004,{},12);
   }
-  for(const y of [1.088,1.17,1.203])collar(y,y>1.2?.052:.062,.014);
-  for(let k=0;k<6;k++){
-    const a=k*TAU/6;oval('metal','brass',.071*Math.sin(a),1.139,.071*Math.cos(a),.009,.020,a);
-  }
+  projection=null;for(const y of [1.088,1.17,1.203])collar(y,y>1.2?.052:.062,.014);
+
   lanternNeck=false;
   break;
  }
@@ -781,6 +793,15 @@ export function cacheHeavyPacket(T,id,buffer){
  let byId=cache.get(T);if(!byId){byId=new Map();cache.set(T,byId);}
  const root=decodeHeavyPacket(T,buffer,id);byId.set(id,root);return root;
 }
+async function fetchHeavyPacket(id){
+ const controller=new AbortController();let timer;
+ try{
+  return await Promise.race([
+   (async()=>{const response=await fetch(new URL('./arsenal-models/heavy/'+id+'.iah',import.meta.url),{signal:controller.signal});return response.ok?await response.arrayBuffer():null;})(),
+   new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(null);},HEAVY_ASSET_TIMEOUT);})
+  ]);
+ }finally{clearTimeout(timer);}
+}
 export async function primeHeavy(T,id){
  if(!HEAVY_PROP_IDS.includes(id))return false;
  let byId=cache.get(T);if(!byId){byId=new Map();cache.set(T,byId);}
@@ -790,9 +811,9 @@ export async function primeHeavy(T,id){
  const job=(async()=>{
   try{
    if(!byId.has(id)){
-    const response=await fetch(new URL('./arsenal-models/heavy/'+id+'.iah',import.meta.url));
-    if(!response.ok)return false;
-    cacheHeavyPacket(T,id,await response.arrayBuffer());
+    const packet=await fetchHeavyPacket(id);
+    if(!packet)return false;
+    cacheHeavyPacket(T,id,packet);
    }
    // All required source material maps for the selected model are already
    // requested by decode. Do not commit equipment while textures are missing.

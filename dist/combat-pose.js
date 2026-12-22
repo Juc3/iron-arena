@@ -18,6 +18,7 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t*t*(3-2*t);
 const IDS=['rivet','anvil','survey','weavers','aegis'];
+const NEW_MIDROLL_ONLY=new Set(['ashglass-crescent','eclipse-talon']);
 const GRIP_OFFSETS={anvil:-.23,survey:.31};
 const HERO_SOCKET=Object.freeze([0,-.335,.042]);
 
@@ -537,7 +538,10 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
  function draw({frame,first=false,rolling=false,rollArt=null,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null,idleLeanY=0,armedIdle=null,chargeArt=null}={}){
   const stow=rolling&&visible&&!first&&!staged?rollStowPhase(rollArt,stowPhase):null;
-  const dockOnly=!!stow&&(equipped==='anvil'||equipped==='survey'||equipped==='aegis');
+  // Curved new relic faces hit the detailed glove during radial
+  // retraction. They use the already audited middle-only phase stow,
+  // keeping the original body, collision and roll clock exact.
+  const dockOnly=!!stow&&(equipped==='anvil'||equipped==='survey'||equipped==='aegis'||NEW_MIDROLL_ONLY.has(entry.a.userData.arsenalId));
   rollStow.reset();
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
@@ -697,7 +701,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   }
  }
  equip(equipped);
- return {viewmodel,equip,draw,residencyStats:residency.stats,traceProp(lane=0){
+ return {viewmodel,equip,draw,residencyStats:residency.stats,assetRoot(lane=0){return mounts[lane]?.children[0]??null;},traceProp(lane=0){
   const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
  }};
 }

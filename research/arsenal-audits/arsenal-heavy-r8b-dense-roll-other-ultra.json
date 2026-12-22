@@ -1,0 +1,35 @@
+{
+  "tier": "ultra",
+  "heroTriangles": 131104,
+  "cases": 324,
+  "newComponentCount": 0,
+  "rows": [
+    {
+      "id": "caldera-axe",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "lantern-glaive",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "gateward",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    }
+  ]
+}

@@ -102,5 +102,19 @@ def light(name,position,energy,size):
 light('Neutral soft key',(-3,-5,5),1100,5);light('Opposite detail key',(3,5,4),1000,4);light('Warm fill',(4,-3,1),400,3)
 scene.render.engine='CYCLES';scene.cycles.samples=32
 scene.view_settings.view_transform='AgX'
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'Iron-Arena-Foundry-Blades.blend'),compress=True)
+# Public editable source is self-contained. A packed image can retain its
+# original absolute path independently of Image.filepath_raw; normalize both.
+# Packed bytes remain intact and Blender can reopen without external files.
+for img in images.values():
+    relative='//../textures/'+Path(img.name).name
+    img.filepath_raw=relative
+    for packed in img.packed_files:packed.filepath=relative
+for sc in bpy.data.scenes:sc.render.filepath='//render/'
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        for space in area.spaces:
+            if space.type=='FILE_BROWSER' and space.params:
+                space.params.directory=b'//'
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'Iron-Arena-Foundry-Blades.blend'),compress=True,relative_remap=False)
 print('Exported',len(collections),'original fictional props')

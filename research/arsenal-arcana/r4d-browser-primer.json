@@ -1,0 +1,203 @@
+{
+  "revision": "r4d",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "results": [
+        false,
+        false
+      ],
+      "primeMs": 15158.59999999404,
+      "status": {
+        "source": "authoring-fallback",
+        "reason": "signal is aborted without reason",
+        "elapsedMs": 15007.89999999106
+      },
+      "meshes": 6,
+      "triangles": 15092,
+      "finite": true,
+      "textureImages": [
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "cinder-orrery",
+      "results": [
+        false,
+        false
+      ],
+      "primeMs": 32.70000000298023,
+      "status": {
+        "source": "authoring-fallback",
+        "reason": "Arcana compressed geometry size",
+        "elapsedMs": 31.799999997019768
+      },
+      "meshes": 10,
+      "triangles": 24512,
+      "finite": true,
+      "textureImages": [
+        128,
+        1024,
+        512,
+        512,
+        128,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96
+      ]
+    },
+    {
+      "id": "null-canticle",
+      "results": [
+        false,
+        false
+      ],
+      "primeMs": 24,
+      "status": {
+        "source": "authoring-fallback",
+        "reason": "Arcana geometry packet header",
+        "elapsedMs": 23.899999991059303
+      },
+      "meshes": 5,
+      "triangles": 23428,
+      "finite": true,
+      "textureImages": [
+        128,
+        1024,
+        512,
+        512,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        96,
+        128,
+        1024,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "sable-codex",
+      "results": [
+        true,
+        true
+      ],
+      "primeMs": 294.40000000596046,
+      "status": {
+        "source": "baked",
+        "packedBytes": 421506,
+        "rawBytes": 1135984,
+        "elapsedMs": 244.6000000089407
+      },
+      "meshes": 6,
+      "triangles": 15480,
+      "finite": true,
+      "textureImages": [
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        96,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "thunder-reliquary",
+      "results": [
+        false,
+        false
+      ],
+      "primeMs": 8.800000011920929,
+      "status": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 8.800000011920929
+      },
+      "meshes": 10,
+      "triangles": 23264,
+      "finite": true,
+      "textureImages": [
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96,
+        128,
+        1024,
+        512,
+        512,
+        96
+      ]
+    }
+  ],
+  "requests": [
+    "glass-choir.r4d.arcana",
+    "cinder-orrery.r4d.arcana",
+    "null-canticle.r4d.arcana",
+    "sable-codex.r4d.arcana",
+    "thunder-reliquary.r4d.arcana"
+  ],
+  "assets": [
+    "surface.webp",
+    "normal.webp",
+    "orm.webp",
+    "codex-pages.webp",
+    "codex-emission.webp",
+    "codex-normal.webp"
+  ],
+  "textures": {
+    "pending": 0,
+    "failed": 1,
+    "loaded": 5
+  },
+  "restore": {
+    "supported": true,
+    "pixelParity": true
+  }
+}

@@ -7,7 +7,7 @@ import json,sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import map_coordinates, gaussian_filter
+from scipy.ndimage import map_coordinates, gaussian_filter, distance_transform_edt
 ROOT=Path(__file__).resolve().parents[2]
 SRC=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent/"arsenal-art"/"arcana"
 OUT=ROOT/"dist"/"arsenal-textures"/"arcana"
@@ -25,7 +25,7 @@ SPECS=[
  ("glass-handle","glass-choir",(1017,505,1068,745),"stone"),
  ("orrery-amber","cinder-orrery",(634,236,661,259),"crystal"),
  ("orrery-band","cinder-orrery",None,"metal"),
- ("orrery-ivory","cinder-orrery",(1009,350,1022,362),"stone"),
+ ("orrery-ivory","cinder-orrery",(997,332,1119,395),"stone"),
  ("null-crystal","null-canticle",(1113,184,1145,267),"crystal"),
  ("null-ivory-panel","null-canticle",(1119,398,1140,489),"stone"),
  ("thunder-cobalt","thunder-reliquary",(200,376,264,440),"crystal"),
@@ -39,6 +39,33 @@ SPECS=[
 ]
 def sample_rect(im,box):
  return np.asarray(im.crop(box).resize((SIZE-2*PAD,SIZE-2*PAD),Image.Resampling.LANCZOS),dtype=float)/255
+def masked_source(im,box,kind,size):
+ # Use exact local front art colors/facets/etched metal, without painting
+ # adjacent object parts or background onto the independent solid mesh.
+ a=np.asarray(im.crop(box),dtype=float)/255;r,g,b=np.moveaxis(a,-1,0);mx=a.max(-1)
+ if kind=="crystal":mask=((g-r>.035)&(b-r>.018)&(mx>.16))|((mx>.58)&(np.abs(r-g)<.10)&(b>=r-.035))
+ else:mask=((r-b>.025)&(r>=g-.005)&(g>=b-.02)&(mx>.11))
+ if mask.sum()<50:raise ValueError("source patch mask")
+ near=distance_transform_edt(~mask,return_distances=False,return_indices=True)
+ a=a.copy();a[~mask]=a[tuple(near)][~mask]
+ return np.asarray(Image.fromarray(np.uint8(np.clip(a,0,1)*255)).resize(size,Image.Resampling.LANCZOS),dtype=float)/255
+def glass_body(im):return masked_source(im,(895,116,1178,424),"crystal",(250,250))
+def glass_bronze_parts(im):
+ a=np.asarray(im.crop((1006,431,1080,473)).resize((80,250),Image.Resampling.LANCZOS),dtype=float)/255
+ b=masked_source(im,(895,219,1178,425),"metal",(170,250))
+ return a,b
+def amber_body(im):
+ # Existing original warm globe paints: use local upper smoky/reflection
+ # and lower molten samples, blend into a continuous latitude material.
+ a=sample_rect(im,(1090,197,1110,229));b=sample_rect(im,(1086,292,1105,308))
+ y,x=np.mgrid[0:250,0:250];t=np.clip((y/249-.36)*1.48+.09*np.sin(x/22)*np.sin(y/32),0,1);t=t*t*(3-2*t)
+ base=a*(1-t[...,None])+b*t[...,None]
+ # Source samples supply palette and larger mottling. Fine deterministic
+ # mineral/grain detail prevents visibly stretched tiny source pixels.
+ rng=np.random.default_rng(319);fine=rng.normal(0,1,(250,250));coarse=gaussian_filter(fine,2.2);coarse=(coarse-coarse.mean())/(coarse.std()+1e-8)
+ detail=(gaussian_filter(fine,.55)-gaussian_filter(fine,2.1));warm=np.maximum(0,coarse-1.05)*.055
+ base=base*(1+detail[...,None]*.16+coarse[...,None]*.07)+warm[...,None]*np.array([1,.45,.09])
+ return np.clip(base,0,1)
 def strap(im):
  # Rectify the large three-quarter front copper band's curved centerline.
  # The ring's photographed cross-section is broad and holds actual etchwork.
@@ -85,11 +112,12 @@ atlasA=np.zeros((SIZE*4,SIZE*4,3),dtype=float);atlasN=atlasA.copy();atlasO=atlas
 tile_info={}
 for i,(name,id,box,role) in enumerate(SPECS):
  im=src(id)
- if name=="null-horn":
-  parts=null_horn_parts(im);m=estimate(parts[0],"metal");v=estimate(parts[1],"stone")
+ if name in ("null-horn","glass-bronze"):
+  parts=null_horn_parts(im) if name=="null-horn" else glass_bronze_parts(im)
+  m=estimate(parts[0],"metal");v=estimate(parts[1],"stone" if name=="null-horn" else "metal")
   albedo,norm,orm=tuple(np.concatenate([a,b],axis=1) for a,b in zip(m,v))
  else:
-  rgb=strap(im) if name=="orrery-band" else thunder_band(im) if name=="thunder-band" else sample_rect(im,box)
+  rgb=strap(im) if name=="orrery-band" else amber_body(im) if name=="orrery-amber" else glass_body(im) if name=="glass-crystal" else thunder_band(im) if name=="thunder-band" else sample_rect(im,box)
   albedo,norm,orm=estimate(rgb,role)
  x=(i%4)*SIZE;y=(i//4)*SIZE
  for canvas,data in ((atlasA,albedo),(atlasN,norm),(atlasO,orm)):canvas[y:y+SIZE,x:x+SIZE]=pad(data)

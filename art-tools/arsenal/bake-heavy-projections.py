@@ -9,7 +9,8 @@ from PIL import Image, ImageFilter
 import numpy as np
 import sys,json
 root=Path(__file__).resolve().parents[2]
-source=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'arsenal-art/heavy'
+source=Path(sys.argv[1]) if len(sys.argv)>1 else root/'assets/arsenal/concepts-original/heavy'
+if not (source/'carillon-maul.png').is_file():raise SystemExit('Pass the directory containing the five locked original concept PNGs as the first argument.')
 out=root/'dist/arsenal/materials'
 out.mkdir(parents=True,exist_ok=True)
 # Coordinates refer to the locked generated original, never a design spec.
@@ -18,6 +19,7 @@ crops={
  'carillon-yoke':('carillon-maul',[907,150,1284,337]),
  'carillon-shaft':('carillon-maul',[1069,327,1123,750]),
  'carillon-finial':('carillon-maul',[1018,750,1175,902]),
+ 'carillon-clapper':('carillon-maul',[958,371,1007,419]),
  'carillon-side':('carillon-maul',[1352,100,1509,405]),
  'caldera-head':('caldera-axe',[1096,62,1401,414]),
  'caldera-shaft':('caldera-axe',[1269,348,1340,752]),
@@ -27,6 +29,8 @@ crops={
  'lantern-head':('lantern-glaive',[992,22,1284,301]),
  'lantern-shaft':('lantern-glaive',[1132,345,1171,837]),
  'lantern-crystal':('lantern-glaive',[1157,135,1204,204]),
+ 'lantern-neck':('lantern-glaive',[1102,263,1197,379]),
+ 'lantern-finial':('lantern-glaive',[1120,829,1184,972]),
  'lantern-side':('lantern-glaive',[1382,20,1467,321]),
  'gate-front':('gateward',[1182,26,1592,410]),
  'gate-back':('gateward',[1177,420,1600,835]),
@@ -42,7 +46,7 @@ for id,(name,box) in crops.items():
  if (out/f'heavy-{id}-projection.webp').exists() and (out/f'heavy-{id}-relief.webp').exists():continue
  im=Image.open(source/(name+'.png')).convert('RGB').crop(tuple(box))
  # 512 px in largest axis; retain natural aspect instead of stretching.
- cap=128 if id.endswith('-orb') else 256 if id.endswith('-finial') or id=='lantern-crystal' else 512
+ cap=128 if id.endswith('-orb') or id=='carillon-clapper' else 256 if id.endswith('-finial') or id in ('lantern-crystal','lantern-neck') else 512
  factor=cap/max(im.size)
  im=im.resize(tuple(round(x*factor) for x in im.size),Image.Resampling.LANCZOS)
  raw=np.asarray(im,dtype=float)/255

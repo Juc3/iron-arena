@@ -2,7 +2,7 @@
 The GLBs preserve actual 3D source geometry, materials, UVs and named animation
 pivots. They are authoring deliverables, not downloaded by game at startup.
 """
-import bpy,sys
+import bpy,sys,re
 from pathlib import Path
 from mathutils import Vector
 src=Path(sys.argv[sys.argv.index('--')+1]).resolve()
@@ -22,6 +22,16 @@ for i,id in enumerate(ids):
   if obj.type=='MESH':obj['source']='Exact authored independent 3D game visual with UV and linear vertex color'
  for img in bpy.data.images:
   if img.source=='FILE' and not img.packed_file:img.pack()
+# Packed portable authoring file: never retain machine-specific source
+# image paths, linked libraries, project URLs or internal output paths.
+for i,img in enumerate(bpy.data.images):
+ if img.source=='FILE':
+  if not img.packed_file:img.pack()
+  slug=re.sub(r'[^A-Za-z0-9_-]+','-',img.name).strip('-') or 'material'
+  img.filepath=f'//textures/{slug}-{i:02d}.png'
+assert not bpy.data.libraries,'editable archive must be self-contained'
+for text in list(bpy.data.texts):bpy.data.texts.remove(text)
+scene.render.filepath='//renders/arcana'
 scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.07,.085,.12,1);scene.world.node_tree.nodes['Background'].inputs[1].default_value=.7
 def light(name,pos,energy,size,color):
  d=bpy.data.lights.new(name,'AREA');d.energy=energy;d.size=size;d.color=color
@@ -33,5 +43,9 @@ for screen in bpy.data.screens:
  for area in screen.areas:
   if area.type=='VIEW_3D':
    area.spaces.active.region_3d.view_distance=7.8
-bpy.ops.wm.save_as_mainfile(filepath=str(src/'Iron-Arena-Arcana.blend'),compress=True)
+  for space in area.spaces:
+   if space.type=='FILE_BROWSER' and space.params:
+    space.params.directory=b'//'
+    space.params.filename=''
+bpy.ops.wm.save_as_mainfile(filepath=str(src/'Iron-Arena-Arcana.blend'),compress=True,relative_remap=False)
 print('ARCANA_EDITABLE',len([o for o in bpy.data.objects if o.type=='MESH']),len([o for o in bpy.data.objects if o.type=='EMPTY']),len(bpy.data.materials),len(bpy.data.images))

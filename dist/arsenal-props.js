@@ -7,6 +7,9 @@ import {NEW_ARSENAL,arsenalIsFocus} from './arsenal-registry.js';
 const creators=new Map(NEW_ARSENAL.map((item,i)=>[item.id,i<5?BladeAssets.createBladeProp:i<10?HeavyAssets.createHeavyProp:ArcanaAssets.createArcanaProp]));
 const primers=new Map(NEW_ARSENAL.map((item,i)=>[item.id,i<5?BladeAssets.primeBlade:i<10?HeavyAssets.primeHeavy:ArcanaAssets.primeArcana]));
 export function primeArsenalProp(T,id){const prime=primers.get(id);return typeof prime==='function'?prime(T,id):null;}
+// Blade and Heavy packets require successful preparation; Arcana retains
+// its explicit exact procedural fallback on missing/corrupt packets.
+export const arsenalRequiresPrepared=id=>typeof primers.get(id)==='function'&&NEW_ARSENAL.findIndex(x=>x.id===id)<10;
 export function createArsenalProp(T,id,options={}){
  const factory=creators.get(id);
  if(!factory)return createArmament(T,id,options);

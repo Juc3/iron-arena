@@ -1,9 +1,9 @@
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-import {createRequire} from 'node:module';import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
-const root=resolve('dist'),output=resolve(process.argv[2]??'/tmp/arsenal-blades-review');
+const root=resolve('dist'),output=resolve(process.argv[2]??resolve(tmpdir(),'arsenal-blades-review'));
 await mkdir(output,{recursive:true});
 const html=`<!doctype html><html><head><style>html,body{margin:0;background:#121518;color:white;font-family:system-ui}canvas{display:block}</style></head><body><script type="module">
 import * as T from '/vendor/three.module.min.js';
@@ -43,7 +43,7 @@ window.ready=true;
 const types={'.js':'text/javascript','.webp':'image/webp','.html':'text/html'};
 const server=createServer(async(req,res)=>{try{if(req.url==='/review'){res.writeHead(200,{'Content-Type':'text/html'}).end(html);return;}const f=resolve(root,'.'+new URL(req.url,'http://x').pathname);if(!f.startsWith(root+sep))throw Error('path');res.writeHead(200,{'Content-Type':types[extname(f)]??'application/octet-stream'}).end(await readFile(f));}catch{res.writeHead(404).end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({...(process.env.BROWSER_BINARY?{executablePath:process.env.BROWSER_BINARY}:{}),args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:440,height:720},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&r.url().includes('arsenal-'))errors.push('HTTP '+r.status()+' '+r.url())});
 try{
  await page.goto('http://127.0.0.1:'+server.address().port+'/review');await page.waitForFunction(()=>window.ready&&window.allMapsReady(),{timeout:60000});

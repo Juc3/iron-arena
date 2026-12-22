@@ -40,12 +40,12 @@ function fallbackSurface(name){
  canvas.width=book?128:128;canvas.height=book?64:128;const ctx=canvas.getContext('2d');
  if(name.includes('normal')){ctx.fillStyle='#8080ff';ctx.fillRect(0,0,canvas.width,canvas.height);return canvas;}
  if(name==='orm'){const kinds=[0,1,2,0,1,2,0,2,0,1,0,2,2,1,2,1];
-  kinds.forEach((kind,i)=>{ctx.fillStyle=kind===0?'rgb(255,108,28)':kind===1?'rgb(255,106,180)':'rgb(255,150,26)';ctx.fillRect((i%4)*32,Math.floor(i/4)*32,32,32);});return canvas;}
+  kinds.forEach((kind,i)=>{ctx.fillStyle=kind===0?'rgb(255,108,28)':kind===1?'rgb(255,106,180)':'rgb(255,150,26)';ctx.fillRect((i%4)*32,Math.floor(i/4)*32,32,32);});ctx.fillStyle='rgb(255,150,26)';ctx.fillRect(112,96,16,32);return canvas;}
  if(name==='codex-emission'){ctx.fillStyle='#000';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#dd8a35';}
  else if(name==='codex-pages'){ctx.fillStyle='#252221';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#a76d36';}
  else{
   const colors=['#5b9296','#886337','#29292f','#a34314','#71502e','#c1ae8f','#8249a8','#c8b698','#223d89','#8c693c','#52c3da','#29282c','#252327','#886337','#2e2a26','#54316e'];
-  colors.forEach((color,i)=>{const x=(i%4)*32,y=Math.floor(i/4)*32;ctx.fillStyle=color;ctx.fillRect(x,y,32,32);ctx.strokeStyle='rgba(220,192,140,.13)';ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+27,y+28);ctx.stroke();});return canvas;
+  colors.forEach((color,i)=>{const x=(i%4)*32,y=Math.floor(i/4)*32;ctx.fillStyle=color;ctx.fillRect(x,y,32,32);ctx.strokeStyle='rgba(220,192,140,.13)';ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+27,y+28);ctx.stroke();});ctx.fillStyle='#5e422c';ctx.fillRect(42,0,22,32);ctx.fillStyle='#c5b594';ctx.fillRect(112,96,16,32);return canvas;
  }
  for(let tile=0;tile<2;tile++){const x=tile*64+32;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,29,9,0,Math.PI*2);ctx.moveTo(x,14);ctx.lineTo(x,44);ctx.moveTo(x-14,29);ctx.lineTo(x+14,29);ctx.stroke();for(let row=0;row<8;row++){const y=5+row*7;if(y>18&&y<40)continue;for(let k=0;k<7;k++){const p=tile*64+5+k*8;ctx.beginPath();ctx.moveTo(p,y+2);ctx.lineTo(p+2,y);ctx.lineTo(p+4,y+2);ctx.stroke();}}}
  return canvas;
@@ -68,6 +68,7 @@ function preparePhotoMaterials(T,mats,id){
   mats.sourceMetal=new T.MeshStandardMaterial({...standard,roughness:.91,metalness:.94,normalScale:new T.Vector2(.60,.60),envMapIntensity:1.16});
   mats.sourceStone=new T.MeshStandardMaterial({...standard,roughness:.96,metalness:.85,normalScale:new T.Vector2(.55,.55)});
   mats.sourceCrystal=new T.MeshPhysicalMaterial({...standard,metalness:.9,roughness:.95,clearcoat:.49,clearcoatRoughness:.24,ior:1.45,normalScale:new T.Vector2(.48,.48),envMapIntensity:1.35});
+  mats.sourceSun=new T.MeshPhysicalMaterial({...standard,metalness:.78,roughness:.75,clearcoat:.76,clearcoatRoughness:.20,ior:1.46,normalScale:new T.Vector2(.38,.38),envMapIntensity:1.25,emissiveMap:albedo,emissive:0xffa34b,emissiveIntensity:.54});
  }
  if(id==='sable-codex'&&!mats.sourcePage){
   const get=loadStates.get(T).get;
@@ -135,7 +136,8 @@ function model(T,id,mats,mirror){
   const g=new T.IcosahedronGeometry(r,detail);const p=g.attributes.position,tri=[];
   const a=new T.Vector3(),b=new T.Vector3(),v=new T.Vector3();
   for(let i=0;i<p.count;i+=3)tri.push([a.fromBufferAttribute(p,i).clone(),b.fromBufferAttribute(p,i+1).clone(),v.fromBufferAttribute(p,i+2).clone()]);
-  g.computeVertexNormals();add(g,tex?'sourceCrystal':'glass',c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??.23,tex);
+  if(tex?.smooth){const n=g.attributes.normal;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;}else g.computeVertexNormals();
+  add(g,tex?.role??(tex?'sourceCrystal':'glass'),c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??.23,tex);
   const ray=new T.Ray(new T.Vector3(),new T.Vector3()),hit=new T.Vector3();
   return xyz=>{
    ray.direction.set(...xyz).normalize();let best=Infinity;const out=new T.Vector3();
@@ -196,7 +198,7 @@ function model(T,id,mats,mirror){
   if(shaped){ring(.054,.020,y0);ring(.040,.020,y1);}else for(const y of [y0,y1])ring(wide*1.18,.020,y);
  }
  function ferrule(y,width=.061){
-  loft([[y-.045,width*.80],[y-.024,width],[y+.020,width],[y+.045,width*.86]],0xffffff,'sourceMetal','base',20,{tile:1,project:cylindrical(width,y-.045,y+.045)});
+  loft([[y-.045,width*.80],[y-.024,width],[y+.020,width],[y+.045,width*.86]],0xffffff,'sourceMetal','base',20,{tile:1,project:(v,n)=>{const [u,h]=cylindrical(width,y-.045,y+.045)(v,n);return [.005+.30*u,h];}});
   ring(width*1.05,.014,y+.04);ring(width*1.05,.014,y-.04);
   for(let i=0;i<6;i++){const a=INT*i/6,rt=width*1.009;sphere(.004,AU,[Math.cos(a)*rt,y-.026,Math.sin(a)*rt],[1,.65,1],'alloy','base',0);}
  }
@@ -208,32 +210,66 @@ function model(T,id,mats,mirror){
   grip(-.16,.266,{faceted:true,wide:.045});
   ferrule(-.19,.052);ferrule(.319,.065);loft([[.255,.042],[.274,.055],[.292,.060]],BR,'alloy','base',20);
   loft([[-.29,.006],[-.276,.034],[-.253,.046],[-.227,.052]],BLACK,'stone');ring(.053,.012,-.231);
-  loft([[.351,.056],[.378,.067],[.400,.079],[.425,.085]],BR,'alloy','base',20);ring(.076,.017,.396);
-  const path=[[.018,.825,0],[-.062,.777,0],[-.119,.718,0],[-.151,.649,0],[-.151,.58,0],[-.11,.519,0],[-.052,.483,0],[.017,.468,0],[.09,.484,0],[.143,.524,0],[.165,.592,0],[.126,.663,0]];
-  const wide=[.002,.020,.044,.057,.065,.068,.069,.068,.063,.052,.029,.002],deep=[.002,.020,.036,.052,.061,.063,.058,.059,.052,.042,.022,.002];
-  pathRibbon(path,wide,deep,0xc2d3ce,'sourceCrystal','base',9,0,4,true,{tile:0,project:xy(-.22,.21,.41,.83),variation:.17});
-  // Metallic cradle follows the underside and ascends the two horn bases.
-  pathRibbon([[-.194,.679,0],[-.209,.58,0],[-.15,.488,0],[-.078,.43,0],[.013,.414,0],[.094,.441,0],[.177,.505,0],[.187,.591,0]],
-    [.002,.017,.025,.025,.029,.024,.015,.002],[.003,.018,.029,.032,.038,.029,.016,.003],BR);
-  for(const side of [-1,1]){
-   const z=side*.068;
-   const ribs=[
-    [[-.139,.668,side*.015],[-.181,.608,z*.75],[-.133,.528,z],[-.066,.454,z*.6]],
-    [[-.060,.577,side*.054],[-.109,.529,z],[-.089,.467,z*.8],[-.018,.424,side*.02]],
-    [[.156,.603,side*.026],[.149,.535,z*.77],[.083,.475,z],[.026,.424,side*.018]]
-   ];
-   for(const r of ribs){pathRibbon(r,[.002,.027,.030,.016],[.002,.011,.016,.008],BR,'alloy','base',10,0,5);tube(r.map(([x,y,zz],i)=>[x+.006,y,zz+side*.010]),.0030,BRIGHT,'alloy','base',20);const [a,b,c,d]=r;ornamentOnXY(b[0],b[1]-.018,b[2]+side*.013,.006,.012,AU);}
-   torus(.045,.008,BRIGHT,[0,.435,side*.071]);torus(.052,.004,BR,[0,.435,side*.064]);
-   sphere(.038,0x80e0e1,[0,.435,side*.075],[1,1,.37],'glass','base',2);
-   sphere(.013,0x9feee9,[-.007,.444,side*.09],[1,1,.13],'lumin','base',1);
+  loft([[.351,.056],[.378,.064],[.400,.064],[.415,.065]],BR,'alloy','base',20);ring(.064,.011,.414);
+  // Directly sculpt the two traced orthographic crescent contours. A
+  // curved closed faceted cross-section gives exact open concavity and
+  // true side depth; the source crystal projection retains frost and
+  // fracture material rather than a crude repeated color patch.
+  const sx=.00152,sy=.00136,art=(x,y)=>[(x-1041)*sx,.826-(y-118)*sy,0],unArt=v=>[1041+v.x/sx,118+(.826-v.y)/sy];
+  const outerArt=[[1055,118],[1019,126],[984,143],[951,166],[924,205],[907,242],[901,281],[907,324],[929,358],[962,384],[1000,407],[1040,419],[1082,410],[1122,391],[1152,365],[1168,331],[1171,296],[1165,267],[1146,244],[1123,224]];
+  const innerArt=[[1055,118],[1040,132],[1025,151],[1011,175],[1001,197],[993,223],[990,250],[994,273],[1006,294],[1019,305],[1035,312],[1051,317],[1074,317],[1095,309],[1112,297],[1125,281],[1131,261],[1130,247],[1127,234],[1123,224]];
+  const outCurve=new T.CatmullRomCurve3(points(outerArt.map(p=>art(...p)))),inCurve=new T.CatmullRomCurve3(points(innerArt.map(p=>art(...p))));
+  const st=73,ns=12,sections=[],verts=[],faces=[];
+  const glassUV=(v,n)=>{const [x,y]=unArt(v);if(Math.abs(n.z)<.50){const u=.11+.28*clamp01(.5+v.z/.152),h=.26+.60*clamp01((v.y-.414)/.412);return [u,h];}return [(x-895)/283,(424-y)/308];};
+  for(let i=0;i<st;i++){
+   const u=.002+.996*i/(st-1),o=outCurve.getPoint(u),inn=inCurve.getPoint(u),mid=o.clone().lerp(inn,.5),half=o.clone().sub(inn).multiplyScalar(.5);
+   const width=Math.max(.0007,half.length()),depth=Math.min(.076,.002+width*.94),axis=half.clone().normalize();sections.push({mid,axis,width,depth});
+   for(let j=0;j<ns;j++){
+    const ang=INT*j/ns,pt=mid.clone().addScaledVector(axis,width*Math.cos(ang));
+    const jitter=(j===0||j===ns/2||i===0||i===st-1)?0:Math.sin(i*12.51+j*17.38)*.10;
+    pt.z=depth*Math.sin(ang)*(1+jitter);verts.push(pt.toArray());
+   }
   }
-  // Small asymmetrical fracture glints, residing near the crystal faces
-  // rather than detached particles (the actual crystal is solid geometry).
-  for(const z of [-1,1]){
-   const streaks=[[[ -.098,.724,z*.032],[-.133,.653,z*.044],[-.146,.614,z*.042]],
-   [[-.124,.58,z*.060],[-.084,.55,z*.059],[-.051,.49,z*.055]],
-   [[.020,.513,z*.055],[.063,.494,z*.054],[.105,.533,z*.043]]];
-   for(const st of streaks)for(let i=1;i<st.length;i++)line([st[i-1],st[i]],.0016,0xaad9d3,'glass');
+  for(let i=0;i<st-1;i++)for(let j=0;j<ns;j++){
+   const a=i*ns+j,b=i*ns+(j+1)%ns,c=(i+1)*ns+j,d=(i+1)*ns+(j+1)%ns;
+   if((i+j)%2)faces.push([a,c,d],[a,d,b]);else faces.push([a,c,b],[b,c,d]);
+  }
+  for(let j=1;j<ns-1;j++){faces.push([0,j,j+1],[(st-1)*ns,(st-1)*ns+j+1,(st-1)*ns+j]);}
+  // Check outward orientation once and reverse whole mesh if local
+  // curve handedness requires it, keeping closed negative space valid.
+  let signed=0;for(const f of faces){const a=new T.Vector3(...verts[f[0]]),b=new T.Vector3(...verts[f[1]]),c=new T.Vector3(...verts[f[2]]);signed+=a.dot(b.cross(c));}
+  if(signed<0)for(const f of faces)[f[1],f[2]]=[f[2],f[1]];
+  add(gTri(verts,faces),'sourceCrystal',0xe0f2f1,[0,0,0],[0,0,0],[1,1,1],'base',.055,{tile:0,project:glassUV});
+  const depthAt=(x,y)=>{
+   let best=Infinity,d=.025;
+   for(const s of sections){
+    const diff=new T.Vector3(x-s.mid.x,y-s.mid.y,0),u=diff.dot(s.axis)/s.width;
+    const along=diff.clone().addScaledVector(s.axis,-u*s.width).lengthSq(),outside=Math.max(0,Math.abs(u)-1)*s.width;
+    const dist=along+outside*outside*.9;
+    if(dist<best){best=dist;d=Math.max(.017,s.depth*Math.sqrt(Math.max(0,1-u*u)));}
+   }
+   return d;
+  };
+  // Actual source curved bronze prong contours as beveled, depth-conforming
+  // relief on front/back. The artist's original filigree is UV'd only
+  // onto metal, not pasted across crystal and gaps.
+  const ribPaths=[
+   (M,B)=>{M(958,221);B(930,229,905,263,908,301);B(913,352,952,389,1009,414);B(986,395,956,370,943,337);B(924,298,937,254,958,221);},
+   (M,B)=>{M(1018,296);B(991,304,969,333,969,356);B(966,384,993,408,1045,422);B(1021,403,1001,379,997,351);B(994,328,1005,309,1018,296);},
+   (M,B)=>{M(1135,300);B(1163,307,1176,334,1163,359);B(1143,390,1103,408,1048,422);B(1086,407,1122,385,1138,360);B(1154,337,1149,315,1135,300);}
+  ];
+  const ribUV=(v,n)=>{const [x,y]=unArt(v);const u=Math.abs(n.z)<.45?.20+.56*clamp01(.5+v.z/.16):(x-895)/283;return [.325+.67*u,(425-y)/206];};
+  for(const side of [-1,1]){
+   for(const draw of ribPaths){
+    const sh=new T.Shape(),M=(x,y)=>sh.moveTo(...art(x,y).slice(0,2)),B=(x1,y1,x2,y2,x3,y3)=>sh.bezierCurveTo(...art(x1,y1).slice(0,2),...art(x2,y2).slice(0,2),...art(x3,y3).slice(0,2));draw(M,B);sh.closePath();
+    const g=new T.ExtrudeGeometry(sh,{depth:.014,steps:1,curveSegments:17,bevelEnabled:true,bevelSize:.0035,bevelThickness:.004,bevelSegments:3}).translate(0,0,-.007);
+    const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+side*(depthAt(p.getX(i),p.getY(i))+.003));p.needsUpdate=true;g.computeVertexNormals();
+    add(g,'sourceMetal',0xffffff,[0,0,0],[0,0,0],[1,1,1],'base',.035,{tile:1,project:ribUV});
+   }
+   const x=0,y=.464,z=side*(depthAt(x,y)+.012);
+   torus(.034,.0053,BRIGHT,[x,y,z]);torus(.039,.0034,BR,[x,y,z-side*.004]);
+   sphere(.0285,0xffffff,[x,y,z+side*.003],[1,1,.38],'sourceCrystal','base',2,{tile:0,project:glassUV});
+   sphere(.005,0xc6f3f1,[x-.006,y+.006,z+side*.014],[1,1,.12],'lumin','base',1);
   }
  }else if(id==='cinder-orrery'){
   root.name='Cinder Orrery';grip(-.18,.095,{wide:.044});
@@ -241,36 +277,68 @@ function model(T,id,mats,mirror){
   loft([[.10,.041],[.14,.028],[.35,.027],[.39,.050]],0xffffff,'sourceStone','base',12,{tile:14,project:cylindrical(.032,.10,.39)});
   ring(.041,.020,.122);ring(.053,.020,.373);ring(.036,.012,.338);
 
-  // Four rounded ivory chalice ribs open toward the orrery core.
+  // One physically continuous cylindrical chalice: four real arched
+  // windows cut through curved wall sectors, with actual inner depth.
+  // Unlike crossed flat panels, all four front/side viewing axes expose
+  // coherent arches, and neighboring sectors meet around the casing.
   loft([[.383,.044],[.402,.058],[.425,.062],[.442,.052]],BR,'alloy','base',24);ring(.055,.013,.398);
-  const petals=[[.029,.399,0],[.051,.423,0],[.067,.463,0],[.083,.497,0],[.114,.523,0]];
-  for(let i=0;i<4;i++){const a=INT*i/4,q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a);
-   const petal=petals.map(p=>new T.Vector3(...p).applyQuaternion(q).toArray());
-   // A lathed profile repeats in four directions on the support collar.
-   const sh=new T.Shape();sh.moveTo(.028,.395);sh.bezierCurveTo(.052,.409,.076,.455,.113,.512);
-   sh.quadraticCurveTo(.125,.532,.113,.537);sh.quadraticCurveTo(.061,.514,.042,.462);sh.quadraticCurveTo(.011,.421,.008,.405);sh.closePath();
-   add(new T.ExtrudeGeometry(sh,{depth:.018,steps:1,curveSegments:12,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:3}).translate(0,0,-.009),'sourceStone',0xffffff,[0,0,0],[0,a,0],[1,1,1],'base',.09,{tile:5,project:cylindrical(.115,.395,.54)});
-   tube(petal,.0032,AU,'alloy','base',20);
-   sphere(.009,BRIGHT,petal.at(-1),[1,1,1],'alloy','base',0);
+  const stations=[[.399,.059,0],[.410,.060,0],[.417,.063,.19],[.432,.067,.22],[.448,.075,.18],[.466,.084,.11],[.483,.094,0],[.501,.105,0],[.516,.116,0],[.525,.113,0]];
+  const sp=stations.length,n=7,t=.012,windowTop=6;
+  const cupPt=(q,sign,i,u,side,offset=0)=>{
+   const [y,r,h]=stations[i],v=T.MathUtils.lerp(h,Math.PI/4,u)*sign,a=q*INT/4+v;
+   const scallop=i>=7?.009*Math.sin(Math.abs(v)*4)*(i-6)/3:0,rr=r-(side?t:0)+offset;
+   return [Math.sin(a)*rr,y+scallop,Math.cos(a)*rr];
+  };
+  for(let q=0;q<4;q++)for(const sign of [-1,1]){
+   const v=[],tri=[],uv=[],at=(side,i,j)=>side*sp*(n+1)+i*(n+1)+j;
+   for(let side=0;side<2;side++)for(let i=0;i<sp;i++)for(let j=0;j<=n;j++){
+    const pt=cupPt(q,sign,i,j/n,side),a=q*INT/4,x=pt[0]*Math.cos(a)-pt[2]*Math.sin(a);
+    v.push(pt);uv.push([.5+x/.246,(pt[1]-.395)/.143]);
+   }
+   const addFace=(a,b,c,reverse)=>tri.push(reverse?[a,c,b]:[a,b,c]);
+   for(let side=0;side<2;side++)for(let i=0;i<sp-1;i++)for(let j=0;j<n;j++){
+    const a=at(side,i,j),b=at(side,i,j+1),c=at(side,i+1,j),d=at(side,i+1,j+1),rev=(sign<0)!==!!side;
+    addFace(a,b,c,rev);addFace(c,b,d,rev);
+   }
+   for(let i=0;i<sp-1;i++)for(const j of [0,n]){
+    const a=at(0,i,j),b=at(0,i+1,j),c=at(1,i,j),d=at(1,i+1,j),rev=(sign<0)!==(j===n);
+    addFace(a,b,c,rev);addFace(c,b,d,rev);
+   }
+   for(let j=0;j<n;j++)for(const i of [0,sp-1]){
+    const a=at(0,i,j),b=at(0,i,j+1),c=at(1,i,j),d=at(1,i,j+1),rev=(sign<0)!==(i===0);
+    addFace(a,b,c,rev);addFace(c,b,d,rev);
+   }
+   add(gSmooth(v,tri,uv),'sourceStone',0xffffff,[0,0,0],[0,0,0],[1,1,1],'base',.045,{tile:5});
+   const cut=[];for(let i=1;i<=windowTop;i++)cut.push(cupPt(q,sign,i,0,0,.0018));
+   tube(cut,.0018,AU,'alloy','base',12);
+   const crest=[];for(let j=0;j<=n;j++)crest.push(cupPt(q,sign,sp-1,j/n,0,.0015));
+   tube(crest,.0022,BRIGHT,'alloy','base',12);
+   if(sign===1){const cap=cupPt(q,sign,sp-1,.9,0,.002);sphere(.0075,BRIGHT,cap,[1,1,1],'alloy','base',1);}
   }
   const center=[0,.666,0],rad=.138;
   section('orrery-sun-core',center,{axis:'y',speed:.32,phase:0,mode:'rotate',amplitude:0});
-  const sunSurface=facetSphere(rad,0xffffff,'orrery-sun-core',3,{tile:3,project:spherical(rad),variation:.12});
+  const sunSurface=facetSphere(rad,0xffffff,'orrery-sun-core',4,{tile:3,project:spherical(rad),variation:.06,smooth:true,role:'sourceSun'});
   // Fine molten contour streams wrap around the solid orb. Their vertices
   // project onto the actual facets; narrow seams branch with decreasing width.
   for(let j=0;j<8;j++){
    const a=j*INT/8,cs=Math.cos(a),sn=Math.sin(a);
    const base=[[.01,.96,.12],[.21,.66,.63],[.54,.28,.61],[.44,-.22,.72],[.29,-.68,.62],[.02,-.96,.18]];
    const path=base.map(([x,y,z],k)=>[(x+Math.sin(j+k)*.11)*cs+z*sn,y,z*cs-(x+Math.sin(j+k)*.11)*sn]);
-   surfaceLine(sunSurface,path,.0015+(j%3)*.0003,0xe96c19,'orrery-sun-core');
+   surfaceLine(sunSurface,path,.0009+(j%3)*.00025,0xe96c19,'orrery-sun-core');
    const branch=[path[2],path[3].map((v,k)=>v+(k===1?.23:.09))];surfaceLine(sunSurface,branch,.0008,0xffb345,'orrery-sun-core');
   }
   for(const sign of [-1,1]){
-   torus(.032,.0028,0xffbf41,[0,0,rad*sign],[0,0,0],'lumin','orrery-sun-core');
-   sphere(.016,0xffdf7e,[0,0,sign*(rad+.002)],[1,1,.27],'lumin','orrery-sun-core',1);
-   for(const a of [0,Math.PI*.5,Math.PI,Math.PI*1.5]){const r=.083,rr=.036;line([[Math.cos(a)*rr,Math.sin(a)*rr,sign*rad],[Math.cos(a)*r,Math.sin(a)*r,sign*rad*.88]],.0024,0xffb93b,'lumin','orrery-sun-core');}
+   const circle=(r)=>Array.from({length:21},(_,i)=>{const a=INT*i/20;return [Math.cos(a)*r/rad,Math.sin(a)*r/rad,sign*Math.sqrt(1-(r/rad)**2)];});
+   surfaceLine(sunSurface,circle(.032),.0017,0xffc850,'orrery-sun-core');
+   surfaceLine(sunSurface,circle(.013),.0019,0xffe08e,'orrery-sun-core');
+   sphere(.006,0xffebad,[0,0,sign*(rad+.001)],[1,1,.23],'lumin','orrery-sun-core',1);
+   for(const a of [0,Math.PI*.5,Math.PI,Math.PI*1.5]){
+    const path=[.034,.059,.080].map(r=>[Math.cos(a)*r/rad,Math.sin(a)*r/rad,sign*Math.sqrt(1-(r/rad)**2)]);
+    surfaceLine(sunSurface,path,.0019,0xffbd45,'orrery-sun-core');
+    const [x,y,z]=sunSurface(path.at(-1));sphere(.003,0xffdd83,[x,y,z],[1,1,1],'lumin','orrery-sun-core',0);
+   }
   }
-  const orbitR=[.164,.187,.207],orbitAngles=[[.15,.1,.02],[1.28,.22,.04],[.24,1.32,.08]];
+  const orbitR=[.164,.187,.207],orbitAngles=[[.15,.1,.02],[1.79,0,0],[.24,.46,.08]];
   for(let i=0;i<3;i++){
    // Section pivot at the sphere center; each latitudinal ring is modeled
    // as a flat, beveled bronze band, not a torus tube or painted circle.
@@ -280,9 +348,20 @@ function model(T,id,mats,mirror){
    const cross=[[r-w,-d*.7],[r-w+.003,-d],[r+w-.003,-d],[r+w,-d*.7],[r+w,d*.7],[r+w-.003,d],[r-w+.003,d],[r-w,d*.7]];
    for(let quarter=0;quarter<4;quarter++){
     const v=[],tri=[],uv=[],n=16;
-    for(let j=0;j<=n;j++){const a=INT*(quarter+j/n)/4;for(const [rr,zz] of cross){v.push([Math.cos(a)*rr,Math.sin(a)*rr,zz]);uv.push([j/n,(rr-r+w)/(2*w)]);}}
-    for(let j=0;j<n;j++)for(let k=0;k<8;k++){let a=j*8+k,b=j*8+(k+1)%8,cc=(j+1)*8+k,dd=(j+1)*8+(k+1)%8;tri.push([a,cc,b],[b,cc,dd]);}
-    add(gTri(v,tri,uv),'sourceMetal',0xffffff,[0,0,0],rot,[1,1,1],name,.05,{tile:4});
+    // Each of the eight bevel faces receives an appropriate cross-band
+    // texture coordinate. Radial outer faces need axial V, not a constant
+    // radial V (which formerly reduced source etching to stripes).
+    for(let k=0;k<8;k++){
+     const base=v.length,axial=k===3||k===7;
+     for(let j=0;j<=n;j++){
+      const a=INT*(quarter+j/n)/4;
+      for(const [rr,zz] of [cross[k],cross[(k+1)%8]]){
+       v.push([Math.cos(a)*rr,Math.sin(a)*rr,zz]);uv.push([j/n,axial?(zz+d)/(2*d):(rr-r+w)/(2*w)]);
+      }
+     }
+     for(let j=0;j<n;j++){const a=base+j*2;tri.push([a,a+2,a+1],[a+1,a+2,a+3]);}
+    }
+    add(gTri(v,tri,uv),'sourceMetal',0xffffff,[0,0,0],rot,[1,1,1],name,.04,{tile:4});
    }
    for(const z of [-.011,.011])for(const sign of [-1,1]){const q1=new T.Quaternion().setFromEuler(new T.Euler(...rot));const pos=new T.Vector3(0,0,z).applyQuaternion(q1).toArray();torus(r+sign*.011,.0023,BRIGHT,pos,rot,'alloy',name,INT,[1,1,1],36,5);}
    const q=new T.Quaternion().setFromEuler(new T.Euler(...rot));
@@ -524,7 +603,7 @@ export function createArcanaProp(T,id,{mirror=false}={}){
 // No JavaScript executable payload, exact 32-bit source attributes and
 // named motion nodes. The authoring functions above remain deterministic
 // as a tested offline/missing-file fallback.
-export const ARCANA_BAKE_REVISION='r3c';
+export const ARCANA_BAKE_REVISION='r4d';
 const BAKE_MAGIC='IARCAV01',BAKE_LIMIT=12*1024*1024;
 function decodeBake(T,id,raw,mats){
  const buf=raw instanceof ArrayBuffer?raw:raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);
@@ -613,6 +692,7 @@ export async function primeArcana(T,id){
    c.primeStats.set(id,{source:'baked',packedBytes,rawBytes:bytes.byteLength,elapsedMs:performance.now()-begin});
    return done();
   }catch(e){
+   abort?.abort();
    c.primeStats.set(id,{source:'authoring-fallback',reason:String(e?.message??e).slice(0,100),elapsedMs:performance.now()-begin});return false;
   }finally{if(timeout!==null)clearTimeout(timeout);c.pending.delete(id);}
  })();

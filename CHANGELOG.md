@@ -1,5 +1,12 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Arsenal R4 concept fidelity, true-tier QA and Relic review (0.0.2 experimental branch)
+- Preserved the original five and existing live build. Continued art-first revisions of all fifteen separate original models, notably open Lantern colonnade, Carillon bell detail, Glass source-contour/color, Cinder arched collar, and Null source-shaped crown/crystal. Lazy per-item Blade/Heavy/Arcana records and exact independent toolchain reports retained.
+- New optional Relic view in Armory opens the actual held model in a clean neutral 3D scene, without the character blocking it. Orbit, Studio finish, and panel-aware portrait/landscape framing; return restores prior mounted view and world settings. New mapped concept materials retain more source hue in stepped Ink & Brass lighting. Actual corrected four-relic mounted/front/orbit/Studio/restore browser gate passed.
+- Corrected test loader to truly use Standard 65,552 and Ultra 131,104 hero triangles. New roll-only containment flags were fixed with compact phase-stow/hover changes limited to the identified props; old roll lifecycle and exact dock matrices remained unchanged. Verified deep actual-tier Blade/Heavy motion and stow gates and independent area spell cast gates. No claim of continuous collision proof or physical phone performance.
+- Broken or timed-out required model packets leave the prior equipment and record active, with retry. Arcana retains exact procedural geometry fallback. Muted-by-default Combat sound, focus-only Flux clarification, accurate target readiness and duplicate render skipping are included.
+- Immutable R3a predecessor passed all 92 chained test commands and a complete software Chromium all-20 equipment + all-20 Armory browser test, including two exact matching GPU resource cycles, reset/roll and six protocol choices. R4 current full actual-tier all15 mounted and roll plus actual live AoE damage and mid-windup cancellation pass; full-current npm rerun and further source-facing studio review continue before publication.
+
 ## 2026-12-22 — Arsenal R3 runtime and inspection refinement (0.0.2 experimental branch)
 
 - Fixed an independently reproduced Oathglass record selection exception (undefined signature label on base stat lookup), with regression covering every equipment record. The previous equipment remains intact if a new mount cannot prepare.
@@ -11,7 +18,7 @@
 
 ## 2026-12-22 — Arsenal concept-first integration, checkpoint R2 (0.0.2 experimental branch)
 
-- Fifteen original art sheets completed and approved before any new model authoring. Fifteen volumetric props now selectable with their own records, lazily requested reference images, and family-aware carry/grip constraints. Art surfaces remain under active visual refinement.
+- Fifteen original art sheets completed and checked before any new model authoring. Fifteen volumetric props now selectable with their own records, lazily requested reference images, and family-aware carry/grip constraints. Art surfaces remain under active visual refinement.
 - New cast-only foci use direct labeled protocol shortcuts on J/K/L and inspectable spell previews without spending live reserve. Three original area protocols use bounded hit budgets, equipment hues, pooled meshes and quiet Reduce Motion treatment.
 - Initial candidate grip/cuff flags were corrected on four new art models. Compact roll stow of cast-only foci now levitates, avoiding the inherited physical latch. Added actual mounted and per-component roll probes, pure move/authority comparison and actual phone-width browser QA.
 - Added original Oathglass Point narrow virtual gesture and nine distinct noncontact anticipation/recovery accents. The existing five weapon specs, input, active hit ticks and former spells remain unchanged. Further adversarial clearance and browser checks precede release.

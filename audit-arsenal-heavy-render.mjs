@@ -51,6 +51,6 @@ try{
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
  await page.goto('http://127.0.0.1:'+server.address().port+'/');await page.waitForFunction(()=>window.draw!==undefined&&window.texturesReady===true);
  const rows=[];
- for(const id of await page.evaluate(()=>window.ids)){const row=await page.evaluate(id=>window.draw(id),id);await page.screenshot({path:resolve(out,id+'.png')});rows.push(row);console.log(row);}
+ for(const id of await page.evaluate(()=>window.ids)){const row=await page.evaluate(id=>window.draw(id),id);await page.screenshot({path:resolve(out,id+'.png'),timeout:180000});rows.push(row);console.log(row);}
  assert.deepEqual(errors,[]);await writeFile(resolve(out,'stats.json'),JSON.stringify(rows,null,2));console.log('PASS five real Three.js artifact turntables; desktop software WebGL only');
 }finally{await browser?.close();server.close();}

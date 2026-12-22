@@ -3,7 +3,7 @@ Usage: blender -b --python export-heavy-blender.py -- scene.json textures/ out/
 Each standalone GLB remains at its zero grip anchor; .blend gallery is laid out.
 Projected source art and handmade surface maps are packed. No fabrication data.
 """
-import bpy,json,math,sys
+import bpy,json,math,sys,os
 from pathlib import Path
 from mathutils import Vector
 args=sys.argv[sys.argv.index('--')+1:]
@@ -21,7 +21,9 @@ def image(kind,suffix,noncolor=False):
   if not p.is_file():raise FileNotFoundError(p)
   im=bpy.data.images.load(str(p),check_existing=True)
   if noncolor:im.colorspace_settings.name='Non-Color'
-  im.pack();imgs[key]=im
+  im.pack();safe='//textures/'+p.name;im.filepath_raw=safe
+  for packed in im.packed_files:packed.filepath=safe
+  imgs[key]=im
  return imgs[key]
 ordinary={'bell-interior':'bronze','metal':'bronze','shell':'charcoal','ceramic':'ceramic','redPaint':'burgundy','grip':'charcoal'}
 materials={}
@@ -100,17 +102,43 @@ for id,obj in data.items():
  bpy.ops.object.select_all(action='DESELECT')
  for ob in col.objects:ob.select_set(True)
  bpy.context.view_layer.objects.active=root
- bpy.ops.export_scene.gltf(filepath=str(out/(id+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_animations=False,export_image_format='AUTO')
+ # Optional generic export for editor convenience. Exact standalone GLBs
+ # come from export-heavy-glb.py to preserve texture × vertex color.
+ if os.environ.get('IRON_BLENDER_EXPORT_GLBS')=='1':
+  bpy.ops.export_scene.gltf(filepath=str(out/(id+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_animations=False,export_image_format='AUTO')
  roots.append((id,root))
 # Gallery rig and original separate GLBs at origin.
 for i,(id,root) in enumerate(roots):
  root.location.x=(i-2)*1.1
  if id in ('carillon-maul','caldera-axe'):root.rotation_euler.z=math.pi/2
 scene=bpy.context.scene;scene.world.color=(.11,.11,.11)
+# Offline visual turntable gallery can preview the decorative group motion;
+# no game movement, timing or combat data is encoded in these source assets.
+scene.render.fps=30;scene.frame_start=1;scene.frame_end=121
+for id,root in roots:
+ for spec in data[id]['motion']:
+  ob=next((x for x in root.children if x.name.split('.')[0]==spec['name']),None)
+  if ob is None:continue
+  axis,sign={'x':(0,1),'y':(2,1),'z':(1,-1)}[spec['axis']]
+  prop='location' if spec['mode']=='float' else 'rotation_euler'
+  for frame in range(1,122,5):
+   t=(frame-1)/scene.render.fps
+   value=(math.sin(t*spec.get('speed',1)+spec.get('phase',0))*spec.get('amplitude',.02) if spec['mode']=='float' else t*spec.get('speed',.3)+spec.get('phase',0))*sign
+   getattr(ob,prop)[axis]=value;ob.keyframe_insert(data_path=prop,index=axis,frame=frame,group='Decorative relic motion')
+scene.frame_set(1)
+cam_data=bpy.data.cameras.new('Heavy relic gallery');cam_data.type='ORTHO';cam_data.ortho_scale=5.85
+cam=bpy.data.objects.new('Heavy relic gallery',cam_data);scene.collection.objects.link(cam)
+cam.location=(0,-7,2.35);cam.rotation_euler=(Vector((0,0,.58))-cam.location).to_track_quat('-Z','Y').to_euler();scene.camera=cam
+scene.render.resolution_x=1800;scene.render.resolution_y=900;scene.render.resolution_percentage=100;scene.render.filepath='//renders/'
+
 def light(name,pos,power,size):
  d=bpy.data.lights.new(name,type='AREA');d.energy=power;d.shape='DISK';d.size=size
  o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(-o.location.normalized()).to_track_quat('-Z','Y').to_euler()
 light('Foundry key',(-3,-5,5),1000,4);light('Cool fill',(4,2,4),850,4);light('Rear studio',(1,4,5),700,3)
 scene.render.engine='CYCLES';scene.cycles.samples=32;scene.view_settings.view_transform='AgX'
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'Iron-Arena-Foundry-Heavy.blend'),compress=True)
+for screen in bpy.data.screens:
+ for area in screen.areas:
+  for space in area.spaces:
+   if space.type=='FILE_BROWSER' and space.params:space.params.directory=b'//'
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'Iron-Arena-Foundry-Heavy.blend'),compress=True,relative_remap=False)
 print('Exported',len(roots),'original fictional Heavy artifacts.')

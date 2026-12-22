@@ -7,7 +7,7 @@ export function makeLatestSelection(){
  function request(id,prepare){
   const token=++serial;
   let result;try{result=prepare?.(id)??null;}catch{result=false;}
-  if(!result||typeof result.then!=='function'){current=null;return {id,token,loading:false};}
+  if(!result||typeof result.then!=='function'){current=null;return {id,token,loading:false,prepared:result!==false};}
   const pending={id,token,loading:true,ready:false,prepared:false};current=pending;
   pending.promise=Promise.resolve(result).then(value=>{
    if(current===pending){pending.loading=false;pending.ready=true;pending.prepared=!!value;}

@@ -7,6 +7,7 @@ const DOCKS=Object.freeze({
  weavers:{s:[.50,.45,.50],slots:[[0,.08,-.40],[0,.39,-.40]],rail:[[-.02,.11,-.212,-.346],[0,.40,-.285,-.351,.015]]},
  aegis:{s:[.55,.55,.58],slots:[[0,.20,-.40]],rail:[[0,.21,-.274,-.29]]}
 });
+const HOVER_DOCK_IDS=new Set(['carillon-maul','rift-talons']);
 const clamp=p=>Math.max(0,Math.min(1,p)),ease=p=>{p=clamp(p);return p*p*(3-2*p);};
 export function rollStowPhase(roll,out={}){
  if(!roll||!Number.isFinite(roll.u))return null;
@@ -59,7 +60,9 @@ export function makeRollStow(T,root,rig,mounts){
    const rail=rails[i],pins=cfg.rail[i];
    // New cast-only relics levitate toward the compact stow instead of
    // using a physical latch shaped for the original melee equipment.
-   if(rail&&pins&&strength>.65&&!prop.userData.arcanaFocus){
+   // New Carillon/Rift details likewise overlap that old pin, so their
+   // compact imaginary phase dock hovers and does not latch into the art.
+   if(rail&&pins&&strength>.65&&!prop.userData.arcanaFocus&&!HOVER_DOCK_IDS.has(prop.userData.arsenalId)){
     const [x,y,bodyZ,propZ,pad=.004]=pins,anchor=bodyZ+.014,
       tip=anchor+(propZ+pad-anchor)*ease((strength-.65)/.35);
     const length=anchor-tip;rail.visible=length>.008;rail.position.set(x,y,(anchor+tip)*.5);rail.scale.set(1,Math.max(.008,length),1);

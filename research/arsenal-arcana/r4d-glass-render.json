@@ -1,0 +1,25 @@
+{
+  "renderer": "Chromium WebGL2 SwiftShader",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "mesh": 6,
+      "tri": 15092,
+      "primeMs": 402.59999999403954,
+      "geometryMs": 2,
+      "textureWaitMs": 1.6000000089406967,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 3
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 417159,
+        "rawBytes": 1513828,
+        "elapsedMs": 294.09999999403954
+      }
+    }
+  ],
+  "restore": null
+}

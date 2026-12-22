@@ -1,0 +1,27 @@
+[
+  {
+    "id": "lantern-glaive",
+    "meanForegroundRGB8": 3.421724557876587,
+    "pixelsAbove20Foreground": 0.0352619313000304
+  },
+  {
+    "id": "rift-talons",
+    "meanForegroundRGB8": 4.037021160125732,
+    "pixelsAbove20Foreground": 0.06821603927986906
+  },
+  {
+    "id": "caldera-axe",
+    "meanForegroundRGB8": 3.4888153076171875,
+    "pixelsAbove20Foreground": 0.05737579617834395
+  },
+  {
+    "id": "gateward",
+    "meanForegroundRGB8": 2.2005085945129395,
+    "pixelsAbove20Foreground": 0.0061762283832006585
+  },
+  {
+    "id": "carillon-maul",
+    "meanForegroundRGB8": 2.8899781703948975,
+    "pixelsAbove20Foreground": 0.04974160206718346
+  }
+]

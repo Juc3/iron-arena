@@ -1,0 +1,87 @@
+{
+  "tier": "standard",
+  "heroTriangles": 65552,
+  "count": 820,
+  "grips": 1148,
+  "maxError": 8.005932084973442e-16,
+  "minDot": 0.9999999999999996,
+  "geometryRows": [
+    {
+      "id": "sunken-crown",
+      "triangles": 11452,
+      "meshes": 5,
+      "depth": 0.1067660003900528
+    },
+    {
+      "id": "ashglass-crescent",
+      "triangles": 9896,
+      "meshes": 4,
+      "depth": 0.10080699995160103
+    },
+    {
+      "id": "oathglass-rapier",
+      "triangles": 4042,
+      "meshes": 6,
+      "depth": 0.1313299983739853
+    },
+    {
+      "id": "eclipse-talon",
+      "triangles": 12348,
+      "meshes": 8,
+      "depth": 0.1288900002837181
+    },
+    {
+      "id": "thornwheel",
+      "triangles": 5996,
+      "meshes": 4,
+      "depth": 0.14003999531269073
+    }
+  ],
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "family": "rivet",
+      "samples": 164,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "ashglass-crescent",
+      "family": "rivet",
+      "samples": 164,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "oathglass-rapier",
+      "family": "rivet",
+      "samples": 164,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "eclipse-talon",
+      "family": "weavers",
+      "samples": 164,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "thornwheel",
+      "family": "survey",
+      "samples": 164,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

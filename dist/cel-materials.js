@@ -9,6 +9,7 @@ const replacement=`${marker}
    dotNL = tone;
  }`;
 const declarations=`uniform float ironCelEnabled;
+ uniform float ironConceptReadable;
  vec3 ironInkLight = vec3(0.0);`;
 const shade=`
  if ( ironCelEnabled > 0.5 ) {
@@ -21,7 +22,20 @@ const shade=`
        / max(dot(baseInk, vec3(0.2126, 0.7152, 0.0722)), 0.09), 0.01, 0.42);
    vec3 printLight = vec3(0.63, 0.74, 0.99) * (0.045 + ambient * 0.82)
        + inkIrradiance / (1.0 + strength * 0.56);
-   vec3 toner = (baseInk * 0.76 + sqrt(max(baseInk, vec3(0.0))) * 0.32) * printLight;
+   vec3 tonalInk=baseInk*0.76+sqrt(max(baseInk,vec3(0.0)))*0.32;
+   if (ironConceptReadable > 0.5) {
+     // Retain material-palette ratios, not channel-wise shadow gamma.
+     // Keep quantized direct-light strength and some environment chroma.
+     const vec3 luminance=vec3(0.2126,0.7152,0.0722);
+     float rawTone=dot(baseInk,luminance);
+     float targetTone=rawTone*.76+sqrt(max(rawTone,0.0))*.32;
+     tonalInk=baseInk*targetTone/max(rawTone,.018);
+     float printTone=dot(printLight,luminance);
+     printLight=mix(printLight,vec3(printTone),.68);
+     float shadow=1.0-smoothstep(.12,1.25,strength);
+     printLight*=1.0+shadow*.72;
+   }
+   vec3 toner = tonalInk * printLight;
    float spec = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
    toner += spec > 0.23 ? vec3(0.28, 0.23, 0.17) : spec > 0.085 ? vec3(0.08, 0.068, 0.054) : vec3(0.0);
 
@@ -39,12 +53,13 @@ export function makeCelMaterials(T){
  function add(material){
   if(!compatible||!material?.isMeshStandardMaterial||registered.has(material)||material.transparent)return false;
   const prior=material.onBeforeCompile,key=material.customProgramCacheKey();
-  material.customProgramCacheKey=()=>key+'|iron-cel-v3-clean';
+  material.customProgramCacheKey=()=>key+'|iron-cel-v5-chroma';
   material.onBeforeCompile=function(shader,renderer){
    prior.call(this,shader,renderer);
    const pars='#include <lights_physical_pars_fragment>',out='#include <opaque_fragment>';
    if(!shader.fragmentShader.includes(pars)||!shader.fragmentShader.includes(out))return;
    shader.uniforms.ironCelEnabled=enabled;
+   shader.uniforms.ironConceptReadable={value:material.userData?.arsenalConceptColor===true&&material.map?1:0};
    shader.fragmentShader=declarations+'\n'+shader.fragmentShader.replace(pars,physical).replace(out,shade+out);
   };
   registered.add(material);material.needsUpdate=true;return true;

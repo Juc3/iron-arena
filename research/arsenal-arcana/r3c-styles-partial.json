@@ -1,0 +1,78 @@
+{
+  "revision": "R3c (prior to R4 candidate)",
+  "engine": "Chromium/SwiftShader phone-width 390x844",
+  "quality": "Steady",
+  "verifiedRows": [
+    {
+      "id": "glass-choir",
+      "preset": "ink-and-brass",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "0134a035a490c6bab252f07ba07e3970922381ce4772c2246347a53fcc6fc457",
+      "armorySha256": "6b78cc265cf4a3a7cfe8cdd0ff370d07a4b089d91cf7eea52a503cbd8582a3f1"
+    },
+    {
+      "id": "glass-choir",
+      "preset": "original",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "4c9e1728bbb826cc6261515c6d68ce396d0878cc19696ec1c5a94c357fce9faa",
+      "armorySha256": "88941f8c981a0d67e0f6c7ba5f84cb10c94717673b9ca5d82b2adbc3d8bb12a3"
+    },
+    {
+      "id": "glass-choir",
+      "preset": "cobalt-noir",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "3009d66aac0c94705845b52ea5ec15fd74c2d9dab7bedffd0ee4ffc69f467651",
+      "armorySha256": "5432f6f649feba5a1f9cf060aef0b6e92c67d3f80634af556f3d153a05a053e9"
+    },
+    {
+      "id": "glass-choir",
+      "preset": "ivory-monument",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "ebf5a9604c754934808a7b8702f5df9a35290005d7d1e3c22ad575413c5c4d68",
+      "armorySha256": "f1c12e5acfdca9510fdbd22fdb4db1362794c8e5862c9348ca5867494532457d"
+    },
+    {
+      "id": "glass-choir",
+      "preset": "ember-graphic",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "599c8a310e1aff7e76055e364181ee3ad0e1a543a37a7fea29c8bed263650ccf",
+      "armorySha256": "967a8c0a45b39ddf50c44f6f53efde19ecbd43aada403a846214302fc178b35d"
+    },
+    {
+      "id": "cinder-orrery",
+      "preset": "ink-and-brass",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "ad0255cd2aec6f176d064042e612e495a5178f28abb80d24583d5442fb639d88",
+      "armorySha256": "9f97a6c3d10b4bff4dd9b9e3fb308f6cfd969c5b53d7c20c1d67a17d8a9a86cd"
+    },
+    {
+      "id": "cinder-orrery",
+      "preset": "original",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "76d3d3a2bb50cabe8aaac378903d61cbfdeec9903db5d8db777f91e1f41f408f",
+      "armorySha256": "09f8385fff702eb49783d57effb225852408cacfc2156cf63533df826d4380d6"
+    },
+    {
+      "id": "cinder-orrery",
+      "preset": "cobalt-noir",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "711ee97ac32d5cff1ea3a45dff3b50752d3af57409848923a004d62985f1b7e0",
+      "armorySha256": "2af326f290ee03532d9622d4eed6f9dc9e6b07e28001a2e4fb47d359e7e033be"
+    },
+    {
+      "id": "cinder-orrery",
+      "preset": "ivory-monument",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "f248f1f1f6fa5d9481c8be0ec2ff024001e61806d8c9f94d00bf2762e42aeaa0",
+      "armorySha256": "a23b576877f7d4f7f65424e9be5df2c70fbcfb7b0eecb70b7e7b68c4c68300cc"
+    },
+    {
+      "id": "cinder-orrery",
+      "preset": "ember-graphic",
+      "mapIdentityAssertionPassed": true,
+      "fieldSha256": "8ae70412ec20fd564c701c10df31d95c30bbc72cb8ebe754852da50974d64749",
+      "armorySha256": "bd4d565b7690d147cb224b029e96d68df5f8f5f30d6566ab961867ed607c49d1"
+    }
+  ],
+  "note": "Run terminated deliberately on parent request to avoid overlapping broad browser load; 10 combinations reached full field+Armory map identity and style assertions. Null field screenshot separately exists but no complete row assertion, so not counted. Glass isolated cast and Studio restoration also passed. No physical iPhone performance claim."
+}

@@ -1,0 +1,86 @@
+{
+  "tier": "standard",
+  "count": 280,
+  "grips": 504,
+  "maxError": 7.108895957933346e-16,
+  "minDot": 0.9999999999999997,
+  "geometryRows": [
+    {
+      "id": "carillon-maul",
+      "triangles": 19346,
+      "meshes": 12,
+      "depth": 0.7329999804496765
+    },
+    {
+      "id": "caldera-axe",
+      "triangles": 17692,
+      "meshes": 9,
+      "depth": 0.5310679972171783
+    },
+    {
+      "id": "lantern-glaive",
+      "triangles": 17556,
+      "meshes": 9,
+      "depth": 0.14630000293254852
+    },
+    {
+      "id": "gateward",
+      "triangles": 20036,
+      "meshes": 8,
+      "depth": 0.23709000274538994
+    },
+    {
+      "id": "rift-talons",
+      "triangles": 27136,
+      "meshes": 16,
+      "depth": 0.2738560140132904
+    }
+  ],
+  "rows": [
+    {
+      "id": "carillon-maul",
+      "family": "anvil",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "caldera-axe",
+      "family": "anvil",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "lantern-glaive",
+      "family": "survey",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "gateward",
+      "family": "aegis",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "rift-talons",
+      "family": "weavers",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

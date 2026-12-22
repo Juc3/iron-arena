@@ -83,6 +83,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  haloBack.position.y=.062;haloField.position.y=.072;haloLight.position.y=.085;haloTrace.position.y=.078;
  const a0={x:0,z:0},a1={x:0,z:0},obj=new T.Object3D(),colorScratch=new T.Color();
  let tintLast=Symbol('not yet');
+ let lastRef=null,lastId=null,lastAge=0,lastX=0,lastZ=0,lastPhase=0,lastDuration=0,lastPalette=null,lastReduced=false;
  function tint(item){
   if(item===tintLast)return;tintLast=item;
   const p=Object.hasOwn(paletteByItem,item)?paletteByItem[item]:null,[dark,mid,bright,white]=p??warm;
@@ -96,8 +97,14 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   const a=active&&s?.aoe;
   sparks.visible=!!a&&a.id==='sparks';waltz.visible=!!a&&a.id==='waltz';halo.visible=!!a&&a.id==='halo';
   root.visible=sparks.visible||waltz.visible||halo.visible;
-  if(!root.visible)return;
-  tint(a.palette??null);
+  if(!root.visible){lastRef=null;return;}
+  const palette=a.palette??null;
+  // 120 Hz displays may render the same 60 Hz authoritative area state
+  // twice. Existing matrices are already exact, so avoid redundant CPU
+  // compositions/uploads on duplicate visual-only frames.
+  if(lastRef===a&&lastId===a.id&&lastAge===a.age&&lastX===a.x&&lastZ===a.z&&lastPhase===a.phase&&lastDuration===a.duration&&lastPalette===palette&&lastReduced===reduced)return;
+  lastRef=a;lastId=a.id;lastAge=a.age;lastX=a.x;lastZ=a.z;lastPhase=a.phase;lastDuration=a.duration;lastPalette=palette;lastReduced=reduced;
+  tint(palette);
   const q=clamp(a.age/a.duration,0,1),fade=clamp((1-q)/.15,0,1);
   if(sparks.visible){
    mothLight.visible=!reduced;mothStreak.visible=!reduced;

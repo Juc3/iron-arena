@@ -25,8 +25,8 @@ side profiles. Physical-model equivalence to a generated picture is neither
 claimed nor possible for unseen views: the reverse and underside are restrained,
 coherent artist reconstructions, with the original rig's grip clearance kept.
 R7 refined side depth, rounded grip profile, projected wrapped texture, neutral
-aperture walls and raised geometric medallions. R8 adds strict packet validation
-only. Surface atlases use the original concept art's visible colors and detail;
+aperture walls and raised geometric medallions. R8 adds strict packet validation; R9 bounds hung model packet fetches.
+Neither changes geometry or textures. Surface atlases use the original concept art's visible colors and detail;
 normal, roughness, and metalness maps are visual approximations, not recovered
 material measurements. Actual studio and phone-width rendered audits inspect
 all angles. No licensed game assets or proprietary art are imported. The
@@ -90,13 +90,16 @@ visual axes; runtime mirrored instances share geometry and materials.
   Quantized position precision is within 1e-6 scene unit; decoded normals are
   normalized, UV precision is 16-bit. Welded geometry has no non-manifold,
   inconsistent winding or degenerate triangles in the verified candidate.
-- Actual mounted rig tests: 280 sample poses and 392 grip stations each in
-  Standard and Ultra, zero intersection flags, maximum grip station error
-  7.11e-16 scene unit. These are sampled runtime tests, not a guarantee that
-  every hypothetical visual pose is flawless.
+- Actual corrected mounted rig tests loaded and verified real Praetor Standard
+  65,552 and Ultra 131,104 triangles: 280 dense samples / 392 grip stations
+  each with zero flags. Expanded tests covered 820 poses and 1,148 grip
+  stations per tier (three animation variants, stationary and real gait,
+  component checks), zero flags including new-only, max grip error 8.01e-16
+  scene unit. These are sampled tests, not continuous collision proof.
 - Browser primer test covers no model startup requests, per-ID lazy load,
   deduplicated concurrent requests, mirrored resource reuse, retry after HTTP
-  failure, packet mismatch, truncation and malformed varints. Failure preserves
+  failure, 15-second hung request timeout, packet mismatch, truncation and
+  malformed varints. Failure preserves
   previous successful selection through the armory/equipment transaction.
 - Standalone Chromium software rendering supplied 31 views (front, profile,
   three-quarter, reverse, underside, game distance and paired instance).

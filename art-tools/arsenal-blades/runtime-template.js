@@ -32,7 +32,10 @@ function record(id){
 async function request(id){
  if(records.has(id)||readNode)return record(id);
  if(!pending.has(id)){
-  const job=fetch(recordURL(id)).then(r=>{if(!r.ok)throw new Error('Could not load visual model '+id+' ('+r.status+')');return r.text().then(text=>{if(text.length>400000)throw new RangeError('Visual model too large');return JSON.parse(text);});}).then(d=>validate(id,d)).finally(()=>pending.delete(id));
+  // Bound a silent/hung connection as well as explicit HTTP errors. A
+  // timed-out model remains unselected and its next request can refetch.
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  const job=fetch(recordURL(id),{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Could not load visual model '+id+' ('+r.status+')');return r.text().then(text=>{if(text.length>400000)throw new RangeError('Visual model too large');return JSON.parse(text);});}).then(d=>validate(id,d)).catch(error=>{if(controller.signal.aborted)throw new Error('Visual model timed out '+id);throw error;}).finally(()=>{clearTimeout(timer);pending.delete(id);});
   pending.set(id,job);
  }
  return await pending.get(id);

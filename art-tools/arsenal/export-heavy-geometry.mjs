@@ -6,7 +6,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import * as T from '../../dist/vendor/three.module.min.js';
 import {createHeavyProp,HEAVY_PROP_IDS} from '../../dist/arsenal-heavy.js';
-const out=resolve(process.argv[2]??'/tmp/arsenal-heavy-scene.json');
+const out=resolve(process.argv[2]??'heavy-scene.json');
 const scene={};
 for(const id of HEAVY_PROP_IDS){
  const root=createHeavyProp(T,id),meshes=[];

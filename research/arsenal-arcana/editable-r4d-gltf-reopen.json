@@ -1,0 +1,597 @@
+{
+  "rows": [
+    {
+      "id": "glass-choir",
+      "triangles": 15092,
+      "meshes": 6,
+      "finite": true,
+      "maps": [
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.21278992295265198,
+          -0.28999999165534973,
+          -0.0910337045788765
+        ],
+        "max": [
+          0.19794170558452606,
+          0.8256130218505859,
+          0.0910337045788765
+        ]
+      }
+    },
+    {
+      "id": "cinder-orrery",
+      "triangles": 24512,
+      "meshes": 10,
+      "finite": true,
+      "maps": [
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "emissiveMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.2029307335615158,
+          -0.28999999165534973,
+          -0.21043026447296143
+        ],
+        "max": [
+          0.2029307335615158,
+          0.89039044713974,
+          0.21043026447296143
+        ]
+      }
+    },
+    {
+      "id": "null-canticle",
+      "triangles": 23428,
+      "meshes": 5,
+      "finite": true,
+      "maps": [
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.19391286373138428,
+          -0.5600000023841858,
+          -0.0820000022649765
+        ],
+        "max": [
+          0.19391286373138428,
+          1.5840479135513306,
+          0.0820000022649765
+        ]
+      }
+    },
+    {
+      "id": "sable-codex",
+      "triangles": 15480,
+      "meshes": 6,
+      "finite": true,
+      "maps": [
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 512
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 512
+        },
+        {
+          "slot": "emissiveMap",
+          "w": 1024,
+          "h": 512
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.3313301205635071,
+          -0.29741421246528627,
+          0.17299999833106994
+        ],
+        "max": [
+          0.3313301205635071,
+          0.24523432552814484,
+          0.34511696338653564
+        ]
+      }
+    },
+    {
+      "id": "thunder-reliquary",
+      "triangles": 23264,
+      "meshes": 10,
+      "finite": true,
+      "maps": [
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "map",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "normalMap",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "slot": "roughnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "metalnessMap",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "slot": "map",
+          "w": 96,
+          "h": 96
+        },
+        {
+          "slot": "normalMap",
+          "w": 96,
+          "h": 96
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.3607962453365326,
+          0.14830500233173372,
+          -0.09109199953079224
+        ],
+        "max": [
+          0.3069695556163788,
+          0.5496434676647186,
+          0.25384049701690675
+        ]
+      }
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "renderer": "Three.js GLTFLoader r180 actual Chromium WebGL2"
+}

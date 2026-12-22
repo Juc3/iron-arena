@@ -60,10 +60,10 @@
       "index": 5,
       "source": "cinder-orrery",
       "crop": [
-        1009,
-        350,
-        1022,
-        362
+        997,
+        332,
+        1119,
+        395
       ],
       "role": "stone"
     },
@@ -184,9 +184,9 @@
   ],
   "bookPadding": 4,
   "bytes": {
-    "surface": 129480,
-    "normal": 56066,
-    "orm": 7762,
+    "surface": 177804,
+    "normal": 81760,
+    "orm": 8890,
     "codex-pages": 83230,
     "codex-emission": 32912,
     "codex-normal": 27584

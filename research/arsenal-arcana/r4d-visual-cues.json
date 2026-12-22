@@ -1,0 +1,101 @@
+{
+  "revision": "r4d",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "mirror": false,
+      "old": [
+        0,
+        0.7,
+        0
+      ],
+      "anchor": [
+        0,
+        0.464,
+        0.07943
+      ],
+      "offset": 0.24901,
+      "note": "Center of actual front cabochon; old point lies in open concavity."
+    },
+    {
+      "id": "cinder-orrery",
+      "mirror": false,
+      "old": [
+        0,
+        0.71,
+        0
+      ],
+      "anchor": [
+        0,
+        0.666,
+        0
+      ],
+      "offset": 0.044,
+      "note": "Exact globe rotating-core center."
+    },
+    {
+      "id": "null-canticle",
+      "mirror": false,
+      "old": [
+        0,
+        1.284,
+        0
+      ],
+      "anchor": [
+        0,
+        1.263,
+        0
+      ],
+      "offset": 0.021,
+      "note": "Exact suspended crystal center."
+    },
+    {
+      "id": "sable-codex",
+      "mirror": false,
+      "old": [
+        0,
+        0,
+        0.345
+      ],
+      "anchor": [
+        0,
+        0.01473,
+        0.2907
+      ],
+      "offset": 0.05626,
+      "note": "Mean surface point across actual open page faces, centered between binding; no hidden grasp handle."
+    },
+    {
+      "id": "thunder-reliquary",
+      "mirror": false,
+      "old": [
+        0,
+        0.355,
+        0.243
+      ],
+      "anchor": [
+        0,
+        0.355,
+        0.24019
+      ],
+      "offset": 0.00281,
+      "note": "Actual front crystal lens just within its cabochon volume, after orb section depth scale."
+    },
+    {
+      "id": "thunder-reliquary",
+      "mirror": true,
+      "old": [
+        0,
+        0.355,
+        0.243
+      ],
+      "anchor": [
+        0,
+        0.303,
+        0.18908
+      ],
+      "offset": 0.07491,
+      "note": "Actual front crystal lens just within its cabochon volume, after orb section depth scale."
+    }
+  ]
+}
