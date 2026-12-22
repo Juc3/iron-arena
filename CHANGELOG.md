@@ -156,3 +156,9 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - In a follow-up, moved the ink onto the actual inside edge of the visible model and unified Ink & Brass across the scene, sky, weather, weapons and impact effects.
 - Fixed Camera-button vertical drag: up zooms in, down zooms out, and horizontal drag rotates without changing the isometric tilt. The gesture shares the saved zoom and limits of the Debug zoom slider.
 - Zero player health now respawns Praetor at the main dock with a clear arena, full health and reserve, and no queued Endless spawn.
+
+## December 22, 2026 — animation mega-swarm (research in progress)
+
+- Started a separate research/implementation test branch from the verified 0.0.2 public combat-protocols build. The playable public build remains unchanged.
+- [Research and acceptance gates](research/animation-megaswarm.md) document original game-animation reference techniques, source and licensing constraints, and the independent pose-continuity audit.
+- Baseline motion harness: `node research/audit-motion-baseline.mjs .` (offline animation sampling; not physical iPhone validation).

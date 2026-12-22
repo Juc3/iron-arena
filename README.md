@@ -132,3 +132,7 @@ Add a dated entry here with each new release. Keep older entries and tag release
 ### 0.0.2 Endless & Ink test
 
 [Revisions, references and audits](research/endless-and-ink-002.md). Start with **Practice → Endless**. Hold **Camera** and drag up to zoom in or down to zoom out; sideways still rotates. The same zoom is available under **Debug → Visuals → Camera & motion**. To restore the verified upgraded stone files from this branch, run `npm run build:endless-stone`.
+
+### Animation research lab — December 22, 2026
+
+[Research, implementation criteria and audits](research/animation-megaswarm.md). This branch is a work-in-progress experiment; it does not replace the existing playable public build. Run `node research/audit-motion-baseline.mjs .` for the independent offline pose-continuity check.
