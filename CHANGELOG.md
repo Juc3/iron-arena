@@ -1,9 +1,9 @@
 # Iron Arena changelog
 
-## 2026-12-22 — Arsenal Lab (0.0.2, in progress)
+## 2026-12-22 — Arsenal Lab (0.0.2, R5 verified)
 
 - Concept-art-first 15-prop and area-effect research trial, based on the verified Animation Lab. Source and incremental changes: [lab/arsenal-mega](https://github.com/Juc3/iron-arena/tree/lab/arsenal-mega), [plan and audit gates](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-mega-plan.md).
-- Current public runtime unchanged. All 15 art references precede 3D asset authoring; subsequent modeling, ability behavior, and mobile QA will be recorded on the lab branch.
+- The R5 test build contains all 15 original concept-derived models, 20 equipment choices, three new area abilities and standalone Studio inspection. [R5 release and test evidence](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-r5-release.md) · [exact runtime commit](https://github.com/Juc3/iron-arena/commit/96327ceaee9b69b0842a5dbe27ffc6bc36ea08b6). Current public runtime unchanged; physical iPhone performance still unverified.
 
 
 
