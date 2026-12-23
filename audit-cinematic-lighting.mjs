@@ -17,7 +17,54 @@ const world=new T.Scene(),sun=new T.DirectionalLight(),rim=new T.DirectionalLigh
 const light=installIOSGraphics(T,world,renderer,{sun,rim,touch:true});assert.equal(light.stats().ibl,'hemisphere');assert.equal(light.stats().shadowSize,1024);light.setQuality('detail');assert.equal(light.stats().shadowSize,4096);renderer.capabilities={maxTextureSize:2048};light.setQuality('detail');assert.equal(light.stats().shadowSize,2048);delete renderer.capabilities;light.setQuality('steady');assert.equal(light.stats().shadowSize,1024);light.setWeather('foundry-midnight');assert.equal(light.stats().ibl,'hemisphere');light.invalidateGPU();assert.equal(light.update(),false);light.dispose();
 const ctx={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}};
 const prev=globalThis.document;globalThis.document={createElement:()=>({getContext:()=>ctx})};
-try{const arena=makeArena(T,new T.Scene());assert.equal(arena.audit.batchCount,55);assert.equal(arena.audit.instances,2617);assert.equal(arena.audit.mainTriangles,98540);assert.equal(arena.audit.shadowTriangles,33140);const normals=new Set(),rough=new Set();arena.group.traverse(o=>{const m=o.material;if(!m?.normalMap)return;assert(m.roughnessMap);assert.equal(m.normalMap.colorSpace,T.NoColorSpace);assert.equal(m.roughnessMap.colorSpace,T.NoColorSpace);normals.add(m.normalMap);rough.add(m.roughnessMap);});assert.equal(normals.size,3);assert.equal(rough.size,3);const basalt=arena.group.children.find(o=>o.name==='Eclipse floor / seamless basalt court');assert(basalt?.isInstancedMesh&&basalt.material.normalMap&&basalt.material.roughnessMap);assert(basalt.geometry.userData.arenaSurface==='floor');const a=basalt.geometry.attributes;for(let i=0;i<a.position.count;i++){assert(Math.abs(a.uv.getX(i)-a.position.getX(i)/4)<1e-6);assert(Math.abs(a.uv.getY(i)+a.position.getZ(i)/4)<1e-6)}assert.equal(arena.applyBakedFloor(),false);console.log('PBR: three shared non-color normal+roughness pairs; authored tiled basalt UV continuity and bounded Eclipse geometry.');}
+try{
+ const arena=makeArena(T,new T.Scene()),stats=arena.audit;
+ // Exact frozen layout profiles. v2 admits deliberate masonry block, static
+ // sentinel or ambient card geometry only after their independent structural
+ // audit. Unsupported future count changes fail, rather than silently widening.
+ const profiles=[
+   {id:'prior-v1',batchCount:55,instances:2617,mainTriangles:98540,shadowTriangles:33140},
+   {id:'masonry-v2',batchCount:62,instances:5533,mainTriangles:113972,shadowTriangles:30564},
+   {id:'sentinel-v2.1',batchCount:57,instances:5419,mainTriangles:119612,shadowTriangles:37636},
+   {id:'sentinel-and-ambient-v2.1',batchCount:57,instances:5445,mainTriangles:119016,shadowTriangles:37636}
+ ];
+ const profile=profiles.find(p=>p.batchCount===stats.batchCount&&p.instances===stats.instances&&p.mainTriangles===stats.mainTriangles&&p.shadowTriangles===stats.shadowTriangles);
+ assert(profile,'unapproved Eclipse geometry profile');
+ // Cross-check reported stats from the actual scene geometry (not self-reported
+ // values alone). Lights are still the two original local furnace point lights.
+ let triangles=0,shadowTriangles=0,instances=0,draws=0,points=0,lampCount=0;
+ const normals=new Set(),rough=new Set();
+ arena.group.traverse(o=>{
+  if(o.isPointLight)lampCount++;
+  if(o.isPoints)points++;
+  if(o.isInstancedMesh){draws++;instances+=o.count;const n=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*o.count;triangles+=n;if(o.castShadow)shadowTriangles+=n;}
+  const m=o.material;if(!m?.normalMap)return;
+  assert(m.roughnessMap);assert.equal(m.normalMap.colorSpace,T.NoColorSpace);assert.equal(m.roughnessMap.colorSpace,T.NoColorSpace);
+  normals.add(m.normalMap);rough.add(m.roughnessMap);
+ });
+ assert.equal(lampCount,2);assert.equal(draws+points,stats.batchCount);assert.equal(instances,stats.instances);
+ assert.equal(triangles,stats.mainTriangles);assert.equal(shadowTriangles,stats.shadowTriangles);
+ // Photo material revision now has four shared pairs: scanned masonry,
+ // cut-stone, weathered metal and basalt. No unique per-bay/guardian maps.
+ const scanned=stats.texture.source.startsWith('Poly Haven CC0 photo-derived PBR');
+ assert.equal(normals.size,scanned?4:3);assert.equal(rough.size,scanned?4:3);
+ const basalt=arena.group.children.find(o=>o.name==='Eclipse floor / seamless basalt court');
+ assert(basalt?.isInstancedMesh&&basalt.material.normalMap&&basalt.material.roughnessMap);
+ assert(basalt.geometry.userData.arenaSurface==='floor');const a=basalt.geometry.attributes;
+ for(let i=0;i<a.position.count;i++){assert(Math.abs(a.uv.getX(i)-a.position.getX(i)/4)<1e-6);assert(Math.abs(a.uv.getY(i)+a.position.getZ(i)/4)<1e-6);}
+ if(profile.id==='sentinel-and-ambient-v2.1'){
+  const flame=arena.group.getObjectByName('Eclipse live flame and smoke');
+  assert(flame?.isInstancedMesh&&flame.count===stats.ambientFlameCards&&flame.count<=96);
+  assert(flame.material.transparent&&flame.material.depthTest&&!flame.material.depthWrite&&!flame.castShadow);
+  // The test deliberately checks compile source/uniform wiring, not claims of
+  // visual fidelity; independent WebKit and physical-phone evidence differ.
+  const shader={uniforms:{},vertexShader:T.ShaderLib.basic.vertexShader,fragmentShader:T.ShaderLib.basic.fragmentShader};
+  flame.material.onBeforeCompile(shader,{});assert(shader.uniforms.elementFlipbook&&shader.uniforms.brazierClock);
+  arena.update(1.125);assert.equal(shader.uniforms.brazierClock.value,1.125);
+ }
+ assert.equal(arena.applyBakedFloor(),false);
+ console.log(`PBR: ${profile.id}, ${normals.size} shared non-color normal+roughness pairs, authored basalt UV continuity, exact scene geometry and original furnace light budget.`);
+}
 finally{globalThis.document=prev;}
 const read=async url=>{const b=await fs.promises.readFile(url);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);};
 const roster=await loadRoster(()=>{},read,'standard');const stage=new T.Scene(),mobs=makeFoundryMobs(T,stage,roster);const patch=stage.getObjectByName('Machine contact occlusion');assert(patch?.isInstancedMesh);mobs.update(0);mobs.updateContacts();

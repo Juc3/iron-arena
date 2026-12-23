@@ -104,20 +104,30 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  const sectorEdge=mesh(waltz,ring(WALTZ_RADIUS-.23,WALTZ_RADIUS+.06,2*WALTZ_HALF_ARC,-WALTZ_HALF_ARC,48),sectorInk);sectorEdge.position.y=.078;
  const sectorRim=mesh(waltz,ring(WALTZ_RADIUS-.06,WALTZ_RADIUS,2*WALTZ_HALF_ARC,-WALTZ_HALF_ARC,48),sectorHot);sectorRim.position.y=.086;
  const ribbonPositions=[],ribbonIndices=[],ribbonColors=[],ribbonUV=[];
- // Three curling, tapering streaming arcs, not one flat filled attack wedge.
- // Each arc winds outward from its inner tail to an elevated advancing crest.
- // All share one indexed draw and preserve the authoritative sector/range.
- const paths=[{u0:0,u1:1,r0:.51,r1:.985,h:.93,w:.24,tone:.98},{u0:.04,u1:.78,r0:.42,r1:.87,h:.62,w:.22,tone:.75},{u0:.18,u1:.93,r0:.68,r1:.94,h:.37,w:.17,tone:.56}];
- const segments=44;
- for(const path of paths){
+ // Three curling, tapering streaming arcs. Two intersecting soft
+ // ribbon surfaces per arc provide a genuinely 3D cross section:
+ // a radial/horizontal sheet carries the broad warm body, a vertical
+ // sheet gives visible height at every orbit azimuth. Same indexed draw.
+ // No invented range or flat opaque targeting wedge.
+ const paths=[{u0:0,u1:1,r0:.51,r1:.975,h:.93,w:.48,tone:.98},{u0:.04,u1:.78,r0:.42,r1:.87,h:.62,w:.38,tone:.78},{u0:.18,u1:.93,r0:.68,r1:.94,h:.37,w:.34,tone:.63}];
+ const segments=42;
+ for(const path of paths)for(let cross=0;cross<2;cross++){
   const base=ribbonPositions.length/3;
   for(let i=0;i<=segments;i++){
-   const u=i/segments,t=path.u0+(path.u1-path.u0)*u,a=-WALTZ_HALF_ARC+t*2*WALTZ_HALF_ARC,swell=Math.pow(Math.sin(Math.PI*u),.65);
-   const yawCurve=.05*Math.sin(u*Math.PI),r=Math.min(WALTZ_RADIUS-.022,(path.r0+(path.r1-path.r0)*u)*WALTZ_RADIUS);
+   const u=i/segments,t=path.u0+(path.u1-path.u0)*u,a=-WALTZ_HALF_ARC+t*2*WALTZ_HALF_ARC,swell=Math.pow(Math.sin(Math.PI*u),.55);
+   const yawCurve=.05*Math.sin(u*Math.PI),r=Math.min(WALTZ_RADIUS-.034,(path.r0+(path.r1-path.r0)*u)*WALTZ_RADIUS);
    const h=.085+path.h*swell*(.54+.46*u)+.065*Math.sin(u*11.)*swell;
-   const width=path.w*(.18+.82*swell)*(1-.33*u),roll=.30+.52*u;
-   const co=[[-width*.75,-width*.55,0],[-width*.42,-width*.17,.55],[0,0,1],[width*.35,width*.12,.75],[width*.68,-width*.27,0]];
-   for(let j=0;j<co.length;j++){const [off,dy,shade]=co[j],rr=Math.min(WALTZ_RADIUS-.012,r+off*roll);ribbonPositions.push(Math.sin(a+yawCurve)*rr,h+dy,Math.cos(a+yawCurve)*rr);const tone=path.tone*(.48+.52*shade);ribbonColors.push(tone,tone,tone);ribbonUV.push(u,j/4);}
+   const width=path.w*(.10+.90*swell)*(1-.26*u),roll=.37+.48*u;
+   for(let j=0;j<5;j++){
+    const v=j/4,d=v*2-1,shade=Math.pow(Math.max(0,1-d*d),.6);
+    let off,dy;
+    if(cross===0){off=d*width*.58*roll;dy=(.23*d-.19*d*d)*width;}
+    else{off=-.11*d*width;dy=d*width*.66;}
+    const rr=Math.min(WALTZ_RADIUS-.012,r+off),yy=Math.max(.048,h+dy);
+    ribbonPositions.push(Math.sin(a+yawCurve)*rr,yy,Math.cos(a+yawCurve)*rr);
+    const tone=path.tone*(cross===0?.89:1)*(.54+.46*shade);
+    ribbonColors.push(tone,tone,tone);ribbonUV.push(u,v);
+   }
    if(i<segments){const b=base+i*5,n=b+5;for(let j=0;j<4;j++)ribbonIndices.push(b+j,b+j+1,n+j,n+j,b+j+1,n+j+1);}
   }
  }
@@ -222,7 +232,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   if(waltz.visible){
    waltz.position.set(a.x,0,a.z);waltz.rotation.y=reduced?0:waltzAngle(a,a.age);
    for(const o of sectorParts)o.visible=!reduced;quiet.visible=true;
-   sectorInk.opacity=.22*fade;sectorFill.opacity=.045*fade;sectorHot.opacity=.76*fade;sectorBand.opacity=.92*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
+   sectorInk.opacity=.22*fade;sectorFill.opacity=.045*fade;sectorHot.opacity=.76*fade;sectorBand.opacity=.99*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
   }
   if(halo.visible){
    const radius=haloRadius(a,a.age);halo.position.set(a.x,0,a.z);halo.scale.set(radius,1,radius);

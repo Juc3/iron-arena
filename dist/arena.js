@@ -1,3 +1,4 @@
+import {makeEclipseBrazierFx} from './eclipse-brazier-fx.js';
 import {addEclipseArchitecture} from './eclipse-architecture.js';
 // Iron Arena / Eclipse Crucible. Everything in the movement disc is flush decoration.
 import {makeEclipseFloor} from './eclipse-floor.js';
@@ -30,6 +31,11 @@ export function makeArena(T, scene) {
  const rust=material(0xbc967d,{name:'Eclipse · oxidized forged iron',metalness:.86,roughness:.87});
  const iron=material(0xaeb3ba,{name:'Eclipse · worn blued steel',metalness:.94,roughness:.65,envMapIntensity:1.20});
  const brass=material(0xf1cc94,{name:'Eclipse · worn bronze hardware',metalness:.72,roughness:.59,envMapIntensity:1.28});
+ // Guardians are ceremonial cast rather than black, so their silhouette
+ // should read against the basalt piers. Retain scanned wear/roughness,
+ // with controlled alloy base color independent of the uncalibrated dark scan.
+ const sentinelSteel=material(0xbcc0c1,{name:'Eclipse · sentinel tarnished silver alloy',metalness:.49,roughness:.61,envMapIntensity:1.13});
+ const sentinelBronze=material(0xbfa476,{name:'Eclipse · sentinel antique bronze edging',metalness:.54,roughness:.59,envMapIntensity:1.16});
  const clay=material(0x9d4756,{name:'Eclipse · old crimson cloth',map:cloth,roughness:.96});
  const lamp=material(0xff9440,{emissive:0xff6225,emissiveIntensity:1.75,roughness:.58});
  const coals=material(0x201515,{roughness:.96,emissive:0xa33512,emissiveIntensity:.24});
@@ -41,6 +47,28 @@ export function makeArena(T, scene) {
  metric(dark,'masonry',.95,.85);
  metric(photographed,'cutstone',.68,.76);metric(lime,'cutstone',.74,.68);metric(weatheredArches,'cutstone',.86,.85);
  metric(rust,'iron',.58,.70,true);metric(iron,'iron',.46,.55,true);metric(brass,'iron',.32,.4,false);
+ metric(sentinelSteel,'iron',.42,.37,false);
+ metric(sentinelBronze,'iron',.30,.37,false);
+ // Muted alloy midtones without erasing the genuine oxidation pattern:
+ // reuse the shared photo texture and remap its linear luminance in the
+ // existing albedo sample. This adds no map, draw or sample.
+ function antiqueAlloy(m){
+   const prior=m.onBeforeCompile,key=m.customProgramCacheKey();
+   m.userData.eclipsePhotoSurface.colorSource='scan luminance over original aged alloy base color';
+   m.customProgramCacheKey=()=>key+'|sentinel-antique-alloy-v1';
+   m.onBeforeCompile=function(shader,renderer){
+     prior.call(this,shader,renderer);
+     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+       #ifdef USE_MAP
+         vec4 alloyTexel=texture2D(map,vMapUv);
+         float alloyLuma=dot(alloyTexel.rgb,vec3(.2126,.7152,.0722));
+         diffuseColor.rgb*=clamp(.24+1.30*alloyLuma,.24,.76);
+         diffuseColor.a*=alloyTexel.a;
+       #endif
+     `);
+   };
+ }
+ antiqueAlloy(sentinelSteel);antiqueAlloy(sentinelBronze);
  const textureReady=Promise.all([atlases.ready,floor.textureReady]);
  const texAudit={source:'Poly Haven CC0 photo-derived PBR (Stone Brick Wall 001, Rock Boulder Dry, Rusty Metal 04, Large Floor Tiles 02; see ECLIPSE-PHOTO-SOURCES.json)',
   get maps(){return atlases.stats()},get floor(){return floor.audit.floor},get detail(){return atlases.stats().loaded+'/9 architecture maps applied; '+floor.audit.detail},
@@ -102,15 +130,16 @@ export function makeArena(T, scene) {
  }
  // Eclipse floor is constructed in four batches by makeEclipseFloor.
  const eclipse=addEclipseArchitecture(T,{at,B,cylinder,tapered,shaft,chips,arch,material,rand,
-   materials:{dark,photographed,lime,weatheredArches,iron,rust,brass,clay,lamp,coals}});
+   materials:{dark,photographed,lime,weatheredArches,iron,rust,brass,clay,lamp,coals,sentinelSteel,sentinelBronze}});
  const furnaceLights=eclipse.furnaceLights;
+ const flameFx=makeEclipseBrazierFx(T,group,eclipse.flameEmitters);
  // Rubble and slag stay beyond the 18m disc and share a small instanced mesh.
  for(let i=0;i<102;i++){
    const a=rand()*TAU, r=18.82+rand()*1.3,h=.06+rand()*.16,w=.11+.26*rand();
    put(chips,i%4===0?rust:dark,Math.sin(a)*r,h*.6,Math.cos(a)*r,w,h,w*(.7+rand()*.4),a,.76+rand()*.31,'r',rand()*.72,rand()*.68,true);
  }
- let mainTriangles=floor.audit.mainTriangles,shadowTriangles=floor.audit.shadowTriangles;
- let instances=floor.audit.instances;
+ let mainTriangles=floor.audit.mainTriangles+flameFx.triangles,shadowTriangles=floor.audit.shadowTriangles;
+ let instances=floor.audit.instances+flameFx.count;
  for(const {geometry,mat,flags,entries} of bins.values()){
    if(mat.userData.eclipsePhotoSurface?.metric)configureEclipsePhotoGeometry(T,geometry);
    const m=new T.InstancedMesh(geometry,mat,entries.length);
@@ -137,7 +166,8 @@ export function makeArena(T, scene) {
  const particles=new T.Points(sparkGeometry,new T.PointsMaterial({color:0xff7e44,size:.038,opacity:.42,transparent:true,depthWrite:false}));
  group.add(particles);
  let frame=0;
- return {radius:18,group,applyBakedFloor,textureReady,textureStats:()=>({architecture:atlases.stats(),floor:floor.textureStats()}),audit:{masonry:'stepped cavea, monumental gate and winches, sentinel sculptures, upper arcades and grounded rubble',architecture:eclipse.features,bays:COUNT,batchCount:bins.size+1+floor.audit.batchCount,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Eclipse Crucible',floor:floor.audit},update(t){
+ return {radius:18,group,applyBakedFloor,textureReady,textureStats:()=>({architecture:atlases.stats(),floor:floor.textureStats()}),audit:{masonry:'stepped cavea, monumental gate and winches, sentinel sculptures, upper arcades and grounded rubble',architecture:eclipse.features,bays:COUNT,batchCount:bins.size+2+floor.audit.batchCount,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Eclipse Crucible',floor:floor.audit,ambientFlameCards:flameFx.count},update(t){
+  flameFx.update(t);
   if(++frame%4!==0)return;
   const attr=sparkGeometry.attributes.position;
   for(let i=0;i<count;i++){

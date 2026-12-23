@@ -97,7 +97,7 @@ export function installTouchLayout(doc,{pause=()=>{},onViewport=()=>{},storage}=
  // iOS can report a transient zero safe rect or the previous orientation's
  // fixed rect after the viewport dimensions change. Never turn that into a
  // persistent one-pixel layout; let native CSS carry the field until settled.
- let lastScreen=null,lastAppliedSide=null,lastAppliedViewport=null,touchCapable=false,editorScreen=null;
+ let lastScreen=null,lastAppliedSide=null,lastAppliedViewport=null,touchCapable=false,editorScreen=null,layoutValid=false;
  const validSize=(w,h)=>Number.isFinite(w)&&Number.isFinite(h)&&w>=160&&h>=160;
  function readScreen(){
   const r=safe?.getBoundingClientRect();if(!r||!validSize(r.width,r.height)||!Number.isFinite(r.left)||!Number.isFinite(r.top))return null;
@@ -138,8 +138,8 @@ export function installTouchLayout(doc,{pause=()=>{},onViewport=()=>{},storage}=
   const current=readScreen();
   // Removing only geometric overrides restores visible safe-area CSS defaults
   // during malformed/stale frames without touching saved custom layouts.
-  if(!current){clearOverrides();return false;}
-  clearOverrides();
+  if(!current){layoutValid=false;clearOverrides();return false;}
+  clearOverrides();layoutValid=true;
   const {r,w,h,side}=current,scheme=hud[side];
   if(lastAppliedSide!==null&&lastAppliedSide!==side)pause();
   lastAppliedSide=side;
@@ -317,4 +317,17 @@ export function installTouchLayout(doc,{pause=()=>{},onViewport=()=>{},storage}=
  globalThis.visualViewport?.addEventListener('resize',reflow,{passive:true});
  if(typeof globalThis.ResizeObserver==='function'&&safe)new globalThis.ResizeObserver(reflow).observe(safe);
  reflow();
+ // A viewport can settle without a delivered resize event. Reuse the
+ // existing game render call, instead of creating a second animation loop.
+ // Only compare scalar dimensions on normal frames; expensive measurements
+ // occur once on a change, with bounded retry pacing if safe geometry lags.
+ let watchedViewport=null,watchAt=-Infinity;
+ return {checkViewport(now){
+  const w=globalThis.innerWidth,h=globalThis.innerHeight;
+  if(!validSize(w,h))return false;
+  const key=w+'x'+h;
+  if(layoutValid&&key===lastAppliedViewport){watchedViewport=key;return false;}
+  if(key===watchedViewport&&now-watchAt<400)return false;
+  watchedViewport=key;watchAt=now;reflow();return true;
+ }};
 }

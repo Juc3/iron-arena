@@ -39,7 +39,7 @@ export function spellVisuals(T,world){
  glyphBacking.position.z=-.014;
  const prongGeo=new T.ConeGeometry(.065,.22,3);prongGeo.rotateZ(Math.PI);
  for(const x of [-.35,.35]) mesh(mark,prongGeo,violet).position.set(x,.22,0);
- const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.65,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
+ const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.57,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
  // A translucent segmented envelope rather than a solid flat polyhedron.
  const field=mesh(shell,new T.SphereGeometry(.80,24,12),shield);field.scale.set(1,1.37,1);
  const belt=mesh(shell,ring(.82,.059,32),seal);belt.rotation.x=-Math.PI/2;belt.position.y=-.48;

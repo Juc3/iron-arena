@@ -1,13 +1,14 @@
+import {makeEclipseSentinel} from './eclipse-sentinel.js';
 // Eclipse Crucible: coherent Roman cavea, a monumental furnace portal and damaged iron vaults.
 // All coordinates are original fictional scenery. Instanced batches preserve the existing
 // isometric cutaway and use the arena's material/texture and fixed-light contracts.
 export function addEclipseArchitecture(T, cfg) {
  const {at,B,cylinder,tapered,shaft,chips,arch,materials,rand}=cfg;
- const {dark,photographed,lime,weatheredArches,iron,rust,brass,clay,lamp,coals}=materials;
+ const {dark,photographed,lime,weatheredArches,iron,rust,brass,clay,lamp,coals,sentinelSteel=brass,sentinelBronze=brass}=materials;
  const TAU=Math.PI*2,COUNT=20,SEG=TAU/COUNT,PRIMARY=2,R=21.75;
  const widths=r=>2*r*Math.tan(SEG/2);
  const features={bays:COUNT,seatingRows:0,upperArcades:0,lowerArcades:0,ruinedUpperBays:0,sentinelStatues:0,primaryGateSector:PRIMARY,winches:0,counterweights:0,ribs:0,banners:0,braziers:0};
- const furnaceLights=[];
+ const furnaceLights=[],flameEmitters=[];
  const tag=(g,n)=>{g.name=n;return g;};
  // Build true tangent-sector prisms: their shared boundary lies on the
  // exact ray at +/- SEG/2 at both radial depths. Merge all eight terraces
@@ -281,45 +282,22 @@ export function addEclipseArchitecture(T, cfg) {
      if(j%2===0)at(rivet,brass,a,x,y0+1.02,r+.464,.16,.16,.055,.82);
    }
    for(const y of [y0+.2,y0+1.02,archY-.13])at(B,iron,a,0,y,r+.53,span+.1,.115,.20,.83);
-   at(B,lamp,a,0,y0+.12,r+deep-.16,span*.85,.17,.9,1);
+   at(B,coals,a,0,y0+.10,r+deep-.17,span*.85,.16,.9,1);
+   if(deep<3){flameEmitters.push([a,-span*.18,y0+.10,r+deep-.33,1.10,1.60],[a,span*.18,y0+.10,r+deep-.39,1.10,1.48]);}
  }
+ const sentinel=makeEclipseSentinel(T);
  function guardian(a,x,r){
-   // A single connected statue composition: foundation, armored legs, sculpted
-   // cuirass and collar, hinged-looking hands resting on one lowered shield.
-   const f=(g,m,dx,y,dz,w,h,d,shade=1,pitch=0,roll=0,flags='r')=>at(g,m,a,x+dx,y,r+dz,w,h,d,shade,flags,pitch,roll);
-   f(B,dark,0,.20,0,1.78,.40,1.82,.88,0,0,'sr');
-   f(B,photographed,0,.74,0,1.45,.72,1.50,.93,0,0,'sr');
-   f(B,lime,0,1.14,0,1.63,.15,1.65,1.08,0,0,'sr');
-   f(B,iron,0,1.27,0,1.31,.15,1.22,.91);
-   for(const side of [-1,1]){
-     f(B,iron,side*.30,1.43,-.11,.43,.20,.75,1.05);
-     f(shaft,iron,side*.30,1.95,0,.46,.93,.50,1.08,0,0,'sr');
-     f(body,brass,side*.30,2.40,-.18,.46,.47,.22,.94);
-     f(shaft,iron,side*.30,2.69,0,.57,.79,.59,1.11,0,-side*.045,'sr');
-   }
-   f(body,iron,0,3.03,0,1.20,.62,.70,1.04,0,0,'sr');
-   f(body,iron,0,3.70,0,1.41,1.32,.87,1.13,0,0,'sr');
-   f(body,brass,0,3.77,-.28,1.06,.84,.40,1.09);
-   f(B,dark,0,3.22,-.30,1.03,.17,.14,.84);
-   for(let j=-2;j<=2;j++)f(B,brass,j*.198,3.20,-.41,.13,.18,.08,.89);
-   for(const side of [-1,1]){
-     f(body,brass,side*.81,4.02,0,.72,.47,.76,1.13,0,-side*.18,'sr');
-     f(shaft,iron,side*.78,3.66,-.01,.35,.71,.40,1.08,0,-side*.15);
-     f(body,iron,side*.73,3.31,-.12,.36,.33,.36,.98);
-     f(body,brass,side*.56,3.18,-.40,.35,.26,.65,1.07,0,-side*.43);
-     f(B,iron,side*.42,3.11,-.65,.25,.23,.29,.97);
-     // Rear cape panels are tucked behind neck and cuirass and fall to plinth.
-     f(B,clay,side*.4,3.09,.37,.57,2.08,.11,.47,0,side*.07);
-   }
-   f(cylinder,iron,0,4.31,0,.65,.21,.66,.93);
-   f(helmet,iron,0,4.62,-.01,.73,.87,.76,1.17,0,0,'sr');
-   f(B,brass,0,4.69,-.33,.57,.15,.10,1.19);
-   f(B,dark,0,4.56,-.383,.50,.10,.07,.62);
-   f(B,iron,0,4.45,-.30,.34,.23,.19,.92);
-   f(body,brass,0,5.03,.04,.38,.55,.74,1.09);
-   f(shield,brass,0,2.57,-.62,1.32,1.77,1,.83,0,0,'sr');
-   f(shield,dark,0,2.57,-.708,1.17,1.57,.55,.97);
-   laurel(a,x,2.66,r-.76,.76);
+   // Same grounded perimeter anchors as the original. Static custom sculpt
+   // and the widened pedestal support the full statue silhouette.
+   const f=(g,m,dy,dz,w,h,d,shade=1,flags='r')=>at(g,m,a,x,dy,r+dz,w,h,d,shade,flags);
+   f(B,dark,.20,0,1.91,.40,1.89,.83,'sr');
+   f(B,photographed,.74,0,1.63,.72,1.62,.91,'sr');
+   f(B,lime,1.14,0,1.81,.15,1.77,.88,'sr');
+   f(B,iron,1.27,0,1.58,.15,1.42,.84);
+   at(sentinel.dark,iron,a,x,0,r,1,1,1,.46,'sr');
+   at(sentinel.iron,sentinelSteel,a,x,0,r,1,1,1,1.09,'sr');
+   at(sentinel.brass,sentinelBronze,a,x,0,r,1,1,1,1.20,'r');
+   at(sentinel.cape,clay,a,x,0,r,1,1,1,.76,'r');
    features.sentinelStatues++;
  }
  for(let i=0;i<COUNT;i++){
@@ -444,14 +422,15 @@ export function addEclipseArchitecture(T, cfg) {
      at(B,dark,a,x,.26,r,.98,.52,.87,.83,'sr');
      at(tapered,rust,a,x,.68,r,1.45,.41,1.45,.93);
      at(cylinder,iron,a,x,.91,r,1.16,.12,1.16,1.03);
-     at(cylinder,lamp,a,x,.985,r,.80,.051,.80,.91);
+     at(cylinder,coals,a,x,.985,r,.80,.051,.80,.91);
      for(let j=0;j<8;j++){
        const ph=TAU*j/8;
        at(B,iron,a,x+.52*Math.cos(ph),1.13,r+.52*Math.sin(ph),.065,.32,.065,.94);
      }
      at(cageRim,iron,a,x,1.28,r,1,1,1,1.02);
-     // Fires protrude above the ring but remain confined to the real brazier.
-     for(let k=0;k<3;k++)at(chips,lamp,a,x+(k-1)*.14,1.34+(k===1?.22:0),r,.13,.23+(k===1?.16:0),.13,1.02,'r',.12,-.18+k*.17);
+     // Depth-tested crossed plume cards rise from the real coal bed, rather
+     // than solid yellow cone icons. The existing iron cage and embers remain.
+     flameEmitters.push([a,x,1.015,r,.98,1.78]);
      for(let j=0;j<4;j++)at(chips,j%2?lamp:coals,a,x+(rand()-.5)*.45,1.04+rand()*.02,r+(rand()-.5)*.38,.13,.09,.13,.92);
      if([0,10].includes(i))furnaceLights.push([a,x,1.20,r]);
      features.braziers++;
@@ -495,9 +474,9 @@ export function addEclipseArchitecture(T, cfg) {
    // against ember light while the grate keeps the same mechanics.
    at(B,dark,a,0,.84,rz+2.83,6.15,.11,5.25,.61,'r');
    at(B,dark,a,0,7.82,rz+2.78,6.90,.35,5.42,.56,'sr');
-   for(let n=0;n<6;n++){
-     const x=(n-2.5)*.64;
-     at(chips,lamp,a,x,1.28+(n%3)*.21,rz+5.04,.28,.52+.15*(n%3),.28,.92,'r',.15,.10*(n-2.5));
+   for(let n=0;n<3;n++){
+     const x=(n-1)*1.34;
+     flameEmitters.push([a,x,base+.12,rz+5.04,1.32,3.25+(n===1?.56:0)]);
    }
    at(B,dark,a,0,8.41,rz,7.55,.30,1.93,.94,'sr');
    at(B,lime,a,0,8.63,rz,7.69,.15,2.08,1.08);
@@ -566,8 +545,8 @@ export function addEclipseArchitecture(T, cfg) {
      beam(a,side*.83,9.08,x,7.37,rz-.91,.26,.34,iron,1.07,'sr');
      beam(a,side*2.91,6.22,x,7.37,rz-.94,.19,.24,brass,.97);
      features.winches++;features.counterweights++;
-     guardian(a,side*5.35,20.70);
+     guardian(a,side*4.80,19.30);
    }
  }
- return {furnaceLights,features};
+ return {furnaceLights,flameEmitters,features};
 }

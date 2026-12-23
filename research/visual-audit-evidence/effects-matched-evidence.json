@@ -1,0 +1,875 @@
+[
+  {
+    "family": "storm",
+    "phase": "early",
+    "baselineAge": 0.15,
+    "candidateAge": 0.15,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 266,
+    "candidateDraws": 273,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 2,
+        "uploadsApplied": 4,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 0,
+          "decoded": 9,
+          "failed": [],
+          "states": {
+            "masonry-color": "decoded",
+            "masonry-normal": "decoded",
+            "masonry-arm": "decoded",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "storm",
+    "phase": "middle",
+    "baselineAge": 0.4333333333333333,
+    "candidateAge": 0.4333333333333333,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 264,
+    "candidateDraws": 271,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 2,
+        "uploadsApplied": 4,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 0,
+          "decoded": 9,
+          "failed": [],
+          "states": {
+            "masonry-color": "decoded",
+            "masonry-normal": "decoded",
+            "masonry-arm": "decoded",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "storm",
+    "phase": "late",
+    "baselineAge": 0.7833333333333341,
+    "candidateAge": 0.7833333333333341,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 263,
+    "candidateDraws": 270,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 2,
+        "uploadsApplied": 4,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 0,
+          "decoded": 9,
+          "failed": [],
+          "states": {
+            "masonry-color": "decoded",
+            "masonry-normal": "decoded",
+            "masonry-arm": "decoded",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "frost",
+    "phase": "early",
+    "baselineAge": 0.15,
+    "candidateAge": 0.15,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 258,
+    "candidateDraws": 265,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 2,
+          "decoded": 7,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "decoded",
+            "masonry-arm": "applied",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "frost",
+    "phase": "middle",
+    "baselineAge": 0.4333333333333333,
+    "candidateAge": 0.4333333333333333,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 256,
+    "candidateDraws": 263,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 2,
+          "decoded": 7,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "decoded",
+            "masonry-arm": "applied",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "frost",
+    "phase": "late",
+    "baselineAge": 0.7833333333333341,
+    "candidateAge": 0.7833333333333341,
+    "baselineHp": 73,
+    "candidateHp": 73,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 255,
+    "candidateDraws": 262,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 2,
+          "decoded": 7,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "decoded",
+            "masonry-arm": "applied",
+            "cutstone-color": "decoded",
+            "cutstone-normal": "decoded",
+            "cutstone-arm": "decoded",
+            "iron-color": "decoded",
+            "iron-normal": "decoded",
+            "iron-arm": "decoded"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 21
+    }
+  },
+  {
+    "family": "halo",
+    "phase": "early",
+    "baselineAge": 0.19999999999999998,
+    "candidateAge": 0.19999999999999998,
+    "baselineHp": 67,
+    "candidateHp": 67,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 262,
+    "candidateDraws": 269,
+    "candidateSurface": null
+  },
+  {
+    "family": "halo",
+    "phase": "middle",
+    "baselineAge": 0.41666666666666663,
+    "candidateAge": 0.41666666666666663,
+    "baselineHp": 67,
+    "candidateHp": 67,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 262,
+    "candidateDraws": 269,
+    "candidateSurface": null
+  },
+  {
+    "family": "halo",
+    "phase": "late",
+    "baselineAge": 0.7666666666666674,
+    "candidateAge": 0.7666666666666674,
+    "baselineHp": 67,
+    "candidateHp": 67,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 259,
+    "candidateDraws": 266,
+    "candidateSurface": null
+  },
+  {
+    "family": "waltz",
+    "phase": "early",
+    "baselineAge": 0.18333333333333332,
+    "candidateAge": 0.18333333333333332,
+    "baselineHp": 76,
+    "candidateHp": 76,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 258,
+    "candidateDraws": 265,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  },
+  {
+    "family": "waltz",
+    "phase": "middle",
+    "baselineAge": 0.39999999999999997,
+    "candidateAge": 0.39999999999999997,
+    "baselineHp": 76,
+    "candidateHp": 76,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 255,
+    "candidateDraws": 262,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  },
+  {
+    "family": "waltz",
+    "phase": "late",
+    "baselineAge": 0.7500000000000007,
+    "candidateAge": 0.7500000000000007,
+    "baselineHp": 67,
+    "candidateHp": 67,
+    "baselineGL": 0,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 255,
+    "candidateDraws": 262,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Procedural HDR probe",
+        "probeFace": 256,
+        "hdrStatus": "waiting",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  },
+  {
+    "family": "shell",
+    "phase": "early",
+    "baselineAge": 0.16666666666666607,
+    "candidateAge": 0.16666666666666607,
+    "baselineHp": 85,
+    "candidateHp": 85,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 262,
+    "candidateDraws": 269,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Measured night HDRI \u00b7 Poly Haven",
+        "probeFace": 256,
+        "hdrStatus": "measured night",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  },
+  {
+    "family": "shell",
+    "phase": "middle",
+    "baselineAge": 0.466666666666665,
+    "candidateAge": 0.466666666666665,
+    "baselineHp": 85,
+    "candidateHp": 85,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 262,
+    "candidateDraws": 269,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Measured night HDRI \u00b7 Poly Haven",
+        "probeFace": 256,
+        "hdrStatus": "measured night",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  },
+  {
+    "family": "shell",
+    "phase": "late",
+    "baselineAge": 0.7499999999999973,
+    "candidateAge": 0.7499999999999973,
+    "baselineHp": 85,
+    "candidateHp": 85,
+    "baselineGL": 1281,
+    "candidateGL": 0,
+    "baselinePost": false,
+    "candidatePost": true,
+    "baselineDraws": 262,
+    "candidateDraws": 269,
+    "candidateSurface": {
+      "armor": {
+        "mapped": 175,
+        "batches": 26,
+        "maps": 6,
+        "textureEdge": 1024,
+        "ormEdge": 512,
+        "pendingUploads": 0,
+        "uploadsApplied": 6,
+        "textureLoadFailures": 0
+      },
+      "arena": {
+        "architecture": {
+          "total": 9,
+          "loaded": 9,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "masonry-color": "applied",
+            "masonry-normal": "applied",
+            "masonry-arm": "applied",
+            "cutstone-color": "applied",
+            "cutstone-normal": "applied",
+            "cutstone-arm": "applied",
+            "iron-color": "applied",
+            "iron-normal": "applied",
+            "iron-arm": "applied"
+          }
+        },
+        "floor": {
+          "total": 3,
+          "loaded": 3,
+          "decoded": 0,
+          "failed": [],
+          "states": {
+            "floor-color": "applied",
+            "floor-normal": "applied",
+            "floor-arm": "applied"
+          },
+          "metal": "applied"
+        }
+      },
+      "graphics": {
+        "ibl": "Measured night HDRI \u00b7 Poly Haven",
+        "probeFace": 256,
+        "hdrStatus": "measured night",
+        "quality": "detail",
+        "shadowSize": 4096,
+        "shadowSpan": 38.9,
+        "localBounce": true,
+        "postPasses": 0
+      },
+      "prewarmFailures": 0,
+      "atlas": 519
+    }
+  }
+]

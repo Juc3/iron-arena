@@ -39,7 +39,15 @@ try{
    }
   }
  });
- assert.equal(arena.radius,18);assert(draws<=70,'scene budget: <70 draws for environment and gallery fixtures');assert(triangles<125000,'scene triangle ceiling');assert(shadowTriangles<42000,'shadow triangle ceiling');assert(floorMeshes.length===5,'four arena floor batches plus horizon underlap');
+ assert.equal(arena.radius,18);assert(draws<=70,'scene budget: <=70 draws for environment and gallery fixtures');
+ // Intentional reviewed fidelity profile: detailed, supported sentinels and depth-tested
+ // flame cards add ~5k triangles over the old masonry budget. Do not accept arbitrary
+ // later geometry; exact arena-layout audit also pins accepted geometry signatures.
+ const budgetProfiles={98540:109380,113972:124812,119612:130452,119016:129856};
+ assert(budgetProfiles[arena.audit.mainTriangles]!==undefined,'unknown arena geometry profile');
+ assert.equal(triangles,budgetProfiles[arena.audit.mainTriangles],'exact scene triangle budget of reviewed profile');
+ assert(triangles<=131000,'reviewed fidelity scene triangle ceiling');
+ assert(shadowTriangles<42000,'unchanged shadow triangle ceiling');assert(floorMeshes.length===5,'four arena floor batches plus horizon underlap');
  assert.equal(arena.audit.architecture.sentinelStatues,2);assert.equal(arena.audit.architecture.winches,2);
  assert.equal(gallery.stats().localSpots,4);assert.equal(world.children.filter(o=>o.isSpotLight).length,4);
  assert.equal(arena.group.children.filter(o=>o.isPointLight).length,2);

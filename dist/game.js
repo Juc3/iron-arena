@@ -1416,7 +1416,7 @@ function chooseDebugSection(active){
 }
 for(const name of debugSections)by('debug'+name).addEventListener('click',()=>chooseDebugSection(name));
 chooseDebugSection('Combat');
-installTouchLayout(document,{pause:()=>{clearInput();accum=0;},onViewport:()=>{if(innerWidth!==lastW||innerHeight!==lastH)size();}});
+const touchLayout=installTouchLayout(document,{pause:()=>{clearInput();accum=0;},onViewport:()=>{if(innerWidth!==lastW||innerHeight!==lastH)size();}});
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});
@@ -1449,6 +1449,7 @@ by('clearEnemy').addEventListener('click',()=>{
 setWeapon(bootEquipment,true,false);paintCombat();setLock(null);
 function render(now){
  requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;
+ touchLayout?.checkViewport?.(now);
  if(!gameplayReady&&visualStartupAt===null)visualStartupAt=now;
  const ms=now-prev;traceDodge(firstDodge,'gap',now,prev);prev=now;
  const frames=activeProfile.frames;

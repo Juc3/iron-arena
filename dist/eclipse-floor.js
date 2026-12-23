@@ -27,10 +27,27 @@ export function makeEclipseFloor(T,group) {
    if(metalPending){const old=metal,next=new T.Texture(metalPending);next.name=old.name;next.colorSpace=old.colorSpace;next.wrapS=old.wrapS;next.wrapT=old.wrapT;next.minFilter=old.minFilter;next.anisotropy=old.anisotropy;next.needsUpdate=true;metal=next;steel.map=next;steel.needsUpdate=true;old.dispose();metalPending=null;onTexture?.(next);metalState='applied';audit.mapUploads++;return true;}
    return false;
  }
- const basalt = new T.MeshStandardMaterial({name:'Eclipse · wet volcanic flagstones',color:0xa2a9b2,roughness:.62,metalness:.035,envMapIntensity:1.44});
- const quartz = new T.MeshStandardMaterial({name:'Eclipse · aged mineral inlay',color:0xfffcf2,roughness:.71,metalness:.13,envMapIntensity:1.17,vertexColors:true});
+ const basalt = new T.MeshStandardMaterial({name:'Eclipse · wet volcanic flagstones',color:0xa2a9b2,roughness:.73,metalness:.035,envMapIntensity:1.12});
+ const quartz = new T.MeshStandardMaterial({name:'Eclipse · aged mineral inlay',color:0xf5e7d1,roughness:.81,metalness:.08,envMapIntensity:1.02,vertexColors:true});
  applyEclipsePhotoSurface(basalt,atlas,'floor',{normal:1.08,ao:.83});
- applyEclipsePhotoSurface(quartz,atlas,'floor',{normal:.76,ao:.74});
+ // Aged tesserae need their own reflectance rather than identical dark
+ // basalt multiplied by pigment. Reuse the scan's linear luminance for
+ // patina (no new map or fetch); lift its reflectance between .26 and .74,
+ // preserving photographed mottling and joint weathering. No emittance.
+ applyEclipsePhotoSurface(quartz,atlas,'floor',{normal:.49,ao:.34});
+ quartz.userData.eclipsePhotoSurface.colorSource='scan luminance remapped to aged mineral patina over original vertex colors';
+ quartz.customProgramCacheKey=()=> 'eclipse-mineral-patina-v1';
+ quartz.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+     #ifdef USE_MAP
+       vec4 mineralTexel = texture2D( map, vMapUv );
+       float mineralLuma = dot(mineralTexel.rgb,vec3(.2126,.7152,.0722));
+       float mineralPatina = clamp(.27+1.40*mineralLuma,.26,.74);
+       diffuseColor.rgb *= mineralPatina;
+       diffuseColor.a *= mineralTexel.a;
+     #endif
+   `);
+ };
  const steel = new T.MeshStandardMaterial({name:'Eclipse · oxidized iron and bronze inlay',color:0xf0d9bc,map:metal,
     roughness:.39,metalness:.48,envMapIntensity:1.25,vertexColors:true});
  const shadow = new T.MeshStandardMaterial({name:'Eclipse · drainage shadow seams',color:0x151922,roughness:.97,metalness:0});
@@ -100,25 +117,25 @@ export function makeEclipseFloor(T,group) {
  const s=painter(quartz,'Eclipse floor / pale sunwheel and laurel seal');
  // Broad original sunwheel and muted double ring, mirroring the concept's
  // engraved imperial medallion without strong warm danger-telegraph hues.
- s.circle(1.20,.001,0xd2cec0,96);
+ s.circle(1.20,.001,0xd2c6ae,96);
  for(let j=0;j<12;j++){
   const a=j*TAU/12,width=j%3===0?.105:.053;
   // Long tapered spokes broken into stone courses, with gaps at joints.
   for(let k=0;k<4;k++){
    const r0=1.53+k*1.40,r1=r0+1.375,w0=width*(1-.08*k);
    s.quad(s.polar(r0,a-w0,.0015),s.polar(r1,a-w0*.58,.0015),s.polar(r1,a+w0*.58,.0015),s.polar(r0,a+w0,.0015),
-      j%3===0?0xd3d1c3:0xb5bfc5,.89+((k*7+j*3)%5)*.04);
+      j%3===0?0xbeb3a0:0xa4b0b1,.87+((k*7+j*3)%5)*.05);
   }
  }
- s.band(7.18,7.30,.001,0xc2c9c8,160);s.band(7.38,7.46,.001,0xa3afba,160);
- s.band(8.37,8.47,.002,0xaebfc6,160);s.band(8.68,8.79,.001,0xc8cfc2,160);
+ s.band(7.18,7.30,.001,0xaeb8b7,160);s.band(7.38,7.46,.001,0xa3a9af,160);
+ s.band(8.37,8.47,.002,0xa6aeae,160);s.band(8.68,8.79,.001,0xb0b8af,160);
  // Laurel halves remain recognizable at zoomed-out isometric framing.
  for(const sign of [-1,1]){
   const base=(sign===1?0:Math.PI);
   for(let j=0;j<18;j++){
    const a=base+.24+j*(Math.PI-.48)/17;
-   s.leaf(7.92,a,sign,.002,0xe1cba7,.88+((j*11)%7)*.025);
-   s.leaf(7.91+.11,a+.04,sign,.0025,0xc1af90,.99);
+   s.leaf(7.92,a,sign,.002,0xcab18d,.88+((j*11)%7)*.025);
+   s.leaf(7.91+.11,a+.04,sign,.0025,0xbca481,.99);
   }
  }
  for(let j=0;j<4;j++){

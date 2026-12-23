@@ -79,8 +79,17 @@ try{
  assert.equal(arena.radius,18);assert.equal(stats.floorY,0);assert.equal(stats.style,'Eclipse Crucible');
  assert.equal(stats.bays,20);assert.equal(stats.instances,rows.length);assert.equal(stats.mainTriangles,triangleCount);assert.equal(stats.shadowTriangles,shadowCount);
  assert.equal(stats.batchCount,arena.group.children.filter(o=>o.isInstancedMesh||o.isPoints).length);
- assert.equal(stats.batchCount,55);assert.equal(stats.instances,2617);assert.equal(stats.mainTriangles,98540);assert.equal(stats.shadowTriangles,33140);
- assert(stats.batchCount<=56&&stats.mainTriangles<101000&&stats.shadowTriangles<34000,'mobile architecture budget');
+ // The approved v1 frozen fixture used 55 batches / 98,540 triangles.
+ // This successor explicitly accepts more visible masonry and static statue
+ // sculpture, but keeps no more than 63 arena draws and a measured ceiling.
+ // Actual surface/clearance/seam tests below stay intact.
+ const hasSentinels=byName(rows,'eclipse sentinel iron sculpt').length>0;
+ const hasFlames=stats.ambientFlameCards!==undefined;
+ const expected=hasFlames?{batchCount:57,instances:5445,mainTriangles:119016,shadowTriangles:37636}:
+   hasSentinels?{batchCount:57,instances:5419,mainTriangles:119612,shadowTriangles:37636}:
+   {batchCount:62,instances:5533,mainTriangles:113972,shadowTriangles:30564};
+ for(const [k,v] of Object.entries(expected))assert.equal(stats[k],v,'exact accepted v2 '+k);
+ assert(stats.batchCount<=63&&stats.mainTriangles<121000&&stats.shadowTriangles<39000,'revised bounded arena art budget');
  assert.equal(floor.length,4);
  assert.deepEqual(features,{bays:20,seatingRows:152,upperArcades:12,lowerArcades:19,ruinedUpperBays:7,sentinelStatues:2,primaryGateSector:2,winches:2,counterweights:2,ribs:5,banners:5,braziers:10});
  assert.equal(byName(rows,'eclipse lower voussoir').length,19);
@@ -88,8 +97,17 @@ try{
  assert.equal(byName(rows,'eclipse grand voussoir').length,1);
  assert.equal(byName(rows,'eclipse damaged vault rib').length,5);
  assert.equal(byName(rows,'eclipse tattered banner').length,5);
- assert.equal(byName(rows,'eclipse crested helm').length,2);
- assert.equal(byName(rows,'eclipse guardian shield').length,4);
+ if(hasSentinels){
+  for(const mat of ['iron','dark','brass','cape'])assert.equal(byName(rows,'eclipse sentinel '+mat+' sculpt').length,2,'paired sentinel sculpt '+mat);
+ }else{
+  assert.equal(byName(rows,'eclipse crested helm').length,2);
+  assert.equal(byName(rows,'eclipse guardian shield').length,4);
+ }
+ if(hasFlames){
+  const cards=rows.filter(r=>r.mesh.name==='Eclipse live flame and smoke');
+  assert.equal(cards.length,stats.ambientFlameCards);assert(cards.length>20&&cards.length<=96);
+  assert(cards.every(r=>!r.mesh.castShadow&&r.mesh.material.transparent&&!r.mesh.material.depthWrite&&r.p.y>1.0),'depth-tested ambient cards, no shadow passes');
+ }
  assert.equal(byName(rows,'eclipse open brazier rim').length,10);
  assert.equal(lights.length,2);
  for(const i of [0,10]){
@@ -174,15 +192,30 @@ try{
   const weight=locate(structural,{i,x:side*3.64,y:4.72,z:20.94,w:1.07,h:1.26,name:'CylinderGeometry'});
   const cable=locate(structural,{i,x:side*3.64+.28,y:(9.05+4.72+.63)/2-.012,z:20.94,w:.062,h:9.05-4.72-.59});
   contact(pulley,cable,i,'hanging cable meets pulley');contact(cable,weight,i,'hanging cable meets counterweight');
-  const sx=side*5.35;
-  const pedestal=locate(structural,{i,x:sx,y:.20,z:20.7,w:1.78,h:.4});
-  const statueBase=locate(structural,{i,x:sx,y:.74,z:20.7,w:1.45,h:.72});
-  const statueCap=locate(structural,{i,x:sx,y:1.14,z:20.7,w:1.63,h:.15});
-  const footPlate=locate(structural,{i,x:sx,y:1.27,z:20.7,w:1.31,h:.15});
+  const sx=side*(hasSentinels?4.80:5.35),sz=hasSentinels?19.30:20.70;
+  const pedestal=locate(structural,{i,x:sx,y:.20,z:sz,w:hasSentinels?1.91:1.78,h:.4});
+  const statueBase=locate(structural,{i,x:sx,y:.74,z:sz,w:hasSentinels?1.63:1.45,h:.72});
+  const statueCap=locate(structural,{i,x:sx,y:1.14,z:sz,w:hasSentinels?1.81:1.63,h:.15});
+  const footPlate=locate(structural,{i,x:sx,y:1.27,z:sz,w:hasSentinels?1.58:1.31,h:.15});
   bottom(pedestal,i,0,'statue pedestal foundation');contact(pedestal,statueBase,i,'plinth support');
   contact(statueBase,statueCap,i,'plinth cap');contact(statueCap,footPlate,i,'statue base plate',.01);
-  for(const foot of [-1,1]){
-   const boot=locate(structural,{i,x:sx+foot*.3,y:1.43,z:20.59,w:.43,h:.20});
+  if(hasSentinels){
+    const sole=locate(structural,{i,x:sx,y:0,z:sz,name:'eclipse sentinel dark sculpt'});
+    const torso=locate(structural,{i,x:sx,y:0,z:sz,name:'eclipse sentinel iron sculpt'});
+    const crest=locate(structural,{i,x:sx,y:0,z:sz,name:'eclipse sentinel brass sculpt'});
+    const cape=locate(structural,{i,x:sx,y:0,z:sz,name:'eclipse sentinel cape sculpt'});
+    bottom(sole,i,1.345,'static sentinel double sole rests on plinth');
+    contact(footPlate,sole,i,'static sentinel plinth actual geometry');contact(sole,torso,i,'sculpted armor support');
+    contact(torso,crest,i,'forged helmet and shield relief');contact(torso,cape,i,'cape anchored to shoulders');
+    assert(bounds(crest,i).max[1]>6.60&&bounds(crest,i).max[1]<6.72,'transverse crest hero silhouette');
+    const p=sole.mesh.geometry.getAttribute('position');for(const foot of [-1,1]){
+      let contacts=0;for(let v=0;v<p.count;v++){
+       if(Math.abs(p.getY(v)-1.345)<.0001&&Math.abs(p.getX(v)-foot*.36)<.30)contacts++;
+      }
+      assert(contacts>=5,'actual boot vertices rest on plinth '+side+'/'+foot);
+    }
+  }else for(const foot of [-1,1]){
+   const boot=locate(structural,{i,x:sx+foot*.3,y:1.43,z:sz-.11,w:.43,h:.20});
    contact(footPlate,boot,i,'guardian boot on plinth');
   }
  }
@@ -230,12 +263,103 @@ try{
    contact(joint,lintel,i+.5,'seam buttress reaches a seating lintel');
  }
 
+ // Additional masonry support regression, not merely higher polygon count.
+ let lowerPilasters=0,upperSeamPiers=0,slabSupports=0;
+ for(let k=0;k<20;k++){
+  const seam=k+.5,base=locate(structural,{i:seam,x:0,y:1.02,z:20.54,w:1.52,h:.29});
+  const coping=locate(structural,{i:k,y:.89,z:20.88,h:.1,name:'eclipse seating wedge'});
+  contact(base,coping,seam,'new lower pilaster sits on existing coping',.04);
+  const foot=locate(structural,{i:seam,x:0,y:1.29,z:20.58,w:1.23,h:.31});
+  const shaft=locate(structural,{i:seam,x:0,y:3.10,z:20.65,w:1.02,h:3.42});
+  const cap=locate(structural,{i:seam,x:0,y:4.97,z:20.73,w:1.31,h:.31});
+  contact(base,foot,seam,'lower masonry podium');contact(foot,shaft,seam,'lower shaft grounded');
+  contact(shaft,cap,seam,'lower upper cornice');lowerPilasters++;
+  if(k===2)continue;
+  const seamA=angle(seam),X=(31.08+.46)*Math.sin(seamA),Z=(31.08+.46)*Math.cos(seamA);
+  const pier=rows.find(row=>row.name==='BoxGeometry'&&near(row.s.x,1.02)&&near(row.s.z,2.0)&&near(row.p.x,X)&&near(row.p.z,Z));
+  assert(pier,'Missing new full depth upper seam pier '+k);
+  assert(near(bounds(pier,seam).min[1],9.24,.025));
+  const cop=locate(structural,{i:k,y:9.14,z:31.08,h:.22,name:'eclipse seating wedge'});
+  contact(pier,cop,seam,'upper wall seam pier grounded in cavea');upperSeamPiers++;
+  for(let j=0;j<8;j++){
+   const fr=22.48+j*1.02,h=5.43+j*.45+.28,r=fr+.51;
+   const angle= k*Math.PI/10, c=Math.cos(angle),si=Math.sin(angle);
+   const tread=locate(structural,{i:k,y:h+.07,z:r,h:.15,name:'eclipse seating wedge'});
+   const slabs=rows.filter(q=>q.name==='BoxGeometry'&&near(q.s.y,.072)&&near(q.s.z,.98)&&near(q.p.z*c+q.p.x*si,r)&&near(q.p.y,h+.132));
+   assert(slabs.length>=3,'row has individual seat slabs');
+   for(const slab of slabs){contact(slab,tread,k,'individual stone slab intersects structural tread');slabSupports++;}
+  }
+ }
+ assert.equal(lowerPilasters,20);assert.equal(upperSeamPiers,19);
+ // Each raised ashlar veneer should touch actual structural surfaces. Use
+ // exact transformed geometry ray tests or points inside true BoxGeometry,
+ // not a permissive object-origin proximity or material-name assertion.
+ const supportRows=rows.filter(r=>!r.mesh.material.transparent&&r.name!=='eclipse chamfered ashlar course'&&(r.mesh.castShadow||r.name==='BoxGeometry'||r.name.startsWith('eclipse lower coping')));
+ const supportEntries=supportRows.map(r=>{
+  const geo=r.mesh.geometry;geo.computeBoundingBox();
+  const b=geo.boundingBox.clone().applyMatrix4(r.matrix),m=new T.Mesh(geo,r.mesh.material);
+  m.matrixAutoUpdate=false;m.matrixWorld.copy(r.matrix);
+  return {r,m,b,inverse:r.matrix.clone().invert()};
+ });
+ const stoneRows=byName(rows,'eclipse chamfered ashlar course'),ray=new T.Raycaster(),p0=new T.Vector3(),p1=new T.Vector3(),dir=new T.Vector3(),local=new T.Vector3();
+ let supportedStones=0,stoneFailures=[];
+ for(const stone of stoneRows){
+  const bb=stone.mesh.geometry.boundingBox??(stone.mesh.geometry.computeBoundingBox(),stone.mesh.geometry.boundingBox);
+  const world=bb.clone().applyMatrix4(stone.matrix).expandByScalar(.037);
+  const possible=supportEntries.filter(e=>e.b.intersectsBox(world));
+  let supported=false;
+  // Face-depth samples overlap the true supporting stone at the back.
+  for(const [x,y] of [[0,0],[-.30,-.30],[-.30,.30],[.30,-.30],[.30,.30]]){
+   p0.set(x,y,-.5).applyMatrix4(stone.matrix);p1.set(x,y,.5).applyMatrix4(stone.matrix);
+   const len=p0.distanceTo(p1);dir.copy(p1).sub(p0).normalize();ray.set(p0,dir);ray.near=0;ray.far=len+.018;
+   for(const e of possible){
+    if(!ray.ray.intersectsBox(e.b))continue;
+    if(e.r.mesh.geometry.type==='BoxGeometry'){
+     local.copy(p1).applyMatrix4(e.inverse);
+     if(e.r.mesh.geometry.boundingBox.containsPoint(local)){supported=true;break;}
+    }
+    if(ray.intersectObject(e.m,false).length){supported=true;break;}
+   }
+   if(supported)break;
+  }
+  if(!supported){
+   // Crown masonry cap may be supported vertically, unlike a veneer.
+   p0.set(0,-.50,0).applyMatrix4(stone.matrix).add(new T.Vector3(0,.016,0));
+   ray.set(p0,new T.Vector3(0,-1,0));ray.far=.071;
+   if(possible.some(e=>ray.ray.intersectsBox(e.b)&&ray.intersectObject(e.m,false).length))supported=true;
+  }
+  if(supported)supportedStones++;
+  else stoneFailures.push({position:stone.p.toArray(),scale:stone.s.toArray()});
+ }
+ // Audit exposes every disconnected candidate rather than allowing hidden
+ // visual artifacts to pass as decoration.
+ assert.deepEqual(stoneFailures,[],'unsupported new ashlar blocks');
+ // A specific device-render defect: statue neck/helmet was intersecting
+ // adjacent cavea coping at 20.815m in front of the torso. Assert the actual
+ // transformed upper sculpture vertices stay entirely in front of that
+ // sector-independent minimum surface radius, not just their center point.
+ let guardianUpperRadius=0,guardianUpperVertices=0,guardianMinRadius=Infinity;
+ if(hasSentinels){
+  for(const row of rows.filter(r=>r.name.startsWith('eclipse sentinel '))){
+   const p=row.mesh.geometry.getAttribute('position');
+   for(let j=0;j<p.count;j++){
+    point.fromBufferAttribute(p,j).applyMatrix4(row.matrix);const r=Math.hypot(point.x,point.z);
+    if(point.y>.07)guardianMinRadius=Math.min(guardianMinRadius,r);
+    if(point.y>=5){guardianUpperRadius=Math.max(guardianUpperRadius,r);guardianUpperVertices++;}
+   }
+  }
+  assert(guardianUpperVertices>5000&&guardianUpperRadius<20.815-.04,'all neck/helmet/upper-body vertices clear the terrace coping');
+  assert(guardianMinRadius>18.35,'statue moved closer but remains outside playable radius');
+ }
  const lightSignature=lights.map(l=>vec(l.position.toArray())).sort();
  const layoutSignature=digest(signature.sort().concat(lightSignature).join('\n'));
- // Frozen, actual geometry signature includes all 55 instanced/particle batches
- // (particles are animated and excluded from the static instance digest), protecting
- // placement and clear movement disc from incidental material changes.
- assert.equal(layoutSignature,'7df1896e571a1da1bb5ce14bafe3dbcda9af6321cbab7647e0d9cbbcf23fa92c','frozen Eclipse architecture/floor signature');
+ // Exact geometry+instance+light-placement signatures for measured design variants.
+ // The photo-floor revision intentionally narrows the twelve inset radial spokes,
+ // so it has its own accepted signature, not a relaxed geometry comparison.
+ const signatures={masonry:'ce3a83fc5a87d204a27338d27fe1102898b7284b88fc13437a63d7900eb67a02',sentinel:'a399647f2c025ab2c138403ae053c85a49090b02946954f982b86c9628fef9d2',flame:'fb83fd81422c560fb9486353a34a116c0ac3f014abf9a9432a430baa0cc0c5e6','masonry-photo':'5959e216a0b36b6d1f80c76ef31d25587acc46e969bee931b98540873fb1d2cc','flame-photo':'51c2861ddac0b26d1b8c4ab607a77f62fe1c1be6da8ccb28b39de33f9d68a299'};
+ const stage=(hasFlames?'flame':hasSentinels?'sentinel':'masonry')+(stats.texture?.source?.startsWith('Poly Haven CC0 photo-derived PBR')?'-photo':'');
+ assert(signatures[stage],'unrecognized geometry/material variant '+stage);
+ assert.equal(layoutSignature,signatures[stage],'frozen accepted v2 '+stage+' layout signature');
  assert(maxHeight>16&&maxHeight<17&&minRadial>18.35);
- console.log(JSON.stringify({layoutSignature,vertices,mainTriangles:stats.mainTriangles,shadowTriangles:stats.shadowTriangles,batches:stats.batchCount,instances:stats.instances,minRadial,maxHeight,lowerSupports,seats,upperSupports,ruinSupports,seamParts,seamVertices,maxSeam,lights:lights.length,rubble:rubble.length}));
+ console.log(JSON.stringify({layoutSignature,vertices,mainTriangles:stats.mainTriangles,shadowTriangles:stats.shadowTriangles,batches:stats.batchCount,instances:stats.instances,minRadial,maxHeight,lowerSupports,seats,upperSupports,ruinSupports,seamParts,seamVertices,maxSeam,lights:lights.length,rubble:rubble.length,lowerPilasters,upperSeamPiers,slabSupports,supportedStones,totalStones:stoneRows.length,guardianUpperRadius,guardianUpperVertices,guardianMinRadius}));
 }finally{globalThis.document=previous;}

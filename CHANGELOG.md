@@ -1,5 +1,13 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Independent visual-reference audit (0.0.2, isolated candidate)
+
+- Actual WebKit reproduction proved high-quality images could remain neutral GPU placeholders despite UI readiness counters. Corrected immutable texture dimension replacement and bounded/fair surface hydration. Repaired cinematic shader helper collision that silently disabled bloom/post and five inherited Cel panel normal buffers too short for their vertex draws.
+- Scanned CC0 PBR slate/masonry/iron (separate color, normal and ARM), meter-scale projection, weathered bronze inlays, connected ground-supported sentinels, layered brazier flames. Rejected pale slate, overbright inlay, disconnected statue heads and a cutaway that made walls disappear. Original cutaway retained.
+- P6 effect comparisons at identical cast age and HP: stronger low blue-violet Storm Sparks, irregular Cinder Halo, curved warm Furnace Waltz, and translucent Temper Shell. Frost and weapon wake are partial; no claim of full reel parity. No game timing/damage changes.
+- Exact source: 298 runtime files verified, all 111 chained automated commands passed plus captured production WebKit GLSL prefix regression. Actual DPR2 portrait: all 26 GPU texture readbacks varied, measured night HDR, four-pass cinematic active, GL0, no shader errors; real cold roll, Cel switching, contact hit and native pointer zoom passed. Orientation watchdog recovered deliberately suppressed viewport notifications. WebKitGTK software GPU is not a physical iPhone.
+- Private comparison preview uses the exact candidate, separate from other hosted builds. Main gameplay/version unchanged. [Full audit](research/visual-reference-audit-002.md) · [Arena](research/eclipse-material-visual-audit.md) · [VFX](research/elemental-vfx-visual-audit-002.md) · [Runtime](research/visual-runtime-qa-002.md) · [Gate next-pass brief](research/eclipse-next-pass.md).
+
 ## 2026-12-23 UTC — Eclipse Crucible (0.0.2, separate environment playtest)
 - Owner selected the moonlit mechanical coliseum concept. New geometry includes terraced Roman seating, grounded arcade/piers, damaged overhead iron ribs, a monumental gate with counterweights and winches, paired sentinel sculptures and furnace recesses. Wet basalt floor with original sunwheel and laurel inlay, flush detailed drainage; original procedural texture source and non-color normal/roughness maps.
 - Industrial skyline and continuous terrain preserve the existing no-visible-world-edge coverage; no new shadow passes or collision surfaces. Moonlit Night default on first launch; explicit sky settings and existing graphical presets remain available.

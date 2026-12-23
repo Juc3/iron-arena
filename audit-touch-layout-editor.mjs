@@ -35,7 +35,7 @@ globalThis.visualViewport={addEventListener:(e,f)=>viewportCallbacks[e]=f};globa
 globalThis.requestAnimationFrame=f=>{rafCallback=f;return 1;};globalThis.setTimeout=(f,ms)=>{timers.set(++timerId,{f,ms});return timerId;};globalThis.clearTimeout=id=>timers.delete(id);
 globalThis.ResizeObserver=class{constructor(f){observerCallback=f;}observe(){}};
 const settle=()=>{if(rafCallback){const f=rafCallback;rafCallback=null;f();}for(const [id,{f}] of [...timers]){timers.delete(id);f();}};
-installTouchLayout(doc,{pause:()=>pauses++,onViewport:()=>renderSyncs++,storage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;}}});
+const watchdog=installTouchLayout(doc,{pause:()=>pauses++,onViewport:()=>renderSyncs++,storage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;}}});
 get('report').showModal();get('editTouchLayout').ev.click();
 assert(get('touchLayoutEditor').open&&!get('report').open);
 const select=get('touchLayoutControl');select.value='stick';select.ev.change();
@@ -146,3 +146,31 @@ assert(get('touchLayoutEditor').open);assert.equal(stored,storedBeforeRotation);
 Object.assign(globalThis.visualViewport,{width:844,height:390,scale:1});safe.rect={left:46,top:5,width:752,height:364};observerCallback();settle();
 get('touchLayoutCancel').ev.click();assert.equal(stored,storedBeforeRotation);bounded();
 console.log('PASS visualViewport-first orientation, silent recovery, editor save/reset/preset guarded while geometry is unsettled.');
+
+// Independent fallback: dimensions change without events, invalid zero values
+// do not mutate the stored layout, and stale safe geometry can settle late.
+let prevRender=renderSyncs,prevPause=pauses;
+globalThis.innerWidth=844;globalThis.innerHeight=390;
+assert.equal(watchdog.checkViewport(1000),false);
+assert.equal(renderSyncs,prevRender);assert.equal(pauses,prevPause);
+globalThis.innerWidth=390;globalThis.innerHeight=844;
+doc.documentElement={clientWidth:390,clientHeight:844};
+Object.assign(globalThis.visualViewport,{width:390,height:844,scale:1});
+safe.rect={left:9,top:13,width:372,height:792};
+assert.equal(watchdog.checkViewport(1020),true);settle();bounded();
+assert.equal(renderSyncs,prevRender+1);assert.equal(pauses,prevPause+1);
+for(let i=0;i<360;i++)assert.equal(watchdog.checkViewport(1030+i*16),false);
+assert.equal(renderSyncs,prevRender+1);assert.equal(pauses,prevPause+1);
+globalThis.innerWidth=0;globalThis.innerHeight=0;
+assert.equal(watchdog.checkViewport(8000),false);bounded();
+assert.equal(stored,storedBeforeRotation);
+globalThis.innerWidth=390;globalThis.innerHeight=844;
+safe.rect={left:0,top:0,width:0,height:0};resize();settle();
+assert.equal(get('stick').style['--touch-size'],undefined);
+assert.equal(watchdog.checkViewport(8500),true);
+assert.equal(watchdog.checkViewport(8510),false);
+safe.rect={left:9,top:13,width:372,height:792};
+settle();bounded();assert.equal(watchdog.checkViewport(9000),false);
+assert.equal(renderSyncs,prevRender+1);assert.equal(pauses,prevPause+1);
+assert.equal(stored,storedBeforeRotation);
+console.log('PASS watchdog silent viewport change, 360 same-size no-op frames, invalid-zero guard, same-size stale safe geometry recovery, no duplicate cleanup and stored layouts unchanged.');

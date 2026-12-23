@@ -134,16 +134,19 @@ if(elementQuiet>.5||elementShape==7.){
  eHot=max((1.-smoothstep(.09,.40,eR))*(.74+.26*n),elementStroke(eR-jag,.055)*.74);
  eFeather=(1.-smoothstep(.57,.97,eR))*.62*n;
  }else if(elementShape==10.){
- // Identifiable staggered hexagonal cells. A Fresnel rim, subtle
- // filled cells and active internal filaments read as a curved bubble.
- vec2 lattice=vElementUv*vec2(14.,12.1);
- float d=elementHex(lattice),edge=smoothstep(.425,.497,d);
+ // Readable curved cellular shield. Front-facing panels are
+ // translucent colored glass with faint cell seams, while the outer
+ // Fresnel rim and edge-on cells carry the luminous energy. Keep the
+ // player silhouette visible; don't stack an opaque white mesh cage.
+ vec2 lattice=vElementUv*vec2(11.,9.53);
+ float d=elementHex(lattice),edge=smoothstep(.437,.497,d);
  float pole=pow(abs(sin(vElementUv.y*3.14159265)),.65);
- float front=clamp(vElementFacing,0.,1.),fres=pow(1.-front,2.4);
+ float front=clamp(vElementFacing,0.,1.),fres=pow(1.-front,2.1);
+ float rear=gl_FrontFacing?1.:.58;
  float glow=elementFbm(vElementUv*vec2(22.,15.)+vec2(eT*.23,-eT*.12));
- eMask=clamp((.25+.69*edge)*pole+.59*fres,0.,1.);
- eHot=clamp(.91*edge*pole+.58*fres+.17*glow,0.,1.);
- eFeather=.22*glow*pole;
+ eMask=clamp((.105+.32*edge+.21*edge*fres)*pole+.47*fres,0.,1.)*rear;
+ eHot=clamp((.29*edge+.34*edge*fres)*pole+.52*fres+.065*glow,0.,1.)*rear;
+ eFeather=.14*glow*pole*(.35+.65*fres)*rear;
  }else if(elementShape==11.){
  // Lit bevels and central ember across existing authored glyph meshes.
  float vein=elementFbm(vElementUv*vec2(10.,17.)+vElementWorld.xz*.9);
@@ -159,10 +162,10 @@ if(elementQuiet>.5||elementShape==7.){
  float noise=elementFbm(vec2(u*12.-eT*4.1,v*6.2+eT*.51)+vElementWorld.xz*.26);
  float warp=v+.035*sin(u*12.-eT*8.)+.064*(noise-.5);
  float edge=smoothstep(0.,.16,u)*(1.-smoothstep(.83,1.,u));
- float inner=elementStroke(warp-.48,.25),outer=elementStroke(warp-.65,.12);
- eMask=(.74*inner+.24*outer)*edge*(.55+.45*noise);
- eHot=elementStroke(warp-.53,.087)*(.60+.40*noise)*edge;
- eFeather=.52*elementStroke(warp-.51,.46)*edge*(.50+.50*noise);
+ float inner=elementStroke(warp-.48,.36),outer=elementStroke(warp-.67,.16);
+ eMask=min(1.,.96*inner+.25*outer)*edge*(.72+.28*noise);
+ eHot=elementStroke(warp-.53,.10)*(.63+.37*noise)*edge;
+ eFeather=.62*elementStroke(warp-.51,.48)*edge*(.58+.42*noise);
  }else if(elementShape==13.){
  // Rising turbulent plume. The lower incandescent region rolls into
  // fading ragged smoke; color is decomposed from density and heat.
@@ -257,12 +260,18 @@ if(elementShape==13.&&elementTheme==1.){
  vec3 stormBody=mix(vec3(.035,.045,.37),vec3(.09,.24,1.0),eMask);
  eColor=mix(eColor,stormBody,eMask*.73);
  eColor=mix(eColor,elementCore,smoothstep(.58,1.,hotMix)*.75);
+ }else if(elementShape==10.){
+ // Saturated translucent cells and a sparse bright edge; white only
+ // at glancing Fresnel crests, not every panel over the player.
+ float rim=pow(1.-clamp(vElementFacing,0.,1.),2.1);
+ eColor=mix(elementOuter,diffuseColor.rgb,.51+.32*rim);
+ eColor=mix(eColor,elementCore,smoothstep(.40,.96,hotMix)*(.55+.45*rim));
  }else eColor=mix(eColor,elementCore,hotMix);
 // Most old palette values were <=1 linear and never passed the existing
 // HDR bloom threshold. Raise only the radiant core, not the entire floor
 // marker; direct/ink rendering still has the same authored alpha boundary.
 if(elementQuiet<.5&&elementInk<.5){
- float flare=elementShape==0.?1.35:elementShape==11.?1.15:elementShape==10.?2.4:3.45;
+ float flare=elementShape==0.?1.35:elementShape==11.?1.15:elementShape==10.?1.48:3.45;
  if(elementTheme==3.&&(elementShape==3.||elementShape==9.||elementShape==15.))flare=1.58;
  eColor*=1.+flare*pow(max(eHot,eFleck*.45),1.15);
  if(elementShape==13.){vec3 soot=mix(elementOuter,vec3(.075,.069,.064),elementTheme==1.?.8:.31);eColor=mix(eColor,soot,eSmoke*(1.-eHot)*.76);}
