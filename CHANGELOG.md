@@ -2,6 +2,8 @@
 
 ## 2026-12-23 UTC — Forge Arc Touch Lab (0.0.2, separate test)
 
+- Touch Lab follow-up: gameplay now disables native double-tap page zoom while retaining Camera drag zoom, with four targeted regression checks; physical iPhone confirmation pending. [Fix commit](https://github.com/Juc3/iron-arena/commit/793460c8312180b07bbf51386341fb40ae0ffb45).
+
 - [Touch layout branch](https://github.com/Juc3/iron-arena/tree/lab/touch-layout): research-driven mobile HUD, larger clustered actions, actual reserve and cooldown readouts, mirrored/classic presets, fixed/floating joystick, opacity and saved per-orientation editor with drag/tap placement. Existing gameplay, targeting/camera behaviors, keyboard and asset runtime preserved.
 - [Research and audits](https://github.com/Juc3/iron-arena/blob/lab/touch-layout/research/mobile-touch-layout-002.md): ten-minute research pass, 96 final regression commands passed, independent geometry/input/contrast checks and phone-sized Chrome HUD fixture. Actual physical iPhone comfort/performance and integrated touch play remain unverified. Main runtime and earlier hosted builds are unchanged by this index.
 
