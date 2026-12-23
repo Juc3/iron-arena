@@ -1,0 +1,254 @@
+[
+  {
+    "age": 0.19999999999999998,
+    "health": 67,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 258,
+    "case": [
+      "halo",
+      "cinder-orrery",
+      "clear-noon"
+    ],
+    "reduced": false,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 4,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  },
+  {
+    "age": 0.41666666666666663,
+    "health": 67,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 258,
+    "case": [
+      "halo",
+      "cinder-orrery",
+      "clear-noon"
+    ],
+    "reduced": false,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 4,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  },
+  {
+    "age": 0.7666666666666674,
+    "health": 67,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 255,
+    "case": [
+      "halo",
+      "cinder-orrery",
+      "clear-noon"
+    ],
+    "reduced": false,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 5,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  },
+  {
+    "age": 0.15,
+    "health": 73,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 258,
+    "case": [
+      "sparks",
+      "thunder-reliquary",
+      "clear-noon"
+    ],
+    "reduced": true,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 6,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  },
+  {
+    "age": 0.4333333333333333,
+    "health": 73,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 257,
+    "case": [
+      "sparks",
+      "thunder-reliquary",
+      "clear-noon"
+    ],
+    "reduced": true,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 6,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  },
+  {
+    "age": 0.7833333333333341,
+    "health": 73,
+    "glError": 0,
+    "post": {
+      "active": true,
+      "passes": 4,
+      "reason": "",
+      "resolution": [
+        390,
+        844
+      ],
+      "bloomResolution": [
+        98,
+        211
+      ],
+      "cameraBlur": false,
+      "aa": "spatial edge smoothing",
+      "memoryMiB": 4.1
+    },
+    "draws": 257,
+    "case": [
+      "sparks",
+      "thunder-reliquary",
+      "clear-noon"
+    ],
+    "reduced": true,
+    "sky": {
+      "mode": "detail",
+      "preset": "clear-noon",
+      "cloudBudget": {
+        "width": 576,
+        "height": 288,
+        "steps": 24,
+        "interval": 0.35
+      },
+      "volumeTarget": true,
+      "renders": 6,
+      "passesPerRefresh": 1
+    },
+    "hdrStatus": "waiting"
+  }
+]
