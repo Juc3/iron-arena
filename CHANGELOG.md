@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Eclipse Crucible (0.0.2, separate environment playtest)
+- Owner selected the moonlit mechanical coliseum concept. New geometry includes terraced Roman seating, grounded arcade/piers, damaged overhead iron ribs, a monumental gate with counterweights and winches, paired sentinel sculptures and furnace recesses. Wet basalt floor with original sunwheel and laurel inlay, flush detailed drainage; original procedural texture source and non-color normal/roughness maps.
+- Industrial skyline and continuous terrain preserve the existing no-visible-world-edge coverage; no new shadow passes or collision surfaces. Moonlit Night default on first launch; explicit sky settings and existing graphical presets remain available.
+- Preserved the 18m play disc, combat, 200 reserve, orientation-safe HUD and prior builds. No version bump. [Research and audit](research/eclipse-crucible-002.md).
+
 ## 2026-12-23 UTC — Grounded locomotion, run wind, and 200 reserve (0.0.2)
 - Research-led forward gait: stable full-speed alternating step grows from 0.523m to 0.760m (+45.5%), cadence 5.45→3.75 footfalls/s without changing maximum root movement speed. Longer predictive contacts, length-aware rapid corrections and a softened curved-boundary lead keep actual boots planted; short lateral and backward defensive steps remain.
 - Smooth measured-speed walk→jog→run blend as the joystick approaches its edge. At 25/55/95% post-dead-zone analog input the actual steps are 0.226/0.523/0.767m and peak foot lifts 7.15/10.21/14.10cm. Run has slightly stronger counter-rotation and knee clearance; no running in place against the arena edge. Original combat, input, animation grip and simulation clock are preserved.

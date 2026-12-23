@@ -81,10 +81,14 @@ assert(minGantrySeat>.01,'hoist parts all seat or hang from their intended suppo
 console.log(`Exterior fit: ${archSeats} arch seats ≥${(minArchSeat*100).toFixed(1)} cm, ${lintels.length} gantries ≥${(minGantrySeat*100).toFixed(1)} cm.`);
 const floor=group.children[0];
 assert(floor.geometry.userData.arenaSurface==='floor');
-const disk=arena.group.children.find(o=>o.geometry?.type==='CircleGeometry'&&o.geometry.parameters.radius===1);
-assert(floor.material.map===disk.material.map,'the exact existing ash texture crosses the old rim');
-assert(floor.material.color.equals(disk.material.color),'preserve original ash tint');
-assert(horizonHeight(26,0)<-.013&&horizonHeight(26,0)>-.08,'underlap fills rather than z-fights old floor');
+const disk=arena.group.children.find(o=>o.geometry?.type==='CircleGeometry'&&o.geometry.parameters.radius===26&&o.geometry.userData.arenaSurface==='floor');
+assert(disk,'actual new basalt court not found');
+const uvScale=4,uvOffset=0;
+assert(floor.material.map===disk.material.map,'the court color texture itself crosses the rim');
+assert(floor.material.color.equals(disk.material.color),'preserve court basalt tint');
+assert.equal(floor.material.normalMap,disk.material.normalMap,'same floor normal map at the seam');
+assert.equal(floor.material.roughnessMap,disk.material.roughnessMap,'same roughness map at the seam');
+assert(horizonHeight(26,0)<-.013&&horizonHeight(26,0)>-.08,'underlap fills rather than z-fights court');
 scene.updateMatrixWorld(true);
 const ray=new T.Raycaster(new T.Vector3(0,11,0),new T.Vector3(0,-1,0));
 let hits=0,minHeight=0,maxHeight=-1,compared=0;
@@ -96,11 +100,12 @@ for(let n=0;n<64;n++){
     const hit=ray.intersectObject(floor,false)[0];
     assert(hit,'continuous upward terrain missing at '+[r,a].join(', '));
     assert(hit.point.y<2.3);assert(hit.point.y>-3);
-    if(r<=26.06){assert(hit.point.y<-.013);assert(hit.point.y>-.09);}
+    if(r<=26.06){assert(hit.point.y<-.013);assert(hit.point.y>-.09);
+      if(r<26){const tileRay=ray.intersectObject(disk,false)[0];assert(tileRay,'court overlapping shared atlas must exist');assert(Math.abs(tileRay.uv.x-hit.uv.x)<1e-6&&Math.abs(tileRay.uv.y-hit.uv.y)<1e-6,'same physical tile sample at court/underlap');assert(tileRay.point.y-hit.point.y>.001&&tileRay.point.y-hit.point.y<.08,'floor overlay has safe depth');}}
     minHeight=Math.min(minHeight,hit.point.y);maxHeight=Math.max(maxHeight,hit.point.y);hits++;
     if(r<=26.06){
-      assert(Math.abs(hit.uv.x-(.5+x/52))<3e-7);
-      assert(Math.abs(hit.uv.y-(.5-z/52))<3e-7);
+      assert(Math.abs(hit.uv.x-(uvOffset+x/uvScale))<1e-6);
+      assert(Math.abs(hit.uv.y-(uvOffset-z/uvScale))<1e-6);
       compared++;
     }
   }
@@ -145,4 +150,4 @@ for(let orient=0;orient<48;orient++){
 // origin. Its original far distance is 122 m; even looking horizontally from
 // the very edge, every ground intersection before that plane still fits.
 assert(24+122/Math.cos(46*Math.PI/360)<apothem);
-console.log(`Arena horizon: ${audit.batches} static batches, ${audit.instances} props, ${audit.triangles} triangles, no new collisions/shadows; ${hits} real terrain raycasts, ${compared} exact ash UV probes, ${probes} isometric corner probes (max ground ${maxGround.toFixed(2)} m, available ${apothem.toFixed(2)} m; near/far margins ${minNearMargin.toFixed(2)}/${minFarMargin.toFixed(2)} m).`);
+console.log(`Arena horizon: ${audit.batches} static batches, ${audit.instances} props, ${audit.triangles} triangles, no new collisions/shadows; ${hits} real terrain raycasts, ${compared} exact court atlas UV probes, ${probes} isometric corner probes (max ground ${maxGround.toFixed(2)} m, available ${apothem.toFixed(2)} m; near/far margins ${minNearMargin.toFixed(2)}/${minFarMargin.toFixed(2)} m).`);

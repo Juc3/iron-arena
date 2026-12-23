@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e11"><title>Iron Arena · Isometric Foundry 0.0.2</title>
+<meta name="theme-color" content="#100e11"><title>Iron Arena · Eclipse Crucible 0.0.2</title>
 <link rel="stylesheet" href="./arena.css"></head>
 <body>
 <main id="game" data-camera="iso" aria-label="Iron Arena training game">
@@ -37,7 +37,7 @@
 <span id="castNote" class="sr-only"></span><button id="attack" aria-describedby="attackCost" aria-label="Attack with Sunken Crown"><b aria-hidden="true">⟐</b><span id="attackName">Sweep</span><small id="attackCost"></small></button>
 <div id="attackChoices" role="group" aria-label="Alternate weapon moves" hidden><button id="attackAlt1" type="button" aria-describedby="attackAltCost1"><b aria-hidden="true">Ⅱ</b><span id="attackAltName1">Cleave</span><small id="attackAltCost1"></small></button><button id="attackAlt2" type="button" aria-describedby="attackAltCost2"><b aria-hidden="true">Ⅲ</b><span id="attackAltName2">Rising</span><small id="attackAltCost2"></small></button></div>
 <button id="roll" aria-label="Dodge roll" aria-describedby="rollReadiness"><b aria-hidden="true">◈</b><span>ROLL</span><small id="rollReadiness">Ready</small></button></div>
-<div id="loading" role="status"><p>THE FOUNDRY</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Foundry</button></div>
+<div id="loading" role="status"><p>ECLIPSE CRUCIBLE</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Crucible</button></div>
 <dialog id="practiceDialog" aria-labelledby="practiceTitle">
 <div class="report-head"><div><small>THE FOUNDRY</small><h2 id="practiceTitle">Practice station</h2></div><button id="practiceClose" aria-label="Close practice station">×</button></div>
 <div class="practiceMenu">
@@ -107,7 +107,7 @@
 <label for="arenaAtmosphere">Lamp effects</label><select id="arenaAtmosphere" aria-describedby="arenaAtmosphereNote">
 <option value="on">Beams &amp; reflections</option><option value="off">Direct lighting only</option>
 </select>
-<p id="arenaAtmosphereNote" class="note debugFull">Best seen in Foundry Midnight. Reflections and light scattering are approximated for mobile.</p>
+<p id="arenaAtmosphereNote" class="note debugFull">Best seen in Moonlit Night. Reflections and light scattering are approximated for mobile.</p>
 <label for="screenWeatherStyle">Screen weather</label><select id="screenWeatherStyle" aria-describedby="screenWeatherDescription"></select>
 <p id="screenWeatherDescription" class="note debugFull"></p>
 <div class="debugIntensity debugFull">

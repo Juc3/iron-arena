@@ -28,14 +28,14 @@ const neutral=(foot,root)=>{
  return {x:root.x+foot.side*.172*c+.032*s,z:root.z-foot.side*.172*s+.032*c};
 };
 export function makeGait(){
- const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,arcStart:0,arcEnd:0,poseU:0,phaseBias:0,phaseStart:0,phaseDirection:1,pathLength:0,pathX:0,pathZ:0,pathYaw:0,pathArc:0,path:new Float32Array(9)}));
+ const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,runStyle:0,arcStart:0,arcEnd:0,poseU:0,phaseBias:0,phaseStart:0,phaseDirection:1,pathLength:0,pathX:0,pathZ:0,pathYaw:0,pathArc:0,path:new Float32Array(9)}));
  const swingPoint={x:0,y:0,z:0,yaw:0,pitch:0};
  const g={feet,active:null,travel:0,move:0,stride:0,contactPhase:Math.PI,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,directionChange:0,agility:0,carryPace:0,carryThreat:0};
  function reset(root){
   // A new contact epoch invalidates presentation anchors retained before
   // a roll, respawn or explicit reset, even if rendering skipped the cut.
   g.generation++;g.contactPhase=Math.PI;
-  for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.poseU=0;f.pathLength=0;f.age=0;f.plant++;}
+  for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.runStyle=0;f.yaw=root.heading;f.swing=0;f.poseU=0;f.pathLength=0;f.age=0;f.plant++;}
   g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.lastHeading=root.heading;g.agility=0;g.lastSpeed=0;g.directionChange=0;g.carryPace=g.carryThreat=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
  }
  function safeEndpoint(f,root,initial=false){
@@ -51,16 +51,30 @@ export function makeGait(){
  // The table is rebuilt only at authored liftoff or when the airborne
  // endpoint is corrected, never while a boot is a plant.
  function pathPoint(f,support,q,out){
-  const u=smooth(q),crest=f.drive<-.25?.56:.43;
+  const run=f.runStyle??0,u=smooth(q),crest=(f.drive<-.25?.56:.43)*(1-run)+.34*run;
   const lift=q<crest?smooth(q/crest):1-smooth((q-crest)/(1-crest));
+  // A running boot first tucks its heel under the advancing knee, then
+  // extends toward the next contact; its toes point down in recovery and
+  // rise before touchdown. Keep the lateral pivot/reversal path intact.
+  const oldPitch=(q<.48?-.32:.20)*Math.sin(Math.PI*(q<.48?q/.48:(q-.48)/.52))*Math.abs(f.drive);
+  const runPitch=q<.62?.73*Math.sin(Math.PI*q/.62):-.28*Math.sin(Math.PI*(q-.62)/.38);
   out.y=lift*f.height;
-  const pitch=(q<.48?-.32:.20)*Math.sin(Math.PI*(q<.48?q/.48:(q-.48)/.52))*Math.abs(f.drive);
-  out.pitch=C(pitch,-out.y/.31,out.y/.31);
+  out.pitch=C(oldPitch*(1-run)+runPitch*run,-out.y/.31,out.y/.31);
   out.yaw=f.startYaw+wrap(f.endYaw-f.startYaw)*u;
   const dx=f.startX+(f.endX-f.startX)*u-support.x,dz=f.startZ+(f.endZ-f.startZ)*u-support.z;
   const r=Math.hypot(dx,dz),theta=f.arcStart+(f.arcEnd-f.arcStart)*arcPhase(q);
   const safeR=Math.max(r,separatingDistance(support.yaw,out.yaw,theta,out.pitch));
-  out.x=support.x+Math.cos(theta)*safeR;out.z=support.z+Math.sin(theta)*safeR;
+  let bx=Math.cos(theta)*safeR,bz=Math.sin(theta)*safeR;
+  if(run>.0001){
+   // Direct fore/aft recovery inside its same-side sagittal lane, instead
+   // of circling the stance shoe. Preserve a real separating axis for
+   // both oriented boot boxes; when not separated use the original radial
+   // conservative envelope to resolve a genuine crossing.
+   bx+=(dx-bx)*run;bz+=(dz-bz)*run;
+   const angle=Math.atan2(bz,bx),length=Math.hypot(bx,bz),rr=Math.max(length,separatingDistance(support.yaw,out.yaw,angle,out.pitch));
+   bx=Math.cos(angle)*rr;bz=Math.sin(angle)*rr;
+  }
+  out.x=support.x+bx;out.z=support.z+bz;
  }
  function rebuildPath(f){
   const support=feet.find(x=>x!==f),path=f.path;
@@ -153,7 +167,7 @@ export function makeGait(){
     // Predict the landing relative to the advancing root, not its present
     // position. The modest additional forward plant lets the root pass over
     // a real planted contact rather than landing beside/behind the chassis.
-    const f=m.f;let lead=moving?C(speed*((.172-rhythm*.06)*(1-spacious)+paceDuration*1.26*spacious),.045,.49+.36*spacious):0;
+    const f=m.f;const runStyle=spacious*locomotionBlend(C(speed/TOP_SPEED,0,1)).run;let lead=moving?C(speed*((.172-rhythm*.06)*(1-spacious)+paceDuration*1.26*spacious)+.065*runStyle,.045,.49+.36*spacious+.065*runStyle):0;
     // On approach to a hard arena boundary, the root cannot advance the
     // full predicted distance. Limit a long forward plant to the available
     // travel plus a modest terminal lead, without moving the planted support.
@@ -169,7 +183,8 @@ export function makeGait(){
     // Larger knee/ankle clearance at run speed, modest lift at walk.
     // Never exaggerate evasive footwork or sharp turns.
     const pace=locomotionBlend(C(speed/TOP_SPEED,0,1));
-    f.height=moving?C(.055+speed*.024+spacious*(.010*pace.jog+.024*pace.run),.065,.16):.065;
+    f.runStyle=moving?runStyle:0;
+    f.height=moving?C(.055+speed*.024+spacious*(.010*pace.jog+.024*pace.run)+.100*f.runStyle,.065,.26):.065;
     f.swing=0;f.poseU=0;
     const canonical=f.side>0?Math.PI:0,near=wrap(g.contactPhase-canonical),far=wrap(g.contactPhase-(canonical+Math.PI));
     // A corrective repeat of the same boot can traverse its half-wave
@@ -300,19 +315,19 @@ export function applyGroundedArt(rig,g,idle=null){
 
  h.position.x+=C(g.plantX*.19+p*.018-s*.010,-.044,.044)+idleBank*.21;
  h.position.z+=C(g.plantZ*.19+f*.006-load*.012,-.038,.028)-idlePitch*.15;
- h.rotation.x+=f*.013-load*.016-idlePitch*.18+strideEnergy*.006;
+ h.rotation.x+=f*.013-load*.016-idlePitch*.18+strideEnergy*.009;
  h.rotation.y+=p*.073;
  h.rotation.z-=p*.054+s*.053-idleBank*.28;
- if(t){t.x+=f*.021+load*.025+strideEnergy*.011;t.y-=p*(.148+.027*strideEnergy);t.z+=p*.086-s*.025;}
- if(head){head.x-=f*.022+load*.018+strideEnergy*.014;head.y+=p*.042;head.z+=s*.052-p*.019;}
+ if(t){t.x+=f*.021+load*.025+strideEnergy*.027;t.y-=p*(.148+.06*strideEnergy);t.z+=p*.086-s*.025;}
+ if(head){head.x-=f*.022+load*.018+strideEnergy*.023;head.y+=p*.042;head.z+=s*.052-p*.019;}
  for(const limb of rig.legs??[]){
   const k=limb.s,a=limb.shoulder?.rotation,e=limb.elbow?.rotation;
   if(a){
-   a.x+=k*p*(f<-.1?-.23:.26+.045*strideEnergy)*m-.086*load;
+   a.x+=k*p*(f<-.1?-.23:.26-.48*strideEnergy)*m-.086*load;
    a.y+=k*.082*s;
    a.z-=k*(.08*Math.abs(s)+.03*load);
   }
-  if(e)e.x-=m*(.095*Math.abs(s)+.076*load+k*p*.068);
+  if(e)e.x-=m*(.095*Math.abs(s)+.076*load+k*p*.068+strideEnergy*(.20+k*p*.14));
  }
- return .019*load+.018*Math.abs(s)+i*(.006*Math.max(0,idle?.breath??0)+.036*Math.abs(idlePitch));
+ return .019*load*(1-.65*strideEnergy)+.018*Math.abs(s)+i*(.006*Math.max(0,idle?.breath??0)+.036*Math.abs(idlePitch));
 }
