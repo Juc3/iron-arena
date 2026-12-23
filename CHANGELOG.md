@@ -1,5 +1,8 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Effects Lab orientation hotfix
+- [Rotation fix](https://github.com/Juc3/iron-arena/commit/0ab0d17132e3a2fd3b45e3174bc102b6eaa0dde4): reject stale/zero safe-area measurements, recover after delayed viewport settlement, retain touch UI and custom layouts, cancel held controls on orientation switches, and protect editor saves while rotating. Six focused regression suites and Chrome HUD fixture passed in both directions; physical iPhone confirmation pending. Maximum graphics and combat are unchanged. Same Effects Lab private Site updated.
+
 ## 2026-12-23 UTC — Effects Lab & Maximum Profile (0.0.2, separate test)
 
 - [Effects overhaul branch](https://github.com/Juc3/iron-arena/tree/lab/effects-overhaul) at [verified commit ce315384](https://github.com/Juc3/iron-arena/commit/ce315384bdddb990797705f473c526964197c8f4). Fifteen concept-derived equipment choices remain, with the five starter props retired from the playable roster and inspection. Legacy saved choices migrate; Rail & Glaive keeps the old motion family and restores the prior loadout. Six elemental presentation palettes, dimensional cast accents, contact particles and actual mounted weapon trails, with no changes to authoritative damage, movement or timing.
