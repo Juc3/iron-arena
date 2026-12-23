@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Effects Lab & Maximum Profile (0.0.2, separate test)
+
+- [Effects overhaul branch](https://github.com/Juc3/iron-arena/tree/lab/effects-overhaul) at [verified commit ce315384](https://github.com/Juc3/iron-arena/commit/ce315384bdddb990797705f473c526964197c8f4). Fifteen concept-derived equipment choices remain, with the five starter props retired from the playable roster and inspection. Legacy saved choices migrate; Rail & Glaive keeps the old motion family and restores the prior loadout. Six elemental presentation palettes, dimensional cast accents, contact particles and actual mounted weapon trails, with no changes to authoritative damage, movement or timing.
+- Maximum graphics now opens with Detail, Ultra, 200% selected screen-weather intensity and cinematic effects. Native up to 3× DPR, 4K shadows, higher cloud detail, sharper cel mask, 60 Hz weather overlay. Explicit opt-down persists; combat simulation remains fixed at 60 Hz. Browser presentation is uncapped, 120 Hz when available. Actual device frame rate is not guaranteed.
+- All 99 chained automated checks passed on the final runtime; 112,623 pooled-effects frames, 270 mounted-trail cases, 12 cadence/quality combinations, independent GLES shader execution and cloud Chrome boot/visual samples. [Effects research](https://github.com/Juc3/iron-arena/blob/lab/effects-overhaul/research/effects-reference-002.md) · [maximum quality validation](https://github.com/Juc3/iron-arena/blob/lab/effects-overhaul/research/maximum-graphics-independent-002.md). Physical iPhone frame rate and thermal behavior remain unverified. This index leaves main gameplay and existing hosted builds unchanged.
+
 ## 2026-12-23 UTC — Forge Arc Touch Lab (0.0.2, separate test)
 
 - Touch Lab follow-up: gameplay now disables native double-tap page zoom while retaining Camera drag zoom, with four targeted regression checks; physical iPhone confirmation pending. [Fix commit](https://github.com/Juc3/iron-arena/commit/793460c8312180b07bbf51386341fb40ae0ffb45).
