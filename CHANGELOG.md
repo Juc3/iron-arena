@@ -2,7 +2,7 @@
 
 ## 2026-12-23 UTC — Independent visual-reference audit (in progress)
 
-- [Audit evidence, failed visual criteria and acceptance gates](research/visual-reference-audit-002.md). Exact Eclipse Crucible and Effects Lab snapshots are under independent review following playtest feedback; a real phone-sized WebKit render confirms a nearly featureless floor. Previous geometry and pooled-effects tests do not establish reference fidelity. The review separates candidate changes from release validation; no gameplay, deployment or version change.
+- [Audit evidence, failed visual criteria and acceptance gates](research/visual-reference-audit-002.md). Exact Eclipse Crucible and Effects Lab snapshots are under independent review following playtest feedback. Actual WebKit reproduced three defects (surface-upload starvation, immutable texture resize overflow, cinematic shader-name collision). [Experimental v3 candidate source](https://github.com/Juc3/iron-arena/commit/590b99270185f6560df196833846d87aad465e9f) fixes these render failures and explores scanned dark slate, structural masonry, denser effects. Independent visual review has rejected earlier lightning, overbright shield, and the complete-bay cutaway; candidate iterations remain in progress. This is source-only, not a release or version change; existing live builds and main gameplay stay intact.
 
 ## 2026-12-23 UTC — Eclipse Crucible and visual running refinement (0.0.2)
 
