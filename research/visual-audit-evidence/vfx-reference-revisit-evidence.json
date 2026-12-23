@@ -1,0 +1,487 @@
+[
+  {
+    "title": "Storm Sparks — connected branching wake",
+    "prior": {
+      "age": 0.4333333333333333,
+      "shell": 0,
+      "health": 73,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 271,
+      "equipment": "thunder-reliquary",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.765654249817963
+        ],
+        "aim": [
+          0,
+          1,
+          -6.2530500836124165
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "sparks",
+        "thunder-reliquary",
+        "moonlit-night"
+      ]
+    },
+    "revision": {
+      "age": 0.4333333333333333,
+      "shell": 0,
+      "health": 73,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 264,
+      "equipment": "thunder-reliquary",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.765654249817963
+        ],
+        "aim": [
+          0,
+          1,
+          -6.2530500836124165
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "sparks",
+        "thunder-reliquary",
+        "moonlit-night"
+      ]
+    }
+  },
+  {
+    "title": "Cinder Halo — warmer, filled fire mantle",
+    "prior": {
+      "age": 0.41666666666666663,
+      "shell": 0,
+      "health": 67,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 269,
+      "equipment": "cinder-orrery",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "halo",
+        "cinder-orrery",
+        "moonlit-night"
+      ]
+    },
+    "revision": {
+      "age": 0.41666666666666663,
+      "shell": 0,
+      "health": 67,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 262,
+      "equipment": "cinder-orrery",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "halo",
+        "cinder-orrery",
+        "moonlit-night"
+      ]
+    }
+  },
+  {
+    "title": "Furnace Waltz — three swept crescents",
+    "prior": {
+      "age": 0.39999999999999997,
+      "shell": 0,
+      "health": 76,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 262,
+      "equipment": "sunken-crown",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "waltz",
+        "sunken-crown",
+        "moonlit-night"
+      ]
+    },
+    "revision": {
+      "age": 0.39999999999999997,
+      "shell": 0,
+      "health": 76,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 255,
+      "equipment": "sunken-crown",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "waltz",
+        "sunken-crown",
+        "moonlit-night"
+      ]
+    }
+  },
+  {
+    "title": "Frost Sparks — erupting ice facets and blue wake",
+    "prior": {
+      "age": 0.4333333333333333,
+      "shell": 0,
+      "health": 73,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 263,
+      "equipment": "glass-choir",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.765654249817963
+        ],
+        "aim": [
+          0,
+          1,
+          -6.2530500836124165
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "sparks",
+        "glass-choir",
+        "moonlit-night"
+      ]
+    },
+    "revision": {
+      "age": 0.4333333333333333,
+      "shell": 0,
+      "health": 73,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 256,
+      "equipment": "glass-choir",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.765654249817963
+        ],
+        "aim": [
+          0,
+          1,
+          -6.2530500836124165
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "sparks",
+        "glass-choir",
+        "moonlit-night"
+      ]
+    }
+  },
+  {
+    "title": "Temper Shell — cellular envelope (palette differs)",
+    "prior": {
+      "age": null,
+      "shell": 2.333333333333335,
+      "health": 85,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 269,
+      "equipment": "thunder-reliquary",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "shell",
+        "thunder-reliquary",
+        "moonlit-night"
+      ]
+    },
+    "revision": {
+      "age": null,
+      "shell": 2.333333333333335,
+      "health": 85,
+      "glError": 0,
+      "post": {
+        "active": true,
+        "passes": 4,
+        "reason": "",
+        "resolution": [
+          390,
+          844
+        ],
+        "bloomResolution": [
+          98,
+          211
+        ],
+        "cameraBlur": false,
+        "aa": "spatial edge smoothing",
+        "memoryMiB": 4.1
+      },
+      "draws": 252,
+      "equipment": "glass-choir",
+      "view": {
+        "camera": [
+          -11.512604166205543,
+          12.512604166205545,
+          -17.74173883295161
+        ],
+        "aim": [
+          0,
+          1,
+          -6.229134666746068
+        ],
+        "halfWidth": 4.8,
+        "halfHeight": 10.387692307692307,
+        "yaw": 0.7853981633974483,
+        "elevation": 0.6154797086703874,
+        "distance": 19.940415343297133,
+        "far": 122
+      },
+      "case": [
+        "shell",
+        "glass-choir",
+        "moonlit-night"
+      ]
+    }
+  }
+]
