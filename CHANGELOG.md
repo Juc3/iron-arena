@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Forge Arc Touch Lab (0.0.2, separate test)
+
+- [Touch layout branch](https://github.com/Juc3/iron-arena/tree/lab/touch-layout): research-driven mobile HUD, larger clustered actions, actual reserve and cooldown readouts, mirrored/classic presets, fixed/floating joystick, opacity and saved per-orientation editor with drag/tap placement. Existing gameplay, targeting/camera behaviors, keyboard and asset runtime preserved.
+- [Research and audits](https://github.com/Juc3/iron-arena/blob/lab/touch-layout/research/mobile-touch-layout-002.md): ten-minute research pass, 96 final regression commands passed, independent geometry/input/contrast checks and phone-sized Chrome HUD fixture. Actual physical iPhone comfort/performance and integrated touch play remain unverified. Main runtime and earlier hosted builds are unchanged by this index.
+
 ## 2026-12-23 UTC — Main integration (0.0.2)
 - Consolidated the verified Graphics Lab, Arsenal R5, and the preceding Animation mega-swarm/Endless & Ink work into `main` at the user's release decision. The runtime is exactly the verified Graphics Lab `dist` tree `6be44e5f4c05da5169add3bcd54d0432874e4933`; no new combat, animation, or arena geometry changes and no version bump.
 - The 20 equipment choices (15 concept-derived additions), six protocols including three area effects, standalone Relic view, earlier animation refinements, and tested mobile-quality fallbacks are now the main source. Day/night HDR, tiled PBR, articulated contact shadows, optional bloom and spatial AA, and Detail-only camera motion blur are included.
