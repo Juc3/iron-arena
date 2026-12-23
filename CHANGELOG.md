@@ -1,5 +1,12 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Grounded locomotion, run wind, and 200 reserve (0.0.2)
+- Research-led forward gait: stable full-speed alternating step grows from 0.523m to 0.760m (+45.5%), cadence 5.45→3.75 footfalls/s without changing maximum root movement speed. Longer predictive contacts, length-aware rapid corrections and a softened curved-boundary lead keep actual boots planted; short lateral and backward defensive steps remain.
+- Smooth measured-speed walk→jog→run blend as the joystick approaches its edge. At 25/55/95% post-dead-zone analog input the actual steps are 0.226/0.523/0.767m and peak foot lifts 7.15/10.21/14.10cm. Run has slightly stronger counter-rotation and knee clearance; no running in place against the arena edge. Original combat, input, animation grip and simulation clock are preserved.
+- Subtle pooled body-local full-speed wind ribbons follow actual collision-corrected travel, fade as speed drops, suppress on dodge/attack/blocked/pause/inspection/Reduced Motion and use one bounded draw, without any gameplay or full-screen renderer change.
+- Player maximum hydraulic reserve increases 100→200 at fresh start, practice/reset and defeat recovery. Roll remains 25; attack and spell costs, 29/s regeneration and 100 HP are unchanged. Flux refund clamps to remaining reserve capacity; HUD readout/meter uses 200 and the dodge notch moves to 12.5%.
+- [Grounded locomotion research](research/grounded-stride-002.md) · [independent rig and analog verification](research/long-stride-independent-002.md) · [run-wind implementation and tests](research/run-wind-002.md). Existing maximum graphics, touch layout/rotation fix and 15-equipment roster unchanged. Physical iPhone feel/FPS remains a direct-device check.
+
 ## 2026-12-23 UTC — Orientation-safe touch controls (0.0.2)
 - Reject transient zero, stale and contradictory viewport/safe-area measurements instead of persisting tiny/offscreen HUD controls. Native CSS fallbacks remain visible, bounded reflow and safe-area observation restore the correct saved portrait or landscape layout, and genuine touch capability stays latched through pointer-media transitions.
 - Preserve editor drafts and block side-specific changes while rotating; clear held input once per settled orientation, synchronize renderer only if the valid viewport actually changed, retain camera zoom and browser double-tap policy. Physical iPhone retest pending. [Root cause and validation](research/mobile-touch-layout-002.md#orientation-recovery-follow-up).

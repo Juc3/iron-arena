@@ -1,6 +1,12 @@
 import {TOP_SPEED} from './motion.js';
 const C=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=t=>t*t*(3-2*t);
+// Normalized observed root pace, not joystick intent: a blocked player
+// settles to idle. Overlapping continuous walk/jog/run palette.
+export function locomotionBlend(pace){
+ const jog=smooth(C((pace-.28)/.27,0,1)),run=smooth(C((pace-.62)/.28,0,1));
+ return {walk:1-jog,jog:jog*(1-run),run:jog*run};
+}
 // Continuous angular velocity, with short acceleration/deceleration ramps
 // to limit the peak speed of a wide crossover arc instead of a midstep whip.
 const arcPhase=t=>t<.16?t*t/.2688:t>.84?1-(1-t)*(1-t)/.2688:(t-.08)/.84;
@@ -24,13 +30,13 @@ const neutral=(foot,root)=>{
 export function makeGait(){
  const feet=[-1,1].map(side=>({side,x:0,y:0,z:0,yaw:0,age:0,startX:0,startZ:0,endX:0,endZ:0,startYaw:0,endYaw:0,swing:0,duration:0,plant:0,pitch:0,drive:0,arcStart:0,arcEnd:0,poseU:0,phaseBias:0,phaseStart:0,phaseDirection:1,pathLength:0,pathX:0,pathZ:0,pathYaw:0,pathArc:0,path:new Float32Array(9)}));
  const swingPoint={x:0,y:0,z:0,yaw:0,pitch:0};
- const g={feet,active:null,travel:0,move:0,stride:0,contactPhase:Math.PI,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,agility:0,carryPace:0,carryThreat:0};
+ const g={feet,active:null,travel:0,move:0,stride:0,contactPhase:Math.PI,impulse:0,landings:0,valid:false,generation:0,next:1,dx:0,dz:0,support:0,load:0,lateral:0,forward:0,plantX:0,plantZ:0,lastHeading:0,lastSpeed:0,directionChange:0,agility:0,carryPace:0,carryThreat:0};
  function reset(root){
   // A new contact epoch invalidates presentation anchors retained before
   // a roll, respawn or explicit reset, even if rendering skipped the cut.
   g.generation++;g.contactPhase=Math.PI;
   for(const f of feet){const n=neutral(f,root);f.x=n.x;f.z=n.z;f.y=0;f.pitch=0;f.yaw=root.heading;f.swing=0;f.poseU=0;f.pathLength=0;f.age=0;f.plant++;}
-  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.lastHeading=root.heading;g.agility=0;g.lastSpeed=0;g.carryPace=g.carryThreat=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
+  g.active=null;g.valid=true;g.move=0;g.dx=g.dz=0;g.impulse=0;g.lastHeading=root.heading;g.agility=0;g.lastSpeed=0;g.directionChange=0;g.carryPace=g.carryThreat=0;g.next=1;g.support=g.load=g.lateral=g.forward=g.plantX=g.plantZ=0;
  }
  function safeEndpoint(f,root,initial=false){
   const support=feet.find(x=>x!==f),ex=f.endX-support.x,ez=f.endZ-support.z,len=Math.hypot(ex,ez);
@@ -73,7 +79,7 @@ export function makeGait(){
   for(let i=1;i<path.length;i++)if(path[i]>=d)return Math.max(f.poseU,(i-1+C((d-path[i-1])/Math.max(1e-6,path[i]-path[i-1]),0,1))/(path.length-1));
   return 1;
  }
- function step(root,dt,dx,dz,rolling=false,engaged=false){
+ function step(root,dt,dx,dz,rolling=false,engaged=false,bounds=17){
   if(rolling){g.valid=false;g.active=null;g.impulse=0;return;}
   if(!g.valid)reset(root);
   const distance=Math.hypot(dx,dz),speed=distance/Math.max(dt,.001),moving=speed>.045;
@@ -81,6 +87,9 @@ export function makeGait(){
   const turnUrgency=C(turnSpeed*.26,0,1);
   const reversal=moving&&g.move>.12?C((1-(dx*g.dx+dz*g.dz)/distance)*2.5,0,1):0;
   const acceleration=C((speed-(g.lastSpeed??speed))/Math.max(dt,.001)/8,0,1);g.lastSpeed=speed;
+  // Retain directional reversal (not acceleration-only) briefly so an
+  // overextended planted support can hand off during a sharp travel turn.
+  g.directionChange=Math.max(reversal,g.directionChange*Math.exp(-dt*2));
   g.agility=Math.max(turnUrgency,reversal,acceleration,(g.agility??0)*Math.exp(-dt*3));
   const agility=g.agility;
   const forward=moving?(dx*Math.sin(root.heading)+dz*Math.cos(root.heading))/distance:0;
@@ -88,6 +97,15 @@ export function makeGait(){
   // Backpedal and lateral travel need shorter support exchanges than
   // forward running; do not turn every direction into the same long stride.
   const rhythm=Math.max(agility,C(-forward,0,1)*.58,side*.31);
+  // Match step distance to observed root travel, without changing speed.
+  // A steady forward gait has room to swing longer. Brief starts, sharp
+  // turns, reversals and combat strafes retain the proven short rhythm.
+  const clearance=Number.isFinite(bounds)?C((bounds-Math.hypot(root.x,root.z)-1.3)/0.8,0,1):1;
+  const spacious=C((forward-.55)/.45,0,1)*C(1-agility*1.8,0,1)*clearance;
+  const strideMul=1+.48*spacious*C(speed/2,0,1);
+  const baseDuration=(.30-speed*.043)*(1-rhythm)+(.20-speed*.029)*rhythm;
+  const durationCap=.27+.07*spacious;
+  const paceDuration=C(baseDuration*strideMul,.11,durationCap);
   g.travel+=distance;g.stride+=distance*(Math.PI*2/1.43);
   const observedPace=C(speed/TOP_SPEED,0,1);g.move+=(observedPace-g.move)*(1-Math.exp(-dt*13));
   // Presentation-only carry filters: gameplay movement and step clocks are unchanged.
@@ -104,9 +122,10 @@ export function makeGait(){
    // next support transfer once movement accelerates after recovery.
    if(moving){
     const fixed=feet.find(x=>x!==f),distanceToSupport=Math.hypot(fixed.x-root.x,fixed.z-root.z);
-    const urgent=C((distanceToSupport-.52)/.20,0,1);
-    const planned=C(((.30-speed*.043)*(1-rhythm)+(.20-speed*.029)*rhythm)*(1-urgent*.25),.095,.27);
-    f.duration=Math.min(f.duration,Math.max(planned,f.duration-dt*.9));}
+    const urgent=C((distanceToSupport-(.52+.04*spacious))/.20,0,1);
+    const correction=C((g.directionChange-.005)/.04,0,1)*C((distanceToSupport-.40)/.16,0,1);
+    const planned=C(baseDuration*strideMul*(1-Math.max(urgent*.25,correction*.85)),.095,durationCap);
+    f.duration=Math.min(f.duration,Math.max(planned,f.duration-dt*(.9+correction*.4)));}
    if(f.swing<.68&&agility>.02&&moving){
     const remaining=Math.max(0,(1-f.swing)*f.duration),n=neutral(f,root),lead=C(speed*(remaining+.035),.035,.33);
     const blend=(1-Math.exp(-dt*10))*agility*(1-smooth(C((f.swing-.44)/.24,0,1)));
@@ -116,7 +135,9 @@ export function makeGait(){
     f.endX+=ex*k;f.endZ+=ez*k;f.endYaw+=wrap(root.heading-f.endYaw)*blend;safeEndpoint(f,root);
     if(Math.hypot(f.endX-f.pathX,f.endZ-f.pathZ)>.018||Math.abs(wrap(f.endYaw-f.pathYaw))>.04||Math.abs(f.arcEnd-f.pathArc)>.04)rebuildPath(f);
    }
-   f.swing=C(f.swing+dt/f.duration,0,1);
+   // Long corrective arcs need a duration floor proportional to path length,
+   // preventing a rapid pivot from whipping the boot through the air.
+   f.swing=C(f.swing+dt/Math.max(f.duration,f.pathLength>.9?f.pathLength/8:0),0,1);
    f.poseU=pathPhase(f);pathPoint(f,feet.find(x=>x!==f),f.poseU,f);
    const u=f.poseU,target=f.phaseStart+f.phaseDirection*Math.PI*u+f.phaseBias*(1-smooth(u));
    // Prop-swing phase follows the actual airborne boot. It has no
@@ -129,13 +150,26 @@ export function makeGait(){
       .sort((a,b)=>(b.d+(b.f.side===g.next?.035:0))-(a.d+(a.f.side===g.next?.035:0)));
    const m=candidates[0],threshold=moving?C((.100+speed*.045)*(1-rhythm)+(.072+speed*.026-.025)*rhythm,.06,.23):.125;
    if(m.d>threshold||m.turn>.62){
-    const f=m.f,lead=moving?C(speed*(.172-rhythm*.06),.045,.49):0;
-    f.duration=moving?C((.30-speed*.043)*(1-rhythm)+(.20-speed*.029)*rhythm,.11,.27):C(.22-agility*.05,.15,.22);
+    // Predict the landing relative to the advancing root, not its present
+    // position. The modest additional forward plant lets the root pass over
+    // a real planted contact rather than landing beside/behind the chassis.
+    const f=m.f;let lead=moving?C(speed*((.172-rhythm*.06)*(1-spacious)+paceDuration*1.26*spacious),.045,.49+.36*spacious):0;
+    // On approach to a hard arena boundary, the root cannot advance the
+    // full predicted distance. Limit a long forward plant to the available
+    // travel plus a modest terminal lead, without moving the planted support.
+    if(moving&&spacious>.001&&Number.isFinite(bounds)){
+     const dot=root.x*g.dx+root.z*g.dz,edge=-dot+Math.sqrt(Math.max(0,dot*dot+bounds*bounds-root.x*root.x-root.z*root.z));
+     if(edge>=0&&dot>0)lead=Math.min(lead,Math.max(.045,edge+.16));
+    }
+    f.duration=moving?paceDuration:C(.22-agility*.05,.15,.22);
     f.startX=f.x;f.startZ=f.z;f.startYaw=f.yaw;
     f.endX=m.n.x+g.dx*lead;f.endZ=m.n.z+g.dz*lead;f.endYaw=root.heading;
     const support=feet.find(x=>x!==f);f.arcStart=Math.atan2(f.startZ-support.z,f.startX-support.x);f.arcEnd=f.arcStart;safeEndpoint(f,root,true);
     f.drive=g.dx*Math.sin(root.heading)+g.dz*Math.cos(root.heading);
-    f.height=moving?C(.055+speed*.024,.065,.155):.065;
+    // Larger knee/ankle clearance at run speed, modest lift at walk.
+    // Never exaggerate evasive footwork or sharp turns.
+    const pace=locomotionBlend(C(speed/TOP_SPEED,0,1));
+    f.height=moving?C(.055+speed*.024+spacious*(.010*pace.jog+.024*pace.run),.065,.16):.065;
     f.swing=0;f.poseU=0;
     const canonical=f.side>0?Math.PI:0,near=wrap(g.contactPhase-canonical),far=wrap(g.contactPhase-(canonical+Math.PI));
     // A corrective repeat of the same boot can traverse its half-wave
@@ -259,17 +293,22 @@ export function applyGroundedArt(rig,g,idle=null){
  const idleBank=i*(v?.[5]??0)*side;
  const idlePitch=i*(v?.[3]??0);
  const h=rig.hips,t=rig.torso?.rotation,head=rig.head?.rotation;
+ const {jog,run}=locomotionBlend(g.carryPace??m);
+ const advance=C(f/Math.max(.001,m),0,1)*(1-C(g.agility??0,0,1)),strideEnergy=advance*(jog*.35+run);
+ // Run has more torso drive and counter-rotation, but retains an upright
+ // chest and balanced center of mass; actual weapon grip is solved later.
+
  h.position.x+=C(g.plantX*.19+p*.018-s*.010,-.044,.044)+idleBank*.21;
  h.position.z+=C(g.plantZ*.19+f*.006-load*.012,-.038,.028)-idlePitch*.15;
- h.rotation.x+=f*.013-load*.016-idlePitch*.18;
+ h.rotation.x+=f*.013-load*.016-idlePitch*.18+strideEnergy*.006;
  h.rotation.y+=p*.073;
  h.rotation.z-=p*.054+s*.053-idleBank*.28;
- if(t){t.x+=f*.021+load*.025;t.y-=p*.148;t.z+=p*.086-s*.025;}
- if(head){head.x-=f*.022+load*.018;head.y+=p*.042;head.z+=s*.052-p*.019;}
+ if(t){t.x+=f*.021+load*.025+strideEnergy*.011;t.y-=p*(.148+.027*strideEnergy);t.z+=p*.086-s*.025;}
+ if(head){head.x-=f*.022+load*.018+strideEnergy*.014;head.y+=p*.042;head.z+=s*.052-p*.019;}
  for(const limb of rig.legs??[]){
   const k=limb.s,a=limb.shoulder?.rotation,e=limb.elbow?.rotation;
   if(a){
-   a.x+=k*p*(f<-.1?-.23:.26)*m-.086*load;
+   a.x+=k*p*(f<-.1?-.23:.26+.045*strideEnergy)*m-.086*load;
    a.y+=k*.082*s;
    a.z-=k*(.08*Math.abs(s)+.03*load);
   }

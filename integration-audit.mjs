@@ -3,6 +3,7 @@ import {makeAllCastArt} from './dist/aoe-cast-art.js';
 import {fitArsenalRange,arsenalViewWindow,centerArsenalAssembly} from './dist/arsenal-inspection.js';
 import {makeForgePresentationClock} from './dist/forge-presentation-clock.js';
 import {makeForgeMotionTrace} from './dist/forge-motion-trace.js';
+import {makeRunWindFX} from './dist/run-wind-fx.js';
 import {applyForgeSupportBalance} from './dist/forge-support-balance.js';
 import {makePlayerHitArt} from './dist/player-hit-art.js';
 import assert from 'node:assert/strict';
@@ -48,7 +49,7 @@ import {applyArmorMaterials} from './dist/armor-materials.js';
 import {makeGait,buildFootIK,applyGroundedArt} from './dist/foot-gait.js';
 import {motionCues,isoRollAccent} from './dist/motion-lens.js';
 import {makeIdleDirector,applyIdleArt,IDLE_VARIANTS} from './dist/hero-idles.js';
-import {ROLL,DIRECTIONAL_ROLLS,createState,step,rollPose} from './dist/motion.js';
+import {ROLL,DIRECTIONAL_ROLLS,MAX_STAMINA,createState,step,rollPose} from './dist/motion.js';
 import {applyForgeDodgeRig,forgeDodgeLift} from './dist/forge-dodge-rig.js';
 import {runAudit} from './dist/audit-core.js';
 import {spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection} from './dist/practice.js';
@@ -93,13 +94,13 @@ assert(ArsenalRegistry.ARSENAL.every(x=>packets.get(x.id)||!ArsenalProps.arsenal
 let savedPrefs={equipment:'rivet',protocolId:'arc',quality:'steady',meshLevel:'base',screenWeatherIntensity:5,arenaAtmosphere:'off',filmEffects:false,filmMotion:false,bob:false,blur:false,trace:false,sky:'golden-dawn',art:'original',screenWeather:'off',gameTempo:115},railPacket=null;
 const localStorage={getItem:()=>JSON.stringify(savedPrefs),setItem:(k,v)=>{savedPrefs=JSON.parse(v);}};
 const primePrepared=(T,id)=>id==='lantern-glaive'&&railPacket?railPacket():packets.get(id)??false;
-const globals={makeLatestSelection,makeAllCastArt,fitArsenalRange,arsenalViewWindow,centerArsenalAssembly,...ArsenalRegistry,...ArsenalProps,...NewSpells,aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE,makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:testT,installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+const globals={makeLatestSelection,makeAllCastArt,fitArsenalRange,arsenalViewWindow,centerArsenalAssembly,...ArsenalRegistry,...ArsenalProps,...NewSpells,aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE,makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,makeRunWindFX,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:testT,installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,MAX_STAMINA,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
  primeArsenalProp:primePrepared,localStorage,document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>q.includes('prefers-reduced-motion')?reducedMedia:({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt,armoryIds,mode,scale,filmEnabled,filmMotion,graphics,dtFixed});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt,track,armoryIds,mode,scale,filmEnabled,filmMotion,graphics,dtFixed});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -119,6 +120,15 @@ try{
  const choices=ArsenalRegistry.ARSENAL.map(a=>a.id);
  assert.deepEqual(els.get('equipWeapon').children.map(o=>o.value),choices);
  assert.deepEqual(state().armoryIds,choices);
+ assert.equal(state().state.stamina,200);
+ assert.equal(state().track.style.transform,'scaleX(1)');
+ assert.equal(els.get('reserveValue').textContent,'200');
+ assert.equal(els.get('stamina')['aria-valuenow'],'200');
+ assert.equal(els.get('stamina')['aria-valuetext'],'200 of 200 reserve (100 percent)');
+ state().state.stamina=100;paint(0);
+ assert.equal(state().track.style.transform,'scaleX(0.5)');assert.equal(els.get('reserveValue').textContent,'100');
+ assert.equal(els.get('stamina')['aria-valuetext'],'100 of 200 reserve (50 percent)');
+ state().state.stamina=MAX_STAMINA;paint(0);
  assert.equal(state().lab.equipment,'sunken-crown');
  assert.equal(state().weaponPose.assetRoot().userData.arsenalId,'sunken-crown');
  assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(els.get('protocolSelect').value,'arc');
@@ -175,12 +185,12 @@ try{
   btn.events.pointerdown(touch);btn.events.pointerup(touch);frame(3);
   assert.equal(state().lab.heroFrame?.move?.action,moves[slot].action);
   assert.equal(canvas.dataset.attackMove,moves[slot].action);
-  assert.equal(state().state.stamina,100-ArsenalRegistry.arsenalMoveFor(state().lab.equipment,slot).cost);
+  assert.equal(state().state.stamina,MAX_STAMINA-ArsenalRegistry.arsenalMoveFor(state().lab.equipment,slot).cost);
  }
  els.get('reset').events.click();els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();frame(3);
  const variations=[];
  for(let i=0;i<4;i++){
-  state().state.stamina=100;
+  state().state.stamina=MAX_STAMINA;
   down('KeyJ');up('KeyJ');frame(2);
   assert.equal(state().lab.heroFrame?.move?.action,'rivet-sweep');
   variations.push(state().lab.heroFrame.presentationVariant);
@@ -428,13 +438,13 @@ try{
  const pendingRail=els.get('mode-rail').events.click();els.get('practiceClose').events.click();releaseRail(true);await pendingRail;
  assert.equal(state().practice.mode,'timing');assert.equal(state().lab.equipment,'sunken-crown');assert(!els.get('practiceDialog').open);
  railPacket=null;els.get('practice').events.click();await els.get('mode-rail').events.click();frame(4);
- assert.equal(state().practice.mode,'rail');assert.equal(state().lab.weapon,'survey');assert.equal(state().lab.equipment,'lantern-glaive');assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().weaponPose.assetRoot().userData.arsenalId,'lantern-glaive');assert.equal(els.get('attackChoices').hidden,true);
+ assert.equal(state().practice.mode,'rail');assert.equal(state().lab.weapon,'survey');assert.equal(state().lab.equipment,'lantern-glaive');assert.equal(state().state.stamina,MAX_STAMINA);assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().weaponPose.assetRoot().userData.arsenalId,'lantern-glaive');assert.equal(els.get('attackChoices').hidden,true);
  assert(Math.abs(Math.hypot(state().lab.mob.target.x-state().state.x,state().lab.mob.target.z-state().state.z)-3)<1e-6);
  frame(170);
  assert.equal(state().lab.drill.result,'would-hit');assert.equal(state().combatant.hp,100);
  els.get('retryRail').events.click();frame(3);assert.equal(state().lab.drill.phase,'ready');
  els.get('practice').events.click();els.get('mode-annex').events.click();frame(3);
- assert.equal(state().practice.mode,'annex');assert.equal(state().lab.weapon,'rivet');assert.equal(state().lab.equipment,'sunken-crown');assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().annex.charges,2);
+ assert.equal(state().practice.mode,'annex');assert.equal(state().lab.weapon,'rivet');assert.equal(state().lab.equipment,'sunken-crown');assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().annex.charges,2);assert.equal(state().state.stamina,MAX_STAMINA);
  assert(state().opponents.targets.every(t=>!t.group.visible));
  els.get('cast').events.click();frame(23);assert.equal(state().annex.charges,1);assert.equal(state().annex.phase,'marked');
  assert.equal(state().combatant.hp,100);assert.equal(state().lab.mob,null);
@@ -473,7 +483,7 @@ try{
   assert.equal(live.practice.mode,'combat');assert.equal(live.practice.endless,undefined);
   assert.deepEqual([live.state.x,live.state.z],[0,-7]);assert.equal(live.lab.mob,null);
   assert.equal(live.locked,null);assert.equal(live.lockRing.visible,false);
-  assert.equal(live.combatant.hp,100);assert.equal(live.state.stamina,100);
+  assert.equal(live.combatant.hp,100);assert.equal(live.state.stamina,MAX_STAMINA);
   assert.equal(live.combatant.attack,null);assert.equal(live.state.rollTime,null);
   assert.equal(visibleMachines().length,0);assert.equal(live.lab.weapon,'anvil');
   assert.equal(live.sky.stats().preset,'distant-thunder');
@@ -504,14 +514,25 @@ try{
  const measureTempo=(mode,value)=>{
   const control=els.get('gameTempo');control.value=String(value);control.events.change();
   els.get('practice').events.click();els.get('mode-'+mode).events.click();
-  const {x,z}=state().state;down('KeyW');frame(60);up('KeyW');
-  const data=state();return {distance:Math.hypot(data.state.x-x,data.state.z-z),ticks:data.practice.ticks};
+  const {x,z}=state().state;down('KeyW');frame(60);
+  if(mode==='combat')assert(state().world.getObjectByName('Full-pace body wind').visible,'full pace actual keyboard input activates wind');
+  up('KeyW');const data=state();return {distance:Math.hypot(data.state.x-x,data.state.z-z),ticks:data.practice.ticks};
  };
  const original=measureTempo('combat',100),faster=measureTempo('combat',115),fastest=measureTempo('combat',125);
  assert(faster.distance>original.distance*1.10&&faster.distance<original.distance*1.25);
  assert(fastest.distance>faster.distance);
  assert.equal(measureTempo('timing',100).ticks,measureTempo('timing',125).ticks);
  console.log('PASS game tempo: movement in one second (original/faster/fastest)',[original,faster,fastest].map(r=>r.distance.toFixed(2)).join('/'),'meters; guided drill ticks unchanged.');
+ // Actual floating/fixed joystick entry, reduced-motion and roll behavior.
+ els.get('practice').events.click();els.get('mode-combat').events.click();frame(2);
+ const runWindMesh=state().world.getObjectByName('Full-pace body wind'),runRect=stick.getBoundingClientRect(),rx=runRect.left+runRect.width*.5,ry=runRect.top+runRect.height*.5;
+ const runTouch=pointer(232,rx,ry),fullTouch=pointer(232,rx,ry-runRect.width);
+ stick.events.pointerdown(runTouch);stick.events.pointermove(fullTouch);frame(43);assert(runWindMesh.visible,'full joystick activates real movement wind');
+ reducedMedia.matches=true;frame(2);assert(!runWindMesh.visible);reducedMedia.matches=false;frame(22);assert(runWindMesh.visible);
+ down('Space');up('Space');frame(2);assert(state().state.rollTime!==null&&!runWindMesh.visible);
+ stick.events.pointercancel(fullTouch);frame(45);assert(!runWindMesh.visible);
+ els.get('reset').events.click();frame(2);assert(!runWindMesh.visible);
+ console.log('PASS Run wind through actual keyboard/joystick, Reduced Motion, roll and reset entry.');
  // Verify the hit-confirmed route's actual button cue and input.
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();
  els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();
@@ -522,7 +543,7 @@ try{
  const linkButton=els.get(attackControls[next.slot]);
  state().state.stamina=0;frame(1);assert.equal(linkButton.dataset.link,'false');
  opening.elapsed=opener.windup+opener.active+opener.recovery*next.finish+.001;
- state().state.stamina=100;paint(0);assert.equal(linkButton.dataset.link,'true');assert.equal(linkButton.dataset.ready,'true');
+ state().state.stamina=MAX_STAMINA;paint(0);assert.equal(linkButton.dataset.link,'true');assert.equal(linkButton.dataset.ready,'true');
  const follow=pointer(91,250,690);linkButton.events.pointerdown(follow);linkButton.events.pointerup(follow);frame(1);
  assert.equal(state().combatant.attack.spec.name,next.move.name);
  assert.equal(state().combatant.attack.spec.combo,true);assert.equal(linkButton.dataset.link,'false');
@@ -546,7 +567,7 @@ try{
  state().state.stamina=0;
  third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(6);third.events.pointerup(press);frame(12);
  assert.equal(state().combatant.attack,null);assert(!lastChargeArt.active,'denied release should return to guard');
- state().state.stamina=100;
+ state().state.stamina=MAX_STAMINA;
  // A held visual is not allowed to survive a browser/app lifecycle cut.
  // Ordinary pointerup/cancel still use the smooth presentation release.
  for(const eventName of ['blur','orientationchange','visibilitychange']){

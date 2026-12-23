@@ -166,9 +166,9 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 }
 /* Combat uses the same gestures; leave the footer to the reserve readout. */
 #game:has(#attack:not([hidden])) #touchHint{display:none}
-/* Quiet reserve notch marks the 25-point dodge gate. */
+/* Quiet reserve notch marks the 25-point dodge gate of the 200-point capacity. */
 #stamina .track{position:relative}
-#stamina .track:after{content:"";position:absolute;left:25%;top:-2px;width:1px;height:6px;background:#f4e5b6;opacity:.78}
+#stamina .track:after{content:"";position:absolute;left:12.5%;top:-2px;width:1px;height:6px;background:#f4e5b6;opacity:.78}
 @media (pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #game:has(#attack:not([hidden])) #stamina .reserve-long{display:none}
  #game:has(#attack:not([hidden])) #stamina>span{white-space:nowrap}

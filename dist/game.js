@@ -3,6 +3,7 @@ import {fitArsenalRange,arsenalViewWindow,centerArsenalAssembly} from './arsenal
 import {makeForgePresentationClock} from './forge-presentation-clock.js';
 import {makePlayerHitArt} from './player-hit-art.js';
 import {makeForgeMotionTrace} from './forge-motion-trace.js';
+import {makeRunWindFX} from './run-wind-fx.js';
 import {makePerformanceSelector} from './forge-performance-variants.js';
 import {makeForgeCharge,beginForgeCharge,releaseForgeCharge,clearForgeCharge,forgeChargeCue,forgeChargedMoveFor} from './forge-charge.js';
 import {spellMode,redeemFlux,guardedHit} from './combat-spells.js';
@@ -21,7 +22,7 @@ import {makeCharacterInkOutline} from './character-ink-outline.js';
 import {makeArenaLights} from './arena-lights.js';
 import {createNightFx} from './night-fx.js';
 import {makeArenaHorizon} from './arena-horizon.js';
-import {ROLL,DIRECTIONAL_ROLLS,step,rollPose} from './motion.js';
+import {ROLL,DIRECTIONAL_ROLLS,MAX_STAMINA,step,rollPose} from './motion.js';
 import {applyForgeDodgeRig,forgeDodgeLift} from './forge-dodge-rig.js';
 import {describeDodgeTrace,makeDodgeTrace,traceDodge} from './dodge-trace.js';
 import {makeHeroLinkages} from './hero-linkages.js';
@@ -104,7 +105,7 @@ if(!await prepareEquipment(bootEquipment)){
 
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
-let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null,post=null;
+let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null,runWind=null,post=null;
 let filmEnabled=preferences.filmEffects!==false,filmMotion=preferences.filmMotion!==false,filmBudget=true;
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
@@ -225,6 +226,7 @@ function styledArmament(...args){const prop=createArsenalProp(...args);if(styles
 const mobPose=makeCombatMobs(T,world,opponents,styledArmament);
 const contactFX=makeCombatFX(T,world),soundButton=by('weaponSound');
 motionTrace=makeForgeMotionTrace(T,world);
+runWind=makeRunWindFX(T,world);
 let soundPending=false,soundRequest=0;
 const weaponSound=makeWeaponSound(window,state=>{
  soundButton.textContent=state==='on'?'Combat sound on':state==='resume'?'Resume combat sound':'Combat sound off';
@@ -861,7 +863,7 @@ addEventListener('keyup',e=>keys.delete(e.code));
 function clearAttackInput(){
  const id=attackID,owner=attackOwner;attackID=null;attackOwner=null;owner?.classList?.remove('held');clearForgeCharge(forgeCharge);releaseCapture(owner,id);
 }
-function clearInput(){chargePerformance.reset();if(rollQueued||combatInput.action==='roll')traceDodge(firstDodge,'cancel',performance.now());keys.clear();clearStick();clearLook();clearRoll();clearOrbit();clearAttackInput();clearBuffer(combatInput);rollQueued=false;attackQueued=false;attackSlot=0;attackCharged=false;cancelAnnexCast(annex);protocol.pending=null;}
+function clearInput(){runWind?.clear();chargePerformance.reset();if(rollQueued||combatInput.action==='roll')traceDodge(firstDodge,'cancel',performance.now());keys.clear();clearStick();clearLook();clearRoll();clearOrbit();clearAttackInput();clearBuffer(combatInput);rollQueued=false;attackQueued=false;attackSlot=0;attackCharged=false;cancelAnnexCast(annex);protocol.pending=null;}
 function requestAttack(slot,charged=false){
  if(isPaused()||!combatMode()||lab.drill&&slot!==0)return false;
  if(focusIds())return castWith(focusIds()[slot]);
@@ -1042,7 +1044,7 @@ function startDuel(id,rehearsal=false){
   state=spawnPractice();viewX=state.x;viewZ=state.z;
  }
  // Respawning is possible after either defeat. Keep camera preferences, not momentum.
- state.vx=state.vz=0;state.move=0;state.heading=targetBearing(state.x,state.z,pt);state.rollTime=null;state.iFrames=false;state.stamina=100;gait.reset(state);
+ state.vx=state.vz=0;state.move=0;state.heading=targetBearing(state.x,state.z,pt);state.rollTime=null;state.iFrames=false;state.stamina=MAX_STAMINA;gait.reset(state);
  deployMachine(id,target,pt);
  announceCombat(target.name+(pt.reposition?' · Staged at the dock':' · Deployed'));
  by('report').close();paintCombat();
@@ -1211,7 +1213,7 @@ function advance(){
   const heldTorque=torqueForSwing(lab.heroFrame);
   stepDampedSpring(gripWeight,(lean*.30+heldTorque)*load.inertia,dtFixed,load.springHz,load.maxDeflection);
  }
- gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null,!!locked);
+ gait.step(state,dtFixed,state.x-oldX,state.z-oldZ,state.rollTime!==null,!!locked,fixedBounds());
  rollQueued=false;const started=state.rolls>previous;if(started){rolled=true;traceDodge(firstDodge,'commit',performance.now());}
  if(wasRolling&&state.rollTime===null)traceDodge(firstDodge,'finish',performance.now());if(state.move>.32)moved=true;
  if(!inLab)stepPractice(practice,{x:state.x,z:state.z,lock:locked?.id??null,started,finished:wasRolling&&state.rollTime===null});
@@ -1302,7 +1304,7 @@ function playArmoryMove(replay=false){
  if(arsenalIsFocus(id)){
   const slots=arsenalFocusSlots(id),slot=replay?armoryMotion.lastSlot:armoryMotion.next++%slots.length,spell=slots[slot],spec=ALL_SPELLS[spell],heading=lab.heroFrame?.yaw??(locked?targetBearing(state.x,state.z,locked):state.heading);
   // Private visual fixture: never writes live state, live target, reserves or cooldown.
-  const player={x:state.x,z:state.z,heading,stamina:100};
+  const player={x:state.x,z:state.z,heading,stamina:MAX_STAMINA};
   const target={actor:{hp:100},target:{x:player.x+1.85*Math.sin(heading),z:player.z+1.85*Math.cos(heading),height:1.25,yaw:heading},collider:{radius:.45}};
   const sample=makeAllSpellState();requestAllSpell(sample,spell,player,target,target.target,false,{equipment:id});
   armoryMotion.lastSlot=slot;armoryMotion.cast={protocol:sample,player,target,clock:0,duration:spec.windup+(spec.duration??(spell==='shell'?1.65:1.12))+.12};
@@ -1549,6 +1551,11 @@ function render(now){
  motionTrace.update(lab.heroFrame,{weapon:lab.weapon,equipment:lab.equipment,propAt:weaponPose.traceProp,reduced:reduce.matches,
   enabled:toggles.trace&&actor.visible&&inLab&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&combatant.hp>0&&!viewSnap&&!hitArt.active,
   moving:gait.data.move,x:state.x,z:state.z,rolling:!!r});
+ // Current input plus post-collision travel, never just a pressed joystick.
+ const windIntent=isoAxes(stickX+(key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0),stickZ+(key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0),presentedIso?.yaw??cameraYaw);
+ runWind.update(dt,{speed:gait.data.lastSpeed,travelX:gait.data.dx,travelZ:gait.data.dz,intentX:windIntent.x,intentZ:windIntent.z,torso:hero.rig.torso,
+  enabled:actor.visible&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&!viewSnap&&!rollQueued&&!motionFrame&&!hitArt.active&&!castArt.active&&!chargeArt.active&&!protocol.pending&&combatant.hp>0,
+  rolling:!!r,reduced:reduce.matches,ink:comicOn});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
  contact.visible=actor.visible;contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
@@ -1685,8 +1692,8 @@ function render(now){
  if(objective.dataset.go!==pulse)objective.dataset.go=pulse;
  if(rollButton.dataset.go!==pulse)rollButton.dataset.go=pulse;
  if(rollReadiness.textContent!==readiness)rollReadiness.textContent=readiness;
- const reserve=String(Math.round(state.stamina)),bar='scaleX('+(Number(reserve)/100)+')';
- if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);hudCost(reserveValue,reserve);}
+ const reserve=String(Math.max(0,Math.min(MAX_STAMINA,Math.round(state.stamina)))),bar='scaleX('+(Number(reserve)/MAX_STAMINA)+')';
+ if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);reserveMeter.setAttribute('aria-valuetext',reserve+' of '+MAX_STAMINA+' reserve ('+Math.round(Number(reserve)*100/MAX_STAMINA)+' percent)');hudCost(reserveValue,reserve);}
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  const visualTime=comparing?motionCompare.lightTime:elapsed;
  arena.update?.(visualTime);mistMaterial.uniforms.time.value=visualTime;

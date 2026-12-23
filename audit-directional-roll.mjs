@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {ROLL,DIRECTIONAL_ROLLS,createState,classifyRollDirection,rollPose,rollTravel,step} from './dist/motion.js';
+import {ROLL,DIRECTIONAL_ROLLS,MAX_STAMINA,createState,classifyRollDirection,rollPose,rollTravel,step} from './dist/motion.js';
 
 const stepTime=1/60;
 const approx=(a,b,e=1e-9)=>assert(Math.abs(a-b)<=e,`${a} should equal ${b}`);
@@ -57,7 +57,7 @@ audit('All directions and variants retain 25 stamina, shared duration, and the o
   const p=DIRECTIONAL_ROLLS[direction][variant], aim=vector(side,forward,.72);
   assert(Object.isFrozen(p));
   assert.equal(s.rollVariant,variant);assert.equal(s.rollDirection,direction);
-  assert.equal(s.rolls,1);assert.equal(s.stamina,75);
+  assert.equal(s.rolls,1);assert.equal(s.stamina,MAX_STAMINA-25);
   assert.deepEqual(trace.map(t=>t[3]),baseline);
   approx(s.x,aim.x*p.distance);approx(s.z,aim.z*p.distance);
   assert(trace.length===Math.ceil(ROLL.duration/stepTime));
@@ -92,13 +92,13 @@ audit('Independent deterministic variation cycles; denied and legacy rolls canno
    const inDir={...p,roll:true,rollReferenceYaw:yaw,directionalRoll:true};
    s.x=s.z=0;s.stamina=23;s.rollTime=null;
    const before=s.rollPattern;step(s,inDir,0);assert.equal(s.rollPattern,before);
-   s.stamina=100;step(s,inDir,stepTime,30);
+   s.stamina=MAX_STAMINA;step(s,inDir,stepTime,30);
    assert(s.rollSpec);assert.equal(s.rollVariant,counts[dir]++%3);
    const chosen=s.rollSpec, updated=s.rollPattern;
    for(let i=0;s.rollTime!==null&&i<80;i++)step(s,inDir,stepTime,30);
    assert.equal(s.rollPattern,updated);
    if(accept&&dir==='back'){
-    s.stamina=100;step(s,{...inDir,directionalRoll:false},stepTime,30);
+    s.stamina=MAX_STAMINA;step(s,{...inDir,directionalRoll:false},stepTime,30);
     assert.equal(s.rollPattern,updated);assert.equal(s.rollSpec,null);
     for(let i=0;s.rollTime!==null&&i<80;i++)step(s,{roll:false},stepTime,30);
    }
@@ -138,7 +138,7 @@ audit('Variable frame partitions preserve total displacement and retained bounda
   const predicted=simulate(x,z,-2.277,{dt});
   approx(Math.hypot(predicted.s.x,predicted.s.z),predicted.s.rollSpec.distance);
  }
- const s=createState();s.z=17.34;s.stamina=100;
+ const s=createState();s.z=17.34;s.stamina=MAX_STAMINA;
  step(s,{x:.1,z:1,roll:true,directionalRoll:true,rollReferenceYaw:0},stepTime,17.37);
  for(let i=0;i<50;i++){
   step(s,{x:-1,z:0,roll:false},stepTime,17.37);

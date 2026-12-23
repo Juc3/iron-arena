@@ -1,4 +1,5 @@
 export const TOP_SPEED=2.85;
+export const MAX_STAMINA=200;
 export const ROLL = Object.freeze({duration:.68, activeStart:.07, activeEnd:.49, iframeStart:.13, iframeEnd:.31, distance:3.15})
 const PI=Math.PI, TAU=PI*2;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -28,7 +29,7 @@ export function classifyRollDirection(x,z,facingYaw=0){
  return Math.abs(f)+1e-10>=Math.abs(left)?(f>=0?'forward':'back'):(left>0?'left':'right');
 }
 export function createState(){
- return {x:0,z:7,vx:0,vz:0,heading:0,phase:0,rollTime:null,rollX:0,rollZ:1,rolls:0,stamina:100,iFrames:false,move:0,
+ return {x:0,z:7,vx:0,vz:0,heading:0,phase:0,rollTime:null,rollX:0,rollZ:1,rolls:0,stamina:MAX_STAMINA,iFrames:false,move:0,
   rollDirection:null,rollVariant:0,rollSpec:null,rollPattern:0};
 }
 export function rollPose(t,plan){
@@ -85,7 +86,7 @@ export function step(s,input,dt,radius=17){
   let speed=Math.hypot(s.vx,s.vz);
   if(!Number.isFinite(input.faceYaw)&&norm>.13)s.heading+=angleDiff(s.heading,Math.atan2(x,z))*(1-Math.exp(-16*dt));
   s.x+=s.vx*dt;s.z+=s.vz*dt;s.move=clamp(speed/TOP_SPEED);
-  s.phase+=speed*dt*(TAU/1.72);s.stamina=Math.min(100,s.stamina+29*dt);s.iFrames=false;
+  s.phase+=speed*dt*(TAU/1.72);s.stamina=Math.min(MAX_STAMINA,s.stamina+29*dt);s.iFrames=false;
  }
  if(Number.isFinite(input.faceYaw))s.heading=input.faceYaw;
  let d=Math.hypot(s.x,s.z);

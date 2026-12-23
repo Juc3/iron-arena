@@ -1,4 +1,5 @@
 // Original Foundry protocols, intentionally separate from target selection.
+import {MAX_STAMINA} from './motion.js';
 export const SPELLS=Object.freeze({
  arc:Object.freeze({name:'Arc Lance',cost:31,windup:.36,cooldown:3.3,reach:7.2,damage:15,description:'Launch a straight bolt at the locked machine. It can miss.'}),
  flux:Object.freeze({name:'Flux Pin',cost:13,windup:.28,cooldown:4.2,reach:5,description:'Slow the locked machine’s approach. Your next melee hit clears the mark and returns reserve.'}),
@@ -51,7 +52,7 @@ export function stepSpell(s,p,m,dt,locked=m?.target){
 export function redeemFlux(s,m,p,cost){
  if(!s.mark||s.mark.target!==m)return 0;
  s.mark=null;
- const refund=Math.min(8,Math.ceil(cost*.35),100-p.stamina);p.stamina+=refund;return refund;
+ const refund=Math.min(8,Math.ceil(cost*.35),Math.max(0,MAX_STAMINA-p.stamina));p.stamina+=refund;return refund;
 }
 export function guardedHit(s,frame){
  return s.shell>0&&frame?.canHit?{...frame,move:{...frame.move,damage:Math.ceil(frame.move.damage*.5)}}:frame;
