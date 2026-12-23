@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Independent visual-reference audit (in progress)
+
+- [Audit evidence, failed visual criteria and acceptance gates](research/visual-reference-audit-002.md). Exact Eclipse Crucible and Effects Lab snapshots are under independent review following playtest feedback; a real phone-sized WebKit render confirms a nearly featureless floor. Previous geometry and pooled-effects tests do not establish reference fidelity. The review separates candidate changes from release validation; no gameplay, deployment or version change.
+
 ## 2026-12-23 UTC — Eclipse Crucible and visual running refinement (0.0.2)
 
 - [Eclipse Crucible verified build](https://github.com/Juc3/iron-arena/commit/4e4b5255b15e10fdc23e4e5e7b93b3382c9c48a4) ([branch](https://github.com/Juc3/iron-arena/tree/lab/eclipse-crucible)): owner selected the Eclipse concept and the separate owner-only playtest is live. Roman terraces, monumental mechanical furnace portal, paired sentinels, five broken vault ribs, eight grounded lamp supports, original wet basalt radial laurel, and dark industrial skyline. 55 arena batches, 98,540 main and 33,140 shadow triangles; 564 radial seam pairs verified (<2 micrometers), 1,280 actor/target view rays with no occlusion. No change to movement bounds, combat, controls, stamina or version. 109 automated commands passed; 13 hosted asset checks matched. Offline geometry and material renders inspected; physical iPhone and actual hosted browser rendering unverified (owner sign-in wall).
