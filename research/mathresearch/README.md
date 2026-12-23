@@ -19,6 +19,7 @@ December 22, 2026 · [Arsenal Lab R4 source](https://github.com/Juc3/iron-arena/
 | How do motion, defense, reinforcement and enemy cycles interact? | [Dark Souls I, II and III](dark-souls.md) |
 | How do temporary upgrades, room pressure and voluntary difficulty work? | [Hades I and II](hades.md) |
 | What should be tried and what should remain fixed? | [Design options and failure checks](design.md) |
+| How do approach distance and arena walls change a caster’s survival? | [Spell and movement study](cast-study.md) |
 | How do I reproduce the combat experiments? | [Experimental method and limitations](method.md) |
 | What does each melee route actually buy? | [105 weapon routes](weapons.csv) · [320 outgoing thresholds](thresholds.csv) · [10 incoming attacks](incoming.csv) |
 | How sensitive are the breakpoints? | [0–30% sweep](sweep.csv) · [Custom calculator](sweep.py) |

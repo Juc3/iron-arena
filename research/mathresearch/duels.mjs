@@ -2,6 +2,9 @@
 // node duels.mjs 8 0 live > /tmp/live.csv
 // Arguments: number of paired seeds, offset, comma-separated scenarios (default all).
 // Add 'cast' as a fourth argument to isolate the four offensive Cast choices on all five foci.
+// 'close' and 'kite' instead use Glass Choir to change only the movement rule.
+// 'wall' and 'runway' use the kite rule with different available retreat distances.
+// 'line' repeats wall with no lateral offset.
 // No rendering, file writes, input buffers or changes to imported data.
 import assert from 'node:assert/strict';
 import {ARSENAL, arsenalMoveFor} from '../../dist/arsenal-registry.js';
@@ -27,8 +30,11 @@ const [nArg='2',startArg='0',which=Object.keys(scenarios).join(',')]=process.arg
 const n=Number(nArg), offset=Number(startArg);
 assert.ok(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(offset)&&offset>=0);
 const policies=['press','react'];
-const castProbe=process.argv[5]==='cast';
-const builds=castProbe?ARSENAL.filter(x=>x.spells).flatMap(item=>
+const mode=process.argv[5]??'slots';
+assert.ok(['slots','cast','close','kite','wall','runway','line'].includes(mode));
+const retreat=['kite','wall','runway','line'].includes(mode);
+const castProbe=mode!=='slots';
+const builds=castProbe?ARSENAL.filter(x=>x.spells&&(mode==='cast'||x.id==='glass-choir')).flatMap(item=>
   ['arc','halo','sparks','waltz'].map(spell=>({item,spell,skill:spell})))
   : ARSENAL.flatMap(item=>
   item.spells ? item.spells.filter(s=>!['flux','shell'].includes(s)).map(spell=>({item,spell,skill:spell}))
@@ -48,7 +54,9 @@ function duel({item,move,spell},id,seed,policy,scenario) {
     actor:createCombatant(id,scale(HP[id],eh)),collider:{radius:id==='rook'?Math.max(1.38,radius):radius},
     body:createForgeBody(id),serial:id==='kilnback'?1:0,age:0,check:0,seek:0,travel:0};
   const hero=createCombatant('praetor',scale(100,ph)),s=createState(),protocol=makeAllSpellState();
-  s.x=(noise(seed,1)-.5)*1.6;s.z=0;
+  s.x=mode==='line'?0:(noise(seed,1)-.5)*1.6;
+  s.z=(mode==='wall'||mode==='line')?-16:mode==='runway'?8:0;
+  m.target.z+=s.z;
   const load=armamentPhysics(item.family).mass, bound=limit-m.collider.radius-.12;
   let enemyAttempts=0,enemyHits=0,starts=0,hits=0,damageTaken=0,spent=0,blocked=0;
   const earliest=Math.floor(noise(seed,2)*18);
@@ -75,7 +83,9 @@ function duel({item,move,spell},id,seed,policy,scenario) {
     const active=hero.attack,oldX=s.x,oldZ=s.z,wasRolling=s.rollTime!==null,before=s.stamina;
     const freedom=active?(prev?.phase==='recovery'?.38:.12)*(1-load*.21):protocol.pending?.36:1;
     // Approach, then hold. Reactive pilots roll to the side when able.
-    const approach=d>reach-.12?1:0,axis=evade?yaw+dir*Math.PI/2:yaw;
+    const stop=mode==='close'?2.23:reach-.12;
+    const approach=d>stop?1:(retreat&&d<stop-.45?-1:0);
+    const axis=evade?yaw+dir*Math.PI/2:yaw;
     const speed=freedom*(evade?1:approach);
     step(s,{x:speed*Math.sin(axis),z:speed*Math.cos(axis),roll,directionalRoll:true,rollReferenceYaw:yaw,faceYaw:yaw},dt,limit);
     if(active)s.stamina=before;
