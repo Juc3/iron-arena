@@ -29,7 +29,7 @@ export const RELIC_TRACE_STATIONS=Object.freeze({
 // One contiguous five-column ribbon per hand. The narrow luminous crest
 // and colored wake share a draw so paired relics still cost only two draws.
 const COUNT=8,COLUMNS=5,MAX_VERTICES=COUNT*COLUMNS,SEGMENT_INDICES=(COLUMNS-1)*6,MAX_INDICES=(COUNT-1)*SEGMENT_INDICES;
-const ACROSS=Object.freeze([0,.20,.65,.86,1]),ALPHA=Object.freeze([.055,.49,.73,1,.07]);
+const ACROSS=Object.freeze([0,.20,.65,.86,1]),ALPHA=Object.freeze([.08,.82,.97,1,.12]);
 export const TRACE_BUDGET=Object.freeze({lanes:2,maxSamples:COUNT,columns:COLUMNS,maxDraws:2,maxTriangles:112,maxAlpha:.48});
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function makeForgeMotionTrace(T,world){
@@ -55,13 +55,15 @@ export function makeForgeMotionTrace(T,world){
     // Existing strip spans actual mounted blade vertices. Narrow hot
     // ridge above HDR threshold plus a textured colored wake. No range
     // expansion, extra geometry, or contact inference.
-    float ridge=1.-smoothstep(.015,.16,abs(vTraceUv.x-.86));
-    float flow=.68+.32*sin(vTraceUv.y*23.+vTraceUv.x*17.);
-    diffuseColor.rgb*=1.+(4.8*ridge+1.3*flow)*(1.-vTraceUv.y*.42);
-    diffuseColor.a*=.82+.18*flow;
+    float wave=.035*sin(vTraceUv.y*24.)+.025*sin(vTraceUv.y*47.);
+    float ridge=1.-smoothstep(.012,.095,abs(vTraceUv.x-.86-wave));
+    float body=1.-smoothstep(.15,.51,abs(vTraceUv.x-.48+wave));
+    float flow=.76+.24*sin(vTraceUv.y*23.+vTraceUv.x*17.);
+    diffuseColor.rgb*=1.+(1.8*ridge+1.35*body*flow)*(1.-vTraceUv.y*.42);
+    diffuseColor.a*=.80+.20*flow;
    `);
   };
-  material.customProgramCacheKey=()=> 'iron-mounted-ribbon-v2';
+  material.customProgramCacheKey=()=> 'iron-mounted-ribbon-v3';
   const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=-5;group.add(mesh);
   return {mesh,geo,position,color,traceUV,history:new Float32Array(COUNT*6),timestamps:new Float64Array(COUNT),head:0,size:0,cachedProp:null,cachedNode:null};
  }
@@ -109,10 +111,10 @@ export function makeForgeMotionTrace(T,world){
    const age=clamp((t-l.timestamps[j])/q.life,0,1);
    // Taper the older wake toward the outer station; the newest sample
    // stays on the live mesh, both ends exactly as sampled.
-   const taper=i===n-1?1:1-age*.64;
-   let opacity=(1-age)*(1-age)*q.alpha*envelope*gain;
+   const taper=i===n-1?1:1-age*.39;
+   let opacity=Math.pow(1-age,1.45)*q.alpha*envelope*gain;
    if(celMode)opacity=opacity>q.alpha*.48?q.alpha*.72:opacity>q.alpha*.16?q.alpha*.34:0;
-   if(i===n-1)opacity*=.50;
+   if(i===n-1)opacity*=.71;
    for(let v=0;v<COLUMNS;v++){
     const m=1-(1-ACROSS[v])*taper,k=(i*COLUMNS+v),dst=k*3,c=k*4;
     for(let xyz=0;xyz<3;xyz++)l.position.array[dst+xyz]=h[src+xyz]+(h[src+3+xyz]-h[src+xyz])*m;
