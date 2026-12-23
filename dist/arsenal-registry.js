@@ -30,7 +30,10 @@ export const arsenalFamily=id=>arsenalEntry(id)?.family??id;
 export const arsenalIsNew=id=>Object.hasOwn(newById,id);
 export const arsenalIsFocus=id=>!!arsenalEntry(id)?.spells;
 export const arsenalFocusSlots=id=>arsenalEntry(id)?.spells??null;
-const focusPoints=Object.freeze({'glass-choir':[0,.70,0],'cinder-orrery':[0,.71,0],'null-canticle':[0,1.284,0],'sable-codex':[0,0,.345],'thunder-reliquary':[0,.355,.243]});
+const FOCUS_DAMAGE_PROTOCOLS=new Set(['arc','sparks','waltz','halo']);
+export function focusCastCooldownFactor(equipment,id){const slots=arsenalFocusSlots(equipment);return slots?.includes(id)&&FOCUS_DAMAGE_PROTOCOLS.has(id) ? .8 : 1;}
+// Measured local lens/core/leaf centers on the versioned authored packets.
+const focusPoints=Object.freeze({'glass-choir':[0,.464,.079],'cinder-orrery':[0,.666,0],'null-canticle':[0,1.263,0],'sable-codex':[0,.015,.299],'thunder-reliquary':[0,.355,.183]});
 export const arsenalFocusPoint=id=>Object.hasOwn(focusPoints,id)?focusPoints[id]:null;
 // Preserve family and original clocks. Oathglass opts into a new fictional
 // narrow light-point presentation; other props keep family footprint.

@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Arsenal R5 verified release (0.0.2 experimental branch)
+- Final fifteen original concept-derived models, reference-facing standalone Studio views, all twenty equipment selections, and three new area protocols. Original five and prior builds preserved.
+- R5e Arcana detail and exact cue positions; Carillon outer bell normals and side relief; native gzip Heavy packet transport with raw fallback; source-facing Eclipse viewer-only ordering.
+- Assigned damaging focus spells recharge 20% faster; no damage, reserve, timing, support or unassigned changes. Final 96-command local chain passed before interruption, all 15 true-tier samples and software phone-size WebKit passed. Runtime recovered byte-for-byte and published separately; physical iPhone remains unverified.
+- [Release and recovery evidence](research/arsenal-r5-release.md) · [Exact runtime manifest](research/arsenal-r5-audits/runtime-manifest.json).
+
 ## 2026-12-22 — Arsenal R4 concept fidelity, true-tier QA and Relic review (0.0.2 experimental branch)
 - Preserved the original five and existing live build. Continued art-first revisions of all fifteen separate original models, notably open Lantern colonnade, Carillon bell detail, Glass source-contour/color, Cinder arched collar, and Null source-shaped crown/crystal. Lazy per-item Blade/Heavy/Arcana records and exact independent toolchain reports retained.
 - New optional Relic view in Armory opens the actual held model in a clean neutral 3D scene, without the character blocking it. Orbit, Studio finish, and panel-aware portrait/landscape framing; return restores prior mounted view and world settings. New mapped concept materials retain more source hue in stepped Ink & Brass lighting. Actual corrected four-relic mounted/front/orbit/Studio/restore browser gate passed.

@@ -1,3 +1,4 @@
+import {transferHeavyPacket} from './heavy-packet-transfer.js';
 /**
  * Iron Arena • Concept-first ceremonial artifacts.
  * Original fictional digital inventory props; all coordinates are game units.
@@ -27,6 +28,8 @@ const projected={
  'carillon-shaft':{box:[1069,327,1123,750],uv:(x,y)=>[1096+x*547,327+(.57-y)*479]},
  'carillon-finial':{box:[1018,750,1175,902],uv:(x,y)=>[1095+x*730,825-(y+.361)*1050]},
  'carillon-clapper':{box:[958,371,1007,419],uv:(x,y)=>[982+(x-(x<0?-.206:.206))*515,395-(y-.607)*605],glow:.32},
+ 'carillon-bell-side':{box:[1350,232,1508,391],uv:(x,y,z)=>[1428+z*515,236+(.868-y)*600]},
+ 'carillon-finial-side':{box:[1390,735,1466,906],uv:(x,y,z)=>[1428+z*1550,825-(y+.361)*1200]},
  'carillon-side':{box:[1352,100,1509,405],uv:(x,y,z)=>[1430+z*523,100+(1.014-y)*747]},
  'caldera-head':{box:[1096,62,1401,414],uv:(x,y)=>[1307-x*552,62+(1.008-y)*809]},
  'caldera-shaft':{box:[1269,348,1340,752],uv:(x,y)=>[1306+x*666,348+(.67-y)*410]},
@@ -216,7 +219,11 @@ function template(T,id){
   const e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()));
   tube(role,c,r,r,d.length(),mid.x,mid.y,mid.z,{rx:e.x,ry:e.y,rz:e.z},s);
  }
- function lathe(role,c,profile,x=0,y=0,z=0,o={},segments=24){add(role,c,new T.LatheGeometry(profile.map(a=>new T.Vector2(...a)),segments),x,y,z,o);}
+ function lathe(role,c,profile,x=0,y=0,z=0,o={},segments=24){
+  const g=new T.LatheGeometry(profile.map(a=>new T.Vector2(...a)),segments);
+  if(o.flipFaces){const idx=g.index.array,n=g.attributes.normal.array;for(let i=0;i<idx.length;i+=3){const b=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=b;}for(let i=0;i<n.length;i++)n[i]=-n[i];}
+  add(role,c,g,x,y,z,o);
+ }
  function oval(role,c,x,y,z,rx,ry,rz=0){
   // A faceted sculptural foil in the object's XY plane.
   panel(role,c,[[0,-1],[-.45,-.55],[-.64,0],[-.39,.56],[0,1],[.39,.56],[.64,0],[.45,-.55]].map(([u,v])=>[u*rx,v*ry]),.003,.001,x,y,z,{rz});
@@ -288,9 +295,9 @@ function template(T,id){
   for(const [y,r] of [[.544,.052],[.626,.068],[.692,.082],[-.307,.049]])collar(y,r,.023);
   // The source's broad circular finial remains open. Oval scaling in the
   // compact grip rig retains clear negative space and real bevel thickness.
-  clockHead=true;projection='carillon-finial';
+  clockHead=true;projection='carillon-finial';projectionSide='carillon-finial-side';
   annulus(.098,.064,.066,.041,.034,0,-.361,0);
-  projection=null;
+  projection=null;projectionSide=null;
   ring('metal','bronze',.055,.007,0,-.361,.019,{sx:1.70,sy:1.10},TAU,28);
   ring('metal','edge',.036,.004,0,-.361,.020,{sx:1.85,sy:1.13},TAU,24);
   for(const side of [-1,1]){
@@ -324,8 +331,8 @@ function template(T,id){
    // Closed curved lathe profile doubles back on itself to create actual visible
    // bell cavity, rather than an opaque cone. Distinct relief sits outside it.
    const p=[[.052,.868],[.058,.839],[.079,.824],[.092,.812],[.097,.763],[.105,.710],[.124,.666],[.143,.637],[.146,.620],[.136,.616],[.124,.625],[.120,.642],[.098,.691],[.087,.75],[.078,.805],[.05,.816],[.05,.868],[.052,.868]];
-   projection='carillon-bell';projectionSide='carillon-side';lathe('metal','bronze',p.slice(0,9),x);projection=null;projectionSide=null;
-   lathe('bell-interior','darkBronze',[p[8],...p.slice(9),p[0]],x);
+   projection='carillon-bell';projectionSide='carillon-bell-side';lathe('metal','bronze',p.slice(0,9),x,0,0,{flipFaces:true});projection=null;projectionSide=null;
+   lathe('bell-interior','darkBronze',[p[8],...p.slice(9),p[0]],x,0,0,{flipFaces:true});
    tube('metal','darkBronze',.069,.085,.022,x,.82,0);
    for(const [y,r] of [[.8,.096],[.775,.101],[.661,.134],[.64,.146]])ring('metal','brass',r,.004,x,y,0,{rx:PI/2},TAU,30);
    // Ivory panels around bell lips, accented with arch-shaped strips.
@@ -794,13 +801,8 @@ export function cacheHeavyPacket(T,id,buffer){
  const root=decodeHeavyPacket(T,buffer,id);byId.set(id,root);return root;
 }
 async function fetchHeavyPacket(id){
- const controller=new AbortController();let timer;
- try{
-  return await Promise.race([
-   (async()=>{const response=await fetch(new URL('./arsenal-models/heavy/'+id+'.iah',import.meta.url),{signal:controller.signal});return response.ok?await response.arrayBuffer():null;})(),
-   new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(null);},HEAVY_ASSET_TIMEOUT);})
-  ]);
- }finally{clearTimeout(timer);}
+ const result=await transferHeavyPacket(id,new URL('./arsenal-models/heavy/',import.meta.url),{timeout:HEAVY_ASSET_TIMEOUT});
+ return result?.bytes??null;
 }
 export async function primeHeavy(T,id){
  if(!HEAVY_PROP_IDS.includes(id))return false;

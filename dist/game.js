@@ -45,7 +45,7 @@ import {ART_STYLES,makeArtStyles} from './art-styles.js';
 import {makeModelDensity} from './model-density.js';
 import {ARMAMENT_ART} from './combat-art.js';
 import {createArsenalProp,poseArsenalDetail,primeArsenalProp,arsenalRequiresPrepared} from './arsenal-props.js';
-import {ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
+import {ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,focusCastCooldownFactor,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
 import {makeCombatPose} from './combat-pose.js';
 import {FORGE_MOVES,forgeMoveFor} from './forge-moves.js';
 import {sampleForgeStance} from './forge-stance.js';
@@ -368,7 +368,7 @@ function updateArmoryRecord(id){
  const art=arsenalEntry(id),spec=arsenalBase(id),family=art.family;
  by('recordArchive').textContent=art.concept?'Expansion · '+(art.spells?'Arcana focus':'Foundry relic'):art.archive;
  by('recordName').textContent=art.name;by('recordStory').textContent=art.story;
- by('recordStats').textContent=art.spells?art.role+' · 3 protocol shortcuts · shared reserve/cooldown':art.role+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach · '+armamentPhysics(family).mass.toFixed(2)+' relative load · 3 moves'+(art.concept?' · '+WEAPONS[family].name+' motion family':'');
+ by('recordStats').textContent=art.spells?art.role+' · 3 shortcuts · shared reserve · assigned damage recharges 20% sooner':art.role+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach · '+armamentPhysics(family).mass.toFixed(2)+' relative load · 3 moves'+(art.concept?' · '+WEAPONS[family].name+' motion family':'');
  const records=art.spells?art.spells.map(id=>({name:abilityName(id),cost:ALL_SPELLS[id].cost,description:abilityDescription(id,true)})):arsenalMoves(id);
  by('recordMoves').replaceChildren(...records.map((move,i)=>{
   const row=document.createElement('li'),key=document.createElement('kbd'),name=document.createElement('strong'),data=document.createElement('small');
@@ -384,7 +384,7 @@ function updateArmoryRecord(id){
  conceptImage.setAttribute('alt',art.name+' original concept reference, hero and profile views');
 }
 const equipmentSelection=makeLatestSelection(),armorySelection=makeLatestSelection();
-function equipmentNote(entry){const id=entry.id;return entry.spells?'Cast-only focus · J/K/L protocol shortcuts · no physical strikes':(weaponTips[id]??entry.role)+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');}
+function equipmentNote(entry){const id=entry.id;return entry.spells?'Cast-only focus · J/K/L shortcuts · assigned damage cooldown −20% · no physical strikes':(weaponTips[id]??entry.role)+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');}
 function cancelEquipmentSelection(){equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;if(lab.equipment)by('equipNote').textContent=equipmentNote(equippedEntry());}
 function setWeapon(id){
  equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;
@@ -456,23 +456,30 @@ let armoryStudioOn=false,studioPrior=null,armoryRelicOn=false,relicPrior=null;
  // A separate neutral inspection scene renders only the actual shared
  // selected meshes, no coliseum, cloud, shadow-map or ink-mask work.
  const relicScene=new T.Scene(),relicKey=new T.DirectionalLight(0xfff6e7,2.1),relicRim=new T.DirectionalLight(0xcbe5ff,.65),relicFill=new T.HemisphereLight(0xeaf1fb,0xb0a392,1.08);
- relicScene.background=new T.Color(0x46515b);
+ relicScene.background=new T.Color(0x303942);
  relicDisplay.name='Armory artifact-only display';relicDisplay.add(relicAssembly);relicDisplay.visible=false;relicScene.add(relicDisplay,relicKey,relicKey.target,relicRim,relicRim.target,relicFill);
  let armoryPanelTop=0;
  // Authoring reference fronts differ from the mounted robot's +Z axis.
  // These are inspection camera choices only, never game grip transforms.
- const relicYawFor=id=>id==='carillon-maul'||id==='caldera-axe'?-Math.PI/2:0;
+ const SOURCE_ROLL_RELICS=new Set(['sunken-crown','ashglass-crescent','oathglass-rapier','eclipse-talon','rift-talons']);
+ const SOURCE_FRONT_YAW_RELICS=new Set(['sunken-crown','ashglass-crescent','oathglass-rapier','eclipse-talon']);
+ const relicYawFor=id=>id==='carillon-maul'||id==='caldera-axe'?-Math.PI/2:SOURCE_FRONT_YAW_RELICS.has(id)?Math.PI:0;
  function updateArmoryPanelFit(){const r=by('modelControls').getBoundingClientRect();if(r?.height>0&&innerHeight>0)armoryPanelTop=r.top;}
  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(updateArmoryPanelFit);observer.observe(by('modelControls'));}
  function rebuildRelicDisplay(){
   relicAssembly.clear();relicAssembly.position.set(0,0,0);relicDisplay.position.set(0,0,0);relicDisplay.rotation.set(0,0,0);
   const clones=[weaponPose.assetRoot(0),weaponPose.assetRoot(1)].filter(Boolean).map(prop=>prop.clone(true));if(!clones.length)return false;
   for(const prop of clones){
-   if(prop.userData.arsenalId==='rift-talons'){const mountProxy=prop.getObjectByName('base/grip');if(mountProxy)mountProxy.visible=false;prop.rotation.z+=Math.PI;}
+   if(prop.userData.arsenalId==='rift-talons'){const mountProxy=prop.getObjectByName('base/grip');if(mountProxy)mountProxy.visible=false;}
+   if(SOURCE_ROLL_RELICS.has(prop.userData.arsenalId))prop.rotation.z+=Math.PI;
    relicBox.setFromObject(prop);relicBox.getCenter(relicCenter);prop.position.x-=relicCenter.x;prop.position.y-=relicCenter.y;prop.position.z-=relicCenter.z;}
   if(clones.length>1){
    relicBox.setFromObject(clones[0]);const a=relicBox.max.x-relicBox.min.x;relicBox.setFromObject(clones[1]);const b=relicBox.max.x-relicBox.min.x;
-   clones[0].position.x-=b*.5+.085;clones[1].position.x+=a*.5+.085;
+   // Eclipse's locked artwork puts the crescent tips inward. The mounted
+   // pair identities remain unchanged; only standalone display placement
+   // is reversed after the source-facing half-turn.
+   const arrangement=clones[0].userData.arsenalId==='eclipse-talon'?-1:1;
+   clones[0].position.x-=arrangement*(b*.5+.085);clones[1].position.x+=arrangement*(a*.5+.085);
   }
   centerArsenalAssembly(relicDisplay,relicAssembly,clones,relicBox,relicCenter);
   relicDisplay.visible=true;return true;
@@ -489,10 +496,11 @@ let armoryStudioOn=false,studioPrior=null,armoryRelicOn=false,relicPrior=null;
   if(on){
    if(armoryIndex<0||!arsenalIsNew(armoryIds[armoryIndex])||armorySelection.pending())return;
    if(!rebuildRelicDisplay())return;
-   relicPrior={yaw:modelYaw,pitch:modelPitch};resetArmoryMotion();armoryRelicOn=true;relicScene.environment=world.environment??null;relicScene.environmentIntensity=Math.max(.85,world.environmentIntensity??1);modelYaw=relicYawFor(armoryIds[armoryIndex]);modelPitch=.045;
+   relicPrior={yaw:modelYaw,pitch:modelPitch,studio:armoryStudioOn};resetArmoryMotion();armoryRelicOn=true;relicScene.environment=world.environment??null;relicScene.environmentIntensity=.78;modelYaw=relicYawFor(armoryIds[armoryIndex]);modelPitch=.045;
+   if(!armoryStudioOn)setArmoryStudio(true);
   }else{
    armoryRelicOn=false;relicDisplay.visible=false;relicAssembly.clear();
-   if(relicPrior){modelYaw=relicPrior.yaw;modelPitch=relicPrior.pitch;relicPrior=null;}
+   if(relicPrior){const prior=relicPrior;modelYaw=prior.yaw;modelPitch=prior.pitch;relicPrior=null;if(armoryStudioOn!==prior.studio)setArmoryStudio(prior.studio);}
    const entry=arsenalEntry(armoryIds[armoryIndex]);if(entry)by('modelHint').textContent=entry.spells?'Drag to orbit · three protocol previews':'Drag to orbit · three move previews';
   }
   syncRelicControls();viewSnap=true;size();
@@ -820,7 +828,7 @@ const castPerformance=makeAllCastArt(),armoryCastPerformance=makeAllCastArt(),ca
 const drawProtocol=spellVisuals(T,world),drawAoe=aoeVisuals(T,world);
 function updateProtocolChoice(){
  protocolSelect.value=protocolId;const spec=ALL_SPELLS[protocolId];
- protocolNote.textContent=abilityDescription(protocolId,arsenalIsFocus(lab.equipment))+' '+spec.cost+' reserve.';
+ const cooldown=spec.cooldown*focusCastCooldownFactor(lab.equipment,protocolId);protocolNote.textContent=abilityDescription(protocolId,arsenalIsFocus(lab.equipment))+' '+spec.cost+' reserve · '+Number(cooldown.toFixed(2))+'s recharge'+(cooldown<spec.cooldown?' (focus).':'.');
 }
 updateProtocolChoice();
 protocolSelect.addEventListener('change',()=>{protocolId=allSpellId(protocolSelect.value);remember('protocolId',protocolId);protocol.pending=null;updateProtocolChoice();});
@@ -976,7 +984,7 @@ function stepDuel(oldX,oldZ,wasRolling){
  if(spellMode(practice.mode)){
   const effect=stepAllSpell(protocol,state,m,dtFixed,locked);
   if(effect?.kind==='lost')announceCombat('Channel interrupted · No reserve spent');
-  if(effect?.kind==='cast'){announceCombat(ALL_SPELLS[effect.id].name+' · Cast');if(Object.hasOwn(AOE_SPELLS,effect.id))weaponSound.hit(effect.id+'-cast');}
+  if(effect?.kind==='cast'){protocol.cooldown*=focusCastCooldownFactor(lab.equipment,effect.id);announceCombat(ALL_SPELLS[effect.id].name+' · Cast');if(Object.hasOwn(AOE_SPELLS,effect.id))weaponSound.hit(effect.id+'-cast');}
   if(effect?.kind==='hit'){
    if(!m?.actor.hp)return;
    const damage=Math.min(effect.damage,m.actor.hp);m.actor.hp-=damage;
@@ -1492,7 +1500,7 @@ function render(now){
   relicKey.target.position.set(state.x,1.45,state.z);relicRim.target.position.copy(relicKey.target.position);
   relicKey.position.set(eye.position.x+1.35,eye.position.y+1.65,eye.position.z-.48);
   relicRim.position.set(2*state.x-eye.position.x-.9,eye.position.y+1.2,2*state.z-eye.position.z+.6);
-  relicKey.intensity=armoryStudioOn?2.55:2.1;relicFill.intensity=armoryStudioOn?1.32:1.08;
+  relicKey.intensity=armoryStudioOn?1.8:1.78;relicFill.intensity=.82;relicRim.intensity=.54;
  }
  viewSnap=false;
  if(inLab){

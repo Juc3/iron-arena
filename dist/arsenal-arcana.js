@@ -37,17 +37,17 @@ function fallbackSurface(name){
  // missing or offline art files never turn a prop into a white block or
  // leave a hidden scene. The loaded atlas replaces it atomically.
  const book=name.startsWith('codex-');const canvas=document.createElement('canvas');
- canvas.width=book?128:128;canvas.height=book?64:128;const ctx=canvas.getContext('2d');
+ canvas.width=book?192:128;canvas.height=book?64:128;const ctx=canvas.getContext('2d');
  if(name.includes('normal')){ctx.fillStyle='#8080ff';ctx.fillRect(0,0,canvas.width,canvas.height);return canvas;}
  if(name==='orm'){const kinds=[0,1,2,0,1,2,0,2,0,1,0,2,2,1,2,1];
-  kinds.forEach((kind,i)=>{ctx.fillStyle=kind===0?'rgb(255,108,28)':kind===1?'rgb(255,106,180)':'rgb(255,150,26)';ctx.fillRect((i%4)*32,Math.floor(i/4)*32,32,32);});ctx.fillStyle='rgb(255,150,26)';ctx.fillRect(112,96,16,32);return canvas;}
- if(name==='codex-emission'){ctx.fillStyle='#000';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#dd8a35';}
- else if(name==='codex-pages'){ctx.fillStyle='#252221';ctx.fillRect(0,0,128,64);ctx.strokeStyle='#a76d36';}
+  kinds.forEach((kind,i)=>{ctx.fillStyle=kind===0?'rgb(255,108,28)':kind===1?'rgb(255,106,180)':'rgb(255,150,26)';ctx.fillRect((i%4)*32,Math.floor(i/4)*32,32,32);});ctx.fillStyle='rgb(255,150,26)';ctx.fillRect(112,96,16,32);ctx.fillRect(83,64,13,32);return canvas;}
+ if(name==='codex-emission'){ctx.fillStyle='#000';ctx.fillRect(0,0,192,64);ctx.strokeStyle='#dd8a35';}
+ else if(name==='codex-pages'){ctx.fillStyle='#252221';ctx.fillRect(0,0,192,64);ctx.strokeStyle='#a76d36';}
  else{
   const colors=['#5b9296','#886337','#29292f','#a34314','#71502e','#c1ae8f','#8249a8','#c8b698','#223d89','#8c693c','#52c3da','#29282c','#252327','#886337','#2e2a26','#54316e'];
-  colors.forEach((color,i)=>{const x=(i%4)*32,y=Math.floor(i/4)*32;ctx.fillStyle=color;ctx.fillRect(x,y,32,32);ctx.strokeStyle='rgba(220,192,140,.13)';ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+27,y+28);ctx.stroke();});ctx.fillStyle='#5e422c';ctx.fillRect(42,0,22,32);ctx.fillStyle='#c5b594';ctx.fillRect(112,96,16,32);return canvas;
+  colors.forEach((color,i)=>{const x=(i%4)*32,y=Math.floor(i/4)*32;ctx.fillStyle=color;ctx.fillRect(x,y,32,32);ctx.strokeStyle='rgba(220,192,140,.13)';ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+27,y+28);ctx.stroke();});ctx.fillStyle='#5e422c';ctx.fillRect(42,0,22,32);ctx.fillStyle='#c5b594';ctx.fillRect(112,96,16,32);ctx.fillStyle='#dfd0b1';ctx.fillRect(83,64,13,32);return canvas;
  }
- for(let tile=0;tile<2;tile++){const x=tile*64+32;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,29,9,0,Math.PI*2);ctx.moveTo(x,14);ctx.lineTo(x,44);ctx.moveTo(x-14,29);ctx.lineTo(x+14,29);ctx.stroke();for(let row=0;row<8;row++){const y=5+row*7;if(y>18&&y<40)continue;for(let k=0;k<7;k++){const p=tile*64+5+k*8;ctx.beginPath();ctx.moveTo(p,y+2);ctx.lineTo(p+2,y);ctx.lineTo(p+4,y+2);ctx.stroke();}}}
+ if(name==='codex-pages'){ctx.fillStyle='#78532f';ctx.fillRect(128,0,64,64);ctx.strokeStyle='#c5a05e';ctx.strokeRect(134,6,52,52);ctx.strokeStyle='#a76d36';}for(let tile=0;tile<2;tile++){const x=tile*64+32;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,29,9,0,Math.PI*2);ctx.moveTo(x,14);ctx.lineTo(x,44);ctx.moveTo(x-14,29);ctx.lineTo(x+14,29);ctx.stroke();for(let row=0;row<8;row++){const y=5+row*7;if(y>18&&y<40)continue;for(let k=0;k<7;k++){const p=tile*64+5+k*8;ctx.beginPath();ctx.moveTo(p,y+2);ctx.lineTo(p+2,y);ctx.lineTo(p+4,y+2);ctx.stroke();}}}
  return canvas;
 }
 function preparePhotoMaterials(T,mats,id){
@@ -68,16 +68,19 @@ function preparePhotoMaterials(T,mats,id){
   mats.sourceMetal=new T.MeshStandardMaterial({...standard,roughness:.91,metalness:.94,normalScale:new T.Vector2(.60,.60),envMapIntensity:1.16});
   mats.sourceStone=new T.MeshStandardMaterial({...standard,roughness:.96,metalness:.85,normalScale:new T.Vector2(.55,.55)});
   mats.sourceCrystal=new T.MeshPhysicalMaterial({...standard,metalness:.9,roughness:.95,clearcoat:.49,clearcoatRoughness:.24,ior:1.45,normalScale:new T.Vector2(.48,.48),envMapIntensity:1.35});
+  mats.sourceCobalt=mats.sourceCrystal.clone();mats.sourceCobalt.clearcoat=.25;mats.sourceCobalt.clearcoatRoughness=.34;mats.sourceCobalt.roughness=.98;mats.sourceCobalt.envMapIntensity=.92;
   mats.sourceSun=new T.MeshPhysicalMaterial({...standard,metalness:.78,roughness:.75,clearcoat:.76,clearcoatRoughness:.20,ior:1.46,normalScale:new T.Vector2(.38,.38),envMapIntensity:1.25,emissiveMap:albedo,emissive:0xffa34b,emissiveIntensity:.54});
  }
  if(id==='sable-codex'&&!mats.sourcePage){
   const get=loadStates.get(T).get;
   mats.sourcePage=new T.MeshStandardMaterial({map:get('codex-pages',true),emissiveMap:get('codex-emission',true),normalMap:get('codex-normal'),vertexColors:true,color:0xffffff,metalness:.08,roughness:.62,normalScale:new T.Vector2(.46,.46),emissive:0x654722,emissiveIntensity:.34});
+  mats.sourcePageDim=mats.sourcePage.clone();mats.sourcePageDim.emissiveIntensity=.105;mats.sourcePageDim.roughness=.74;
+  mats.sourceTrim=new T.MeshStandardMaterial({map:mats.sourcePage.map,normalMap:mats.sourcePage.normalMap,emissiveMap:mats.sourcePage.emissiveMap,vertexColors:true,color:0xffffff,metalness:.56,roughness:.48,normalScale:new T.Vector2(.48,.48),emissive:0x8a4f20,emissiveIntensity:.14});
  }
 }
 const clamp01=x=>Math.max(0,Math.min(1,x));
 function rectUv(tile,u,v){return [((tile%4)*256+3+250*clamp01(u))/1024,1-(Math.floor(tile/4)*256+3+250*(1-clamp01(v)))/1024];}
-function bookUv(tile,u,v){return [(tile*512+4+504*clamp01(u))/1024,(4+504*clamp01(v))/512];}
+function bookUv(tile,u,v){return [(tile*512+4+504*clamp01(u))/1536,(4+504*clamp01(v))/512];}
 const xy=(x0,x1,y0,y1)=>(v,n)=>[(v.x-x0)/(x1-x0),(v.y-y0)/(y1-y0)];
 const cylindrical=(r,y0,y1)=>(v,n)=>[(.5+(Math.abs(n.x)>Math.abs(n.z)?v.z:v.x)/(2*r)),(v.y-y0)/(y1-y0)];
 const spherical=(r)=>(v,n)=>[(.5+(Math.abs(n.x)>Math.abs(n.z)?v.z:v.x)/(2*r)),(.5+v.y/(2*r))];
@@ -136,7 +139,10 @@ function model(T,id,mats,mirror){
   const g=new T.IcosahedronGeometry(r,detail);const p=g.attributes.position,tri=[];
   const a=new T.Vector3(),b=new T.Vector3(),v=new T.Vector3();
   for(let i=0;i<p.count;i+=3)tri.push([a.fromBufferAttribute(p,i).clone(),b.fromBufferAttribute(p,i+1).clone(),v.fromBufferAttribute(p,i+2).clone()]);
-  if(tex?.smooth){const n=g.attributes.normal;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;}else g.computeVertexNormals();
+  if(tex?.smooth){const n=g.attributes.normal;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;}else{
+   g.computeVertexNormals();
+   if(tex?.normalBlend){const n=g.attributes.normal,nv=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();nv.fromBufferAttribute(n,i).lerp(v,tex.normalBlend).normalize();n.setXYZ(i,nv.x,nv.y,nv.z);}n.needsUpdate=true;}
+  }
   add(g,tex?.role??(tex?'sourceCrystal':'glass'),c,[0,0,0],[0,0,0],[1,1,1],s,tex?.variation??.23,tex);
   const ray=new T.Ray(new T.Vector3(),new T.Vector3()),hit=new T.Vector3();
   return xyz=>{
@@ -448,26 +454,30 @@ function model(T,id,mats,mirror){
   // concept. The invisible gameplay grip still drives its transform.
   // Cover boards, eight bowed page layers on each side, raised curved
   // spine-band ornaments and orange incantation linework.
-  const w=.315,h=.188,bz=.074;
+  const w=.315,h=.149,bz=.074;
+  const codexScale=.001477,bookArt=(x,y)=>[(x-1270)*codexScale,(286-y)*codexScale],bookPixel=(x,y)=>[1270+x/codexScale,286-y/codexScale];
+  const trimUV=(v,n)=>{const [x,y]=bookPixel(v.x,v.y);if(Math.abs(n.z)<.45)return [.43+.10*clamp01((v.z-.055)/.18),.86+.085*clamp01((v.y+.21)/.45)];return [clamp01((x-1047)/447),(486-y)/362];};
   function pageSurface(sign,layer,cover=false,s='base'){
-   const width=w-(cover?0:.022)-Math.max(0,layer)*.0060+(cover?0:Math.sin(layer*2.14+sign)*.0025),ht=h-(cover?0:.016)-Math.max(0,layer)*.0015+(cover?0:Math.sin(layer*1.7-sign)*.0018);
-   const thickness=cover?.024:.0040,base=bz+(cover?-.016:.005+layer*.002);
+   const width=w-(cover?0:.018)-Math.max(0,layer)*.0125+(cover?0:Math.sin(layer*2.14+sign)*.0025),ht=cover?h:.132-Math.max(0,layer)*.0015+Math.sin(layer*1.7-sign)*.0018;
+   const thickness=cover?.027:.0040,base=bz+(cover?-.016:.005+layer*.002);
    const n=16,m=4,vs=[],tri=[],frontTri=[],uv=[];
    // Moving outward from the central spine, leaves fan apart in depth,
    // the outer corners naturally sweep upward. Each page has genuine
    // thickness, a curved surface and independently sculpted boundaries.
    const pos=(t,u,zOff=0)=>{
-    const rise=(cover?.018:.036+layer*.0048)*t*t-.012*Math.sin(Math.PI*t)+(cover?0:.003*Math.sin(layer*2.27+sign)*t);
-    const y=rise+u*ht*(1-.035*Math.sin(Math.PI*t));
-    const bow=.019*Math.sin(Math.PI*t)+t*(.031+Math.max(0,layer)*.017);
+    const rise=(cover?.004:.023+layer*.003)*t*t-.008*Math.sin(Math.PI*t)+(cover?0:.006+.003*Math.sin(layer*2.27+sign)*t);
+    const y=rise+u*ht*(1-.035*Math.sin(Math.PI*t))-(cover?Math.sign(u)*.006*t**6*Math.abs(u)**8:0);
+    const bow=.021*Math.sin(Math.PI*t)+t*(.028+Math.max(0,layer)*.017);
     const cross=.009*(u*u)*Math.sin(Math.PI*t)+.003*u*Math.sin(t*Math.PI);
-    return [sign*(.012+width*t),y,base+bow+cross+zOff];
+    const fan=cover?0:(.011+Math.max(0,layer)*.010)*(-.50*u+.54*(1-u*u))*t*t;
+    const rake=cover?-.008*t**7*Math.abs(u)**10:t*t*(.015*u+.004*u*u);
+    return [sign*(.012+width*t+rake),y,base+bow+cross+fan+zOff];
    };
-   for(let side=0;side<2;side++)for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){vs.push(pos(i/n,-1+2*j/m,side?thickness:0));uv.push([i/n,j/m]);}
+   for(let side=0;side<2;side++)for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){vs.push(pos(i/n,-1+2*j/m,side?thickness:0));const offset=cover?0:(6-layer)*.024;uv.push(cover?[.004+.53*i/n,j/m]:layer===6?[i/n,j/m]:[clamp01(i/n*.94+offset),clamp01(j/m*.95+(layer%3)*.02)]);}
    const count=(n+1)*(m+1),at=(side,i,j)=>side*count+i*(m+1)+j;
    const face=(a,b,c,reverse=false,dst=tri)=>dst.push((reverse!==(sign<0))?[a,c,b]:[a,b,c]);
    for(let side=0;side<2;side++)for(let i=0;i<n;i++)for(let j=0;j<m;j++){
-    const a=at(side,i,j),b=at(side,i+1,j),c=at(side,i,j+1),d=at(side,i+1,j+1);const target=layer===6&&side===1?frontTri:tri;face(a,b,c,side===0,target);face(c,b,d,side===0,target);
+    const a=at(side,i,j),b=at(side,i+1,j),c=at(side,i,j+1),d=at(side,i+1,j+1);const target=!cover&&side===1?frontTri:tri;face(a,b,c,side===0,target);face(c,b,d,side===0,target);
    }
    for(let i=0;i<n;i++)for(const j of [0,m]){
     const a=at(0,i,j),b=at(0,i+1,j),c=at(1,i,j),d=at(1,i+1,j);face(a,b,c,j===m);face(c,b,d,j===m);
@@ -475,104 +485,144 @@ function model(T,id,mats,mirror){
    for(let j=0;j<m;j++)for(const i of [0,n]){
     const a=at(0,i,j),b=at(0,i,j+1),c=at(1,i,j),d=at(1,i,j+1);face(a,b,c,i===0);face(c,b,d,i===0);
    }
-   add(gTri(vs,tri,uv),cover?'sourceStone':'stone',cover?0xffffff:0x312a22,[0,0,0],[0,0,0],[1,1,1],s,.12,cover?{tile:12}:null);
-   if(frontTri.length)add(gTri(vs,frontTri,uv),'sourcePage',0xffffff,[0,0,0],[0,0,0],[1,1,1],s,.016,{tile:sign<0?0:1,book:true});
+   add(gTri(vs,tri,uv),cover?'sourceStone':'stone',cover?0xcbbfb2:0x312a22,[0,0,0],[0,0,0],[1,1,1],s,.12,cover?{tile:12}:null);
+   if(frontTri.length)add(gTri(vs,frontTri,uv),layer===6?'sourcePage':'sourcePageDim',layer===6?0xffffff:0x968877,[0,0,0],[0,0,0],[1,1,1],s,.016,{tile:sign<0?0:1,book:true});
    // Raised copper line along the page outlines, with subdued dark faces.
    for(const v of [-1,1]){
     const pp=[];for(let i=0;i<=n;i++)pp.push(pos(i/n,v,thickness+.0005));
-    tube(pp,cover?.0045:.0017,cover?AU:0xb97531,'alloy',s,16);
+    tube(pp,cover?.0045:.0015,cover?AU:layer%2?0x9a6032:0xb98046,'alloy',s,16);
    }
    const endPts=[];for(let j=0;j<=m;j++)endPts.push(pos(1,-1+2*j/m,thickness*.7));
-   tube(endPts,cover?.005:.0027,cover?AU:0xc26423,cover?'alloy':'alloy',s,8);
+   tube(endPts,cover?.005:.0019,cover?AU:layer%2?0x9f5f2d:0xbc743b,'alloy',s,8);
    if(cover){
-    for(const v of [-1,1]){
-     const [x,y,z]=pos(1,v,thickness);
-     panel([[0,0],[-sign*.043,0],[-sign*.043,-Math.sign(v)*.012],[-sign*.012,-Math.sign(v)*.012],[-sign*.012,-Math.sign(v)*.045],[0,-Math.sign(v)*.045]],.011,.0025,BRIGHT,'alloy',[x,y,z],[0,0,0],s);
+    for(const v of [-1,1])for(const face of [-1,1]){
+     const [x,y,z]=pos(1,v,face>0?thickness:-.004);
+     panel([[0,0],[-sign*.043,0],[-sign*.043,-Math.sign(v)*.012],[-sign*.012,-Math.sign(v)*.012],[-sign*.012,-Math.sign(v)*.045],[0,-Math.sign(v)*.045]],.011,.0025,0xffffff,'sourceTrim',[x,y,z],[0,0,0],s,{tile:2,book:true,project:trimUV});
     }
     // Brass embossed circular sigils behind each cover, not visible
     // in the front orthographic view but inspectable in hand.
     const emblem=pos(.6,0,-.003);
-    torus(.047,.0025,BR,emblem,[0,0,0],'alloy',s,INT,[.9,1,1],24,5);
+    torus(.047,.0021,BR,emblem,[0,0,0],'alloy',s,INT,[.9,1,1],24,5);
     ornamentOnXY(emblem[0],emblem[1],emblem[2]-.003,.028,.054,AU,'alloy',s);
+    // Inferred rear casing has actual seated relief and fine concentric
+    // curved inlays on dark stonelike material, not a stretched front photo.
+    const inset=[];for(let i=0;i<=32;i++){const a=INT*i/32;inset.push(pos(.59+.23*Math.cos(a),.45*Math.sin(a),-.005));}
+    tube(inset,.0017,AU,'alloy',s,28);
+    for(const v of [-1,1]){const path=[[.12,v*.72],[.31,v*.62],[.59,v*.69],[.78,v*.62],[.93,v*.72]].map(([t,u])=>pos(t,u,-.004));tube(path,.0014,BRIGHT,'alloy',s,14);}
    }
    // Front glyphs come from the exact source page designs, rather than
    // generic procedural text. Rear/inner page geometry remains authored.
   }
   for(const sign of [-1,1]){pageSurface(sign,-1,true);for(let i=0;i<=6;i++){pageSurface(sign,i);}}
-  cyl(.031,.031,.391,0,BLACK,'stone',20,0,.096);
-  for(const y of [-.17,-.06,.065,.17])cyl(.040,.040,.021,y,AU,'alloy',24,0,.103);
-  for(const sign of [-1,1]){
-   pathRibbon([[0,.169,.135],[sign*.026,.217,.139],[sign*.073,.225,.111],[sign*.129,.178,.095]],[.017,.022,.021,.003],[.012,.018,.017,.004],AU);
-   pathRibbon([[0,-.15,.145],[sign*.041,-.196,.179],[sign*.087,-.207,.194],[sign*.153,-.18,.190],[sign*.185,-.128,.186]],[.021,.026,.024,.019,.004],[.020,.025,.021,.016,.004],AU);
-  }
-  section('codex-bookmark',[0,-.199,.15],{axis:'y',speed:2,phase:0,mode:'float',amplitude:.008});
-  panel([[-.024,0],[.024,0],[.017,-.056],[0,-.097],[-.017,-.056]],.006,.001,0x85422a,'stone',[0,0,0],[0,0,0],'codex-bookmark');
-  ornamentOnXY(0,-.045,.005,.012,.028,AMBER,'lumin','codex-bookmark');
+  // Source-shaped spine with actual 3D bands and independent carved
+  // material details, plus engraved beveled scrollwork instead of horns.
+  add(new T.CylinderGeometry(.030,.031,.310,24,1),'sourceStone',0xffffff,[0,.005,.096],[0,0,0],[1,1,1],'base',.04,{tile:12,project:(v,n)=>[.548+.447*clamp01(.5+(Math.abs(n.x)>Math.abs(n.z)?v.z-.096:v.x)/.063),clamp01((v.y+.15)/.31)]});
+  for(const [y,r,h] of [[-.145,.037,.017],[-.055,.036,.018],[.062,.036,.018],[.142,.037,.017]])cyl(r,r,h,y,AU,'alloy',24,0,.103);
+  torus(.021,.0021,BRIGHT,[0,.016,.132],[0,0,0],'alloy','base',INT,[1,1,1],24,5);
+  ornamentOnXY(0,.016,.134,.012,.023,AU,'alloy');
+  const makeTrim=(draw,sign,zBase,curve)=>{
+   const sh=new T.Shape(),P=(x,y)=>bookArt(sign>0?x:2540-x,y),M=(x,y)=>sh.moveTo(...P(x,y)),B=(x1,y1,x2,y2,x3,y3)=>sh.bezierCurveTo(...P(x1,y1),...P(x2,y2),...P(x3,y3));draw(M,B);sh.closePath();
+   const g=new T.ExtrudeGeometry(sh,{depth:.014,steps:1,curveSegments:18,bevelEnabled:true,bevelSize:.003,bevelThickness:.004,bevelSegments:3}).translate(0,0,-.007);
+   const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+zBase+curve*Math.abs(p.getX(i)));p.needsUpdate=true;g.computeVertexNormals();
+   add(g,'sourceTrim',0xffffff,[0,0,0],[0,0,0],[1,1,1],'base',.04,{tile:2,book:true,project:trimUV});
+  };
+  // Larger rear arch is visible above the spine between front lobes.
+  const back=(M,B)=>{M(1270,125);B(1311,125,1343,150,1355,180);B(1346,180,1341,179,1336,174);B(1320,150,1290,144,1270,144);B(1270,137,1270,132,1270,125);};
+  const upper=(M,B)=>{M(1270,204);B(1274,175,1296,144,1320,148);B(1337,150,1348,163,1355,180);B(1345,177,1338,174,1330,169);B(1314,159,1294,175,1285,203);B(1280,207,1274,207,1270,204);};
+  const lower=(M,B)=>{M(1270,333);B(1285,344,1285,371,1307,379);B(1327,389,1351,377,1362,361);B(1358,384,1332,403,1306,397);B(1285,394,1273,369,1270,333);};
+  panel([[-.037,.138],[-.026,.202],[0,.231],[.026,.202],[.037,.138]],.027,.004,0x3a3230,'stone',[0,0,.078],[0,0,0],'base');
+  ornamentOnXY(0,.18,.060,.012,.026,BRIGHT,'alloy');
+  for(const sign of [-1,1]){makeTrim(back,sign,.075,-.10);makeTrim(upper,sign,.137,-.28);makeTrim(lower,sign,.142,.37);}
+  section('codex-bookmark',[0,-.157,.155],{axis:'y',speed:2,phase:0,mode:'float',amplitude:.008});
+  panel([[-.021,0],[.021,0],[.018,-.093],[.007,-.112],[0,-.138],[-.007,-.112],[-.018,-.093]],.006,.001,0xffffff,'sourceTrim',[0,0,0],[0,0,0],'codex-bookmark',{tile:2,book:true,project:(v,n)=>trimUV(new T.Vector3(v.x,v.y-.157,v.z),n)});
+  torus(.010,.0018,AMBER,[0,-.058,.005],[0,0,0],'lumin','codex-bookmark',INT,[1,1,1],22,5);
+  line([[0,-.008,.005],[0,-.122,.005]],.0014,AMBER,'lumin','codex-bookmark');
+  line([[-.011,-.058,.005],[.011,-.058,.005]],.0014,AMBER,'lumin','codex-bookmark');
  }else if(id==='thunder-reliquary'){
   root.name='Thunder Reliquary';const r=mirror?.113:.165,center=[0,r+.19,.078];
   // These are hovering magical equipment, not hand-held globes. The
   // existing play rig still anchors them to the palm but there is no
   // unpictured handle extending beneath the art-identical form.
   root.userData.arcanaHover=true;
-  section('reliquary-orb',center,{axis:'y',speed:.24,phase:mirror?1.2:0,mode:'float',amplitude:.009});
-  const orbSurface=facetSphere(r,0xffffff,'reliquary-orb',2,{tile:8,project:spherical(r),variation:.16});
+  const orbNode=section('reliquary-orb',center,{axis:'y',speed:.24,phase:mirror?1.2:0,mode:'float',amplitude:.009});
+  // The original profile is an ovoid crystal, visibly shallower from the
+  // side than the front. Scale the actual globe and its structural bands
+  // together; no flattened card, source side view retained.
+  orbNode.scale.z=.65;
+  const orbUV=(v,n)=>{
+   const h=.5+v.y/(2*r);
+   if(Math.abs(n.z)>.53)return [.005+.588*clamp01(.5+v.x/(2*r)),h];
+   return [.604+.391*clamp01(.5+v.z/(2*r)),h];
+  };
+  const orbSurface=facetSphere(r,0xc0c9e1,'reliquary-orb',3,{tile:8,project:orbUV,variation:.075,normalBlend:.27,role:'sourceCobalt'});
   const front=r*.966;
-  torus(r*.285,r*.054,AU,[0,0,front],[0,0,0],'alloy','reliquary-orb',INT,[1,1,1],40,7);
-  torus(r*.346,r*.013,BRIGHT,[0,0,front-r*.018],[0,0,0],'alloy','reliquary-orb');
+  add(new T.TorusGeometry(r*.285,r*.058,8,40),'sourceMetal',0xe0caa5,[0,0,front],[0,0,0],[1,1,1],'reliquary-orb',.045,{tile:9});
+  torus(r*.350,r*.014,BRIGHT,[0,0,front-r*.018],[0,0,0],'alloy','reliquary-orb');
   torus(r*.244,r*.016,BR,[0,0,front+r*.022],[0,0,0],'alloy','reliquary-orb');
-  sphere(r*.238,0xffffff,[0,0,front],[1,1,.30],'sourceCrystal','reliquary-orb',2,{tile:10,project:xy(-r*.238,r*.238,-r*.238,r*.238)});
-  sphere(r*.090,0x6bdaee,[0,0,r*1.045],[1,1,.23],'lumin','reliquary-orb',1);
-  // Three thick beveled bronze plates conform to the orb like curved
-  // bands in the concept reference. Width is independent of thickness.
+  sphere(r*.238,0x9bd9f1,[0,0,front],[1,1,.30],'sourceCrystal','reliquary-orb',3,{tile:10,project:(v,n)=>[.005+.588*clamp01(.5+v.x/(r*.476)),.5+v.y/(r*.476)]});
+  sphere(r*.035,0xa6edf5,[-r*.038,r*.046,r*1.048],[1,1,.23],'lumin','reliquary-orb',1);
+  // Three genuine closed beveled bronze bands, thicker and more sculpted
+  // than narrow flat strips. Their local etching is source-art rectified.
   for(let i=0;i<3;i++){
-   const a=Math.PI*.5+i*INT/3,rows=22,verts=[],faces=[],uv=[];
-   function band(t,edge=0,R=1.023){
+   const a=Math.PI*.5+i*INT/3,rows=24,verts=[],faces=[],uv=[],cross=[[-1,.990],[-1,1.005],[-.90,1.042],[.90,1.042],[1,1.005],[1,.990],[.90,.984],[-.90,.984]];
+   function band(t,edge=0,R=1.028){
     const theta=.292+t*(Math.PI-.575);
-    const w=(.087+.034*Math.cos(t*INT)+.032*Math.cos((t-.5)*Math.PI))/(Math.max(.29,Math.sin(theta)));
+    const w=(.113+.038*Math.cos(t*INT)+.035*Math.cos((t-.5)*Math.PI))/(Math.max(.29,Math.sin(theta)));
     const phi=a+edge*w;
     return [Math.cos(phi)*Math.sin(theta)*r*R,Math.sin(phi)*Math.sin(theta)*r*R,Math.cos(theta)*r*R];
    }
-   for(let j=0;j<=rows;j++)for(const [edge,R] of [[-1,1.002],[-.90,1.039],[.90,1.039],[1,1.002]]){verts.push(band(j/rows,edge,R));uv.push([j/rows,(edge+1)*.5]);}
-   // outward winding corrected empirically with spherical surface normal
-   const tri=(a,b,c)=>{
-    const v=new T.Vector3(...verts[a]),n=new T.Vector3(...verts[b]).sub(v).cross(new T.Vector3(...verts[c]).sub(v));
-    faces.push(n.dot(v)>0?[a,b,c]:[a,c,b]);
-   };
-   for(let j=0;j<rows;j++)for(let k=0;k<3;k++){const a=j*4+k,b=a+1,c=a+4,d=b+4;tri(a,b,c);tri(b,d,c);}
-   add(gTri(verts,faces,uv),'sourceMetal',0xffffff,[0,0,0],[0,0,0],[1,1,1],'reliquary-orb',.06,{tile:9});
-   // Raised gilded border follows the sculpted curvature along both sides.
-   for(const edge of [-.83,.83]){
-    const pts=Array.from({length:13},(_,j)=>band(j/12,edge,1.045));
+   for(let j=0;j<=rows;j++)for(const [edge,R] of cross){verts.push(band(j/rows,edge,R));uv.push([j/rows,(edge+1)*.5]);}
+   for(let j=0;j<rows;j++)for(let k=0;k<8;k++){const a=j*8+k,b=j*8+(k+1)%8,c=(j+1)*8+k,d=(j+1)*8+(k+1)%8;faces.push([a,b,c],[b,d,c]);}
+   for(let j=1;j<7;j++){faces.push([0,j+1,j],[rows*8,rows*8+j,rows*8+j+1]);}
+   let volume=0;for(const f of faces){const p=new T.Vector3(...verts[f[0]]),q=new T.Vector3(...verts[f[1]]),s=new T.Vector3(...verts[f[2]]);volume+=p.dot(q.cross(s));}
+   if(volume<0)for(const f of faces)[f[1],f[2]]=[f[2],f[1]];
+   add(gTri(verts,faces,uv),'sourceMetal',0xe0caa5,[0,0,0],[0,0,0],[1,1,1],'reliquary-orb',.045,{tile:9});
+   for(const edge of [-.86,.86]){
+    const pts=Array.from({length:13},(_,j)=>band(j/12,edge,1.048));
     tube(pts,r*.014,BRIGHT,'alloy','reliquary-orb',24);
    }
-   const stud=band(.54,0,1.027);
-   sphere(r*.128,AU,stud,[1,1,1],'alloy','reliquary-orb',1);
-   const dir=new T.Vector3(...stud).normalize();
-   sphere(r*.103,0xe3d7b7,new T.Vector3(...stud).addScaledVector(dir,r*.058).toArray(),[1,1,1],'stone','reliquary-orb',2);
-   // Narrow engraved ornaments run through the middle of the bronze band.
-   for(const t of [.20,.36,.70,.84]){
-    const pts=[band(t-.033,0,1.048),band(t,-.35,1.048),band(t+.033,0,1.048),band(t,.35,1.048),band(t-.033,0,1.048)];
-    tube(pts,r*.0038,BRIGHT,'alloy','reliquary-orb',8);
-   }
+   const stud=band(.48,0,1.034);
+   sphere(r*.153,BR,stud,[1,1,1],'alloy','reliquary-orb',1);
+   const dir=new T.Vector3(...stud).normalize(),pos=new T.Vector3(...stud).addScaledVector(dir,r*.067),up=Math.abs(dir.y)>.90?new T.Vector3(1,0,0):new T.Vector3(0,1,0),right=up.clone().cross(dir).normalize(),vertical=dir.clone().cross(right);
+   const orient=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),dir));
+   torus(r*.127,r*.014,BRIGHT,pos.clone().addScaledVector(dir,-r*.044).toArray(),orient.toArray().slice(0,3),'alloy','reliquary-orb',INT,[1,1,1],24,5);
+   sphere(r*.133,0xffffff,pos.toArray(),[1,1,1],'sourceStone','reliquary-orb',2,{tile:10,project:(v,n)=>{const d=v.clone().sub(pos);return [.604+.391*clamp01(.5+d.dot(right)/(r*.266)),.5+d.dot(vertical)/(r*.266)];}});
+   // The source front band has an engraved directional diamond near the
+   // central lens. A tiny seated physical inlay reinforces it.
+   for(const t of [.14,.86]){const pp=[band(t-.027,0,1.048),band(t,-.23,1.048),band(t+.027,0,1.048),band(t,.23,1.048),band(t-.027,0,1.048)];tube(pp,r*.0043,BRIGHT,'alloy','reliquary-orb',10);}
   }
-  // Equatorial bronze rim brings depth to side profile. It is a narrow
-  // band with a dark center and fine raised gold edge, not wireframe.
-  torus(r*.989,r*.026,BR,[0,0,0],[0,0,0],'alloy','reliquary-orb',INT,[1,1,1],48,8);
-  for(const z of [-r*.021,r*.021])torus(r*.997,r*.011,BRIGHT,[0,0,z],[0,0,0],'alloy','reliquary-orb',INT,[1,1,1],44,5);
+  // Thick circumferential side belt: the source side profile has a broad
+  // engraved vertical strip, not a thin wireframe ring.
+  const beltV=[],beltF=[],beltUV=[],beltX=[[.987,-.125],[1.012,-.110],[1.025,-.082],[1.025,.082],[1.012,.110],[.987,.125],[.981,.090],[.981,-.090]],bn=48;
+  for(let j=0;j<=bn;j++){const a=INT*j/bn;for(const [rr,z] of beltX){beltV.push([Math.cos(a)*r*rr,Math.sin(a)*r*rr,r*z]);beltUV.push([j/bn,(z+.125)/.25]);}}
+  for(let j=0;j<bn;j++)for(let k=0;k<8;k++){const a=j*8+k,b=j*8+(k+1)%8,c=(j+1)*8+k,d=(j+1)*8+(k+1)%8;beltF.push([a,b,c],[b,d,c]);}
+  // Cross-section closure in the periodic seam (duplicate endpoint only
+  // for continuous UVs) and outward orientation by signed volume.
+  let beltVol=0;for(const f of beltF){const p=new T.Vector3(...beltV[f[0]]),q=new T.Vector3(...beltV[f[1]]),s=new T.Vector3(...beltV[f[2]]);beltVol+=p.dot(q.cross(s));}
+  if(beltVol<0)for(const f of beltF)[f[1],f[2]]=[f[2],f[1]];
+  add(gTri(beltV,beltF,beltUV),'sourceMetal',0xe0caa5,[0,0,0],[0,0,0],[1,1,1],'reliquary-orb',.035,{tile:9});
+  for(const z of [-r*.098,r*.098])torus(r*1.017,r*.009,BRIGHT,[0,0,z],[0,0,0],'alloy','reliquary-orb',INT,[1,1,1],44,5);
   torus(r*.24,r*.026,AU,[0,0,-r*.963],[0,0,0],'alloy','reliquary-orb');
   sphere(r*.19,BR,[0,0,-r*.964],[1,1,.32],'alloy','reliquary-orb',1);
-  // Fractures are asymmetrical branches with progressively narrower
-  // twigs. Both faces use surface projection to the actual folded hull.
-  for(const zsign of [-1,1])for(let j=0;j<7;j++){
-   const a=j*INT/7+.17,base=mirror?.27:.31;
-   const angles=[a,a+.075*Math.sin(j+1),a-.11*Math.cos(j),a+.15*Math.sin(j+2),a-.09];
-   const rs=[base,.45,.65,.78,.95],path=rs.map((rho,k)=>[Math.cos(angles[k])*rho,Math.sin(angles[k])*rho,zsign*Math.sqrt(1-rho*rho)]);
-   surfaceLine(orbSurface,path,r*.010,0x4acbdf,'reliquary-orb');
-   for(const k of [1,2]){
-    const aa=angles[k]+((j+k)%2?1:-1)*.22,rr=Math.min(.96,rs[k]+.14),b=[Math.cos(aa)*rr,Math.sin(aa)*rr,zsign*Math.sqrt(1-rr*rr)];
-    const aa2=aa+((j+k)%2?1:-1)*.11,rr2=Math.min(.98,rr+.10),c=[Math.cos(aa2)*rr2,Math.sin(aa2)*rr2,zsign*Math.sqrt(1-rr2*rr2)];
-    surfaceLine(orbSurface,[path[k],b,c],r*.0047,0x338bae,'reliquary-orb');
-   }
+  // Original front source fissures are registered to the actual solid
+  // convex hull. Fine emissive seams supplement the local source texture
+  // while the rear is a distinct, deliberately inferred branch pattern.
+  const frontCracks=[
+   [[1099,365],[1080,353],[1069,329],[1068,305]],
+   [[1079,352],[1057,347],[1042,337],[1032,325]],
+   [[1080,353],[1065,366],[1045,379]],
+   [[1164,366],[1182,351],[1193,330],[1190,306]],
+   [[1180,353],[1203,349],[1219,338],[1234,335]],
+   [[1183,352],[1205,369],[1223,382]],
+   [[1132,417],[1133,442],[1150,466],[1172,478]],
+   [[1133,444],[1121,465],[1107,482],[1091,494]]
+  ];
+  const toHull=(x,y,sign=1)=>{let a=(x-1132)/135,b=(379-y)/139,len=Math.hypot(a,b);if(len>.965){a*=.965/len;b*=.965/len;}return [a,b,sign*Math.sqrt(Math.max(.01,1-a*a-b*b))];};
+  for(let j=0;j<frontCracks.length;j++)surfaceLine(orbSurface,frontCracks[j].map(p=>toHull(...p)),r*(j===0||j===3||j===6?.0070:.0042),0x64d7ed,'reliquary-orb');
+  for(let j=0;j<5;j++){
+   const a=j*INT/5+.33,angles=[a,a+.09*Math.sin(j+1),a-.12*Math.cos(j),a+.10*Math.sin(j+2),a-.05],rs=[.29,.45,.64,.79,.94];
+   const path=rs.map((rho,k)=>[Math.cos(angles[k])*rho,Math.sin(angles[k])*rho,-Math.sqrt(1-rho*rho)]);surfaceLine(orbSurface,path,r*.006,0x4acbdf,'reliquary-orb');
+   const t=2,aa=angles[t]+((j+t)%2?1:-1)*.19,rr=.80;surfaceLine(orbSurface,[path[t],[Math.cos(aa)*rr,Math.sin(aa)*rr,-Math.sqrt(1-rr*rr)]],r*.0037,0x338bae,'reliquary-orb');
   }
  } else throw new RangeError('Unknown Arcana prop '+id);
  for(const b of batch.values()){
@@ -603,7 +653,7 @@ export function createArcanaProp(T,id,{mirror=false}={}){
 // No JavaScript executable payload, exact 32-bit source attributes and
 // named motion nodes. The authoring functions above remain deterministic
 // as a tested offline/missing-file fallback.
-export const ARCANA_BAKE_REVISION='r4d';
+export const ARCANA_BAKE_REVISION='r5e';
 const BAKE_MAGIC='IARCAV01',BAKE_LIMIT=12*1024*1024;
 function decodeBake(T,id,raw,mats){
  const buf=raw instanceof ArrayBuffer?raw:raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);
