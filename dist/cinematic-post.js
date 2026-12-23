@@ -46,17 +46,17 @@ const OUTPUT = `
  uniform vec2 texel;
  uniform float bloomStrength,blurStrength,orthographic,nearPlane,farPlane;
  uniform mat4 previousClipFromCurrent;
- float luminance(vec3 c){
+ float ironPostLuma(vec3 c){
    c=max(c,vec3(0.));
    // Compress radiance for the edge test so bright emissives don't dominate it.
    return dot(c/(vec3(1.)+c),vec3(.2126,.7152,.0722));
  }
  vec3 spatialAA(vec2 uv,vec3 c){
-   float l=luminance(c);
-   float n=luminance(texture2D(source,uv+vec2(0.,texel.y)).rgb);
-   float s=luminance(texture2D(source,uv-vec2(0.,texel.y)).rgb);
-   float e=luminance(texture2D(source,uv+vec2(texel.x,0.)).rgb);
-   float w=luminance(texture2D(source,uv-vec2(texel.x,0.)).rgb);
+   float l=ironPostLuma(c);
+   float n=ironPostLuma(texture2D(source,uv+vec2(0.,texel.y)).rgb);
+   float s=ironPostLuma(texture2D(source,uv-vec2(0.,texel.y)).rgb);
+   float e=ironPostLuma(texture2D(source,uv+vec2(texel.x,0.)).rgb);
+   float w=ironPostLuma(texture2D(source,uv-vec2(texel.x,0.)).rgb);
    float low=min(l,min(min(n,s),min(e,w)));
    float high=max(l,max(max(n,s),max(e,w)));
    if(high-low<max(.045,high*.13))return c;

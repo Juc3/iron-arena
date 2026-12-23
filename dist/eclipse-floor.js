@@ -1,3 +1,4 @@
+import {createEclipsePhotoAtlases,applyEclipsePhotoSurface} from './eclipse-photo-materials.js';
 // Eclipse Crucible: original basalt flagstones, mechanically engraved
 // sun/laurel seal and a flush drainage rim. All decoration is non-solid.
 // Geometry stays below 0.025 m and shares world-space UVs at one repeat/4m.
@@ -5,36 +6,34 @@ export function makeEclipseFloor(T,group) {
  const TAU=Math.PI*2, floorY=-.012, radius=26, batches=[];
  const audit={floorY:0,radius:18,floor:'neutral PBR placeholders',detail:'3 neutral floor maps and 1 metal map',mapUploads:0,
    mainTriangles:0,shadowTriangles:0,batchCount:0,instances:0,highestY:0,emissive:0,materials:4};
- const pending=[];
- function placeholder(pixel,color=false){
-  const c=document.createElement('canvas');c.width=c.height=2;const ctx=c.getContext('2d'),data=ctx.createImageData(2,2);
-  for(let i=0;i<4;i++)data.data.set(pixel,i*4);ctx.putImageData(data,0,0);
-  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;
-  t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;return t;
+ const atlas=createEclipsePhotoAtlases(T,['floor']);
+ let metalPending=null,metalState='placeholder';
+ const c=document.createElement('canvas');c.width=c.height=2;const ctx=c.getContext('2d'),pixels=ctx.createImageData(2,2);
+ for(let i=0;i<4;i++)pixels.data.set([183,182,181,255],i*4);ctx.putImageData(pixels,0,0);
+ let metal=new T.CanvasTexture(c);metal.wrapS=metal.wrapT=T.RepeatWrapping;metal.colorSpace=T.SRGBColorSpace;
+ metal.name='eclipse-metal-color.webp';metal.minFilter=T.LinearMipmapLinearFilter;metal.anisotropy=8;
+ const metalReady=typeof Image!=='undefined'&&typeof document!=='undefined'?new Promise(resolve=>{
+   metalState='loading';
+   new T.TextureLoader().load(new URL('./lighting/eclipse-metal-color.webp',import.meta.url).href,t=>{
+     if(t.image){metalPending=t.image;metalState='decoded';}else metalState='failed';
+     t.dispose();resolve();
+   },undefined,()=>{metalState='failed';resolve();});
+ }):Promise.resolve();
+ const textureReady=Promise.all([atlas.ready,metalReady]);
+ function textureStats(){return {...atlas.stats(),metal:metalState};}
+ function applyPending(onTexture){
+   const applied=atlas.applyPending(onTexture);
+   if(applied){audit.mapUploads++;audit.detail=atlas.stats().loaded+'/3 aligned scanned floor maps ready';if(atlas.stats().states['floor-color']==='applied')audit.floor='1024px photo-derived wet slate flagstone';return true;}
+   if(metalPending){const old=metal,next=new T.Texture(metalPending);next.name=old.name;next.colorSpace=old.colorSpace;next.wrapS=old.wrapS;next.wrapT=old.wrapT;next.minFilter=old.minFilter;next.anisotropy=old.anisotropy;next.needsUpdate=true;metal=next;steel.map=next;steel.needsUpdate=true;old.dispose();metalPending=null;onTexture?.(next);metalState='applied';audit.mapUploads++;return true;}
+   return false;
  }
- const stone=placeholder([154,154,157,255],true),normal=placeholder([128,128,255,255]),
-  rough=placeholder([145,145,145,255]),metal=placeholder([183,182,181,255],true);
- if(typeof Image!=='undefined'&&typeof document!=='undefined'){
-  const loader=new T.TextureLoader();
-  for(const [name,dest] of [['basalt-color.webp',stone],['basalt-normal.png',normal],['basalt-rough.webp',rough],['metal-color.webp',metal]])
-   loader.load(new URL('./lighting/eclipse-'+name,import.meta.url).href,t=>{
-    if(t.image)pending.push([name,dest,t.image]);t.dispose();
-   },undefined,()=>{});
- }
- function applyPending(){
-  if(!pending.length)return false;
-  const [name,t,image]=pending.shift();t.image=image;t.needsUpdate=true;
-  audit.mapUploads++;audit.detail=audit.mapUploads+'/4 original color/normal/roughness/metal maps ready';
-  if(name==='basalt-color.webp')audit.floor='1024px wet basalt original color map';
-  return true;
- }
- const basalt = new T.MeshStandardMaterial({name:'Eclipse · wet volcanic flagstones',color:0x929fae,map:stone,normalMap:normal,
-    normalScale:new T.Vector2(.95,.95),roughnessMap:rough,roughness:.95,metalness:.06,envMapIntensity:.82});
- const quartz = new T.MeshStandardMaterial({name:'Eclipse · aged mineral inlay',color:0xffffff,map:stone,normalMap:normal,
-    normalScale:new T.Vector2(.72,.72),roughnessMap:rough,roughness:.98,metalness:.08,envMapIntensity:.72,vertexColors:true});
- const steel = new T.MeshStandardMaterial({name:'Eclipse · oxidized iron and bronze inlay',color:0xffffff,map:metal,
-    roughness:.57,metalness:.60,envMapIntensity:.86,vertexColors:true});
- const shadow = new T.MeshStandardMaterial({name:'Eclipse · drainage shadow seams',color:0x252b32,roughness:.97,metalness:0});
+ const basalt = new T.MeshStandardMaterial({name:'Eclipse · wet volcanic flagstones',color:0xa2a9b2,roughness:.62,metalness:.035,envMapIntensity:1.44});
+ const quartz = new T.MeshStandardMaterial({name:'Eclipse · aged mineral inlay',color:0xfffcf2,roughness:.71,metalness:.13,envMapIntensity:1.17,vertexColors:true});
+ applyEclipsePhotoSurface(basalt,atlas,'floor',{normal:1.08,ao:.83});
+ applyEclipsePhotoSurface(quartz,atlas,'floor',{normal:.76,ao:.74});
+ const steel = new T.MeshStandardMaterial({name:'Eclipse · oxidized iron and bronze inlay',color:0xf0d9bc,map:metal,
+    roughness:.39,metalness:.48,envMapIntensity:1.25,vertexColors:true});
+ const shadow = new T.MeshStandardMaterial({name:'Eclipse · drainage shadow seams',color:0x151922,roughness:.97,metalness:0});
  const materials=[basalt,quartz,steel,shadow];
  const mat4=new T.Matrix4();
  function add(g,m,name){
@@ -103,7 +102,7 @@ export function makeEclipseFloor(T,group) {
  // engraved imperial medallion without strong warm danger-telegraph hues.
  s.circle(1.20,.001,0xd2cec0,96);
  for(let j=0;j<12;j++){
-  const a=j*TAU/12,width=j%3===0?.16:.075;
+  const a=j*TAU/12,width=j%3===0?.105:.053;
   // Long tapered spokes broken into stone courses, with gaps at joints.
   for(let k=0;k<4;k++){
    const r0=1.53+k*1.40,r1=r0+1.375,w0=width*(1-.08*k);
@@ -118,8 +117,8 @@ export function makeEclipseFloor(T,group) {
   const base=(sign===1?0:Math.PI);
   for(let j=0;j<18;j++){
    const a=base+.24+j*(Math.PI-.48)/17;
-   s.leaf(7.92,a,sign,.002,0xd0cebe,.88+((j*11)%7)*.025);
-   s.leaf(7.91+.11,a+.04,sign,.0025,0xb6c3c5,.99);
+   s.leaf(7.92,a,sign,.002,0xe1cba7,.88+((j*11)%7)*.025);
+   s.leaf(7.91+.11,a+.04,sign,.0025,0xc1af90,.99);
   }
  }
  for(let j=0;j<4;j++){
@@ -158,5 +157,5 @@ export function makeEclipseFloor(T,group) {
  }
  m.band(17.10,17.135,.003,0x6e7478,192);
  m.finish();
- return {applyPending,applyBakedFloor:applyPending,materials,audit,batches};
+ return {applyPending,applyBakedFloor:applyPending,textureReady,textureStats,materials,audit,batches};
 }

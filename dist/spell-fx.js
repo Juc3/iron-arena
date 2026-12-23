@@ -28,7 +28,7 @@ export function spellVisuals(T,world){
  const tip=mesh(bolt,shard,ice);tip.position.z=.2;
  const tail=new T.ConeGeometry(.12,.85,5);tail.rotateX(-Math.PI/2);
  mesh(bolt,tail,dark).position.z=-.39;
- const arcMat=decorateElemental(T,mat(PALETTE.arc,.87,T.DoubleSide),SHAPES.bolt,ELEMENTAL_PALETTES.storm);
+ const arcMat=decorateElemental(T,mat(PALETTE.arc,.95,T.DoubleSide),SHAPES.bolt,ELEMENTAL_PALETTES.storm);
  const arcPlane=new T.PlaneGeometry(.70,1.55);arcPlane.rotateX(Math.PI/2);
  const crossPlane=arcPlane.clone();crossPlane.rotateZ(Math.PI/2);
  const a=mesh(bolt,arcPlane,arcMat),b=mesh(bolt,crossPlane,arcMat);
@@ -39,7 +39,7 @@ export function spellVisuals(T,world){
  glyphBacking.position.z=-.014;
  const prongGeo=new T.ConeGeometry(.065,.22,3);prongGeo.rotateZ(Math.PI);
  for(const x of [-.35,.35]) mesh(mark,prongGeo,violet).position.set(x,.22,0);
- const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.43,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
+ const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.65,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
  // A translucent segmented envelope rather than a solid flat polyhedron.
  const field=mesh(shell,new T.SphereGeometry(.80,24,12),shield);field.scale.set(1,1.37,1);
  const belt=mesh(shell,ring(.82,.059,32),seal);belt.rotation.x=-Math.PI/2;belt.position.y=-.48;

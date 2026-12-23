@@ -1,6 +1,7 @@
 import {addEclipseArchitecture} from './eclipse-architecture.js';
 // Iron Arena / Eclipse Crucible. Everything in the movement disc is flush decoration.
 import {makeEclipseFloor} from './eclipse-floor.js';
+import {createEclipsePhotoAtlases,applyEclipsePhotoSurface,configureEclipsePhotoGeometry} from './eclipse-photo-materials.js';
 export function makeArena(T, scene) {
  const group=new T.Group(); group.name='Eclipse Crucible • moonlit mechanical coliseum'; scene.add(group);
  const TAU=Math.PI*2, COUNT=20;
@@ -22,59 +23,31 @@ export function makeArena(T, scene) {
    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;return t;
  }
  const material=(color,props={})=>new T.MeshStandardMaterial({color,roughness:.8,...props});
- const crust=surface('stone',[141,147,155]), basal=surface('stone',[84,96,112]);
- const rusty=surface('rust',[143,96,66]);
- const lime=material(0x969fa8,{map:crust,roughness:.82});
- const dark=material(0x7b8798,{map:basal,roughness:.88});
- const photographed=material(0x8e9baa,{map:crust,roughness:.88});
- const rust=material(0xbca58b,{map:rusty,metalness:.49,roughness:.61});
- const iron=material(0x747f8e,{metalness:.74,roughness:.49});
- const brass=material(0xb9a98c,{metalness:.58,roughness:.55});
- const clay=material(0x723f46,{map:crust,roughness:.89});
+ const cloth=surface('timber',[130,121,119]); cloth.name='eclipse original cloth weave';
+ const lime=material(0xc2c0bb,{name:'Eclipse · chipped cut-stone coping',roughness:.88});
+ const dark=material(0xa6aaae,{name:'Eclipse · bonded dark stone wall',roughness:.94});
+ const photographed=material(0xa5a8ab,{name:'Eclipse · weathered carved ashlar',roughness:.90});
+ const rust=material(0xbc967d,{name:'Eclipse · oxidized forged iron',metalness:.86,roughness:.87});
+ const iron=material(0xaeb3ba,{name:'Eclipse · worn blued steel',metalness:.94,roughness:.65,envMapIntensity:1.20});
+ const brass=material(0xf1cc94,{name:'Eclipse · worn bronze hardware',metalness:.72,roughness:.59,envMapIntensity:1.28});
+ const clay=material(0x9d4756,{name:'Eclipse · old crimson cloth',map:cloth,roughness:.96});
  const lamp=material(0xff9440,{emissive:0xff6225,emissiveIntensity:1.75,roughness:.58});
  const coals=material(0x201515,{roughness:.96,emissive:0xa33512,emissiveIntensity:.24});
- const weatheredArches=lime.clone();weatheredArches.vertexColors=true;
+ const weatheredArches=lime.clone();weatheredArches.name='Eclipse · scalloped voussoir stone';weatheredArches.color.setHex(0xb2b2b1);weatheredArches.vertexColors=true;
+ // Court maps requested first, before the larger architecture queue.
  const floor=makeEclipseFloor(T,group);
- const texAudit={source:'Poly Haven Stone Block Wall (Amal Kumar, CC0) and original Eclipse floor',maps:'procedural fallback',get floor(){return floor.audit.floor},get detail(){return detailReady+'/4 masonry and metal maps; '+floor.audit.detail}};
- const pendingDetails=[];let detailReady=0;
- // Existing albedo remains the authority. Bind neutral PBR maps immediately
- // so streamed surface detail does not trigger first-dodge shader variants.
- function detailPlaceholder(pixel,repeat){
-  const c=document.createElement('canvas');c.width=c.height=2;const ctx=c.getContext('2d'),d=ctx.createImageData(2,2);
-  for(let i=0;i<4;i++)d.data.set(pixel,i*4);ctx.putImageData(d,0,0);
-  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.NoColorSpace;t.repeat.setScalar(repeat);t.anisotropy=2;t.minFilter=T.LinearMipmapLinearFilter;return t;
- }
- const detailPairs=new Map();
- function assignDetails(id,mats,repeat,strength){
-  const normal=detailPlaceholder([128,128,255,255],repeat),rough=detailPlaceholder([255,255,255,255],repeat);
-  for(const m of mats){m.normalMap=normal;m.normalScale.setScalar(strength);m.roughnessMap=rough;}
-  detailPairs.set(id,[normal,rough]);
- }
- assignDetails('masonry',[lime,dark,photographed,weatheredArches,clay],1,.58);
- assignDetails('forged',[rust,iron,brass],1,.56);
- const presentMaps=[];
- const noteMap=name=>{presentMaps.push(name);texAudit.maps='local CC0 '+presentMaps.slice().sort().join(', ');};
- function applyBakedFloor(){
-   if(floor.applyPending())return true;
-   if(!pendingDetails.length)return false;
-   const [t,image]=pendingDetails.shift();t.image=image;t.needsUpdate=true;detailReady++;return true;
- }
- if(typeof Image!=='undefined' && typeof document!=='undefined') {
-    const loader=new T.TextureLoader();
-    for(const [id,textures] of detailPairs)for(const [i,suffix] of ['normal.png','rough.webp'].entries()){
-      const url=new URL('./lighting/'+id+'-'+suffix,import.meta.url).href;
-      loader.load(url,t=>{if(t.image)pendingDetails.push([textures[i],t.image]);t.dispose();},undefined,()=>{});
-    }
-    function stream(name,color,done){
-      const url=new URL('./roster/environment/stone-'+name+'.jpg',import.meta.url);
-      loader.load(url.href,t=>{if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;done(t);photographed.needsUpdate=true;},undefined,()=>{});
-    }
-    loader.load(new URL('./roster/environment/carved-limestone.webp',import.meta.url).href,t=>{
-      crust.image=t.image;crust.anisotropy=4;crust.needsUpdate=true;t.dispose();texAudit.carving='512 px authored limestone';
-    },undefined,()=>{});
-    stream('Diffuse',true,t=>{photographed.map=t;noteMap('768px diffuse');});
-    stream('nor_gl',false,t=>{photographed.normalMap=t;photographed.normalScale.set(.76,.76);noteMap('768px normal');});
-    stream('Rough',false,t=>{photographed.roughnessMap=t;photographed.roughness=1;noteMap('512px roughness');});
+ const atlases=createEclipsePhotoAtlases(T,['masonry','cutstone','iron']);
+ const metric=(m,id,normal,ao,metalMap=false)=>applyEclipsePhotoSurface(m,atlases,id,{metric:true,normal,ao,metalMap});
+ metric(dark,'masonry',.95,.85);
+ metric(photographed,'cutstone',.68,.76);metric(lime,'cutstone',.74,.68);metric(weatheredArches,'cutstone',.86,.85);
+ metric(rust,'iron',.58,.70,true);metric(iron,'iron',.46,.55,true);metric(brass,'iron',.32,.4,false);
+ const textureReady=Promise.all([atlases.ready,floor.textureReady]);
+ const texAudit={source:'Poly Haven CC0 photo-derived PBR (Stone Brick Wall 001, Rock Boulder Dry, Rusty Metal 04, Large Floor Tiles 02; see ECLIPSE-PHOTO-SOURCES.json)',
+  get maps(){return atlases.stats()},get floor(){return floor.audit.floor},get detail(){return atlases.stats().loaded+'/9 architecture maps applied; '+floor.audit.detail},
+  get floorMaps(){return floor.textureStats()}};
+ function applyBakedFloor(onTexture){
+   if(floor.applyPending(onTexture))return true;
+   return atlases.applyPending(onTexture);
  }
  const B=new T.BoxGeometry(1,1,1), cylinder=new T.CylinderGeometry(.5,.5,1,12), tapered=new T.CylinderGeometry(.31,.48,1,12), shaft=new T.CylinderGeometry(.38,.46,1,12);
  const chips=new T.IcosahedronGeometry(1,0);
@@ -139,6 +112,7 @@ export function makeArena(T, scene) {
  let mainTriangles=floor.audit.mainTriangles,shadowTriangles=floor.audit.shadowTriangles;
  let instances=floor.audit.instances;
  for(const {geometry,mat,flags,entries} of bins.values()){
+   if(mat.userData.eclipsePhotoSurface?.metric)configureEclipsePhotoGeometry(T,geometry);
    const m=new T.InstancedMesh(geometry,mat,entries.length);
    m.name=geometry.name||'Eclipse Crucible masonry / fixtures';
    for(let i=0;i<entries.length;i++){
@@ -163,7 +137,7 @@ export function makeArena(T, scene) {
  const particles=new T.Points(sparkGeometry,new T.PointsMaterial({color:0xff7e44,size:.038,opacity:.42,transparent:true,depthWrite:false}));
  group.add(particles);
  let frame=0;
- return {radius:18,group,applyBakedFloor,audit:{masonry:'stepped cavea, monumental gate and winches, sentinel sculptures, upper arcades and grounded rubble',architecture:eclipse.features,bays:COUNT,batchCount:bins.size+1+floor.audit.batchCount,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Eclipse Crucible',floor:floor.audit},update(t){
+ return {radius:18,group,applyBakedFloor,textureReady,textureStats:()=>({architecture:atlases.stats(),floor:floor.textureStats()}),audit:{masonry:'stepped cavea, monumental gate and winches, sentinel sculptures, upper arcades and grounded rubble',architecture:eclipse.features,bays:COUNT,batchCount:bins.size+1+floor.audit.batchCount,instances,mainTriangles,shadowTriangles,floorY:0,texture:texAudit,style:'Eclipse Crucible',floor:floor.audit},update(t){
   if(++frame%4!==0)return;
   const attr=sparkGeometry.attributes.position;
   for(let i=0;i<count;i++){

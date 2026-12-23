@@ -56,9 +56,12 @@ function preparePhotoMaterials(T,mats,id){
   const get=(name,color=false)=>{
    if(typeof document==='undefined')return null;
    state.pending++;
-   const tx=new T.TextureLoader().load(new URL('./arsenal-textures/arcana/'+name+'.webp',import.meta.url).href,
-    ()=>{state.pending--;state.loaded++;},undefined,()=>{state.pending--;state.failed++;});
-   tx.image=fallbackSurface(name);tx.needsUpdate=true;
+   // The small fallback can already have immutable GPU storage when the
+   // high-resolution atlas arrives. Decode separately, then release that
+   // allocation and establish a new Source while retaining shared bindings.
+   const tx=new T.Texture(fallbackSurface(name));tx.needsUpdate=true;
+   new T.TextureLoader().load(new URL('./arsenal-textures/arcana/'+name+'.webp',import.meta.url).href,
+    decoded=>{state.pending--;if(decoded.image){tx.dispose();tx.source=new T.Source(decoded.image);tx.needsUpdate=true;state.loaded++;}else state.failed++;decoded.dispose();},undefined,()=>{state.pending--;state.failed++;});
    tx.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;tx.magFilter=T.LinearFilter;tx.minFilter=T.LinearMipmapLinearFilter;tx.anisotropy=2;
    return tx;
   };

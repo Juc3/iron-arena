@@ -49,10 +49,10 @@ export function applyArmorMaterials(T,roots,{touch=false,deferUpload=false,loadT
  const shared=new Map(), originals=new Map(), tracked=[];
  const loader=loadTextures?new T.TextureLoader():null,pending=[];
  let mapped=0,uploadsApplied=0,textureLoadFailures=0;
- function applyPending(limit=1){
+ function applyPending(limit=1,onTexture){
   const count=Math.min(pending.length,Number.isFinite(limit)?Math.max(0,Math.trunc(limit)):1);
   for(let i=0;i<count;i++){
-   const [texture,image]=pending.shift();texture.image=image;texture.needsUpdate=true;
+   const [texture,image]=pending.shift();texture.dispose();texture.source=new T.Source(image);texture.needsUpdate=true;onTexture?.(texture);
   }
   uploadsApplied+=count;return count;
  }

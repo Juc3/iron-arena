@@ -482,7 +482,17 @@ function requestWeapon(id){
 const armorRoots=[hero.group,...opponents.targets.map(t=>t.group)];
 const armor=applyArmorMaterials(T,armorRoots,{touch:touch&&preferences.quality!=='detail',deferUpload:true});
 
-let surfaceUploadAt=0;
+// Texture status for the photo-atlas arena; legacy/no-browser fixtures
+// have no requested textures and must retain their direct first frame.
+function arenaSurfaceReadiness(){
+ const report=arena.textureStats?.();if(!report)return null;
+ const states=[...Object.entries(report.architecture?.states??{}),...Object.entries(report.floor?.states??{})];
+ if(report.floor?.metal!==undefined)states.push(['floor-metal',report.floor.metal]);
+ const requested=states.filter(([,status])=>status!=='placeholder');
+ return {expected:requested.length,applied:requested.filter(([,status])=>status==='applied').length,
+  pending:requested.filter(([,status])=>status==='decoded').length,failed:requested.filter(([,status])=>status==='failed').map(([name])=>name)};
+}
+let surfaceUploadAt=0,surfaceLane=0,visualStartupAt=null,prewarmAttempted=false,prewarmFailures=0;
 styles=makeArtStyles(T,{arena,exterior:horizon,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim,layers:[sky,screenWeather,contactFX,nightFx,motionTrace]});
 for(const prop of pendingStyledProps)styles.registerProp(prop);
 pendingStyledProps.length=0;
@@ -1251,7 +1261,7 @@ function frameStats(){
 function paintAudit(){
  let f=frameStats();
  const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats(),fx=post?.stats();
- const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued'),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single geometry pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('HDR load',g.hdrStatus??'fallback'),auditLine('Arena PBR detail',arena.audit.texture?.detail??'legacy'),auditLine('Cinematic post',fx?.active?fx.passes+' extra draws · '+fx.aa:mode==='auto'&&!filmBudget?'Auto budget fallback':fx?.reason??'direct'),auditLine('Post memory',fx?.active?fx.memoryMiB+' MiB est.':'none'),auditLine('Camera velocity blur',fx?.cameraBlur?'active':'off / no motion'),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
+ const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued / '+(mat.textureLoadFailures??0)+' failed'),auditLine('Startup texture prewarm',prewarmFailures+' GPU initialization errors'),auditLine('Arena texture readiness',(()=>{const q=arenaSurfaceReadiness();return q?q.applied+'/'+q.expected+' ready; '+q.pending+' queued; '+(q.failed.length?q.failed.join(', ')+' failed':'no failed maps'):'legacy';})()),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single geometry pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('HDR load',g.hdrStatus??'fallback'),auditLine('Arena PBR detail',arena.audit.texture?.detail??'legacy'),auditLine('Cinematic post',fx?.active?fx.passes+' extra draws · '+fx.aa:mode==='auto'&&!filmBudget?'Auto budget fallback':fx?.reason??'direct'),auditLine('Post memory',fx?.active?fx.memoryMiB+' MiB est.':'none'),auditLine('Camera velocity blur',fx?.cameraBlur?'active':'off / no motion'),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
  auditLine('Roll commitment',ROLL.duration.toFixed(2)+' s · drill '+ROLL.distance.toFixed(2)+' m'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Outer Crucible',horizon.audit.batches+' scenery batches · no colliders'),auditLine('Presentation target','Uncapped · 120 Hz if available'),auditLine('Observed render callbacks · median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(activeProfile.hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Training rolls · this session',String(state.rolls))];
  if(practice.mode==='combat')items.push(auditLine('Route checks / deferrals',lab.checks+' / '+lab.deferrals),auditLine('Attack contacts / protected rolls',lab.hits+' / '+lab.dodges));
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
@@ -1439,6 +1449,7 @@ by('clearEnemy').addEventListener('click',()=>{
 setWeapon(bootEquipment,true,false);paintCombat();setLock(null);
 function render(now){
  requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;
+ if(!gameplayReady&&visualStartupAt===null)visualStartupAt=now;
  const ms=now-prev;traceDodge(firstDodge,'gap',now,prev);prev=now;
  const frames=activeProfile.frames;
  // Drop excess wall time after a slow foreground frame, not its input.
@@ -1702,14 +1713,20 @@ function render(now){
  styles.setSubjectRim(midnightSubject&&modelIndex<0);
  nightFx.update(reduce.matches?0:elapsed,atmosphereEnabled&&modelIndex<0?galleryLevel:0,{detail:mode!=='steady'});
  renderer.info.reset?.();if(renderer.isWebGLRenderer)renderer.info.autoReset=false;
- const surfaceSafe=!r&&!rollQueued&&!attackQueued&&!armoryMotion.frame&&!armoryMotion.cast&&
-  (by('report').open||!combatant.attack&&!lab.mobFrame&&state.move<.08&&elapsed>1.8);
+ // Keep heavy HDR downloads/uploads out of active movement and combat, but
+ // allow a single decoded surface update during ordinary safe running after
+ // a bounded startup deadline. Alternate lanes so armor cannot starve arena.
+ const surfaceUncommitted=!r&&!rollQueued&&!attackQueued&&!armoryMotion.frame&&!armoryMotion.cast&&!combatant.attack&&!lab.mobFrame&&!protocol.pending&&!protocol.aoe;
+ const surfaceIdle=surfaceUncommitted&&(by('report').open||(state.move<.08&&elapsed>1.8));
+ const surfaceSafe=surfaceUncommitted&&(surfaceIdle||(!armoryStudioOn&&!armoryRelicOn));
  if(!gameplayReady||surfaceSafe&&elapsed>=surfaceUploadAt){
-  const uploaded=armor.applyPending(1)||Number(arena.applyBakedFloor?.()??false)||(gameplayReady&&!armoryStudioOn&&!armoryRelicOn?Number(graphics.update?.()??false):0);
-  if(uploaded)surfaceUploadAt=elapsed+.075;
+  const uploadArena=()=>Number(arena.applyBakedFloor?.()??false),uploadArmor=()=>armor.applyPending(1);
+  const uploaded=surfaceLane++%2===0?(uploadArena()||uploadArmor()):(uploadArmor()||uploadArena());
+  const hdrUploaded=!uploaded&&gameplayReady&&surfaceIdle&&!armoryStudioOn&&!armoryRelicOn?Number(graphics.update?.()??false):0;
+  if(uploaded||hdrUploaded)surfaceUploadAt=elapsed+(surfaceIdle?.075:ms<48?.20:.50);
  }
  if(!armoryRelicOn)sky.update(visualTime,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
- contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
+ contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye,pixelScale:renderer.getPixelRatio?.()??1});
  silhouette.update(comicOn&&hero.group.visible&&!comparing&&!armoryRelicOn,innerWidth,innerHeight,1.05,mode==='detail');
  silhouette.renderMask(renderer,eye);
  const postEnabled=filmEnabled&&(mode!=='auto'||filmBudget)&&!armoryStudioOn&&!armoryRelicOn&&!comparing;
@@ -1724,7 +1741,12 @@ function render(now){
  if(rollAccent.style.opacity!==opacity)rollAccent.style.opacity=opacity;
  screenWeather.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:!graphicsPaused&&modelIndex<0,quality:mode});
  totalDraws=renderer.info.render.calls;
- if(!gameplayReady){gameplayReady=true;accum=0;loading.hidden=true;}
+ if(!gameplayReady){
+  const a=armor.stats(),f=arenaSurfaceReadiness(),expected=a.maps+(f?.expected??0),arrived=a.uploadsApplied+(f?.applied??0),failed=a.textureLoadFailures+(f?.failed?.length??0);
+  const wait=mode==='detail'&&!prewarmAttempted&&f&&arrived+failed<expected&&now-visualStartupAt<1800;
+  if(wait)loadingLabel.textContent='PREPARING SURFACES '+arrived+' / '+expected;
+  else {gameplayReady=true;visualStartupAt=null;accum=0;loading.hidden=true;}
+ }
  if(by('report').open&&by('diagnostics').open&&now-lastAudit>850){lastAudit=now;paintAudit();}
 }
 // All runtime controls/context-loss handlers and the base armor UVs are
@@ -1735,5 +1757,31 @@ if(preferences.meshLevel!=='base'){
   const level=await density.set('detail',(loaded,total)=>{if(!graphicsPaused)loadingLabel.textContent='LOADING ULTRA MACHINE '+loaded+' / '+total;});
   meshSelect.value=level;shadowAt=0;densityDescription();
  }catch{meshStatus.textContent='Ultra did not load. Standard is active; select Ultra to retry.';meshSelect.value=density.stats().level;}
+}
+// First full scene may compile many shaders, especially on low-tier devices.
+// Prewarm decoded textures separately so even a slow first full scene does
+// not consume the bounded loading window before material maps can hydrate.
+if(mode==='detail'&&renderer.isWebGLRenderer&&arena.textureStats){
+ prewarmAttempted=true;
+ const started=performance.now(),warm=t=>{if(t&&renderer.initTexture)try{renderer.initTexture(t);}catch{prewarmFailures++;}};
+ while(!graphicsPaused&&performance.now()-started<1800){
+   const a=armor.stats(),f=arenaSurfaceReadiness(),ready=a.uploadsApplied+f.applied,expected=a.maps+f.expected;
+   loadingLabel.textContent='PREPARING SURFACES '+ready+' / '+expected;
+   if(ready+a.textureLoadFailures+f.failed.length>=expected)break;
+   if(surfaceLane++%2===0)arena.applyBakedFloor(warm)||armor.applyPending(1,warm);
+   else armor.applyPending(1,warm)||arena.applyBakedFloor(warm);
+   await new Promise(resolve=>{let id;const done=()=>{clearTimeout(id);resolve();};id=setTimeout(done,50);requestAnimationFrame(done);});
+ }
+ // A second short task window is only for already decoded textures.
+ // It never waits on the network and still warms one texture at a time.
+ const decodedDeadline=performance.now()+500;
+ while(!graphicsPaused&&performance.now()<decodedDeadline){
+   const a=armor.stats(),f=arenaSurfaceReadiness(),ready=a.uploadsApplied+f.applied;
+   if(a.pendingUploads+f.pending===0)break;
+   loadingLabel.textContent='PREPARING SURFACES '+ready+' / '+(a.maps+f.expected);
+   if(surfaceLane++%2===0)arena.applyBakedFloor(warm)||armor.applyPending(1,warm);
+   else armor.applyPending(1,warm)||arena.applyBakedFloor(warm);
+   await new Promise(resolve=>setTimeout(resolve,0));
+ }
 }
 camera.position.set(.3,3.1,-12);prev=performance.now();requestAnimationFrame(render);

@@ -29,7 +29,7 @@ export const RELIC_TRACE_STATIONS=Object.freeze({
 // One contiguous five-column ribbon per hand. The narrow luminous crest
 // and colored wake share a draw so paired relics still cost only two draws.
 const COUNT=8,COLUMNS=5,MAX_VERTICES=COUNT*COLUMNS,SEGMENT_INDICES=(COLUMNS-1)*6,MAX_INDICES=(COUNT-1)*SEGMENT_INDICES;
-const ACROSS=Object.freeze([0,.20,.65,.86,1]),ALPHA=Object.freeze([.025,.34,.58,1,.04]);
+const ACROSS=Object.freeze([0,.20,.65,.86,1]),ALPHA=Object.freeze([.055,.49,.73,1,.07]);
 export const TRACE_BUDGET=Object.freeze({lanes:2,maxSamples:COUNT,columns:COLUMNS,maxDraws:2,maxTriangles:112,maxAlpha:.48});
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function makeForgeMotionTrace(T,world){
@@ -45,10 +45,25 @@ export function makeForgeMotionTrace(T,world){
   }
   const position=new T.BufferAttribute(positions,3).setUsage(T.DynamicDrawUsage);
   const color=new T.BufferAttribute(colors,4).setUsage(T.DynamicDrawUsage);
-  geo.setAttribute('position',position);geo.setAttribute('color',color);geo.setIndex(new T.BufferAttribute(indices,1));geo.setDrawRange(0,0);
+  geo.setAttribute('position',position);geo.setAttribute('color',color);
+  // UV carries across-edge crest and wake age; one fixed typed array.
+  const traceUV=new T.BufferAttribute(new Float32Array(MAX_VERTICES*2),2).setUsage(T.DynamicDrawUsage);geo.setAttribute('uv',traceUV);geo.setIndex(new T.BufferAttribute(indices,1));geo.setDrawRange(0,0);
   const material=new T.MeshBasicMaterial({color:0xffffff,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,toneMapped:false});
+  material.onBeforeCompile=shader=>{
+   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vTraceUv;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTraceUv=uv;');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vTraceUv;').replace('#include <color_fragment>',`#include <color_fragment>
+    // Existing strip spans actual mounted blade vertices. Narrow hot
+    // ridge above HDR threshold plus a textured colored wake. No range
+    // expansion, extra geometry, or contact inference.
+    float ridge=1.-smoothstep(.015,.16,abs(vTraceUv.x-.86));
+    float flow=.68+.32*sin(vTraceUv.y*23.+vTraceUv.x*17.);
+    diffuseColor.rgb*=1.+(4.8*ridge+1.3*flow)*(1.-vTraceUv.y*.42);
+    diffuseColor.a*=.82+.18*flow;
+   `);
+  };
+  material.customProgramCacheKey=()=> 'iron-mounted-ribbon-v2';
   const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=-5;group.add(mesh);
-  return {mesh,geo,position,color,history:new Float32Array(COUNT*6),timestamps:new Float64Array(COUNT),head:0,size:0,cachedProp:null,cachedNode:null};
+  return {mesh,geo,position,color,traceUV,history:new Float32Array(COUNT*6),timestamps:new Float64Array(COUNT),head:0,size:0,cachedProp:null,cachedNode:null};
  }
  function resetLane(l){l.head=0;l.size=0;l.cachedProp=l.cachedNode=null;l.mesh.visible=false;l.geo.setDrawRange(0,0);}
  function clear(){
@@ -104,9 +119,10 @@ export function makeForgeMotionTrace(T,world){
     const color=v===0?shadeA:v===3?crest:shadeB;
     l.color.array[c]=color.r;l.color.array[c+1]=color.g;l.color.array[c+2]=color.b;
     l.color.array[c+3]=Math.min(TRACE_BUDGET.maxAlpha,opacity*ALPHA[v]);
+    l.traceUV.setXY(k,ACROSS[v],age);
    }
   }
-  l.position.needsUpdate=true;l.color.needsUpdate=true;
+  l.position.needsUpdate=true;l.color.needsUpdate=true;l.traceUV.needsUpdate=true;
  }
  function update(frame,{weapon,equipment=weapon,propAt=null,reduced=false,enabled=true,moving=0,x=0,z=0,rolling=false}={}){
   const q=Object.hasOwn(RELIC_TRACE_STATIONS,equipment)?RELIC_TRACE_STATIONS[equipment]:equipment===weapon&&Object.hasOwn(TRACE_STATIONS,weapon)?TRACE_STATIONS[weapon]:null;

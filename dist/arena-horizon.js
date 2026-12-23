@@ -1,3 +1,4 @@
+import {registerEclipsePhotoClone} from './eclipse-photo-materials.js';
 // Scenic exterior only. All reachable movement, attacks, lock-on and
 // navigation remain inside the existing arena. No shadow or update callbacks.
 export const HORIZON_RADIUS = 512;
@@ -31,6 +32,7 @@ function diskMaterial(parent) {
 function makeGround(T, parent) {
   const {source,worldTiled} = diskMaterial(parent);
   const material = source?.clone() ?? new T.MeshStandardMaterial({color:0x515b68, roughness:.93});
+  registerEclipsePhotoClone(material);
   material.name = 'Eclipse Crucible · continuous volcanic apron and spoil';
   material.vertexColors = true;
   const geometry = new T.BufferGeometry();

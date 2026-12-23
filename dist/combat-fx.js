@@ -40,6 +40,10 @@ export function makeCombatFX(T,world){
   const material=(color)=>new T.MeshBasicMaterial({color,toneMapped:false,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:0});
   const sparkMat=material(0xffcf90),ringMat=decorateElemental(T,material(0xffe1a2),SHAPES.shock);
   sparkMat.forceSinglePass=true;
+  // Contacts remain the same fixed chips; a radiant streak now excites
+  // the existing HDR bloom instead of staying below its luminance gate.
+  sparkMat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=3.8;');};
+  sparkMat.customProgramCacheKey=()=> 'iron-contact-chip-radiance-v2';
   const sparks=new T.InstancedMesh(chip,sparkMat,maxChips),ring=new T.Mesh(rim,ringMat);
   sparks.instanceMatrix.setUsage(T.DynamicDrawUsage);
   sparks.name='Contact chips';ring.name='Local contact arc';
@@ -49,13 +53,22 @@ export function makeCombatFX(T,world){
   dustGeo.setAttribute('pointRole',new T.BufferAttribute(pointRoles,1));dustGeo.setAttribute('pointSize',new T.BufferAttribute(pointSizes,1));
   dustPos.setUsage(T.DynamicDrawUsage);dustGeo.setAttribute('position',dustPos);
   const dustMat=new T.ShaderMaterial({
-   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0},ink:{value:0},tint:{value:new T.Color(0xa48c73)},hot:{value:new T.Color(0xffecbe)}},
-   vertexShader:'uniform float life;attribute float pointRole,pointSize;varying float vRole;void main(){vRole=pointRole;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=pointSize*(pointRole<.5?9.+life*24.:pointRole>1.5?6.+life*15.:3.+(1.-life)*4.);}',
+   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0},ink:{value:0},pointScale:{value:1},tint:{value:new T.Color(0xa48c73)},hot:{value:new T.Color(0xffecbe)}},
+   vertexShader:'uniform float life,pointScale;attribute float pointRole,pointSize;varying float vRole;void main(){vRole=pointRole;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=min(128.,pointScale*pointSize*(pointRole<.5?14.+life*32.:pointRole>1.5?10.+life*25.:4.+(1.-life)*8.));}',
    fragmentShader:`uniform float life,ink;uniform vec3 tint,hot;varying float vRole;
   void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=0.;vec3 c;
-   if(vRole<.5||vRole>1.5){a=(1.-smoothstep(.04,.50,r))*(.64+.36*cos(p.x*17.+life*5.)*cos(p.y*21.-life*4.));c=mix(tint,vec3(.21,.17,.14),.34+.66*life);a*=vRole<.5?.39:.23;}
-   else {float v=length(p*vec2(2.3,.95));a=1.-smoothstep(.10,.48,v);c=mix(tint,hot,1.-smoothstep(.05,.28,v));a*=.92;}
-   if(ink>.5)a=a>.70?.88:a>.25?.36:0.;gl_FragColor=vec4(c,a*(1.-life));
+   float n=.50+.19*sin(p.x*18.+p.y*11.-life*8.)+.16*sin(-p.x*23.+p.y*19.+life*5.)+.11*sin(p.x*45.+p.y*37.-life*12.);
+   if(vRole<.5||vRole>1.5){
+    float density=(1.-smoothstep(.08,.49,r+(n-.5)*.11))*(.56+.44*n);
+    float glow=(1.-smoothstep(.02,.35,r))*pow(1.-life,2.)*(.50+.50*n);
+    a=density*(vRole<.5?.68:.42);
+    c=mix(tint*1.45,vec3(.11,.086,.072),.32+.68*life);
+    c=mix(c,hot*2.3,glow*.76);
+   } else {
+    float v=length(p*vec2(2.3,.95));a=1.-smoothstep(.07,.49,v);
+    c=mix(tint*1.9,hot*4.5,1.-smoothstep(.04,.29,v));a*=.96;
+   }
+   if(ink>.5){a=a>.70?.88:a>.25?.36:0.;c=min(c,vec3(1.));}gl_FragColor=vec4(c,a*(1.-life));
    #include <colorspace_fragment>
   }`
   });
@@ -82,7 +95,7 @@ export function makeCombatFX(T,world){
   setElementalShape(lane.ringMat,SHAPES[lane.kind]??SHAPES.shock);
   lane.sparks.count=spec.count;lane.smokeCount=spec.count?Math.max(4,spec.puffs*4):0;lane.dustGeo.setDrawRange(0,lane.smokeCount);
  }
- function draw(dt,{reduced=false,visible=true,camera=null,ink=celMode}={}){
+ function draw(dt,{reduced=false,visible=true,camera=null,ink=celMode,pixelScale=1}={}){
   dt=Number.isFinite(dt)?Math.max(0,Math.min(dt,.067)):0;
   for(const lane of lanes){
    const {style:spec,kind,ring,sparks,smoke,dustMat,dustPos,center,yaw,incoming}=lane;
@@ -107,9 +120,12 @@ export function makeCombatFX(T,world){
    lane.ringMat.opacity=reduced?.65:(incoming?.91:.90)*Math.pow(1-u,.72);
    if(smoke.visible){
     dustMat.uniforms.life.value=u;dustMat.uniforms.ink.value=ink?1:0;
+    // gl_PointSize is framebuffer pixels. Previously 3x DPR rendered
+    // smoke and sparks a third as large in CSS pixels as the review.
+    dustMat.uniforms.pointScale.value=Math.max(1,Math.min(3,Number.isFinite(pixelScale)?pixelScale:1))*Math.max(.75,Math.min(1.55,4.8/(camera?.isOrthographicCamera?Math.max(.5,camera.right):4.8)));
     for(let j=0;j<lane.smokeCount;j++){
      const theta=j*2.399+yaw,k=j%4,loft=k===0||k===3?.11+.2*u:.25+.48*ease;
-     const spread=(k===0||k===3?.20:.55)*ease*(.74+.11*(j%5));
+     const spread=(k===0||k===3?.30:.76)*ease*(.74+.11*(j%5));
      const burst=lane.theme===2?1.65:lane.theme===1||lane.theme===5?1.25:1;
      dustPos.setXYZ(j,center.x+Math.cos(theta)*spread,center.y-.09+loft*burst-(k===1||k===2?.21*u*u:0),center.z+Math.sin(theta)*spread);
     }

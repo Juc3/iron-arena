@@ -45,22 +45,40 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  function clusterBuilder(){
   const pos=[],uv=[],colors=[],ix=[];
   function face(points,tex,shade=1){const b=pos.length/3;for(let j=0;j<points.length;j++){pos.push(...points[j]);uv.push(...tex[j]);colors.push(shade,shade,shade);}for(let j=1;j<points.length-1;j++)ix.push(b,b+j,b+j+1);}
-  function quad(x,z,y0,h,w,angle){const dx=Math.cos(angle)*w*.5,dz=Math.sin(angle)*w*.5;face([[x-dx,y0,z-dz],[x+dx,y0,z+dz],[x+dx,y0+h,z+dz],[x-dx,y0+h,z-dz]],[[0,0],[1,0],[1,1],[0,1]]);}
+  function quad(x,z,y0,h,w,angle,shade=1,lean=0){const dx=Math.cos(angle)*w*.5,dz=Math.sin(angle)*w*.5;const lx=Math.cos(angle)*lean,lz=Math.sin(angle)*lean;face([[x-dx,y0,z-dz],[x+dx,y0,z+dz],[x+dx+lx,y0+h,z+dz+lz],[x-dx+lx,y0+h,z-dz+lz]],[[0,0],[1,0],[1,1],[0,1]],shade);}
+  function slant(x0,z0,y0,x1,z1,y1,width){
+   const len=Math.hypot(x1-x0,z1-z0)||1,dx=-(z1-z0)/len*width*.5,dz=(x1-x0)/len*width*.5;
+   face([[x0-dx,y0,z0-dz],[x0+dx,y0,z0+dz],[x1+dx,y1,z1+dz],[x1-dx,y1,z1-dz]],[[0,0],[1,0],[1,1],[0,1]]);
+  }
   function prism(x,z,base,height,half,angle,lean){const sides=5;for(let j=0;j<sides;j++){const a=angle+j*TAU/sides,b=angle+(j+1)*TAU/sides,px=Math.cos(a),pz=Math.sin(a),qx=Math.cos(b),qz=Math.sin(b),rx=lean*Math.cos(angle),rz=lean*Math.sin(angle),c=.34+(j%3)*.28;
     const p=[x+px*half,base,z+pz*half],q=[x+qx*half,base,z+qz*half],r=[x+rx*.7+px*half*.74,base+height*.70,z+rz*.7+pz*half*.74],s=[x+rx*.7+qx*half*.74,base+height*.70,z+rz*.7+qz*half*.74],tip=[x+rx,base+height,z+rz];
     face([p,q,s,r],[[0,.04],[1,.04],[1,.72],[0,.72]],c);face([r,s,tip],[[0,.72],[1,.72],[.5,1]],Math.min(1,c+.15));
   }}
   function finish(){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(ix);geo.computeBoundingSphere();return geo;}
-  return {quad,prism,finish};
+  return {quad,slant,prism,finish};
  }
  function sparkShape(kind){
   const m=clusterBuilder();
   if(kind===2||kind===6){
-   // Angular raised shards with irregular cross sections and facet colors.
-   for(let i=0;i<5;i++){const a=i*2.399,x=Math.sin(a)*.46,z=Math.cos(a)*.46,h=(kind===2?.62:.45)*(.55+.22*(i%4));m.prism(x,z,.012,h,.15+.026*(i%3),a,.17);}
+   // Tall, splayed crystal growth with distinct central needles and
+   // shorter irregular peripheral fragments. Vertices remain < radius 1.
+   for(let i=0;i<12;i++){
+    const a=i*2.399,r=i<3?.12:.32+.12*(i%3),x=Math.sin(a)*r,z=Math.cos(a)*r;
+    const h=(kind===2?1.13:.73)*(i<3?.93+.11*(i%3):.36+.17*(i%4));
+    m.prism(x,z,.012,h,.12+.026*(i%3),a,i<3?.07:.18);
+   }
+  }else if(kind===3){
+   // Fan out low lightning sheets from a common center to splayed
+   // edge endpoints. No tall card/needle silhouette. 5 short arcs fit
+   // exactly in the existing visual footprint and one instanced draw.
+   for(let i=0;i<5;i++){
+    const a=i*TAU/5+.19*Math.sin(i*2.4),r=.70+.09*(i%3);
+    m.slant(Math.sin(a)*.08,Math.cos(a)*.08,.065+(.018*(i%2)),Math.sin(a)*r,Math.cos(a)*r,.14+.068*(i%3),.50-.035*(i%2));
+   }
   }else{
-   const count=kind===3?2:3;
-   for(let i=0;i<count;i++){const a=i*2.399,x=i?Math.cos(a)*.35:0,z=i?Math.sin(a)*.35:0,h=(kind===5?.81:kind===4?.48:kind===3?.66:.72)*(.67+.22*i),w=1.14-.09*i;
+   const count=5;
+   for(let i=0;i<count;i++){
+    const a=i*2.399,x=i?Math.cos(a)*.22:0,z=i?Math.sin(a)*.22:0,h=(kind===5?1.02:kind===4?.60:.96)*(.50+.14*(i%4)),w=1.40-.12*(i%4);
     m.quad(x,z,.01,h,w,a);m.quad(x,z,.01,h,w,a+Math.PI*.5);
    }
   }
@@ -86,10 +104,22 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  const sectorEdge=mesh(waltz,ring(WALTZ_RADIUS-.23,WALTZ_RADIUS+.06,2*WALTZ_HALF_ARC,-WALTZ_HALF_ARC,48),sectorInk);sectorEdge.position.y=.078;
  const sectorRim=mesh(waltz,ring(WALTZ_RADIUS-.06,WALTZ_RADIUS,2*WALTZ_HALF_ARC,-WALTZ_HALF_ARC,48),sectorHot);sectorRim.position.y=.086;
  const ribbonPositions=[],ribbonIndices=[],ribbonColors=[],ribbonUV=[];
- for(let i=0;i<=40;i++){
-  const u=i/40,a=-WALTZ_HALF_ARC+u*2*WALTZ_HALF_ARC,swell=Math.pow(Math.sin(Math.PI*u),.8),ragged=.78+.18*Math.sin(i*1.89)+.10*Math.sin(i*.81),width=.12+.80*swell*(.65+.35*u),outer=WALTZ_RADIUS-.025;
-  for(const [r,y,c] of [[outer-width,.065+.10*swell,0x878787],[outer-width*.43,.12+.75*swell*ragged,0xdadada],[outer,.09+.08*swell,0xffffff]]){ribbonPositions.push(Math.sin(a)*r,y,Math.cos(a)*r);const color=new T.Color(c);ribbonColors.push(color.r,color.g,color.b);ribbonUV.push(u,c===0x878787?0:c===0xdadada?.5:1);}
-  if(i<40){const b=i*3,n=b+3;for(let j=0;j<2;j++)ribbonIndices.push(b+j,b+j+1,n+j,n+j,b+j+1,n+j+1);}
+ // Three curling, tapering streaming arcs, not one flat filled attack wedge.
+ // Each arc winds outward from its inner tail to an elevated advancing crest.
+ // All share one indexed draw and preserve the authoritative sector/range.
+ const paths=[{u0:0,u1:1,r0:.51,r1:.985,h:.93,w:.24,tone:.98},{u0:.04,u1:.78,r0:.42,r1:.87,h:.62,w:.22,tone:.75},{u0:.18,u1:.93,r0:.68,r1:.94,h:.37,w:.17,tone:.56}];
+ const segments=44;
+ for(const path of paths){
+  const base=ribbonPositions.length/3;
+  for(let i=0;i<=segments;i++){
+   const u=i/segments,t=path.u0+(path.u1-path.u0)*u,a=-WALTZ_HALF_ARC+t*2*WALTZ_HALF_ARC,swell=Math.pow(Math.sin(Math.PI*u),.65);
+   const yawCurve=.05*Math.sin(u*Math.PI),r=Math.min(WALTZ_RADIUS-.022,(path.r0+(path.r1-path.r0)*u)*WALTZ_RADIUS);
+   const h=.085+path.h*swell*(.54+.46*u)+.065*Math.sin(u*11.)*swell;
+   const width=path.w*(.18+.82*swell)*(1-.33*u),roll=.30+.52*u;
+   const co=[[-width*.75,-width*.55,0],[-width*.42,-width*.17,.55],[0,0,1],[width*.35,width*.12,.75],[width*.68,-width*.27,0]];
+   for(let j=0;j<co.length;j++){const [off,dy,shade]=co[j],rr=Math.min(WALTZ_RADIUS-.012,r+off*roll);ribbonPositions.push(Math.sin(a+yawCurve)*rr,h+dy,Math.cos(a+yawCurve)*rr);const tone=path.tone*(.48+.52*shade);ribbonColors.push(tone,tone,tone);ribbonUV.push(u,j/4);}
+   if(i<segments){const b=base+i*5,n=b+5;for(let j=0;j<4;j++)ribbonIndices.push(b+j,b+j+1,n+j,n+j,b+j+1,n+j+1);}
+  }
  }
  const ribbonGeo=new T.BufferGeometry();ribbonGeo.setAttribute('position',new T.Float32BufferAttribute(ribbonPositions,3));ribbonGeo.setAttribute('color',new T.Float32BufferAttribute(ribbonColors,3));ribbonGeo.setAttribute('uv',new T.Float32BufferAttribute(ribbonUV,2));ribbonGeo.setIndex(ribbonIndices);ribbonGeo.computeBoundingSphere();sectorBand.color.setHex(0xffffff);sectorBand.vertexColors=true;
  const ribbon=mesh(waltz,ribbonGeo,sectorBand),sectorParts=[sector,sectorEdge,sectorRim,ribbon];
@@ -104,10 +134,37 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  const marks=()=>{const pos=[];const point=(r,a)=>[r*Math.sin(a),0,r*Math.cos(a)];const tri=(...p)=>p.forEach(v=>pos.push(...v));for(let i=0;i<12;i++){const a=i*TAU/12+.05;for(let j=0;j<4;j++){const u=a+j*.057,v=u+.057;const p=point(.875,u),q=point(.910,u),r=point(.875,v),s=point(.910,v);tri(p,q,r);tri(r,q,s);}const c=i*TAU/12+.36;const tip=point(.961,c),left=point(.924,c-.028),base=point(.888,c),right=point(.924,c+.028);tri(tip,left,base);tri(tip,base,right);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeBoundingSphere();return g;};
  // Rising crossed wisps, all within the pulse rim. Built as one batch;
  // tapered upper crests read from the orthographic and perspective views.
- function haloShape(kind){const m=clusterBuilder();for(let i=0;i<16;i++){const angle=i*TAU/16,phase=i*2.399,x=Math.sin(angle),z=Math.cos(angle),h=(kind===5?1.17:kind===4?.74:kind===2?1.02:kind===6?.79:kind===3?.90:1.06)*(.47+.16*(i%4)+.16*Math.sin(i*1.72)**2);if(kind===2||kind===6){
-    m.prism(x,z,.02,h,.058+.012*(i%3),phase,.048);if(i%2===0)m.prism(x*.94,z*.94,.02,h*.62,.041,phase+.8,.028);if(i%4===0)m.prism(x*.91,z*.91,.01,h*.38,.034,phase+1.7,.028);
-   }else{const width=kind===5?.105+.029*(i%3):kind===4?.18+.028*(i%3):.13+.027*(i%3),offset=.026*Math.sin(phase);m.quad(x,z,.02,h,width,angle);m.quad(x*(1+offset),z*(1+offset),.01,h*.71,width*.82,angle+Math.PI*.5);}
-  }return m.finish();}
+ function haloShape(kind){
+  const m=clusterBuilder(),cold=kind===2||kind===6,storm=kind===3,count=cold?22:storm?26:26;
+  const seed=(i,salt)=>{const v=Math.sin((i+1)*127.1+(salt+1)*311.7+kind*57.53)*43758.5453123;return v-Math.floor(v);};
+  for(let i=0;i<count;i++){
+    const angle=(i+(seed(i,0)-.5)*.84)*TAU/count,phase=i*2.399,r=.90+.069*seed(i,1),x=Math.sin(angle)*r,z=Math.cos(angle)*r;
+    if(cold){
+      const h=(kind===2?1.38:1.05)*(.43+.14*(i%4)+.20*Math.sin(i*1.72)**2);
+      m.prism(x,z,.02,h,.070+.015*(i%3),phase,.048);
+      if(i%2===0)m.prism(x*.94,z*.94,.02,h*.71,.066,phase+.8,.028);
+      if(i%3===0)m.prism(x*.89,z*.89,.01,h*.51,.041,phase+1.7,.028);
+    }else if(storm){
+      // Low ragged corona arcs over the expanding edge, rather than
+      // pillar-shaped electric tongues. Same world radius and draw.
+      const a=angle+.27*(seed(i,2)-.5),r1=.98-.04*seed(i,3),r0=.71+.08*seed(i,4);
+      m.slant(Math.sin(a)*r0,Math.cos(a)*r0,.045,Math.sin(angle)*r1,Math.cos(angle)*r1,.19+.26*seed(i,5),.14+.07*seed(i,6));
+    }else{
+      // Nonperiodic mix of low broad ember mantle, rolling medium
+      // billows and irregular taller updrafts. Seeded angular drift
+      // avoids repeated pickets while world-offset flipbook supplies phase.
+      const tall=seed(i,2)>.68,scale=kind===5?1.23:kind===4?.86:1.0;
+      const h=scale*(tall?.94+.59*seed(i,3):.34+.51*seed(i,3));
+      const w=tall?.25+.12*seed(i,4):.33+.20*seed(i,4),tangent=-angle+(seed(i,5)-.5)*.37;
+      const shade=.66+.34*seed(i,6),lean=(seed(i,7)-.5)*.17;
+      m.quad(x,z,.015,h,w,tangent,shade,lean);
+      // Broad lower smoke/fire mantle in offset inner band. Width and
+      // height variation are independent from the main upright tongues.
+      const b=angle+(seed(i,9)-.5)*.09,rr=.79+.064*seed(i,10);
+      m.quad(Math.sin(b)*rr,Math.cos(b)*rr,.015,.19+.28*seed(i,11),.34+.18*seed(i,12),tangent+.26+.49*seed(i,13),.46+.20*seed(i,14),lean*.61);
+    }
+  }return m.finish();
+ }
  const haloShapes=Object.freeze([null,...[1,2,3,4,5,6].map(haloShape)]);
 
  const haloBack=mesh(halo,ring(.83,1.17),haloDark),haloField=mesh(halo,haloShapes[1],haloWarm),haloLight=mesh(halo,ring(.965,1.035),haloRim),haloTrace=mesh(halo,marks(),haloEtch);
@@ -122,12 +179,17 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   const p=Object.hasOwn(paletteByItem,item)?paletteByItem[item]:null,[dark,mid,bright,white]=p??warm;
   const theme=elementalPalette(item,id==='sparks'?ELEMENTAL_PALETTES.storm:ELEMENTAL_PALETTES.fire);
   for(const mat of layers)tintElemental(mat,theme);
-  if(id==='sparks'){mothLight.geometry=sparkShapes[theme.kind];setElementalShape(mothGlow,shapeForTheme(theme.kind));}
+  if(id==='sparks'){mothLight.geometry=sparkShapes[theme.kind];setElementalShape(mothGlow,shapeForTheme(theme.kind));setElementalShape(mothCore,theme.kind===3?SHAPES.electricField:SHAPES.bolt);}
   if(id==='halo'){haloField.geometry=haloShapes[theme.kind];setElementalShape(haloWarm,shapeForTheme(theme.kind));}
   if(id==='waltz')ribbon.scale.y=theme.kind===2?1.35:theme.kind===4?.70:theme.kind===5?1.24:1;
   sectorInk.color.setHex(dark);sectorFill.color.setHex(mid);sectorHot.color.setHex(bright);sectorBand.color.setHex(bright);quietWaltz.color.setHex(bright);
   haloDark.color.setHex(dark);haloWarm.color.setHex(mid);haloRim.color.setHex(white);haloEtch.color.setHex(bright);
-  for(let i=0;i<AOE_SPARKS;i++){mothLight.setColorAt(i,colorScratch.setHex(p?(i%2?mid:bright):(i%2?0x9c86ff:0x71e3ff)));mothStreak.setColorAt(i,colorScratch.setHex(p?(i%2?mid:bright):(i%2?0x906ef2:0x54d8eb)));mothGlyph.setColorAt(i,colorScratch.setHex(p?white:(i%2?0xe2d1ff:0xc7ffff)));}
+  for(let i=0;i<AOE_SPARKS;i++){
+   const storm=theme.kind===3,middle=storm?(i%2?0x497eff:0x7458ee):p?(i%2?mid:bright):(i%2?0x9c86ff:0x71e3ff);
+   mothLight.setColorAt(i,colorScratch.setHex(middle));
+   mothStreak.setColorAt(i,colorScratch.setHex(storm?middle:p?(i%2?mid:bright):(i%2?0x906ef2:0x54d8eb)));
+   mothGlyph.setColorAt(i,colorScratch.setHex(storm?middle:p?white:(i%2?0xe2d1ff:0xc7ffff)));
+  }
   for(const o of [mothLight,mothStreak,mothGlyph])o.instanceColor.needsUpdate=true;
  }
  function set(o,i,x,z,y,yaw,sx,sz){obj.position.set(x,y,z);obj.rotation.set(0,yaw,0);obj.scale.set(sx,1,sz);obj.updateMatrix();o.setMatrixAt(i,obj.matrix);}
@@ -143,7 +205,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   if(lastRef===a&&lastId===a.id&&lastAge===a.age&&lastX===a.x&&lastZ===a.z&&lastPhase===a.phase&&lastDuration===a.duration&&lastPalette===palette&&lastReduced===reduced&&lastInk===ink)return;
   lastRef=a;lastId=a.id;lastAge=a.age;lastX=a.x;lastZ=a.z;lastPhase=a.phase;lastDuration=a.duration;lastPalette=palette;lastReduced=reduced;lastInk=ink;
   tint(palette,a.id);
-  for(const mat of layers)animateElemental(mat,reduced?0:a.age,false,ink);
+  for(const mat of layers)animateElemental(mat,reduced?0:a.age,reduced,ink);
   const q=clamp(a.age/a.duration,0,1),fade=clamp((1-q)/.15,0,1);
   if(sparks.visible){
    mothLight.visible=!reduced;mothStreak.visible=!reduced;
@@ -152,19 +214,19 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
     sparkAt(a,i,a.age,a1);sparkAt(a,i,Math.max(0,a.age-.20),a0);
     const dx=a1.x-a0.x,dz=a1.z-a0.z,d=Math.hypot(dx,dz),yaw=Math.atan2(dx,dz);
     set(mothBacking,i,a1.x,a1.z,.068,yaw,SPARK_RADIUS,SPARK_RADIUS);
-    set(mothGlyph,i,a1.x,a1.z,.090,yaw,.135,.19);
-    if(!reduced){set(mothLight,i,a1.x,a1.z,.078,yaw,SPARK_RADIUS,SPARK_RADIUS);set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.10,Math.max(.05,d*1.06));}
+    set(mothGlyph,i,a1.x,a1.z,.090,yaw,reduced?.135:.20,reduced?.19:.22);
+    if(!reduced){set(mothLight,i,a1.x,a1.z,.078,yaw,SPARK_RADIUS,SPARK_RADIUS);set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.16,Math.max(.05,d*1.06));}
    }
    for(const o of reduced?mothQuiet:mothAll)o.instanceMatrix.needsUpdate=true;
   }
   if(waltz.visible){
    waltz.position.set(a.x,0,a.z);waltz.rotation.y=reduced?0:waltzAngle(a,a.age);
    for(const o of sectorParts)o.visible=!reduced;quiet.visible=true;
-   sectorInk.opacity=.22*fade;sectorFill.opacity=.12*fade;sectorHot.opacity=.94*fade;sectorBand.opacity=.87*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
+   sectorInk.opacity=.22*fade;sectorFill.opacity=.045*fade;sectorHot.opacity=.76*fade;sectorBand.opacity=.92*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
   }
   if(halo.visible){
    const radius=haloRadius(a,a.age);halo.position.set(a.x,0,a.z);halo.scale.set(radius,1,radius);
-   haloTrace.visible=!reduced;haloField.visible=!reduced;haloDark.opacity=.62*fade;haloWarm.opacity=.89*fade;haloRim.opacity=.94*fade;haloEtch.opacity=.82*fade;
+   haloTrace.visible=!reduced;haloField.visible=!reduced;haloDark.opacity=.62*fade;haloWarm.opacity=.96*fade;haloRim.opacity=.94*fade;haloEtch.opacity=.82*fade;
   }
  }
  draw.root=root;draw(root,null,false);return draw;
