@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Effects Lab locomotion, stamina and speed trails
+
+- [Verified branch commit](https://github.com/Juc3/iron-arena/commit/c0641b0a4ffc2253582512cb11ad5c3833b938d4): full-speed forward steps increased from 0.5225 m to 0.760 m (+45.5%) at unchanged travel speed, with a smoothly blended analog walk/jog/run gait, direction-sensitive foot placement and boundary-aware corrections. Stamina capacity increased from 100 to 200 while health, individual costs and regeneration rate stay unchanged; eight consecutive rolls instead of four. Subtle six-ribbon wind contrails follow full-speed movement in one pooled draw; suppressed when blocked, rolling or reduced motion is enabled.
+- All 105 chained automated checks passed, including Standard/Ultra gait, analog thresholds, turn and wall checks, stamina and wind lifecycle. Cloud Chrome pose comparisons and eight live asset checks passed. Physical iPhone feel, frame rate and thermal behavior remain unverified. Updated the same owner-only Effects Lab Site; earlier hosted builds and main gameplay unchanged. [Gait research](https://github.com/Juc3/iron-arena/blob/lab/effects-overhaul/research/grounded-stride-002.md) · [wind research](https://github.com/Juc3/iron-arena/blob/lab/effects-overhaul/research/run-wind-002.md).
+
 ## 2026-12-23 UTC — Effects Lab orientation hotfix
 - [Rotation fix](https://github.com/Juc3/iron-arena/commit/0ab0d17132e3a2fd3b45e3174bc102b6eaa0dde4): reject stale/zero safe-area measurements, recover after delayed viewport settlement, retain touch UI and custom layouts, cancel held controls on orientation switches, and protect editor saves while rotating. Six focused regression suites and Chrome HUD fixture passed in both directions; physical iPhone confirmation pending. Maximum graphics and combat are unchanged. Same Effects Lab private Site updated.
 
