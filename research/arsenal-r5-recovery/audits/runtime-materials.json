@@ -1,0 +1,233 @@
+{
+  "sourceStone": {
+    "metalness": 0.85,
+    "roughness": 0.96,
+    "normalScale": 0.55,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "alloy": {
+    "metalness": 0.74,
+    "roughness": 0.35,
+    "normalScale": 1,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1.15,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourceMetal": {
+    "metalness": 0.94,
+    "roughness": 0.91,
+    "normalScale": 0.6,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1.16,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "stone": {
+    "metalness": 0.13,
+    "roughness": 0.63,
+    "normalScale": 1,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourceCrystal": {
+    "metalness": 0.9,
+    "roughness": 0.95,
+    "normalScale": 0.48,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0.49,
+    "clearcoatRoughness": 0.24,
+    "ior": 1.45,
+    "envMapIntensity": 1.35,
+    "type": "MeshPhysicalMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "lumin": {
+    "metalness": 0,
+    "roughness": 1,
+    "normalScale": 0,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": null,
+    "type": "MeshBasicMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourceSun": {
+    "metalness": 0.78,
+    "roughness": 0.75,
+    "normalScale": 0.38,
+    "emissiveFactor": [
+      0.54,
+      0.1977764016176996,
+      0.037994451671921246
+    ],
+    "clearcoat": 0.76,
+    "clearcoatRoughness": 0.2,
+    "ior": 1.46,
+    "envMapIntensity": 1.25,
+    "type": "MeshPhysicalMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourceTrim": {
+    "metalness": 0.56,
+    "roughness": 0.48,
+    "normalScale": 0.48,
+    "emissiveFactor": [
+      0.035581293204804146,
+      0.010946239051582898,
+      0.0020221381029121256
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourcePageDim": {
+    "metalness": 0.08,
+    "roughness": 0.74,
+    "normalScale": 0.46,
+    "emissiveFactor": [
+      0.013664330051478399,
+      0.006616051852792271,
+      0.0016796108029518602
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourcePage": {
+    "metalness": 0.08,
+    "roughness": 0.62,
+    "normalScale": 0.46,
+    "emissiveFactor": [
+      0.04424640207145387,
+      0.021423405999517833,
+      0.005438739742891738
+    ],
+    "clearcoat": 0,
+    "clearcoatRoughness": 0,
+    "ior": null,
+    "envMapIntensity": 1,
+    "type": "MeshStandardMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  },
+  "sourceCobalt": {
+    "metalness": 0.9,
+    "roughness": 0.98,
+    "normalScale": 0.48,
+    "emissiveFactor": [
+      0,
+      0,
+      0
+    ],
+    "clearcoat": 0.25,
+    "clearcoatRoughness": 0.34,
+    "ior": 1.45,
+    "envMapIntensity": 0.92,
+    "type": "MeshPhysicalMaterial",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "vertexColors": true
+  }
+}

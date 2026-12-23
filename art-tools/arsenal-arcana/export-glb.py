@@ -49,16 +49,18 @@ class Writer:
    mat['emissiveFactor']=[x*.14 for x in rgb(0x14161a)]
   elif role=='lumin':
    p.update(metallicFactor=0,roughnessFactor=1);ext['KHR_materials_unlit']={}
-  elif role in ['sourceMetal','sourceStone','sourceCrystal','sourceSun']:
-   mf,rf,nf={'sourceMetal':(.94,.91,.6),'sourceStone':(.85,.96,.55),'sourceCrystal':(.9,.95,.48),'sourceSun':(.78,.75,.38)}[role]
+  elif role in ['sourceMetal','sourceStone','sourceCrystal','sourceCobalt','sourceSun']:
+   mf,rf,nf={'sourceMetal':(.94,.91,.6),'sourceStone':(.85,.96,.55),'sourceCrystal':(.9,.95,.48),'sourceCobalt':(.9,.98,.48),'sourceSun':(.78,.75,.38)}[role]
    p.update(baseColorTexture=self.texture('surface'),metallicRoughnessTexture=self.texture('orm'),metallicFactor=mf,roughnessFactor=rf)
    mat['normalTexture']={**self.texture('normal'),'scale':nf}
    if role=='sourceCrystal':ext['KHR_materials_clearcoat']={'clearcoatFactor':.49,'clearcoatRoughnessFactor':.24}
+   if role=='sourceCobalt':ext['KHR_materials_clearcoat']={'clearcoatFactor':.25,'clearcoatRoughnessFactor':.34}
    if role=='sourceSun':
     ext['KHR_materials_clearcoat']={'clearcoatFactor':.76,'clearcoatRoughnessFactor':.20};mat['emissiveTexture']=self.texture('surface');mat['emissiveFactor']=[x*.54 for x in rgb(0xffa34b)]
-  elif role=='sourcePage':
-   p.update(baseColorTexture=self.texture('codex-pages'),metallicFactor=.08,roughnessFactor=.62)
-   mat['normalTexture']={**self.texture('codex-normal'),'scale':.46};mat['emissiveTexture']=self.texture('codex-emission');mat['emissiveFactor']=[x*.34 for x in rgb(0x654722)]
+  elif role in ['sourcePage','sourcePageDim','sourceTrim']:
+   mf,rf,nf,ec,ei={'sourcePage':(.08,.62,.46,0x654722,.34),'sourcePageDim':(.08,.74,.46,0x654722,.105),'sourceTrim':(.56,.48,.48,0x8a4f20,.14)}[role]
+   p.update(baseColorTexture=self.texture('codex-pages'),metallicFactor=mf,roughnessFactor=rf)
+   mat['normalTexture']={**self.texture('codex-normal'),'scale':nf};mat['emissiveTexture']=self.texture('codex-emission');mat['emissiveFactor']=[x*ei for x in rgb(ec)]
   else:raise ValueError(role)
   if ext:mat['extensions']=ext
   j=self.push('materials',mat);self.mmap[role]=j;return j

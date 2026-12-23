@@ -1,0 +1,17 @@
+{
+  "rawDecompressedBytes": 14582796,
+  "sha256": "7046582253169cfeb1d9bcb2651661fdbefa20a64f3b3d7fdb3a5b853389c3cc",
+  "bytes": 4731113,
+  "privatePatternCounts": {
+    "/workspace/": 0,
+    "/home/": 0,
+    "/tmp/": 0,
+    "http://": 0,
+    "https://": 0,
+    "freshbunch": 0,
+    "chatgpt.site": 0,
+    "ghp_": 0,
+    "github_pat_": 0,
+    "file:/": 0
+  }
+}

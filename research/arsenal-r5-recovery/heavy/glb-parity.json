@@ -1,0 +1,782 @@
+{
+  "carillon-maul": {
+    "geometryAttributeParity": true,
+    "exactIndices": true,
+    "triangles": 19546,
+    "parts": 15,
+    "embeddedImages": 24,
+    "imageParity": {
+      "heavy-carillon-clapper-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          128,
+          125
+        ],
+        "meanAbsolutePixelDifference": 0.7613750100135803,
+        "psnr": 47.50764814432601
+      },
+      "heavy-carillon-clapper-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          128,
+          125
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-shaft-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          65,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9895632863044739,
+        "psnr": 45.48824619069691
+      },
+      "heavy-carillon-shaft-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          65,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-burgundy-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1855493783950806,
+        "psnr": 44.1458583544801
+      },
+      "heavy-burgundy-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-bronze-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1952768564224243,
+        "psnr": 43.946669041273516
+      },
+      "heavy-bronze-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-finial-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          256,
+          248
+        ],
+        "meanAbsolutePixelDifference": 0.898048996925354,
+        "psnr": 46.09811137905416
+      },
+      "heavy-carillon-finial-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          256,
+          248
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-finial-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          114,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.8596376776695251,
+        "psnr": 46.40658728560426
+      },
+      "heavy-carillon-finial-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          114,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          264,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.7823227643966675,
+        "psnr": 47.10382017168351
+      },
+      "heavy-carillon-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          264,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-yoke-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          254
+        ],
+        "meanAbsolutePixelDifference": 0.9944763779640198,
+        "psnr": 45.34650624185944
+      },
+      "heavy-carillon-yoke-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          254
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-bell-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          451
+        ],
+        "meanAbsolutePixelDifference": 0.7456130385398865,
+        "psnr": 47.584681952917826
+      },
+      "heavy-carillon-bell-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          451
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-carillon-bell-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          254,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.912498950958252,
+        "psnr": 46.08265469098362
+      },
+      "heavy-carillon-bell-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          254,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-ceramic-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.190477967262268,
+        "psnr": 44.24414609660766
+      },
+      "heavy-ceramic-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-charcoal-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9962260127067566,
+        "psnr": 45.42259332575298
+      },
+      "heavy-charcoal-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      }
+    },
+    "noPrivateUri": true,
+    "sha256": "8b78b344ec31dcc274679dd55c2d3a02401d3f73cecec4b318e94730ab1c72c7",
+    "bytes": 4903096
+  },
+  "caldera-axe": {
+    "geometryAttributeParity": true,
+    "exactIndices": true,
+    "triangles": 17692,
+    "parts": 9,
+    "embeddedImages": 16,
+    "imageParity": {
+      "heavy-caldera-shaft-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          90,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.8966146111488342,
+        "psnr": 46.15504707655862
+      },
+      "heavy-caldera-shaft-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          90,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-charcoal-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9962260127067566,
+        "psnr": 45.42259332575298
+      },
+      "heavy-charcoal-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-bronze-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1952768564224243,
+        "psnr": 43.946669041273516
+      },
+      "heavy-bronze-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-caldera-finial-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          142,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.9440287351608276,
+        "psnr": 45.697238392738804
+      },
+      "heavy-caldera-finial-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          142,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-burgundy-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1855493783950806,
+        "psnr": 44.1458583544801
+      },
+      "heavy-burgundy-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-caldera-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          115,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.8465976119041443,
+        "psnr": 46.61734608293935
+      },
+      "heavy-caldera-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          115,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-caldera-head-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          444,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.8592679500579834,
+        "psnr": 46.15768201644485
+      },
+      "heavy-caldera-head-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          444,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-caldera-orb-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          125,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.9232708215713501,
+        "psnr": 46.18155726567129
+      },
+      "heavy-caldera-orb-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          125,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      }
+    },
+    "noPrivateUri": true,
+    "sha256": "f1aafce83f1c99fa4889a61934f17a183705728c3bad1ab9396826e865c84ca1",
+    "bytes": 3531056
+  },
+  "lantern-glaive": {
+    "geometryAttributeParity": true,
+    "exactIndices": true,
+    "triangles": 17152,
+    "parts": 9,
+    "embeddedImages": 16,
+    "imageParity": {
+      "heavy-lantern-crystal-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          174,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.7380492687225342,
+        "psnr": 47.74426832357919
+      },
+      "heavy-lantern-crystal-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          174,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-lantern-shaft-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          41,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9170318841934204,
+        "psnr": 45.84812044835743
+      },
+      "heavy-lantern-shaft-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          41,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-bronze-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1952768564224243,
+        "psnr": 43.946669041273516
+      },
+      "heavy-bronze-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-lantern-finial-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          115,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.7829257249832153,
+        "psnr": 47.11008503121499
+      },
+      "heavy-lantern-finial-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          115,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-lantern-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          145,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.7838227152824402,
+        "psnr": 47.05347576501356
+      },
+      "heavy-lantern-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          145,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-lantern-head-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          489
+        ],
+        "meanAbsolutePixelDifference": 0.7771174311637878,
+        "psnr": 47.212305790869294
+      },
+      "heavy-lantern-head-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          489
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-ceramic-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.190477967262268,
+        "psnr": 44.24414609660766
+      },
+      "heavy-ceramic-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-lantern-neck-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          210,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.7726624608039856,
+        "psnr": 47.571029042264676
+      },
+      "heavy-lantern-neck-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          210,
+          256
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      }
+    },
+    "noPrivateUri": true,
+    "sha256": "db98e1259c0866ce00838de97139c55961307531afdb5e81aa1dfd14fde91526",
+    "bytes": 2879560
+  },
+  "gateward": {
+    "geometryAttributeParity": true,
+    "exactIndices": true,
+    "triangles": 20036,
+    "parts": 8,
+    "embeddedImages": 12,
+    "imageParity": {
+      "heavy-bronze-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1952768564224243,
+        "psnr": 43.946669041273516
+      },
+      "heavy-bronze-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-gate-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          76,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9706003069877625,
+        "psnr": 45.24083345359239
+      },
+      "heavy-gate-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          76,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-charcoal-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9962260127067566,
+        "psnr": 45.42259332575298
+      },
+      "heavy-charcoal-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-gate-front-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          480
+        ],
+        "meanAbsolutePixelDifference": 0.9031765460968018,
+        "psnr": 45.96541362423502
+      },
+      "heavy-gate-front-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          480
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-gate-orb-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          128,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.81085205078125,
+        "psnr": 47.1027993792065
+      },
+      "heavy-gate-orb-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          128,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-gate-back-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          502
+        ],
+        "meanAbsolutePixelDifference": 0.8891569375991821,
+        "psnr": 46.13858168978648
+      },
+      "heavy-gate-back-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          502
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      }
+    },
+    "noPrivateUri": true,
+    "sha256": "982bb65b9237d4fc90e2003c8d9ff1b7e79a65129c4d0d0a4002dc109f3b9f78",
+    "bytes": 3837420
+  },
+  "rift-talons": {
+    "geometryAttributeParity": true,
+    "exactIndices": true,
+    "triangles": 13568,
+    "parts": 8,
+    "embeddedImages": 12,
+    "imageParity": {
+      "heavy-rift-facet-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1641451120376587,
+        "psnr": 44.3874763343448
+      },
+      "heavy-rift-facet-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-charcoal-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.9962260127067566,
+        "psnr": 45.42259332575298
+      },
+      "heavy-charcoal-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-rift-cuff-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          407,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.790215790271759,
+        "psnr": 47.05805043773866
+      },
+      "heavy-rift-cuff-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          407,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-rift-side-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          383,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.6308100819587708,
+        "psnr": 48.25284950342089
+      },
+      "heavy-rift-side-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          383,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-bronze-color": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 1.1952768564224243,
+        "psnr": 43.946669041273516
+      },
+      "heavy-bronze-normal": {
+        "mime": "image/png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      },
+      "heavy-rift-orb-projection": {
+        "mime": "image/jpeg",
+        "dimensions": [
+          111,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.7535895109176636,
+        "psnr": 47.61176759741238
+      },
+      "heavy-rift-orb-relief": {
+        "mime": "image/png",
+        "dimensions": [
+          111,
+          128
+        ],
+        "meanAbsolutePixelDifference": 0.0,
+        "psnr": null
+      }
+    },
+    "noPrivateUri": true,
+    "sha256": "3723cb6d61eb39f8a374efe1b5859fc8704f193f174f08c360dc51476f68f261",
+    "bytes": 3142896
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "metadataClean": true,
+  "externalLibraries": 0,
+  "textBlocks": 0,
+  "images": [
+    {
+      "name": "codex-emission",
+      "path": "//textures/codex-emission-00.png",
+      "packedBytes": 255877,
+      "size": [
+        1536,
+        512
+      ]
+    },
+    {
+      "name": "codex-normal",
+      "path": "//textures/codex-normal-01.png",
+      "packedBytes": 579315,
+      "size": [
+        1536,
+        512
+      ]
+    },
+    {
+      "name": "codex-pages",
+      "path": "//textures/codex-pages-02.png",
+      "packedBytes": 962544,
+      "size": [
+        1536,
+        512
+      ]
+    },
+    {
+      "name": "grain",
+      "path": "//textures/grain-03.png",
+      "packedBytes": 13021,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain-normal",
+      "path": "//textures/grain-normal-04.png",
+      "packedBytes": 17931,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain-normal.001",
+      "path": "//textures/grain-normal-001-05.png",
+      "packedBytes": 17931,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain-normal.002",
+      "path": "//textures/grain-normal-002-06.png",
+      "packedBytes": 17931,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain-normal.003",
+      "path": "//textures/grain-normal-003-07.png",
+      "packedBytes": 17931,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain-normal.004",
+      "path": "//textures/grain-normal-004-08.png",
+      "packedBytes": 17931,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain.001",
+      "path": "//textures/grain-001-09.png",
+      "packedBytes": 13021,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain.002",
+      "path": "//textures/grain-002-10.png",
+      "packedBytes": 13021,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain.003",
+      "path": "//textures/grain-003-11.png",
+      "packedBytes": 13021,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "grain.004",
+      "path": "//textures/grain-004-12.png",
+      "packedBytes": 13021,
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "name": "normal",
+      "path": "//textures/normal-13.png",
+      "packedBytes": 901293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "normal.001",
+      "path": "//textures/normal-001-14.png",
+      "packedBytes": 901293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "normal.002",
+      "path": "//textures/normal-002-15.png",
+      "packedBytes": 901293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "normal.003",
+      "path": "//textures/normal-003-16.png",
+      "packedBytes": 901293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "normal.004",
+      "path": "//textures/normal-004-17.png",
+      "packedBytes": 901293,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "orm",
+      "path": "//textures/orm-18.png",
+      "packedBytes": 135373,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "orm.001",
+      "path": "//textures/orm-001-19.png",
+      "packedBytes": 135373,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "orm.002",
+      "path": "//textures/orm-002-20.png",
+      "packedBytes": 135373,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "orm.003",
+      "path": "//textures/orm-003-21.png",
+      "packedBytes": 135373,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "orm.004",
+      "path": "//textures/orm-004-22.png",
+      "packedBytes": 135373,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "surface",
+      "path": "//textures/surface-24.png",
+      "packedBytes": 1377263,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "surface.001",
+      "path": "//textures/surface-001-25.png",
+      "packedBytes": 1377263,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "surface.002",
+      "path": "//textures/surface-002-26.png",
+      "packedBytes": 1377263,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "surface.003",
+      "path": "//textures/surface-003-27.png",
+      "packedBytes": 1377263,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "surface.004",
+      "path": "//textures/surface-004-28.png",
+      "packedBytes": 1377263,
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "meshObjects": 41,
+  "namedEmpties": 15,
+  "materials": 30
+}

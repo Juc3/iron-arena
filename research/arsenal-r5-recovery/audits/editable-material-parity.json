@@ -1,0 +1,339 @@
+{
+  "texturePixelsExact": true,
+  "imageCount": 28,
+  "pbrMaterialFactorsExact": true,
+  "roles": [
+    "alloy",
+    "lumin",
+    "sourceCobalt",
+    "sourceCrystal",
+    "sourceMetal",
+    "sourcePage",
+    "sourcePageDim",
+    "sourceStone",
+    "sourceSun",
+    "sourceTrim",
+    "stone"
+  ],
+  "limitations": [
+    "Procedural bump \u2192 approximate normal texture exactly as previous export workflow. Three.js environment intensity and shader/lighting omitted from glTF model; standard glTF material conversion rather than render equivalence. Runtime material IOR may not match glTF default."
+  ],
+  "rows": [
+    {
+      "id": "cinder-orrery",
+      "images": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "1a389e7bf0cdc68bd7b2340767ed3b62da84895745dd0ba0a82b5104523faad2",
+          "pixelParity": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "sha256": "39a16246cf547f9e1a1ebb8f13039a4d85b300bab808722af2b7bf9390e298e2",
+          "pixelParity": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "0174b31441d2631d01cccec9b3030783e6a18f6cf9ce0a1ac03d14453833a244",
+          "pixelParity": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "365e984afd09ab0a521dc3d5eb2b2d98f8d76a791ddf691297373d91d698f4ac",
+          "pixelParity": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "e6c39daacdf5c1b7cd609dce2b653b212ea5d07d62e28e1895445fc4582d8c2a",
+          "pixelParity": true
+        }
+      ],
+      "roles": [
+        "sourceSun",
+        "lumin",
+        "sourceMetal",
+        "alloy",
+        "sourceStone"
+      ]
+    },
+    {
+      "id": "glass-choir",
+      "images": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "1a389e7bf0cdc68bd7b2340767ed3b62da84895745dd0ba0a82b5104523faad2",
+          "pixelParity": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "sha256": "39a16246cf547f9e1a1ebb8f13039a4d85b300bab808722af2b7bf9390e298e2",
+          "pixelParity": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "0174b31441d2631d01cccec9b3030783e6a18f6cf9ce0a1ac03d14453833a244",
+          "pixelParity": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "365e984afd09ab0a521dc3d5eb2b2d98f8d76a791ddf691297373d91d698f4ac",
+          "pixelParity": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "e6c39daacdf5c1b7cd609dce2b653b212ea5d07d62e28e1895445fc4582d8c2a",
+          "pixelParity": true
+        }
+      ],
+      "roles": [
+        "sourceStone",
+        "alloy",
+        "sourceMetal",
+        "stone",
+        "sourceCrystal",
+        "lumin"
+      ]
+    },
+    {
+      "id": "null-canticle",
+      "images": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "1a389e7bf0cdc68bd7b2340767ed3b62da84895745dd0ba0a82b5104523faad2",
+          "pixelParity": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "sha256": "39a16246cf547f9e1a1ebb8f13039a4d85b300bab808722af2b7bf9390e298e2",
+          "pixelParity": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "0174b31441d2631d01cccec9b3030783e6a18f6cf9ce0a1ac03d14453833a244",
+          "pixelParity": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "365e984afd09ab0a521dc3d5eb2b2d98f8d76a791ddf691297373d91d698f4ac",
+          "pixelParity": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "e6c39daacdf5c1b7cd609dce2b653b212ea5d07d62e28e1895445fc4582d8c2a",
+          "pixelParity": true
+        }
+      ],
+      "roles": [
+        "sourceCrystal",
+        "sourceStone",
+        "stone",
+        "alloy",
+        "sourceMetal"
+      ]
+    },
+    {
+      "id": "sable-codex",
+      "images": [
+        {
+          "name": "codex-pages",
+          "size": [
+            512,
+            1536
+          ],
+          "sha256": "d17cafbc24a033d2d32033986d484428a9903017ede1be7e69a32c5dfef50282",
+          "pixelParity": true
+        },
+        {
+          "name": "codex-normal",
+          "size": [
+            512,
+            1536
+          ],
+          "sha256": "1352b0162134790922da693e29cd257b713801314545a91e722ad7e0ca644bb5",
+          "pixelParity": true
+        },
+        {
+          "name": "codex-emission",
+          "size": [
+            512,
+            1536
+          ],
+          "sha256": "dd2a7a48efa1b45bc782b944d7901a0f4b8a08b317916e426980d502cd0645ed",
+          "pixelParity": true
+        },
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "1a389e7bf0cdc68bd7b2340767ed3b62da84895745dd0ba0a82b5104523faad2",
+          "pixelParity": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "sha256": "39a16246cf547f9e1a1ebb8f13039a4d85b300bab808722af2b7bf9390e298e2",
+          "pixelParity": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "0174b31441d2631d01cccec9b3030783e6a18f6cf9ce0a1ac03d14453833a244",
+          "pixelParity": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "365e984afd09ab0a521dc3d5eb2b2d98f8d76a791ddf691297373d91d698f4ac",
+          "pixelParity": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "e6c39daacdf5c1b7cd609dce2b653b212ea5d07d62e28e1895445fc4582d8c2a",
+          "pixelParity": true
+        }
+      ],
+      "roles": [
+        "sourceTrim",
+        "lumin",
+        "sourceStone",
+        "alloy",
+        "stone",
+        "sourcePageDim",
+        "sourcePage"
+      ]
+    },
+    {
+      "id": "thunder-reliquary",
+      "images": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "1a389e7bf0cdc68bd7b2340767ed3b62da84895745dd0ba0a82b5104523faad2",
+          "pixelParity": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "sha256": "39a16246cf547f9e1a1ebb8f13039a4d85b300bab808722af2b7bf9390e298e2",
+          "pixelParity": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "sha256": "0174b31441d2631d01cccec9b3030783e6a18f6cf9ce0a1ac03d14453833a244",
+          "pixelParity": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "365e984afd09ab0a521dc3d5eb2b2d98f8d76a791ddf691297373d91d698f4ac",
+          "pixelParity": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "sha256": "e6c39daacdf5c1b7cd609dce2b653b212ea5d07d62e28e1895445fc4582d8c2a",
+          "pixelParity": true
+        }
+      ],
+      "roles": [
+        "sourceCobalt",
+        "sourceMetal",
+        "alloy",
+        "sourceCrystal",
+        "lumin",
+        "sourceStone"
+      ]
+    }
+  ]
+}

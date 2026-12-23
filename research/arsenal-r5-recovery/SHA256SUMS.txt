@@ -1,0 +1,14 @@
+dcc260624f62717061c265ebb57f89b9189ef77e3e46a600fec322d46501edb6  ./README.md
+64988f01911d0173abe7fc3133f77ca18e1b51f20e8f199b84c1cc3cf66bfbf6  ./audits/bake-parity.json
+3c61c3fc9c810bff4eaf9ac52e80051845c21e5a07ae3b7aea48573f7c3c3f26  ./audits/blender-packed-parity.json
+292f430d38a87288129ca7861ae6704e8c841242802def22616176006efc64f8  ./audits/blender-reopen.json
+a8c6125686135b42ca3f26c23d80134a45593da8184e5c66eefbaacd4602dc4d  ./audits/editable-material-parity.json
+3e1f3bb6741a967873eeb666837f8a4fd4740e6768cd2b572d4604548e04ace6  ./audits/editable-parity.json
+5e691a896061fd034b4d7384f53b7a9705c3b1fcb355ac5a47ccd5dc3d5d3b1a  ./audits/metadata-scan.json
+c00d1025aa9668468ea560b8df5e5a677fdb75a939b88af86e8ee04fff486df0  ./audits/r5-recovered-runtime-regression.json
+ad91a1c4d8e872d7ffcf70a7fc30b864e8fdf5f78878c00287b22ee7c218728a  ./audits/runtime-materials.json
+1326abe56a4ce4ff909caa5c432f1b51cf543c30e6a49d7bf4e685bdb94f0a24  ./tools/audit-arsenal-r5-recovery.mjs
+c4673fe26792f959f36836d92d86c5b3ef9752580f903c47a8c16bc6d6063be3  ./tools/export-glb.py
+0ff0b9c194401e6836c0afcfbe699c119be2c79826039d375afe255c18ce1626  ./tools/verify-blender-packing.py
+dd505f7d8d4a389497cd1880798e5691b2725364fb00f109050b04f30479ce00  ./tools/verify-materials.mjs
+2a6b92b16f8be239cd774d2648482774fe22490737eb75ccf94908dd9ac90544  ./tools/verify-materials.py
