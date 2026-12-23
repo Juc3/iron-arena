@@ -1,6 +1,7 @@
 // Research only. Run from any directory with Node 22+.
 // node duels.mjs 8 0 live > /tmp/live.csv
 // Arguments: number of paired seeds, offset, comma-separated scenarios (default all).
+// Add 'cast' as a fourth argument to isolate the four offensive Cast choices on all five foci.
 // No rendering, file writes, input buffers or changes to imported data.
 import assert from 'node:assert/strict';
 import {ARSENAL, arsenalMoveFor} from '../../dist/arsenal-registry.js';
@@ -26,7 +27,10 @@ const [nArg='2',startArg='0',which=Object.keys(scenarios).join(',')]=process.arg
 const n=Number(nArg), offset=Number(startArg);
 assert.ok(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(offset)&&offset>=0);
 const policies=['press','react'];
-const builds=ARSENAL.flatMap(item=>
+const castProbe=process.argv[5]==='cast';
+const builds=castProbe?ARSENAL.filter(x=>x.spells).flatMap(item=>
+  ['arc','halo','sparks','waltz'].map(spell=>({item,spell,skill:spell})))
+  : ARSENAL.flatMap(item=>
   item.spells ? item.spells.filter(s=>!['flux','shell'].includes(s)).map(spell=>({item,spell,skill:spell}))
   : [0,1,2].map(slot=>({item,move:arsenalMoveFor(item.id,slot),skill:'JKL'[slot]})));
 // Seed-indexed perturbations shared by every policy and every equipment choice.
@@ -56,7 +60,7 @@ function duel({item,move,spell},id,seed,policy,scenario) {
     const swing=m.actor.attack;
     const evade=policy==='react'&&swing&&swing.elapsed>=reaction&&
       swing.elapsed<swing.spec.windup+swing.spec.active;
-    const reach=spec?spec.range-.035:({arc:6.9,halo:4.05,sparks:3.7})[spell];
+    const reach=spec?spec.range-.035:({arc:6.9,halo:4.05,sparks:3.7,waltz:2.35})[spell];
     let roll=false;
     if(evade&&s.rollTime===null&&!hero.attack&&s.stamina>=25){
       roll=true;protocol.pending=null;spent+=25;
