@@ -158,6 +158,10 @@ check('scheduler issues one capped volume pass on refresh then restores render t
     assert.equal(frames.length,before+2,'Scheduled refresh did not run');
   }
   const particles=world.children.find(object=>object.isPoints);
+  const dome=world.children.find(object=>object.isMesh);
+  const drawsBeforeCel=frames.length;
+  sky.setCel(true);assert.equal(dome.material.uniforms.ink.value,1);assert.equal(particles.material.uniforms.ink.value,1);
+  sky.setCel(false);assert.equal(dome.material.uniforms.ink.value,0);assert.equal(frames.length,drawsBeforeCel);
   assert.equal(WEATHER_POINTS,192);
   assert.equal(particles.geometry.attributes.position.count,WEATHER_POINTS);
   for(const p of SKY_PRESETS){

@@ -1,0 +1,1301 @@
+[
+  {
+    "name": "r5-63-backpedal.log",
+    "tier": "ultra",
+    "mode": "strict",
+    "samples": 18,
+    "grips": 36,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 9.840516124868158e-16,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-63-overlay.log",
+    "id": "anvil",
+    "tier": "standard",
+    "specs": 122,
+    "mesh": 122,
+    "maxGrip": 1.0175362097255202e-15,
+    "maxPlant": 4.652682298944613e-16,
+    "byKind": {
+      "idle": {
+        "n": 64,
+        "arm": 0,
+        "prop": 0
+      },
+      "cast": {
+        "n": 48,
+        "arm": 0,
+        "prop": 0
+      },
+      "charge": {
+        "n": 10,
+        "arm": 0,
+        "prop": 0
+      }
+    },
+    "details": []
+  },
+  {
+    "name": "r5-63-seq.log",
+    "summary": {
+      "ready": {
+        "n": 174,
+        "left": 0,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 76,
+        "left": 46,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 24,
+        "left": 24,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 70,
+        "left": 44,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 344,
+    "grips": 688,
+    "maxGrip": 8.08254562088053e-16,
+    "maxPlant": 3.9350319887992495e-16,
+    "readyFailures": [],
+    "propFailures": []
+  },
+  {
+    "name": "r5-63-steady.log",
+    "tier": "standard",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 2.0350724194510405e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-63-ultra-overlay.log",
+    "id": "anvil",
+    "tier": "ultra",
+    "specs": 122,
+    "mesh": 122,
+    "maxGrip": 1.0175362097255202e-15,
+    "maxPlant": 4.652682298944613e-16,
+    "byKind": {
+      "idle": {
+        "n": 64,
+        "arm": 0,
+        "prop": 0
+      },
+      "cast": {
+        "n": 48,
+        "arm": 0,
+        "prop": 0
+      },
+      "charge": {
+        "n": 10,
+        "arm": 0,
+        "prop": 0
+      }
+    },
+    "details": []
+  },
+  {
+    "name": "r5-63-ultra-seq.log",
+    "summary": {
+      "ready": {
+        "n": 174,
+        "left": 0,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 76,
+        "left": 48,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 24,
+        "left": 24,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 70,
+        "left": 44,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 344,
+    "grips": 688,
+    "maxGrip": 8.08254562088053e-16,
+    "maxPlant": 3.9350319887992495e-16,
+    "readyFailures": [],
+    "propFailures": []
+  },
+  {
+    "name": "r5-63-ultra-steady.log",
+    "tier": "ultra",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 1,
+    "propFailures": 0,
+    "maxGrip": 2.0350724194510405e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 1,
+            "right": 0,
+            "prop": 0,
+            "labels": [
+              "anvil run 130 visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+            ]
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-angle62-overlay.log",
+    "id": "anvil",
+    "tier": "standard",
+    "specs": 122,
+    "mesh": 122,
+    "maxGrip": 8.08254562088053e-16,
+    "maxPlant": 4.652682298944613e-16,
+    "byKind": {
+      "idle": {
+        "n": 64,
+        "arm": 0,
+        "prop": 0
+      },
+      "cast": {
+        "n": 48,
+        "arm": 0,
+        "prop": 0
+      },
+      "charge": {
+        "n": 10,
+        "arm": 0,
+        "prop": 0
+      }
+    },
+    "details": []
+  },
+  {
+    "name": "r5-angle62-seq.log",
+    "summary": {
+      "ready": {
+        "n": 174,
+        "left": 0,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 76,
+        "left": 45,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 24,
+        "left": 24,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 70,
+        "left": 44,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 344,
+    "grips": 688,
+    "maxGrip": 7.529898907871222e-16,
+    "maxPlant": 3.9350319887992495e-16,
+    "readyFailures": [],
+    "propFailures": []
+  },
+  {
+    "name": "r5-angle62-steady.log",
+    "tier": "standard",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 2.0350724194510405e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-angle62-ultra-overlay.log",
+    "id": "anvil",
+    "tier": "ultra",
+    "specs": 122,
+    "mesh": 122,
+    "maxGrip": 8.08254562088053e-16,
+    "maxPlant": 4.652682298944613e-16,
+    "byKind": {
+      "idle": {
+        "n": 64,
+        "arm": 0,
+        "prop": 0
+      },
+      "cast": {
+        "n": 48,
+        "arm": 0,
+        "prop": 0
+      },
+      "charge": {
+        "n": 10,
+        "arm": 0,
+        "prop": 0
+      }
+    },
+    "details": []
+  },
+  {
+    "name": "r5-angle62-ultra-seq.log",
+    "summary": {
+      "ready": {
+        "n": 174,
+        "left": 2,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 76,
+        "left": 45,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 24,
+        "left": 24,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 70,
+        "left": 44,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 344,
+    "grips": 688,
+    "maxGrip": 7.529898907871222e-16,
+    "maxPlant": 3.9350319887992495e-16,
+    "readyFailures": [
+      {
+        "key": "anvil/charge-release/0.68/36/ready",
+        "id": "anvil",
+        "recipe": "charge-release",
+        "pace": 0.68,
+        "tick": 36,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "anvil/charge-release/0.68/36/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+          }
+        ],
+        "prop": null
+      },
+      {
+        "key": "anvil/charge-cancel/0.68/36/ready",
+        "id": "anvil",
+        "recipe": "charge-cancel",
+        "pace": 0.68,
+        "tick": 36,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "anvil/charge-cancel/0.68/36/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+          }
+        ],
+        "prop": null
+      }
+    ],
+    "propFailures": []
+  },
+  {
+    "name": "r5-angle62-ultra-steady.log",
+    "tier": "ultra",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 1,
+    "propFailures": 0,
+    "maxGrip": 2.0350724194510405e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 1,
+            "right": 0,
+            "prop": 0,
+            "labels": [
+              "anvil backpedal-locked 0 visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+            ]
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-stow-roll-anvil.log",
+    "tier": "standard",
+    "mode": "moving",
+    "cases": 12,
+    "liftedBeforeRoll": 0,
+    "priorSwivel": 12,
+    "samples": 312,
+    "maxAnchor": 1.0284555048505842e-15,
+    "maxGrip": 1.1957467920563633e-15,
+    "minFloor": -0.0027806718915872886,
+    "minProp": 0.38954646798568204,
+    "badArm": 0,
+    "badFloor": 0,
+    "badProp": 0,
+    "failures": []
+  },
+  {
+    "name": "r5-stow-roll-survey.log",
+    "tier": "standard",
+    "mode": "moving",
+    "cases": 12,
+    "liftedBeforeRoll": 0,
+    "priorSwivel": 12,
+    "samples": 312,
+    "maxAnchor": 1.011842062001899e-15,
+    "maxGrip": 1.2755491433176288e-15,
+    "minFloor": -0.0027806718915872886,
+    "minProp": 0.511711684780624,
+    "badArm": 0,
+    "badFloor": 0,
+    "badProp": 0,
+    "failures": []
+  },
+  {
+    "name": "r5-stow-roll-ultra-anvil.log",
+    "tier": "ultra",
+    "mode": "moving",
+    "cases": 12,
+    "liftedBeforeRoll": 0,
+    "priorSwivel": 12,
+    "samples": 312,
+    "maxAnchor": 1.0284555048505842e-15,
+    "maxGrip": 1.1957467920563633e-15,
+    "minFloor": -0.0027806718915872886,
+    "minProp": 0.38954646798568204,
+    "badArm": 0,
+    "badFloor": 0,
+    "badProp": 0,
+    "failures": []
+  },
+  {
+    "name": "r5-stow-roll-ultra-survey.log",
+    "tier": "ultra",
+    "mode": "moving",
+    "cases": 12,
+    "liftedBeforeRoll": 0,
+    "priorSwivel": 12,
+    "samples": 312,
+    "maxAnchor": 1.011842062001899e-15,
+    "maxGrip": 1.2755491433176288e-15,
+    "minFloor": -0.0027806718915872886,
+    "minProp": 0.511711684780624,
+    "badArm": 0,
+    "badFloor": 0,
+    "badProp": 0,
+    "failures": []
+  },
+  {
+    "name": "r5-stow-seq-anvil.log",
+    "summary": {
+      "ready": {
+        "n": 174,
+        "left": 2,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 76,
+        "left": 45,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 24,
+        "left": 24,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 70,
+        "left": 43,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 344,
+    "grips": 688,
+    "maxGrip": 7.529898907871222e-16,
+    "maxPlant": 3.9350319887992495e-16,
+    "readyFailures": [
+      {
+        "key": "anvil/charge-release/0/136/ready",
+        "id": "anvil",
+        "recipe": "charge-release",
+        "pace": 0,
+        "tick": 136,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "anvil/charge-release/0/136/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+          }
+        ],
+        "prop": null
+      },
+      {
+        "key": "anvil/charge-cancel/0/136/ready",
+        "id": "anvil",
+        "recipe": "charge-cancel",
+        "pace": 0,
+        "tick": 136,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "anvil/charge-cancel/0/136/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+          }
+        ],
+        "prop": null
+      }
+    ],
+    "propFailures": []
+  },
+  {
+    "name": "r5-stow-seq-survey.log",
+    "summary": {
+      "ready": {
+        "n": 144,
+        "left": 0,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 44,
+        "left": 30,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 26,
+        "left": 26,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 50,
+        "left": 34,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 264,
+    "grips": 528,
+    "maxGrip": 7.791361360319881e-16,
+    "maxPlant": 3.66121187763494e-16,
+    "readyFailures": [],
+    "propFailures": []
+  },
+  {
+    "name": "r5-stow-seq-ultra-survey.log",
+    "summary": {
+      "ready": {
+        "n": 144,
+        "left": 3,
+        "right": 0,
+        "prop": 0
+      },
+      "windup": {
+        "n": 44,
+        "left": 30,
+        "right": 0,
+        "prop": 0
+      },
+      "active": {
+        "n": 26,
+        "left": 26,
+        "right": 0,
+        "prop": 0
+      },
+      "recovery": {
+        "n": 50,
+        "left": 34,
+        "right": 0,
+        "prop": 0
+      }
+    },
+    "samples": 264,
+    "grips": 528,
+    "maxGrip": 7.791361360319881e-16,
+    "maxPlant": 3.66121187763494e-16,
+    "readyFailures": [
+      {
+        "key": "survey/charge-release/0.68/28/ready",
+        "id": "survey",
+        "recipe": "charge-release",
+        "pace": 0.68,
+        "tick": 28,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "survey/charge-release/0.68/28/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜blue-grey_glazed_ceramic"
+          }
+        ],
+        "prop": null
+      },
+      {
+        "key": "survey/charge-cancel/0.68/28/ready",
+        "id": "survey",
+        "recipe": "charge-cancel",
+        "pace": 0.68,
+        "tick": 28,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "survey/charge-cancel/0.68/28/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜blue-grey_glazed_ceramic"
+          }
+        ],
+        "prop": null
+      },
+      {
+        "key": "survey/charge-cancel/0.68/48/ready",
+        "id": "survey",
+        "recipe": "charge-cancel",
+        "pace": 0.68,
+        "tick": 48,
+        "zone": "ready",
+        "arms": [
+          {
+            "side": -1,
+            "error": "survey/charge-cancel/0.68/48/ready visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜blue-grey_glazed_ceramic"
+          }
+        ],
+        "prop": null
+      }
+    ],
+    "propFailures": []
+  },
+  {
+    "name": "r5-z52-backpedal.log",
+    "tier": "ultra",
+    "mode": "strict",
+    "samples": 18,
+    "grips": 36,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 8.238311188599651e-16,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-z52-steady.log",
+    "tier": "standard",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 1.9891280697202825e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-z52-ultra-overlay.log",
+    "id": "anvil",
+    "tier": "ultra",
+    "specs": 122,
+    "mesh": 122,
+    "maxGrip": 8.049116928532385e-16,
+    "maxPlant": 4.652682298944613e-16,
+    "byKind": {
+      "idle": {
+        "n": 64,
+        "arm": 0,
+        "prop": 0
+      },
+      "cast": {
+        "n": 48,
+        "arm": 1,
+        "prop": 0
+      },
+      "charge": {
+        "n": 10,
+        "arm": 0,
+        "prop": 0
+      }
+    },
+    "details": [
+      {
+        "spec": "flux/0.55",
+        "pace": 0.65,
+        "arms": [
+          {
+            "side": -1,
+            "error": "anvil cast flux/0.55/0.65 visible arm enters chest/hip: elbow_L｜Praetor｜graphite_chamber_and_bellows (armed cuff) / torso｜Praetor｜titanium_load_frame"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "r5-z52-ultra-steady.log",
+    "tier": "ultra",
+    "mode": "strict",
+    "samples": 216,
+    "grips": 432,
+    "failures": 0,
+    "propFailures": 0,
+    "maxGrip": 1.9891280697202825e-15,
+    "results": [
+      {
+        "id": "anvil",
+        "tracks": [
+          {
+            "label": "stand",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "stand-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "walk-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "run-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "backpedal-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-left-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          },
+          {
+            "label": "strafe-right-locked",
+            "n": 18,
+            "left": 0,
+            "right": 0,
+            "prop": 0,
+            "labels": []
+          }
+        ]
+      }
+    ]
+  }
+]

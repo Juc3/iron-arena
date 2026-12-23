@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import * as T from './dist/vendor/three.module.min.js';
+import {makeArsenalResidency} from './dist/arsenal-residency.js';
+const tracker=makeArsenalResidency(4),counts=new Map();
+const observe=o=>{counts.set(o,0);o.addEventListener('dispose',()=>counts.set(o,counts.get(o)+1));return o;};
+const shared=observe(new T.DataTexture(new Uint8Array(4),1,1)),single=observe(new T.DataTexture(new Uint8Array(4),1,1)),protectedMap=observe(new T.DataTexture(new Uint8Array(4),1,1)),commonGeometry=observe(new T.BoxGeometry()),commonMaterial=observe(new T.MeshBasicMaterial({map:shared}));
+const groups=Array.from({length:8},(_,i)=>{const g=new T.Group(),m=i===0?commonMaterial:observe(new T.MeshBasicMaterial({map:i<4?shared:i===4?single:protectedMap})),geo=i<4?commonGeometry:observe(new T.BoxGeometry());g.add(new T.Mesh(geo,m));return g;});
+const permanent=new T.Group();permanent.add(new T.Mesh(observe(new T.BoxGeometry()),observe(new T.MeshBasicMaterial({map:protectedMap}))));tracker.activate('old',[permanent],true);
+for(let i=0;i<8;i++)tracker.activate('new'+i,[groups[i]]);
+let s=tracker.stats();assert.deepEqual(s.recent,['new4','new5','new6','new7']);assert.equal(counts.get(shared),1);assert.equal(counts.get(commonGeometry),1);assert.equal(counts.get(single),0);assert.equal(counts.get(protectedMap),0);assert.equal(counts.get(commonMaterial),1);
+const version=shared.version;tracker.activate('new0',[groups[0]]);assert.equal(shared.version,version+1);assert.equal(counts.get(shared),1);assert.equal(counts.get(single),1);assert.equal(counts.get(protectedMap),0);
+const before=tracker.stats();tracker.activate('new0',[groups[0]]);assert.deepEqual(tracker.stats(),before);
+tracker.activate('old',[permanent],true);assert.equal(tracker.stats().active,'old');assert.equal(tracker.stats().recent.length,4);
+for(let p=0;p<10;p++)for(let i=0;i<8;i++)tracker.activate('new'+i,[groups[i]]);
+s=tracker.stats();assert.equal(s.catalogEntries,9);assert.equal(s.recent.length,4);assert.equal(counts.get(protectedMap),0);assert(s.disposed.texture>10&&s.reactivations>10);console.log(JSON.stringify(s));

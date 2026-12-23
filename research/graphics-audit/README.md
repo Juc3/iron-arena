@@ -1,0 +1,13 @@
+# Independent rendering evidence
+
+The historical 94-command suite passed during integration. Nine targeted commands passed against the frozen runtime: existing roll/game/style lifecycle, arena layout/horizon, cel coverage, cold roll, new lighting and cinematic lifecycle. See the archived final logs. Historical browser fixture scripts retain their original direct-rendering context and do not measure the new composite.
+
+On Mesa llvmpipe OpenGL ES 3.2, the extracted cinematic shaders compiled and executed on synthetic RGBA16F textures. The bright-pass peak was 0.525, quarter-size bloom center RGB was 0.093/0.047/0.012 and corner was zero. Camera reprojection altered 18 pixels in this final synthetic test. Corrected sRGB-decoded target cue rendered red (0.980/0.297/0.284); player and machine contact and lock shaders compiled as well. This is not a browser or physical iPhone frame-rate test. Reproduce from repo root: `node research/graphics-audit/graphics-glsl-export.mjs`, then `python research/graphics-audit/graphics-glsl-cue-check.py` and `python research/graphics-audit/graphics-extra-shaders2.py` (NumPy, Mesa EGL and GLESv2 libraries required). The captured contact/lock shader JSON is a compilation fixture.
+
+Independent model-space checks sampled 1,200 machine sole centers across 120 patrol frames: all within the unfaded plane after widening; maximum normalized offset 0.677 versus 0.78 fade start. 315 lifted contacts and up to 0.135 m lift. Previous 754 fringe/clipped samples were resolved. Arena normal/roughness bindings cover 1,533 instances across 27 mesh batches, total prior scene geometry unchanged.
+
+Cloud browser preview reached the loaded arena, but it returned a baseline-looking frame and subsequent DOM/control interactions timed out. Integrated visual comparison, true browser postprocess verification and physical iPhone performance remain unverified. The test is private and includes direct-renderer/Steady fallbacks.
+
+## Final release verification (2026-12-22 CT)
+
+The exact frozen runtime passed the complete 96-command `npm test` chain (exit 0). The owner-only Graphics Lab deployment was verified; the root HTML returned HTTP 200 with both new controls and version 0.0.2, and ten selected runtime assets (game, lighting, arena, roster, post, both HDRs, ash color/normal, HDR loader) matched the checked-in bytes. Runtime tree `6be44e5f4c05da5169add3bcd54d0432874e4933` contains 272 files / 40,039,791 bytes; production staging matched every file before packaging. GitHub branch is separate from main, whose only change was the changelog index. Integrated browser visual quality and physical iPhone performance are still unverified.

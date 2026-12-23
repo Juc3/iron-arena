@@ -1,0 +1,42 @@
+[
+  {
+    "id": "carillon-maul",
+    "triangles": 19546,
+    "meshes": 13,
+    "embeddedMaps": 20,
+    "colorPrims": 7,
+    "bytes": 4763196
+  },
+  {
+    "id": "gateward",
+    "triangles": 20036,
+    "meshes": 8,
+    "embeddedMaps": 12,
+    "colorPrims": 4,
+    "bytes": 3837420
+  },
+  {
+    "id": "lantern-glaive",
+    "triangles": 17152,
+    "meshes": 9,
+    "embeddedMaps": 16,
+    "colorPrims": 3,
+    "bytes": 2879560
+  },
+  {
+    "id": "caldera-axe",
+    "triangles": 17692,
+    "meshes": 9,
+    "embeddedMaps": 16,
+    "colorPrims": 4,
+    "bytes": 3531056
+  },
+  {
+    "id": "rift-talons",
+    "triangles": 13568,
+    "meshes": 8,
+    "embeddedMaps": 12,
+    "colorPrims": 4,
+    "bytes": 3142896
+  }
+]

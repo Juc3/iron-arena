@@ -1,0 +1,54 @@
+[
+  {
+    "id": "carillon-maul",
+    "triangles": 19546,
+    "meshes": 13,
+    "degenerate": 0
+  },
+  {
+    "id": "caldera-axe",
+    "triangles": 17692,
+    "meshes": 9,
+    "degenerate": 0
+  },
+  {
+    "id": "lantern-glaive",
+    "triangles": 17152,
+    "meshes": 9,
+    "degenerate": 0,
+    "cageRays": [
+      {
+        "x0": -0.131,
+        "hits": 5
+      },
+      {
+        "x0": -0.118,
+        "hits": 0
+      },
+      {
+        "x0": -0.105,
+        "hits": 5
+      },
+      {
+        "x0": -0.092,
+        "hits": 0
+      },
+      {
+        "x0": -0.079,
+        "hits": 5
+      }
+    ]
+  },
+  {
+    "id": "gateward",
+    "triangles": 20036,
+    "meshes": 8,
+    "degenerate": 0
+  },
+  {
+    "id": "rift-talons",
+    "triangles": 13568,
+    "meshes": 8,
+    "degenerate": 0
+  }
+]

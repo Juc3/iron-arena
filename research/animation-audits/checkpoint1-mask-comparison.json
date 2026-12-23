@@ -1,0 +1,422 @@
+[
+  {
+    "poseSet": "aegis-drop-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      3.471,
+      2.63,
+      1.377,
+      4.748,
+      4.317,
+      0.0
+    ],
+    "peakChange": 4.748,
+    "meanActionChange": 3.309
+  },
+  {
+    "poseSet": "aegis-drop-side",
+    "percentSilhouetteChange": [
+      0.0,
+      9.207,
+      4.515,
+      1.337,
+      0.175,
+      3.492,
+      0.0
+    ],
+    "peakChange": 9.207,
+    "meanActionChange": 3.745
+  },
+  {
+    "poseSet": "aegis-shove-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      8.156,
+      4.326,
+      6.704,
+      5.851,
+      2.575,
+      0.0
+    ],
+    "peakChange": 8.156,
+    "meanActionChange": 5.522
+  },
+  {
+    "poseSet": "aegis-shove-side",
+    "percentSilhouetteChange": [
+      0.0,
+      8.733,
+      1.09,
+      1.279,
+      1.029,
+      2.728,
+      0.0
+    ],
+    "peakChange": 8.733,
+    "meanActionChange": 2.972
+  },
+  {
+    "poseSet": "aegis-swipe-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      9.658,
+      4.498,
+      1.893,
+      2.299,
+      2.484,
+      0.0
+    ],
+    "peakChange": 9.658,
+    "meanActionChange": 4.166
+  },
+  {
+    "poseSet": "aegis-swipe-side",
+    "percentSilhouetteChange": [
+      0.0,
+      7.728,
+      1.308,
+      7.511,
+      5.885,
+      2.37,
+      0.0
+    ],
+    "peakChange": 7.728,
+    "meanActionChange": 4.96
+  },
+  {
+    "poseSet": "anvil-drop-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      9.053,
+      0.0,
+      0.0,
+      0.0,
+      5.048,
+      0.0
+    ],
+    "peakChange": 9.053,
+    "meanActionChange": 2.82
+  },
+  {
+    "poseSet": "anvil-drop-side",
+    "percentSilhouetteChange": [
+      0.0,
+      19.654,
+      0.0,
+      0.0,
+      0.0,
+      6.212,
+      0.0
+    ],
+    "peakChange": 19.654,
+    "meanActionChange": 5.173
+  },
+  {
+    "poseSet": "anvil-ram-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      7.307,
+      0.0,
+      0.0,
+      0.0,
+      3.294,
+      0.0
+    ],
+    "peakChange": 7.307,
+    "meanActionChange": 2.12
+  },
+  {
+    "poseSet": "anvil-ram-side",
+    "percentSilhouetteChange": [
+      0.0,
+      13.52,
+      0.0,
+      0.0,
+      0.0,
+      4.993,
+      0.0
+    ],
+    "peakChange": 13.52,
+    "meanActionChange": 3.703
+  },
+  {
+    "poseSet": "anvil-upper-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      13.96,
+      0.0,
+      0.0,
+      0.0,
+      6.828,
+      0.0
+    ],
+    "peakChange": 13.96,
+    "meanActionChange": 4.157
+  },
+  {
+    "poseSet": "anvil-upper-side",
+    "percentSilhouetteChange": [
+      0.0,
+      21.95,
+      0.0,
+      0.0,
+      0.0,
+      9.956,
+      0.0
+    ],
+    "peakChange": 21.95,
+    "meanActionChange": 6.381
+  },
+  {
+    "poseSet": "rivet-cleave-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      6.572,
+      4.94,
+      6.523,
+      3.836,
+      3.584,
+      0.0
+    ],
+    "peakChange": 6.572,
+    "meanActionChange": 5.091
+  },
+  {
+    "poseSet": "rivet-cleave-side",
+    "percentSilhouetteChange": [
+      0.0,
+      7.939,
+      3.764,
+      1.005,
+      0.318,
+      3.233,
+      0.0
+    ],
+    "peakChange": 7.939,
+    "meanActionChange": 3.252
+  },
+  {
+    "poseSet": "rivet-return-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      8.611,
+      1.978,
+      8.706,
+      4.801,
+      2.604,
+      0.0
+    ],
+    "peakChange": 8.706,
+    "meanActionChange": 5.34
+  },
+  {
+    "poseSet": "rivet-return-side",
+    "percentSilhouetteChange": [
+      0.0,
+      15.884,
+      1.893,
+      1.971,
+      1.293,
+      4.531,
+      0.0
+    ],
+    "peakChange": 15.884,
+    "meanActionChange": 5.114
+  },
+  {
+    "poseSet": "rivet-sweep-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      7.264,
+      3.809,
+      4.483,
+      2.541,
+      3.516,
+      0.0
+    ],
+    "peakChange": 7.264,
+    "meanActionChange": 4.323
+  },
+  {
+    "poseSet": "rivet-sweep-side",
+    "percentSilhouetteChange": [
+      0.0,
+      12.479,
+      2.911,
+      8.902,
+      5.232,
+      4.298,
+      0.0
+    ],
+    "peakChange": 12.479,
+    "meanActionChange": 6.764
+  },
+  {
+    "poseSet": "survey-jab-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      10.765,
+      0.0,
+      0.0,
+      0.0,
+      4.459,
+      0.0
+    ],
+    "peakChange": 10.765,
+    "meanActionChange": 3.045
+  },
+  {
+    "poseSet": "survey-jab-side",
+    "percentSilhouetteChange": [
+      0.0,
+      12.227,
+      0.0,
+      0.0,
+      0.0,
+      7.018,
+      0.0
+    ],
+    "peakChange": 12.227,
+    "meanActionChange": 3.849
+  },
+  {
+    "poseSet": "survey-rake-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      6.149,
+      0.0,
+      0.0,
+      0.0,
+      1.97,
+      0.0
+    ],
+    "peakChange": 6.149,
+    "meanActionChange": 1.624
+  },
+  {
+    "poseSet": "survey-rake-side",
+    "percentSilhouetteChange": [
+      0.0,
+      6.977,
+      0.0,
+      0.0,
+      0.0,
+      2.442,
+      0.0
+    ],
+    "peakChange": 6.977,
+    "meanActionChange": 1.884
+  },
+  {
+    "poseSet": "survey-thrust-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      5.798,
+      0.0,
+      0.0,
+      0.0,
+      1.191,
+      0.0
+    ],
+    "peakChange": 5.798,
+    "meanActionChange": 1.398
+  },
+  {
+    "poseSet": "survey-thrust-side",
+    "percentSilhouetteChange": [
+      0.0,
+      7.333,
+      0.0,
+      0.0,
+      0.0,
+      1.819,
+      0.0
+    ],
+    "peakChange": 7.333,
+    "meanActionChange": 1.83
+  },
+  {
+    "poseSet": "weavers-cross-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      9.193,
+      0.0,
+      0.0,
+      0.0,
+      2.539,
+      0.0
+    ],
+    "peakChange": 9.193,
+    "meanActionChange": 2.346
+  },
+  {
+    "poseSet": "weavers-cross-side",
+    "percentSilhouetteChange": [
+      0.0,
+      6.005,
+      0.0,
+      0.0,
+      0.0,
+      4.443,
+      0.0
+    ],
+    "peakChange": 6.005,
+    "meanActionChange": 2.09
+  },
+  {
+    "poseSet": "weavers-double-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      6.395,
+      0.0,
+      0.0,
+      0.0,
+      2.172,
+      0.0
+    ],
+    "peakChange": 6.395,
+    "meanActionChange": 1.713
+  },
+  {
+    "poseSet": "weavers-double-side",
+    "percentSilhouetteChange": [
+      0.0,
+      7.875,
+      0.0,
+      0.0,
+      0.0,
+      3.982,
+      0.0
+    ],
+    "peakChange": 7.875,
+    "meanActionChange": 2.372
+  },
+  {
+    "poseSet": "weavers-shear-iso",
+    "percentSilhouetteChange": [
+      0.0,
+      7.982,
+      0.0,
+      0.0,
+      0.0,
+      2.563,
+      0.0
+    ],
+    "peakChange": 7.982,
+    "meanActionChange": 2.109
+  },
+  {
+    "poseSet": "weavers-shear-side",
+    "percentSilhouetteChange": [
+      0.0,
+      9.907,
+      0.0,
+      0.0,
+      0.0,
+      4.991,
+      0.0
+    ],
+    "peakChange": 9.907,
+    "meanActionChange": 2.98
+  }
+]

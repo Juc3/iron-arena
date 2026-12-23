@@ -1,0 +1,62 @@
+{
+  "checkpoint3": {
+    "summary": {
+      "samples": 264,
+      "occupiedFrames": 180,
+      "freeFrames": 0,
+      "occupiedPairs": 2391,
+      "freePairs": 0,
+      "occupiedVertices": 165129,
+      "freeVertices": 0
+    },
+    "byAction": {
+      "weavers-cross": {
+        "affectedFrames": 108,
+        "containedVertexCounts": 146205
+      },
+      "weavers-shear": {
+        "affectedFrames": 72,
+        "containedVertexCounts": 18924
+      }
+    }
+  },
+  "shear-isolated": {
+    "summary": {
+      "samples": 108,
+      "occupiedFrames": 72,
+      "freeFrames": 0,
+      "occupiedPairs": 237,
+      "freePairs": 0,
+      "occupiedVertices": 7716,
+      "freeVertices": 0
+    },
+    "byAction": {
+      "weavers-shear": {
+        "affectedFrames": 72,
+        "containedVertexCounts": 7716
+      }
+    }
+  },
+  "R4B": {
+    "summary": {
+      "samples": 264,
+      "occupiedFrames": 180,
+      "freeFrames": 0,
+      "occupiedPairs": 2304,
+      "freePairs": 0,
+      "occupiedVertices": 155304,
+      "freeVertices": 0
+    },
+    "byAction": {
+      "weavers-cross": {
+        "affectedFrames": 108,
+        "containedVertexCounts": 147501
+      },
+      "weavers-shear": {
+        "affectedFrames": 72,
+        "containedVertexCounts": 7803
+      }
+    }
+  },
+  "limitations": "Supplemental volume screening of sampled vertices inside nonadjacent body meshes; not penetration depth, contact physics or collision-performance benchmark. Vertex duplication across mesh parts means counts are comparative, not unique vertices."
+}

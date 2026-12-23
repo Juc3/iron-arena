@@ -1,0 +1,65 @@
+{
+  "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+  "candidate": "R4B-final heavy-retuned",
+  "fps": 15,
+  "tempo": 1.15,
+  "oneAngle": true,
+  "frames": 118,
+  "actions": [
+    {
+      "action": "anvil-drop",
+      "duration": 1.26,
+      "wallDuration": 1.0956521739130436,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 0,
+      "count": 23
+    },
+    {
+      "action": "anvil-ram",
+      "duration": 1.02,
+      "wallDuration": 0.8869565217391305,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 23,
+      "count": 20
+    },
+    {
+      "action": "anvil-upper",
+      "duration": 1.1400000000000001,
+      "wallDuration": 0.9913043478260871,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 43,
+      "count": 22
+    },
+    {
+      "action": "survey-thrust",
+      "duration": 0.88,
+      "wallDuration": 0.7652173913043478,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 65,
+      "count": 18
+    },
+    {
+      "action": "survey-rake",
+      "duration": 0.98,
+      "wallDuration": 0.8521739130434783,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 83,
+      "count": 20
+    },
+    {
+      "action": "survey-jab",
+      "duration": 0.62,
+      "wallDuration": 0.5391304347826087,
+      "tempo": 1.15,
+      "fps": 15,
+      "start": 103,
+      "count": 15
+    }
+  ],
+  "note": "Complete Anvil and Survey action subsets; any subsequent partial Weaver frames omitted before final WPE QA."
+}

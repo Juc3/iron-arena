@@ -1,0 +1,38 @@
+{
+  "reference": "59153275b7d6d570a0ea542750e623df2e05aaad",
+  "candidate": "R4B-final heavy-retuned",
+  "fps": 24,
+  "tempo": 1.15,
+  "oneAngle": true,
+  "frames": 75,
+  "actions": [
+    {
+      "action": "rivet-sweep",
+      "duration": 0.7,
+      "wallDuration": 0.6086956521739131,
+      "tempo": 1.15,
+      "fps": 24,
+      "start": 0,
+      "count": 24
+    },
+    {
+      "action": "rivet-cleave",
+      "duration": 0.8700000000000001,
+      "wallDuration": 0.756521739130435,
+      "tempo": 1.15,
+      "fps": 24,
+      "start": 24,
+      "count": 27
+    },
+    {
+      "action": "rivet-return",
+      "duration": 0.72,
+      "wallDuration": 0.6260869565217392,
+      "tempo": 1.15,
+      "fps": 24,
+      "start": 51,
+      "count": 24
+    }
+  ],
+  "note": "Complete sword action subset; subsequent partial hammer frames omitted."
+}

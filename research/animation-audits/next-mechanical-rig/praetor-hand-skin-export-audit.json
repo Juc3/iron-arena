@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "triangles": 32776,
+    "meshes": 64,
+    "vertices": 62444,
+    "skins": 0
+  },
+  "pilot": {
+    "path": "praetor-hand-pilot.glb",
+    "triangles": 32776,
+    "meshes": 68,
+    "vertices": 62444,
+    "skins": 4
+  },
+  "restTriangleUnmatched": 0,
+  "maxRestWorldVertexError": 2.572660205891402e-08,
+  "maxRestUVError": 0,
+  "skinInfo": [
+    {
+      "name": "hand_L\uff5cPraetor\uff5cgraphite_chamber_and_bellows",
+      "bones": 6,
+      "vertices": 880,
+      "minLead": 1,
+      "maxOther": 0
+    },
+    {
+      "name": "hand_L\uff5cPraetor\uff5ctitanium_load_frame",
+      "bones": 6,
+      "vertices": 219,
+      "minLead": 1,
+      "maxOther": 0
+    },
+    {
+      "name": "hand_R\uff5cPraetor\uff5cgraphite_chamber_and_bellows",
+      "bones": 6,
+      "vertices": 880,
+      "minLead": 1,
+      "maxOther": 0
+    },
+    {
+      "name": "hand_R\uff5cPraetor\uff5ctitanium_load_frame",
+      "bones": 6,
+      "vertices": 219,
+      "minLead": 1,
+      "maxOther": 0
+    }
+  ],
+  "animation": [
+    {
+      "name": "HandSkin_LAction",
+      "tracks": 18,
+      "duration": 1
+    },
+    {
+      "name": "HandSkin_RAction",
+      "tracks": 18,
+      "duration": 1
+    }
+  ],
+  "movedMeshSamples": 4,
+  "unchangedMeshSamples": 64,
+  "maxMotion": 0.018265024654979405,
+  "unwanted": 0
+}

@@ -1,0 +1,240 @@
+{
+  "method": "height-normalized, centered foreground mask; visual front crops fixed; coarse RGB thresholds. Filled silhouette proxy excludes internal holes; sensitive mask preserves large internal holes but confounded by dark shading.",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "reference": {
+        "w": 281,
+        "h": 696,
+        "aspect": 0.4037,
+        "foreground": 0.3004,
+        "widthProfile": [
+          0.0805,
+          0.1049,
+          0.3707,
+          0.3966,
+          0.3448,
+          0.1336,
+          0.102,
+          0.0862,
+          0.092,
+          0.092,
+          0.092,
+          0.0833,
+          0.0661
+        ]
+      },
+      "runtime": {
+        "w": 244,
+        "h": 641,
+        "aspect": 0.3807,
+        "foreground": 0.3252,
+        "widthProfile": [
+          0.0655,
+          0.0983,
+          0.3635,
+          0.3604,
+          0.248,
+          0.131,
+          0.1154,
+          0.103,
+          0.0811,
+          0.0811,
+          0.0811,
+          0.0967,
+          0.0874
+        ]
+      },
+      "frontFilledSilhouetteIoU": 0.7099,
+      "sensitiveMaskIoU": 0.6958
+    },
+    {
+      "id": "cinder-orrery",
+      "reference": {
+        "w": 270,
+        "h": 761,
+        "aspect": 0.3548,
+        "foreground": 0.288,
+        "widthProfile": [
+          0.1748,
+          0.2943,
+          0.3035,
+          0.1669,
+          0.0815,
+          0.0447,
+          0.0447,
+          0.0447,
+          0.0539,
+          0.067,
+          0.0092,
+          0.0788,
+          0.0329
+        ]
+      },
+      "runtime": {
+        "w": 210,
+        "h": 616,
+        "aspect": 0.3409,
+        "foreground": 0.3808,
+        "widthProfile": [
+          0.0795,
+          0.2679,
+          0.3068,
+          0.2597,
+          0.1721,
+          0.0942,
+          0.0487,
+          0.0487,
+          0.0714,
+          0.0747,
+          0.0763,
+          0.0747,
+          0.0974
+        ]
+      },
+      "frontFilledSilhouetteIoU": 0.6745,
+      "sensitiveMaskIoU": 0.6451
+    },
+    {
+      "id": "null-canticle",
+      "reference": {
+        "w": 159,
+        "h": 831,
+        "aspect": 0.1913,
+        "foreground": 0.2463,
+        "widthProfile": [
+          0.1131,
+          0.1829,
+          0.1793,
+          0.0674,
+          0.0217,
+          0.0361,
+          0.0325,
+          0.0349,
+          0.0325,
+          0.0349,
+          0.0361,
+          0.0469,
+          0.0144
+        ]
+      },
+      "runtime": {
+        "w": 134,
+        "h": 648,
+        "aspect": 0.2068,
+        "foreground": 0.307,
+        "widthProfile": [
+          0.1512,
+          0.2052,
+          0.1852,
+          0.071,
+          0.0463,
+          0.0478,
+          0.0478,
+          0.0401,
+          0.0386,
+          0.0386,
+          0.0494,
+          0.0478,
+          0.034
+        ]
+      },
+      "frontFilledSilhouetteIoU": 0.6338,
+      "sensitiveMaskIoU": 0.5644
+    },
+    {
+      "id": "sable-codex",
+      "reference": {
+        "w": 442,
+        "h": 361,
+        "aspect": 1.2244,
+        "foreground": 0.6107,
+        "widthProfile": [
+          0.2742,
+          0.6981,
+          1.2188,
+          1.2188,
+          1.2078,
+          1.205,
+          1.205,
+          1.2188,
+          1.2188,
+          1.1911,
+          0.0914,
+          0.0886,
+          0.0443
+        ]
+      },
+      "runtime": {
+        "w": 450,
+        "h": 369,
+        "aspect": 1.2195,
+        "foreground": 0.7709,
+        "widthProfile": [
+          1.0244,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          1.2195,
+          0.7371,
+          0.0759,
+          0.0379
+        ]
+      },
+      "frontFilledSilhouetteIoU": 0.7879,
+      "sensitiveMaskIoU": 0.6287
+    },
+    {
+      "id": "thunder-reliquary",
+      "reference": {
+        "w": 273,
+        "h": 293,
+        "aspect": 0.9317,
+        "foreground": 0.7551,
+        "widthProfile": [
+          0.1672,
+          0.4505,
+          0.6519,
+          0.7816,
+          0.8601,
+          0.9078,
+          0.9283,
+          0.9215,
+          0.8908,
+          0.9078,
+          0.8464,
+          0.5939,
+          0.3652
+        ]
+      },
+      "runtime": {
+        "w": 223,
+        "h": 243,
+        "aspect": 0.9177,
+        "foreground": 0.7642,
+        "widthProfile": [
+          0.0988,
+          0.4444,
+          0.6584,
+          0.7778,
+          0.8642,
+          0.9053,
+          0.9177,
+          0.9136,
+          0.9012,
+          0.893,
+          0.8971,
+          0.6173,
+          0.3868
+        ]
+      },
+      "frontFilledSilhouetteIoU": 0.9722,
+      "sensitiveMaskIoU": 0.928
+    }
+  ]
+}

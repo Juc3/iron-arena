@@ -148,6 +148,14 @@ def kiln():
  cyl('Service intake outer lip',(-.19,-.91,1.07),(-.19,-1.012,1.07),.178,steel,root,16,.155)
  cyl('Deep thermal throat',(-.19,-1.013,1.07),(-.19,-1.023,1.07),.132,dark,root,15)
  for j in range(5):box('Intake bar',(-.19,-1.031,1.0+j*.034),(.208,.025,.016),liner,root,.003)
+ # Overlapping kiln tiles surround the existing furnace aperture.
+ for x in (-.39,.40):
+  panel('Refractory knuckle',[(x-.083,-.63),(x+.064,-.61),(x+.088,-.34),(x-.070,-.37)],'z',1.309,.127,paint,root,.026)
+  for i in range(2):
+   box('Kiln tile retaining key',(x,-.56+i*.13,1.363),(.062,.037,.035),steel,root,.007)
+ for i in range(3):
+  y=.31+i*.134
+  panel('Heat shield side wing',[(-.65,y),(-.40,y-.055),(-.36,y+.036),(-.59,y+.083)],'z',1.226,.096,liner,root,.015)
  box('Temperature status',(.22,-.925,1.154),(.127,.036,.040),heat,root,.009)
  return root
 def loom():
@@ -163,6 +171,13 @@ def loom():
   for j in range(3):
    cyl('Maintenance eye',(s*.20,-.25+j*.27,1.572),(s*.249,-.25+j*.27,1.572),.036,dark,root,9)
   pipe('Visible routing loop',[(s*.12,.67,1.60),(s*.24,.87,1.51),(s*.21,.91,1.25),(s*.08,.72,1.19)],paint,root,.029)
+ # Open shuttle cage bridges the dark spine with finned copper panels.
+ for side in (-1,1):
+  for i in range(3):
+   y=-.24+i*.22
+   panel('Jacquard cage cheek',[(y-.091,1.53),(y-.041,1.715),(y+.095,1.69),(y+.058,1.55)],'x',side*.226,.056,paint,root,.014)
+   box('Woven-channel insulator',(side*.234,y+.029,1.69),(.051,.046,.049),liner,root,.007)
+  pipe('Twin spindle arc',[(side*.261,-.49,1.59),(side*.277,-.18,1.703),(side*.27,.28,1.69),(side*.21,.54,1.57)],paint,root,.022)
  pole=[(-.17,1.75),(-.02,1.91),(.19,1.83),(.24,1.68),(.09,1.55),(-.16,1.58)]
  panel('Independent inspection blister',pole,'y',-.78,.27,liner,root,.042)
  panel('Sensor cavity',[(-.132,1.74),(-.026,1.83),(.139,1.78),(.169,1.67),(-.114,1.67)],'y',-.935,.049,dark,root,.016)
@@ -217,6 +232,10 @@ def trunnion():
  panel('Recessed nose grille',[(-.39,.59),(-.27,.76),(.24,.76),(.35,.61),(.26,.49),(-.28,.46)],'y',-.978,.13,steel,root,.029)
  panel('Cabinet cavity',[(-.29,.58),(-.21,.69),(.21,.69),(.29,.58),(.22,.52),(-.22,.51)],'y',-1.056,.035,dark,root,.009)
  for j in range(6):box('Air slot',(-.225+j*.09,-1.083,.601),(.035,.029,.117),liner,root,.006)
+ panel('Shielded copper deck spine',[(-.15,-.68),(.16,-.66),(.22,-.34),(.17,.3),(-.20,.39),(-.22,-.26)],'z',1.028,.138,paint,root,.022)
+ for j in range(4):
+  y=-.40+.162*j
+  box('Raised recovery strap',(0,y,1.098),(.284,.046,.034),steel,root,.009)
  for s in [-1,1]:box('Service lamp',(s*.40,-.914,.727),(.115,.054,.083),light,root,.013)
  return root
 for name,fn in [('kilnback',kiln),('loomstalker',loom),('trunnion',trunnion)]:join_export(fn(),name)

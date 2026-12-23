@@ -1,0 +1,86 @@
+{
+  "original": {
+    "rows": 945,
+    "maxJointStepRad": 2.852506,
+    "meanVariant0JointWorstStepRad": 0.9029746634920635,
+    "maxPlantMeters": 0.000977,
+    "maxGripMetersAt6Decimals": 0,
+    "hitTickArrayDifferencesVsOriginal": 0,
+    "shearMaxJointStep": 2.264327,
+    "shearMeanJointStep": 1.8096194444444444
+  },
+  "checkpoint3": {
+    "rows": 945,
+    "maxJointStepRad": 2.264327,
+    "meanVariant0JointWorstStepRad": 0.7405895047619048,
+    "maxPlantMeters": 0.000977,
+    "maxGripMetersAt6Decimals": 0,
+    "hitTickArrayDifferencesVsOriginal": 0,
+    "shearMaxJointStep": 2.264327,
+    "shearMeanJointStep": 1.8096194444444444
+  },
+  "R4B-authoritative-standard": {
+    "rows": 945,
+    "maxJointStepRad": 2.046064,
+    "meanVariant0JointWorstStepRad": 0.6954068095238095,
+    "maxPlantMeters": 0.000977,
+    "maxGripMetersAt6Decimals": 0,
+    "hitTickArrayDifferencesVsOriginal": 0,
+    "shearMaxJointStep": 1.07484,
+    "shearMeanJointStep": 0.7835787777777778
+  },
+  "R4B-clock-standard": {
+    "rows": 945,
+    "maxJointStepRad": 2.046064,
+    "meanVariant0JointWorstStepRad": 0.6931460507936508,
+    "maxPlantMeters": 0.000993,
+    "maxGripMetersAt6Decimals": 0,
+    "hitTickArrayDifferencesVsOriginal": 0,
+    "shearMaxJointStep": 1.07484,
+    "shearMeanJointStep": 0.7835787777777778
+  },
+  "R4B-clock-ultra": {
+    "rows": 945,
+    "maxJointStepRad": 2.046064,
+    "meanVariant0JointWorstStepRad": 0.6931460507936508,
+    "maxPlantMeters": 0.000993,
+    "maxGripMetersAt6Decimals": 0,
+    "hitTickArrayDifferencesVsOriginal": 0,
+    "shearMaxJointStep": 1.07484,
+    "shearMeanJointStep": 0.7835787777777778
+  },
+  "clockComparison": {
+    "maxJointStep": {
+      "improved": 31,
+      "worsened": 0,
+      "largestIncrease": 0.0,
+      "largestDecrease": -0.18071600000000002
+    },
+    "maxElbowStep": {
+      "improved": 44,
+      "worsened": 0,
+      "largestIncrease": 0.0,
+      "largestDecrease": -0.028540999999999983
+    },
+    "maxTipStep": {
+      "improved": 55,
+      "worsened": 0,
+      "largestIncrease": 0.0,
+      "largestDecrease": -0.065846
+    },
+    "maxBoundary": {
+      "improved": 48,
+      "worsened": 54,
+      "largestIncrease": 0.0006720000000000059,
+      "largestDecrease": -0.032746000000000004
+    },
+    "maxPlant": {
+      "improved": 0,
+      "worsened": 153,
+      "largestIncrease": 0.000989,
+      "largestDecrease": 0.0
+    }
+  },
+  "stdUltraRowDifferencesAtSixDecimals": 0,
+  "fixtureLimitations": "Stationary rig, fixed 60Hz gameplay clock, 3 game tempi \u00d7 3 render cadences \u00d7 all 3 variants. The clock version invokes optional authored presentation clock exactly on no-fixed-tick fast render; no GPU frame-rate or physical iPhone measurement."
+}

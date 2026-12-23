@@ -1,0 +1,23 @@
+{
+  "rowCount": 945,
+  "identicalStandardUltra": true,
+  "sha256": "788fa96377dac2a43d50351a27b195ce04f98445daa4b2598cc00c4142ecb2a0",
+  "revision": "180",
+  "dimensions": {
+    "tempo": [
+      "100",
+      "115",
+      "125"
+    ],
+    "hz": [
+      "120",
+      "30",
+      "60"
+    ],
+    "variant": [
+      "0",
+      "1",
+      "2"
+    ]
+  }
+}

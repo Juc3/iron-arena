@@ -1,0 +1,91 @@
+--- a/art-tools/roster/praetor.py
++++ b/art-tools/roster/praetor-hand-rigid-pilot.py
+@@ -3,7 +3,7 @@
+ Catalogue joint objects are zero-origin; their children are baked in joint-local metres.
+ Input drawing convention is Three x,y,z (forward +z); Blender mapping x,-z,y.
+ """
+-import bpy, bmesh, math, pathlib, mathutils
++import bpy, bmesh, math, pathlib, mathutils, json
+ from mathutils import Vector
+ from math import pi, sin, cos, atan2
+ R=pathlib.Path(__file__).resolve().parents[2]
+@@ -31,7 +31,7 @@
+ 'i':mat('Praetor｜aged ivory witness mark',(.54,.51,.39),.29,.48),
+ 'b':mat('Praetor｜bronze terminals',(.47,.242,.069),.65,.39),
+ }
+-NAMES=['hips','torso','head']+[q+'_'+s for s in 'LR' for q in ['shoulder','elbow','thigh','knee','ankle']]
++NAMES=['hips','torso','head']+[q+'_'+s for s in 'LR' for q in ['shoulder','elbow','thigh','knee','ankle','wrist','thumb']]+['finger_'+s+'_'+str(i) for s in 'LR' for i in range(4)]
+ E={}; bins={}
+ for name in NAMES:
+     o=bpy.data.objects.new(name,None);scene.collection.objects.link(o);E[name]=o
+@@ -238,13 +238,13 @@
+     chevron(el,'i',s*.050,-.112,.111,s)
+     pin(el,-s*.066,-.156,-.082,.012,(0,0,-1))
+     disc(el,'m','Wrist shaft',(0,-.289,0),(0,1,0),.053,.055,.040,13)
+-    chassis(el,'d','Articulated palm',[
++    chassis('wrist_'+side,'d','Articulated palm',[
+         (-.372,0,.027,.109,.094),(-.341,0,.002,.135,.102),(-.304,0,.008,.102,.102)],.006)
+     for i in range(4):
+-        x=(i-1.5)*.028;a=-.376+abs(i-1.5)*.004
+-        bar(el,'m','Finger phalanx',(x,a,.061),(x,a-.048,.046),.014,.012,7)
+-        disc(el,'d','Finger hinge',(x,a-.023,.065),(1,0,0),.015,.014,.020,8)
+-    tube(el,'m','Opposed thumb',[(-s*.047,-.327,.028),(-s*.077,-.348,.065),(-s*.065,-.381,.079)],.014)
++        x=(i-1.5)*.028;a=-.376+abs(i-1.5)*.004;digit='finger_'+side+'_'+str(i)
++        bar(digit,'m','Finger phalanx',(x,a,.061),(x,a-.048,.046),.014,.012,7)
++        disc(digit,'d','Finger hinge',(x,a-.023,.065),(1,0,0),.015,.014,.020,8)
++    tube('thumb_'+side,'m','Opposed thumb',[(-s*.047,-.327,.028),(-s*.077,-.348,.065),(-s*.065,-.381,.079)],.014)
+     # Wide hip fork / recessed inner compressor / paired rods with floating knee.
+     chassis(th,'d','Thigh pressure housing',[(-.364,0,-.008,.137,.133),(-.291,s*.016,-.003,.176,.165),(-.135,s*.013,.002,.213,.209),(-.061,0,.006,.192,.176)],.010)
+     chassis(th,'p' if s>0 else 's','Outer thigh ceramic boot',[(-.319,s*.029,.035,.138,.161),(-.267,s*.041,.055,.178,.191),(-.132,s*.029,.060,.201,.214),(-.071,s*.016,.040,.159,.191)],.013)
+@@ -291,10 +291,44 @@
+     if len(objects)>1:bpy.ops.object.join()
+     child=bpy.context.object;child.name=j+'｜'+M[k].name
+ bpy.ops.object.select_all(action='DESELECT')
+-total=0
+-for o in scene.objects:
+-    if o.type=='MESH':o.data.calc_loop_triangles();total+=len(o.data.loop_triangles)
+-print('PRAETOR topology',len(bins),'batches',total,'triangles')
+-out=R/'dist'/'roster'/'praetor.glb'
+-bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',export_yup=True,export_texcoords=True,export_materials='EXPORT',export_animations=False,export_cameras=False,export_lights=False)
+-print('PRAETOR export',out,out.stat().st_size)
++
++# Alternative A: independent rigid child pivots, no skin weights. Preserve
++# original generated global rest vertices and UVs. This is concept-only.
++audit={'hands':[],'maxRestVertexError':0,'referenceOnly':True}
++def recolocate(name,parent,p,ancestor=Vector((0,0,0))):
++    root=E[name];local=B(p);bpy.context.view_layer.update()
++    old={o.name:[o.matrix_world@v.co for v in o.data.vertices] for o in root.children if o.type=='MESH'}
++    for o in root.children:
++        if o.type=='MESH':
++            for v in o.data.vertices:v.co-=local
++    root.parent=parent;root.location=local-ancestor
++    bpy.context.view_layer.update()
++    for o in root.children:
++        if o.type=='MESH':
++            for a,v in zip(old[o.name],o.data.vertices):
++                audit['maxRestVertexError']=max(audit['maxRestVertexError'],(a-o.matrix_world@v.co).length)
++    return root
++for side,sign in [('L',-1),('R',1)]:
++    wr=(0,-.289,0)
++    wrist=recolocate('wrist_'+side,E['elbow_'+side],wr);nodes=[wrist]
++    for i in range(4):
++        x=(i-1.5)*.028;ay=-.376+abs(i-1.5)*.004
++        nodes.append(recolocate('finger_'+side+'_'+str(i),wrist,(x,ay,.061),B(wr)))
++    nodes.append(recolocate('thumb_'+side,wrist,(-sign*.047,-.327,.028),B(wr)))
++    for frame,wrist_turn,finger_curl,thumb_turn in [(1,0,0,0),(15,.17,.35,.14),(30,-.20,.52,.21),(45,.10,.18,-.13),(60,0,0,0)]:
++        scene.frame_set(frame);nodes[0].rotation_euler=(wrist_turn,0,sign*wrist_turn*.3)
++        for i in range(4):nodes[i+1].rotation_euler=(finger_curl*(1-.07*i),0,0)
++        nodes[-1].rotation_euler=(thumb_turn,0,sign*thumb_turn*.3)
++        for n in nodes:n.keyframe_insert(data_path='rotation_euler',frame=frame)
++    audit['hands'].append({'side':side,'pivots':len(nodes),'meshBatches':sum(o.type=='MESH' for n in nodes for o in n.children)})
++scene.frame_start=1;scene.frame_end=60;scene.render.fps=60;scene.frame_set(1);bpy.context.view_layer.update()
++assert audit['maxRestVertexError']<2e-6
++audit['triangles']=sum(len(o.data.loop_triangles) for o in scene.objects if o.type=='MESH')
++audit['meshBatches']=sum(o.type=='MESH' for o in scene.objects)
++out=R/'dist'/'roster'/'praetor-hand-rigid-pilot.glb'
++blend=R/'dist'/'roster'/'praetor-hand-rigid-pilot.blend'
++bpy.ops.wm.save_as_mainfile(filepath=str(blend),compress=True)
++bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',export_yup=True,export_texcoords=True,export_materials='EXPORT',export_animations=True,export_cameras=False,export_lights=False)
++audit['glbBytes']=out.stat().st_size;audit['blendBytes']=blend.stat().st_size
++(R/'dist'/'roster'/'praetor-hand-rigid-pilot-audit.json').write_text(json.dumps(audit,indent=2))
++print('PRAETOR rigid hand pilot audit',json.dumps(audit))

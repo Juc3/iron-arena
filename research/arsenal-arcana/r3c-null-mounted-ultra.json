@@ -1,0 +1,26 @@
+{
+  "tier": "ultra",
+  "count": 11,
+  "grips": 22,
+  "maxError": 4.509747244882934e-16,
+  "minDot": 0.9999999999999998,
+  "geometryRows": [
+    {
+      "id": "null-canticle",
+      "triangles": 23428,
+      "meshes": 5,
+      "depth": 0.164000004529953
+    }
+  ],
+  "rows": [
+    {
+      "id": "null-canticle",
+      "family": "survey",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "engine": "Playwright Linux WPE WebKit",
+  "physicalIOS": false,
+  "checks": {
+    "boot": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "viewport": [
+        390,
+        844
+      ],
+      "webgl": true,
+      "gameplayReady": true
+    },
+    "joystick": {
+      "pointer": "mouse drag through actual PointerEvent/capture handlers",
+      "held": true,
+      "distance": 0.8362576141533642,
+      "analog": [
+        -0.0010200606729731145,
+        0.9999994797379764
+      ],
+      "released": true
+    },
+    "roll": {
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.3259999999999987
+    },
+    "camera": {
+      "pointer": "mouse drag through actual PointerEvent handler",
+      "before": 100,
+      "after": 130,
+      "yawUnchanged": true,
+      "elevationUnchanged": true
+    },
+    "lock": {
+      "touch": true,
+      "target": "rook",
+      "selected": "bellrook",
+      "ringOrButton": "true"
+    },
+    "approach": {
+      "distanceToEnemy": 2.03366371520367
+    },
+    "attack": {
+      "touch": true,
+      "phases": [
+        "windup",
+        "active",
+        "recovery",
+        "idle"
+      ],
+      "last": null,
+      "confirmedHit": false,
+      "hitCount": 1
+    },
+    "cast": {
+      "touch": true,
+      "pendingSeen": true,
+      "enemyHPBefore": 60,
+      "enemyHPAfter": 45,
+      "reserveBefore": 100,
+      "reserveAfter": 89.30000000000004
+    },
+    "final": {
+      "x": 4.499140658271679,
+      "z": -2.5023707469927574,
+      "rollTime": null,
+      "rolls": 1,
+      "heading": 0.784262947249255,
+      "hp": 84,
+      "stamina": 90.26666666666671,
+      "phase": "idle",
+      "action": null,
+      "confirmedHit": false,
+      "enemy": "rook",
+      "enemyHP": 45,
+      "enemyScreen": {
+        "x": 195.05961457538388,
+        "y": 388.1053804046663
+      },
+      "steerTo": {
+        "x": 0.0011352159043647695,
+        "y": -0.9999993556422176,
+        "distance": 2.0518238069964663
+      },
+      "locked": "bellrook",
+      "cameraYaw": 0.7853981633974483,
+      "cameraZoom": 100,
+      "cameraElevation": 0.6154797086703874,
+      "stickX": 0,
+      "stickZ": 0,
+      "stickHeld": false,
+      "castPending": false,
+      "castEffect": null,
+      "hitCount": 1
+    }
+  },
+  "errors": [],
+  "version": "26.5",
+  "passed": true
+}

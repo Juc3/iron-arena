@@ -1,0 +1,21 @@
+{
+  "stone-Diffuse.jpg": {
+    "bytes": 76926,
+    "sha256": "ca2ff4ada615f903f7235af8583859f9fc4b05b339a2a196606b3a77727d3d70",
+    "parts": [
+      "stone-Diffuse.jpg.01.base64",
+      "stone-Diffuse.jpg.02.base64"
+    ]
+  },
+  "stone-nor_gl.jpg": {
+    "bytes": 182896,
+    "sha256": "9781f1bfc761f99543e45ab83bbc4c586f9b8c026c012c59dd9647c4b771b148",
+    "parts": [
+      "stone-nor_gl.jpg.01.base64",
+      "stone-nor_gl.jpg.02.base64",
+      "stone-nor_gl.jpg.03.base64",
+      "stone-nor_gl.jpg.04.base64",
+      "stone-nor_gl.jpg.05.base64"
+    ]
+  }
+}

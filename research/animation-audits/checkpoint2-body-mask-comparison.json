@@ -1,0 +1,516 @@
+{
+  "perAction": [
+    {
+      "poseSet": "rivet-cleave-game-masks",
+      "meanVersusBaseline": 8.926,
+      "peakVersusBaseline": 18.358
+    },
+    {
+      "poseSet": "rivet-return-game-masks",
+      "meanVersusBaseline": 10.366,
+      "peakVersusBaseline": 22.804
+    },
+    {
+      "poseSet": "rivet-sweep-game-masks",
+      "meanVersusBaseline": 9.746,
+      "peakVersusBaseline": 19.83
+    },
+    {
+      "poseSet": "rivet-cleave-side-masks",
+      "meanVersusBaseline": 7.579,
+      "peakVersusBaseline": 22.376
+    },
+    {
+      "poseSet": "rivet-return-side-masks",
+      "meanVersusBaseline": 6.586,
+      "peakVersusBaseline": 18.445
+    },
+    {
+      "poseSet": "rivet-sweep-side-masks",
+      "meanVersusBaseline": 8.668,
+      "peakVersusBaseline": 18.847
+    },
+    {
+      "poseSet": "anvil-drop-game-masks",
+      "meanVersusBaseline": 6.293,
+      "peakVersusBaseline": 20.785
+    },
+    {
+      "poseSet": "anvil-ram-game-masks",
+      "meanVersusBaseline": 7.339,
+      "peakVersusBaseline": 21.104
+    },
+    {
+      "poseSet": "anvil-upper-game-masks",
+      "meanVersusBaseline": 4.784,
+      "peakVersusBaseline": 15.608
+    },
+    {
+      "poseSet": "anvil-drop-side-masks",
+      "meanVersusBaseline": 7.885,
+      "peakVersusBaseline": 24.508
+    },
+    {
+      "poseSet": "anvil-ram-side-masks",
+      "meanVersusBaseline": 9.342,
+      "peakVersusBaseline": 24.112
+    },
+    {
+      "poseSet": "anvil-upper-side-masks",
+      "meanVersusBaseline": 6.08,
+      "peakVersusBaseline": 19.77
+    },
+    {
+      "poseSet": "survey-jab-game-masks",
+      "meanVersusBaseline": 2.43,
+      "peakVersusBaseline": 8.832
+    },
+    {
+      "poseSet": "survey-rake-game-masks",
+      "meanVersusBaseline": 5.25,
+      "peakVersusBaseline": 19.408
+    },
+    {
+      "poseSet": "survey-thrust-game-masks",
+      "meanVersusBaseline": 4.553,
+      "peakVersusBaseline": 17.9
+    },
+    {
+      "poseSet": "survey-jab-side-masks",
+      "meanVersusBaseline": 3.676,
+      "peakVersusBaseline": 12.816
+    },
+    {
+      "poseSet": "survey-rake-side-masks",
+      "meanVersusBaseline": 5.489,
+      "peakVersusBaseline": 21.121
+    },
+    {
+      "poseSet": "survey-thrust-side-masks",
+      "meanVersusBaseline": 5.41,
+      "peakVersusBaseline": 21.083
+    },
+    {
+      "poseSet": "weavers-cross-game-masks",
+      "meanVersusBaseline": 4.59,
+      "peakVersusBaseline": 15.828
+    },
+    {
+      "poseSet": "weavers-double-game-masks",
+      "meanVersusBaseline": 5.539,
+      "peakVersusBaseline": 18.202
+    },
+    {
+      "poseSet": "weavers-shear-game-masks",
+      "meanVersusBaseline": 5.243,
+      "peakVersusBaseline": 17.99
+    },
+    {
+      "poseSet": "weavers-cross-side-masks",
+      "meanVersusBaseline": 4.63,
+      "peakVersusBaseline": 16.409
+    },
+    {
+      "poseSet": "weavers-double-side-masks",
+      "meanVersusBaseline": 5.127,
+      "peakVersusBaseline": 16.513
+    },
+    {
+      "poseSet": "weavers-shear-side-masks",
+      "meanVersusBaseline": 5.178,
+      "peakVersusBaseline": 18.128
+    },
+    {
+      "poseSet": "aegis-drop-game-masks",
+      "meanVersusBaseline": 8.084,
+      "peakVersusBaseline": 18.254
+    },
+    {
+      "poseSet": "aegis-shove-game-masks",
+      "meanVersusBaseline": 7.985,
+      "peakVersusBaseline": 20.47
+    },
+    {
+      "poseSet": "aegis-swipe-game-masks",
+      "meanVersusBaseline": 5.741,
+      "peakVersusBaseline": 19.521
+    },
+    {
+      "poseSet": "aegis-drop-side-masks",
+      "meanVersusBaseline": 10.36,
+      "peakVersusBaseline": 23.585
+    },
+    {
+      "poseSet": "aegis-shove-side-masks",
+      "meanVersusBaseline": 7.422,
+      "peakVersusBaseline": 20.616
+    },
+    {
+      "poseSet": "aegis-swipe-side-masks",
+      "meanVersusBaseline": 9.029,
+      "peakVersusBaseline": 16.009
+    }
+  ],
+  "pairwise": [
+    {
+      "family": "rivet",
+      "angle": "game",
+      "pair": [
+        "rivet-cleave-game-masks",
+        "rivet-return-game-masks"
+      ],
+      "baselineMeanSeparation": 44.037,
+      "candidateMeanSeparation": 46.391,
+      "baselineMin": 35.142,
+      "candidateMin": 36.498
+    },
+    {
+      "family": "rivet",
+      "angle": "game",
+      "pair": [
+        "rivet-cleave-game-masks",
+        "rivet-sweep-game-masks"
+      ],
+      "baselineMeanSeparation": 40.528,
+      "candidateMeanSeparation": 41.515,
+      "baselineMin": 34.978,
+      "candidateMin": 36.279
+    },
+    {
+      "family": "rivet",
+      "angle": "game",
+      "pair": [
+        "rivet-return-game-masks",
+        "rivet-sweep-game-masks"
+      ],
+      "baselineMeanSeparation": 39.806,
+      "candidateMeanSeparation": 42.456,
+      "baselineMin": 28.233,
+      "candidateMin": 30.315
+    },
+    {
+      "family": "rivet",
+      "angle": "side",
+      "pair": [
+        "rivet-cleave-side-masks",
+        "rivet-return-side-masks"
+      ],
+      "baselineMeanSeparation": 37.12,
+      "candidateMeanSeparation": 40.381,
+      "baselineMin": 28.883,
+      "candidateMin": 30.122
+    },
+    {
+      "family": "rivet",
+      "angle": "side",
+      "pair": [
+        "rivet-cleave-side-masks",
+        "rivet-sweep-side-masks"
+      ],
+      "baselineMeanSeparation": 23.782,
+      "candidateMeanSeparation": 25.585,
+      "baselineMin": 18.807,
+      "candidateMin": 20.395
+    },
+    {
+      "family": "rivet",
+      "angle": "side",
+      "pair": [
+        "rivet-return-side-masks",
+        "rivet-sweep-side-masks"
+      ],
+      "baselineMeanSeparation": 29.74,
+      "candidateMeanSeparation": 32.835,
+      "baselineMin": 22.224,
+      "candidateMin": 20.478
+    },
+    {
+      "family": "anvil",
+      "angle": "game",
+      "pair": [
+        "anvil-drop-game-masks",
+        "anvil-ram-game-masks"
+      ],
+      "baselineMeanSeparation": 37.949,
+      "candidateMeanSeparation": 38.245,
+      "baselineMin": 35.285,
+      "candidateMin": 35.285
+    },
+    {
+      "family": "anvil",
+      "angle": "game",
+      "pair": [
+        "anvil-drop-game-masks",
+        "anvil-upper-game-masks"
+      ],
+      "baselineMeanSeparation": 25.13,
+      "candidateMeanSeparation": 28.739,
+      "baselineMin": 19.12,
+      "candidateMin": 23.444
+    },
+    {
+      "family": "anvil",
+      "angle": "game",
+      "pair": [
+        "anvil-ram-game-masks",
+        "anvil-upper-game-masks"
+      ],
+      "baselineMeanSeparation": 41.551,
+      "candidateMeanSeparation": 45.156,
+      "baselineMin": 36.427,
+      "candidateMin": 42.987
+    },
+    {
+      "family": "anvil",
+      "angle": "side",
+      "pair": [
+        "anvil-drop-side-masks",
+        "anvil-ram-side-masks"
+      ],
+      "baselineMeanSeparation": 20.459,
+      "candidateMeanSeparation": 21.806,
+      "baselineMin": 12.855,
+      "candidateMin": 12.855
+    },
+    {
+      "family": "anvil",
+      "angle": "side",
+      "pair": [
+        "anvil-drop-side-masks",
+        "anvil-upper-side-masks"
+      ],
+      "baselineMeanSeparation": 36.576,
+      "candidateMeanSeparation": 41.005,
+      "baselineMin": 27.455,
+      "candidateMin": 34.459
+    },
+    {
+      "family": "anvil",
+      "angle": "side",
+      "pair": [
+        "anvil-ram-side-masks",
+        "anvil-upper-side-masks"
+      ],
+      "baselineMeanSeparation": 37.273,
+      "candidateMeanSeparation": 43.074,
+      "baselineMin": 25.727,
+      "candidateMin": 35.458
+    },
+    {
+      "family": "survey",
+      "angle": "game",
+      "pair": [
+        "survey-jab-game-masks",
+        "survey-rake-game-masks"
+      ],
+      "baselineMeanSeparation": 43.586,
+      "candidateMeanSeparation": 45.618,
+      "baselineMin": 32.994,
+      "candidateMin": 32.733
+    },
+    {
+      "family": "survey",
+      "angle": "game",
+      "pair": [
+        "survey-jab-game-masks",
+        "survey-thrust-game-masks"
+      ],
+      "baselineMeanSeparation": 33.676,
+      "candidateMeanSeparation": 36.163,
+      "baselineMin": 19.856,
+      "candidateMin": 19.834
+    },
+    {
+      "family": "survey",
+      "angle": "game",
+      "pair": [
+        "survey-rake-game-masks",
+        "survey-thrust-game-masks"
+      ],
+      "baselineMeanSeparation": 40.937,
+      "candidateMeanSeparation": 41.256,
+      "baselineMin": 35.778,
+      "candidateMin": 36.637
+    },
+    {
+      "family": "survey",
+      "angle": "side",
+      "pair": [
+        "survey-jab-side-masks",
+        "survey-rake-side-masks"
+      ],
+      "baselineMeanSeparation": 40.222,
+      "candidateMeanSeparation": 42.772,
+      "baselineMin": 25.429,
+      "candidateMin": 28.84
+    },
+    {
+      "family": "survey",
+      "angle": "side",
+      "pair": [
+        "survey-jab-side-masks",
+        "survey-thrust-side-masks"
+      ],
+      "baselineMeanSeparation": 42.757,
+      "candidateMeanSeparation": 45.785,
+      "baselineMin": 26.009,
+      "candidateMin": 29.091
+    },
+    {
+      "family": "survey",
+      "angle": "side",
+      "pair": [
+        "survey-rake-side-masks",
+        "survey-thrust-side-masks"
+      ],
+      "baselineMeanSeparation": 23.005,
+      "candidateMeanSeparation": 23.498,
+      "baselineMin": 13.947,
+      "candidateMin": 15.259
+    },
+    {
+      "family": "weavers",
+      "angle": "game",
+      "pair": [
+        "weavers-cross-game-masks",
+        "weavers-double-game-masks"
+      ],
+      "baselineMeanSeparation": 15.302,
+      "candidateMeanSeparation": 16.463,
+      "baselineMin": 9.159,
+      "candidateMin": 13.249
+    },
+    {
+      "family": "weavers",
+      "angle": "game",
+      "pair": [
+        "weavers-cross-game-masks",
+        "weavers-shear-game-masks"
+      ],
+      "baselineMeanSeparation": 32.938,
+      "candidateMeanSeparation": 33.162,
+      "baselineMin": 28.643,
+      "candidateMin": 27.75
+    },
+    {
+      "family": "weavers",
+      "angle": "game",
+      "pair": [
+        "weavers-double-game-masks",
+        "weavers-shear-game-masks"
+      ],
+      "baselineMeanSeparation": 35.266,
+      "candidateMeanSeparation": 34.893,
+      "baselineMin": 30.841,
+      "candidateMin": 29.852
+    },
+    {
+      "family": "weavers",
+      "angle": "side",
+      "pair": [
+        "weavers-cross-side-masks",
+        "weavers-double-side-masks"
+      ],
+      "baselineMeanSeparation": 14.653,
+      "candidateMeanSeparation": 15.093,
+      "baselineMin": 9.271,
+      "candidateMin": 10.781
+    },
+    {
+      "family": "weavers",
+      "angle": "side",
+      "pair": [
+        "weavers-cross-side-masks",
+        "weavers-shear-side-masks"
+      ],
+      "baselineMeanSeparation": 16.432,
+      "candidateMeanSeparation": 15.764,
+      "baselineMin": 11.835,
+      "candidateMin": 10.457
+    },
+    {
+      "family": "weavers",
+      "angle": "side",
+      "pair": [
+        "weavers-double-side-masks",
+        "weavers-shear-side-masks"
+      ],
+      "baselineMeanSeparation": 19.93,
+      "candidateMeanSeparation": 19.522,
+      "baselineMin": 14.364,
+      "candidateMin": 13.339
+    },
+    {
+      "family": "aegis",
+      "angle": "game",
+      "pair": [
+        "aegis-drop-game-masks",
+        "aegis-shove-game-masks"
+      ],
+      "baselineMeanSeparation": 41.883,
+      "candidateMeanSeparation": 42.172,
+      "baselineMin": 32.709,
+      "candidateMin": 35.093
+    },
+    {
+      "family": "aegis",
+      "angle": "game",
+      "pair": [
+        "aegis-drop-game-masks",
+        "aegis-swipe-game-masks"
+      ],
+      "baselineMeanSeparation": 44.525,
+      "candidateMeanSeparation": 45.941,
+      "baselineMin": 36.523,
+      "candidateMin": 38.028
+    },
+    {
+      "family": "aegis",
+      "angle": "game",
+      "pair": [
+        "aegis-shove-game-masks",
+        "aegis-swipe-game-masks"
+      ],
+      "baselineMeanSeparation": 27.103,
+      "candidateMeanSeparation": 29.284,
+      "baselineMin": 18.734,
+      "candidateMin": 21.783
+    },
+    {
+      "family": "aegis",
+      "angle": "side",
+      "pair": [
+        "aegis-drop-side-masks",
+        "aegis-shove-side-masks"
+      ],
+      "baselineMeanSeparation": 35.106,
+      "candidateMeanSeparation": 35.44,
+      "baselineMin": 27.647,
+      "candidateMin": 31.509
+    },
+    {
+      "family": "aegis",
+      "angle": "side",
+      "pair": [
+        "aegis-drop-side-masks",
+        "aegis-swipe-side-masks"
+      ],
+      "baselineMeanSeparation": 31.642,
+      "candidateMeanSeparation": 32.299,
+      "baselineMin": 25.47,
+      "candidateMin": 28.718
+    },
+    {
+      "family": "aegis",
+      "angle": "side",
+      "pair": [
+        "aegis-shove-side-masks",
+        "aegis-swipe-side-masks"
+      ],
+      "baselineMeanSeparation": 23.333,
+      "candidateMeanSeparation": 25.898,
+      "baselineMin": 14.473,
+      "candidateMin": 18.021
+    }
+  ]
+}

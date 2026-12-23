@@ -1,0 +1,317 @@
+{
+  "revision": "r4d",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "bytes": 3736056,
+      "sha256": "ed2c1644f3015a4a2ef9f9bd8a9e5807bd7f755a26c42e9e2b65234602136297",
+      "meshes": 6,
+      "triangles": 15092,
+      "embeddedImages": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1280981,
+          "embedded": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 124525,
+          "embedded": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 780244,
+          "embedded": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 13021,
+          "embedded": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 17931,
+          "embedded": true
+        }
+      ],
+      "exactAttributes": true,
+      "metadataClean": true,
+      "transformParity": "exact"
+    },
+    {
+      "id": "cinder-orrery",
+      "bytes": 3581188,
+      "sha256": "aae9ad57f4b9266e66d60ab437dee417a4dcf1ce78df4672ecdb5c6b085ff9f3",
+      "meshes": 10,
+      "triangles": 24512,
+      "embeddedImages": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1280981,
+          "embedded": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 124525,
+          "embedded": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 780244,
+          "embedded": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 13021,
+          "embedded": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 17931,
+          "embedded": true
+        }
+      ],
+      "exactAttributes": true,
+      "metadataClean": true,
+      "transformParity": "exact"
+    },
+    {
+      "id": "null-canticle",
+      "bytes": 4522788,
+      "sha256": "5c3326983674aca0561e349f35d9746f6f645582be1158659f6e3c68b83591e7",
+      "meshes": 5,
+      "triangles": 23428,
+      "embeddedImages": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1280981,
+          "embedded": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 124525,
+          "embedded": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 780244,
+          "embedded": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 13021,
+          "embedded": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 17931,
+          "embedded": true
+        }
+      ],
+      "exactAttributes": true,
+      "metadataClean": true,
+      "transformParity": "exact"
+    },
+    {
+      "id": "sable-codex",
+      "bytes": 4467328,
+      "sha256": "961a63b32f89682a1ac80f4542e665c46736a69fbc5a113af0b4492d295bfff4",
+      "meshes": 6,
+      "triangles": 15480,
+      "embeddedImages": [
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 13021,
+          "embedded": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 17931,
+          "embedded": true
+        },
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1280981,
+          "embedded": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 124525,
+          "embedded": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 780244,
+          "embedded": true
+        },
+        {
+          "name": "codex-pages",
+          "size": [
+            1024,
+            512
+          ],
+          "bytes": 562841,
+          "embedded": true
+        },
+        {
+          "name": "codex-normal",
+          "size": [
+            1024,
+            512
+          ],
+          "bytes": 301334,
+          "embedded": true
+        },
+        {
+          "name": "codex-emission",
+          "size": [
+            1024,
+            512
+          ],
+          "bytes": 244865,
+          "embedded": true
+        }
+      ],
+      "exactAttributes": true,
+      "metadataClean": true,
+      "transformParity": "exact"
+    },
+    {
+      "id": "thunder-reliquary",
+      "bytes": 3371032,
+      "sha256": "5a799c7a982bd7fbf473f0aad7065b36194ee0ae3c11edf7fa09211bf88bf136",
+      "meshes": 10,
+      "triangles": 23264,
+      "embeddedImages": [
+        {
+          "name": "surface",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 1280981,
+          "embedded": true
+        },
+        {
+          "name": "orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 124525,
+          "embedded": true
+        },
+        {
+          "name": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 780244,
+          "embedded": true
+        },
+        {
+          "name": "grain",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 13021,
+          "embedded": true
+        },
+        {
+          "name": "grain-normal",
+          "size": [
+            96,
+            96
+          ],
+          "bytes": 17931,
+          "embedded": true
+        }
+      ],
+      "exactAttributes": true,
+      "metadataClean": true,
+      "transformParity": "paired display offset only"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# 0.0.2: Endless, clean ink, contact, and coliseum test
+
+This revision keeps the existing isometric camera, arena collision and lock-on behavior. It does not replace the production build. The first visit uses Ink & Brass, with the existing art switch still available.
+
+## Visual references and tool choices
+
+- [2K’s Borderlands character style guide](https://cdn.2kgames.com/borderlands/media/NTFTB/Fran_Character_Style_Guide.pdf) was a visual reference for a readable dark perimeter and large color shapes. The equipment and artwork here are original. This is not a copy of the Borderlands renderer or its character art.
+- The shared [Three.js project](https://github.com/mrdoob/three.js) remains the runtime. An [outline effect](https://threejs.org/docs/pages/OutlineEffect.html) and [stencil-capable WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html) informed the comparison. The new route uses a union stencil for the assembled hero, then draws a depth-tested expansion only outside solid coverage. No fullscreen postprocess or extra target.
+- The shared [Blender procedural animation project](https://github.com/remi-kailli/blender-procedural-animation-skill) and [Blender IK documentation](https://docs.blender.org/manual/en/4.3/animation/constraints/tracking/ik_solver.html) informed contact-first pose checks. The existing [Praetor Blender assets](https://github.com/Juc3/iron-arena/tree/lab/praetor-motion/art-tools/praetor-lab) remain reproducible. The current game keeps its stable rigid-part grip rig.
+- [GameRig](https://github.com/Arminando/GameRig), [Blender MCP](https://github.com/ahujasid/mcp-for-blender), [TripoSG](https://github.com/VAST-AI-Research/TripoSG), [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d), [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) and [Camera Shakify](https://github.com/EatTheFuture/camera_shakify) were considered as authoring references. None is a runtime dependency. Replacing the models with generated meshes or adding camera shake would not address the diagnosed geometry and pose issues.
+- [Poly Haven](https://polyhaven.com/textures) is a reference for stone surface scale and material channels; no third-party game art is shipped unless separately credited.
+
+## Repeatable checks
+
+- Open `qa/praetor-ink.html` from a local static server rooted at this checkout. At 390×490 it renders the real Praetor GLB at four angles, with identical poses and lights, toggles just the outline pair, and compares WebGL color pixels. The four checks retained 2,327 / 1,331 / 2,416 / 1,922 exterior pixels and changed **zero already-covered character pixels**. Naturally visible gaps are not the same as ink painted on armor. This verifies the stencil on desktop WebGL, not physical iPhone rendering.
+- Practice → Endless starts one random machine. A real defeat removes it immediately, with one replacement after a short delay measured only while unpaused. No immediate repeats; health, stamina and position carry over. If Praetor is defeated, he reappears at the main dock with full integrity and reserve. The arena, lock and queued attacks are cleared, and no replacement spawns until a new mode or machine is chosen. The game-entry audit exercises real lethal damage and the replacement lifecycle.
+- Tutorial and help cards are not shown on the playfield. Practice still announces relevant status for screen readers, and the Roll control still lights for an active timing cue. Control instructions are in Debug → System.
+
+## Combat, architecture, and camera
+
+- The Anvil Driver now presents its flat die at contact, rather than a sideways head. Signed working-face checks, not just a screenshot, cover 18 held contact poses across all 15 player moves. The standard mesh clearance suite tests hips, grip sleeves, and deployed-linkage geometry in sampled poses. See [weapon contact audit](weapon-contact-audit-002.md).
+- The bell clapper and skirt, Kilnback's separate gates and stomp, Loomstalker's opposing jaws and straight thread, Trunnion's carriage and freight spade, and Lantern Ray's iris and bank now read through different physical actions. The ten tracks preserve the existing fixed impact and warning intervals.
+- Contact flashes are small in-world effects, not screen flashes. The five weapon families and ten known enemy attacks have signed contact-specific shapes and colors; sparks/dust have a fixed pool, and Reduce Motion uses a stationary localized mark.
+- Rebuilt the pier/cap joins, fitted arch spandrels, seated terrace edges and supported wall details. All 102 court rubble pieces touch the ground at their actual rotated lowest vertex. The original court radius, floor matrices, lamp placement and collision remain unchanged. Stone maps are 768 px, derived from verified original 1K [Poly Haven assets](https://polyhaven.com/a/stone_block_wall), served locally in the hosted build. The two existing perimeter lights are stronger, without extra shadow passes.
+- The GitHub connector stores the exact updated JPEG bytes as text parts. `npm run build:endless-stone` restores the two real images, with SHA-256 verification. The hosted test already includes the JPEG files; no external asset request is needed.
+- Debug → Visuals → Camera & motion has an 80–145% vertical zoom slider. At closer settings it still gives a locked pair room to fit. Saved changes don't alter orbit angle, movement direction, attack distance, target radius or picking coordinates.
+
+## New mesh tiers
+
+The old Standard is no longer a playable tier. Former High is now Standard (131,840 triangles, ~6.04 MB across six characters). Ultra subdivides those same surfaces to exactly 263,680 triangles and loads on demand (~10.03 MB). That adds geometry density, not new silhouettes. Attachments, original vertex attributes, material slots, and bounds are preserved. Retired low-detail binaries remain in Git for existing archived audits; the hosted build does not load or include them. The six Ultra assets are reproducible from the tracked High GLBs via `npm run build:ultra`. Tests verify lazy load, rollback and identical material instances.
+
+## Touch layout and grounded balance
+
+- Debug → System → Edit touch layout exposes 17 controls individually, including the joystick, camera, attacks, dodge, and top/menu controls. Drag in the phone map or use keyboard arrows; the selected control has its own size slider. Edits are separate for portrait and landscape and can be saved, canceled, or reset. The game is paused while editing and simultaneously visible controls cannot overlap. Layout changes are local to the device/browser.
+- The actual Standard model's tested hip-to-head forward angle fell from **8.36° to 2.52°** in walk and **11.93° to 3.60°** in run. Smoothed support weighting replaces stacked forward lean on the pelvis and chest. Stops, locked strafes and backpedals recenter over the planted feet. Strike and dodge contacts still pass their own authored clearance and timing gates. This is a measured skeletal pose proxy, not a physically simulated center-of-mass measurement.
+- Each weapon now has a lower, distinct ready hold. Idle motion is slower on heavier weapons; walking adds foot-phase counter-movement without moving the hands off their contact stations. The offset fades out before the attack's active phase and returns late in recovery. Reduce Motion keeps the lowered stance without idle sway.
+
+## Follow-up: a unified cel style and attached ink
+
+The initial exterior stroke was technically seam-free but still looked like it floated beyond the model. The revised shader never inflates vertices or paints over empty backing pixels. A small actor-only mask finds the union boundary; the normal depth buffer displays ink only on the original visible surface beside that boundary. Four phone-width Chrome camera probes on each of Standard and Ultra detected zero outside pixels and zero solid interior seams. No full-screen quad, no depth texture, and one bounded color-only mask in Ink & Brass. Foreground depth, model occlusion, selection, and camera geometry remain unchanged.
+
+Ink & Brass is the default world look, not a player-only overlay. It shares stepped surface light across the Praetor, all five machines, weapons and props including lazy equipment, the court and distant exterior. Cloud/sky tones, mist/rain/snow/ember impressions, impact puffs and gallery light cones use matching stepped rendering. Color-keyed hazards, targeting, required UI contrast and Reduce Motion are preserved. Original Foundry remains a reversible comparison preset. Browser GPU checks cover the player contour, not every scene, viewport or a physical iPhone.
+
+## Camera button: independent tilt
+
+Hold **Camera** and drag up/down to tilt from 29° to 60°; drag left/right to orbit, and drag diagonally to do both. The Debug zoom slider still controls distance independently. Target framing, picking, and foreground cutaway use the actual current projection. The touch test also checks the dead zone, releasing the button, rejecting a second thumb, and canceling capture. Variable-pitch tests compared against real Three.js orthographic projection; the entry audit exercises the held button and zoom events against the game loop.

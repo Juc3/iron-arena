@@ -155,7 +155,10 @@ for typ in ('ceramic', 'alloy'):
     steel = typ == 'alloy'
     patina = value_field(6, 7) * .66 + value_field(17, 19) * .34
     temper = value_field(27, 43)
-    brushing = .014 * value_field(18, 315) if steel else .005 * value_field(197, 193)
+    # Long machining bands on the alloy, irregular kiln mottling on ceramic.
+    # Use low enough frequencies to remain visible in the isometric camera.
+    machining = value_field(5, 34) if steel else value_field(13, 11)
+    brushing = .021 * value_field(18, 195) if steel else .006 * value_field(145, 139)
     grains = value_field(75, 79) * .013 + value_field(310, 323) * .004
     chatter, scratch, lip = scratches(steel)
     pits = pitting(steel)
@@ -163,16 +166,16 @@ for typ in ('ceramic', 'alloy'):
     chalk = np.clip(-patina * 2 - .18, 0, .52)
     # Controlled hue variation preserves the underlying ceramic/alloy material
     # colors. A scar interrupts the shade and changes specular response.
-    level = (.795 if steel else .887) + patina * .278 + temper * .074 + brushing + grains
-    level += lip * (.139 if steel else .080) - chatter * .105 - scratch * .225 - pits * .197 - wear * .257 + bright_rim * (.176 if steel else .101)
+    level = (.805 if steel else .887) + patina * .245 + temper * .063 + machining * (.115 if steel else .083) + brushing + grains
+    level += lip * (.19 if steel else .10) - chatter * .14 - scratch * .27 - pits * .23 - wear * .31 + bright_rim * (.21 if steel else .14)
     base = np.stack([level + chalk*.020, level + temper*.012, level + brushing*.34 - chalk*.021], -1)
-    height = patina*.041 + temper*.015 + brushing*.23 + grains*.28
+    height = patina*.034 + temper*.012 + machining*.018 + brushing*.18 + grains*.14
     height += lip*.0085 - scratch*.0115 - chatter*.0055 - pits*.0135 - wear*.0090 + bright_rim*.0055
     # R AO, G roughness, B metallic. Keep those channels associated with the
     # same wear loci; polished scar lips are smoother than oxidized recesses.
     orm = np.stack([
         .98 - pits*.33 - scratch*.16 - chatter*.088 - wear*.164,
-        (.76 if steel else .91) + patina*.105 + temper*.041 + pits*.082 - lip*.155 + wear*.124 - bright_rim*.071,
+        (.75 if steel else .87) + patina*.105 + temper*.041 + machining*(.14 if steel else .11) + pits*.082 - lip*.155 + wear*.124 - bright_rim*.071,
         (.96 if steel else .87) + lip*.047 - chalk*.029 - pits*.10 - chatter*.024 - wear*.09 + bright_rim*.05,
     ], -1)
     save(typ, base, height, orm)

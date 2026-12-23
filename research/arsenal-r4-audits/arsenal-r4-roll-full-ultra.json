@@ -1,0 +1,143 @@
+{
+  "tier": "ultra",
+  "heroTriangles": 131104,
+  "cases": 225,
+  "newComponentCount": 0,
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "ashglass-crescent",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "oathglass-rapier",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "eclipse-talon",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "thornwheel",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "carillon-maul",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "caldera-axe",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "lantern-glaive",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "gateward",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "rift-talons",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "glass-choir",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "cinder-orrery",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "null-canticle",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "sable-codex",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "thunder-reliquary",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    }
+  ]
+}

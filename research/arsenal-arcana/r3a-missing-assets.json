@@ -1,0 +1,96 @@
+{
+  "renderer": "Chromium WebGL2 SwiftShader",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "mesh": 7,
+      "tri": 12482,
+      "primeMs": 286.40000000596046,
+      "geometryMs": 1449.7999999970198,
+      "textureWaitMs": 25.599999994039536,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 3,
+        "loaded": 0
+      },
+      "primeStatus": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 57
+      }
+    },
+    {
+      "id": "cinder-orrery",
+      "mesh": 10,
+      "tri": 21548,
+      "primeMs": 16.700000002980232,
+      "geometryMs": 611.7999999970198,
+      "textureWaitMs": 0.10000000894069672,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 3,
+        "loaded": 0
+      },
+      "primeStatus": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 16.599999994039536
+      }
+    },
+    {
+      "id": "null-canticle",
+      "mesh": 7,
+      "tri": 18796,
+      "primeMs": 52.599999994039536,
+      "geometryMs": 1485.5999999940395,
+      "textureWaitMs": 0.6000000089406967,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 3,
+        "loaded": 0
+      },
+      "primeStatus": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 52.5
+      }
+    },
+    {
+      "id": "sable-codex",
+      "mesh": 6,
+      "tri": 15480,
+      "primeMs": 76.5,
+      "geometryMs": 197.5,
+      "textureWaitMs": 394.90000000596046,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 6,
+        "loaded": 0
+      },
+      "primeStatus": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 16.299999997019768
+      }
+    },
+    {
+      "id": "thunder-reliquary",
+      "mesh": 10,
+      "tri": 23264,
+      "primeMs": 279.69999998807907,
+      "geometryMs": 906.3000000119209,
+      "textureWaitMs": 0.09999999403953552,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 6,
+        "loaded": 0
+      },
+      "primeStatus": {
+        "source": "authoring-fallback",
+        "reason": "Missing Arcana geometry 404",
+        "elapsedMs": 279.59999999403954
+      }
+    }
+  ],
+  "restore": null
+}

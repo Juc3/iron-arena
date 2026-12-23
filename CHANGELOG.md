@@ -1,14 +1,123 @@
 # Iron Arena changelog
 
-## 2026-12-22 — Graphics Lab (0.0.2, experimental)
+## 2026-12-23 UTC — Main integration (0.0.2)
+- Consolidated the verified Graphics Lab, Arsenal R5, and the preceding Animation mega-swarm/Endless & Ink work into `main` at the user's release decision. The runtime is exactly the verified Graphics Lab `dist` tree `6be44e5f4c05da5169add3bcd54d0432874e4933`; no new combat, animation, or arena geometry changes and no version bump.
+- The 20 equipment choices (15 concept-derived additions), six protocols including three area effects, standalone Relic view, earlier animation refinements, and tested mobile-quality fallbacks are now the main source. Day/night HDR, tiled PBR, articulated contact shadows, optional bloom and spatial AA, and Detail-only camera motion blur are included.
+- The exact Graphics Lab candidate passed all 96 chained automated commands; independent Mesa GLES shader compilation/synthetic rendering and selected hosted asset checks passed. Full moving-scene TAA, object motion vectors, local ray tracing, final integrated browser visual quality, and physical iPhone performance are not claimed.
+- [Graphics research and tradeoffs](research/graphics-overhaul-002.md) · [independent verification](research/graphics-audit/README.md) · [Arsenal R5 evidence](research/arsenal-r5-release.md) · [animation implementation ledger](research/animation-megaswarm-implementation.md).
+- This merges source and history only. The previously published public and private Sites remain at their own deployed snapshots. The originating lab branches remain available as archives. The separate `mathresearch` branch is retained as an independent balance-research baseline and has not been merged into gameplay.
 
-- Separate R5-derived [graphics-overhaul branch](https://github.com/Juc3/iron-arena/tree/lab/graphics-overhaul): measured daylight/night HDR lighting, new tiled PBR maps, articulated ground contact shadows, optional cinematic bloom and spatial AA, and depth-aware camera-motion blur on Detail. Main gameplay and existing releases are unchanged.
-- [Rendering research, quality presets and tradeoffs](https://github.com/Juc3/iron-arena/blob/lab/graphics-overhaul/research/graphics-overhaul-002.md) · [independent shader and lifecycle evidence](https://github.com/Juc3/iron-arena/tree/lab/graphics-overhaul/research/graphics-audit). Full moving-object TAA, local ray-traced reflections and physical iPhone performance remain unverified or unimplemented.
+The entries below document historical lab milestones and the deployment status at the time of each entry; they are retained for traceability.
 
-## 2026-12-22 — Arsenal Lab (0.0.2, R5 verified)
+## 2026-12-23 UTC — Graphics Lab (0.0.2, separate experimental rendering branch)
+- Two locally bundled CC0 captured HDR sources (day/night), lazy safe-frame PMREM, original weather and direct fallback. Four shared PBR normal/roughness pairs and richer 1024px ash-albedo texture; no arena geometry or collision changes.
+- Body-plus-articulated foot contact shadow treatment for hero and entire enemy roster; 2048px optional Detail shadow on touch. Existing fog, volumetric cloud approximation and gallery/weather cues remain.
+- Optional linear HDR bloom, spatial edge AA and ACES output. Detail-only opt-in depth-reprojected camera motion blur; reduced-motion, hard cuts and direct-render fallbacks. No true dynamic TAA or object motion blur claims. Original Foundry fresh default, prior saved preferences/styles preserved.
+- [Graphics research, audit and limits](research/graphics-overhaul-002.md) · [asset provenance](dist/lighting/SOURCES.md). Original R5 and live sites unaffected.
 
-- Concept-art-first 15-prop and area-effect research trial, based on the verified Animation Lab. Source and incremental changes: [lab/arsenal-mega](https://github.com/Juc3/iron-arena/tree/lab/arsenal-mega), [plan and audit gates](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-mega-plan.md).
-- The R5 test build contains all 15 original concept-derived models, 20 equipment choices, three new area abilities and standalone Studio inspection. [R5 release and test evidence](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-r5-release.md) · [exact runtime commit](https://github.com/Juc3/iron-arena/commit/96327ceaee9b69b0842a5dbe27ffc6bc36ea08b6). Current public runtime unchanged; physical iPhone performance still unverified.
+## 2026-12-22 — Arsenal R5 verified release (0.0.2 experimental branch)
+- Final fifteen original concept-derived models, reference-facing standalone Studio views, all twenty equipment selections, and three new area protocols. Original five and prior builds preserved.
+- R5e Arcana detail and exact cue positions; Carillon outer bell normals and side relief; native gzip Heavy packet transport with raw fallback; source-facing Eclipse viewer-only ordering.
+- Assigned damaging focus spells recharge 20% faster; no damage, reserve, timing, support or unassigned changes. Final 96-command local chain passed before interruption, all 15 true-tier samples and software phone-size WebKit passed. Runtime recovered byte-for-byte and published separately; physical iPhone remains unverified.
+- [Release and recovery evidence](research/arsenal-r5-release.md) · [Exact runtime manifest](research/arsenal-r5-audits/runtime-manifest.json).
+
+## 2026-12-22 — Arsenal R4 concept fidelity, true-tier QA and Relic review (0.0.2 experimental branch)
+- Preserved the original five and existing live build. Continued art-first revisions of all fifteen separate original models, notably open Lantern colonnade, Carillon bell detail, Glass source-contour/color, Cinder arched collar, and Null source-shaped crown/crystal. Lazy per-item Blade/Heavy/Arcana records and exact independent toolchain reports retained.
+- New optional Relic view in Armory opens the actual held model in a clean neutral 3D scene, without the character blocking it. Orbit, Studio finish, and panel-aware portrait/landscape framing; return restores prior mounted view and world settings. New mapped concept materials retain more source hue in stepped Ink & Brass lighting. Actual corrected four-relic mounted/front/orbit/Studio/restore browser gate passed.
+- Corrected test loader to truly use Standard 65,552 and Ultra 131,104 hero triangles. New roll-only containment flags were fixed with compact phase-stow/hover changes limited to the identified props; old roll lifecycle and exact dock matrices remained unchanged. Verified deep actual-tier Blade/Heavy motion and stow gates and independent area spell cast gates. No claim of continuous collision proof or physical phone performance.
+- Broken or timed-out required model packets leave the prior equipment and record active, with retry. Arcana retains exact procedural geometry fallback. Muted-by-default Combat sound, focus-only Flux clarification, accurate target readiness and duplicate render skipping are included.
+- Immutable R3a predecessor passed all 92 chained test commands and a complete software Chromium all-20 equipment + all-20 Armory browser test, including two exact matching GPU resource cycles, reset/roll and six protocol choices. R4 current full actual-tier all15 mounted and roll plus actual live AoE damage and mid-windup cancellation pass; full-current npm rerun and further source-facing studio review continue before publication.
+
+## 2026-12-22 — Arsenal R3 runtime and inspection refinement (0.0.2 experimental branch)
+
+- Fixed an independently reproduced Oathglass record selection exception (undefined signature label on base stat lookup), with regression covering every equipment record. The previous equipment remains intact if a new mount cannot prepare.
+- Lazy pre-baked original prop packets avoid heavy synchronous mesh authoring on first selection; requests are deduplicated and last-intent-wins. Old gear remains playable while preparing, failed/canceled requests cannot commit later.
+- Bounded recent-four custom asset GPU residency releases inactive unique geometry/material/texture resources, retaining shared ownership and CPU sources for reactivation.
+- Inspect new gear with Studio light and Concept art directly from the Armory. New-only adaptive camera fit keeps actual mounted prop bounds inside the canvas; world art selection and settings restore on exit.
+- Three new distinct whole-body area cast gestures, consistent cue/release tints, perspective focus marker and optional synthesized combat sounds on actual commit/contact only. Reduced Motion skips hidden Moth matrix updates and one decorative Halo fill.
+- Candidate stale-mask fail-safe for attached ink avoids solid-black armor if the coverage target is empty. All changes remain experimental until repeated actual current browser and deep pose/asset audits pass.
+
+## 2026-12-22 — Arsenal concept-first integration, checkpoint R2 (0.0.2 experimental branch)
+
+- Fifteen original art sheets completed and checked before any new model authoring. Fifteen volumetric props now selectable with their own records, lazily requested reference images, and family-aware carry/grip constraints. Art surfaces remain under active visual refinement.
+- New cast-only foci use direct labeled protocol shortcuts on J/K/L and inspectable spell previews without spending live reserve. Three original area protocols use bounded hit budgets, equipment hues, pooled meshes and quiet Reduce Motion treatment.
+- Initial candidate grip/cuff flags were corrected on four new art models. Compact roll stow of cast-only foci now levitates, avoiding the inherited physical latch. Added actual mounted and per-component roll probes, pure move/authority comparison and actual phone-width browser QA.
+- Added original Oathglass Point narrow virtual gesture and nine distinct noncontact anticipation/recovery accents. The existing five weapon specs, input, active hit ticks and former spells remain unchanged. Further adversarial clearance and browser checks precede release.
+- [Design plan](research/arsenal-expansion-plan.md) · [Area protocol research](research/arsenal-aoe-design.md). No physical iPhone performance claim.
+
+## 2026-12-22 — Final adversarial holdout refinement (0.0.2 lab branch)
+
+- A late seeded lifecycle found a new Aegis entry-pose fixed-ray containment flag that did not occur with the original empty-roll presentation. Independent five-direction and signed solid-angle winding checks indicate the sampled point was actually outside (nearest actual triangle about 16cm); this is a QA ray-parity ambiguity, not evidence of a large physical penetration. Retain the existing strict release gate conservatively rather than change tolerances for a hand-picked edge case.
+- Aegis now joins Anvil/Survey in middle-only compact stow, retaining the original roll body, hidden edges and no occupied hand solver. Rivet/Weavers retain the fully tested held-retraction treatment. Remove unused shield-only carry/pulse paths and hidden second-mount bookkeeping drift. Exact gameplay/roll clock, damage, reserve, input and original ordinary-ready pose remain unchanged.
+- [Adversarial containment and conservative decision](research/aegis-conservative-cross-audit.md), [final source manifest and implementation evidence](research/animation-megaswarm-implementation.md). The prior full-shield checkpoint below remains historical, not this final runtime's behavior.
+
+## 2026-12-22 — Animation mega-swarm, final integrated refinement (0.0.2 lab branch)
+
+- Original phase-stow visual during rolls: Rivet and Twin Weavers keep audited hand stations during the entry/exit retraction, Aegis has a distinct deliberate outboard phase release, and Anvil/Survey show a compact chassis-mounted form only during the middle while their original empty-roll body and hidden edges remain exact. No new roll timing, iframe, reserve, root travel or hit state.
+- Bell Rook clapper preparation distributes the visual motion across late warning while preserving original active peak and hazard timing; Lantern Ray flying silhouette retains measured floor clearance.
+- Expanded independent holdout review rejected the experimental two-handed ready and active support-arm fits that introduced new material-pair intersections. Original ready support code remains byte-identical to R4B; known occupied support-arm limitation documented rather than hidden.
+- Independent real fixed-step cold and high-carry roll lifecycles, both geometry tiers, no new visible dock/prop/body intersections within accepted sampled scope, warmed allocation identity and exact gameplay trace comparisons. [Implementation and limits](research/animation-megaswarm-implementation.md) · [roll research](research/roll-stow-animation.md).
+- Offline editable Blender inspection and pinned Three.js r180 runtime; reusable test-only motion, mesh, CPU and browser fixtures retained. No claim of physical iPhone FPS or universal continuous collision clearance.
+
+## 2026-12-22 — Animation mega-swarm, fourth integrated milestone B (0.0.2 lab branch)
+
+- Distinct paired/hammer preparation and recovery body levels, stronger single-weapon free-arm acting, and verified clearance of formerly intersecting exposed forearms.
+- Shear preparation path refined for original mounted paired prop continuity without altering its contact window.
+- Robot lower socket/knee articulation through abrupt locked turns; actual foot-synchronized upper and carry motion, velocity-aware lifted-foot cancellation.
+- Armed idle gestures now survive the hand solver, with bounded transition into casts/attacks; optional held charge visually gathers before actual accepted release.
+- High-refresh duplicate non-contact presentation ticks use bounded authored sampling without advancing simulation. At active/contact and 30/60Hz fixed cadence the original keys remain authoritative.
+- [Research, evidence, known occupied-support intersections and limitations](research/animation-megaswarm-implementation.md).
+
+## 2026-12-22 — Animation mega-swarm, fourth integrated milestone A (0.0.2 lab branch)
+
+- Stronger active whole-body performance without moving the audited mounted prop or hand contact stations. Preparatory support transfer aligns the visual core over the real planted sole.
+- Optional subtle prop traces use actual visible surface geometry (off by default, Reduce Motion disabled), and a concise cast-focus cue reuses the existing FX pool.
+- Lantern Ray fin bank and brief body clearance now preserve the visible flying silhouette instead of slicing through the arena floor; gameplay root, warning and timing are unchanged.
+- Faster local mechanical linkage transform preparation and a test-only exact broad phase; no new character assets in the shipped build. Armory carry state no longer inherits field movement, and offline Blender review adds studio angles/floor and compressed storage.
+- [Measured evidence and limitations](research/animation-megaswarm-implementation.md).
+
+## 2026-12-22 — Animation mega-swarm, third integrated milestone (0.0.2 lab branch)
+
+- Stable whole-body motion through hard gait reversals and strike handoffs; optional lowered unlocked carry versus locked ready posture. Separate visual-only carry smoothing, exact hand/foot/weapon constraints and original combat timing.
+- Independently tuned Cleave lead-in and Aegis Drop C preparation; two Survey recovery paths smoother. Retained supplemental mesh-surface diagnostics and documented older residual shallow intersections.
+- Directional visual response to damage with bounded full-body brace; no gameplay stagger or input interruption. Attack, dodge, cast and Reduce Motion suppress this additive feedback.
+- Armory replay of selected move, A/B/C presentation variants or cycle, and .5×/1×/1.25× playback. Touch targets validated at 320×568, 390×844 and 844×390 in Chromium.
+- Editable original 60Hz Blender inspection scenes generated from real Three.js runtime poses, outside shipped assets; local/world transform checks and phase markers. Research notes, alternatives and limitations retained.
+- [Implementation metrics and audit ledger](research/animation-megaswarm-implementation.md).
+
+## 2026-12-22 — Animation mega-swarm, second integrated milestone (0.0.2 lab branch)
+
+- More articulated windup/recovery pelvis, chest and head performance, preserving grounded feet and exact held-prop compensation. Three deterministic non-contact visual variations per accepted original action, including links/charges; zero variant offsets throughout active strikes.
+- More responsive world-planted direction changes, airborne boot separation and exact equivalent Three.js world-matrix optimization. Posture verified in matched before/after render sheets, not device FPS.
+- Original distinct body performances for Arc, Flux and Shell casts with planted feet, exact hands, no protocol timing/effect changes and interruption/Reduce Motion handling.
+- Narrow active-only elbow-pole corrections for Rivet Sweep/Cleave and Weaver Cross/Double; Cleave cuff standoff resolves the known old sampled dense contact collision. Unvalidated broad alternatives discarded. Four selected moves improve peak sampled rotations over 30–120 Hz; further scrutiny of other motion trajectories continues.
+- [Research, measured improvements, rejected candidates and limits](research/animation-megaswarm-implementation.md).
+
+## 2026-12-22 — Animation mega-swarm, first integrated milestone (0.0.2 lab branch)
+
+- Weapon-specific authored secondary-arm performance for all six single-weapon sword/plate actions; separate anticipation, contact, follow and release, blending the unarmed limb without driving gameplay.
+- Independent torso/head choreography and bounded hip/stance compression across all fifteen attacks, with original contact anchors and hit windows. Non-contact path curvature and recovery now vary by move, with meaningful windup and follow-through differences for link/charge variants.
+- Confirmed-hit combo recovery settles blade, shoulder, stance and foot posture at the exact eligible follow-up gate; misses retain the complete normal recovery. No free action, timing, damage, reserve or contact changes.
+- Interrupted stationary attack footwork no longer snaps a lifted boot to reset. Epoch-safe turnover preserves contact, blends the moving foot back to gait, and keeps true dodge/reset authoritative. Added bounded heel/toe articulation to attack steps.
+- Independent real-rig tests, matched before/after Chromium pose sheets, and [retained research / acceptance gates](research/animation-megaswarm.md). A candidate arm IK pole correction failed real mesh containment and was not accepted; further iterative work continues.
+
+## 2026-12-21 — Foundry combat depth test (0.0.2, test branch)
+
+- Fifteen weapon-specific hit-confirmed follow-up routes reward landing an opener and choosing a different move during its recovery. The correct button gets a distinct cue; misses, repeated buttons, insufficient reserve and charged attacks cannot trigger a free chain.
+- Optional **Debug → Combat → Hold third attack to charge** adds five heavier finishers. Quick taps keep the original action; charging spends additional reserve and lengthens commitment. Cancels on roll, damage, pointer cancellation, focus loss or weapon change.
+- **Debug → Combat → Protocol** equips Arc Lance (non-homing ranged bolt), Flux Pin (temporary slow and one melee reserve refund) or Temper Shell (one reduced-damage hit, no healing). CAST in Combat/Endless performs the equipped protocol. Target lock is still independent; interrupted channels consume no reserve.
+- New bounded original spell effects and a configurable Cast touch control; guided drills unchanged.
+- [Protocol and combo design, controls and audit](research/protocol-combat-preview.md). Original attacks and gameplay modes retained. No real iPhone performance claim.
+
+## 2026-12-21 — Asset & tempo lab (0.0.2, test branch)
+
+- Original Blender-authored redesign pass for Praetor and all five machines; Praetor now has a recessed split visor, segmented respirator and two-tone chest and shoulder armor: laminated armor, articulated housings, refractory tiles, jacquard cage, tiedown spine, plated dorsal casing and segmented wing markings.
+- Standard roster 144,440 triangles (previously 131,840); Ultra 288,880 and loaded only on request. All 107 named non-mesh node transforms and resting bounds match. Added one roster mesh batch.
+- Five fantasy weapon props have inset tooling, layered head geometry, reinforced surfaces and more coherent mechanical accents. Flat striking faces, grip transforms and all original contact windows are unchanged.
+- Foundry Court has seated limestone pilasters and cornices, bronze gate hardware and a new original stone map. Same playable footprint, 38 main batches and 26,300 shadow triangles.
+- Armor uses distinct polished, cast and elastomer finishes, with a lighter shared six-texture set (480,961 bytes).
+- Free, Combat and Endless now default to 115% fixed-step tempo; Debug → System offers 100%, 115% and 125%. Guided timing and rail drills and camera controls remain baseline.
+- [Asset and tempo research / audits](research/asset-tempo-study-002.md). Automated suite passed. Desktop WebGL preview reached the arena; no physical iPhone performance measurement. Public build remains unchanged.
 
 
 
@@ -127,16 +236,39 @@ Current game version: **0.0.2**. Each new change goes here and in the README rel
 - **The Foundry:** original six-model Blender roster, Roman Foundry court, ten weather presets, first-/third-person movement and model inspection.
 - **Art & Motion Lab and first playable:** layered armor, planted footwork, 256 idle variants, optional motion effects, touch controls, and the core roll and lock audits. See the [full release history](README.md#release-history).
 
+## 0.0.2 animation test (separate build)
+
+- Added new load, contact and recovery motion to all 15 player attacks and all 10 enemy attacks.
+- Updated directional gait, idle weight transfer, dodge catch and enemy locomotion.
+- Added a private Die Drop comparison that pairs the current rig and Blender pilot under the same camera and timing. No damage or rules change in the comparison.
+- No version bump, arena geometry change, hit-window change or live release promotion. See [audit and reproducibility notes](research/praetor-animation-overhaul-002.md).
+
+## 0.0.2 Endless & Ink (separate test)
+
+- Replaced internal ink lines with a depth-tested exterior character contour and removed visual tutorial cards.
+- Added Endless one-at-a-time fights, defeat replacement and Retry Endless.
+- Corrected weapon working faces, added distinct hit effects for both sides, and articulated ten enemy attack silhouettes around their hardware.
+- Seated coliseum masonry and rubble, improved stone maps and perimeter lighting, and added a vertical, persistent camera zoom slider.
+- Preserved the live arena and release; see [detailed notes](research/endless-and-ink-002.md).
+- Promoted the former High meshes to Standard and added a lazy Ultra tier with exactly twice as many triangles.
+- Added a portrait/landscape touch layout editor with individual move, resize, save and reset for 17 controls.
+- Rebalanced standing, walking, running, strafing and stops around planted support. Dodge and strike timing are unchanged.
+- Added distinct lower weapon ready holds with grip-constrained, gait-synced carry motion and a blend that leaves the active contact poses untouched.
+- In a follow-up, moved the ink onto the actual inside edge of the visible model and unified Ink & Brass across the scene, sky, weather, weapons and impact effects.
+- Fixed Camera-button vertical drag: up zooms in, down zooms out, and horizontal drag rotates without changing the isometric tilt. The gesture shares the saved zoom and limits of the Debug zoom slider.
+- Zero player health now respawns Praetor at the main dock with a clear arena, full health and reserve, and no queued Endless spawn.
+
+
 ## December 21, 2026: test build log
 
-These are test builds, not updates to the production game.
+Historical main-only index of test snapshots and publication status at the time. Their verified source changes are now consolidated into main; separately hosted builds and archived branches are unchanged.
 
 - **Praetor Motion Lab:** Blender-authored character and one grounded, two-handed attack; frame scrubber and silhouette comparison. [Source, notes and checks](https://github.com/Juc3/iron-arena/tree/lab/praetor-motion)
 - **Animation overhaul:** new player idle, gait and dodge motion, 15 player attacks and 10 enemy attacks, plus the isolated Die Drop comparison. [Source and test changelog](https://github.com/Juc3/iron-arena/tree/lab/animation-overhaul)
 - **Endless & Ink (test available):** exterior-only ink, a cleaner playfield, Endless bouts, distinct enemy attacks and hit effects, revised coliseum materials and lighting, weapon ready carries and balanced walking, Standard/Ultra meshes, vertical zoom, and an editable touch layout. [Source, checks, and detailed changelog](https://github.com/Juc3/iron-arena/tree/lab/endless-ink)
 - **Endless & Ink follow-up:** ink now sits inside Praetor’s visible silhouette, and the cel treatment extends across the scene. Hold Camera and drag up to zoom in or down to zoom out, without tilting the view. Horizontal drag still rotates. Defeat automatically restores Praetor at the dock and clears the fight. [Follow-up source and checks](https://github.com/Juc3/iron-arena/tree/lab/endless-ink) · [Camera zoom fix](https://github.com/Juc3/iron-arena/commit/3c6e1da90637eb451b65276f0380a57edefaea5d)
-- **Foundry assets, tempo and combat depth (public test available):** all six original roster models refined, richer weapon props and stonework, 144,440 Standard / 288,880 Ultra roster triangles, 115% default gameplay tempo with 100% and 125% alternatives, 15 choice-led hit-confirmed combos, five opt-in hold-to-charge finishers, and Arc Lance / Flux Pin / Temper Shell protocols. Phone-size preview identified a Cast/Lock overlap; the corrected layout was audited across five viewport sizes. [Detailed changelog and source](https://github.com/Juc3/iron-arena/tree/lab/endless-ink) · [exact test commit](https://github.com/Juc3/iron-arena/commit/59153275b7d6d570a0ea542750e623df2e05aaad). Older production gameplay unchanged. [Public playable test](https://iron-arena-endless-test.freshbunch13.chatgpt.site).
+- **Foundry assets, tempo and combat depth (public test available):** all six original roster models refined, richer weapon props and stonework, 144,440 Standard / 288,880 Ultra roster triangles, 115% default gameplay tempo with 100% and 125% alternatives, 15 choice-led hit-confirmed combos, five opt-in hold-to-charge finishers, and Arc Lance / Flux Pin / Temper Shell protocols. Phone-size preview identified a Cast/Lock overlap; the corrected layout was audited across five viewport sizes. [Detailed changelog and source](https://github.com/Juc3/iron-arena/tree/lab/endless-ink) · [exact test commit](https://github.com/Juc3/iron-arena/commit/59153275b7d6d570a0ea542750e623df2e05aaad). At that test release, older production gameplay was unchanged. [Public playable test](https://iron-arena-endless-test.freshbunch13.chatgpt.site).
 
 ## December 22, 2026: animation mega-swarm lab
 
-- **Animation Lab (separate 0.0.2 test):** successive verified checkpoints refine full-body attack performances, planted locomotion, ready and idle motion, combo handoffs, casting and damage reactions, enemy articulation, and an Armory replay with visual variants and playback speeds. The existing public game is unchanged. [Lab source and full changelog](https://github.com/Juc3/iron-arena/tree/lab/animation-mega-swarm) · [Research and alternatives](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm.md) · [Implementation metrics and limitations](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm-implementation.md).
+- **Animation Lab (separate 0.0.2 test):** successive verified checkpoints refine full-body attack performances, planted locomotion, ready and idle motion, combo handoffs, casting and damage reactions, enemy articulation, and an Armory replay with visual variants and playback speeds. At that milestone, the existing public game was unchanged. [Lab source and full changelog](https://github.com/Juc3/iron-arena/tree/lab/animation-mega-swarm) · [Research and alternatives](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm.md) · [Implementation metrics and limitations](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm-implementation.md).

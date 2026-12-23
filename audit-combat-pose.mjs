@@ -14,7 +14,7 @@ import {makeGait,buildFootIK} from './dist/foot-gait.js';
 import {viewFov} from './dist/view-mode.js';
 import {WEAPONS,createCombatant,startAttack,advanceCombat} from './dist/combat-core.js';
 
-const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);});
+const roster=await loadRoster(()=>{},async u=>{const b=await readFile(u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);},process.env.IRON_ROSTER_DETAIL??false);
 const hero=makeFoundryHero(T,roster.praetor),scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1.4,.1,122);
 const observedDetail=[];
 const originalArmGeometry=hero.rig.legs.flatMap(a=>a.elbow.children.filter(n=>n.isMesh).map(n=>[n,n.geometry]));
@@ -55,7 +55,7 @@ for(const id of ids){
  for(const pace of [0,.48,.91])for(const heading of [0,.91,2.60])for(const step of stages){
   const frame=step?{move,...step}:null;
   hero.group.rotation.y=heading;hero.group.position.set(-.3,.12,.5);
-  hero.pose({time:.25,phase:1.8,move:pace});pose.draw({frame,time:.25,move:pace});
+  hero.pose({time:.25,phase:1.8,move:pace,strideBalance:!frame});pose.draw({frame,time:.25,move:pace});
   scene.updateMatrixWorld(true);
   const [main,secondary]=hero.group.children.slice(-2);
   const leadRig=id==='aegis'?left:right,leadGrip=id==='aegis'?leftGrip:rightGrip;
@@ -130,7 +130,7 @@ for(const id of ids)for(const pace of [0,.45,.9])for(const stride of [0,1,2.1,3.
  const ticks=Math.ceil(WEAPONS[id].duration*60)+6;
  for(let tick=0;tick<ticks;tick++){
   const frame=advanceCombat(fighter,1/60);
-  hero.pose({move:pace,phase:stride+tick*.17});pose.draw({frame,move:pace,time:tick/60});
+  hero.pose({move:pace,phase:stride+tick*.17,strideBalance:!frame});pose.draw({frame,move:pace,time:tick/60});
   scene.updateMatrixWorld(true);
   const pair=hero.group.children.slice(-2);
   for(const a of hero.rig.legs){
@@ -255,7 +255,7 @@ for(const id of ids){
  for(const {pace,step,variant,weight,reaction} of [...baseline,...denseAnvil,...broad]){
   const frame=step?{move:WEAPONS[id],...step}:null;
   const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
-  hero.pose({move:pace,phase:2.4,time:.61});
+  hero.pose({move:pace,phase:2.4,time:.61,strideBalance:false});
   hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
   pose.draw({frame,move:pace,time:.61,variant,weight,reaction,leanX,leanZ});
   checkSpatial(hero.group,false,id,{pace,step,variant,weight,reaction});
@@ -297,15 +297,16 @@ for(const [id,moves] of Object.entries(FORGE_MOVES)){
    const groundBlend=phase==='windup'?ease:phase==='recovery'?1-ease:1;
    const leanX=weight*.052-Math.min(0,reaction)*.025,leanZ=reaction*.055;
    for(const pace of [0,.8]){
-    hero.pose({move:pace,phase:2.4,time:.61});
+    hero.pose({move:pace,phase:2.4,time:.61,strideBalance:false});
     sampleForgeStance(frame,stance);
     const stanceX=stance.x,stanceZ=stance.z;
-    hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;actionGait.data.move=pace;
+    hero.rig.hips.position.x=stanceX;hero.rig.hips.position.z=stanceZ;
+    const stanceTurn=(stance.turn??0)*(1-.5*pace);hero.rig.hips.rotation.y+=stanceTurn;hero.rig.head.rotation.y-=stanceTurn*.78;actionGait.data.move=pace;
     const grounded=pace===0?footwork.sample(frame,actionGait.data,0):actionGait.data;
     const authored=hero.rig.hips.position.y,crouchApplied=actionFeet(fullGrounding?grounded:actionGait.data,0,stance.crouch)??0;
     const stanceY=crouchApplied+(fullGrounding?(hero.rig.hips.position.y-authored-crouchApplied)*groundBlend:0);
     hero.rig.torso.rotation.x+=leanX;hero.rig.torso.rotation.z+=leanZ;
-    pose.draw({frame,move:pace,time:.61,weight,reaction,leanX,leanZ,stanceX,stanceY,stanceZ});
+    pose.draw({frame,move:pace,time:.61,weight,reaction,leanX,leanZ,stanceX,stanceY,stanceZ,stanceTurn});
     actionLinkages.update();
     checkSpatial(hero.group,false,id,{pace,step,variant:0,weight,reaction,action:move.action+(fullGrounding?' grounded':' crouch-only')});
     if(fullGrounding)actionGrounded++;else actionWorld++;

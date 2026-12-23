@@ -4,7 +4,7 @@ import {mergeVertices} from './vendor/addons/utils/BufferGeometryUtils.js';
 // On machines +Y is up and +Z is forward. The root never animates itself.
 export const ARMAMENT_ART = Object.freeze({
  rivet:        { name:'Rivet Edge',      grip:[0,0,0],   contact:[0,.94,0] },
- anvil:        { name:'Anvil Driver',    grip:[0,0,0],   support:[0,-.23,0], contact:[0,.94,0] },
+ anvil:        { name:'Anvil Driver',    grip:[0,0,0],   support:[0,-.23,0], contact:[0,.817,.390] },
  survey:       { name:'Survey Pike',     grip:[0,0,0],   support:[0,.31,0], contact:[0,1.59,0] },
  weavers:      { name:'Twin Weavers',    grip:[0,0,0],   contact:[.145,.59,0] },
  aegis:        { name:'Aegis Plate',     grip:[0,0,0],   contact:[0,.05,.18] },
@@ -22,6 +22,15 @@ const PAL={
  silver:0xb3cdd0, gunmetal:0x435668, graphite:0x303c4a, ruby:0xa44136, brass:0xc59a58, tide:0x427d87
 };
 const cache=new WeakMap();
+const enemyPivots={
+ rook:{actuator:[0,.087,.147],'actuator-secondary':[0,0,.176]},
+ kilnback:{actuator:[0,.032,.259],'actuator-secondary':[0,-.084,.259]},
+ loomstalker:{actuator:[-.169,0,.175],'actuator-secondary':[.169,0,.175]},
+ trunnion:{actuator:[0,0,.151],'actuator-secondary':[0,-.072,.327]},
+ ray:{actuator:[0,0,.157],...Object.fromEntries(Array.from({length:6},(_,i)=>{
+  const a=i*Math.PI/3;return ['iris-'+i,[Math.cos(a)*.128,Math.sin(a)*.128,.165]];
+ }))},
+};
 const animatedSections={
  rivet:['detail-ferrule'],
  anvil:['detail-die-left','detail-die-right'],
@@ -35,11 +44,13 @@ function shape(T,pts,depth,bevel){
 }
 function createTemplate(T,id){
  const root=new T.Group(), sections=new Map(), hotTag='glow';
+ const dieQuarterTurn=id==='anvil'?new T.Matrix4().makeRotationY(-Math.PI/2):null;let turningHammerHead=false;
  root.name=ARMAMENT_ART[id].name;
  function draw(section,role,color,geometry,x=0,y=0,z=0,{rx=0,ry=0,rz=0,sx=1,sy=1,sz=1}={}){
   const source=geometry.index?geometry.toNonIndexed():geometry;
   const n=new T.Matrix3(),q=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz));
   const m=new T.Matrix4().compose(new T.Vector3(x,y,z),q,new T.Vector3(sx,sy,sz));
+  if(turningHammerHead)m.premultiply(dieQuarterTurn);
   n.getNormalMatrix(m);
   const v=new T.Vector3(),rgb=new T.Color(PAL[color]),key=section+'/'+role;
   const oxide=role===hotTag?0:role==='metal'?.105:.085;
@@ -96,20 +107,38 @@ function createTemplate(T,id){
   for(const y of [y0,y1])tube(s,finish,.063,.033,0,y,0,metal,{},.057,10);
   jewel(s,'steel',.054,0,y0-.025,0,metal,{sy:.62});
  }
+ function shortGrip(){
+  loft('base','ink',[[0,-.133,0,.021,.022],[0,-.087,0,.030,.031],
+   [0,-.057,0,.027,.026],[0,.036,0,.050,.045],[0,.080,0,.044,.041],[0,.115,0,.042,.040]],shell,10);
+  for(const y of [-.022,.004,.031,.055])tube('base','tape',.049,.011,0,y,0,shell,{},.049,8);
+  tube('base','brass',.035,.019,0,-.118,0,metal,{},.035,8);
+  tube('base','brass',.058,.025,0,.107,0,metal,{},.055,8);
+ }
  switch(id){
  case 'rivet': {
   // One cool-steel cutting plane and a blunt raised backbone. The ridge
   // rounds over into the edge rather than flattening in the third dimension.
-  grip(-.19,.115);
+  // A return bevel on the reverse side lets the returning draw lead with steel.
+  // Taper past the lower knuckle so the cleave can index the edge without
+  // the pommel sweeping through the high shoulder-side cuff.
+  shortGrip();
   for(const sign of [-1,1])curve('base','brass',[[0,.134,0],[sign*.135,.13,0],[sign*.183,.157,sign*.032],[sign*.176,.205,sign*.063]],.026);
   loft('base','edge',[[0,.145,0,.052,.047],[-.012,.22,0,.084,.060],[-.009,.37,0,.094,.055],
     [.006,.65,0,.091,.045],[.034,.818,0,.080,.034],[.014,.911,0,.052,.023],[-.035,.97,0,.006,.005]],metal,6);
   loft('base','gunmetal',[[-.037,.23,0,.029,.061],[-.044,.32,0,.036,.068],[-.036,.64,0,.033,.056],
     [.003,.831,0,.023,.036],[-.024,.912,0,.009,.014]],shell,6);
+  loft('base','edge',[[-.061,.22,0,.022,.016],[-.083,.33,0,.015,.029],
+   [-.084,.50,0,.016,.020],[-.071,.69,0,.017,.016],[-.035,.87,0,.015,.010],[-.031,.935,0,.007,.005]],metal,6);
   for(const side of [-1,1]){
    curve('base','cyan',[[-.028,.271,side*.060],[-.022,.49,side*.054],[-.005,.705,side*.044],
     [.026,.81,side*.027]],.007,hot);
    for(const [x,y,z] of [[-.051,.29,.063],[-.044,.46,.061],[-.034,.625,.054]])jewel('base','brass',.021,x,y,side*z,metal,{sz:.48});
+  }
+  // Forged blade cheeks carry segmented deep-blue enamel between the
+  // functional ridge and the silver cutting faces. No extras on the grip.
+  for(const z of [-1,1]){
+   panel('base','enamel',[[.013,.30],[.048,.336],[.048,.595],[.025,.674],[.01,.599]],.009,.004,0,0,z*.040);
+   panel('base','tide',[[.017,.41],[.037,.434],[.036,.502],[.016,.475]],.008,.002,0,0,z*.049);
   }
   tube('base','gunmetal',.063,.091,0,.20,0,metal,{},.065,8);
   tube('detail-ferrule','bronze',.072,.039,0,.182,0,metal,{},.075,8);
@@ -133,11 +162,19 @@ function createTemplate(T,id){
   jewel(sleeve,'steel',.054,0,-.359,0,metal,{sy:.62});
   loft('base','steel',[[0,.13,0,.046,.047],[0,.49,0,.047,.051],[0,.64,0,.071,.060],[0,.76,0,.092,.080]]);
   for(const y of [.17,.55,.665])tube('base','brass',.063,.037,0,y,0,metal,{},.067,10);
+  // Clock only the head, not either sleeve. The grip clearances are unchanged.
+  turningHammerHead=true;
   tube('base','graphite',.129,.34,-.013,.817,0,shell,xrod,.135,8);
   tube('base','bronze',.146,.078,0,.821,0,metal,xrod,.146,8);
   for(const sign of [-1,1]){
    tube('base','ruby',.198,.159,sign*.213,.817,0,shell,xrod,.183,8);
    tube('base','gunmetal',.143,.103,sign*.143,.817,0,metal,xrod,.152,8);
+   // Heat-sink flutes are broad enough to read from the isometric view.
+   // Keep the flat working dies and their original axial stroke.
+   for(let i=0;i<8;i++){
+    const a=i*Math.PI*.25, y=.817+.181*Math.cos(a), z=.181*Math.sin(a);
+    draw('base',metal,i%2?'graphite':'bronze',shape(T,[[-.033,-.011],[.019,-.014],[.041,0],[.018,.013],[-.034,.011]],.020,.004),sign*.212,y,z,{rx:a-Math.PI*.5});
+   }
    const die=sign<0?'detail-die-left':'detail-die-right';
    tube('base','edge',.163,.056,sign*.306,.817,0,metal,xrod,.178,8);
    tube(die,'steel',.126,.062,sign*.351,.817,0,metal,xrod,.149,8);
@@ -151,6 +188,7 @@ function createTemplate(T,id){
   }
   // Yoke cap roots the long handle into the common center, leaving both
   // side gaps open. Its dark V-rib is distinct from the steel impact dies.
+  turningHammerHead=false;
   loft('base','gunmetal',[[0,.735,0,.092,.087],[0,.831,0,.114,.096],[0,.95,0,.103,.121],[0,1.002,0,.058,.086]],shell,6);
   break;
  }
@@ -173,6 +211,7 @@ function createTemplate(T,id){
   const fin=[[.038,1.058],[.113,1.11],[.152,1.248],[.112,1.333],[.016,1.468],[.048,1.241]];
   for(const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
    draw('base',metal,'edge',shape(T,fin,.029,.011),0,0,0,{ry:angle});
+   draw('base',shell,'enamel',shape(T,[[.060,1.10],[.099,1.135],[.130,1.249],[.095,1.316],[.056,1.35],[.069,1.24]],.012,.004),Math.sin(angle)*.020,0,Math.cos(angle)*.020,{ry:angle});
    draw('base',hot,'cyan',shape(T,[[.051,1.144],[.078,1.187],[.086,1.272],[.064,1.3],[.057,1.213]],.007,0),Math.sin(angle)*.04,0,Math.cos(angle)*.04,{ry:angle});
   }
   break;
@@ -180,13 +219,16 @@ function createTemplate(T,id){
  case 'weavers': {
   // A spring-coupled, hollow crescent. The front and rear rails part
   // around a visible hollow and meet at the sculpted silver working tip.
-  grip(-.142,.113,'brass');
+  shortGrip();
   tube('base','gunmetal',.087,.066,0,.153,0,metal,{},.104,8);
   for(const sign of [-1,1]){
    loft('base',sign===1?'silver':'edge',[[0,.13,sign*.037,.058,.034],[.027,.21,sign*.051,.055,.036],
     [.122,.314,sign*.051,.041,.028],[.218,.396,sign*.041,.038,.025],
     [.236,.493,sign*.025,.035,.026],[.195,.596,sign*.015,.027,.019],[.136,.675,0,.008,.005]],metal,6);
    curve('detail-pressure-rails','purple',[[.005,.16,sign*.067],[.057,.267,sign*.084],[.157,.351,sign*.079],[.211,.443,sign*.063],[.198,.532,sign*.049]],.022,shell);
+   // Two tapered leaf springs carry load between the hub and the rail.
+   // They move with the rail mechanism, and don't fill its open silhouette.
+   loft('detail-pressure-rails','ruby',[[.026,.194,sign*.059,.019,.014],[.063,.267,sign*.065,.019,.015],[.135,.334,sign*.058,.014,.013]],shell,6);
    curve('detail-pressure-rails','violet',[[.037,.242,sign*.102],[.131,.329,sign*.101],[.205,.406,sign*.084],[.217,.497,sign*.069]],.008,hot);
   }
   curve('base','brass',[[-.121,.13,0],[-.074,.161,.045],[.006,.174,.039],[.106,.16,0]],.025);
@@ -221,6 +263,14 @@ function createTemplate(T,id){
    curve('base','silver',[[sign*.029,.035,.242],[sign*.144,.154,.214],[sign*.225,.237,.170]],.017);
    curve('base','cyan',[[sign*.071,-.19,.195],[sign*.141,-.11,.217],[sign*.217,-.019,.182]],.010,hot);
   }
+  // Three-tone enamel and raised rivet rows put a readable load path
+  // between the tucked outer rim and the domed knockback lens.
+  for(const sign of [-1,1]){
+   panel('base','gunmetal',[[sign*.080,-.055],[sign*.193,-.035],[sign*.242,-.069],[sign*.186,-.129],[sign*.104,-.146]],.012,.006,0,0,.213);
+   for(const [x,y,z] of [[.218,.178,.182],[.270,.094,.172],[.222,-.136,.174]]){
+    jewel('base','brass',.024,sign*x,y,z,metal,{sz:.56});
+   }
+  }
   tube('base','ink',.040,.192,0,0,0,shell,xrod,.040,10);
   for(const x of [-.10,.10])tube('base','bronze',.056,.048,x,0,0,metal,xrod,.056,8);
   tube('base','gunmetal',.125,.043,0,.024,.25,metal,zrod,.111,12);
@@ -231,7 +281,8 @@ function createTemplate(T,id){
  case 'rook': {
   tube('base','ink',.137,.182,0,0,.026,shell,zrod);loop('base','bronze',.132,.023,0,0,.113);
   panel('base','bronze',[[-.116,.027],[-.071,.131],[.066,.131],[.114,.026],[.071,-.102],[-.069,-.102]],.067,.009,0,0,.148,metal);
-  loop('actuator','bronze',.162,.024,0,0,.185);
+  loop('actuator-secondary','bronze',.162,.024,0,0,.185);
+  tube('actuator','steel',.018,.09,0,.041,.204,metal,{rx:.22});
   for(const x of [-.092,.092])box('base','steel',.025,.089,.104,x,-.107,.077,metal,{rz:x*1.25});
   tube('actuator','ink',.077,.07,0,0,.183,shell,zrod,.093);
   jewel('actuator','amber',.075,0,0,.239,hot,{sz:.38});
@@ -245,8 +296,9 @@ function createTemplate(T,id){
   }
   for(let k=0;k<4;k++){
    const y=-.119+k*.072;
-   box('actuator','amber',.452,.028,.027,0,y+.021,.244,hot);
-   box('actuator','red',.502,.038,.093,0,y,.271,shell,{rx:.18});
+   const tray=k<2?'actuator-secondary':'actuator';
+   box('base','amber',.452,.028,.027,0,y+.021,.231,hot);
+   box(tray,'red',.502,.038,.093,0,y,.271,shell,{rx:.18});
   }
   break;
  }
@@ -267,11 +319,11 @@ function createTemplate(T,id){
    tube('base','bronze',.077,.20,s*.252,0,.117,metal,zrod);
    tube('actuator','steel',.053,.271,s*.252,0,.201,metal,zrod);
   }
-  panel('actuator','moss',[[-.325,-.101],[-.325,.071],[-.226,.169],[.226,.169],[.325,.071],[.325,-.101],[.233,-.151],[-.233,-.151]],.178,.025,0,0,.355);
-  loop('actuator','steel',.092,.014,0,0,.46);
-  for(let i=-2;i<=2;i++)rib('actuator','bronze',i*.11,-.052,.455,.064);
-  for(const x of [-.245,.245])jewel('actuator','steel',.028,x,-.079,.45,metal,{sz:.45});
-  for(const s of [-1,1])box('actuator','amber',.121,.033,.018,s*.204,.066,.455,hot,{rz:s*.24});
+  panel('actuator-secondary','moss',[[-.325,-.101],[-.325,.071],[-.226,.169],[.226,.169],[.325,.071],[.325,-.101],[.233,-.151],[-.233,-.151]],.178,.025,0,0,.355);
+  loop('actuator-secondary','steel',.092,.014,0,0,.46);
+  for(let i=-2;i<=2;i++)rib('actuator-secondary','bronze',i*.11,-.052,.455,.064);
+  for(const x of [-.245,.245])jewel('actuator-secondary','steel',.028,x,-.079,.45,metal,{sz:.45});
+  for(const s of [-1,1])box('actuator-secondary','amber',.121,.033,.018,s*.204,.066,.455,hot,{rz:s*.24});
   break;
  }
  case 'ray': {
@@ -282,7 +334,8 @@ function createTemplate(T,id){
   for(const x of [-.106,.106])jewel('base','cyan',.031,x,-.114,.153,hot,{sz:.45});
   for(let i=0;i<6;i++){
    const a=i*Math.PI/3;
-   box('actuator','steel',.070,.11,.032,Math.cos(a)*.090,Math.sin(a)*.090,.165,metal,{rz:a+Math.PI*.25});
+   const plate=shape(T,[[-.032,-.045],[-.024,-.063],[.031,-.038],[.020,.038],[-.010,.057],[-.035,.031]],.021,.004);
+   draw('iris-'+i,metal,'steel',plate,Math.cos(a)*.090,Math.sin(a)*.090,.165,{rz:a+Math.PI*.25});
   }
   jewel('actuator','violet',.102,0,0,.163,hot,{sz:.37});
   break;
@@ -295,11 +348,8 @@ function createTemplate(T,id){
  };
  const groups=new Map([['base',root]]);
  // Keep the same API for all mechanisms, including assets with static mounts.
- for(const name of ['actuator','actuator-secondary']){
-  if(name==='actuator-secondary'&&id!=='loomstalker')continue;
-  const node=new T.Group();node.name=name;
-  if(id==='loomstalker')node.position.set(name==='actuator'?-.169:.169,0,.175);
-  root.add(node);groups.set(name,node);
+ for(const [name,pivot] of Object.entries(enemyPivots[id]??{actuator:[0,0,0]})){
+  const node=new T.Group();node.name=name;node.position.fromArray(pivot);root.add(node);groups.set(name,node);
  }
  for(const name of animatedSections[id]??[]){
   const node=new T.Group();node.name=name;root.add(node);groups.set(name,node);
@@ -347,8 +397,8 @@ export function poseArmamentDetail(prop,phase,phaseProgress,reduced=false){
  switch(id){
  case 'rivet': prop.getObjectByName('detail-ferrule').position.y=.051*travel;break;
  case 'anvil':
-  prop.getObjectByName('detail-die-left').position.x=.035*travel;
-  prop.getObjectByName('detail-die-right').position.x=travel===0?0:-.035*travel;break;
+  prop.getObjectByName('detail-die-left').position.z=.035*travel;
+  prop.getObjectByName('detail-die-right').position.z=travel===0?0:-.035*travel;break;
  case 'survey': prop.getObjectByName('detail-sleeve').position.y=.081*travel;break;
  case 'weavers': prop.getObjectByName('detail-pressure-rails').scale.z=1-.21*travel;break;
  case 'aegis': prop.getObjectByName('detail-lens').position.z=travel===0?0:-.039*travel;break;

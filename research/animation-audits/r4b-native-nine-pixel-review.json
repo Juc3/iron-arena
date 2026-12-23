@@ -1,0 +1,213 @@
+{
+  "thresholdMaxRgb": 15,
+  "note": "diagnostic matched RGB change, not isolated silhouette/collision/device motion proof",
+  "rows": [
+    {
+      "action": "rivet-sweep",
+      "fps": 24,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 24,
+      "panel": [
+        220,
+        220
+      ],
+      "meanChangedPx": 2127.4166666666665,
+      "maxChangedPx": 4509,
+      "meanChangedFraction": 0.04395488980716253,
+      "peakFrameRelative": 17,
+      "meanAdjacentChangedPx": {
+        "before": 2058.304347826087,
+        "after": 2348.6521739130435
+      },
+      "peakAdjacentChangedPx": {
+        "before": 5046,
+        "after": 4985
+      }
+    },
+    {
+      "action": "rivet-cleave",
+      "fps": 24,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 27,
+      "panel": [
+        220,
+        220
+      ],
+      "meanChangedPx": 2558.259259259259,
+      "maxChangedPx": 4781,
+      "meanChangedFraction": 0.05285659626568717,
+      "peakFrameRelative": 10,
+      "meanAdjacentChangedPx": {
+        "before": 2157.5384615384614,
+        "after": 2502.8846153846152
+      },
+      "peakAdjacentChangedPx": {
+        "before": 4577,
+        "after": 4526
+      }
+    },
+    {
+      "action": "rivet-return",
+      "fps": 24,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 24,
+      "panel": [
+        220,
+        220
+      ],
+      "meanChangedPx": 2260.125,
+      "maxChangedPx": 4681,
+      "meanChangedFraction": 0.04669679752066116,
+      "peakFrameRelative": 7,
+      "meanAdjacentChangedPx": {
+        "before": 1822.9130434782608,
+        "after": 2384.1304347826085
+      },
+      "peakAdjacentChangedPx": {
+        "before": 4510,
+        "after": 4840
+      }
+    },
+    {
+      "action": "anvil-drop",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 23,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1976.304347826087,
+      "maxChangedPx": 3930,
+      "meanChangedFraction": 0.06099704777241009,
+      "peakFrameRelative": 16,
+      "meanAdjacentChangedPx": {
+        "before": 1963.2727272727273,
+        "after": 2246.8636363636365
+      },
+      "peakAdjacentChangedPx": {
+        "before": 4295,
+        "after": 4308
+      }
+    },
+    {
+      "action": "anvil-ram",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 20,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1664.3,
+      "maxChangedPx": 3713,
+      "meanChangedFraction": 0.051367283950617286,
+      "peakFrameRelative": 13,
+      "meanAdjacentChangedPx": {
+        "before": 1834.578947368421,
+        "after": 2252.5263157894738
+      },
+      "peakAdjacentChangedPx": {
+        "before": 3854,
+        "after": 3863
+      }
+    },
+    {
+      "action": "anvil-upper",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 22,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1802.590909090909,
+      "maxChangedPx": 3660,
+      "meanChangedFraction": 0.055635521885521885,
+      "peakFrameRelative": 8,
+      "meanAdjacentChangedPx": {
+        "before": 1872.095238095238,
+        "after": 2177.714285714286
+      },
+      "peakAdjacentChangedPx": {
+        "before": 3761,
+        "after": 3873
+      }
+    },
+    {
+      "action": "survey-thrust",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 18,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1451.0555555555557,
+      "maxChangedPx": 3270,
+      "meanChangedFraction": 0.04478566529492456,
+      "peakFrameRelative": 13,
+      "meanAdjacentChangedPx": {
+        "before": 1936.7058823529412,
+        "after": 2196.823529411765
+      },
+      "peakAdjacentChangedPx": {
+        "before": 3672,
+        "after": 3758
+      }
+    },
+    {
+      "action": "survey-rake",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 20,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1550.7,
+      "maxChangedPx": 3613,
+      "meanChangedFraction": 0.04786111111111111,
+      "peakFrameRelative": 6,
+      "meanAdjacentChangedPx": {
+        "before": 1950.7894736842106,
+        "after": 2115.5263157894738
+      },
+      "peakAdjacentChangedPx": {
+        "before": 3914,
+        "after": 4060
+      }
+    },
+    {
+      "action": "survey-jab",
+      "fps": 15,
+      "tempo": 1.15,
+      "source": "R4B-final heavy-retuned",
+      "frames": 15,
+      "panel": [
+        180,
+        180
+      ],
+      "meanChangedPx": 1154.5333333333333,
+      "maxChangedPx": 3516,
+      "meanChangedFraction": 0.03563374485596708,
+      "peakFrameRelative": 4,
+      "meanAdjacentChangedPx": {
+        "before": 1592.7142857142858,
+        "after": 1917.7857142857142
+      },
+      "peakAdjacentChangedPx": {
+        "before": 2995,
+        "after": 3805
+      }
+    }
+  ]
+}

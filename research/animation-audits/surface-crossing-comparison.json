@@ -1,0 +1,1989 @@
+{
+  "threeRevision": 180,
+  "testDependency": "three-mesh-bvh 0.9.1",
+  "notes": "Supplemental surface crossing diagnostic; deliberate grip pieces excluded; sampled mesh surfaces not a physical solids guarantee; runtime is offline test CPU not game FPS.",
+  "runs": {
+    "baseline-standard": {
+      "poses": 6300,
+      "affectedPoses": 57,
+      "overlapPairs": 81,
+      "runtimeMs": 26436.807932,
+      "metrics": {
+        "broadPairs": 265206,
+        "intersectionQueries": 265206,
+        "treeBuilds": 69
+      },
+      "affectedRows": [
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 0,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 1,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 2,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 0,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 1,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 2,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Vertical Cleave",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 0,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 1,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 2,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.55,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 0,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 1,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 2,
+          "pace": 0,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "rivet-cleave",
+          "name": "Falling Rivet",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.65,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    },
+    "checkpoint2-standard": {
+      "poses": 6300,
+      "affectedPoses": 30,
+      "overlapPairs": 54,
+      "runtimeMs": 24813.26253,
+      "metrics": {
+        "broadPairs": 270817,
+        "intersectionQueries": 270817,
+        "treeBuilds": 72
+      },
+      "affectedRows": [
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.95,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.95,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.75,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    },
+    "checkpoint2-ultra": {
+      "poses": 6300,
+      "affectedPoses": 30,
+      "overlapPairs": 54,
+      "runtimeMs": 92356.61193099999,
+      "metrics": {
+        "broadPairs": 270817,
+        "intersectionQueries": 270817,
+        "treeBuilds": 72
+      },
+      "affectedRows": [
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Scissor Shear",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Double Sweep",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "windup",
+          "p": 0.95,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Bulwark Drop",
+          "kind": "base",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Unspool",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-shear",
+          "name": "Lock Stitch",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.25,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "windup",
+          "p": 0.95,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Drop the Gate",
+          "kind": "link",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "weavers-double",
+          "name": "Overlock",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.45,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5cblue-grey_glazed_ceramic",
+            "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)",
+            "base-shell \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.75,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "windup",
+          "p": 0.85,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 0,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 1,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        },
+        {
+          "action": "aegis-drop",
+          "name": "Foundry Quake",
+          "kind": "charge",
+          "phase": "active",
+          "p": 0.05,
+          "variant": 2,
+          "pace": 0.8,
+          "overlaps": [
+            "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+          ]
+        }
+      ]
+    }
+  },
+  "addedPairRows": [
+    {
+      "case": [
+        "aegis-drop",
+        "Bulwark Drop",
+        "base",
+        "windup",
+        0.95,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Drop the Gate",
+        "link",
+        "windup",
+        0.95,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Foundry Quake",
+        "charge",
+        "windup",
+        0.75,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    }
+  ],
+  "removedPairRows": [
+    {
+      "case": [
+        "aegis-drop",
+        "Bulwark Drop",
+        "base",
+        "windup",
+        0.85,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Bulwark Drop",
+        "base",
+        "windup",
+        0.85,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Drop the Gate",
+        "link",
+        "windup",
+        0.85,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Drop the Gate",
+        "link",
+        "windup",
+        0.85,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Foundry Quake",
+        "charge",
+        "windup",
+        0.85,
+        0,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "aegis-drop",
+        "Foundry Quake",
+        "charge",
+        "windup",
+        0.85,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_L\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        0,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        0,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        1,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        2,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.55,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        0,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        0,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        1,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        2,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Falling Rivet",
+        "link",
+        "active",
+        0.65,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        0,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        0,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        1,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        2,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.55,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        0,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        0,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        1,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        1,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        2,
+        0
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    },
+    {
+      "case": [
+        "rivet-cleave",
+        "Vertical Cleave",
+        "base",
+        "active",
+        0.65,
+        2,
+        0.8
+      ],
+      "pairs": [
+        "base-metal \u2194 elbow_R\uff5cPraetor\uff5ctitanium_load_frame (armed cuff)"
+      ]
+    }
+  ],
+  "checkpoint2TiersEqual": true
+}

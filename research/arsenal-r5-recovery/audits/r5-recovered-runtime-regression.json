@@ -1,0 +1,852 @@
+{
+  "scope": "Independent post-interruption recovered R5 runtime regression; not original npm test suite or physical device validation.",
+  "runtime": {
+    "files": 258,
+    "bytes": 35800063,
+    "sha256Inventory": "f50edecd7c564c8648bd57cea51801b03fc10b04388a4aeac07d1962383e96ba"
+  },
+  "focus": {
+    "combinations": 120,
+    "qualifying": 10,
+    "rows": [
+      {
+        "equipment": "rivet",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "rivet",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "rivet",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "rivet",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "rivet",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "rivet",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "anvil",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "anvil",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "anvil",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "anvil",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "anvil",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "anvil",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "survey",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "survey",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "survey",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "survey",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "survey",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "survey",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "weavers",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "weavers",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "weavers",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "weavers",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "weavers",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "weavers",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "aegis",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "aegis",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "aegis",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "aegis",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "aegis",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "aegis",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "sunken-crown",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "ashglass-crescent",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "oathglass-rapier",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "eclipse-talon",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "thornwheel",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "carillon-maul",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "caldera-axe",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "lantern-glaive",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "gateward",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "gateward",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "gateward",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "gateward",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "gateward",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "gateward",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "rift-talons",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "arc",
+        "factor": 0.8,
+        "cooldown": 2.64
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "sparks",
+        "factor": 0.8,
+        "cooldown": 3.6799999999999997
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "glass-choir",
+        "spell": "halo",
+        "factor": 0.8,
+        "cooldown": 3.2
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "sparks",
+        "factor": 0.8,
+        "cooldown": 3.6799999999999997
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "cinder-orrery",
+        "spell": "halo",
+        "factor": 0.8,
+        "cooldown": 3.2
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "arc",
+        "factor": 0.8,
+        "cooldown": 2.64
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "null-canticle",
+        "spell": "halo",
+        "factor": 0.8,
+        "cooldown": 3.2
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "arc",
+        "factor": 1,
+        "cooldown": 3.3
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "sparks",
+        "factor": 1,
+        "cooldown": 4.6
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "sable-codex",
+        "spell": "halo",
+        "factor": 0.8,
+        "cooldown": 3.2
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "arc",
+        "factor": 0.8,
+        "cooldown": 2.64
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "flux",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "shell",
+        "factor": 1,
+        "cooldown": 5.5
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "sparks",
+        "factor": 0.8,
+        "cooldown": 3.6799999999999997
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "waltz",
+        "factor": 1,
+        "cooldown": 4.2
+      },
+      {
+        "equipment": "thunder-reliquary",
+        "spell": "halo",
+        "factor": 1,
+        "cooldown": 4
+      }
+    ]
+  },
+  "heavy": {
+    "rows": [
+      {
+        "id": "caldera-axe",
+        "rawBytes": 375024,
+        "gzipBytes": 113775,
+        "rawSha256": "d847c3dc056b7e0d79503873fb1b8c59ab85473b05dc68f1801fbecef2e76705",
+        "gzipSha256": "001db675aeb04cf6f7477fe068fb5047a58de4cbc1e1a195bf30f4edbdc2fe27",
+        "exact": true
+      },
+      {
+        "id": "carillon-maul",
+        "rawBytes": 455528,
+        "gzipBytes": 126515,
+        "rawSha256": "beefcbae8f2bdbef4d33f89ba348a81d5208694219d90459c5235d6240521fbd",
+        "gzipSha256": "86448e3b850904baac6d4609e3c1f9629c2a764eb50ea67c854f1bdf41477892",
+        "exact": true
+      },
+      {
+        "id": "gateward",
+        "rawBytes": 544536,
+        "gzipBytes": 174727,
+        "rawSha256": "25d30b5881018ebb0f733bdb8509ca1a9310469d2567558efeb8c830b356fa77",
+        "gzipSha256": "781928785bfbe206d68593b40697812e50ee051b523303dbf2ce575612bf7ce0",
+        "exact": true
+      },
+      {
+        "id": "lantern-glaive",
+        "rawBytes": 370264,
+        "gzipBytes": 116173,
+        "rawSha256": "ccd7c43469625fafe29d5d9685fdd7508194392b29eec0355bdc756c4f9fbb00",
+        "gzipSha256": "71e98696f082d52b8086b458de6f05c522482e422a050b6452fa1d5e62ad22da",
+        "exact": true
+      },
+      {
+        "id": "rift-talons",
+        "rawBytes": 294789,
+        "gzipBytes": 93246,
+        "rawSha256": "0d04d6abbc05af75930c8680e90aef0f7575d56bdbde39f4d4bcf090f2aaee6c",
+        "gzipSha256": "39083d77b392e16629bec43a496c1e43aefdc159de8d075c0cc1d9e7068d8ab4",
+        "exact": true
+      }
+    ],
+    "rawBytes": 2040141,
+    "gzipBytes": 624436
+  },
+  "arcana": [
+    {
+      "id": "glass-choir",
+      "sourceRevision": "r5e",
+      "packedBytes": 417159,
+      "packedSha256": "4d74e41922120c13c7e02a2889988f122b05ba0a9ec780eabe07c66ac35243fd",
+      "triangles": 15092,
+      "meshes": 6,
+      "cue": [
+        0,
+        0.464,
+        0.079
+      ],
+      "hydratePassed": true
+    },
+    {
+      "id": "cinder-orrery",
+      "sourceRevision": "r5e",
+      "packedBytes": 471556,
+      "packedSha256": "62d94254c8dfe049f4e1fa38dabd2839347c3f6949da8a84dd8592a7330a208a",
+      "triangles": 24512,
+      "meshes": 10,
+      "cue": [
+        0,
+        0.666,
+        0
+      ],
+      "hydratePassed": true
+    },
+    {
+      "id": "null-canticle",
+      "sourceRevision": "r5e",
+      "packedBytes": 561255,
+      "packedSha256": "d5b2e6aa47c585bb7c94a20fed058ad1ca7b6125c2d305eba7e00cd77da88e9f",
+      "triangles": 23428,
+      "meshes": 5,
+      "cue": [
+        0,
+        1.263,
+        0
+      ],
+      "hydratePassed": true
+    },
+    {
+      "id": "sable-codex",
+      "sourceRevision": "r5e",
+      "packedBytes": 742529,
+      "packedSha256": "2f86097e30fe8830630fbf5d42b25e2175a3c9fd27094569be43a6cab650ca52",
+      "triangles": 24588,
+      "meshes": 8,
+      "cue": [
+        0,
+        0.015,
+        0.299
+      ],
+      "hydratePassed": true
+    },
+    {
+      "id": "thunder-reliquary",
+      "sourceRevision": "r5e",
+      "packedBytes": 516800,
+      "packedSha256": "83a2165337105b46d645a775e48bc7a47e6fd98cc2d5cbe94711d46f23ba9989",
+      "triangles": 21872,
+      "meshes": 12,
+      "cue": [
+        0,
+        0.355,
+        0.183
+      ],
+      "hydratePassed": true
+    }
+  ]
+}

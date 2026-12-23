@@ -1,0 +1,70 @@
+{
+  "sourceManifestHash": "3726eae00f35c93862ff593f59c19e3bf6d8f07de69574e74b4383c66ca23ab6",
+  "scope": "Independent exact final sequential project audit replay; all nine commands exited successfully. Excerpts, not invented counts. No actual device performance claim.",
+  "status": "9/9 passed",
+  "tests": [
+    {
+      "script": "audit-performance-variants.mjs",
+      "sha256": "c2beeb8e2c28bdb9f62926f6137057f5d51706b6a4987258b04e1c09e098ef43",
+      "status": "passed",
+      "outputSHA256": "0aa380d37b50af48a39f697eb7a6a39ee283a49747947be4d66cd142e7e90fec",
+      "outputExcerpt": "{\n  checks: 18522,\n  variants: 105,\n  maxCombinedOffset: 0.07473323534735442,\n  minPreparation: 0.04131467535876325,\n  acceptedActionSequences: 15\n}\n"
+    },
+    {
+      "script": "audit-player-hit-art.mjs",
+      "sha256": "2845c4aa908a336d460f60ceaae6dc4ce981e0106a62fd1a73f7170efb59c0db",
+      "status": "passed",
+      "outputSHA256": "67f29d215ebb1f176b1b9e2f683cd7ebbe6d2ee99f89daf7aa8d46be74f214d7",
+      "outputExcerpt": "{\n  \"directions\": 8,\n  \"poses\": 320,\n  \"contacts\": 512,\n  \"maxGrip\": 7.108895957933346e-16,\n  \"plants\": 480,\n  \"maxPlant\": 5.125396027766235e-16,\n  \"freeChecks\": 128,\n  \"failures\": []\n}\n"
+    },
+    {
+      "script": "audit-forge-motion-trace.mjs",
+      "sha256": "9917f8b700de800dbb0e516f994b5aaf605dcd81df6e060a97fdd91fd429dc06",
+      "status": "passed",
+      "outputSHA256": "c6cf225283d16e5fcd3090e975c066e98a8d471f9f06e95c451f6a19f616ad7e",
+      "outputExcerpt": "{\n  \"families\": 5,\n  \"moves\": 15,\n  \"tempoRenderCases\": 90,\n  \"sampledFrames\": 3270,\n  \"shownFrames\": 535,\n  \"stationMaxErrorM\": 0.0000042291051473370226,\n  \"maxEndpointErrorM\": 0.011341963530396173,\n  \"peakAlpha\": 0.2317226082086563,\n  \"peakDraws\": 2,\n  \"peakTriangles\": 24,\n  \"meanCpuUpdateMs\": 0.02819924831804073,\n  \"results\": [\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 100,\n      \"hz\": 30,\n      \"visibleFrames\": 4\n    },\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 100,\n      \"hz\": 60,\n      \"visibleFrames\": 9\n    },\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 115,\n      \"hz\": 30,\n      \"visibleFrames\": 3\n    },\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 115,\n      \"hz\": 60,\n      \"visibleFrames\": 7\n    },\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 125,\n      \"hz\": 30,\n      \"visibleFrames\": 3\n    },\n    {\n      \"action\": \"rivet-sweep\",\n      \"rate\": 125,\n      \"hz\": 60,\n      \"visibleFrames\": 7\n    },\n    {\n      \"action\": \"rivet-cleave\",\n      \"rate\": 100,\n      \"hz\": 30,\n      \"visibleFrames\": 3\n    },\n    {\n      \"action\": \"rivet-cleave\",\n      \"rate\": 100,\n      \"hz\": 60,\n      \"visibleFrames\": 7\n    },\n    {\n      \"action\": \"rivet-cleave\",\n      \"rate\": 115,\n      \"hz\": 30,\n      \"visibleFrames\": 2\n    },\n    {\n      \"action\": \"rivet-cleave\",\n      \"rate\": 115,\n      \"hz\": 60,\n      \"visibleFrames\": 6\n    },\n    {\n      \"action\": \""
+    },
+    {
+      "script": "audit-forge-charge-art-pure.mjs",
+      "sha256": "7e1b8a1a0e92b24bd9c18b9d958eef43a40ea0a044d1557c669c6522db3cb911",
+      "status": "passed",
+      "outputSHA256": "20fcf8ae03246736125e589239596e60542c83d542157ae9bdbb88a0f9f27951",
+      "outputExcerpt": "{\n  \"steps\": 600,\n  \"worstRelease\": 0.008773861402644571,\n  \"minReady\": 0.16941959744964563,\n  \"maxStep\": 0.038357993091650354\n}\n"
+    },
+    {
+      "script": "audit-armed-idle-interrupt.mjs",
+      "sha256": "cbe05d6736abcd9a60ca8290e09d3b61a4c06ad96fd381aef96615029d1d257b",
+      "status": "passed",
+      "outputSHA256": "f6d9b3771f4fac4e6ba798a47289b49ce0a03353eeffa5e734f00aa7f7e1dd32",
+      "outputExcerpt": "rivet {\n  id: 'rivet',\n  maxCast: 0.17427593393755422,\n  maxHard: 0.5255979677626275,\n  maxAttack: 0.3599800168536176\n}\nanvil {\n  id: 'anvil',\n  maxCast: 0.049011899842717324,\n  maxHard: 0.1371426875801616,\n  maxAttack: 0.1100319545362532\n}\nsurvey {\n  id: 'survey',\n  maxCast: 0.04232548144274881,\n  maxHard: 0.12091171426099838,\n  maxAttack: 0.12813849443081374\n}\nweavers {\n  id: 'weavers',\n  maxCast: 0.054135697070046764,\n  maxHard: 0.15037882905500297,\n  maxAttack: 0.1824298264224759\n}\naegis {\n  id: 'aegis',\n  maxCast: 0.17258332964285042,\n  maxHard: 0.5240795613767716,\n  maxAttack: 0.21612733586551455\n}\n{\n  \"tier\": \"standard\",\n  \"total\": 2496,\n  \"actual\": 360,\n  \"grips\": 576,\n  \"free\": 144,\n  \"active\": 120,\n  \"maxGap\": 6.77599954797753e-16,\n  \"results\": [\n    {\n      \"id\": \"rivet\",\n      \"maxCast\": 0.17427593393755422,\n      \"maxHard\": 0.5255979677626275,\n      \"maxAttack\": 0.3599800168536176\n    },\n    {\n      \"id\": \"anvil\",\n      \"maxCast\": 0.049011899842717324,\n      \"maxHard\": 0.1371426875801616,\n      \"maxAttack\": 0.1100319545362532\n    },\n    {\n      \"id\": \"survey\",\n      \"maxCast\": 0.04232548144274881,\n      \"maxHard\": 0.12091171426099838,\n      \"maxAttack\": 0.12813849443081374\n    },\n    {\n      \"id\": \"weavers\",\n      \"maxCast\": 0.054135697070046764,\n      \"maxHard\": 0.15037882905500297,\n      \"maxAttack\": 0.1824298264224759\n    },\n    {\n      \"id\": \"aegis\",\n      \"max"
+    },
+    {
+      "script": "audit-forge-cast-art.mjs",
+      "sha256": "b02a33c7082b7f8e6e5218eee66c1b9c0711007fa3e32bf4073f1267115958d4",
+      "status": "passed",
+      "outputSHA256": "7fa09aa875943ff2a71ca1558c21c4987f6ca33cb15120ad570e572eed37a29f",
+      "outputExcerpt": "{\n  \"tier\": \"standard\",\n  \"pure\": 603,\n  \"simulations\": 3,\n  \"world\": 480,\n  \"grips\": 768,\n  \"contacts\": 720,\n  \"freeArmSamples\": 192,\n  \"freeArmPenetrations\": 0,\n  \"maxGrip\": 7.447602459741819e-16,\n  \"maxPlant\": 5.36049202688126e-16,\n  \"minElbow\": 74.166203959234,\n  \"maxElbow\": 163.28958043251214,\n  \"smallestDistinct\": 0.27324378791546144\n}\n"
+    },
+    {
+      "script": "audit-forge-charge-art.mjs",
+      "sha256": "b97917c6a7ca47d488ce046439f0a2856266fa1aca0c1cd3dd696a654f8ad2fd",
+      "status": "passed",
+      "outputSHA256": "19211891dccf1fd8aa1dbae9ee7b665e4dc2e07576ed7bea9dfa68a2840f4212",
+      "outputExcerpt": "{\n  id: 'rivet',\n  maxTip: 0.16425064780769214,\n  maxScreen: 5.246157913888349,\n  maxStep: 0.05234570276398444\n}\n{\n  id: 'anvil',\n  maxTip: 0.09369565364231781,\n  maxScreen: 3.749474887102259,\n  maxStep: 0.052755745924566305\n}\n{\n  id: 'survey',\n  maxTip: 0.2640236798183288,\n  maxScreen: 9.207276179525898,\n  maxStep: 0.05770587392915206\n}\n{\n  id: 'weavers',\n  maxTip: 0.13862273274092046,\n  maxScreen: 5.171605424105476,\n  maxStep: 0.050968615944352036\n}\n{\n  id: 'aegis',\n  maxTip: 0.09510646709930923,\n  maxScreen: 3.636038815945921,\n  maxStep: 0.04815342165258279\n}\n{\n  \"tier\": \"standard\",\n  \"actual\": 450,\n  \"grips\": 720,\n  \"free\": 180,\n  \"plants\": 606,\n  \"maxGrip\": 9.485749680535094e-16,\n  \"maxPlant\": 9.230554736292468e-16,\n  \"activeMatched\": 60,\n  \"maxActiveDiff\": 9.424321830774485e-8,\n  \"results\": [\n    {\n      \"id\": \"rivet\",\n      \"maxTip\": 0.16425064780769214,\n      \"maxScreen\": 5.246157913888349,\n      \"maxStep\": 0.05234570276398444\n    },\n    {\n      \"id\": \"anvil\",\n      \"maxTip\": 0.09369565364231781,\n      \"maxScreen\": 3.749474887102259,\n      \"maxStep\": 0.052755745924566305\n    },\n    {\n      \"id\": \"survey\",\n      \"maxTip\": 0.2640236798183288,\n      \"maxScreen\": 9.207276179525898,\n      \"maxStep\": 0.05770587392915206\n    },\n    {\n      \"id\": \"weavers\",\n      \"maxTip\": 0.13862273274092046,\n      \"maxScreen\": 5.171605424105476,\n      \"maxStep\": 0.050968615944352036\n    },\n  "
+    },
+    {
+      "script": "audit-ready-fallback-parity.mjs",
+      "sha256": "a0c97a600f56613160cd5d7de3ae148ab89b91c112a88d6ec757fad55f86a474",
+      "status": "passed",
+      "outputSHA256": "b77f55cf4d85c253e5ce8e0bd917c54469dba37285d145794184dc60c562fbb8",
+      "outputExcerpt": "{\n  \"tier\": \"standard\",\n  \"samples\": 318,\n  \"grips\": 636,\n  \"plants\": 480,\n  \"maxGrip\": 7.364386412590295e-16,\n  \"maxPlant\": 3.9350319887992495e-16,\n  \"summary\": {\n    \"ready\": {\n      \"n\": 318,\n      \"left\": 318,\n      \"right\": 0,\n      \"prop\": 0\n    },\n    \"windup\": {\n      \"n\": 0,\n      \"left\": 0,\n      \"right\": 0,\n      \"prop\": 0\n    },\n    \"active\": {\n      \"n\": 0,\n      \"left\": 0,\n      \"right\": 0,\n      \"prop\": 0\n    },\n    \"recovery\": {\n      \"n\": 0,\n      \"left\": 0,\n      \"right\": 0,\n      \"prop\": 0\n    }\n  },\n  \"cases\": [\n    {\n      \"key\": \"anvil/idle-anvil-drop/0/76/ready\",\n      \"id\": \"anvil\",\n      \"recipe\": \"idle-anvil-drop\",\n      \"pace\": 0,\n      \"tick\": 76,\n      \"zone\": \"ready\",\n      \"arms\": [\n        {\n          \"side\": -1,\n          \"error\": \"anvil/idle-anvil-drop/0/76/ready visible arm enters chest/hip: elbow_L\uff5cPraetor\uff5coxblood_vitreous_enamel / torso\uff5cPraetor\uff5cblue-grey_glazed_ceramic\"\n        }\n      ],\n      \"prop\": null\n    },\n    {\n      \"key\": \"anvil/idle-anvil-drop/0/80/ready\",\n      \"id\": \"anvil\",\n      \"recipe\": \"idle-anvil-drop\",\n      \"pace\": 0,\n      \"tick\": 80,\n      \"zone\": \"ready\",\n      \"arms\": [\n        {\n          \"side\": -1,\n          \"error\": \"anvil/idle-anvil-drop/0/80/ready visible arm enters chest/hip: elbow_L\uff5cPraetor\uff5coxblood_vitreous_enamel / torso\uff5cPraetor\uff5cblue-grey_glazed_ceramic\"\n        }\n      ],\n      \"prop\": null\n    },\n    {\n  "
+    },
+    {
+      "script": "audit-ready-fallback-overlay-parity.mjs",
+      "sha256": "e25d31f3f17e09af809ca1c690a296039df32306ba28d51309937394f511dc6d",
+      "status": "passed",
+      "outputSHA256": "071ac7244d84c8cfff017f6dcb6db529618d62304bb79b560d20775ad1bfec76",
+      "outputExcerpt": "{\n  \"id\": \"anvil\",\n  \"tier\": \"standard\",\n  \"specs\": 122,\n  \"mesh\": 122,\n  \"maxGrip\": 6.758924343478424e-16,\n  \"maxPlant\": 4.652682298944613e-16,\n  \"byKind\": {\n    \"idle\": {\n      \"n\": 64,\n      \"arm\": 64,\n      \"prop\": 0\n    },\n    \"cast\": {\n      \"n\": 48,\n      \"arm\": 48,\n      \"prop\": 0\n    },\n    \"charge\": {\n      \"n\": 10,\n      \"arm\": 10,\n      \"prop\": 0\n    }\n  },\n  \"details\": [\n    {\n      \"spec\": \"collar-check/1/192\",\n      \"pace\": 0,\n      \"arms\": [\n        {\n          \"side\": -1,\n          \"error\": \"anvil idle collar-check/1/192/0 visible arm enters chest/hip: elbow_L\uff5cPraetor\uff5coxblood_vitreous_enamel / torso\uff5cPraetor\uff5cblue-grey_glazed_ceramic\"\n        }\n      ]\n    },\n    {\n      \"spec\": \"collar-check/1/192\",\n      \"pace\": 0.65,\n      \"arms\": [\n        {\n          \"side\": -1,\n          \"error\": \"anvil idle collar-check/1/192/0.65 visible arm enters chest/hip: elbow_L\uff5cPraetor\uff5cblue-grey_glazed_ceramic / torso\uff5cPraetor\uff5cblue-grey_glazed_ceramic\"\n        }\n      ]\n    },\n    {\n      \"spec\": \"rear-sensor-listen/1/224\",\n      \"pace\": 0,\n      \"arms\": [\n        {\n          \"side\": -1,\n          \"error\": \"anvil idle rear-sensor-listen/1/224/0 visible arm enters chest/hip: elbow_L\uff5cPraetor\uff5coxblood_vitreous_enamel / torso\uff5cPraetor\uff5cblue-grey_glazed_ceramic\"\n        }\n      ]\n    },\n    {\n      \"spec\": \"rear-sensor-listen/1/224\",\n      \"pace\": 0.65,\n      \"arms\": [\n        {\n          \"s"
+    }
+  ]
+}

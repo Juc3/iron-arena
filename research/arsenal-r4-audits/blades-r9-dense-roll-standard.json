@@ -1,0 +1,53 @@
+{
+  "tier": "standard",
+  "heroTriangles": 65552,
+  "cases": 540,
+  "newComponentCount": 0,
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "count": 108,
+      "visible": 108,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "ashglass-crescent",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "oathglass-rapier",
+      "count": 108,
+      "visible": 108,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "eclipse-talon",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "thornwheel",
+      "count": 108,
+      "visible": 84,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    }
+  ]
+}

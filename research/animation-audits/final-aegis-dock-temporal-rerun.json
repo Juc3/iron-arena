@@ -1,0 +1,14 @@
+{
+  "newSourceDigest": "3726eae00f35c93862ff593f59c19e3bf6d8f07de69574e74b4383c66ca23ab6",
+  "leadDigest": "5de9b6e032b28885cf171b607fc3521acf398520a0c6e11b7be9568157af13b9",
+  "standard": 945,
+  "ultra": 945,
+  "stdUltraRowMismatches": 0,
+  "preFallbackVsNewRowMismatches": 0,
+  "originalHitTickArrayMismatches": 0,
+  "maxGrip": 0,
+  "maxPlant": 0.000977,
+  "maxJointStep": 2.046064,
+  "variant0MeanWorstJoint": 0.6928280476190476,
+  "scope": "stationary corrected actual-clock rig fixture; Aegis change only roll branch, base/link/charge presentation exact across tested fixed cadence; full pre-fallback temporal breakdown remains applicable to this subset"
+}

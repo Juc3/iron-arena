@@ -1,11 +1,24 @@
+import {makeArsenalResidency} from './arsenal-residency.js';
+import {sampleArsenalPose} from './arsenal-motion.js';
+import {makeRollStow,rollStowPhase} from './forge-roll-stow.js';
+import {applyForgeChargeGrip,applyForgeChargeFreeArm} from './forge-charge-art.js';
+import {applyArmedIdleGrip} from './armed-idle-art.js';
+import {applyPlayerHitFreeArm} from './player-hit-art.js';
+import {usesForgePole,sampleForgePole,forgeGripStandoff} from './forge-pole-art.js';
+import {applyPerformanceGrip,applyPerformanceCounterarm,applyPerformanceHead} from './forge-performance-variants.js';
+import {applyForgeCastGrip,applyForgeCastFreeArm} from './forge-cast-art.js';
+import {sampleCounterarm} from './forge-counterarm.js';
+import {applyWeaponReady} from './weapon-ready.js';
+import {samplePraetorMotion,sampleActiveBody} from './praetor-motion.js';
 import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
-import {sampleForgeAction} from './forge-actions.js';
+import {sampleForgeAction,forgeContactTwist} from './forge-actions.js';
 // Authored phase landmarks; one simulation drives both camera representations.
 // Angles describe stylized fictional robot poses, not real weapon technique.
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t*t*(3-2*t);
 const IDS=['rivet','anvil','survey','weavers','aegis'];
+const NEW_MIDROLL_ONLY=new Set(['ashglass-crescent','eclipse-talon']);
 const GRIP_OFFSETS={anvil:-.23,survey:.31};
 const HERO_SOCKET=Object.freeze([0,-.335,.042]);
 
@@ -93,11 +106,12 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  const right=arm(),left=arm();
  const root=rig.hips.parent;
  const mounts=[new T.Group(),new T.Group()];for(const m of mounts)root.add(m);
+ const rollStow=makeRollStow(T,root,rig,mounts),stowPhase={};
  const R=rig.legs.find(a=>a.s===1),L=rig.legs.find(a=>a.s===-1);
- const cache=new Map();
+ const cache=new Map(),residency=makeArsenalResidency(4);
  const firstMatCache=new Map();
  let equipped='rivet',entry;
- const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3();
+ const goal=new T.Vector3(),off=new T.Vector3(),local=new T.Vector3(),start=new T.Vector3(),axis=new T.Vector3(),elbow=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3(),poleBase=new T.Vector3(),poleSide=new T.Vector3();
  const gripLocal=new T.Vector3(...HERO_SOCKET),foreLength=gripLocal.length();
  const visualShell=makeGripShell(T),grips=new Map(),forearms=new Map(),trimmed=new WeakMap();
  // The source's resting fists are baked into the same indexed elbow meshes
@@ -227,23 +241,26 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  function socketOffset(out,a,holder,id){
   // The arm ends at the back of the palm, not inside the handle bore.
   // Work in the prop frame so each pose retains the same hand station.
-  return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114);
+  return preferredPalm(out,a,id).applyQuaternion(holder.quaternion).transformDirection(root.matrixWorld).multiplyScalar(id==='aegis'?.109:id==='anvil'||id==='survey'?.139:.114+forgeGripStandoff(poleFrame));
  }
 
- const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),
+ const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),unturned=new T.Euler(),
   chassisPivot=new T.Vector3(),stance=new T.Vector3();
- let tiltGrip=false;
- function setChassisLean(leanX,leanZ){
+ let tiltGrip=false,poleFrame=null;
+ function setChassisLean(leanX,leanZ,hipYaw=0,idleYaw=0){
   // The supplied deltas are only those already applied to the current torso.
   // They do not replace the procedural twist or the GLB locomotion pose.
-  tiltGrip=Math.abs(leanX)+Math.abs(leanZ)>1e-7;
+  tiltGrip=Math.abs(leanX)+Math.abs(leanZ)+Math.abs(hipYaw)+Math.abs(idleYaw)>1e-7;
   if(!tiltGrip)return;
   const torso=rig.torso,hips=rig.hips;
-  unlean.set(torso.rotation.x-leanX,torso.rotation.y,torso.rotation.z-leanZ,torso.rotation.order);
+  unlean.set(torso.rotation.x-leanX,torso.rotation.y-idleYaw,torso.rotation.z-leanZ,torso.rotation.order);
   chassisLean.copy(torso.quaternion).multiply(leanInv.setFromEuler(unlean).invert());
   // The chassis tilt shifts the whole loaded assembly, preserving distance
   // to moving chest armor without sending either hand off its fixed sleeve.
-  chassisLean.premultiply(hips.quaternion).multiply(leanInv.copy(hips.quaternion).invert());
+  // The visible pelvis has already turned before planted-foot IK. Carry its
+  // delta exactly once into the rigid prop assembly and then solve both wrists.
+  unturned.set(hips.rotation.x,hips.rotation.y-hipYaw,hips.rotation.z,hips.rotation.order);
+  chassisLean.premultiply(hips.quaternion).multiply(leanInv.setFromEuler(unturned).invert());
   chassisPivot.copy(torso.position).applyQuaternion(hips.quaternion).add(hips.position).sub(stance);
  }
  function worldGrip(point){
@@ -253,7 +270,12 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
 
  const v=Array(7).fill(0),vo=Array(7).fill(0),vf=Array(6).fill(0),vfo=Array(6).fill(0);
- const leadPhase=[0,0,0],pairedPhase=[0,0,0];
+ const leadPhase=[0,0,0],pairedPhase=[0,0,0],propShaft=new T.Vector3(0,1,0),contactQ=new T.Quaternion();
+ const indexContact=(object,frame,offhand=false)=>{
+  const angle=frame?.move?.arsenalGesture==='oath-point'?0:forgeContactTwist(frame,offhand);
+  if(angle)object.quaternion.multiply(contactQ.setFromAxisAngle(propShaft,angle));
+ };
+ const performancePose=new Float32Array(7),activeBodyPose=new Float32Array(3),counterPose=new Float32Array(4);
  // First-person finger sleeves are in the same prop frame and use the same
  // attachment stations as the world solver. The forearms are staged only.
  const eyeHands=[right,left].map((arm,k)=>{
@@ -301,17 +323,21 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    mesh.castShadow=false;mesh.receiveShadow=false;mesh.renderOrder=53;mesh.frustumCulled=false;
   });return object;
  }
- function equip(id){
+ function equip(id,propId=id){
   if(!IDS.includes(id))return false;
-  equipped=id;
-  if(!cache.has(id)){
-   const a=createArmament(T,id);
-   const second=id==='weavers'?createArmament(T,id,{mirror:true}):null;
-   cache.set(id,{a,second,eye:prepFirst(a.clone(true)),eye2:second?prepFirst(second.clone(true)):null});
+  const cacheId=propId===id?id:id+':'+propId;
+  if(!cache.has(cacheId)){
+   const a=createArmament(T,propId);
+   const second=id==='weavers'?createArmament(T,propId,{mirror:true}):null;
+   if(!a?.isGroup||id==='weavers'&&!second?.isGroup)throw Error('Missing prepared virtual prop '+propId);
+   rollStow.prepare(a);rollStow.prepare(second);
+   const archived=propId===id;
+   cache.set(cacheId,{cacheId,custom:!archived,a,second,eye:archived?prepFirst(a.clone(true)):null,eye2:archived&&second?prepFirst(second.clone(true)):null});
   }
-  entry=cache.get(id);mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
+  const prepared=cache.get(cacheId);residency.activate(cacheId,[prepared.a,prepared.second,prepared.eye,prepared.eye2],!prepared.custom);
+  equipped=id;entry=prepared;rollStow.reset();mounts[0].clear();mounts[1].clear();right.payload.clear();left.payload.clear();
   mounts[0].add(entry.a);if(entry.second)mounts[1].add(entry.second);
-  (id==='aegis'?left:right).payload.add(entry.eye);
+  if(entry.eye)(id==='aegis'?left:right).payload.add(entry.eye);
   if(entry.eye2)left.payload.add(entry.eye2);
   return true;
  }
@@ -335,9 +361,21 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   // Keep the forearm on the palm side of the sleeve. This shoulder-space
   // pole correction prevents the inner cuff from folding across the heel
   // when the strike sweeps or a support hand crosses the chassis center.
+  // A selected active move uses its authored projection basis. Keep the
+  // usual palm-side IK pole on all other grounded and legacy paths.
+  const guided=usesForgePole(poleFrame,s);
+  if(guided){poleBase.copy(bend).addScaledVector(axis,-bend.dot(axis));if(poleBase.lengthSq()>1e-7){poleBase.normalize();poleSide.crossVectors(axis,poleBase).normalize();}}
   if(palmBack)bend.addScaledVector(palmBack,equipped==='aegis'?8:12);
-  bend.addScaledVector(axis,-bend.dot(axis));if(bend.lengthSq()<.0001)bend.set(chassis[8],chassis[9],chassis[10]);
+  bend.addScaledVector(axis,-bend.dot(axis));
+  if(bend.lengthSq()<.0001){
+   bend.set(chassis[8],chassis[9],chassis[10]);bend.addScaledVector(axis,-bend.dot(axis));
+   if(bend.lengthSq()<1e-7){bend.set(chassis[0]*s,chassis[1]*s,chassis[2]*s);bend.addScaledVector(axis,-bend.dot(axis));}
+  }
   bend.normalize();
+  if(guided&&poleBase.lengthSq()>.9&&poleSide.lengthSq()>.9){
+   const raw=Math.atan2(bend.dot(poleSide),bend.dot(poleBase)),angle=sampleForgePole(poleFrame,s,raw);
+   bend.copy(poleBase).multiplyScalar(Math.cos(angle)).addScaledVector(poleSide,Math.sin(angle)).normalize();
+  }
   const proj=(upper*upper-foreLength*foreLength+d*d)/(2*d);
   elbow.copy(start).addScaledVector(axis,proj).addScaledVector(bend,Math.sqrt(Math.max(0,upper*upper-proj*proj)));
   target.copy(start).addScaledVector(axis,d);
@@ -375,18 +413,102 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   const sleeve=id==='aegis'?.87:1;
   wrist.scale.set(a.s*sleeve,1,sleeve);wrist.visible=true;armed(a);
  }
- function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false){
+ // Active body variation must not move an already-audited mounted prop.
+ // Reuse the original solve, retain both actual mount world transforms, and
+ // only add torso accent inside the remaining reach of all armed wrists.
+ // No new mesh, no input/hit change, no extra animation clock.
+ const activeTargets=[new T.Vector3(),new T.Vector3()],activeOffsets=[new T.Vector3(),new T.Vector3()],
+  activeShoulder=new T.Vector3(),activeBase=new T.Euler();
+ function activeArmTarget(index,arm,holder,station=0){
+  socketOffset(activeOffsets[index],arm,holder,equipped);
+  holder.localToWorld(activeTargets[index].set(0,station,0)).add(activeOffsets[index]);
+ }
+ function activeBodyWithinReach(arm,target){
+  arm.shoulder.getWorldPosition(activeShoulder);
+  const d=activeShoulder.distanceTo(target),maximum=arm.elbow.position.length()+foreLength-.007;
+  return d>=.075&&d<=maximum+1e-9;
+ }
+ function activeReachSlack(arm,target){
+  arm.shoulder.getWorldPosition(activeShoulder);
+  return arm.elbow.position.length()+foreLength-.007-activeShoulder.distanceTo(target);
+ }
+ function activeSet(torso,rx,ry,rz,scale){
+  torso.rotation.set(activeBase.x+rx*scale,activeBase.y+ry*scale,activeBase.z+rz*scale,activeBase.order);
+ }
+ function activeSafe(torso,rx,ry,rz,scale,main,other,multiple){
+  activeSet(torso,rx,ry,rz,scale);
+  return activeBodyWithinReach(main,activeTargets[0])&&(!multiple||activeBodyWithinReach(other,activeTargets[1]));
+ }
+ function applyActivePerformance(frame,main,other,twoHands,pace=0){
+  if(!sampleActiveBody(frame,activeBodyPose))return;
+  const paired=equipped==='weavers',multiple=twoHands||paired;
+  const supportHolder=paired?mounts[1]:mounts[0],supportStation=twoHands?GRIP_OFFSETS[equipped]:0;
+  activeArmTarget(0,main,mounts[0]);
+  if(multiple)activeArmTarget(1,other,supportHolder,supportStation);
+  const torso=rig.torso,head=rig.head,rx=activeBodyPose[0],ry=activeBodyPose[1],rz=activeBodyPose[2];
+  if(Math.abs(rx)+Math.abs(ry)+Math.abs(rz)<1e-6)return;
+  activeBase.copy(torso.rotation);
+  // Leave a continuous reserve near full extension. Exploiting a favorable
+  // body rotation only on the exact reach boundary can alternate gain
+  // abruptly as the hand path crosses it. Scale by baseline slack first.
+  const slack=Math.min(activeReachSlack(main,activeTargets[0]),multiple?activeReachSlack(other,activeTargets[1]):Infinity);
+  const u=clamp(slack/.038,0,1);
+  // A moving attack already uses locomotion's body counter-motion; the
+  // additional acting beat is deliberately quieter while stepping, avoiding
+  // abrupt gain changes when either paired wrist approaches full extension.
+  const moving=clamp(Number.isFinite(pace)?pace:0,0,1),motionGain=1-moving*(multiple?.72:.48);
+  // The paired Double's offhand enters its constrained first stroke near
+  // the first beat. Ease the extra body turn out *before* that reach edge,
+  // then restore the second, opposite performance later in the active pose.
+  let pairedGate=1;
+  if(frame.move.action==='weavers-double'&&frame.move.hitWindows?.[0]){
+   const first=(frame.move.hitWindows[0][0]+frame.move.hitWindows[0][1])*.5,p=clamp(frame.phaseProgress??0,0,1);
+   const q=clamp((p-(first-.12))/.07,0,1),r=clamp((p-(first+.05))/.10,0,1);
+   pairedGate=clamp(1-ease(q)+ease(r),0,1);
+  }
+  const reserve=u*u*(3-2*u)*motionGain*pairedGate;
+  if(reserve<.02)return;
+  let gain=reserve;
+  if(!activeSafe(torso,rx,ry,rz,reserve,main,other,multiple)){
+   let lo=0,hi=reserve;
+   for(let i=0;i<5;i++){const q=(lo+hi)*.5;if(activeSafe(torso,rx,ry,rz,q,main,other,multiple))lo=q;else hi=q;}
+   gain=lo;
+  }
+  if(gain<.02){torso.rotation.copy(activeBase);return;}
+  activeSet(torso,rx,ry,rz,gain);
+  head.rotation.x-=rx*.72*gain;head.rotation.y-=ry*.84*gain;head.rotation.z-=rz*.72*gain;
+  // Body changes are resolved against the retained mount, never by replacing
+  // its orientation or re-projecting its actual location toward the body.
+  wristTarget.copy(activeTargets[0]);aimArm(main,wristTarget,main.s,activeOffsets[0]);braceGrip(main,mounts[0],equipped);
+  if(multiple){
+   wristTarget.copy(activeTargets[1]);aimArm(other,wristTarget,other.s,activeOffsets[1]);braceGrip(other,supportHolder,equipped,supportStation);
+  }
+ }
+ function sampleRequested(data,phase,buffer,frame,variant,first=false,other=false,variationAllowed=true){
   // Genuine moves author the requested handle and body path. Legacy drills
   // still use the audited original path; both share the exact same grip solve.
-  if(sampleForgeAction(frame,buffer,first,other))return;
+  if(sampleArsenalPose(frame,buffer,first,other)){if(variationAllowed&&frame.move.arsenalGesture!=='oath-point')applyPerformanceGrip(buffer,frame,first,other);return;}
+  if(sampleForgeAction(frame,buffer,first,other)){if(variationAllowed)applyPerformanceGrip(buffer,frame,first,other);return;}
   const [i,j,u]=phase;for(let k=0;k<buffer.length;k++)buffer[k]=mix(data[i][k],data[j][k],u);
   applyForgeSwing(equipped,frame,buffer,variant,first,other);
  }
  // Rivet and Aegis do not use the second glove. Give that shoulder the
  // counterweight of the move while keeping its path on the outside of the
  // chassis. This modifies only the visible upper body, never attack movement.
- function freeArmCounter(frame,other,requested,base){
+ function freeArmCounter(frame,other,requested,base,authoredMotion,variationAllowed){
   if(!frame?.move?.action)return;
+  if(authoredMotion&&sampleCounterarm(frame,counterPose)){
+   if(variationAllowed)applyPerformanceCounterarm(counterPose,frame);
+   // Drive the unattached arm from an authored, phase-locked counter pose.
+   // The gripping arm is still solved from the prop; it never uses these offsets.
+   const [pitch,outward,yaw,bend]=counterPose;
+   const shoulder=other.shoulder.rotation,elbow=other.elbow.rotation;
+   shoulder.x+=pitch;
+   shoulder.z+=other.s*outward;
+   shoulder.y+=other.s*yaw;
+   elbow.x+=bend;
+   return;
+  }
   const u=clamp(frame.phaseProgress??0,0,1);
   const effort=frame.phase==='windup'?ease(u):frame.phase==='active'?1:frame.phase==='recovery'?1-ease(u):0;
   if(effort<=0)return;
@@ -399,9 +521,28 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   upper.y+=other.s*.11*effort;
   elbow.x-=.35*effort+.22*Math.max(rise,0)+.13*arc;
  }
+ // Soft lower bound for the unoccupied shoulder's mechanical lane. The
+ // neutral, authored, idle, hit and cast poses may approach it independently.
+ // Existing outboard poses are untouched; an inward pose eases to the
+ // nearest visible clear shoulder angle rather than pushing through the hip.
+ function clearFreeShoulder(other){
+  const z=other.shoulder.rotation.z*other.s,floor=.12,smooth=.045;
+  let safe=z;
+  if(z<floor-smooth)safe=floor;
+  else if(z<floor+smooth){
+   const p=(z-floor+smooth)/(2*smooth);safe=floor+smooth*p*p;
+  }
+  other.shoulder.rotation.z=other.s*safe;
+ }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0}={}){
+ function draw({frame,first=false,rolling=false,rollArt=null,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null,idleLeanY=0,armedIdle=null,chargeArt=null}={}){
+  const stow=rolling&&visible&&!first&&!staged?rollStowPhase(rollArt,stowPhase):null;
+  // Curved new relic faces hit the detailed glove during radial
+  // retraction. They use the already audited middle-only phase stow,
+  // keeping the original body, collision and roll clock exact.
+  const dockOnly=!!stow&&(equipped==='anvil'||equipped==='survey'||equipped==='aegis'||NEW_MIDROLL_ONLY.has(entry.a.userData.arsenalId));
+  rollStow.reset();
   viewmodel.visible=first&&visible&&!rolling&&!staged;
   mounts[0].visible=visible&&!rolling;
   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
@@ -409,22 +550,34 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   for(const pairs of forearms.values())for(const {source,cuff} of pairs){
    source.visible=true;cuff.visible=false;
   }
-  if(!visible||rolling)return;
-  const poseFrame=staged&&!preview?null:frame;
+  if(!visible||rolling&&!stow)return;
+  if(stow){
+   if(dockOnly||!stow.solve){poseArmamentDetail?.(entry.a,'idle',0,reduced,time);if(entry.second)poseArmamentDetail?.(entry.second,'idle',0,reduced,time);rollStow.dock(equipped,entry,stow.dock);return;}
+   rollStow.capture();mounts[0].visible=true;mounts[1].visible=equipped==='weavers';
+   frame=null;move*=stow.carry;weight*=stow.carry;reaction*=stow.carry;leanX=leanZ=idleLeanY=stanceX=stanceY=stanceZ=stanceTurn=0;castArt=hitArt=armedIdle=chargeArt=null;
+   carrySupport*=stow.carry;carryLoad*=stow.carry;
+   carryLateral=Number.isFinite(carryLateral)?carryLateral*stow.carry:null;
+   carryForward=Number.isFinite(carryForward)?carryForward*stow.carry:null;
+   carryPace=Number.isFinite(carryPace)?carryPace*stow.carry:null;
+   carryThreat=Number.isFinite(carryThreat)?carryThreat*stow.carry:null;
+  }
+  const poseFrame=staged&&!preview?null:frame;poleFrame=authoredMotion?poseFrame:null;
   const phase=forgeSwingBlend(equipped,poseFrame,variant,false,leadPhase)??combatPosePhase(poseFrame);
   const settle=!reduced&&(!staged||preview)&&Number.isFinite(weight)?clamp(weight,-1,1):0;
   const impact=!reduced&&!staged&&Number.isFinite(reaction)?clamp(reaction,-1,1):0;
   if(poseArmamentDetail){
    const propPhase=poseFrame?.phase??'idle',progress=poseFrame?.phaseProgress??0;
-   poseArmamentDetail(entry.a,propPhase,progress,reduced);
-   if(entry.second)poseArmamentDetail(entry.second,propPhase,progress,reduced);
+   poseArmamentDetail(entry.a,propPhase,progress,reduced,time);
+   if(entry.second)poseArmamentDetail(entry.second,propPhase,progress,reduced,time);
    if(first&&!staged){
-    poseArmamentDetail(entry.eye,propPhase,progress,reduced);
-    if(entry.eye2)poseArmamentDetail(entry.eye2,propPhase,progress,reduced);
+    if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}residency.activate(entry.cacheId,[entry.a,entry.second,entry.eye,entry.eye2],!entry.custom);}
+    poseArmamentDetail(entry.eye,propPhase,progress,reduced,time);
+    if(entry.eye2)poseArmamentDetail(entry.eye2,propPhase,progress,reduced,time);
    }
   }
   if(first&&!staged){
    if(!viewmodel.visible)return;
+   if(!entry.eye){entry.eye=prepFirst(entry.a.clone(true));(equipped==='aegis'?left:right).payload.add(entry.eye);if(entry.second){entry.eye2=prepFirst(entry.second.clone(true));left.payload.add(entry.eye2);}residency.activate(entry.cacheId,[entry.a,entry.second,entry.eye,entry.eye2],!entry.custom);}
    sampleRequested(eyePoses[equipped],phase,vf,poseFrame,variant,true);
    const aspect=viewmodel.parent?.aspect??1.4;
    const fov=viewmodel.parent?.fov??55;
@@ -437,7 +590,12 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    const main=shield?left:right,other=shield?right:left;
    // Keep the paired crescent volumes in distinct screen-space lanes. The
    // arcs still overlap in time; the rigid prop never passes through its twin.
-   eye(main,(equipped==='weavers'?pairedEyeLane(x):x)*spread,y+sway+settle*.009,z+impact*.013,rx+impact*.027,ry,rz,scale);
+   // Retain a little blade in the archived narrow camera while the new
+   // shortened pommel leaves the viewport. This never shifts field poses.
+   const u=clamp(poseFrame?.phaseProgress??0,0,1);
+   const eyeInset=aspect<.65&&poseFrame?.move?.action==='rivet-sweep'?
+    .085*(poseFrame.phase==='windup'?ease(u):poseFrame.phase==='active'?1-ease(clamp(u*3,0,1)):0):0;
+   eye(main,(equipped==='weavers'?pairedEyeLane(x):x)*spread-eyeInset,y+sway+settle*.009,z+impact*.013,rx+impact*.027,ry,rz,scale);
    seatEyeGrip(eyeHands[shield?1:0],main,equipped);
    other.pivot.visible=equipped==='weavers'||equipped==='anvil'||equipped==='survey';
    main.pivot.visible=true;
@@ -453,23 +611,49 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    }
    return;
   }
-  sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant);
+  const variationAllowed=authoredMotion&&!reduced&&(!staged||preview);
+  sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
+  if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
+  if(variationAllowed&&!first){applyArmedIdleGrip(v,armedIdle);applyForgeChargeGrip(v,equipped,chargeArt);}
+  const animateCast=!poseFrame&&(!staged||preview)&&authoredMotion&&!reduced&&castArt?.active;
+  if(animateCast)applyForgeCastGrip(v,equipped,castArt);
   const [x,y,z,rx,ry,rz,twist]=v;
-  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0]);
+  if(equipped==='rivet'||equipped==='aegis')freeArmCounter(poseFrame,equipped==='aegis'?R:L,v,heroPoses[equipped][0],authoredMotion,variationAllowed);
+  if(variationAllowed&&!first)applyForgeChargeFreeArm(rig,equipped,chargeArt);
+  if(animateCast)applyForgeCastFreeArm(rig,equipped,castArt);
+  if(!poseFrame&&!animateCast&&variationAllowed&&hitArt?.active)applyPlayerHitFreeArm(rig,equipped,hitArt);
+  if(equipped==='rivet'||equipped==='aegis')clearFreeShoulder(equipped==='aegis'?R:L);
   if(!staged||preview){rig.torso.rotation.y+=twist;rig.head.rotation.y-=twist*.78;}
+  // Sample the body acting against the authoritative animation phase. Carry
+  // the same chest correction into the prop and solve both wrists afterward.
+  let correctionX=(!staged||preview&&animateCast)&&!reduced&&Number.isFinite(leanX)?leanX:0;
+  let correctionZ=(!staged||preview&&animateCast)&&!reduced&&Number.isFinite(leanZ)?leanZ:0;
+  if(authoredMotion&&!reduced&&(!staged||preview)&&samplePraetorMotion(poseFrame,performancePose)){
+   // A bounded non-contact expression pulse adds anticipation/recovery
+   // silhouette without changing the active contact pose.
+   const p=clamp(Number.isFinite(poseFrame?.phaseProgress)?poseFrame.phaseProgress:0,0,1);
+   const expression=poseFrame?.phase==='active'?0:16*p*p*(1-p)*(1-p);
+   const pitchLimit=.095+.085*expression,bankLimit=.06+.07*expression;
+   const pitch=clamp(performancePose[0]*(.68+.66*expression),-pitchLimit,pitchLimit),
+    bank=clamp(performancePose[1]*(.72+.78*expression),-bankLimit,bankLimit);
+   rig.torso.rotation.x+=pitch;rig.torso.rotation.z+=bank;
+   rig.head.rotation.x+=performancePose[3]*.66;rig.head.rotation.z+=performancePose[4]*.66;
+   correctionX+=pitch;correctionZ+=bank;
+  }
+  if(authoredMotion&&!reduced&&(!staged||preview)&&poseFrame)applyPerformanceHead(rig.head,poseFrame);
   // Descendant world transforms are resolved on demand by the IK queries.
   // Do not traverse all visible prop/GLB surfaces again before the renderer.
   root.updateWorldMatrix(true,false);
   stance.set(Number.isFinite(stanceX)?stanceX:0,Number.isFinite(stanceY)?stanceY:0,Number.isFinite(stanceZ)?stanceZ:0);
-  setChassisLean(!staged&&!reduced&&Number.isFinite(leanX)?leanX:0,!staged&&!reduced&&Number.isFinite(leanZ)?leanZ:0);
+  setChassisLean(correctionX,correctionZ,stanceTurn,!reduced&&!staged?idleLeanY:0);
+
   const main=equipped==='aegis'?L:R,other=main===R?L:R;
   const twoHands=equipped==='anvil'||equipped==='survey';
   mounts[0].rotation.set(rx+impact*.033,ry,rz,'YXZ');
+  indexContact(mounts[0],poseFrame);
   if(tiltGrip)mounts[0].quaternion.premultiply(chassisLean);
-  const carryLoad=equipped==='anvil'?.48:equipped==='aegis'?.65:equipped==='survey'?.73:1;
-  const stepSettle=frame||reduced||staged?0:Math.sin(time*(move>.2?7:2))*(.004+move*.010)*carryLoad;
   // Load settles into the shoulders; both hands keep the same handle offset.
-  worldGrip(goal.set(x,y+stepSettle+settle*.015,z-Math.abs(stepSettle)*.33-impact*.013));
+  worldGrip(goal.set(x,y+settle*.015,z-impact*.013));
   socketOffset(leadOffset,main,mounts[0],equipped);
   if(twoHands){
    // Project the two palm backs into their overlapping reach spheres.
@@ -491,17 +675,33 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(twoHands)braceGrip(other,mounts[0],equipped,GRIP_OFFSETS[equipped]);
   if(!twoHands&&equipped==='weavers'){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
-   sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true);
+   sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true,variationAllowed);
+   if((!staged||preview)&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
+   if(variationAllowed&&!first){applyArmedIdleGrip(vo,armedIdle,true);applyForgeChargeGrip(vo,equipped,chargeArt,true);}
+   if(animateCast)applyForgeCastGrip(vo,equipped,castArt,true);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
+   indexContact(mounts[1],poseFrame,true);
    if(tiltGrip)mounts[1].quaternion.premultiply(chassisLean);
-   worldGrip(off.set(-vo[0]-.02,vo[1]-.027-stepSettle*.7+settle*.015,vo[2]-impact*.013));
+   worldGrip(off.set(-vo[0]-.02,vo[1]-.027+settle*.015,vo[2]-impact*.013));
    socketOffset(otherOffset,other,mounts[1],equipped);
    wristTarget.copy(off).add(otherOffset);aimArm(other,wristTarget,other.s,otherOffset);
    off.copy(wristTarget).sub(otherOffset);root.worldToLocal(off);
    mounts[1].position.copy(off);
    braceGrip(other,mounts[1],equipped);
   }
+  if(authoredMotion&&!reduced&&(!staged||preview)&&poseFrame?.phase==='active')applyActivePerformance(poseFrame,main,other,twoHands,move);
+  if(stow){
+   if(stow.held){rollStow.compressHeld(stow.width);}
+   else {
+    rollStow.restore(stow.ready);
+    for(const wrist of grips.values())wrist.visible=false;
+    for(const pairs of forearms.values())for(const {source,cuff} of pairs){source.visible=true;cuff.visible=false;}
+    rollStow.dock(equipped,entry,stow.dock);
+   }
+  }
  }
  equip(equipped);
- return {viewmodel,equip,draw};
+ return {viewmodel,equip,draw,residencyStats:residency.stats,assetRoot(lane=0){return mounts[lane]?.children[0]??null;},traceProp(lane=0){
+  const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
+ }};
 }

@@ -1,0 +1,758 @@
+{
+  "checks": 75,
+  "rendered": 314,
+  "baseCount": 144440,
+  "finalMaterials": 61,
+  "results": [
+    {
+      "label": "rivet early original",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early cobalt-noir",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early ivory-monument",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early ember-graphic",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early ink-and-brass",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early ultra",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet early returned base",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact original",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact cobalt-noir",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact ivory-monument",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact ember-graphic",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact ink-and-brass",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact ultra",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet compact base",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet resumed base",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil early original",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early cobalt-noir",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early ivory-monument",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early ember-graphic",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early ink-and-brass",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early ultra",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil early returned base",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil compact original",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact cobalt-noir",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact ivory-monument",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact ember-graphic",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact ink-and-brass",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact ultra",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil compact base",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil resumed base",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey early original",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early cobalt-noir",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early ivory-monument",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early ember-graphic",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early ink-and-brass",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early ultra",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey early returned base",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey compact original",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact cobalt-noir",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact ivory-monument",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact ember-graphic",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact ink-and-brass",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact ultra",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey compact base",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey resumed base",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "weavers early original",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early cobalt-noir",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early ivory-monument",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early ember-graphic",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early ink-and-brass",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early ultra",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers early returned base",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact original",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact cobalt-noir",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact ivory-monument",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact ember-graphic",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact ink-and-brass",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact ultra",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers compact base",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers resumed base",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "aegis early original",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early cobalt-noir",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early ivory-monument",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early ember-graphic",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early ink-and-brass",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early ultra",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis early returned base",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact original",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact cobalt-noir",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact ivory-monument",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact ember-graphic",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact ink-and-brass",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact ultra",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis compact base",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis resumed base",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    }
+  ]
+}

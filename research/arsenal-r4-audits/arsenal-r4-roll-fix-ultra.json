@@ -1,0 +1,44 @@
+{
+  "tier": "ultra",
+  "heroTriangles": 131104,
+  "cases": 60,
+  "newComponentCount": 0,
+  "rows": [
+    {
+      "id": "ashglass-crescent",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "eclipse-talon",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "carillon-maul",
+      "count": 15,
+      "visible": 9,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    },
+    {
+      "id": "rift-talons",
+      "count": 15,
+      "visible": 15,
+      "oldFlagged": 0,
+      "flagged": 0,
+      "newComponents": 0,
+      "flags": []
+    }
+  ]
+}

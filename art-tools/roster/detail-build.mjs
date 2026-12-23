@@ -7,7 +7,9 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT=fileURLToPath(new URL('../../dist/roster/',import.meta.url));
-const DEST=join(ROOT,'detail');
+const ULTRA=process.argv.includes('--ultra');
+const INPUT=ULTRA?join(ROOT,'detail'):ROOT;
+const DEST=join(ROOT,ULTRA?'ultra':'detail');
 const IDS=['praetor','kilnback','loomstalker','trunnion','bellrook','lanternray'];
 const TYPES={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
 const MODES={5123:[2,'readUInt16LE'],5125:[4,'readUInt32LE'],5126:[4,'readFloatLE']};
@@ -120,6 +122,10 @@ function planGeometry(g,bin){
  }
  plateCandidates.sort(rank);
  const desired=Math.max(6,Math.min(14,Math.round(Math.sqrt(baseTris)/11)));
+ if(ULTRA){
+  for(const face of tessellation)face.piece.choices.set(face.face,{mode:'edge',face});
+  return {pieces,baseTris,extra:baseTris,selected:[]};
+ }
  const selected=[];
  const perSlot=new Map();
  for(const option of plateCandidates){
@@ -153,10 +159,22 @@ function makePiece(part,w,g){
   return i;
  }
  function quad(a,b,c,d){idx.push(a,b,c,a,c,d);}
+ const splitEdges=new Map();
  for(let i=0;i<part.idx.length;i+=3){
   const ii=[part.idx[i],part.idx[i+1],part.idx[i+2]],entry=part.choices.get(i/3);
   if(!entry){idx.push(...ii);continue;}
   const v=ii.map(attr);
+  if(entry.mode==='edge'){
+   // One in-plane bisect per triangle; cache shared edge vertices per primitive.
+   // No displacement, new silhouette, materials or skeletal changes.
+   let best=0,longest=-1;
+   for(let n=0;n<3;n++){const d=sub(v[n].POSITION,v[(n+1)%3].POSITION),len=dot(d,d);if(len>longest){longest=len;best=n;}}
+   const next=(best+1)%3,other=(best+2)%3,a=ii[best],b=ii[next],edge=a<b?a+'/'+b:b+'/'+a;
+   let mid=splitEdges.get(edge);
+   if(mid===undefined){mid=vertex(blend(v[best],v[next],.5));splitEdges.set(edge,mid);}
+   idx.push(a,mid,ii[other],mid,b,ii[other]);
+   continue;
+  }
   const center=Object.fromEntries(Object.keys(v[0]).map(k=>[k,avg(v[0][k],v[1][k],v[2][k])]));
   if(entry.mode==='split'){
    const j=vertex(center, direction(center.NORMAL,entry.face.normal));
@@ -195,7 +213,7 @@ function makePiece(part,w,g){
  target.indices=w.write(idx,'SCALAR',vertexCount>65536?5125:5123,34963);
 }
 function go(id){
- const original=readFileSync(join(ROOT,id+'.glb')), {source,bin}=load(original,id);
+ const original=readFileSync(join(INPUT,id+'.glb')), {source,bin}=load(original,id);
  const g=structuredClone(source),plan=planGeometry(source,bin),writer=createWriter(g);
  for(const p of plan.pieces)makePiece(p,writer,g);
  const out=writeGLB(g,writer.finish());

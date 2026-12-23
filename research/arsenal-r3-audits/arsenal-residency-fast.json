@@ -1,0 +1,1268 @@
+{
+  "engine": "chromium",
+  "cold": {
+    "equipment": "rivet",
+    "family": "rivet",
+    "model": -1,
+    "preview": null,
+    "previewCast": null,
+    "previewBusy": false,
+    "previewProgress": null,
+    "studio": false,
+    "style": "ink-and-brass",
+    "residency": {
+      "active": "rivet",
+      "limit": 4,
+      "recent": [],
+      "catalogEntries": 1,
+      "recentResources": {
+        "geometry": 0,
+        "material": 0,
+        "texture": 0
+      },
+      "protectedAndRecent": {
+        "geometry": 4,
+        "material": 6,
+        "texture": 0
+      },
+      "catalogResources": {
+        "geometry": 4,
+        "material": 6,
+        "texture": 0
+      },
+      "estimatedRecentDecodedMipBytes": 0,
+      "estimatedCatalogDecodedMipBytes": 0,
+      "evictions": 0,
+      "reactivations": 0,
+      "disposed": {
+        "geometry": 0,
+        "material": 0,
+        "texture": 0
+      }
+    },
+    "mounted": "rivet",
+    "offhand": null,
+    "hp": 100,
+    "reserve": 100,
+    "attack": null,
+    "spell": "arc",
+    "pending": null,
+    "aoe": null,
+    "cooldown": 0,
+    "roll": null,
+    "mode": "combat",
+    "resources": {
+      "geometry": 108,
+      "textures": 19,
+      "materials": 53,
+      "programs": 26
+    },
+    "draws": 0,
+    "triangles": 0
+  },
+  "cycles": [
+    {
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 3,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 13,
+          "material": 13,
+          "texture": 19
+        }
+      }
+    },
+    {
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 10,
+        "reactivations": 108,
+        "disposed": {
+          "geometry": 56,
+          "material": 41,
+          "texture": 56
+        }
+      }
+    },
+    {
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 17,
+        "reactivations": 216,
+        "disposed": {
+          "geometry": 99,
+          "material": 69,
+          "texture": 93
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "cycle": 0,
+      "id": "rivet",
+      "resources": {
+        "geometry": 108,
+        "textures": 19,
+        "materials": 53,
+        "programs": 26
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [],
+        "catalogEntries": 1,
+        "recentResources": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        },
+        "protectedAndRecent": {
+          "geometry": 4,
+          "material": 6,
+          "texture": 0
+        },
+        "catalogResources": {
+          "geometry": 4,
+          "material": 6,
+          "texture": 0
+        },
+        "estimatedRecentDecodedMipBytes": 0,
+        "estimatedCatalogDecodedMipBytes": 0,
+        "evictions": 0,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "sunken-crown",
+      "resources": {
+        "geometry": 112,
+        "textures": 25,
+        "materials": 57,
+        "programs": 28
+      },
+      "residency": {
+        "active": "rivet:sunken-crown",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown"
+        ],
+        "catalogEntries": 2,
+        "recentResources": {
+          "geometry": 4,
+          "material": 4,
+          "texture": 6
+        },
+        "protectedAndRecent": {
+          "geometry": 8,
+          "material": 10,
+          "texture": 6
+        },
+        "catalogResources": {
+          "geometry": 8,
+          "material": 10,
+          "texture": 6
+        },
+        "estimatedRecentDecodedMipBytes": 3844782,
+        "estimatedCatalogDecodedMipBytes": 3844782,
+        "evictions": 0,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "ashglass-crescent",
+      "resources": {
+        "geometry": 115,
+        "textures": 31,
+        "materials": 60,
+        "programs": 28
+      },
+      "residency": {
+        "active": "rivet:ashglass-crescent",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent"
+        ],
+        "catalogEntries": 3,
+        "recentResources": {
+          "geometry": 7,
+          "material": 7,
+          "texture": 12
+        },
+        "protectedAndRecent": {
+          "geometry": 11,
+          "material": 13,
+          "texture": 12
+        },
+        "catalogResources": {
+          "geometry": 11,
+          "material": 13,
+          "texture": 12
+        },
+        "estimatedRecentDecodedMipBytes": 7689564,
+        "estimatedCatalogDecodedMipBytes": 7689564,
+        "evictions": 0,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "oathglass-rapier",
+      "resources": {
+        "geometry": 121,
+        "textures": 38,
+        "materials": 66,
+        "programs": 28
+      },
+      "residency": {
+        "active": "rivet:oathglass-rapier",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier"
+        ],
+        "catalogEntries": 4,
+        "recentResources": {
+          "geometry": 13,
+          "material": 13,
+          "texture": 19
+        },
+        "protectedAndRecent": {
+          "geometry": 17,
+          "material": 19,
+          "texture": 19
+        },
+        "catalogResources": {
+          "geometry": 17,
+          "material": 19,
+          "texture": 19
+        },
+        "estimatedRecentDecodedMipBytes": 11709109,
+        "estimatedCatalogDecodedMipBytes": 11709109,
+        "evictions": 0,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "carillon-maul",
+      "resources": {
+        "geometry": 130,
+        "textures": 48,
+        "materials": 72,
+        "programs": 30
+      },
+      "residency": {
+        "active": "anvil:carillon-maul",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul"
+        ],
+        "catalogEntries": 5,
+        "recentResources": {
+          "geometry": 20,
+          "material": 20,
+          "texture": 29
+        },
+        "protectedAndRecent": {
+          "geometry": 24,
+          "material": 26,
+          "texture": 29
+        },
+        "catalogResources": {
+          "geometry": 24,
+          "material": 26,
+          "texture": 29
+        },
+        "estimatedRecentDecodedMipBytes": 23947963,
+        "estimatedCatalogDecodedMipBytes": 23947963,
+        "evictions": 0,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 0,
+          "material": 0,
+          "texture": 0
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "glass-choir",
+      "resources": {
+        "geometry": 133,
+        "textures": 47,
+        "materials": 78,
+        "programs": 34
+      },
+      "residency": {
+        "active": "rivet:glass-choir",
+        "limit": 4,
+        "recent": [
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir"
+        ],
+        "catalogEntries": 6,
+        "recentResources": {
+          "geometry": 23,
+          "material": 23,
+          "texture": 28
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 29,
+          "texture": 28
+        },
+        "catalogResources": {
+          "geometry": 31,
+          "material": 33,
+          "texture": 34
+        },
+        "estimatedRecentDecodedMipBytes": 32784399,
+        "estimatedCatalogDecodedMipBytes": 36629181,
+        "evictions": 1,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 4,
+          "material": 4,
+          "texture": 6
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "sable-codex",
+      "resources": {
+        "geometry": 138,
+        "textures": 44,
+        "materials": 79,
+        "programs": 35
+      },
+      "residency": {
+        "active": "aegis:sable-codex",
+        "limit": 4,
+        "recent": [
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex"
+        ],
+        "catalogEntries": 7,
+        "recentResources": {
+          "geometry": 26,
+          "material": 21,
+          "texture": 25
+        },
+        "protectedAndRecent": {
+          "geometry": 30,
+          "material": 27,
+          "texture": 25
+        },
+        "catalogResources": {
+          "geometry": 37,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 37328226,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 2,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 7,
+          "material": 7,
+          "texture": 12
+        }
+      }
+    },
+    {
+      "cycle": 0,
+      "id": "thunder-reliquary",
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "weavers:thunder-reliquary",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 3,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 13,
+          "material": 13,
+          "texture": 19
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "rivet",
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 3,
+        "reactivations": 0,
+        "disposed": {
+          "geometry": 13,
+          "material": 13,
+          "texture": 19
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "sunken-crown",
+      "resources": {
+        "geometry": 139,
+        "textures": 33,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet:sunken-crown",
+        "limit": 4,
+        "recent": [
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 27,
+          "material": 12,
+          "texture": 14
+        },
+        "protectedAndRecent": {
+          "geometry": 31,
+          "material": 18,
+          "texture": 14
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 24914609,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 4,
+        "reactivations": 14,
+        "disposed": {
+          "geometry": 20,
+          "material": 20,
+          "texture": 29
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "ashglass-crescent",
+      "resources": {
+        "geometry": 135,
+        "textures": 39,
+        "materials": 79,
+        "programs": 32
+      },
+      "residency": {
+        "active": "rivet:ashglass-crescent",
+        "limit": 4,
+        "recent": [
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 14,
+          "texture": 20
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 20,
+          "texture": 20
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 28759391,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 5,
+        "reactivations": 26,
+        "disposed": {
+          "geometry": 27,
+          "material": 21,
+          "texture": 29
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "oathglass-rapier",
+      "resources": {
+        "geometry": 135,
+        "textures": 43,
+        "materials": 79,
+        "programs": 31
+      },
+      "residency": {
+        "active": "rivet:oathglass-rapier",
+        "limit": 4,
+        "recent": [
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 18,
+          "texture": 24
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 24,
+          "texture": 24
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 24390327,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 6,
+        "reactivations": 45,
+        "disposed": {
+          "geometry": 33,
+          "material": 23,
+          "texture": 32
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "carillon-maul",
+      "resources": {
+        "geometry": 132,
+        "textures": 48,
+        "materials": 79,
+        "programs": 30
+      },
+      "residency": {
+        "active": "anvil:carillon-maul",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 20,
+          "material": 20,
+          "texture": 29
+        },
+        "protectedAndRecent": {
+          "geometry": 24,
+          "material": 26,
+          "texture": 29
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 23947963,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 7,
+        "reactivations": 69,
+        "disposed": {
+          "geometry": 43,
+          "material": 28,
+          "texture": 37
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "glass-choir",
+      "resources": {
+        "geometry": 135,
+        "textures": 47,
+        "materials": 79,
+        "programs": 34
+      },
+      "residency": {
+        "active": "rivet:glass-choir",
+        "limit": 4,
+        "recent": [
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 23,
+          "texture": 28
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 29,
+          "texture": 28
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 32784399,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 8,
+        "reactivations": 88,
+        "disposed": {
+          "geometry": 47,
+          "material": 32,
+          "texture": 43
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "sable-codex",
+      "resources": {
+        "geometry": 138,
+        "textures": 44,
+        "materials": 79,
+        "programs": 35
+      },
+      "residency": {
+        "active": "aegis:sable-codex",
+        "limit": 4,
+        "recent": [
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 26,
+          "material": 21,
+          "texture": 25
+        },
+        "protectedAndRecent": {
+          "geometry": 30,
+          "material": 27,
+          "texture": 25
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 37328226,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 9,
+        "reactivations": 98,
+        "disposed": {
+          "geometry": 50,
+          "material": 35,
+          "texture": 49
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "id": "thunder-reliquary",
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "weavers:thunder-reliquary",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 10,
+        "reactivations": 108,
+        "disposed": {
+          "geometry": 56,
+          "material": 41,
+          "texture": 56
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "rivet",
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 10,
+        "reactivations": 108,
+        "disposed": {
+          "geometry": 56,
+          "material": 41,
+          "texture": 56
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "sunken-crown",
+      "resources": {
+        "geometry": 139,
+        "textures": 33,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "rivet:sunken-crown",
+        "limit": 4,
+        "recent": [
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 27,
+          "material": 12,
+          "texture": 14
+        },
+        "protectedAndRecent": {
+          "geometry": 31,
+          "material": 18,
+          "texture": 14
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 24914609,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 11,
+        "reactivations": 122,
+        "disposed": {
+          "geometry": 63,
+          "material": 48,
+          "texture": 66
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "ashglass-crescent",
+      "resources": {
+        "geometry": 135,
+        "textures": 39,
+        "materials": 79,
+        "programs": 32
+      },
+      "residency": {
+        "active": "rivet:ashglass-crescent",
+        "limit": 4,
+        "recent": [
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 14,
+          "texture": 20
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 20,
+          "texture": 20
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 28759391,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 12,
+        "reactivations": 134,
+        "disposed": {
+          "geometry": 70,
+          "material": 49,
+          "texture": 66
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "oathglass-rapier",
+      "resources": {
+        "geometry": 135,
+        "textures": 43,
+        "materials": 79,
+        "programs": 31
+      },
+      "residency": {
+        "active": "rivet:oathglass-rapier",
+        "limit": 4,
+        "recent": [
+          "weavers:thunder-reliquary",
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 18,
+          "texture": 24
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 24,
+          "texture": 24
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 24390327,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 13,
+        "reactivations": 153,
+        "disposed": {
+          "geometry": 76,
+          "material": 51,
+          "texture": 69
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "carillon-maul",
+      "resources": {
+        "geometry": 132,
+        "textures": 48,
+        "materials": 79,
+        "programs": 30
+      },
+      "residency": {
+        "active": "anvil:carillon-maul",
+        "limit": 4,
+        "recent": [
+          "rivet:sunken-crown",
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 20,
+          "material": 20,
+          "texture": 29
+        },
+        "protectedAndRecent": {
+          "geometry": 24,
+          "material": 26,
+          "texture": 29
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 23947963,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 14,
+        "reactivations": 177,
+        "disposed": {
+          "geometry": 86,
+          "material": 56,
+          "texture": 74
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "glass-choir",
+      "resources": {
+        "geometry": 135,
+        "textures": 47,
+        "materials": 79,
+        "programs": 34
+      },
+      "residency": {
+        "active": "rivet:glass-choir",
+        "limit": 4,
+        "recent": [
+          "rivet:ashglass-crescent",
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 23,
+          "material": 23,
+          "texture": 28
+        },
+        "protectedAndRecent": {
+          "geometry": 27,
+          "material": 29,
+          "texture": 28
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 32784399,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 15,
+        "reactivations": 196,
+        "disposed": {
+          "geometry": 90,
+          "material": 60,
+          "texture": 80
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "sable-codex",
+      "resources": {
+        "geometry": 138,
+        "textures": 44,
+        "materials": 79,
+        "programs": 35
+      },
+      "residency": {
+        "active": "aegis:sable-codex",
+        "limit": 4,
+        "recent": [
+          "rivet:oathglass-rapier",
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 26,
+          "material": 21,
+          "texture": 25
+        },
+        "protectedAndRecent": {
+          "geometry": 30,
+          "material": 27,
+          "texture": 25
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 37328226,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 16,
+        "reactivations": 206,
+        "disposed": {
+          "geometry": 93,
+          "material": 63,
+          "texture": 86
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "id": "thunder-reliquary",
+      "resources": {
+        "geometry": 142,
+        "textures": 37,
+        "materials": 79,
+        "programs": 33
+      },
+      "residency": {
+        "active": "weavers:thunder-reliquary",
+        "limit": 4,
+        "recent": [
+          "anvil:carillon-maul",
+          "rivet:glass-choir",
+          "aegis:sable-codex",
+          "weavers:thunder-reliquary"
+        ],
+        "catalogEntries": 8,
+        "recentResources": {
+          "geometry": 30,
+          "material": 15,
+          "texture": 18
+        },
+        "protectedAndRecent": {
+          "geometry": 34,
+          "material": 21,
+          "texture": 18
+        },
+        "catalogResources": {
+          "geometry": 47,
+          "material": 34,
+          "texture": 37
+        },
+        "estimatedRecentDecodedMipBytes": 33308681,
+        "estimatedCatalogDecodedMipBytes": 45017790,
+        "evictions": 17,
+        "reactivations": 216,
+        "disposed": {
+          "geometry": 99,
+          "material": 69,
+          "texture": 93
+        }
+      }
+    }
+  ],
+  "peakTextures": 48,
+  "peakRecentMipBytes": 37328226,
+  "textureRequests": 25
+}

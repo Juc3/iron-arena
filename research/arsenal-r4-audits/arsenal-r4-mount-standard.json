@@ -1,0 +1,237 @@
+{
+  "tier": "standard",
+  "heroTriangles": 65552,
+  "count": 345,
+  "grips": 541,
+  "maxError": 7.364386412590295e-16,
+  "minDot": 0.9999999999999998,
+  "geometryRows": [
+    {
+      "id": "sunken-crown",
+      "triangles": 11452,
+      "meshes": 5,
+      "depth": 0.1067660003900528
+    },
+    {
+      "id": "ashglass-crescent",
+      "triangles": 9896,
+      "meshes": 4,
+      "depth": 0.10080699995160103
+    },
+    {
+      "id": "oathglass-rapier",
+      "triangles": 4042,
+      "meshes": 6,
+      "depth": 0.1313299983739853
+    },
+    {
+      "id": "eclipse-talon",
+      "triangles": 12348,
+      "meshes": 8,
+      "depth": 0.1288900002837181
+    },
+    {
+      "id": "thornwheel",
+      "triangles": 5996,
+      "meshes": 4,
+      "depth": 0.14003999531269073
+    },
+    {
+      "id": "carillon-maul",
+      "triangles": 19546,
+      "meshes": 13,
+      "depth": 0.7329999804496765
+    },
+    {
+      "id": "caldera-axe",
+      "triangles": 17692,
+      "meshes": 9,
+      "depth": 0.5310679972171783
+    },
+    {
+      "id": "lantern-glaive",
+      "triangles": 17152,
+      "meshes": 9,
+      "depth": 0.13199999928474426
+    },
+    {
+      "id": "gateward",
+      "triangles": 20036,
+      "meshes": 8,
+      "depth": 0.23709000274538994
+    },
+    {
+      "id": "rift-talons",
+      "triangles": 27136,
+      "meshes": 16,
+      "depth": 0.2738560140132904
+    },
+    {
+      "id": "glass-choir",
+      "triangles": 15092,
+      "meshes": 6,
+      "depth": 0.182067409157753
+    },
+    {
+      "id": "cinder-orrery",
+      "triangles": 24512,
+      "meshes": 10,
+      "depth": 0.42086052894592285
+    },
+    {
+      "id": "null-canticle",
+      "triangles": 23428,
+      "meshes": 5,
+      "depth": 0.164000004529953
+    },
+    {
+      "id": "sable-codex",
+      "triangles": 15480,
+      "meshes": 6,
+      "depth": 0.1721169650554657
+    },
+    {
+      "id": "thunder-reliquary",
+      "triangles": 23264,
+      "meshes": 10,
+      "depth": 0.344932496547699
+    }
+  ],
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "family": "rivet",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "ashglass-crescent",
+      "family": "rivet",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "oathglass-rapier",
+      "family": "rivet",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "eclipse-talon",
+      "family": "weavers",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "thornwheel",
+      "family": "survey",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "carillon-maul",
+      "family": "anvil",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "caldera-axe",
+      "family": "anvil",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "lantern-glaive",
+      "family": "survey",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "gateward",
+      "family": "aegis",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "rift-talons",
+      "family": "weavers",
+      "samples": 29,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "glass-choir",
+      "family": "rivet",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "cinder-orrery",
+      "family": "rivet",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "null-canticle",
+      "family": "survey",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "sable-codex",
+      "family": "aegis",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "thunder-reliquary",
+      "family": "weavers",
+      "samples": 11,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

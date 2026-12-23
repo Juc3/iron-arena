@@ -1,0 +1,45 @@
+{
+  "hands": [
+    {
+      "side": "L",
+      "bones": 6,
+      "meshBatches": 2,
+      "vertexWeights": {
+        "wrist_L": 176,
+        "finger_L_0": 30,
+        "finger_L_1": 30,
+        "finger_L_2": 30,
+        "finger_L_3": 30,
+        "thumb_L": 21
+      },
+      "triangles": 594
+    },
+    {
+      "side": "R",
+      "bones": 6,
+      "meshBatches": 2,
+      "vertexWeights": {
+        "wrist_R": 176,
+        "finger_R_0": 30,
+        "finger_R_1": 30,
+        "finger_R_2": 30,
+        "finger_R_3": 30,
+        "thumb_R": 21
+      },
+      "triangles": 594
+    }
+  ],
+  "maxRestVertexError": 3.094458528950093e-08,
+  "maxPoseRigidLengthError": 4.493188642332169e-08,
+  "maxUnchangedElbowVertexError": 0.0,
+  "poseMovement": {
+    "L": 0.025213358216030705,
+    "R": 0.026534847173311515
+  },
+  "referenceOnly": true,
+  "triangles": 32776,
+  "meshBatches": 68,
+  "boneCount": 12,
+  "glbBytes": 2322416,
+  "blendBytes": 664970
+}

@@ -1,0 +1,56 @@
+{
+  "format": "IARCAV01 gzip packets, exact Float32 position/normal/color/uv and typed index arrays",
+  "revision": "r4d",
+  "rows": [
+    {
+      "id": "glass-choir",
+      "packedBytes": 417159,
+      "rawBytes": 1513828,
+      "meshCount": 6,
+      "totalVertices": 32236,
+      "totalTris": 15092,
+      "sha256Raw": "007e224180f9868ed068990a3e541624cff819c4eae9a5acc645c5428273fc74",
+      "sha256Packed": "fa762aec4fc5486ca071a7eae3abef19e7835e1fd4cbcce72969d495398d8497"
+    },
+    {
+      "id": "cinder-orrery",
+      "packedBytes": 471557,
+      "rawBytes": 1356616,
+      "meshCount": 10,
+      "totalVertices": 27288,
+      "totalTris": 24512,
+      "sha256Raw": "b9a0b33d2bc61d1aa191e8960b864c31ca98ed2cf75c1a9f89207a11ff75d6f4",
+      "sha256Packed": "fff20ff9ab859c3adb6b1311546fbbfcc82b66be4d23110e422da39e3b710a59"
+    },
+    {
+      "id": "null-canticle",
+      "packedBytes": 561252,
+      "rawBytes": 2301264,
+      "meshCount": 5,
+      "totalVertices": 49008,
+      "totalTris": 23428,
+      "sha256Raw": "0d9ca5255b1b2d6ebe755740bd6fa48a700b235ae6cc3b01fb23503e0d80026b",
+      "sha256Packed": "b07fd379c30a9e791f5b5f1bbffafe3cc12cf9699a7b7affddcddb1ff45452c1"
+    },
+    {
+      "id": "sable-codex",
+      "packedBytes": 421506,
+      "rawBytes": 1135984,
+      "meshCount": 6,
+      "totalVertices": 23585,
+      "totalTris": 15480,
+      "sha256Raw": "99a956a1a4d16b5983e2a839c6f027d745b78e291047c048a7a8b53036da723f",
+      "sha256Packed": "7a0bdd70468186a6b64410c8fd3f4415e5d9e4d4ab33b58b85d92c64f5bfc15b"
+    },
+    {
+      "id": "thunder-reliquary",
+      "packedBytes": 450495,
+      "rawBytes": 1146972,
+      "meshCount": 10,
+      "totalVertices": 22692,
+      "totalTris": 23264,
+      "sha256Raw": "52570d62269ebd6ab720164256413dbdeab5871f60253322e8104785f6512d08",
+      "sha256Packed": "a009e31ca6c50aca98b5956f47b4f34fa3046ccd15557abb7bd414411b005422"
+    }
+  ]
+}

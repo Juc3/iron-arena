@@ -58,7 +58,7 @@ export function makeHeroLinkages(T,hero){
  }
  // Torso/leg transforms are sampled into hero-local frames. This keeps the
  // component stable across a changing player yaw, world drift and tumble.
- const inverse=new T.Matrix4(), torsoMatrix=new T.Matrix4(), chestInverse=new T.Matrix4();
+ const inverse=new T.Matrix4(), hipsMatrix=new T.Matrix4(),torsoMatrix=new T.Matrix4(), chestInverse=new T.Matrix4();
  const linkSlots=[];
  const V=(x,y,z)=>new T.Vector3(x,y,z);
  const makeLink=(s,type,upper,lower,a,b)=>{
@@ -94,11 +94,17 @@ export function makeHeroLinkages(T,hero){
  function update({visible=true}={}){
   group.visible=visible;
   if(!visible)return false;
-  root.updateWorldMatrix(true,false);inverse.copy(root.matrixWorld).invert();
-  localMatrix(torsoMatrix,rig.torso);chestInverse.copy(torsoMatrix).invert();stowed=0;
+  const simple=rig.hips.matrixAutoUpdate&&rig.torso.matrixAutoUpdate&&rig.hips.parent===root&&rig.torso.parent===rig.hips&&rig.legs.every(a=>a.shoulder.matrixAutoUpdate&&a.elbow.matrixAutoUpdate&&a.thigh.matrixAutoUpdate&&a.knee.matrixAutoUpdate&&a.shoulder.parent===rig.torso&&a.elbow.parent===a.shoulder&&a.thigh.parent===rig.hips&&a.knee.parent===a.thigh);
+  if(simple){
+   // These elements live directly in hero-local space. Factor the existing
+   // authored hierarchy without computing and cancelling the world matrix.
+   rig.hips.updateMatrix();rig.torso.updateMatrix();hipsMatrix.copy(rig.hips.matrix);torsoMatrix.multiplyMatrices(hipsMatrix,rig.torso.matrix);
+  }else{root.updateWorldMatrix(true,false);inverse.copy(root.matrixWorld).invert();localMatrix(torsoMatrix,rig.torso);}
+  chestInverse.copy(torsoMatrix).invert();stowed=0;
   for(let n=0;n<linkSlots.length;n++){
    const j=linkSlots[n],i=n*LINK_PARTS,k=j.type==='knee';
-   localMatrix(j.MA,j.upper);localMatrix(j.MB,j.lower);
+   if(simple){j.upper.updateMatrix();j.lower.updateMatrix();j.MA.multiplyMatrices(k?hipsMatrix:torsoMatrix,j.upper.matrix);j.MB.multiplyMatrices(j.MA,j.lower.matrix);}
+   else{localMatrix(j.MA,j.upper);localMatrix(j.MB,j.lower);}
    j.A.copy(j.a).applyMatrix4(j.MA);j.B.copy(j.b).applyMatrix4(j.MB);
    const len=dir.subVectors(j.B,j.A).length();
    // If malformed imported poses cross their anchors, use the proximal

@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Iron Arena enemy motion audit</title><style>body{margin:0;background:#252b30}</style>
+<script type="module">
+const params=new URLSearchParams(location.search),root=params.get('root')??'mega-animation-baseline',tier=params.get('tier')??'standard';
+const mod=file=>import('/'+root+'/dist/'+file);
+const T=await mod('vendor/three.module.min.js'),{loadRoster}=await mod('roster-assets.js'),{makeFoundryMobs}=await mod('roster-runtime.js'),{makeCombatMobs}=await mod('combat-mobs.js'),{createArmament}=await mod('combat-art.js');
+const {ENEMY_MOVES,createCombatant,startAttack,advanceCombat}=await mod('combat-core.js'),{isoFrame}=await mod('isometric.js');
+const roster=await loadRoster(()=>{},undefined,tier),scene=new T.Scene(),mobs=makeFoundryMobs(T,scene,roster),combat=makeCombatMobs(T,scene,mobs,createArmament);
+const cam=new T.OrthographicCamera(-2.8,2.8,2.8,-2.8,.1,100),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(390,844);renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor(0x282f36,1);document.body.append(renderer.domElement);
+scene.add(new T.HemisphereLight(0xe7f0ff,0x5b4841,2.4));const sun=new T.DirectionalLight(0xffe0bc,3.3);sun.position.set(-3,7,8);scene.add(sun);const rim=new T.DirectionalLight(0x85bbff,1.8);rim.position.set(3,4,-5);scene.add(rim);
+const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshStandardMaterial({color:0x736959,roughness:.95}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const grid=new T.GridHelper(24,24,0x554e46,0x6c655c);grid.position.y=.001;scene.add(grid);
+const idMap={rook:'bellrook',ray:'lanternray'},weight={forward:{value:0},side:{value:0},impact:{value:0}};
+let target,move,actor,clock=0,frame=null,heading=0,key,reduced=false;
+function setup(name,reducedMotion=false){
+ const family=Object.keys(ENEMY_MOVES).find(id=>ENEMY_MOVES[id].some(m=>m.id===name)),id=idMap[family]??family;
+ move=ENEMY_MOVES[family].find(m=>m.id===name);
+ target=mobs.targets.find(t=>t.id===id);
+ for(const t of mobs.targets)t.group.visible=t===target;
+ combat.setTarget(null);mobs.presentCombat(null,0,0,0,0,null,0,0);
+ target.x=target.z=0;clock=0;frame=null;key=name;reduced=reducedMotion;
+ for(let i=0;i<90;i++)mobs.presentCombat(target,heading,0,0,100,null,i/60,1/60);
+ combat.setTarget(target);actor=createCombatant('preview');startAttack(actor,move,heading);
+}
+function view(angle){
+ if(angle==='game'){
+  renderer.setSize(390,844,false);
+  const f=isoFrame({x:0,z:-2,aspect:390/844,target:{x:0,z:0},zoom:100});
+  cam.left=-f.halfWidth;cam.right=f.halfWidth;cam.top=f.halfHeight;cam.bottom=-f.halfHeight;cam.near=4;cam.far=f.far;cam.position.fromArray(f.camera);cam.lookAt(...f.aim);
+ }else{
+  renderer.setSize(480,480,false);cam.left=-3;cam.right=3;cam.top=3;cam.bottom=-3;cam.near=.1;cam.far=100;
+  const yaw=angle==='side'?Math.PI/2:angle==='front'?0:Math.PI*.23;
+  cam.position.set(Math.sin(yaw)*8,angle==='side'||angle==='front'?1.2:6,Math.cos(yaw)*8);cam.lookAt(0,.9,0);
+ }
+ cam.updateProjectionMatrix();
+}
+function seek(name,t,angle,reducedMotion=false){
+ if(key!==name||t<clock-1e-9||reduced!==reducedMotion)setup(name,reducedMotion);
+ while(clock+1/60<=t+1e-9){clock+=1/60;frame=advanceCombat(actor,1/60);
+  mobs.presentCombat(target,heading,0,target.id==='lanternray'?.11*Math.sin(clock*2.1):0,actor.hp,null,clock,1/60);
+  combat.draw({target,frame,bodyId:Object.keys(idMap).find(k=>idMap[k]===target.id)??target.id,time:clock,weight,reduced,camera:cam});}
+ view(angle);
+ // Re-read current camera for halo orientation, no temporal progression.
+ combat.draw({target,frame,bodyId:Object.keys(idMap).find(k=>idMap[k]===target.id)??target.id,time:clock,weight,reduced,camera:cam});
+ scene.updateMatrixWorld(true);
+ renderer.render(scene,cam);
+ return {img:renderer.domElement.toDataURL('image/png'),clock,phase:frame?.phase??'idle',p:frame?.phaseProgress??0};
+}
+window.audit={moves:Object.values(ENEMY_MOVES).flat().map(m=>({action:m.id,duration:m.duration,windup:m.windup,active:m.active,recovery:m.recovery})),render:seek,reset(){key=null;clock=0}};
+</script>

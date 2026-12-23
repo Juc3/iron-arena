@@ -11,7 +11,7 @@ export const ART_STYLES = Object.freeze([
  Object.freeze({id:'cobalt-noir',label:'Cobalt Noir',description:'Cold blued steel, slate masonry and crisp reflections. Warm furnace lights cut through the shadows.'}),
  Object.freeze({id:'ivory-monument',label:'Ivory Monument',description:'Pale marble and brushed brass; cool enamel armor reads like a restored museum piece.'}),
  Object.freeze({id:'ember-graphic',label:'Ember Graphic',description:'Matte carbon, crimson armor and ochre accents. Strong silhouettes with subdued specular detail.'}),
- Object.freeze({id:'ink-and-brass',label:'Cel-Shaded · Ink & Brass',description:'Bold comic inks, stepped lighting, and etched shadow hatching. Keeps weather and combat cues.'})
+ Object.freeze({id:'ink-and-brass',label:'Cel-Shaded · Ink & Brass',description:'Stepped comic lighting across the Foundry, machines, equipment and atmosphere. Keeps combat cues readable.'})
 ]);
 
 const looks={
@@ -63,35 +63,42 @@ const looks={
 };
 
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const groups=(input)=>Array.isArray(input)?input:input?[input.group??input]:[];
-export function makeArtStyles(T,{arena,armor,subject,scene,renderer,sun,rim}={}){
+const groups=input=>(Array.isArray(input)?input:input?[input]:[]).map(root=>root?.group??root);
+export function makeArtStyles(T,{arena,exterior,armor,subject,scene,renderer,sun,rim,layers=[]}={}){
  const materials=new Map(), tracks=[],cel=makeCelMaterials(T);
  const tint=new T.Color(), tone=new T.Color(), hsl={h:0,s:0,l:0};
  let current=null, applied=null;
- function collect(root,side){
+ function collect(root,role){
+  let added=0;
   root?.traverse?.(obj=>{
-   if(!obj.isMesh)return;
+   if(!obj.isMesh||obj.userData?.preserveArtColor)return;
    for(const mat of Array.isArray(obj.material)?obj.material:[obj.material]){
-    if(materials.has(mat)||!mat?.isMeshStandardMaterial||mat.transparent||!mat.color)continue;
-    // Keep visor lighting, training indicators and the furnace coals unchanged.
-    if(mat.emissive?.getHex() && mat.emissiveIntensity>0)continue;
+    if(materials.has(mat)||!mat?.isMeshStandardMaterial||mat.transparent||!mat.color||mat.userData?.preserveArtColor)continue;
+    // Strong authored emitters (target/readiness colors, lamps, visors) keep
+    // their albedo plus emission. Low-glow solids such as coals still ink.
+    const emissive=Boolean(mat.emissive?.getHex()&&mat.emissiveIntensity>0);
+    const protectedTint=emissive&&mat.emissiveIntensity>=.5;
     const base={
      material:mat, color:mat.color.clone(), normalScale:mat.normalScale?.clone(),bumpScale:mat.bumpScale,
      roughness:mat.roughness, metalness:mat.metalness, env:mat.envMapIntensity,
-     ao:mat.aoMapIntensity
+     ao:mat.aoMapIntensity,role,emissive,protectedTint,conceptColor:mat.userData?.arsenalConceptColor===true
     };
     let type='masonry';
-    if(side==='armor')type=mat.metalness>=.37?'metal':'plate';
+    if(role==='actor'||role==='prop')type=mat.metalness>=.37?'metal':'plate';
     else if(mat.metalness>=.25)type='metal';
     else if(obj.geometry?.userData?.arenaSurface==='floor'||obj.geometry?.type==='CircleGeometry'||obj.geometry?.type==='RingGeometry'&&obj.geometry.parameters.outerRadius>11)type='floor';
     else if(mat.color.r>mat.color.g*1.65&&mat.color.g>mat.color.b*1.5)type='wood';
     base.type=type;
-    materials.set(mat,base);cel.add(mat);
+    materials.set(mat,base);
+    if(!protectedTint)cel.add(mat);
+    added++;
    }
   });
+  return added;
  }
+ for(const r of groups(exterior))collect(r,'exterior');
  for(const r of groups(arena))collect(r,'arena');
- for(const r of groups(armor))collect(r,'armor');
+ for(const r of groups(armor))collect(r,'actor');
  const nightReadability=makeMidnightReadability(subject,[...groups(arena),...groups(armor).filter(r=>r!==subject)]);
  // Track external writes from weather independently of the previous style output.
  function field(obj,key,kind,transform){
@@ -130,38 +137,53 @@ export function makeArtStyles(T,{arena,armor,subject,scene,renderer,sun,rim}={})
   }
  }
  function applySurfaces(look){
-  for(const b of materials.values()){
+  for(const b of materials.values())applySurface(b,look);
+ }
+ function applySurface(b,look){
    const m=b.material;
    m.color.copy(b.color);
    m.roughness=b.roughness;m.metalness=b.metalness;m.envMapIntensity=b.env;m.aoMapIntensity=b.ao;
    if(b.normalScale)m.normalScale.copy(b.normalScale);
    if(b.bumpScale!==undefined)m.bumpScale=b.bumpScale;
-   if(!look)continue;
+   const inCel=current?.id==='ink-and-brass';
+   if(!look||b.protectedTint||b.conceptColor||(b.emissive&&!inCel)||(b.role==='prop'&&!inCel))return;
    const [col,amount,saturation,roughness,normal,reflect,metal,metMix]=look.surface[b.type];
    b.color.getHSL(hsl);
-   m.color.setHSL(hsl.h,clamp(hsl.s*saturation,0,1),hsl.l).lerp(tint.setHex(col),amount);
+   // Vertex-colored armor/props already carry authored part contrast.
+   const mix=m.vertexColors&&inCel?amount*.54:amount;
+   m.color.setHSL(hsl.h,clamp(hsl.s*saturation,0,1),hsl.l).lerp(tint.setHex(col),mix);
    m.roughness=clamp(b.roughness*roughness,.23,1);
    m.metalness=T.MathUtils.lerp(b.metalness,metal,metMix);
    m.envMapIntensity=b.env*reflect;
    if(b.normalScale)m.normalScale.multiplyScalar(normal);
-   if(b.bumpScale!==undefined&&current?.id==='ink-and-brass')m.bumpScale=b.bumpScale*.10;
-  }
+   if(b.bumpScale!==undefined&&inCel)m.bumpScale=b.bumpScale*.10;
  }
  function apply(){
   const style=current??ART_STYLES[0],look=looks[style.id];
-  if(applied!==style.id){cel.set(style.id==='ink-and-brass');applySurfaces(look);applied=style.id;}
+  if(applied!==style.id){
+   const active=style.id==='ink-and-brass';
+   cel.set(active);applySurfaces(look);
+   for(const layer of layers)layer?.setCel?.(active);
+   applied=style.id;
+  }
   applyLights(look);
   return style;
  }
  function set(id){current=ART_STYLES.find(s=>s.id===id)??ART_STYLES[0];return apply();}
- // Runtime props keep their authored PBR palette outside Ink & Brass. Register
- // shared Standard materials only; emissives, transparency and cues are untouched.
- function registerProp(root){root?.traverse?.(obj=>{
-  if(!obj.isMesh)return;
-  for(const mat of Array.isArray(obj.material)?obj.material:[obj.material]){
-   if(mat?.emissive?.getHex()&&mat.emissiveIntensity>0)continue;
-   cel.add(mat);
-  }
- });}
- return {set,apply,registerProp,setSubjectRim:nightReadability.set,stats:()=>({style:current?.id??ART_STYLES[0].id,materials:materials.size,extraPasses:0})};
+ // Equipped gear can be built after the style is selected. Keep the original
+ // colors for every other preset and restore exactly on exit from Ink & Brass.
+ function registerProp(root){
+  const start=materials.size;
+  if(!collect(root,'prop'))return;
+  if(current?.id!=='ink-and-brass')return;
+  let i=0;
+  for(const b of materials.values())if(i++>=start)applySurface(b,looks[current.id]);
+ }
+ function stats(){
+  const coverage={arena:0,exterior:0,actor:0,prop:0};
+  let preservedCues=0;
+  for(const b of materials.values())if(b.protectedTint)preservedCues++;else coverage[b.role]++;
+  return {style:current?.id??ART_STYLES[0].id,materials:materials.size,coverage,preservedCues,extraPasses:0};
+ }
+ return {set,apply,registerProp,setSubjectRim:nightReadability.set,stats};
 }

@@ -1,0 +1,441 @@
+{
+  "engine": "Playwright Linux WPE WebKit",
+  "physicalIOS": false,
+  "checks": {
+    "boot": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "viewport": [
+        390,
+        844
+      ],
+      "webgl": true,
+      "gameplayReady": true
+    },
+    "joystick": {
+      "pointer": "mouse drag through actual PointerEvent/capture handlers",
+      "held": true,
+      "distance": 0.8362576141533642,
+      "analog": [
+        -0.0010200606729731145,
+        0.9999994797379764
+      ],
+      "released": true
+    },
+    "roll": {
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.3259999999999983,
+      "realComposites": [
+        "before",
+        "first",
+        "release",
+        "mid",
+        "after"
+      ],
+      "rendererResources": {
+        "before": {
+          "programs": 27,
+          "geometries": 108,
+          "textures": 19,
+          "calls": 147
+        },
+        "first": {
+          "programs": 27,
+          "geometries": 108,
+          "textures": 19,
+          "calls": 146
+        },
+        "release": {
+          "programs": 27,
+          "geometries": 110,
+          "textures": 19,
+          "calls": 144
+        },
+        "mid": {
+          "programs": 27,
+          "geometries": 111,
+          "textures": 19,
+          "calls": 145
+        },
+        "after": {
+          "programs": 27,
+          "geometries": 111,
+          "textures": 19,
+          "calls": 147
+        }
+      },
+      "rollVisual": {
+        "before": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            false,
+            true
+          ]
+        },
+        "first": {
+          "u": 0.07352941176470588,
+          "propVisible": true,
+          "propParentScale": [
+            0.1048277314339604,
+            1,
+            0.1048277314339604
+          ],
+          "grips": [
+            false,
+            true
+          ]
+        },
+        "release": {
+          "u": 0.14705882352941174,
+          "propVisible": true,
+          "propParentScale": [
+            0.4177017553999257,
+            0.3480847961666047,
+            0.4177017553999258
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "mid": {
+          "u": 0.4656862745098039,
+          "propVisible": true,
+          "propParentScale": [
+            0.6000000000000001,
+            0.4999999999999999,
+            0.6
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "after": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "camera": {
+      "pointer": "mouse drag through actual PointerEvent handler",
+      "before": 100,
+      "after": 130,
+      "yawUnchanged": true,
+      "elevationUnchanged": true
+    },
+    "lock": {
+      "touch": true,
+      "target": "rook",
+      "selected": "bellrook",
+      "ringOrButton": "true"
+    },
+    "approach": {
+      "distanceToEnemy": 2.0502466412693794
+    },
+    "attack": {
+      "touch": true,
+      "phases": [
+        "windup",
+        "active",
+        "recovery",
+        "idle"
+      ],
+      "last": null,
+      "confirmedDuringAction": true,
+      "hitDelta": 2,
+      "enemyHPBefore": 85,
+      "enemyHPAfter": 38,
+      "linkAttempted": true,
+      "linkObserved": true,
+      "linkMoves": [
+        "rivet-sweep",
+        "rivet-return"
+      ]
+    },
+    "cast": {
+      "touch": true,
+      "pendingSeen": true,
+      "enemyHPBefore": 38,
+      "enemyHPAfter": 23,
+      "reserveBefore": 86.30000000000004,
+      "reserveAfter": 86.23333333333343
+    },
+    "final": {
+      "weapon": "rivet",
+      "x": 4.456442746964043,
+      "z": -2.5449710056159134,
+      "rollTime": null,
+      "rolls": 1,
+      "heading": 0.7843232950451356,
+      "hp": 84,
+      "stamina": 86.71666666666677,
+      "phase": "idle",
+      "action": null,
+      "confirmedHit": false,
+      "enemy": "rook",
+      "enemyHP": 23,
+      "enemyScreen": {
+        "x": 195.0563278648771,
+        "y": 388.1685543385745
+      },
+      "steerTo": {
+        "x": 0.0010748681453391796,
+        "y": -0.9999994223290681,
+        "distance": 2.047548387082726
+      },
+      "locked": "bellrook",
+      "cameraYaw": 0.7853981633974483,
+      "cameraZoom": 100,
+      "cameraElevation": 0.6154797086703874,
+      "stickX": 0,
+      "stickZ": 0,
+      "stickHeld": false,
+      "castPending": false,
+      "castEffect": null,
+      "hitCount": 2,
+      "rollVisual": {
+        "u": null,
+        "propVisible": true,
+        "propParentScale": [
+          1,
+          1,
+          1
+        ],
+        "grips": [
+          false,
+          true
+        ]
+      },
+      "renderer": {
+        "programs": 38,
+        "geometries": 155,
+        "textures": 19,
+        "calls": 192
+      }
+    },
+    "anvilRoll": {
+      "equipped": "anvil",
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.350000000000003,
+      "rendererResources": {
+        "before": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 150
+        },
+        "first": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 140
+        },
+        "release": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 146
+        },
+        "mid": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 147
+        },
+        "after": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 151
+        }
+      },
+      "rollVisual": {
+        "before": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            true,
+            true
+          ]
+        },
+        "first": {
+          "u": 0.04901960784313725,
+          "propVisible": false,
+          "propParentScale": null,
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "release": {
+          "u": 0.12254901960784312,
+          "propVisible": true,
+          "propParentScale": [
+            0.1012449399100307,
+            0.11017831696091579,
+            0.10124493991003071
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "mid": {
+          "u": 0.4411764705882352,
+          "propVisible": true,
+          "propParentScale": [
+            0.34000000000000014,
+            0.37,
+            0.34
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "after": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            true,
+            true
+          ]
+        }
+      }
+    },
+    "aegisRoll": {
+      "equipped": "aegis",
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.373999999999999,
+      "rendererResources": {
+        "before": {
+          "programs": 38,
+          "geometries": 168,
+          "textures": 19,
+          "calls": 147
+        },
+        "first": {
+          "programs": 38,
+          "geometries": 168,
+          "textures": 19,
+          "calls": 140
+        },
+        "release": {
+          "programs": 38,
+          "geometries": 168,
+          "textures": 19,
+          "calls": 145
+        },
+        "mid": {
+          "programs": 38,
+          "geometries": 168,
+          "textures": 19,
+          "calls": 146
+        },
+        "after": {
+          "programs": 38,
+          "geometries": 168,
+          "textures": 19,
+          "calls": 148
+        }
+      },
+      "rollVisual": {
+        "before": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            true,
+            false
+          ]
+        },
+        "first": {
+          "u": 0.04901960784313725,
+          "propVisible": false,
+          "propParentScale": null,
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "release": {
+          "u": 0.14705882352941174,
+          "propVisible": true,
+          "propParentScale": [
+            0.38289327578326526,
+            0.38289327578326526,
+            0.4037783635532614
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "mid": {
+          "u": 0.4411764705882352,
+          "propVisible": true,
+          "propParentScale": [
+            0.55,
+            0.55,
+            0.58
+          ],
+          "grips": [
+            false,
+            false
+          ]
+        },
+        "after": {
+          "u": null,
+          "propVisible": true,
+          "propParentScale": [
+            1,
+            1,
+            1
+          ],
+          "grips": [
+            true,
+            false
+          ]
+        }
+      }
+    }
+  },
+  "errors": [],
+  "version": "26.5",
+  "passed": true
+}

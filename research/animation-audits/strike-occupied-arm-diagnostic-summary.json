@@ -1,0 +1,43 @@
+{
+  "scope": "Actual Standard GLB discrete transformed vertex-in-mesh tests. Forearm descendants vs nonadjacent torso, hips, head and legs; exclude direct shoulder joint attachments. Counts are sample vertices/pairs, not physical volume. Known occupied issue is diagnostic, not a pass condition in this version.",
+  "r4a": {
+    "samples": 428,
+    "occupiedFrames": 224,
+    "freeFrames": 30,
+    "occupiedPairs": 2449,
+    "freePairs": 108,
+    "occupiedVertices": 284599,
+    "freeVertices": 6341
+  },
+  "r4b": {
+    "samples": 428,
+    "occupiedFrames": 224,
+    "freeFrames": 0,
+    "occupiedPairs": 2452,
+    "freePairs": 0,
+    "occupiedVertices": 284346,
+    "freeVertices": 0
+  },
+  "twoHandedActiveDenseBaseline": {
+    "samples": 220,
+    "occupiedFrames": 218,
+    "freeFrames": 0,
+    "occupiedPairs": 2328,
+    "freePairs": 0,
+    "occupiedVertices": 296994,
+    "freeVertices": 0
+  },
+  "freeArmEveryTick": {
+    "standard": {
+      "samples": 3648,
+      "failures": [],
+      "freeFailures": []
+    },
+    "ultra": {
+      "samples": 3648,
+      "failures": [],
+      "freeFailures": []
+    }
+  },
+  "conclusion": "R4B removes sampled free-arm overlap; occupied support-arm overlap inherited, no new occupied affected frames. Visual prop containment is not universal armor clearance. Active two-handed refit remains unresolved under exact fixed mount constraints."
+}

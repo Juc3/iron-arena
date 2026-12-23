@@ -1,0 +1,806 @@
+{
+  "checks": 80,
+  "rendered": 1118,
+  "results": [
+    {
+      "label": "rivet fresh ready",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet mid roll",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet paused roll",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet paused equip to anvil",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil completed roll",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet visibility resumed",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.4656862745098039,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet visibility end",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet interrupted into Free",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": false,
+      "mode": "free",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "rivet returned from Free",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet mid-roll defeat",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet mid-roll reset",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet interrupted into Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "rail",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet restored after Rail",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil fresh ready",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil mid roll",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil paused roll",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil paused equip to survey",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey completed roll",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil visibility resumed",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.4656862745098039,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil visibility end",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil interrupted into Free",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": false,
+      "mode": "free",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "anvil returned from Free",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil mid-roll defeat",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil mid-roll reset",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil interrupted into Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "rail",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil restored after Rail",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey fresh ready",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey mid roll",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey paused roll",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey paused equip to weavers",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers completed roll",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "survey visibility resumed",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.4656862745098039,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey visibility end",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey interrupted into Free",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": false,
+      "mode": "free",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "survey returned from Free",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey mid-roll defeat",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey mid-roll reset",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey interrupted into Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "rail",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey restored after Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "weavers fresh ready",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers mid roll",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers paused roll",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers paused equip to aegis",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis completed roll",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "weavers visibility resumed",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.4656862745098039,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers visibility end",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers interrupted into Free",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": false,
+      "mode": "free",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "weavers returned from Free",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers mid-roll defeat",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers mid-roll reset",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers interrupted into Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "rail",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "weavers restored after Rail",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "aegis fresh ready",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis mid roll",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.3676470588235293,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis paused roll",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.41666666666666663,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis paused equip to rivet",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.41666666666666663,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet completed roll",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis visibility resumed",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.4656862745098039,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis visibility end",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis interrupted into Free",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": false,
+      "mode": "free",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 0
+    },
+    {
+      "label": "aegis returned from Free",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis mid-roll defeat",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis mid-roll reset",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis interrupted into Rail",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "rail",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis restored after Rail",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet context restored",
+      "weapon": "rivet",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet context end",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "rivet reset while context lost",
+      "weapon": "rivet",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil context restored",
+      "weapon": "anvil",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil context end",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "anvil reset while context lost",
+      "weapon": "anvil",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey context restored",
+      "weapon": "survey",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey context end",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "survey reset while context lost",
+      "weapon": "survey",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "weavers context restored",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 2,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers context end",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "weavers reset while context lost",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "aegis context restored",
+      "weapon": "aegis",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.392156862745098,
+      "latches": 1,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis context end",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    },
+    {
+      "label": "aegis reset while context lost",
+      "weapon": "aegis",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 1
+    }
+  ]
+}

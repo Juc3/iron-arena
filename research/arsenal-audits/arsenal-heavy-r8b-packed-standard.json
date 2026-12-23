@@ -1,0 +1,42 @@
+{
+  "tier": "standard",
+  "heroTriangles": 65552,
+  "count": 112,
+  "grips": 224,
+  "maxError": 6.304854800243424e-16,
+  "minDot": 0.9999999999999998,
+  "geometryRows": [
+    {
+      "id": "carillon-maul",
+      "triangles": 19546,
+      "meshes": 13,
+      "depth": 0.7329999804496765
+    },
+    {
+      "id": "lantern-glaive",
+      "triangles": 17152,
+      "meshes": 9,
+      "depth": 0.13199999928474426
+    }
+  ],
+  "rows": [
+    {
+      "id": "carillon-maul",
+      "family": "anvil",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    },
+    {
+      "id": "lantern-glaive",
+      "family": "survey",
+      "samples": 56,
+      "oldFailures": 0,
+      "flags": 0,
+      "newOnly": 0,
+      "flagsDetail": []
+    }
+  ]
+}

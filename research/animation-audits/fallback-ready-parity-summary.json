@@ -1,0 +1,314 @@
+{
+  "total": 1124,
+  "grips": 2248,
+  "plants": 960,
+  "matrixMismatch": 0,
+  "meshMismatch": 0,
+  "weaponReadySha256": "a68407fbae6610f582daa47aa44fee95ba7d3338e493a594ae39bb4022140d4a",
+  "rows": [
+    {
+      "kind": "sequence",
+      "weapon": "anvil",
+      "tier": "standard",
+      "matched": 174,
+      "maxGrip": 6.473657049138938e-16,
+      "maxPlant": 3.9350319887992495e-16,
+      "oldOverlap": {
+        "n": 174,
+        "left": 174,
+        "right": 0,
+        "prop": 0
+      },
+      "newOverlap": {
+        "n": 174,
+        "left": 174,
+        "right": 0,
+        "prop": 0
+      },
+      "traceSha256": "55060a33fc55b58afb803075bd35c946ca9426c49700258a46434314b3299d7d",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "anvil/idle-anvil-drop/0/76/ready visible arm enters chest/hip: elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "sequence",
+      "weapon": "anvil",
+      "tier": "ultra",
+      "matched": 174,
+      "maxGrip": 6.473657049138938e-16,
+      "maxPlant": 3.9350319887992495e-16,
+      "oldOverlap": {
+        "n": 174,
+        "left": 174,
+        "right": 0,
+        "prop": 0
+      },
+      "newOverlap": {
+        "n": 174,
+        "left": 174,
+        "right": 0,
+        "prop": 0
+      },
+      "traceSha256": "55060a33fc55b58afb803075bd35c946ca9426c49700258a46434314b3299d7d",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "anvil/idle-anvil-drop/0/76/ready visible arm enters chest/hip: elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "sequence",
+      "weapon": "survey",
+      "tier": "standard",
+      "matched": 144,
+      "maxGrip": 7.364386412590295e-16,
+      "maxPlant": 3.1646225226420963e-16,
+      "oldOverlap": {
+        "n": 144,
+        "left": 144,
+        "right": 0,
+        "prop": 0
+      },
+      "newOverlap": {
+        "n": 144,
+        "left": 144,
+        "right": 0,
+        "prop": 0
+      },
+      "traceSha256": "99b9d9b96607c8b700f7829c30ddb3d0660e1152c4236a8c23c4399d6c24e666",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "survey/idle-survey-thrust/0/53/ready visible arm enters chest/hip: elbow_L｜Praetor｜blue-grey_glazed_ceramic / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "sequence",
+      "weapon": "survey",
+      "tier": "ultra",
+      "matched": 144,
+      "maxGrip": 7.364386412590295e-16,
+      "maxPlant": 3.1646225226420963e-16,
+      "oldOverlap": {
+        "n": 144,
+        "left": 144,
+        "right": 0,
+        "prop": 0
+      },
+      "newOverlap": {
+        "n": 144,
+        "left": 144,
+        "right": 0,
+        "prop": 0
+      },
+      "traceSha256": "99b9d9b96607c8b700f7829c30ddb3d0660e1152c4236a8c23c4399d6c24e666",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "survey/idle-survey-thrust/0/53/ready visible arm enters chest/hip: elbow_L｜Praetor｜blue-grey_glazed_ceramic / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "overlay-",
+      "weapon": "anvil",
+      "tier": "standard",
+      "matched": 122,
+      "maxGrip": 6.758924343478424e-16,
+      "maxPlant": 4.652682298944613e-16,
+      "oldOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "newOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "traceSha256": "90c424f9148ef8e26d8ba004fb0246db19a9ee4e673f49e8c83a40d7acc926cd",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "anvil idle collar-check/1/192/0 visible arm enters chest/hip: elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "overlay-",
+      "weapon": "anvil",
+      "tier": "ultra",
+      "matched": 122,
+      "maxGrip": 6.758924343478424e-16,
+      "maxPlant": 4.652682298944613e-16,
+      "oldOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "newOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "traceSha256": "90c424f9148ef8e26d8ba004fb0246db19a9ee4e673f49e8c83a40d7acc926cd",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "anvil idle collar-check/1/192/0 visible arm enters chest/hip: elbow_L｜Praetor｜oxblood_vitreous_enamel / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "overlay-",
+      "weapon": "survey",
+      "tier": "standard",
+      "matched": 122,
+      "maxGrip": 7.385278330912554e-16,
+      "maxPlant": 4.726604209672303e-16,
+      "oldOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "newOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "traceSha256": "3c6f69189c14e08cf0f62979723134c16dfd97c6c0c29c7c0196aa6da5054dd5",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "survey idle collar-check/1/192/0 visible arm enters chest/hip: elbow_L｜Praetor｜blue-grey_glazed_ceramic / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    },
+    {
+      "kind": "overlay-",
+      "weapon": "survey",
+      "tier": "ultra",
+      "matched": 122,
+      "maxGrip": 7.385278330912554e-16,
+      "maxPlant": 4.726604209672303e-16,
+      "oldOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "newOverlap": {
+        "idle": {
+          "n": 64,
+          "arm": 64,
+          "prop": 0
+        },
+        "cast": {
+          "n": 48,
+          "arm": 48,
+          "prop": 0
+        },
+        "charge": {
+          "n": 10,
+          "arm": 10,
+          "prop": 0
+        }
+      },
+      "traceSha256": "3c6f69189c14e08cf0f62979723134c16dfd97c6c0c29c7c0196aa6da5054dd5",
+      "firstExistingOverlap": [
+        {
+          "side": -1,
+          "error": "survey idle collar-check/1/192/0 visible arm enters chest/hip: elbow_L｜Praetor｜blue-grey_glazed_ceramic / torso｜Praetor｜blue-grey_glazed_ceramic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Renderer b'llvmpipe (LLVM 19.1.7, 256 bits)' Version b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1'
+COMPILED BRIGHT
+COMPILED BLUR
+COMPILED OUTPUT
+BRIGHT max 0.52490234375 BLOOM center [0.09326171875, 0.046630859375, 0.01165771484375] corner [0.0, 0.0, 0.0] OUTPUT dark [0.461181640625, 0.492919921875, 0.52197265625] red cue [0.97998046875, 0.29736328125, 0.2841796875]
+locs [('blurStrength', 6), ('depthMap', 3), ('previousClipFromCurrent', 10), ('texel', 4)]
+old matrix [[1.     0.     0.     0.    ]
+ [0.     1.     0.     0.    ]
+ [0.     0.     1.     0.    ]
+ [0.0625 0.     0.     1.    ]]
+Motion max channel delta 0.4543457 changed pixels 18
+Renderer b'llvmpipe (LLVM 19.1.7, 256 bits)' Version b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1'
+COMPILED BRIGHT
+COMPILED BLUR
+COMPILED OUTPUT
+COMPILED contact
+COMPILED lock
+COMPILED machine

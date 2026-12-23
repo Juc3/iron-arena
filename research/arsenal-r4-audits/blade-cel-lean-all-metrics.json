@@ -1,0 +1,602 @@
+[
+  {
+    "id": "sunken-crown",
+    "angle": "front",
+    "mode": "base",
+    "luma": 0.37161917139237616,
+    "saturation": 0.5551105909644972,
+    "redBlue": 2.1677524599431885,
+    "darkFraction": 0.03699510121083279,
+    "maskPixels": 43276
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "front",
+    "mode": "mild",
+    "luma": 0.4837523554603467,
+    "saturation": 0.4777086463119738,
+    "redBlue": 1.8859654073272565,
+    "darkFraction": 0.0037896293557630094,
+    "maskPixels": 43276
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "front",
+    "mode": "v2",
+    "luma": 0.45085537677905063,
+    "saturation": 0.3771593265028857,
+    "redBlue": 1.5736854252638868,
+    "darkFraction": 0.00912746094833164,
+    "maskPixels": 43276
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "front",
+    "mode": "pbr",
+    "luma": 0.21379464736148646,
+    "saturation": 0.63499475928344,
+    "redBlue": 2.55655722717532,
+    "darkFraction": 0.3744338663462427,
+    "maskPixels": 43276
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "front",
+    "mode": "base",
+    "luma": 0.4941681132228918,
+    "saturation": 0.4554452995201673,
+    "redBlue": 1.7118970765303474,
+    "darkFraction": 0.03103829669570026,
+    "maskPixels": 28932
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "front",
+    "mode": "mild",
+    "luma": 0.5873854406681793,
+    "saturation": 0.38860485878518564,
+    "redBlue": 1.565545419551718,
+    "darkFraction": 0.002834231992257708,
+    "maskPixels": 28932
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "front",
+    "mode": "v2",
+    "luma": 0.5733287079643138,
+    "saturation": 0.3093551242229055,
+    "redBlue": 1.332380099730672,
+    "darkFraction": 0.00774229227153325,
+    "maskPixels": 28932
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "front",
+    "mode": "pbr",
+    "luma": 0.3271358947145843,
+    "saturation": 0.5453582175156261,
+    "redBlue": 1.8866956022332484,
+    "darkFraction": 0.19158716991566432,
+    "maskPixels": 28932
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "front",
+    "mode": "base",
+    "luma": 0.5187311812605807,
+    "saturation": 0.41816937479507665,
+    "redBlue": 1.6116548329516338,
+    "darkFraction": 0.025399065173295706,
+    "maskPixels": 11339
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "front",
+    "mode": "mild",
+    "luma": 0.6068562967651122,
+    "saturation": 0.35085992338571387,
+    "redBlue": 1.4819834234006708,
+    "darkFraction": 0.0016756327718493694,
+    "maskPixels": 11339
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "front",
+    "mode": "v2",
+    "luma": 0.5982440774768325,
+    "saturation": 0.24719933404620642,
+    "redBlue": 1.2798873350102564,
+    "darkFraction": 0.005291471911103272,
+    "maskPixels": 11339
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "front",
+    "mode": "pbr",
+    "luma": 0.35554424116661393,
+    "saturation": 0.5027381569534752,
+    "redBlue": 1.8316805050435738,
+    "darkFraction": 0.1896110768145339,
+    "maskPixels": 11339
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "front",
+    "mode": "base",
+    "luma": 0.32556693365898115,
+    "saturation": 0.5176448354403942,
+    "redBlue": 1.9133531749017956,
+    "darkFraction": 0.1262219728522411,
+    "maskPixels": 46339
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "front",
+    "mode": "mild",
+    "luma": 0.42445099005665404,
+    "saturation": 0.44331284809904986,
+    "redBlue": 1.7152074448673447,
+    "darkFraction": 0.027687261270204364,
+    "maskPixels": 46339
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "front",
+    "mode": "v2",
+    "luma": 0.39568775674917456,
+    "saturation": 0.314273029885256,
+    "redBlue": 1.4016383304704028,
+    "darkFraction": 0.055158721595200584,
+    "maskPixels": 46339
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "front",
+    "mode": "pbr",
+    "luma": 0.19810031059256825,
+    "saturation": 0.5709562741261677,
+    "redBlue": 2.1027795029855403,
+    "darkFraction": 0.5114482401432918,
+    "maskPixels": 46339
+  },
+  {
+    "id": "thornwheel",
+    "angle": "front",
+    "mode": "base",
+    "luma": 0.2036933691084067,
+    "saturation": 0.23567881455106626,
+    "redBlue": 0.9422848519131581,
+    "darkFraction": 0.42349313474517103,
+    "maskPixels": 17188
+  },
+  {
+    "id": "thornwheel",
+    "angle": "front",
+    "mode": "mild",
+    "luma": 0.3372240025644887,
+    "saturation": 0.21893372294279603,
+    "redBlue": 1.1075386927924302,
+    "darkFraction": 0.09361182220153595,
+    "maskPixels": 17188
+  },
+  {
+    "id": "thornwheel",
+    "angle": "front",
+    "mode": "v2",
+    "luma": 0.2964469799723473,
+    "saturation": 0.378117279285804,
+    "redBlue": 1.3948397419326752,
+    "darkFraction": 0.2510472422620433,
+    "maskPixels": 17188
+  },
+  {
+    "id": "thornwheel",
+    "angle": "front",
+    "mode": "pbr",
+    "luma": 0.1137199582928354,
+    "saturation": 0.3210319179949436,
+    "redBlue": 1.0463418129980204,
+    "darkFraction": 0.7454619501978125,
+    "maskPixels": 17188
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "side",
+    "mode": "base",
+    "luma": 0.2925322984588313,
+    "saturation": 0.4805700335172641,
+    "redBlue": 2.081168004519608,
+    "darkFraction": 0.280017258382643,
+    "maskPixels": 16224
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "side",
+    "mode": "mild",
+    "luma": 0.4085427631782496,
+    "saturation": 0.4100054684640456,
+    "redBlue": 1.7691459775763818,
+    "darkFraction": 0.09146942800788954,
+    "maskPixels": 16224
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "side",
+    "mode": "v2",
+    "luma": 0.3668991332134432,
+    "saturation": 0.3545149003867669,
+    "redBlue": 1.50983124109445,
+    "darkFraction": 0.19175295857988164,
+    "maskPixels": 16224
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "side",
+    "mode": "pbr",
+    "luma": 0.1678088238194686,
+    "saturation": 0.5624257173744648,
+    "redBlue": 2.289757602508157,
+    "darkFraction": 0.48674802761341224,
+    "maskPixels": 16224
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "side",
+    "mode": "base",
+    "luma": 0.2945388109260402,
+    "saturation": 0.4532361164437052,
+    "redBlue": 1.9706548920531661,
+    "darkFraction": 0.32182537191638944,
+    "maskPixels": 15931
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "side",
+    "mode": "mild",
+    "luma": 0.40578909128951934,
+    "saturation": 0.3838465475152065,
+    "redBlue": 1.688065717965739,
+    "darkFraction": 0.11311279894545226,
+    "maskPixels": 15931
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "side",
+    "mode": "v2",
+    "luma": 0.3659857947201227,
+    "saturation": 0.32510900595534437,
+    "redBlue": 1.4184723769934178,
+    "darkFraction": 0.24041177578306447,
+    "maskPixels": 15931
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "side",
+    "mode": "pbr",
+    "luma": 0.16431231519260145,
+    "saturation": 0.5126684839970935,
+    "redBlue": 2.3087583584966516,
+    "darkFraction": 0.4991525955683887,
+    "maskPixels": 15931
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "side",
+    "mode": "base",
+    "luma": 0.3580751862991634,
+    "saturation": 0.43905112267211754,
+    "redBlue": 1.6983389273115732,
+    "darkFraction": 0.25493952820021554,
+    "maskPixels": 8351
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "side",
+    "mode": "mild",
+    "luma": 0.4648601653435892,
+    "saturation": 0.3698108090022794,
+    "redBlue": 1.5382070285721676,
+    "darkFraction": 0.0631062148245719,
+    "maskPixels": 8351
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "side",
+    "mode": "v2",
+    "luma": 0.43196015252370856,
+    "saturation": 0.30924654001243274,
+    "redBlue": 1.335744606573302,
+    "darkFraction": 0.1468087654173153,
+    "maskPixels": 8351
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "side",
+    "mode": "pbr",
+    "luma": 0.2366787288125644,
+    "saturation": 0.5128723213623851,
+    "redBlue": 1.8459551016561044,
+    "darkFraction": 0.4024667704466531,
+    "maskPixels": 8351
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "side",
+    "mode": "base",
+    "luma": 0.2292225632822992,
+    "saturation": 0.44067603277052325,
+    "redBlue": 1.982617466106274,
+    "darkFraction": 0.40215753424657535,
+    "maskPixels": 29200
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "side",
+    "mode": "mild",
+    "luma": 0.3281697975020145,
+    "saturation": 0.37650939332940037,
+    "redBlue": 1.704002234020228,
+    "darkFraction": 0.23404109589041097,
+    "maskPixels": 29200
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "side",
+    "mode": "v2",
+    "luma": 0.28650172301907056,
+    "saturation": 0.30301002386938625,
+    "redBlue": 1.419959099569997,
+    "darkFraction": 0.3304794520547945,
+    "maskPixels": 29200
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "side",
+    "mode": "pbr",
+    "luma": 0.1291649577759871,
+    "saturation": 0.4849226279547782,
+    "redBlue": 2.1930982990364027,
+    "darkFraction": 0.6647945205479452,
+    "maskPixels": 29200
+  },
+  {
+    "id": "thornwheel",
+    "angle": "side",
+    "mode": "base",
+    "luma": 0.28665119994971966,
+    "saturation": 0.2681660401029035,
+    "redBlue": 1.061776867322508,
+    "darkFraction": 0.12333053499198657,
+    "maskPixels": 13103
+  },
+  {
+    "id": "thornwheel",
+    "angle": "side",
+    "mode": "mild",
+    "luma": 0.40603958015901165,
+    "saturation": 0.22803693168886757,
+    "redBlue": 1.142878825864095,
+    "darkFraction": 0.013584675265206441,
+    "maskPixels": 13103
+  },
+  {
+    "id": "thornwheel",
+    "angle": "side",
+    "mode": "v2",
+    "luma": 0.39128128035339915,
+    "saturation": 0.3749457665265643,
+    "redBlue": 1.4800032049501914,
+    "darkFraction": 0.022132336106235214,
+    "maskPixels": 13103
+  },
+  {
+    "id": "thornwheel",
+    "angle": "side",
+    "mode": "pbr",
+    "luma": 0.16904034819147837,
+    "saturation": 0.35977351394275775,
+    "redBlue": 1.3157842559817121,
+    "darkFraction": 0.6565671983515226,
+    "maskPixels": 13103
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "back",
+    "mode": "base",
+    "luma": 0.16284153133980864,
+    "saturation": 0.24553927781319287,
+    "redBlue": 0.8139160996214317,
+    "darkFraction": 0.5388682745825603,
+    "maskPixels": 43120
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "back",
+    "mode": "mild",
+    "luma": 0.29199609438320784,
+    "saturation": 0.16946922420644203,
+    "redBlue": 0.9946148669568461,
+    "darkFraction": 0.13601576994434136,
+    "maskPixels": 43120
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "back",
+    "mode": "v2",
+    "luma": 0.24843329013423548,
+    "saturation": 0.27471380895637004,
+    "redBlue": 1.256137370567255,
+    "darkFraction": 0.2924165120593692,
+    "maskPixels": 43120
+  },
+  {
+    "id": "sunken-crown",
+    "angle": "back",
+    "mode": "pbr",
+    "luma": 0.07846365091491142,
+    "saturation": 0.28040844741997745,
+    "redBlue": 0.8992919532810199,
+    "darkFraction": 0.8547773654916512,
+    "maskPixels": 43120
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "back",
+    "mode": "base",
+    "luma": 0.272099548017073,
+    "saturation": 0.2550103749922701,
+    "redBlue": 0.801832690351825,
+    "darkFraction": 0.34252459470694196,
+    "maskPixels": 28868
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "back",
+    "mode": "mild",
+    "luma": 0.4012211217794586,
+    "saturation": 0.1997313015396072,
+    "redBlue": 0.9495177545062037,
+    "darkFraction": 0.09688928917832895,
+    "maskPixels": 28868
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "back",
+    "mode": "v2",
+    "luma": 0.3716497534416288,
+    "saturation": 0.28490637777504585,
+    "redBlue": 1.1150037308964282,
+    "darkFraction": 0.2193778578356658,
+    "maskPixels": 28868
+  },
+  {
+    "id": "ashglass-crescent",
+    "angle": "back",
+    "mode": "pbr",
+    "luma": 0.1689895154414821,
+    "saturation": 0.3078549704831899,
+    "redBlue": 0.8007720045821055,
+    "darkFraction": 0.5612096438963559,
+    "maskPixels": 28868
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "back",
+    "mode": "base",
+    "luma": 0.2813016090588582,
+    "saturation": 0.2617038140010787,
+    "redBlue": 0.7942836246987375,
+    "darkFraction": 0.32515500442869794,
+    "maskPixels": 11290
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "back",
+    "mode": "mild",
+    "luma": 0.4175838948227653,
+    "saturation": 0.17910314645698575,
+    "redBlue": 0.9422528630561859,
+    "darkFraction": 0.07254207263064659,
+    "maskPixels": 11290
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "back",
+    "mode": "v2",
+    "luma": 0.3883038464023342,
+    "saturation": 0.19332929864838233,
+    "redBlue": 1.0812986813664676,
+    "darkFraction": 0.17608503100088574,
+    "maskPixels": 11290
+  },
+  {
+    "id": "oathglass-rapier",
+    "angle": "back",
+    "mode": "pbr",
+    "luma": 0.17352479751298214,
+    "saturation": 0.31486433953181564,
+    "redBlue": 0.8194165288052708,
+    "darkFraction": 0.5232063773250665,
+    "maskPixels": 11290
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "back",
+    "mode": "base",
+    "luma": 0.14714792082606987,
+    "saturation": 0.29875479651928716,
+    "redBlue": 0.7447800538322498,
+    "darkFraction": 0.6141408901281802,
+    "maskPixels": 46263
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "back",
+    "mode": "mild",
+    "luma": 0.25843699357424915,
+    "saturation": 0.1974670599683055,
+    "redBlue": 0.9077385801485259,
+    "darkFraction": 0.3046927350150228,
+    "maskPixels": 46263
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "back",
+    "mode": "v2",
+    "luma": 0.22181150681122808,
+    "saturation": 0.19503232225830433,
+    "redBlue": 1.1149905334239985,
+    "darkFraction": 0.42323238873397745,
+    "maskPixels": 46263
+  },
+  {
+    "id": "eclipse-talon",
+    "angle": "back",
+    "mode": "pbr",
+    "luma": 0.0771148078780612,
+    "saturation": 0.320565185899292,
+    "redBlue": 0.7916403500658467,
+    "darkFraction": 0.8424442859304412,
+    "maskPixels": 46263
+  },
+  {
+    "id": "thornwheel",
+    "angle": "back",
+    "mode": "base",
+    "luma": 0.41861848194486545,
+    "saturation": 0.5226486417656409,
+    "redBlue": 2.022502902282799,
+    "darkFraction": 0.041924836412067866,
+    "maskPixels": 17269
+  },
+  {
+    "id": "thornwheel",
+    "angle": "back",
+    "mode": "mild",
+    "luma": 0.5230705625744421,
+    "saturation": 0.45762105757548693,
+    "redBlue": 1.8079198216503272,
+    "darkFraction": 0.006138166657015462,
+    "maskPixels": 17269
+  },
+  {
+    "id": "thornwheel",
+    "angle": "back",
+    "mode": "v2",
+    "luma": 0.4980962786541451,
+    "saturation": 0.41358747265365703,
+    "redBlue": 1.5991481919800508,
+    "darkFraction": 0.010597023568243673,
+    "maskPixels": 17269
+  },
+  {
+    "id": "thornwheel",
+    "angle": "back",
+    "mode": "pbr",
+    "luma": 0.25703136650850045,
+    "saturation": 0.6218188054918311,
+    "redBlue": 2.4460389793525215,
+    "darkFraction": 0.30679251838554633,
+    "maskPixels": 17269
+  }
+]

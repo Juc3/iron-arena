@@ -1,0 +1,58 @@
+--- a/dist/combat-pose.js
++++ b/dist/combat-pose.js
+@@ -5,7 +5,7 @@
+ import {applyPerformanceGrip,applyPerformanceCounterarm,applyPerformanceHead} from './forge-performance-variants.js';
+ import {applyForgeCastGrip,applyForgeCastFreeArm} from './forge-cast-art.js';
+ import {sampleCounterarm} from './forge-counterarm.js';
+-import {applyWeaponReady} from './weapon-ready.js';
++import {applyWeaponReady,applyReadySupportFit,readySupportWeight,READY_SUPPORT_FIT} from './weapon-ready.js';
+ import {samplePraetorMotion,sampleActiveBody} from './praetor-motion.js';
+ import {applyForgeSwing,forgeSwingBlend} from './forge-swings.js';
+ import {sampleForgeAction,forgeContactTwist} from './forge-actions.js';
+@@ -241,7 +241,7 @@
+ 
+  const chassisLean=new T.Quaternion(),leanInv=new T.Quaternion(),unlean=new T.Euler(),unturned=new T.Euler(),
+   chassisPivot=new T.Vector3(),stance=new T.Vector3();
+- let tiltGrip=false,poleFrame=null;
++ let tiltGrip=false,poleFrame=null,readyFit=null;
+  function setChassisLean(leanX,leanZ,hipYaw=0,idleYaw=0){
+   // The supplied deltas are only those already applied to the current torso.
+   // They do not replace the procedural twist or the GLB locomotion pose.
+@@ -354,8 +354,9 @@
+   // when the strike sweeps or a support hand crosses the chassis center.
+   // A selected active move uses its authored projection basis. Keep the
+   // usual palm-side IK pole on all other grounded and legacy paths.
++  const readyGuide=s<0&&readyFit&&Number.isFinite(readyFit.angle)?readySupportWeight(poleFrame,equipped):0;
+   const guided=usesForgePole(poleFrame,s);
+-  if(guided){poleBase.copy(bend).addScaledVector(axis,-bend.dot(axis));if(poleBase.lengthSq()>1e-7){poleBase.normalize();poleSide.crossVectors(axis,poleBase).normalize();}}
++  if(guided||readyGuide){poleBase.copy(bend).addScaledVector(axis,-bend.dot(axis));if(poleBase.lengthSq()>1e-7){poleBase.normalize();poleSide.crossVectors(axis,poleBase).normalize();}}
+   if(palmBack)bend.addScaledVector(palmBack,equipped==='aegis'?8:12);
+   bend.addScaledVector(axis,-bend.dot(axis));
+   if(bend.lengthSq()<.0001){
+@@ -363,8 +364,8 @@
+    if(bend.lengthSq()<1e-7){bend.set(chassis[0]*s,chassis[1]*s,chassis[2]*s);bend.addScaledVector(axis,-bend.dot(axis));}
+   }
+   bend.normalize();
+-  if(guided&&poleBase.lengthSq()>.9&&poleSide.lengthSq()>.9){
+-   const raw=Math.atan2(bend.dot(poleSide),bend.dot(poleBase)),angle=sampleForgePole(poleFrame,s,raw);
++  if((guided||readyGuide)&&poleBase.lengthSq()>.9&&poleSide.lengthSq()>.9){
++   const raw=Math.atan2(bend.dot(poleSide),bend.dot(poleBase)),angle=guided?sampleForgePole(poleFrame,s,raw):raw+readyGuide*Math.atan2(Math.sin(readyFit.angle-raw),Math.cos(readyFit.angle-raw));
+    bend.copy(poleBase).multiplyScalar(Math.cos(angle)).addScaledVector(poleSide,Math.sin(angle)).normalize();
+   }
+   const proj=(upper*upper-foreLength*foreLength+d*d)/(2*d);
+@@ -527,6 +528,7 @@
+  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
+  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
+  function draw({frame,first=false,rolling=false,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null,idleLeanY=0,armedIdle=null,chargeArt=null}={}){
++  readyFit=authoredMotion&&(!staged||preview)&&!first&&Object.hasOwn(READY_SUPPORT_FIT,equipped)?READY_SUPPORT_FIT[equipped]:null;
+   viewmodel.visible=first&&visible&&!rolling&&!staged;
+   mounts[0].visible=visible&&!rolling;
+   mounts[1].visible=visible&&!rolling&&equipped==='weavers';
+@@ -586,6 +588,7 @@
+   const variationAllowed=authoredMotion&&!reduced&&(!staged||preview);
+   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
+   if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
++  if(readyFit)applyReadySupportFit(v,equipped,poseFrame);
+   if(variationAllowed&&!first){applyArmedIdleGrip(v,armedIdle);applyForgeChargeGrip(v,equipped,chargeArt);}
+   const animateCast=!poseFrame&&!staged&&authoredMotion&&!reduced&&castArt?.active;
+   if(animateCast)applyForgeCastGrip(v,equipped,castArt);

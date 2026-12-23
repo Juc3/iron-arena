@@ -1,0 +1,70 @@
+{
+  "sourceRevision": "frozen R4B-final",
+  "sampling": "fixed actual game tick",
+  "fps": 60,
+  "sourceHashes": {
+    "combat-pose.js": "d962d89691833c26d3036efcb441d35198443a848ae6a79e97a50fe36353c4fe",
+    "forge-actions.js": "814ee3e89b78423ef5b383d262e67ae6b757d5081889f349f53fcc1331146be0",
+    "forge-footwork.js": "ef064b26a38aa803913db7f146876177381ba2555891cd312ef62d17d7cddc44",
+    "forge-stance.js": "3388b374473af0f87214cad6b9fa9794ccf0deff17875a86b2dc6401a4a3efe2",
+    "foot-gait.js": "bbad5f5f0f1cece04bd9fcca39e6337a558e92fe625122438b90e0e7a1ba8071",
+    "praetor-motion.js": "09a8d941bc3000c33efc7e3a11e61c866c1a08bc1feaeb3cdd02b88fa4c6d21a",
+    "weapon-ready.js": "a68407fbae6610f582daa47aa44fee95ba7d3338e493a594ae39bb4022140d4a",
+    "forge-pole-art.js": "0b155ebb8a23c4f24d7823f70549bc9a7eba7e28187a6b9596aca3a0cd9e44b8",
+    "forge-performance-variants.js": "150cfa15e940f386422c2bfdac28592564287bba86e7f118dc0ee96e7118d54f",
+    "forge-support-balance.js": "56a242cd33e9ae70f6cf3f11e27e9911da77fb43f915fa7d2ac7613cd8d1212d",
+    "forge-counterarm.js": "004f92d88ab55ffce81ec75fe2eab8a00bbcf4d68a16a98a66d4f042753bf7fc",
+    "combat-core.js": "069d803fb0e5ea65ad04aef59e3a36a534b3ca78d14140179f6a1df2e3391e34",
+    "forge-moves.js": "519ddbaafdd14e72896106f211bc311dd0bb5c7b44ff39fd00af91658611fce7",
+    "forge-combos.js": "b4f2c0c0c31a77eaf70b165764e569189e3f6ead350d39fe01a682cad305186a",
+    "forge-charge.js": "d3cdb156beb9ebc837a2d4b12691183f746e390901453f70f16fd18809091028",
+    "hero-linkages.js": "c9c707cbbd585825058e4f8e8023d336321107bfdec62c68281c2dd6141c2d66",
+    "roster-runtime.js": "a6376e94d2b1ff7786bc552353295b2a86d65f2219834eb744ae22a3ea1f9bc5",
+    "forge-physics.js": "7a99e0a85835d93da4c20011e1d1f3d1cd43f8f424ec746c7d5f311b2fe84703",
+    "game.js": "cfc87eb99798679a32e5ec741b8a0a092d7e265b56c53194587e89eaa1e0b938",
+    "roster/detail/praetor.glb": "ada646d1edc6bf906b0004db9edc3eb5716ce62db17384047612d64fb92939d5"
+  },
+  "action": "weavers-shear",
+  "variant": 2,
+  "frames": 50,
+  "nodeCount": 143,
+  "hitMarkers": [
+    {
+      "frame": 26,
+      "strikeIndex": 0
+    },
+    {
+      "frame": 27,
+      "strikeIndex": 0
+    },
+    {
+      "frame": 28,
+      "strikeIndex": 0
+    }
+  ],
+  "independentHitTicks": [
+    24,
+    25,
+    26
+  ],
+  "reviewAudit": {
+    "scenes": 1,
+    "objectKeys": 7150,
+    "maxLocalError": 9.685754776000977e-07,
+    "maxWorldError": 9.685754776000977e-07,
+    "visibilityMismatch": 0,
+    "localWorst": [
+      "weavers-shear",
+      15,
+      107,
+      "Telescoping piston pair \u2022 elbows and knees 2"
+    ],
+    "worldWorst": [
+      "weavers-shear",
+      15,
+      107,
+      "Telescoping piston pair \u2022 elbows and knees 2"
+    ]
+  },
+  "limitations": "Editable offline reference at keyed runtime samples; no claim about native Blender interpolation between samples or game GPU performance."
+}

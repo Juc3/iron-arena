@@ -1,0 +1,196 @@
+{
+  "engine": "Playwright Linux WPE WebKit",
+  "physicalIOS": false,
+  "checks": {
+    "boot": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+      "viewport": [
+        390,
+        844
+      ],
+      "webgl": true,
+      "gameplayReady": true
+    },
+    "joystick": {
+      "pointer": "mouse drag through actual PointerEvent/capture handlers",
+      "held": true,
+      "distance": 0.8362576141533642,
+      "analog": [
+        -0.0010200606729731145,
+        0.9999994797379764
+      ],
+      "released": true
+    },
+    "roll": {
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.3259999999999983,
+      "realComposites": [
+        "before",
+        "first",
+        "release",
+        "mid",
+        "after"
+      ],
+      "rendererResources": {
+        "before": {
+          "programs": 27,
+          "geometries": 108,
+          "textures": 19,
+          "calls": 147
+        },
+        "first": {
+          "programs": 27,
+          "geometries": 108,
+          "textures": 19,
+          "calls": 146
+        },
+        "release": {
+          "programs": 27,
+          "geometries": 110,
+          "textures": 19,
+          "calls": 144
+        },
+        "mid": {
+          "programs": 27,
+          "geometries": 111,
+          "textures": 19,
+          "calls": 145
+        },
+        "after": {
+          "programs": 27,
+          "geometries": 111,
+          "textures": 19,
+          "calls": 147
+        }
+      }
+    },
+    "camera": {
+      "pointer": "mouse drag through actual PointerEvent handler",
+      "before": 100,
+      "after": 130,
+      "yawUnchanged": true,
+      "elevationUnchanged": true
+    },
+    "lock": {
+      "touch": true,
+      "target": "rook",
+      "selected": "bellrook",
+      "ringOrButton": "true"
+    },
+    "approach": {
+      "distanceToEnemy": 1.9879095862159228
+    },
+    "attack": {
+      "touch": true,
+      "phases": [
+        "windup",
+        "active",
+        "recovery",
+        "idle"
+      ],
+      "last": null,
+      "confirmedDuringAction": true,
+      "hitDelta": 2,
+      "enemyHPBefore": 85,
+      "enemyHPAfter": 38,
+      "linkAttempted": true,
+      "linkObserved": true,
+      "linkMoves": [
+        "rivet-sweep",
+        "rivet-return"
+      ]
+    },
+    "cast": {
+      "touch": true,
+      "pendingSeen": true,
+      "enemyHPBefore": 38,
+      "enemyHPAfter": 23,
+      "reserveBefore": 85.8166666666667,
+      "reserveAfter": 85.7500000000001
+    },
+    "final": {
+      "weapon": "rivet",
+      "x": 4.532168811341168,
+      "z": -2.4694180953494063,
+      "rollTime": null,
+      "rolls": 1,
+      "heading": 0.784217036083192,
+      "hp": 84,
+      "stamina": 86.23333333333343,
+      "phase": "idle",
+      "action": null,
+      "confirmedHit": false,
+      "enemy": "rook",
+      "enemyHP": 23,
+      "enemyScreen": {
+        "x": 195.06193547509918,
+        "y": 388.14941009288765
+      },
+      "steerTo": {
+        "x": 0.0011811270396320183,
+        "y": -0.999999302469215,
+        "distance": 2.048844215576956
+      },
+      "locked": "bellrook",
+      "cameraYaw": 0.7853981633974483,
+      "cameraZoom": 100,
+      "cameraElevation": 0.6154797086703874,
+      "stickX": 0,
+      "stickZ": 0,
+      "stickHeld": false,
+      "castPending": false,
+      "castEffect": null,
+      "hitCount": 2,
+      "renderer": {
+        "programs": 38,
+        "geometries": 155,
+        "textures": 19,
+        "calls": 192
+      }
+    },
+    "heavyRoll": {
+      "equipped": "anvil",
+      "touch": true,
+      "started": true,
+      "ended": true,
+      "distance": 3.3499999999999988,
+      "rendererResources": {
+        "before": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 150
+        },
+        "first": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 140
+        },
+        "release": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 146
+        },
+        "mid": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 147
+        },
+        "after": {
+          "programs": 38,
+          "geometries": 163,
+          "textures": 19,
+          "calls": 151
+        }
+      }
+    }
+  },
+  "errors": [],
+  "version": "26.5",
+  "passed": true
+}

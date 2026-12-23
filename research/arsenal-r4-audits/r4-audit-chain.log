@@ -1,0 +1,3524 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> iron-arena@0.0.2 test
+> node audit.mjs && node lock-audit.mjs && node touch-audit.cjs && node audit-iso-touch.mjs && node audit-auto-lock.mjs && node audit-cold-roll.mjs && node audit-directional-roll.mjs && node audit-forge-dodge-rig.mjs && node audit-iso-orbit-basis.mjs && node audit-armory.mjs && node audit-cel-style.mjs && node audit-screen-weather.mjs && node audit-annex-cast.mjs && node audit-rail-drill.mjs && node integration-audit.mjs && node sky-audit.mjs && node audit-night-lighting.mjs && node audit-midnight-readability.mjs && node audit-warning-edge.mjs && node audit-character-ink-outline.mjs && node view-audit.mjs && node art-audit.mjs && node locomotion-audit.mjs && node idle-audit.mjs && node roster-audit.mjs && node practice-audit.mjs && node art-tools/roster/detail-audit.mjs && node audit-combat.mjs && node audit-forge-physics.mjs && node audit-forge-swings.mjs && node audit-forge-moves.mjs && node audit-forge-actions.mjs && node audit-forge-stance.mjs && node audit-forge-footwork.mjs && node audit-forge-inspection.mjs && node audit-sharp-armor.mjs && node audit-hero-linkages.mjs && node audit-forge-grips.mjs && node audit-combat-pose.mjs && node mob-visual-audit.mjs && node audit-combat-lab.mjs && node audit-arena-layout.mjs && node audit-arena-horizon.mjs && node audit-praetor-motion.mjs && node audit-praetor-motion-suite.mjs && node audit-enemy-motion.mjs && node audit-prop-contact-art.mjs && node audit-contact-effects.mjs && node audit-machine-signature.mjs && node audit-camera-zoom.mjs && node audit-roster-ultra.mjs && node audit-touch-layout-editor.mjs && node audit-praetor-balance.mjs && node audit-weapon-ready.mjs && node audit-forge-combos.mjs && node audit-combat-spells.mjs && node audit-forge-charge.mjs && node audit-spell-fx.mjs && node audit-counterarm.mjs && node audit-gait-performance.mjs && node audit-pose-performance.mjs && node audit-ready-transition.mjs && node audit-forge-cast-art.mjs && node audit-performance-variants.mjs && node audit-pole-continuity.mjs && node audit-pole-mesh.mjs && node audit-variant-mesh.mjs && node audit-player-hit-art.mjs && node audit-survey-recovery.mjs && node audit-forge-motion-trace.mjs && node audit-spell-focus.mjs && node audit-qa-broadphase.mjs && node audit-attack-balance.mjs && node audit-forge-charge-art-pure.mjs && node audit-presentation-clock.mjs && node audit-contact-phase.mjs && node audit-turnover-velocity.mjs && node audit-turnover-tempo.mjs && node verify-grid-probe.mjs && node audit-roll-stow-lifecycle.mjs && node audit-roll-stow-allocation.mjs && node audit-roll-stow-dock-equivalence.mjs && node audit-arsenal-registry.mjs && node audit-aoe-protocols.mjs && node audit-aoe-fx.mjs && node audit-arsenal-gestures.mjs && node audit-arsenal-residency.mjs && node audit-arsenal-inspection.mjs && node audit-arsenal-selection.mjs && node audit-arsenal-mount-transaction.mjs && node audit-aoe-cues.mjs && node audit-aoe-audio.mjs && node audit-aoe-duplicate-render.mjs
+
+PASS  idle stays planted; fresh state has no roll
+PASS  motion respects world axes and settles after release
+PASS  diagonal does not gain speed and analog inputs retain direction
+PASS  identical 60 Hz commands replay exactly
+PASS  roll enters, travels, locks out rapid taps and rearms
+PASS  roll travel has a committed direction, acceleration and recovery
+PASS  movement and rolls cannot cross the arena radius
+PASS  roll pose is deterministic and finite, and moves through distinct poses
+PASS  zero-input roll and near-wall retap stay finite
+9/9 movement checks passed
+PASS  Browser audit: Idle stability — 120 idle physics ticks
+PASS  Browser audit: Normalized movement — Diagonal/straight ratio 1.00; settles on release
+PASS  Browser audit: Dodge travel and recovery — 3.15 m over 0.68 s; opposite steer did not interrupt
+PASS  Browser audit: Roll pose and timing — 11 fixed ticks in the roll invulnerability window
+PASS  Browser audit: Input lockout and rearm — Rapid retaps ignored; a fresh press after recovery works
+PASS  Browser audit: Stamina gate — Low stamina cannot start a roll
+PASS  Browser audit: Arena boundary — Walking and repeated rolls remain inside the ring
+7/7 browser audit checks passed
+PASS: smooth turn wrap, inert target overlap, and both subjects framed in 42 camera cases
+PASS: five separate 3D targets, all patrol without overlap; lock chooses a visible target and cycles all five.
+PASS floating start, dead zone, analog clamp, fixed camera, move+look+roll, cancellation isolation.
+PASS camera button hold-drag, independent stick capture, release keeps view.
+PASS vertical touch zoom, dead zone, pointer ownership, keyboard zoom and cancellation.
+PASS direct isometric picking across six viewport shapes, CSS pixel padding, clear boundaries, range, hidden targets, nearest overlapping tap and grounded cue contract.
+PASS auto-lock radius, target stability, manual override, Unlock suppression, and reacquire.
+Cold first roll and context recovery: one full dodge and one bounded accent at repeated 160 ms gaps, valid fresh input after restore, no offscreen world/lens pass (DOM/GPU mocked).
+PASS: Facing-space classification rotates with the reference and preserves anatomical handedness
+PASS: All directions and variants retain 25 stamina, shared duration, and the original fixed-step iframe ticks
+PASS: Analog diagonals keep their world direction even when lock bearing or camera changes during recovery
+PASS: Dead zone takes a forward roll on the prior heading, not on the turned camera
+PASS: Independent deterministic variation cycles; denied and legacy rolls cannot consume a variant
+PASS: All 12 trajectories are finite, monotone, arrive by recovery, and have distinct class speed envelopes
+PASS: Variable frame partitions preserve total displacement and retained boundary radius
+Directional dodge: 7 groups pass; 12 procedural plans and unchanged shared combat windows.
+Forge dodge rig: 732 joint-curve samples, 12 paths, exact left/right mirroring, 1836 real GLB floor samples; minimum GLB floor clearance -0.118→-0.004m.
+PASS: 2048 Three.js/dynamic-yaw projection probes, centered and combined framing, screen-aligned movement, tap target and legacy projection.
+PASS: 162 variable-pitch projections, floor margins, target locks, taps, and independent gesture axes.
+PASS five armory records/volumetric animated mechanisms, two bounded contact lanes, reduced-motion and clear, and opt-in audio contract.
+PASS cel coverage of arena, exterior, six actors, late props and layers; cutaway, preserved cues and exact original restoration; shader source/CPU only.
+PASS four opt-in screen weather presets, no Off frame work, static Reduce Motion, 0–200% edge intensity, bounded raster/cadence and readable center.
+PASS harmless Annex CAST: two charges, move-to-commit anchoring, Roll arbitration, stale-state clear, 30/60/120 frame replay and one static Reduce Motion marker.
+Rail drill audit passed: fixed cue, clean 3m returns both sides, hazard outcomes, early/late/missed hits, retry.
+PASS Endless: real defeat, pause-safe next enemy, preserved reserves; lethal hits in both modes automatically clear the arena and return to dock.
+PASS game tempo: movement in one second (original/faster/fastest) 2.59/3.02/3.30 meters; guided drill ticks unchanged.
+PASS alternate attack touch charge: opt-in, capture, ready cue, cancellation and charged release.
+PASS Combat Cast touch/keyboard entry: all three real body/held-prop windups differ; Arc hits once, Flux marks, Shell guards; cancel/cooldown and drill hiding unchanged.
+PASS armed idle actual entry: selected seeded gesture reaches equipped prop; Reduced Motion and roll suppress it.
+PASS: scene loads all six Blender GLBs through the real Three.js loader, frame loop advances, lock and committed dodge work, both attacks per mob occur in ordinary dock play, Audit and reset respond (renderer and DOM mocked).
+PASS  11 unique, named weather presets with useful descriptions
+PASS  finite sun, low/high clouds, haze and weather controls
+PASS  palette spread: every preset is distinct and collection spans light and dark
+PASS  multiple weather modes including clear, precipitation and dark/light moods
+PASS  lighting readiness proxy: no completely black preset and meaningful key-light range
+PASS  quality tiers cap offscreen pixels, sampling, and update rates
+PASS  scheduler issues one capped volume pass on refresh then restores render target
+PASS  volume failures switch to haze instead of retrying every frame
+8/8 weather checks passed (not a GPU, contrast or iPhone proof)
+PASS eight gallery fixtures and bounded mobile light FX; four unshadowed local lights, three depth-tested FX draws, darker Midnight.
+PASS Midnight hero silhouette: 7 armor materials; other models/world/cues untouched; Ink & Brass hook order, no scene objects, render passes or toggle recompile.
+Warning edge: 10 exact footprints, 1426 native segments, 11408 CSS-projection checks; same two draws, bounded six-pixel contrasting contour, no warning in recovery.
+Attached outline: 26 inward fixture pixels, no overhang/solid-pixel seams, 4 depth-hidden pixels. Matrix/GLB, bounded mask and draw-state contract pass; no GPU pixel claim.
+PASS: stable horizon, lock framing, and separate phone FOVs in 192 first-person cases; switches queue and cancel during dodge.
+  Hero: 27,120 tris, 48 draw batches, 48 meshes, 39 shadow batches; 48 UV meshes; 0/27120 degenerate-area triangles
+    compared with validated previous baseline: triangle 2.86×, mesh 0.96×
+    neutral bounds (m): {"min":["-0.693","-0.002","-0.431"],"max":["0.723","2.291","0.334"]}
+PASS  hero mesh integrity and static art budget
+PASS  hero rest-to-walk-to-roll poses are finite, distinct and repeatable
+  aegis: 3,730 tris, 8 draw batches, 8 meshes, 6 shadow batches; 8 UV meshes; 0/3730 degenerate-area triangles
+  scarab: 5,906 tris, 7 draw batches, 7 meshes, 5 shadow batches; 7 UV meshes; 0/5906 degenerate-area triangles
+  pilgrim: 4,470 tris, 8 draw batches, 8 meshes, 6 shadow batches; 8 UV meshes; 0/4470 degenerate-area triangles
+  triarch: 4,814 tris, 5 draw batches, 5 meshes, 3 shadow batches; 5 UV meshes; 0/4814 degenerate-area triangles
+  wisp: 4,626 tris, 10 draw batches, 10 meshes, 0 shadow batches; 10 UV meshes; 0/4626 degenerate-area triangles
+  All enemy rigs: 23,546 tris, 38 draw batches, 38 meshes, 20 shadow batches; 38 UV meshes; 0/23546 degenerate-area triangles
+    compared with validated previous baseline: triangle 3.87×, mesh 1.06×
+PASS  all five enemies have valid geometry and collectively stay in art budget
+    aegis bounds (m): {"min":["-0.907","0.015","13.492"],"max":["0.796","2.130","14.941"]}
+    scarab bounds (m): {"min":["-4.806","-0.067","10.561"],"max":["-2.621","0.986","12.699"]}
+    pilgrim bounds (m): {"min":["3.995","0.017","11.109"],"max":["5.335","2.720","12.323"]}
+    triarch bounds (m): {"min":["-10.581","0.015","10.127"],"max":["-8.469","1.911","12.127"]}
+    wisp bounds (m): {"min":["7.323","0.017","9.900"],"max":["8.979","2.388","11.536"]}
+PASS  enemy patrols have unique silhouettes, stay in lane, and are input-time deterministic
+4/4 CPU art checks passed. Counts are scene-graph estimates (ignore visibility/frustum and special render passes), not physical iPhone or desktop cinematic rendering tests.
+[
+  {
+    "label": "walk forward",
+    "landings": 19,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 297,
+    "maxPenetration": 0
+  },
+  {
+    "label": "run forward",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 299,
+    "maxPenetration": 0
+  },
+  {
+    "label": "strafe left",
+    "landings": 25,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 281,
+    "maxPenetration": 0
+  },
+  {
+    "label": "strafe right",
+    "landings": 23,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 309,
+    "maxPenetration": 0
+  },
+  {
+    "label": "backpedal",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 317,
+    "maxPenetration": 0
+  },
+  {
+    "label": "turn and stop",
+    "landings": 17,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 308,
+    "maxPenetration": 0
+  }
+]
+PASS: planted contacts, locked facing independent of committed dodge, and optional bounded camera effects.
+PASS: 8 authored idle actions, 256 distinct non-repeating combinations, deterministic replay, smooth channel transitions and fade, 709 sampled rig poses with unchanged foot and pelvis transforms.
+INFO  praetor: 32,776 tris · 64 batches · 7 mats · 64 mesh nodes · 59 named articulation matches / 13 named pivots · 2199 KiB · separate rig chunks · 0 zero-area triangles
+PASS  praetor GLB and mobile caps
+INFO  kilnback: 4,200 tris · 33 batches · 5 mats · 13 mesh nodes · 8 named articulation matches / 13 named pivots · 273 KiB · 2.25×1.39×1.99 m · 0 zero-area triangles
+PASS  kilnback GLB and mobile caps
+INFO  loomstalker: 4,224 tris · 33 batches · 5 mats · 13 mesh nodes · 8 named articulation matches / 13 named pivots · 255 KiB · 1.99×1.90×1.99 m · 0 zero-area triangles
+PASS  loomstalker GLB and mobile caps
+INFO  trunnion: 9,736 tris · 35 batches · 5 mats · 11 mesh nodes · 0 named articulation matches / 11 named pivots · 628 KiB · 1.74×1.11×2.07 m · 0 zero-area triangles
+PASS  trunnion GLB and mobile caps
+INFO  bellrook: 10,172 tris · 26 batches · 5 mats · 26 mesh nodes · 13 named articulation matches / 8 named pivots · 773 KiB · 1.46×2.16×2.46 m · 0 zero-area triangles
+PASS  bellrook GLB and mobile caps
+INFO  lanternray: 11,112 tris · 21 batches · 5 mats · 21 mesh nodes · 9 named articulation matches / 6 named pivots · 726 KiB · 4.90×0.67×2.34 m · 0 zero-area triangles
+PASS  lanternray GLB and mobile caps
+PASS  Cast total: 72,220 triangles, 212 batches, 4.74 MiB; six distinct bounds and unique files
+PASS  Runtime GLTFLoader mounted 6 models with max 3 reads, Praetor stance 2.27 m; five isolated deterministic patrols; minimum floor heights (m) kilnback -0.000, loomstalker -0.000, trunnion 0.018, bellrook 0.014, lanternray 0.568
+6 requested models. Structural checks only; actual Safari decode, draw timing, and iPhone thermals are not measured here.
+PASS: approach, sustained distinct locks, full locked recovery, visible timing, misses, free floor, bounded swipe, and actual roll phases.
+PASS praetor 32776 → 65552 tris, 64 identical mesh paths/material slots, 8 relief changes to local extents, 2986228 B sha256=ada646d1edc6bf906b0004db9edc3eb5716ce62db17384047612d64fb92939d5
+PASS kilnback 4200 → 8400 tris, 33 identical mesh paths/material slots, 2 relief changes to local extents, 384548 B sha256=7517b89a6d8b9cd9fe7ac34d73bfdf66c44c3e35b814f774fa5c2d13f43fc5f1
+PASS loomstalker 4224 → 8448 tris, 33 identical mesh paths/material slots, 0 relief changes to local extents, 366036 B sha256=8cea8fb78e7ffc5a1c7591c972521d010e111508cc1427a42c8961f3dec54b9a
+PASS trunnion 9736 → 19472 tris, 35 identical mesh paths/material slots, 4 relief changes to local extents, 894892 B sha256=06a58af50ebfa4e8a822b73e91a9cc52f571bf1043de1b960049c801ebd9cfb0
+PASS bellrook 10172 → 20344 tris, 26 identical mesh paths/material slots, 2 relief changes to local extents, 1017752 B sha256=f04e86c772d0963b34bd97bafeec7182abd82a3b8b4075b640e14a860acf62bb
+PASS lanternray 11112 → 22224 tris, 21 identical mesh paths/material slots, 2 relief changes to local extents, 988840 B sha256=463c268c278ace87dece751359820447cab8ee6bb730253a874224acc3641b39
+Detail totals: 144440 tris, 212 batches, 6638296 bytes (6.33 MiB); exact original indexed attribute values, finite new geometry, runtime path parity. No physical iPhone/GPU claim.
+PASS five player families, five machines, and no duplicate move IDs
+PASS rivet: timing and one-contact semantics at 30/60/120 Hz
+PASS anvil: timing and one-contact semantics at 30/60/120 Hz
+PASS survey: timing and one-contact semantics at 30/60/120 Hz
+PASS weavers: timing and one-contact semantics at 30/60/120 Hz
+PASS aegis: timing and one-contact semantics at 30/60/120 Hz
+PASS rook-nod: timing and one-contact semantics at 30/60/120 Hz
+PASS rook-sweep: timing and one-contact semantics at 30/60/120 Hz
+PASS kilnback-stamp: timing and one-contact semantics at 30/60/120 Hz
+PASS kilnback-vent: timing and one-contact semantics at 30/60/120 Hz
+PASS loomstalker-snip: timing and one-contact semantics at 30/60/120 Hz
+PASS loomstalker-thread: timing and one-contact semantics at 30/60/120 Hz
+PASS trunnion-rail: timing and one-contact semantics at 30/60/120 Hz
+PASS trunnion-spade: timing and one-contact semantics at 30/60/120 Hz
+PASS ray-sweep: timing and one-contact semantics at 30/60/120 Hz
+PASS ray-fold: timing and one-contact semantics at 30/60/120 Hz
+PASS invulnerability consumes only that target’s contact and report carries zero damage
+PASS early pose does not hit; contact window permits late entry and closes before recovery
+PASS coarse step preserves an active-window sample but stale frames cannot damage
+PASS defeat interrupts attack; reset restores full capacity and rejects stale samples
+PASS locked +X headings and narrow side-step lanes use x/z world coordinates
+PASS radial blast wraps, prism sweep admits a close dead zone
+PASS each enemy has two reachable base moves and deterministic selection
+PASS caller can cancel and cannot retrigger during cooldown
+24 combat-core checks passed.
+PASS: six immutable chassis, five immutable class-specific armaments; literal unknown IDs fallback safely
+PASS: baseline has old 60 Hz drive/brake response; diagonal parity at matching input speed
+PASS: heavier chassis/load accelerate slower but settle at the same requested steady speed
+PASS: spring has no overshoot for a stationary start and is time subdivision-invariant with a constant goal
+PASS: spring fences corrupted goals, stalled frame gap, displacement, and outward speed at hard limits
+PASS: impacts compress light models more, settle, and reset with no stale pose
+PASS: split correction preserves center of mass; normal velocity becomes inelastic without damping tangent
+PASS: static scripted targets, stadium walls and exact coincidence resolve deterministically
+PASS: 1,536 deterministic, bounded contact + drive scenarios; no sticky penetration in unconstrained arena
+PASS: five actual combat approach controllers ease in without crossing the authored stopping lane
+Forge physics: 10 checks passed.
+Forge swings: 26028 phase and camera samples; all 15 paths distinct per weapon cycle, IK offsets bounded, zero seam velocity, split inside fixed combat hit window.
+Forge moves: 45 gameplay runs, all 15 distinct specs, two independent contact windows, buffered alternate with dodge priority, full first-dodge stall trace.
+Distinct forge actions: 32508 world/viewmodel curve samples, all 15 signatures distinct, guard and phase boundaries continuous, paired action hand order confirmed.
+Forge stance: 3375 mode/yaw/phase samples with planted soles; max ankle drift 0.000000 m, deepest brace 0.108 m.
+Forge footwork: 15 distinct moves, 806 real foot IK poses, 157 exact planted strike frames, max target drift 0.000000 m; max ankle error 0.000000 m. Running gait preserved. Comic panels ≥0.222 m above floor.
+Footwork handoff: all 15 planted attacks return smoothly into strafe input restarted mid-move.
+Armory full-move framing: 5400 actual prop frames across phone aspect and orbit; max normalized axis extent 0.970.
+Sharp armor: 2 native 1024² colors, 2 native 1024² tangent normals, 2 packed 512² surfaces; 480,961 total bytes, color spaces and shared texture bindings verified.
+Texture staging: placeholders keep shader bindings stable, one upload per budgeted tick, failed fetch retains its neutral slot.
+Finish identities: subdued bellows, polished trim, rough cast housings, bespoke maps preserved.
+Hero linkages: 687 real GLB poses, 5496 fixed hinges, 182520 visible shell probes, 244 conservative sleeve states; 4 piston chains and 4 hinged vents, 2 draw batches / 992 triangles / no shadow casts.
+Forge grips: 2712 real world/view-model contacts, max slip 0.000000 m, axis dot ≥ 1.000000, largest relative palm step 10.2°, cuff offset 0.109–0.139 m, elbows 42.6–163.3°, all 15 resolved move paths distinct.
+Combat pose: 5 real GLB/prop variants, 240 sampled camera poses, 1152 world hand samples, contact maxima {"primary":8.955206467987463e-16,"support":7.656716496459005e-16,"paired":6.280369834735101e-16}; elbow 47.5–163.3°; cuff clearance 0.109–0.139m; max palm twist change 9.1°; phase boundaries pass.
+Actual mesh containment: 286 world and 192 archived first-person idle/strike poses; no sampled penetration beyond authored grip contacts.
+Distinct moves: 360 crouch-only world, 360 fully grounded world and 90 archived first-person real mesh samples using all 15 action specs, including deployed linkage instances.
+10/10 mob windup/impact/settle paths: actual roster GLBs, live silhouette variation, bounded display, no root relocation, and footprint parity
+Input buffer: late single action only, prioritizes dodge, expires and clears, no chained rolls.
+Combat lab: 331 visible direct spawns, 101 staged dock fallbacks; 1845 safe-route admissions, 1 boundary fixtures correctly deferred; 10 planted enemy foot chains.
+Foundry: play court and lamps unchanged, 20 seated arcade bays with attached reliefs and 102 grounded rocks, and no glowing floor marks.
+Exterior fit: 10 arch seats ≥2.6 cm, 4 gantries ≥1.6 cm.
+Arena horizon: 5 static batches, 342 props, 8200 triangles, no new collisions/shadows; 640 real terrain raycasts, 320 exact ash UV probes, 269568 isometric corner probes (max ground 155.54 m, available 511.61 m; near/far margins 0.39/15.76 m).
+15 clips, 5400 sampled phase poses; onsets, contacts, hand-offs, exact neutral recovery, ranges and reversals checked. Peak per-channel sampled rate: 4.54 units/s.
+[
+  {
+    "label": "walk forward",
+    "landings": 19,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 297,
+    "maxPenetration": 0
+  },
+  {
+    "label": "run forward",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 299,
+    "maxPenetration": 0
+  },
+  {
+    "label": "strafe left",
+    "landings": 25,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 281,
+    "maxPenetration": 0
+  },
+  {
+    "label": "strafe right",
+    "landings": 23,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 309,
+    "maxPenetration": 0
+  },
+  {
+    "label": "backpedal",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 317,
+    "maxPenetration": 0
+  },
+  {
+    "label": "turn and stop",
+    "landings": 17,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 308,
+    "maxPenetration": 0
+  }
+]
+PASS: six direction-specific grounded poses, unchanged movement and foot anchor data, and full-body idle shifts over planted feet.
+Enemy motion: 3630 curve samples, ten original phase paths, fixed root and continuous edges; track arc error 0.000%; kilnback 108 fixed frames/foot, loomstalker 89 fixed frames/foot, bellrook 113 fixed frames/foot
+Prop contacts: 42 actual held poses across 15 moves, 15 links and five charges, lead/off-hand and two-hand grips. Signed working-surface alignment ≥ 0.611; three Anvil flat dies 0.942 / 0.993 / 0.917.
+PASS contact effects: all 10 enemy moves, 5 weapons, paired strike coexistence, pooled draw ceiling, local stationary Reduce Motion, hide and clear.
+Two attack signatures per enemy: 5490 samples, trajectory uniqueness, continuity, reduced-motion, active GLB attachment pivots, foot lift/landing/return.
+Vertical camera zoom: 288 pair-framing checks; unchanged yaw/move basis and clamped preferences.
+PASS new default and Ultra: exact 2× on each of 212 unchanged meshes. 6 Standard reads, 6 lazy Ultra, cache and exact rollback.
+Outline (Standard / Ultra): {
+  draws: 2,
+  targets: 1,
+  parts: 69,
+  triangles: 65840,
+  uploadBytes: 5520,
+  maskPixels: 272640
+} {
+  draws: 2,
+  targets: 1,
+  parts: 69,
+  triangles: 131392,
+  uploadBytes: 5520,
+  maskPixels: 272640
+}
+PASS touch editor: coverage, safe bounds, overlap block, drag, resize, persistence, cancel/reset and orientation separation.
+PASS right-rail Cast/Unlock separation at five phone viewports with safe areas; legacy layouts unchanged.
+[
+  {
+    "label": "walk forward",
+    "landings": 19,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 297,
+    "maxPenetration": 0,
+    "maxSpineLean": 2.52,
+    "maxBeyondSupportInMotion": 0.136,
+    "settledBeyondSupport": 0
+  },
+  {
+    "label": "run forward",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 299,
+    "maxPenetration": 0,
+    "maxSpineLean": 3.6,
+    "maxBeyondSupportInMotion": 0.164,
+    "settledBeyondSupport": 0
+  },
+  {
+    "label": "strafe left",
+    "landings": 25,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 281,
+    "maxPenetration": 0,
+    "maxSpineLean": 1.89,
+    "maxBeyondSupportInMotion": 0.042,
+    "settledBeyondSupport": 0
+  },
+  {
+    "label": "strafe right",
+    "landings": 23,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 309,
+    "maxPenetration": 0,
+    "maxSpineLean": 1.99,
+    "maxBeyondSupportInMotion": 0.158,
+    "settledBeyondSupport": 0
+  },
+  {
+    "label": "backpedal",
+    "landings": 22,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 317,
+    "maxPenetration": 0,
+    "maxSpineLean": 0.52,
+    "maxBeyondSupportInMotion": 0.248,
+    "settledBeyondSupport": 0
+  },
+  {
+    "label": "turn and stop",
+    "landings": 17,
+    "maxError": 0,
+    "outliers": 0,
+    "contacts": 308,
+    "maxPenetration": 0,
+    "maxSpineLean": 1.92,
+    "maxBeyondSupportInMotion": 0.056,
+    "settledBeyondSupport": 0
+  }
+]
+PASS: Standard GLB walk/run/strafe/back/turn-stop silhouette limits, fixed foot anchors, settled support projection, and grounded idle transfer.
+Ready carry: 275 posed frames, 440 palm stations; max grip error 0.0000000 m. Five lower carries, idle movement, planted travel phase, exact neutral transitions, and untouched active poses.
+Forge links: 15 routes preserve move footprint and damage; no early spam, miss, dodge, wrong-button, cross-weapon or recursive link. Late buffer and active replacement pass at 60 Hz.
+PASS Combat protocols: lock, range, replaced target, one projectile contact, lateral miss, cooldown, one bounded refund, guard expiry, and no resource loss before commit.
+Charge: 5 distinct committed variants, tap/hold/no-repeat/cancel/foreign-pointer/weapon-change cases pass, no additional contact windows or charge chains.
+PASS: Spell VFX finite/pooled, attached, directional, reduced-motion and hidden after clear; 14 bounded local meshes.
+rivet pairwise real-rig secondary hand RMS separation (m) 0.420, 0.266, 0.303
+aegis pairwise real-rig secondary hand RMS separation (m) 0.260, 0.389, 0.256
+PASS 2160 phase samples and 6 exact neutral/phase/link endpoints; max per-sample additive step 0.0211 rad; 1458 actual Standard rig frames.
+{
+  "cancelCases": 135,
+  "chainCases": 45,
+  "rollEpochs": 135,
+  "maxCancelJump": 0.04347216635954151,
+  "maxHeightLoss": 0.010329099650033507,
+  "maxChainJump": 0.010643573466578182,
+  "maxSettle": 0.2333333333333333,
+  "poses": 1642,
+  "vertices": 13129432,
+  "minFloor": -2.5033955186604118e-9,
+  "maxAnchor": 5.289968061524241e-16,
+  "maxPitch": 0.17999762841629943,
+  "attackGap": 0.09515633010864241,
+  "attackOverlap": 0
+}
+PASS: cut-aware footsteps and continuous release at three frame cadences, 15 move rhythms, combo transitions, and glTF boot-rocker clearance in Standard/Ultra.
+Direction stress: [{"name":"reversals","maxAnchorError":4.980559976921029e-16,"bad":0,"frames":1440,"landings":79,"minBootGap":0.00769244272574976,"overlap":0,"maxAnkleStep":0.18864985516446653},{"name":"circle","maxAnchorError":9.305364597889227e-16,"bad":0,"frames":1440,"landings":79,"minBootGap":0.007897410609054578,"overlap":0,"maxAnkleStep":0.19415842826940857},{"name":"turning lock-strafe","maxAnchorError":7.290793267202665e-16,"bad":0,"frames":1440,"landings":83,"minBootGap":0.008674430512534137,"overlap":0,"maxAnkleStep":0.19043186270156962},{"name":"rapid lock turn","maxAnchorError":4.644396126208125e-16,"bad":0,"frames":1440,"landings":59,"minBootGap":0.007334520313742238,"overlap":0,"maxAnkleStep":0.11650402404657638},{"name":"tap start stop","maxAnchorError":5.575072000835412e-15,"bad":0,"frames":1440,"landings":64,"minBootGap":0.013188394729072184,"overlap":0,"maxAnkleStep":0.16503979423444645},{"name":"walk","maxAnchorError":7.618437843549785e-15,"bad":0,"frames":1440,"landings":35,"minBootGap":0.09515633010864197,"overlap":0,"maxAnkleStep":0.13452200595398092}]
+Live 30Hz/three tempo movement handoffs: {"maxLive":2.737549743767154e-15,"maxTurnover":0.27133968697471694,"liveSamples":32400,"handoffs":1860,"liveBootGap":0.007257599004463211,"liveOverlap":0,"maxTurnoverByLock":[0.20818720098261137,0.2672347736515108,0.27133968697471694],"maxRun":24,"groundSlide":0.014992123991696209,"doubleLift":582}
+{
+  "delays": {
+    "rivet-sweep": [
+      0.2281213673652344,
+      0.15725629297774998,
+      0.31973208000726794,
+      0.25333702701410543
+    ],
+    "rivet-cleave": [
+      0.24447108039066032,
+      0.1247065907675198,
+      0.34401273993099807,
+      0.19709951909396936
+    ],
+    "rivet-return": [
+      0.2898835199833037,
+      0.23211892665560185,
+      0.23718110734000108,
+      0.22833347943757767
+    ],
+    "anvil-drop": [
+      0.21917754841678375,
+      0.11958552340029986,
+      0.30452634361188563,
+      0.27673738799988745
+    ],
+    "anvil-ram": [
+      0.17695416556436602,
+      0.23071096583106607,
+      0.2216671290366245,
+      0.20597258864288998
+    ],
+    "anvil-upper": [
+      0.20651906509075485,
+      0.2472539327689203,
+      0.14239994596446126,
+      0.17608539026914635
+    ],
+    "survey-thrust": [
+      0.17700504068230188,
+      0.15069469432795685,
+      0.2780553443555685,
+      0.21183221189071352
+    ],
+    "survey-rake": [
+      0.2523050204383035,
+      0.18872172377401378,
+      0.2953276962734694,
+      0.22916682177380712
+    ],
+    "survey-jab": [
+      0.16838779634490073,
+      0.1247555178644588,
+      0.2401540129673494,
+      0.17023157310936404
+    ],
+    "weavers-cross": [
+      0.19204952556185748,
+      0.15848113449043957,
+      0.2725017603041308,
+      0.21343647216186062
+    ],
+    "weavers-shear": [
+      0.253103366611582,
+      0.16169516278351567,
+      0.31834104674083286,
+      0.23377217012081852
+    ],
+    "weavers-double": [
+      0.20632210062875098,
+      0.166802425142868,
+      0.2815237268939256,
+      0.25567631816618785
+    ],
+    "aegis-shove": [
+      0.1961566216165932,
+      0.17545783761935196,
+      0.28348464760867453,
+      0.2405010935724286
+    ],
+    "aegis-swipe": [
+      0.2735904633044344,
+      0.20329603000852658,
+      0.312138411648849,
+      0.24154433493235763
+    ],
+    "aegis-drop": [
+      0.27364442209625134,
+      0.10788665541103769,
+      0.34198829652864354,
+      0.19304391737159987
+    ]
+  },
+  "maxBoundaryRate": 0.0003579190727189879,
+  "gateChecks": 15,
+  "maxAnkle": 5.748822300757345e-16,
+  "maxGrip": 8.005932084973442e-16,
+  "maxBodyHeight": 1.8939556077283481,
+  "frames": 1919,
+  "contacts": 156,
+  "tempoScenarios": 315,
+  "maxWallTimingDrift": 0.033333333333333326,
+  "summaries": [
+    {
+      "action": "rivet-sweep",
+      "name": "Draw Sweep",
+      "duration": 0.7,
+      "frames": 42,
+      "contactTicks": [
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.9524399181708181,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.08526303814789102,
+      "bankMax": 0.10970019877052307,
+      "visualPelvisYawMax": 0.19822617283950622,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9566864346519326,
+          "pitch": 0.08526303814789102,
+          "bank": 0.10970019877052307
+        },
+        "active": {
+          "minY": 0.9524399181708181,
+          "pitch": 0.03340067408978939,
+          "bank": 0.05536101937294006
+        },
+        "recovery": {
+          "minY": 0.9528351798950404,
+          "pitch": 0.02090024605473742,
+          "bank": 0.04687532016918209
+        }
+      }
+    },
+    {
+      "action": "rivet-cleave",
+      "name": "Vertical Cleave",
+      "duration": 0.8700000000000001,
+      "frames": 53,
+      "contactTicks": [
+        [
+          0.44999999999999996,
+          0
+        ],
+        [
+          0.4666666666666666,
+          0
+        ],
+        [
+          0.4833333333333333,
+          0
+        ],
+        [
+          0.49999999999999994,
+          0
+        ]
+      ],
+      "pelvisY": 0.9012565893571571,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.17646406825732358,
+      "bankMax": 0.04546291181539149,
+      "visualPelvisYawMax": 0.10985540586511608,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9537824428385266,
+          "pitch": 0.17646406825732358,
+          "bank": 0.04546291181539149
+        },
+        "active": {
+          "minY": 0.9012565893571571,
+          "pitch": 0.09065449178218843,
+          "bank": 0.01708299994468689
+        },
+        "recovery": {
+          "minY": 0.9097346412124279,
+          "pitch": 0.06633901133834809,
+          "bank": 0.018175889106036798
+        }
+      }
+    },
+    {
+      "action": "rivet-return",
+      "name": "Rising Return",
+      "duration": 0.72,
+      "frames": 44,
+      "contactTicks": [
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ]
+      ],
+      "pelvisY": 0.9194109845388494,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.11285897288260717,
+      "bankMax": 0.09604068524747954,
+      "visualPelvisYawMax": 0.16875344141810458,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9194109845388494,
+          "pitch": 0.11285897288260717,
+          "bank": 0.09604068524747954
+        },
+        "active": {
+          "minY": 0.928237956172737,
+          "pitch": 0.09743136867880822,
+          "bank": 0.03908856421709061
+        },
+        "recovery": {
+          "minY": 1.0275096725509083,
+          "pitch": 0.04314245942983798,
+          "bank": 0.040384183595569896
+        }
+      }
+    },
+    {
+      "action": "anvil-drop",
+      "name": "Die Drop",
+      "duration": 1.26,
+      "frames": 76,
+      "contactTicks": [
+        [
+          0.6833333333333338,
+          0
+        ],
+        [
+          0.7000000000000005,
+          0
+        ],
+        [
+          0.7166666666666672,
+          0
+        ]
+      ],
+      "pelvisY": 0.9009910875360053,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.18,
+      "bankMax": 0.044438401537776596,
+      "visualPelvisYawMax": 0.08,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9532037785781124,
+          "pitch": 0.18,
+          "bank": 0.044438401537776596
+        },
+        "active": {
+          "minY": 0.9035125611909892,
+          "pitch": 0.11941314022153303,
+          "bank": 0.013541598385975222
+        },
+        "recovery": {
+          "minY": 0.9009910875360053,
+          "pitch": 0.12427350355661061,
+          "bank": 0.018001915039185242
+        }
+      }
+    },
+    {
+      "action": "anvil-ram",
+      "name": "Piston Ram",
+      "duration": 1.02,
+      "frames": 62,
+      "contactTicks": [
+        [
+          0.5333333333333333,
+          0
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          0.5666666666666668,
+          0
+        ]
+      ],
+      "pelvisY": 0.8618621212979571,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.14995651973119611,
+      "bankMax": 0.12255679980690877,
+      "visualPelvisYawMax": 0.11994490990546584,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8618621212979571,
+          "pitch": 0.06966363559530561,
+          "bank": 0.12255679980690877
+        },
+        "active": {
+          "minY": 0.8769737831714626,
+          "pitch": 0.09452640484027292,
+          "bank": 0.019184466944576675
+        },
+        "recovery": {
+          "minY": 0.8876279285625951,
+          "pitch": 0.14995651973119611,
+          "bank": 0.04190242621767522
+        }
+      }
+    },
+    {
+      "action": "anvil-upper",
+      "name": "Foundry Lift",
+      "duration": 1.1400000000000001,
+      "frames": 69,
+      "contactTicks": [
+        [
+          0.5833333333333335,
+          0
+        ],
+        [
+          0.6000000000000002,
+          0
+        ],
+        [
+          0.6166666666666669,
+          0
+        ],
+        [
+          0.6333333333333336,
+          0
+        ]
+      ],
+      "pelvisY": 0.9026051943532826,
+      "pelvisHighest": 1.0541148521274353,
+      "anglesMax": 0.17992921091291791,
+      "bankMax": 0.09814358798919441,
+      "visualPelvisYawMax": 0.14987507808161982,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9026051943532826,
+          "pitch": 0.17992921091291791,
+          "bank": 0.09814358798919441
+        },
+        "active": {
+          "minY": 0.9056839102294987,
+          "pitch": 0.11211064529498926,
+          "bank": 0.026279493627299134
+        },
+        "recovery": {
+          "minY": 1.0123734172726877,
+          "pitch": 0.11236547929733066,
+          "bank": 0.021960130410754144
+        }
+      }
+    },
+    {
+      "action": "survey-thrust",
+      "name": "Gauge Thrust",
+      "duration": 0.88,
+      "frames": 53,
+      "contactTicks": [
+        [
+          0.4666666666666666,
+          0
+        ],
+        [
+          0.4833333333333333,
+          0
+        ],
+        [
+          0.49999999999999994,
+          0
+        ],
+        [
+          0.5166666666666666,
+          0
+        ]
+      ],
+      "pelvisY": 0.8906818949980029,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.10216208165245945,
+      "bankMax": 0.03266350900588799,
+      "visualPelvisYawMax": 0.1795570595341929,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8906818949980029,
+          "pitch": 0.10216208165245945,
+          "bank": 0.03266350900588799
+        },
+        "active": {
+          "minY": 0.8931009929752118,
+          "pitch": 0.07955849907659013,
+          "bank": 0.0158369474987092
+        },
+        "recovery": {
+          "minY": 0.9402159392369992,
+          "pitch": 0.04675718234108324,
+          "bank": 0.011057117224748482
+        }
+      }
+    },
+    {
+      "action": "survey-rake",
+      "name": "Wide Rake",
+      "duration": 0.98,
+      "frames": 59,
+      "contactTicks": [
+        [
+          0.5333333333333333,
+          0
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          0.5666666666666668,
+          0
+        ],
+        [
+          0.5833333333333335,
+          0
+        ],
+        [
+          0.6000000000000002,
+          0
+        ]
+      ],
+      "pelvisY": 0.9367253139593859,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.11434356169064976,
+      "bankMax": 0.11179489127635829,
+      "visualPelvisYawMax": 0.1799243935742876,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9416855586840318,
+          "pitch": 0.11434356169064976,
+          "bank": 0.11179489127635829
+        },
+        "active": {
+          "minY": 0.9367253139593859,
+          "pitch": 0.04382605671897493,
+          "bank": 0.060630482714156116
+        },
+        "recovery": {
+          "minY": 0.9472331641488481,
+          "pitch": 0.029362644779701335,
+          "bank": 0.06421314834591044
+        }
+      }
+    },
+    {
+      "action": "survey-jab",
+      "name": "Counter Check",
+      "duration": 0.62,
+      "frames": 38,
+      "contactTicks": [
+        [
+          0.26666666666666666,
+          0
+        ],
+        [
+          0.2833333333333333,
+          0
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ]
+      ],
+      "pelvisY": 0.9958047202832188,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.041604966260492794,
+      "bankMax": 0.036903074942529195,
+      "visualPelvisYawMax": 0.07999999999999999,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0081510851237259,
+          "pitch": 0.041604966260492794,
+          "bank": 0.036903074942529195
+        },
+        "active": {
+          "minY": 0.9958047202832188,
+          "pitch": 0.03664887053371424,
+          "bank": 0.029384874482609884
+        },
+        "recovery": {
+          "minY": 1.0030300708211255,
+          "pitch": 0.017594607106736652,
+          "bank": 0.02079863605323403
+        }
+      }
+    },
+    {
+      "action": "weavers-cross",
+      "name": "Cross Cut",
+      "duration": 0.63,
+      "frames": 38,
+      "contactTicks": [
+        [
+          0.2833333333333333,
+          0
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ]
+      ],
+      "pelvisY": 0.96359269086064,
+      "pelvisHighest": 1.0540191539437413,
+      "anglesMax": 0.08059836130873711,
+      "bankMax": 0.058575559902338335,
+      "visualPelvisYawMax": 0.15824898718766522,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9801384291343159,
+          "pitch": 0.08059836130873711,
+          "bank": 0.058575559902338335
+        },
+        "active": {
+          "minY": 0.96359269086064,
+          "pitch": 0.04776939511299134,
+          "bank": 0.020066111932101192
+        },
+        "recovery": {
+          "minY": 0.9727719805905244,
+          "pitch": 0.027917220449890003,
+          "bank": 0.018422746314587398
+        }
+      }
+    },
+    {
+      "action": "weavers-shear",
+      "name": "Scissor Shear",
+      "duration": 0.78,
+      "frames": 47,
+      "contactTicks": [
+        [
+          0.39999999999999997,
+          0
+        ],
+        [
+          0.41666666666666663,
+          0
+        ],
+        [
+          0.4333333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.9414118393198326,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.07953254522325102,
+      "bankMax": 0.10490327773634565,
+      "visualPelvisYawMax": 0.1498698199236835,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9671496194515554,
+          "pitch": 0.07953254522325102,
+          "bank": 0.10490327773634565
+        },
+        "active": {
+          "minY": 0.9414118393198326,
+          "pitch": 0.03713220536708832,
+          "bank": 0.054547955989837645
+        },
+        "recovery": {
+          "minY": 0.9540007862128099,
+          "pitch": 0.020937198546744182,
+          "bank": 0.03890744686009194
+        }
+      }
+    },
+    {
+      "action": "weavers-double",
+      "name": "Double Sweep",
+      "duration": 0.99,
+      "frames": 60,
+      "contactTicks": [
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.5166666666666666,
+          1
+        ],
+        [
+          0.5333333333333333,
+          1
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.5666666666666668,
+          1
+        ],
+        [
+          0.5833333333333335,
+          1
+        ],
+        [
+          0.6000000000000002,
+          1
+        ]
+      ],
+      "pelvisY": 0.9250956177084229,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.0690908531625902,
+      "bankMax": 0.10991684030548972,
+      "visualPelvisYawMax": 0.15975318167962196,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9476564131538,
+          "pitch": 0.0690908531625902,
+          "bank": 0.10991684030548972
+        },
+        "active": {
+          "minY": 0.9399577101801448,
+          "pitch": 0.055950776623972014,
+          "bank": 0.05923942387104034
+        },
+        "recovery": {
+          "minY": 0.9250956177084229,
+          "pitch": 0.03329860994787419,
+          "bank": 0.07092925188892484
+        }
+      }
+    },
+    {
+      "action": "aegis-shove",
+      "name": "Gate Shove",
+      "duration": 0.8300000000000001,
+      "frames": 50,
+      "contactTicks": [
+        [
+          0.4333333333333333,
+          0
+        ],
+        [
+          0.44999999999999996,
+          0
+        ],
+        [
+          0.4666666666666666,
+          0
+        ],
+        [
+          0.4833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.8982058937688785,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.09203839987516405,
+      "bankMax": 0.07285559532756078,
+      "visualPelvisYawMax": 0.11990774553483334,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8982058937688785,
+          "pitch": 0.0735941880558282,
+          "bank": 0.07285559532756078
+        },
+        "active": {
+          "minY": 0.9000280430602052,
+          "pitch": 0.09203839987516405,
+          "bank": 0.029994254820048808
+        },
+        "recovery": {
+          "minY": 0.9468320134789154,
+          "pitch": 0.049649972465592725,
+          "bank": 0.018497288407521635
+        }
+      }
+    },
+    {
+      "action": "aegis-swipe",
+      "name": "Rim Swipe",
+      "duration": 0.75,
+      "frames": 45,
+      "contactTicks": [
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ],
+        [
+          0.39999999999999997,
+          0
+        ]
+      ],
+      "pelvisY": 0.9471484071722269,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.07465509249669917,
+      "bankMax": 0.1012635372811655,
+      "visualPelvisYawMax": 0.18994208641350407,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9866453323534491,
+          "pitch": 0.07465509249669917,
+          "bank": 0.1012635372811655
+        },
+        "active": {
+          "minY": 0.9471484071722269,
+          "pitch": 0.0421578299254179,
+          "bank": 0.05469213008880615
+        },
+        "recovery": {
+          "minY": 0.9586106419586682,
+          "pitch": 0.022605357179481415,
+          "bank": 0.047139482588180334
+        }
+      }
+    },
+    {
+      "action": "aegis-drop",
+      "name": "Bulwark Drop",
+      "duration": 1.1600000000000001,
+      "frames": 70,
+      "contactTicks": [
+        [
+          0.6166666666666669,
+          0
+        ],
+        [
+          0.6333333333333336,
+          0
+        ],
+        [
+          0.6500000000000004,
+          0
+        ],
+        [
+          0.6666666666666671,
+          0
+        ]
+      ],
+      "pelvisY": 0.9168833347534017,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.161473618401401,
+      "bankMax": 0.061476948799283115,
+      "visualPelvisYawMax": 0.07989484062917533,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0205161956935835,
+          "pitch": 0.161473618401401,
+          "bank": 0.061476948799283115
+        },
+        "active": {
+          "minY": 0.9168833347534017,
+          "pitch": 0.09432809412479401,
+          "bank": 0.020836459100246427
+        },
+        "recovery": {
+          "minY": 0.9250132560298581,
+          "pitch": 0.09581275206990571,
+          "bank": 0.024105422719502688
+        }
+      }
+    },
+    {
+      "action": "rivet-return",
+      "name": "Reverse Draw",
+      "duration": 0.6892,
+      "frames": 42,
+      "contactTicks": [
+        [
+          0.26666666666666666,
+          0
+        ],
+        [
+          0.2833333333333333,
+          0
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ]
+      ],
+      "pelvisY": 0.9178511548224054,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.11260905600243358,
+      "bankMax": 0.09585756368088597,
+      "visualPelvisYawMax": 0.1688939467583645,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9178511548224054,
+          "pitch": 0.11260905600243358,
+          "bank": 0.09585756368088597
+        },
+        "active": {
+          "minY": 0.9262337630834283,
+          "pitch": 0.09658545807003975,
+          "bank": 0.040690813958644864
+        },
+        "recovery": {
+          "minY": 1.0274950928372346,
+          "pitch": 0.04309506988082269,
+          "bank": 0.04038898195078281
+        }
+      }
+    },
+    {
+      "action": "rivet-sweep",
+      "name": "Cross the Seam",
+      "duration": 0.665,
+      "frames": 40,
+      "contactTicks": [
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ]
+      ],
+      "pelvisY": 0.9524268545950477,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.08516165570984097,
+      "bankMax": 0.10883818311167467,
+      "visualPelvisYawMax": 0.19805774012585117,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9567066344461652,
+          "pitch": 0.08516165570984097,
+          "bank": 0.10883818311167467
+        },
+        "active": {
+          "minY": 0.9524268545950477,
+          "pitch": 0.035128176733851435,
+          "bank": 0.05543995678424835
+        },
+        "recovery": {
+          "minY": 0.9528450377702081,
+          "pitch": 0.0208883936189473,
+          "bank": 0.04685688010038828
+        }
+      }
+    },
+    {
+      "action": "rivet-cleave",
+      "name": "Falling Rivet",
+      "duration": 0.8154000000000001,
+      "frames": 49,
+      "contactTicks": [
+        [
+          0.39999999999999997,
+          0
+        ],
+        [
+          0.41666666666666663,
+          0
+        ],
+        [
+          0.4333333333333333,
+          0
+        ],
+        [
+          0.44999999999999996,
+          0
+        ]
+      ],
+      "pelvisY": 0.9004296457227137,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.17576370719679738,
+      "bankMax": 0.0454588319782475,
+      "visualPelvisYawMax": 0.10999164725565222,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9536424178888523,
+          "pitch": 0.17576370719679738,
+          "bank": 0.0454588319782475
+        },
+        "active": {
+          "minY": 0.9004296457227137,
+          "pitch": 0.09302854359149934,
+          "bank": 0.017190139442682266
+        },
+        "recovery": {
+          "minY": 0.9097402369802666,
+          "pitch": 0.06639531916661456,
+          "bank": 0.018226786583856153
+        }
+      }
+    },
+    {
+      "action": "anvil-ram",
+      "name": "Drive the Die",
+      "duration": 1.0528,
+      "frames": 64,
+      "contactTicks": [
+        [
+          0.5166666666666666,
+          0
+        ],
+        [
+          0.5333333333333333,
+          0
+        ],
+        [
+          0.55,
+          0
+        ]
+      ],
+      "pelvisY": 0.8617290661842811,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.14979776704664205,
+      "bankMax": 0.12260115815714101,
+      "visualPelvisYawMax": 0.1198392603221975,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8617290661842811,
+          "pitch": 0.0697094282528235,
+          "bank": 0.12260115815714101
+        },
+        "active": {
+          "minY": 0.8772451375988769,
+          "pitch": 0.09423964795276454,
+          "bank": 0.01900126356616989
+        },
+        "recovery": {
+          "minY": 0.8864658286284677,
+          "pitch": 0.14979776704664205,
+          "bank": 0.04194493816177383
+        }
+      }
+    },
+    {
+      "action": "anvil-upper",
+      "name": "Lift the Load",
+      "duration": 1.178,
+      "frames": 71,
+      "contactTicks": [
+        [
+          0.5666666666666668,
+          0
+        ],
+        [
+          0.5833333333333335,
+          0
+        ],
+        [
+          0.6000000000000002,
+          0
+        ],
+        [
+          0.6166666666666669,
+          0
+        ]
+      ],
+      "pelvisY": 0.9025811819706039,
+      "pelvisHighest": 1.05411508905013,
+      "anglesMax": 0.17998929235033972,
+      "bankMax": 0.09810468316823394,
+      "visualPelvisYawMax": 0.1499811041476583,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9025811819706039,
+          "pitch": 0.17998929235033972,
+          "bank": 0.09810468316823394
+        },
+        "active": {
+          "minY": 0.9074649755133207,
+          "pitch": 0.11207961487168738,
+          "bank": 0.025586386986270252
+        },
+        "recovery": {
+          "minY": 1.01243957434727,
+          "pitch": 0.11235060582344611,
+          "bank": 0.021964534488106886
+        }
+      }
+    },
+    {
+      "action": "anvil-drop",
+      "name": "Seat the Die",
+      "duration": 1.2984,
+      "frames": 78,
+      "contactTicks": [
+        [
+          0.6666666666666671,
+          0
+        ],
+        [
+          0.6833333333333338,
+          0
+        ],
+        [
+          0.7000000000000005,
+          0
+        ]
+      ],
+      "pelvisY": 0.900993164388124,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.17995537065737774,
+      "bankMax": 0.0444146200794871,
+      "visualPelvisYawMax": 0.07990221562521199,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9531398264850435,
+          "pitch": 0.17995537065737774,
+          "bank": 0.0444146200794871
+        },
+        "active": {
+          "minY": 0.9047390612582513,
+          "pitch": 0.11918277992492557,
+          "bank": 0.013298184399280332
+        },
+        "recovery": {
+          "minY": 0.900993164388124,
+          "pitch": 0.12417893863523431,
+          "bank": 0.018015695942153048
+        }
+      }
+    },
+    {
+      "action": "survey-rake",
+      "name": "Sweep the Line",
+      "duration": 0.9062,
+      "frames": 55,
+      "contactTicks": [
+        [
+          0.4833333333333333,
+          0
+        ],
+        [
+          0.49999999999999994,
+          0
+        ],
+        [
+          0.5166666666666666,
+          0
+        ],
+        [
+          0.5333333333333333,
+          0
+        ],
+        [
+          0.55,
+          0
+        ]
+      ],
+      "pelvisY": 0.9366773644396917,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.11440172469356914,
+      "bankMax": 0.11184124441932329,
+      "visualPelvisYawMax": 0.17999991008994382,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9412017685240366,
+          "pitch": 0.11440172469356914,
+          "bank": 0.11184124441932329
+        },
+        "active": {
+          "minY": 0.9366773644396917,
+          "pitch": 0.04228587618132691,
+          "bank": 0.060345706537489184
+        },
+        "recovery": {
+          "minY": 0.9471981039399117,
+          "pitch": 0.029313108281734026,
+          "bank": 0.06440663425264506
+        }
+      }
+    },
+    {
+      "action": "survey-jab",
+      "name": "Close the Gauge",
+      "duration": 0.5824,
+      "frames": 35,
+      "contactTicks": [
+        [
+          0.24999999999999997,
+          0
+        ],
+        [
+          0.26666666666666666,
+          0
+        ],
+        [
+          0.2833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.996292525025419,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.041120591453372136,
+      "bankMax": 0.03656513577485654,
+      "visualPelvisYawMax": 0.07971605223221151,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0081629331596742,
+          "pitch": 0.041120591453372136,
+          "bank": 0.03656513577485654
+        },
+        "active": {
+          "minY": 0.996292525025419,
+          "pitch": 0.035215716233756904,
+          "bank": 0.028888775374610497
+        },
+        "recovery": {
+          "minY": 1.0030837729536881,
+          "pitch": 0.016532423212508054,
+          "bank": 0.01978613099180957
+        }
+      }
+    },
+    {
+      "action": "survey-thrust",
+      "name": "Reset the Point",
+      "duration": 0.8166,
+      "frames": 49,
+      "contactTicks": [
+        [
+          0.41666666666666663,
+          0
+        ],
+        [
+          0.4333333333333333,
+          0
+        ],
+        [
+          0.44999999999999996,
+          0
+        ],
+        [
+          0.4666666666666666,
+          0
+        ]
+      ],
+      "pelvisY": 0.8905778676583455,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.10162765731223004,
+      "bankMax": 0.032677742349896954,
+      "visualPelvisYawMax": 0.17997539251925454,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8905778676583455,
+          "pitch": 0.10162765731223004,
+          "bank": 0.032677742349896954
+        },
+        "active": {
+          "minY": 0.8930291037203754,
+          "pitch": 0.07967483507448919,
+          "bank": 0.01587030019035947
+        },
+        "recovery": {
+          "minY": 0.9402124884958071,
+          "pitch": 0.04680055838660037,
+          "bank": 0.010964629022867023
+        }
+      }
+    },
+    {
+      "action": "weavers-double",
+      "name": "Unspool",
+      "duration": 0.9628000000000001,
+      "frames": 58,
+      "contactTicks": [
+        [
+          0.26666666666666666,
+          0
+        ],
+        [
+          0.2833333333333333,
+          0
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.4833333333333333,
+          1
+        ],
+        [
+          0.49999999999999994,
+          1
+        ],
+        [
+          0.5166666666666666,
+          1
+        ],
+        [
+          0.5333333333333333,
+          1
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.5666666666666668,
+          1
+        ]
+      ],
+      "pelvisY": 0.9259285156629836,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.06918011434749953,
+      "bankMax": 0.10849917161690302,
+      "visualPelvisYawMax": 0.15991540546046984,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9483601176050249,
+          "pitch": 0.06918011434749953,
+          "bank": 0.10849917161690302
+        },
+        "active": {
+          "minY": 0.939940766054548,
+          "pitch": 0.05556487065526368,
+          "bank": 0.05967471420764923
+        },
+        "recovery": {
+          "minY": 0.9259285156629836,
+          "pitch": 0.033324572610284486,
+          "bank": 0.07077507896146006
+        }
+      }
+    },
+    {
+      "action": "weavers-cross",
+      "name": "Cross Thread",
+      "duration": 0.6095999999999999,
+      "frames": 37,
+      "contactTicks": [
+        [
+          0.24999999999999997,
+          0
+        ],
+        [
+          0.26666666666666666,
+          0
+        ],
+        [
+          0.2833333333333333,
+          0
+        ],
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ]
+      ],
+      "pelvisY": 0.963642937038084,
+      "pelvisHighest": 1.0539811082894885,
+      "anglesMax": 0.08035321923057889,
+      "bankMax": 0.058385321013444375,
+      "visualPelvisYawMax": 0.1570243023806146,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9815406346806614,
+          "pitch": 0.08035321923057889,
+          "bank": 0.058385321013444375
+        },
+        "active": {
+          "minY": 0.963642937038084,
+          "pitch": 0.047601661980152137,
+          "bank": 0.020111082972434816
+        },
+        "recovery": {
+          "minY": 0.9726298123574437,
+          "pitch": 0.02791220083608777,
+          "bank": 0.018553374985985135
+        }
+      }
+    },
+    {
+      "action": "weavers-shear",
+      "name": "Lock Stitch",
+      "duration": 0.7402,
+      "frames": 45,
+      "contactTicks": [
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.9407695666358734,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.07953733252493389,
+      "bankMax": 0.10494375464244929,
+      "visualPelvisYawMax": 0.14967473245655186,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9675066869077377,
+          "pitch": 0.07953733252493389,
+          "bank": 0.10494375464244929
+        },
+        "active": {
+          "minY": 0.9407695666358734,
+          "pitch": 0.03774052739143372,
+          "bank": 0.055001415610313416
+        },
+        "recovery": {
+          "minY": 0.9539536554474571,
+          "pitch": 0.020987061926820327,
+          "bank": 0.039031534500692605
+        }
+      }
+    },
+    {
+      "action": "aegis-swipe",
+      "name": "Turn the Rim",
+      "duration": 0.7658,
+      "frames": 46,
+      "contactTicks": [
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.9471660099689313,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.07465673848943945,
+      "bankMax": 0.10118620764392951,
+      "visualPelvisYawMax": 0.18902461962434808,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9865974682714144,
+          "pitch": 0.07465673848943945,
+          "bank": 0.10118620764392951
+        },
+        "active": {
+          "minY": 0.9471660099689313,
+          "pitch": 0.0415420688688755,
+          "bank": 0.054657492041587825
+        },
+        "recovery": {
+          "minY": 0.9585961247686137,
+          "pitch": 0.0225539778175997,
+          "bank": 0.04704556616558416
+        }
+      }
+    },
+    {
+      "action": "aegis-drop",
+      "name": "Drop the Gate",
+      "duration": 1.1768,
+      "frames": 71,
+      "contactTicks": [
+        [
+          0.5833333333333335,
+          0
+        ],
+        [
+          0.6000000000000002,
+          0
+        ],
+        [
+          0.6166666666666669,
+          0
+        ],
+        [
+          0.6333333333333336,
+          0
+        ]
+      ],
+      "pelvisY": 0.9168494052697044,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.16136557432439239,
+      "bankMax": 0.06150298527936802,
+      "visualPelvisYawMax": 0.07991601927636527,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0205098980893066,
+          "pitch": 0.16136557432439239,
+          "bank": 0.06150298527936802
+        },
+        "active": {
+          "minY": 0.9168494052697044,
+          "pitch": 0.09450529634952545,
+          "bank": 0.02087666541337967
+        },
+        "recovery": {
+          "minY": 0.9250178524983267,
+          "pitch": 0.09573874731883569,
+          "bank": 0.02410659269533138
+        }
+      }
+    },
+    {
+      "action": "aegis-shove",
+      "name": "Brace and Drive",
+      "duration": 0.8426,
+      "frames": 51,
+      "contactTicks": [
+        [
+          0.41666666666666663,
+          0
+        ],
+        [
+          0.4333333333333333,
+          0
+        ],
+        [
+          0.44999999999999996,
+          0
+        ]
+      ],
+      "pelvisY": 0.8982821427957491,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.09751818835735321,
+      "bankMax": 0.07297294763163177,
+      "visualPelvisYawMax": 0.11955726028051254,
+      "byPhase": {
+        "windup": {
+          "minY": 0.8982821427957491,
+          "pitch": 0.07365785932040049,
+          "bank": 0.07297294763163177
+        },
+        "active": {
+          "minY": 0.901167076758129,
+          "pitch": 0.09751818835735321,
+          "bank": 0.029184014222119
+        },
+        "recovery": {
+          "minY": 0.9468681680853914,
+          "pitch": 0.049636200724908944,
+          "bank": 0.018476232229183594
+        }
+      }
+    },
+    {
+      "action": "rivet-return",
+      "name": "Furnace Return",
+      "duration": 0.8144,
+      "frames": 49,
+      "contactTicks": [
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.9177607280675815,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.11281475767415709,
+      "bankMax": 0.09601093623545588,
+      "visualPelvisYawMax": 0.16904519201874532,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9177607280675815,
+          "pitch": 0.11281475767415709,
+          "bank": 0.09601093623545588
+        },
+        "active": {
+          "minY": 0.9226513277952687,
+          "pitch": 0.09685867503285409,
+          "bank": 0.043542482256889344
+        },
+        "recovery": {
+          "minY": 1.0275927478648894,
+          "pitch": 0.043187669196435075,
+          "bank": 0.04036685769233128
+        }
+      }
+    },
+    {
+      "action": "anvil-upper",
+      "name": "Full Load Lift",
+      "duration": 1.3824,
+      "frames": 83,
+      "contactTicks": [
+        [
+          0.7000000000000005,
+          0
+        ],
+        [
+          0.7166666666666672,
+          0
+        ],
+        [
+          0.733333333333334,
+          0
+        ],
+        [
+          0.7500000000000007,
+          0
+        ]
+      ],
+      "pelvisY": 0.9025631717685186,
+      "pelvisHighest": 1.0541152165216905,
+      "anglesMax": 0.17997340459548639,
+      "bankMax": 0.0981556965133886,
+      "visualPelvisYawMax": 0.14995306693321125,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9025631717685186,
+          "pitch": 0.17997340459548639,
+          "bank": 0.0981556965133886
+        },
+        "active": {
+          "minY": 0.905203147648513,
+          "pitch": 0.11197403980671838,
+          "bank": 0.026466495360349358
+        },
+        "recovery": {
+          "minY": 1.0123186240398057,
+          "pitch": 0.11235346383378506,
+          "bank": 0.021960785423045737
+        }
+      }
+    },
+    {
+      "action": "survey-jab",
+      "name": "Deep Gauge",
+      "duration": 0.6991,
+      "frames": 42,
+      "contactTicks": [
+        [
+          0.3,
+          0
+        ],
+        [
+          0.31666666666666665,
+          0
+        ],
+        [
+          0.3333333333333333,
+          0
+        ]
+      ],
+      "pelvisY": 0.996292525025419,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.041764500137595764,
+      "bankMax": 0.03693996864862802,
+      "visualPelvisYawMax": 0.07972246334876544,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0081536103542064,
+          "pitch": 0.041764500137595764,
+          "bank": 0.03693996864862802
+        },
+        "active": {
+          "minY": 0.996292525025419,
+          "pitch": 0.035215716233756904,
+          "bank": 0.028888775374610497
+        },
+        "recovery": {
+          "minY": 1.0030597003698711,
+          "pitch": 0.01690514368579383,
+          "bank": 0.020142131030808724
+        }
+      }
+    },
+    {
+      "action": "weavers-double",
+      "name": "Overlock",
+      "duration": 1.0852,
+      "frames": 66,
+      "contactTicks": [
+        [
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.36666666666666664,
+          0
+        ],
+        [
+          0.3833333333333333,
+          0
+        ],
+        [
+          0.39999999999999997,
+          0
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.5666666666666668,
+          1
+        ],
+        [
+          0.5833333333333335,
+          1
+        ],
+        [
+          0.6000000000000002,
+          1
+        ],
+        [
+          0.6166666666666669,
+          1
+        ],
+        [
+          0.6333333333333336,
+          1
+        ]
+      ],
+      "pelvisY": 0.9251113132400806,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.06916169034602802,
+      "bankMax": 0.10992518487782484,
+      "visualPelvisYawMax": 0.15991059841140595,
+      "byPhase": {
+        "windup": {
+          "minY": 0.9476770355048233,
+          "pitch": 0.06916169034602802,
+          "bank": 0.10992518487782484
+        },
+        "active": {
+          "minY": 0.9399659871171989,
+          "pitch": 0.056683777469006685,
+          "bank": 0.059538972973823545
+        },
+        "recovery": {
+          "minY": 0.9251113132400806,
+          "pitch": 0.03330267203577166,
+          "bank": 0.07085600411897205
+        }
+      }
+    },
+    {
+      "action": "aegis-drop",
+      "name": "Foundry Quake",
+      "duration": 1.3544,
+      "frames": 82,
+      "contactTicks": [
+        [
+          0.7166666666666672,
+          0
+        ],
+        [
+          0.733333333333334,
+          0
+        ],
+        [
+          0.7500000000000007,
+          0
+        ]
+      ],
+      "pelvisY": 0.917030252103768,
+      "pelvisHighest": 1.0534104033934055,
+      "anglesMax": 0.16147379573764603,
+      "bankMax": 0.061461825568539165,
+      "visualPelvisYawMax": 0.07992141848278489,
+      "byPhase": {
+        "windup": {
+          "minY": 1.0205363626613426,
+          "pitch": 0.16147379573764603,
+          "bank": 0.061461825568539165
+        },
+        "active": {
+          "minY": 0.917030252103768,
+          "pitch": 0.09275117874145508,
+          "bank": 0.021539839436882174
+        },
+        "recovery": {
+          "minY": 0.9250170914806003,
+          "pitch": 0.09583999605622975,
+          "bank": 0.0240727863914419
+        }
+      }
+    }
+  ],
+  "comparison": null
+}
+{
+  "activeSamples": 10164,
+  "activeDigest": "aa15ace4a8b1e4a0d91f4d7834d6350e9bcaa1a0805891c49c0e50557933c184",
+  "protectedSamples": 9814,
+  "protectedDigest": "772f26df7d6ce191826d31a410336a718d616d780d053e94fed5afaaaee1d888",
+  "curved": 15,
+  "arcMin": {
+    "load": 0.013507573633134155,
+    "recover": 0.017320969519595348
+  },
+  "arcMax": {
+    "load": 0.0489991697396048,
+    "recover": 0.06670074886378632
+  },
+  "variantDifferences": 20,
+  "links": 15,
+  "frames": 60,
+  "grips": 48,
+  "maxGrip": 4.965068306494546e-16,
+  "max": {
+    "rawLinear": 0,
+    "rawAngular": 5.594315114139762e-17,
+    "readyLinear": 0,
+    "readyAngular": 5.594315114139762e-17,
+    "mountLinear": 0,
+    "mountAngular": 2.9802322387695312e-8,
+    "eyeLinear": 0,
+    "eyeAngular": 4.2146848510894035e-8,
+    "twist": 0
+  }
+}
+{
+  "tier": "standard",
+  "pure": 603,
+  "simulations": 3,
+  "world": 480,
+  "grips": 768,
+  "contacts": 720,
+  "freeArmSamples": 192,
+  "freeArmPenetrations": 0,
+  "maxGrip": 7.447602459741819e-16,
+  "maxPlant": 5.36049202688126e-16,
+  "minElbow": 74.166203959234,
+  "maxElbow": 163.28958043251214,
+  "smallestDistinct": 0.27324378791546144
+}
+{
+  checks: 18522,
+  variants: 105,
+  maxCombinedOffset: 0.07473323534735442,
+  minPreparation: 0.04131467535876325,
+  acceptedActionSequences: 15
+}
+[
+  {
+    "tier": "standard",
+    "hz": 30,
+    "action": "rivet-sweep",
+    "maxJointRadians": 1.56648,
+    "maxBoundaryRadians": 0.43873,
+    "tipStep": 0.74304
+  },
+  {
+    "tier": "standard",
+    "hz": 30,
+    "action": "rivet-cleave",
+    "maxJointRadians": 1.22259,
+    "maxBoundaryRadians": 0.17905,
+    "tipStep": 0.92538
+  },
+  {
+    "tier": "standard",
+    "hz": 30,
+    "action": "weavers-cross",
+    "maxJointRadians": 1.50545,
+    "maxBoundaryRadians": 0.3022,
+    "tipStep": 0.46211
+  },
+  {
+    "tier": "standard",
+    "hz": 30,
+    "action": "weavers-double",
+    "maxJointRadians": 1.24491,
+    "maxBoundaryRadians": 0.55192,
+    "tipStep": 0.57959
+  },
+  {
+    "tier": "standard",
+    "hz": 60,
+    "action": "rivet-sweep",
+    "maxJointRadians": 0.85084,
+    "maxBoundaryRadians": 0.05145,
+    "tipStep": 0.42443
+  },
+  {
+    "tier": "standard",
+    "hz": 60,
+    "action": "rivet-cleave",
+    "maxJointRadians": 0.76816,
+    "maxBoundaryRadians": 0.14347,
+    "tipStep": 0.52552
+  },
+  {
+    "tier": "standard",
+    "hz": 60,
+    "action": "weavers-cross",
+    "maxJointRadians": 0.86775,
+    "maxBoundaryRadians": 0.06951,
+    "tipStep": 0.23673
+  },
+  {
+    "tier": "standard",
+    "hz": 60,
+    "action": "weavers-double",
+    "maxJointRadians": 0.70301,
+    "maxBoundaryRadians": 0.07718,
+    "tipStep": 0.30337
+  },
+  {
+    "tier": "standard",
+    "hz": 90,
+    "action": "rivet-sweep",
+    "maxJointRadians": 0.60853,
+    "maxBoundaryRadians": 0.11272,
+    "tipStep": 0.28952
+  },
+  {
+    "tier": "standard",
+    "hz": 90,
+    "action": "rivet-cleave",
+    "maxJointRadians": 0.52969,
+    "maxBoundaryRadians": 0.14399,
+    "tipStep": 0.35838
+  },
+  {
+    "tier": "standard",
+    "hz": 90,
+    "action": "weavers-cross",
+    "maxJointRadians": 0.8632,
+    "maxBoundaryRadians": 0.12006,
+    "tipStep": 0.15927
+  },
+  {
+    "tier": "standard",
+    "hz": 90,
+    "action": "weavers-double",
+    "maxJointRadians": 0.51192,
+    "maxBoundaryRadians": 0.02121,
+    "tipStep": 0.20559
+  },
+  {
+    "tier": "standard",
+    "hz": 120,
+    "action": "rivet-sweep",
+    "maxJointRadians": 0.4521,
+    "maxBoundaryRadians": 0.00674,
+    "tipStep": 0.21882
+  },
+  {
+    "tier": "standard",
+    "hz": 120,
+    "action": "rivet-cleave",
+    "maxJointRadians": 0.53619,
+    "maxBoundaryRadians": 0.0058,
+    "tipStep": 0.28824
+  },
+  {
+    "tier": "standard",
+    "hz": 120,
+    "action": "weavers-cross",
+    "maxJointRadians": 0.7401,
+    "maxBoundaryRadians": 0.03783,
+    "tipStep": 0.12013
+  },
+  {
+    "tier": "standard",
+    "hz": 120,
+    "action": "weavers-double",
+    "maxJointRadians": 0.40428,
+    "maxBoundaryRadians": 0.01045,
+    "tipStep": 0.1558
+  },
+  {
+    "tier": "ultra",
+    "hz": 60,
+    "action": "rivet-sweep",
+    "maxJointRadians": 0.85084,
+    "maxBoundaryRadians": 0.05145,
+    "tipStep": 0.42443
+  },
+  {
+    "tier": "ultra",
+    "hz": 60,
+    "action": "rivet-cleave",
+    "maxJointRadians": 0.76816,
+    "maxBoundaryRadians": 0.14347,
+    "tipStep": 0.52552
+  },
+  {
+    "tier": "ultra",
+    "hz": 60,
+    "action": "weavers-cross",
+    "maxJointRadians": 0.86775,
+    "maxBoundaryRadians": 0.06951,
+    "tipStep": 0.23673
+  },
+  {
+    "tier": "ultra",
+    "hz": 60,
+    "action": "weavers-double",
+    "maxJointRadians": 0.70301,
+    "maxBoundaryRadians": 0.07718,
+    "tipStep": 0.30337
+  }
+]
+PASS 20 actual articulated Standard/Ultra multi-cadence pole continuity comparisons. Physical device cadence unverified.
+[
+  {
+    "tier": "standard",
+    "checked": 112,
+    "maxGrip": 6.280369834735101e-16,
+    "failures": []
+  },
+  {
+    "tier": "ultra",
+    "checked": 112,
+    "maxGrip": 6.280369834735101e-16,
+    "failures": []
+  }
+]
+[
+  {
+    "tier": "standard",
+    "checked": 210,
+    "maxGrip": 6.955527313080394e-16,
+    "failures": []
+  },
+  {
+    "tier": "ultra",
+    "checked": 210,
+    "maxGrip": 6.955527313080394e-16,
+    "failures": []
+  }
+]
+{
+  "directions": 8,
+  "poses": 320,
+  "contacts": 512,
+  "maxGrip": 7.108895957933346e-16,
+  "plants": 480,
+  "maxPlant": 5.125396027766235e-16,
+  "freeChecks": 128,
+  "failures": []
+}
+{
+  "poses": 564,
+  "grips": 1128,
+  "footContacts": 948,
+  "maxGrip": 7.216449660063518e-16,
+  "maxFoot": 4.1817991217938843e-16,
+  "summaries": [
+    {
+      "tier": "standard",
+      "action": "Gauge Thrust",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.12654727331767424
+    },
+    {
+      "tier": "standard",
+      "action": "Gauge Thrust",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.12652212316574143
+    },
+    {
+      "tier": "standard",
+      "action": "Gauge Thrust",
+      "confirmed": true,
+      "pace": 0,
+      "maxStep": 0.14078264707099952
+    },
+    {
+      "tier": "standard",
+      "action": "Gauge Thrust",
+      "confirmed": true,
+      "pace": 0.8,
+      "maxStep": 0.14489905744409762
+    },
+    {
+      "tier": "standard",
+      "action": "Counter Check",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.13960583473960364
+    },
+    {
+      "tier": "standard",
+      "action": "Counter Check",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.15568633808559926
+    },
+    {
+      "tier": "standard",
+      "action": "Counter Check",
+      "confirmed": true,
+      "pace": 0,
+      "maxStep": 0.15894452457238933
+    },
+    {
+      "tier": "standard",
+      "action": "Counter Check",
+      "confirmed": true,
+      "pace": 0.8,
+      "maxStep": 0.1761177178762422
+    },
+    {
+      "tier": "standard",
+      "action": "Reset the Point",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.1306714449515658
+    },
+    {
+      "tier": "standard",
+      "action": "Reset the Point",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.13111396836792724
+    },
+    {
+      "tier": "standard",
+      "action": "Close the Gauge",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.14562315397933018
+    },
+    {
+      "tier": "standard",
+      "action": "Close the Gauge",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.1628186614498032
+    },
+    {
+      "tier": "standard",
+      "action": "Deep Gauge",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.1219628243914355
+    },
+    {
+      "tier": "standard",
+      "action": "Deep Gauge",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.13523490427463178
+    },
+    {
+      "tier": "ultra",
+      "action": "Gauge Thrust",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.12654727331767424
+    },
+    {
+      "tier": "ultra",
+      "action": "Gauge Thrust",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.12652212316574143
+    },
+    {
+      "tier": "ultra",
+      "action": "Gauge Thrust",
+      "confirmed": true,
+      "pace": 0,
+      "maxStep": 0.14078264707099952
+    },
+    {
+      "tier": "ultra",
+      "action": "Gauge Thrust",
+      "confirmed": true,
+      "pace": 0.8,
+      "maxStep": 0.14489905744409762
+    },
+    {
+      "tier": "ultra",
+      "action": "Counter Check",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.13960583473960364
+    },
+    {
+      "tier": "ultra",
+      "action": "Counter Check",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.15568633808559926
+    },
+    {
+      "tier": "ultra",
+      "action": "Counter Check",
+      "confirmed": true,
+      "pace": 0,
+      "maxStep": 0.15894452457238933
+    },
+    {
+      "tier": "ultra",
+      "action": "Counter Check",
+      "confirmed": true,
+      "pace": 0.8,
+      "maxStep": 0.1761177178762422
+    },
+    {
+      "tier": "ultra",
+      "action": "Reset the Point",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.1306714449515658
+    },
+    {
+      "tier": "ultra",
+      "action": "Reset the Point",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.13111396836792724
+    },
+    {
+      "tier": "ultra",
+      "action": "Close the Gauge",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.14562315397933018
+    },
+    {
+      "tier": "ultra",
+      "action": "Close the Gauge",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.1628186614498032
+    },
+    {
+      "tier": "ultra",
+      "action": "Deep Gauge",
+      "confirmed": false,
+      "pace": 0,
+      "maxStep": 0.1219628243914355
+    },
+    {
+      "tier": "ultra",
+      "action": "Deep Gauge",
+      "confirmed": false,
+      "pace": 0.8,
+      "maxStep": 0.13523490427463178
+    }
+  ]
+}
+{
+  "families": 5,
+  "moves": 15,
+  "tempoRenderCases": 90,
+  "sampledFrames": 3270,
+  "shownFrames": 535,
+  "stationMaxErrorM": 0.0000042291051473370226,
+  "maxEndpointErrorM": 0.011341963530396173,
+  "peakAlpha": 0.2317226082086563,
+  "peakDraws": 2,
+  "peakTriangles": 24,
+  "meanCpuUpdateMs": 0.013100270336392212,
+  "results": [
+    {
+      "action": "rivet-sweep",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "rivet-sweep",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 9
+    },
+    {
+      "action": "rivet-sweep",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "rivet-sweep",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "rivet-sweep",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "rivet-sweep",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 2
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 1
+    },
+    {
+      "action": "rivet-cleave",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 5
+    },
+    {
+      "action": "rivet-return",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "rivet-return",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "rivet-return",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "rivet-return",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "rivet-return",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "rivet-return",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-drop",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-ram",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 9
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "anvil-upper",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 2
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 2
+    },
+    {
+      "action": "survey-thrust",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "survey-rake",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "survey-rake",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 9
+    },
+    {
+      "action": "survey-rake",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "survey-rake",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "survey-rake",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "survey-rake",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "survey-jab",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "survey-jab",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "survey-jab",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 2
+    },
+    {
+      "action": "survey-jab",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "survey-jab",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "survey-jab",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 5
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 12
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 5
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 10
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "weavers-cross",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 10
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "weavers-shear",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "weavers-double",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 12
+    },
+    {
+      "action": "weavers-double",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 25
+    },
+    {
+      "action": "weavers-double",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 10
+    },
+    {
+      "action": "weavers-double",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 21
+    },
+    {
+      "action": "weavers-double",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 9
+    },
+    {
+      "action": "weavers-double",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 19
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-shove",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-swipe",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 100,
+      "hz": 30,
+      "visibleFrames": 4
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 100,
+      "hz": 60,
+      "visibleFrames": 8
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 115,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 115,
+      "hz": 60,
+      "visibleFrames": 7
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 125,
+      "hz": 30,
+      "visibleFrames": 3
+    },
+    {
+      "action": "aegis-drop",
+      "rate": 125,
+      "hz": 60,
+      "visibleFrames": 6
+    }
+  ]
+}
+{
+  "samples": 600,
+  "total": 14,
+  "maxCenterOffset": 2.6453213446150703,
+  "minRadius": 7.286691176470588,
+  "maxRadius": 16.609372456432908
+}
+{
+  "tests": 180,
+  "positive": 120,
+  "negative": 60,
+  "exactMs": 84.97732200000041,
+  "broadMs": 54.403387999999836,
+  "speedup": 1.5619858454403734
+}
+{
+  "maxAnkle": 5.3533015581491455e-16,
+  "maxCorrection": 0.12349089035228471,
+  "phaseTotals": {
+    "windup": {
+      "single": 438,
+      "both": 180,
+      "singleOut": 0.21827014274474918,
+      "bothOut": 0.6012235385413833,
+      "max": 0.06795260896340281
+    },
+    "active": {
+      "single": 0,
+      "both": 314,
+      "singleOut": 0,
+      "bothOut": 0.9681510650665988,
+      "max": 0.07162227844684338
+    },
+    "recovery": {
+      "single": 378,
+      "both": 302,
+      "singleOut": 0,
+      "bothOut": 0,
+      "max": 0
+    }
+  },
+  "results": [
+    {
+      "action": "rivet-sweep",
+      "single": 42,
+      "singleOut": 0.10867442133489072,
+      "maxSingle": 0.012665045607044494,
+      "both": 42,
+      "bothOut": 0.15346693901808642,
+      "maxBoth": 0.03989184550513401,
+      "bad": 0,
+      "singleMean": 0.002587486222259303,
+      "bothMean": 0.003653974738525867
+    },
+    {
+      "action": "rivet-cleave",
+      "single": 56,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 50,
+      "bothOut": 0.04897725283105866,
+      "maxBoth": 0.015397724414093053,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0.000979545056621173
+    },
+    {
+      "action": "rivet-return",
+      "single": 44,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 44,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "anvil-drop",
+      "single": 82,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 70,
+      "bothOut": 0.004094270768931109,
+      "maxBoth": 0.0020471353844655703,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0.00005848958241330155
+    },
+    {
+      "action": "anvil-ram",
+      "single": 66,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 58,
+      "bothOut": 0.5685597599219372,
+      "maxBoth": 0.06471153873250016,
+      "bad": 8,
+      "singleMean": 0,
+      "bothMean": 0.00980275448141271
+    },
+    {
+      "action": "anvil-upper",
+      "single": 76,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 62,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "survey-thrust",
+      "single": 54,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 52,
+      "bothOut": 0.4596422650578199,
+      "maxBoth": 0.07162227844684338,
+      "bad": 6,
+      "singleMean": 0,
+      "bothMean": 0.008839274328034998
+    },
+    {
+      "action": "survey-rake",
+      "single": 64,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 54,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "survey-jab",
+      "single": 38,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 38,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "weavers-cross",
+      "single": 34,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 42,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "weavers-shear",
+      "single": 46,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 48,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "weavers-double",
+      "single": 42,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 78,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    },
+    {
+      "action": "aegis-shove",
+      "single": 50,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 50,
+      "bothOut": 0.33463411601014864,
+      "maxBoth": 0.053208500260829225,
+      "bad": 4,
+      "singleMean": 0,
+      "bothMean": 0.006692682320202973
+    },
+    {
+      "action": "aegis-swipe",
+      "single": 44,
+      "singleOut": 0.10959572140985846,
+      "maxSingle": 0.012760838487765713,
+      "both": 46,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0.002490811850224056,
+      "bothMean": 0
+    },
+    {
+      "action": "aegis-drop",
+      "single": 78,
+      "singleOut": 0,
+      "maxSingle": 0,
+      "both": 62,
+      "bothOut": 0,
+      "maxBoth": 0,
+      "bad": 0,
+      "singleMean": 0,
+      "bothMean": 0
+    }
+  ]
+}
+{
+  "steps": 600,
+  "worstRelease": 0.008773861402644571,
+  "minReady": 0.16941959744964563,
+  "maxStep": 0.038357993091650354
+}
+{
+  "scenarios": 420,
+  "exactActive": 5030,
+  "zero": [
+    5037,
+    589
+  ],
+  "jitter": [
+    39.09533654140089,
+    24.220278090988486
+  ],
+  "peak": [
+    0.5097198342467879,
+    0.5097198342467879
+  ],
+  "boundary": [
+    0.7512715062437497,
+    0.7512715062437497
+  ],
+  "worsePeak": 0,
+  "worseJitter": 3,
+  "worseBoundary": 0
+}
+{"hz":30,"zero":[0,0],"jitter":[10.418086596763347,10.418086596763347],"peak":[0.5097198342467879,0.5097198342467879],"boundary":[0.7512715062437497,0.7512715062437497],"worsePeak":0,"worseJitter":0,"worseBoundary":0}
+{"hz":60,"zero":[0,0],"jitter":[3.9728316935876054,3.9728316935876054],"peak":[0.3080629673281771,0.3080629673281771],"boundary":[0.335401855298674,0.335401855298674],"worsePeak":0,"worseJitter":0,"worseBoundary":0}
+{"hz":90,"zero":[1492,294],"jitter":[8.046051593431246,4.536830839882709],"peak":[0.21515278819536973,0.21515278819536973],"boundary":[0.2428673831111879,0.242881156930183],"worsePeak":0,"worseJitter":3,"worseBoundary":0}
+{"hz":120,"zero":[3545,295],"jitter":[16.658366657618686,5.292528960754826],"peak":[0.21515278819536973,0.21515278819536973],"boundary":[0.2428673831111879,0.24288182402593236],"worsePeak":0,"worseJitter":0,"worseBoundary":0}
+{"name":"walk","landingsPerSecond":3.7333333333333334,"repeatedSide":0,"before":455,"after":0,"count":899,"phaseMagnitude":0.8643639458535834,"maxDelta":0.3431853517689394,"maxDistanceDelta":0.08348288170378737}
+{"name":"run","landingsPerSecond":5.433333333333334,"repeatedSide":0,"before":493,"after":0,"count":978,"phaseMagnitude":0.8380842934406992,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.20870720425949685}
+{"name":"back","landingsPerSecond":6.633333333333334,"repeatedSide":0,"before":499,"after":0,"count":998,"phaseMagnitude":0.8553333520656035,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.20870720425949685}
+{"name":"strafe","landingsPerSecond":5.966666666666667,"repeatedSide":0,"before":491,"after":0,"count":987,"phaseMagnitude":0.8475001380429206,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.20870720425949685}
+{"name":"turn","landingsPerSecond":6.633333333333334,"repeatedSide":0,"before":502,"after":0,"count":1000,"phaseMagnitude":0.8555440814969614,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.2025247338033731}
+{"name":"reversal","landingsPerSecond":6.633333333333334,"repeatedSide":51,"before":503,"after":0,"count":980,"phaseMagnitude":0.8624769424089485,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.20429498122506562}
+{"name":"rapid lock","landingsPerSecond":5.033333333333333,"repeatedSide":42,"before":975,"after":0,"count":975,"phaseMagnitude":0.86767112508081,"maxDelta":0.36666666666666714,"maxDistanceDelta":0}
+{"name":"tap","landingsPerSecond":5.333333333333333,"repeatedSide":0,"before":462,"after":0,"count":933,"phaseMagnitude":0.8651344885367509,"maxDelta":0.36666666666667425,"maxDistanceDelta":0.18902196892887346}
+{
+  "n": 528,
+  "meanVelocityJump": 0.32900554125981585,
+  "rmsVelocityJump": 0.44838716194912903,
+  "maxVelocityJump": 1.7217373285257667,
+  "maxJump": 0.04833042787627541,
+  "maxLift": 0.17042270274458107,
+  "groundedSlides": 0,
+  "directionReversals": 10,
+  "worst": {
+    "action": "weavers-double",
+    "rate": 30,
+    "phase": "windup",
+    "p": 0.88,
+    "inV": -2.1318937106630407,
+    "outV": -0.41015638213727407
+  }
+}
+{
+  "n": 783,
+  "meanVelocityJump": 0.3820583506496578,
+  "rms": 0.5320559872314308,
+  "max": 2.3236325257395674,
+  "reversals": 11,
+  "maxJump": 0.049873011585300275,
+  "worst": {
+    "action": "weavers-double",
+    "rate": 60,
+    "tempo": 1.25,
+    "phase": "windup",
+    "p": 0.25,
+    "inV": 4.316140211643308,
+    "outV": 1.9925076859037405
+  }
+}
+{"geometries":57,"points":9120,"inside":2471,"diffs":0,"first":"","oldMs":915.6439010000001,"newMs":250.34325499999932,"speedup":3.6575537096056476}
+standard 50 cold/midroll equip/reset/archive/hidden/determinism checks
+ultra 50 cold/midroll equip/reset/archive/hidden/determinism checks
+{"tier":"standard","rows":[{"id":"rivet","normalWarm":{"objects":0,"geometries":2,"materials":0},"directHeld":{"objects":0,"geometries":2,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"anvil","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"survey","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"weavers","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":4,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"aegis","normalWarm":{"objects":0,"geometries":2,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17}]}
+{"tier":"ultra","rows":[{"id":"rivet","normalWarm":{"objects":0,"geometries":2,"materials":0},"directHeld":{"objects":0,"geometries":2,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"anvil","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"survey","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"weavers","normalWarm":{"objects":0,"geometries":4,"materials":0},"directHeld":{"objects":0,"geometries":4,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17},{"id":"aegis","normalWarm":{"objects":0,"geometries":2,"materials":0},"directHeld":{"objects":0,"geometries":0,"materials":0},"directStow":{"objects":0,"geometries":0,"materials":0},"warmedRollFrames":17}]}
+{"tier":"standard","count":468,"maxMatrixDelta":0,"comparedArticulationNodes":13}
+{"tier":"ultra","count":468,"maxMatrixDelta":0,"comparedArticulationNodes":13}
+{"equipment":20,"focuses":5,"melee":10,"authorityComparisons":70,"rows":[{"id":"sunken-crown","family":"rivet","cost":61,"damage":87,"bCost":54,"bDamage":79,"affinity":"waltz"},{"id":"ashglass-crescent","family":"rivet","cost":50,"damage":72,"bCost":54,"bDamage":79,"affinity":"waltz"},{"id":"oathglass-rapier","family":"rivet","cost":45,"damage":64,"bCost":54,"bDamage":79,"affinity":"halo"},{"id":"eclipse-talon","family":"weavers","cost":57,"damage":62,"bCost":54,"bDamage":60,"affinity":"waltz"},{"id":"thornwheel","family":"survey","cost":64,"damage":77,"bCost":57,"bDamage":72,"affinity":"halo"},{"id":"carillon-maul","family":"anvil","cost":99,"damage":134,"bCost":85,"bDamage":119,"affinity":"waltz"},{"id":"caldera-axe","family":"anvil","cost":91,"damage":124,"bCost":85,"bDamage":119,"affinity":"waltz"},{"id":"lantern-glaive","family":"survey","cost":54,"damage":65,"bCost":57,"bDamage":72,"affinity":"halo"},{"id":"gateward","family":"aegis","cost":69,"damage":95,"bCost":64,"bDamage":90,"affinity":"halo"},{"id":"rift-talons","family":"weavers","cost":48,"damage":51,"bCost":54,"bDamage":60,"affinity":"sparks"}]}
+{"legacyProtocols":3,"newProtocols":3,"cases":225,"damageMax":{"sparks":24,"waltz":27,"halo":18},"hitTotals":{"sparks":54,"waltz":111,"halo":60},"boundarySparkTicks":[29,73],"sparkSamples":10464,"maxSparkDist":17.349887798760882,"maxSparkJump":0.18274193436401712}
+{"frames":732,"totalMeshes":13,"visibleMax":5,"reducedMax":2,"sparkTransforms":7808,"matrixWrites":5856,"unchangedResourceIdentities":true}
+{"samples":4392,"activeIdentical":1342,"endpointIdentical":132,"axes":28548,"rows":[{"id":"sunken-crown","gesture":"crown-rise","maxDistance":0.08986100377805711,"maxAngles":0.2073644135332772,"maxChange":0.0622254939512909},{"id":"ashglass-crescent","gesture":"ash-orbit","maxDistance":0.07857480512225277,"maxAngles":0.191049731745428,"maxChange":0.046358457749481885},{"id":"oathglass-rapier","gesture":"oath-point","maxDistance":0.35114099732158877,"maxAngles":1.0920164833920778,"maxChange":0.026175079085132058},{"id":"eclipse-talon","gesture":"eclipse-open","maxDistance":0.07284229540589725,"maxAngles":0.19748417658131495,"maxChange":0.1317322343399442},{"id":"thornwheel","gesture":"thorn-wheel","maxDistance":0.03382306905057556,"maxAngles":0.09000000000000007,"maxChange":0.03634091524262961},{"id":"carillon-maul","gesture":"carillon-toll","maxDistance":0.04684015371452141,"maxAngles":0.08200609733428364,"maxChange":0.04532285930245117},{"id":"caldera-axe","gesture":"caldera-bloom","maxDistance":0.03858756276314951,"maxAngles":0.08558621384311847,"maxChange":0.02823653326146347},{"id":"lantern-glaive","gesture":"lantern-guide","maxDistance":0.051048996072400925,"maxAngles":0.06422616289332571,"maxChange":0.019632913735423085},{"id":"gateward","gesture":"gateward-seal","maxDistance":0.09170059977993598,"maxAngles":0.16733200530681508,"maxChange":0.017024084012355445},{"id":"rift-talons","gesture":"rift-glimmer","maxDistance":0.07483314773547885,"maxAngles":0.1613226580490168,"maxChange":0.054515211484996856}]}
+{"active":"new7","limit":4,"recent":["new4","new5","new6","new7"],"catalogEntries":9,"recentResources":{"geometry":4,"material":4,"texture":2},"protectedAndRecent":{"geometry":5,"material":5,"texture":2},"catalogResources":{"geometry":6,"material":9,"texture":3},"estimatedRecentDecodedMipBytes":8,"estimatedCatalogDecodedMipBytes":12,"evictions":84,"reactivations":150,"disposed":{"geometry":51,"material":84,"texture":21}}
+{"cases":6480,"maxX":0.8200076900577856,"maxY":0.7300055712119131}
+{"shifted":2880,"maxBottomOver":0.000017900746762777864,"maxTopOver":0.000040694356667536624}
+{ repeatedRelicRebuilds: 90 }
+{ latestIntentCases: 104 }
+{ syncFailures: 2, requiredPackets: 10, explicitArcanaFallback: 5 }
+PASS failed single/paired mount transactions preserve old rig and exact ready prop; retry succeeds
+{ cueCases: 12, legacyPerspectiveUnchanged: true }
+{
+  cases: 144,
+  commits: 108,
+  hits: 153,
+  denied: 108,
+  maxCues: 4,
+  peak: 4,
+  uniquePitchPairs: 6,
+  muteDefault: true
+}
+{
+  states: 366,
+  repeats: 1464,
+  instanceWrites: 2976,
+  duplicateWrites: 0
+}
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

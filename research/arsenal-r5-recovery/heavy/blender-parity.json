@@ -1,0 +1,454 @@
+{
+  "records": {
+    "carillon-maul": {
+      "triangles": 19546,
+      "vertices": 32915,
+      "parts": 15,
+      "maxErrors": {
+        "coordinate": 0,
+        "uv": 0,
+        "color": 0,
+        "normal": 0.00040984153747558594
+      },
+      "exactFaceIndices": true,
+      "materialNamesVerified": true,
+      "idleMotionMetadataMatched": true
+    },
+    "caldera-axe": {
+      "triangles": 17692,
+      "vertices": 28455,
+      "parts": 9,
+      "maxErrors": {
+        "coordinate": 0,
+        "uv": 0,
+        "color": 0,
+        "normal": 0.0008815228939056396
+      },
+      "exactFaceIndices": true,
+      "materialNamesVerified": true,
+      "idleMotionMetadataMatched": true
+    },
+    "lantern-glaive": {
+      "triangles": 17152,
+      "vertices": 24141,
+      "parts": 9,
+      "maxErrors": {
+        "coordinate": 0,
+        "uv": 0,
+        "color": 0,
+        "normal": 0.0007071495056152344
+      },
+      "exactFaceIndices": true,
+      "materialNamesVerified": true,
+      "idleMotionMetadataMatched": true
+    },
+    "gateward": {
+      "triangles": 20036,
+      "vertices": 47266,
+      "parts": 8,
+      "maxErrors": {
+        "coordinate": 0,
+        "uv": 0,
+        "color": 0,
+        "normal": 0.0003693103790283203
+      },
+      "exactFaceIndices": true,
+      "materialNamesVerified": true,
+      "idleMotionMetadataMatched": true
+    },
+    "rift-talons": {
+      "triangles": 13568,
+      "vertices": 21462,
+      "parts": 8,
+      "maxErrors": {
+        "coordinate": 0,
+        "uv": 0,
+        "color": 0,
+        "normal": 0.0017720162868499756
+      },
+      "exactFaceIndices": true,
+      "materialNamesVerified": true,
+      "idleMotionMetadataMatched": true
+    }
+  },
+  "totalTriangles": 87994,
+  "packedImages": [
+    {
+      "name": "heavy-bronze-color.webp",
+      "path": "//textures/heavy-bronze-color.webp",
+      "bytes": 138914,
+      "sha256": "a86f2d2c33be4576c9098ee3055951046fcc735d5f5baf3619fa96e53156ef76"
+    },
+    {
+      "name": "heavy-bronze-normal.webp",
+      "path": "//textures/heavy-bronze-normal.webp",
+      "bytes": 122758,
+      "sha256": "daec152e2603afcaf2093f60bfe9bed13f184226a7fee7eee94bd3f57b111f42"
+    },
+    {
+      "name": "heavy-burgundy-color.webp",
+      "path": "//textures/heavy-burgundy-color.webp",
+      "bytes": 141252,
+      "sha256": "065e7088c00fe6c60de63cc53f533fb7f49a412e6e4e456677b7aaeb89b8a6ad"
+    },
+    {
+      "name": "heavy-burgundy-normal.webp",
+      "path": "//textures/heavy-burgundy-normal.webp",
+      "bytes": 104120,
+      "sha256": "9035e431ce48ccf2171e661de3dc8a774ead001a0255da5125ca8864fbd46b93"
+    },
+    {
+      "name": "heavy-caldera-finial-projection.webp",
+      "path": "//textures/heavy-caldera-finial-projection.webp",
+      "bytes": 11706,
+      "sha256": "6d6f0eab7efd882e33d13c00abec1db0e4c55c4b9401115008375396e6d1c34b"
+    },
+    {
+      "name": "heavy-caldera-finial-relief.webp",
+      "path": "//textures/heavy-caldera-finial-relief.webp",
+      "bytes": 5826,
+      "sha256": "b87e99ed119e1e9f43a6c556bdde987b08693937f1fb5bd7a8e6cc748afe9c5c"
+    },
+    {
+      "name": "heavy-caldera-head-projection.webp",
+      "path": "//textures/heavy-caldera-head-projection.webp",
+      "bytes": 61396,
+      "sha256": "0949f965084f89bbbb6e42c9e567a4e73867201600244837362380d00278f96f"
+    },
+    {
+      "name": "heavy-caldera-head-relief.webp",
+      "path": "//textures/heavy-caldera-head-relief.webp",
+      "bytes": 30236,
+      "sha256": "8d1f081bfb21515ba3345c2c7c2c89e7736d902ebc82e7e244c3ee0bc88395a8"
+    },
+    {
+      "name": "heavy-caldera-orb-projection.webp",
+      "path": "//textures/heavy-caldera-orb-projection.webp",
+      "bytes": 4430,
+      "sha256": "56d30ba9c372915be9a452653d939e97d2e3575efecfa5ad8c05a96ff6f0eafa"
+    },
+    {
+      "name": "heavy-caldera-orb-relief.webp",
+      "path": "//textures/heavy-caldera-orb-relief.webp",
+      "bytes": 2250,
+      "sha256": "dbe1f9e429a1875d030fa4ac186f0389a4ff07267ecf1894582649eb8e94a311"
+    },
+    {
+      "name": "heavy-caldera-shaft-projection.webp",
+      "path": "//textures/heavy-caldera-shaft-projection.webp",
+      "bytes": 12702,
+      "sha256": "b1adb1fc9b8f23666d3738cec3c69c1064189ebbdd638894e397eb49e5c6acdd"
+    },
+    {
+      "name": "heavy-caldera-shaft-relief.webp",
+      "path": "//textures/heavy-caldera-shaft-relief.webp",
+      "bytes": 7018,
+      "sha256": "289eb166a5485346701f7a7ef782d9b2e3d88dc10b49d0a9bd95d013aa06fe4d"
+    },
+    {
+      "name": "heavy-caldera-side-projection.webp",
+      "path": "//textures/heavy-caldera-side-projection.webp",
+      "bytes": 15560,
+      "sha256": "55e515d87d86ffbc177efeebb886358a9f848759e55a4cf2ef7ee48ebd9de86d"
+    },
+    {
+      "name": "heavy-caldera-side-relief.webp",
+      "path": "//textures/heavy-caldera-side-relief.webp",
+      "bytes": 8018,
+      "sha256": "a6fa688e2f01dd1c8aee06de3e3b5a8f63d33de265daaa0edb3a080c6c23ec00"
+    },
+    {
+      "name": "heavy-carillon-bell-projection.webp",
+      "path": "//textures/heavy-carillon-bell-projection.webp",
+      "bytes": 45096,
+      "sha256": "8f675070e10bfe7da6335b85da1f7671e6f88114a721395e3115a3473e03f01f"
+    },
+    {
+      "name": "heavy-carillon-bell-relief.webp",
+      "path": "//textures/heavy-carillon-bell-relief.webp",
+      "bytes": 24474,
+      "sha256": "eca48933dd228c8387d20876cbaec3488f634da6f23f97f9a7526b0ff6870e32"
+    },
+    {
+      "name": "heavy-carillon-bell-side-projection.webp",
+      "path": "//textures/heavy-carillon-bell-side-projection.webp",
+      "bytes": 20026,
+      "sha256": "522a3e86f5e22232c9101364c20ffc87eb1240a90a2b3cd7e9d1b506bcd09760"
+    },
+    {
+      "name": "heavy-carillon-bell-side-relief.webp",
+      "path": "//textures/heavy-carillon-bell-side-relief.webp",
+      "bytes": 10898,
+      "sha256": "7cc91311352cf86bff0a60eaae12dadcaa1e4ccdbee5d75444fa20297337d7a0"
+    },
+    {
+      "name": "heavy-carillon-clapper-projection.webp",
+      "path": "//textures/heavy-carillon-clapper-projection.webp",
+      "bytes": 2966,
+      "sha256": "bcdd0a02d82c57cf1e5bb3c723a4852ff030da5e82fbd2bf884b923dc58204b7"
+    },
+    {
+      "name": "heavy-carillon-clapper-relief.webp",
+      "path": "//textures/heavy-carillon-clapper-relief.webp",
+      "bytes": 1370,
+      "sha256": "73d83f83a8024b10074839813b906fc753a560d3b1ee9bf1182e515a743a6064"
+    },
+    {
+      "name": "heavy-carillon-finial-projection.webp",
+      "path": "//textures/heavy-carillon-finial-projection.webp",
+      "bytes": 17782,
+      "sha256": "8edb271172c22c95329838d0aa8d8fdea25e6666a82a5809ef728b81cc70dada"
+    },
+    {
+      "name": "heavy-carillon-finial-relief.webp",
+      "path": "//textures/heavy-carillon-finial-relief.webp",
+      "bytes": 9260,
+      "sha256": "78ab972708cd5880fbfd67088a162b010af0570de9ac8b640aa1a42113ad28b2"
+    },
+    {
+      "name": "heavy-carillon-finial-side-projection.webp",
+      "path": "//textures/heavy-carillon-finial-side-projection.webp",
+      "bytes": 8360,
+      "sha256": "741c9649a6c3f9987a01e7a4727bc225cf621cc21d31beb43bf9fedeb7e2aba9"
+    },
+    {
+      "name": "heavy-carillon-finial-side-relief.webp",
+      "path": "//textures/heavy-carillon-finial-side-relief.webp",
+      "bytes": 4414,
+      "sha256": "0aa499cf6777984b1fce5cfcbc0b316607b10ca9907d919a2a7b65ecc06d44f7"
+    },
+    {
+      "name": "heavy-carillon-shaft-projection.webp",
+      "path": "//textures/heavy-carillon-shaft-projection.webp",
+      "bytes": 11622,
+      "sha256": "d701c3cafdece7dc45ad1ee60705d5c7165cfc48c366169fd1cbb123d4f9cc84"
+    },
+    {
+      "name": "heavy-carillon-shaft-relief.webp",
+      "path": "//textures/heavy-carillon-shaft-relief.webp",
+      "bytes": 5972,
+      "sha256": "5cd4698b9dcb4184feabca5e51deb13d20e45e61e0bf69c2d838a70396b1e8af"
+    },
+    {
+      "name": "heavy-carillon-side-projection.webp",
+      "path": "//textures/heavy-carillon-side-projection.webp",
+      "bytes": 28792,
+      "sha256": "8ec905a337f684527a8cf793f9ce4e8f42e83912573db1444125cb394569c6da"
+    },
+    {
+      "name": "heavy-carillon-side-relief.webp",
+      "path": "//textures/heavy-carillon-side-relief.webp",
+      "bytes": 15806,
+      "sha256": "da8b24cf08f229200016dfb8a23a9bbaa693ca92fb2dca72c4e734696d0340d6"
+    },
+    {
+      "name": "heavy-carillon-yoke-projection.webp",
+      "path": "//textures/heavy-carillon-yoke-projection.webp",
+      "bytes": 46656,
+      "sha256": "ec168458b2bdc362635d26a4cc0415b4223ed84a416c3b483ce29048def818f5"
+    },
+    {
+      "name": "heavy-carillon-yoke-relief.webp",
+      "path": "//textures/heavy-carillon-yoke-relief.webp",
+      "bytes": 23966,
+      "sha256": "cc726a4b89bbfdf9b661c74bdbad3b71f8c212057f6ae131071b8d90b6b796d3"
+    },
+    {
+      "name": "heavy-ceramic-color.webp",
+      "path": "//textures/heavy-ceramic-color.webp",
+      "bytes": 104338,
+      "sha256": "c9c1321b35e5f5cb79a39ac1769fe16e996e9e75722949e1c18c3c7eedda83b6"
+    },
+    {
+      "name": "heavy-ceramic-normal.webp",
+      "path": "//textures/heavy-ceramic-normal.webp",
+      "bytes": 144588,
+      "sha256": "230bc66fcd72f7c85b84317e8c528572c21d40903ba2d8062f85a0ff0e1126b9"
+    },
+    {
+      "name": "heavy-charcoal-color.webp",
+      "path": "//textures/heavy-charcoal-color.webp",
+      "bytes": 128874,
+      "sha256": "4c822306189192c27a6c5b01f4298e52dde4a0cc372fcb1f0001a1bafddf0c2c"
+    },
+    {
+      "name": "heavy-charcoal-normal.webp",
+      "path": "//textures/heavy-charcoal-normal.webp",
+      "bytes": 120912,
+      "sha256": "2f020c33a747ede61b9a6042c459c6df9999f648170bb55b40bb107741a7a894"
+    },
+    {
+      "name": "heavy-gate-back-projection.webp",
+      "path": "//textures/heavy-gate-back-projection.webp",
+      "bytes": 73498,
+      "sha256": "541775d8927daa7ee565bc0970b3b2e2e270a3661f7601cea9d4315b77bd2d5e"
+    },
+    {
+      "name": "heavy-gate-back-relief.webp",
+      "path": "//textures/heavy-gate-back-relief.webp",
+      "bytes": 34442,
+      "sha256": "81bbcc8aae6a085fdc743f1ebfd4788460745e603a14845c3a96f67795afc1a2"
+    },
+    {
+      "name": "heavy-gate-front-projection.webp",
+      "path": "//textures/heavy-gate-front-projection.webp",
+      "bytes": 71866,
+      "sha256": "9dc6a7d83d3f179d575d3284e4d95424e9ba4f2d0aa1faa37824612615a728f1"
+    },
+    {
+      "name": "heavy-gate-front-relief.webp",
+      "path": "//textures/heavy-gate-front-relief.webp",
+      "bytes": 35308,
+      "sha256": "63a517fbf739b3dd8f12d6bceb4fadc97917fe240730e1baf264538b9d53743d"
+    },
+    {
+      "name": "heavy-gate-orb-projection.webp",
+      "path": "//textures/heavy-gate-orb-projection.webp",
+      "bytes": 3038,
+      "sha256": "948680be675d13240c85521336f7a7564f82c080e04cc790042fa254dd24065c"
+    },
+    {
+      "name": "heavy-gate-orb-relief.webp",
+      "path": "//textures/heavy-gate-orb-relief.webp",
+      "bytes": 1616,
+      "sha256": "1eacb853c049a17f6e61a38a8b7f783be349d69675e2af4329c01281e93b2f46"
+    },
+    {
+      "name": "heavy-gate-side-projection.webp",
+      "path": "//textures/heavy-gate-side-projection.webp",
+      "bytes": 13824,
+      "sha256": "a5e99b3c1c38e4965430c66f23795eed21810673b8c77eacd98655067760785a"
+    },
+    {
+      "name": "heavy-gate-side-relief.webp",
+      "path": "//textures/heavy-gate-side-relief.webp",
+      "bytes": 6580,
+      "sha256": "add08bd98663c7ed1325e4ba663d1da53c9996ad99b74936120f3452af2e8e85"
+    },
+    {
+      "name": "heavy-lantern-crystal-projection.webp",
+      "path": "//textures/heavy-lantern-crystal-projection.webp",
+      "bytes": 8446,
+      "sha256": "df666fdba223a40bd9d21085e4da6e3c901bf6bced3039012aed88e63116b05e"
+    },
+    {
+      "name": "heavy-lantern-crystal-relief.webp",
+      "path": "//textures/heavy-lantern-crystal-relief.webp",
+      "bytes": 4328,
+      "sha256": "5b2449b1b5f700c4ce5d2dd4bdc81a4180ae50f52a7a97f2b5ee25192b10ad99"
+    },
+    {
+      "name": "heavy-lantern-finial-projection.webp",
+      "path": "//textures/heavy-lantern-finial-projection.webp",
+      "bytes": 6648,
+      "sha256": "85496607b7a21bae344df5ccb047ca20def328f29960623dca9f763cbd3a1abb"
+    },
+    {
+      "name": "heavy-lantern-finial-relief.webp",
+      "path": "//textures/heavy-lantern-finial-relief.webp",
+      "bytes": 3892,
+      "sha256": "dbd7e272f88df1a74afd652b9d9555f237c78c7fb4c704750912d8fcbf661f6e"
+    },
+    {
+      "name": "heavy-lantern-head-projection.webp",
+      "path": "//textures/heavy-lantern-head-projection.webp",
+      "bytes": 52068,
+      "sha256": "8c085bef76330650a9f866118db528186ff4f7724eaab8839c536f257225da39"
+    },
+    {
+      "name": "heavy-lantern-head-relief.webp",
+      "path": "//textures/heavy-lantern-head-relief.webp",
+      "bytes": 27940,
+      "sha256": "de8c7baf6b92b7c6242ccec0a1bc613894cb40cb3c5caaa9297f0d9b9180a905"
+    },
+    {
+      "name": "heavy-lantern-neck-projection.webp",
+      "path": "//textures/heavy-lantern-neck-projection.webp",
+      "bytes": 9576,
+      "sha256": "dcf31318085f7f598d3c15751bb441cebbafdab85cc4dc8085703d7e66b4120b"
+    },
+    {
+      "name": "heavy-lantern-neck-relief.webp",
+      "path": "//textures/heavy-lantern-neck-relief.webp",
+      "bytes": 5526,
+      "sha256": "b5507cb587464bbf9c7bfb5e0263417401314f247f99ffdc1b47a60ab5531a78"
+    },
+    {
+      "name": "heavy-lantern-shaft-projection.webp",
+      "path": "//textures/heavy-lantern-shaft-projection.webp",
+      "bytes": 7070,
+      "sha256": "ff1bde1f2241d82cc40a44d4267b385a8cea68d786f9c6fb904a33dcc6120abf"
+    },
+    {
+      "name": "heavy-lantern-shaft-relief.webp",
+      "path": "//textures/heavy-lantern-shaft-relief.webp",
+      "bytes": 4050,
+      "sha256": "244ad09efce98567fb978233b6631f7d594776b86584192efb7d279422d77ba2"
+    },
+    {
+      "name": "heavy-lantern-side-projection.webp",
+      "path": "//textures/heavy-lantern-side-projection.webp",
+      "bytes": 17324,
+      "sha256": "fa8780b093bb6bfb9950b9d6be5da4e4f24ae5b9a0a5f6abef787a2a54c1d928"
+    },
+    {
+      "name": "heavy-lantern-side-relief.webp",
+      "path": "//textures/heavy-lantern-side-relief.webp",
+      "bytes": 10032,
+      "sha256": "4129b3437901e71aa2ecaa626afc2930e88a9568d79fa0aedb61f70ba012fc2a"
+    },
+    {
+      "name": "heavy-rift-cuff-projection.webp",
+      "path": "//textures/heavy-rift-cuff-projection.webp",
+      "bytes": 46932,
+      "sha256": "c673ca311f4e5e9b871eb1d04c148df851a6b72a25a8fe8f43fc26f807592dad"
+    },
+    {
+      "name": "heavy-rift-cuff-relief.webp",
+      "path": "//textures/heavy-rift-cuff-relief.webp",
+      "bytes": 27992,
+      "sha256": "161d207f97cda36b0658919e45c8bbfe7687f1820c820559513b3f41a2706279"
+    },
+    {
+      "name": "heavy-rift-facet-color.webp",
+      "path": "//textures/heavy-rift-facet-color.webp",
+      "bytes": 117836,
+      "sha256": "b4d3cfd0865f68086a5fa82dedc09c5bf3c84070dd1fc32dd7bcd91c6e92849b"
+    },
+    {
+      "name": "heavy-rift-facet-normal.webp",
+      "path": "//textures/heavy-rift-facet-normal.webp",
+      "bytes": 52610,
+      "sha256": "23fb42fd2c20bca09a5bb30f7fdaa516fe063dc0339ffbca10a564fa5fe2b2f4"
+    },
+    {
+      "name": "heavy-rift-orb-projection.webp",
+      "path": "//textures/heavy-rift-orb-projection.webp",
+      "bytes": 2474,
+      "sha256": "d7cc0c2fc20e8c309a2e76bd0aecdd1468f23b7d6141df145ad9b767ae5ed612"
+    },
+    {
+      "name": "heavy-rift-orb-relief.webp",
+      "path": "//textures/heavy-rift-orb-relief.webp",
+      "bytes": 1350,
+      "sha256": "79f141bf57db52b9480529f222e5bfb043de3c05e9f4f7366cb28e883f4fa316"
+    },
+    {
+      "name": "heavy-rift-side-projection.webp",
+      "path": "//textures/heavy-rift-side-projection.webp",
+      "bytes": 31144,
+      "sha256": "42d0e93b896eeab098e588eb211ef0226bc8ddd0a8b48b113b3acff511ea611b"
+    },
+    {
+      "name": "heavy-rift-side-relief.webp",
+      "path": "//textures/heavy-rift-side-relief.webp",
+      "bytes": 17676,
+      "sha256": "fb2f17762c77d97fa2774747be6df9e28538fa87bad3d2e7757f970e8cbc5a26"
+    }
+  ],
+  "noExternalLibraries": true,
+  "noTextBlocks": true,
+  "privateMetadataScanClean": true,
+  "animationActions": 4,
+  "galleryCamera": "Heavy relic gallery"
+}

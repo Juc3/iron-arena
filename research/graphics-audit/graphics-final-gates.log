@@ -1,0 +1,11 @@
+Foundry: play court and lamps unchanged, 20 seated arcade bays with attached reliefs and 102 grounded rocks, and no glowing floor marks.
+Exterior fit: 10 arch seats ≥2.6 cm, 4 gantries ≥1.6 cm.
+Arena horizon: 5 static batches, 342 props, 8200 triangles, no new collisions/shadows; 640 real terrain raycasts, 320 exact ash UV probes, 269568 isometric corner probes (max ground 155.54 m, available 511.61 m; near/far margins 0.39/15.76 m).
+PASS cel coverage of arena, exterior, six actors, late props and layers; cutaway, preserved cues and exact original restoration; shader source/CPU only.
+Cold first roll and context recovery: one full dodge and one bounded accent at repeated 160 ms gaps, valid fresh input after restore, no offscreen world/lens pass (DOM/GPU mocked).
+industrial-sunset-1k.hdr verified 1024×512, radiance range 0.175–399.8, 62565 samples >1
+qwantani-night-1k.hdr verified 1024×512, radiance range 0.130–100.7, 42217 samples >1
+PBR: four shared non-color normal+roughness pairs, tiled floor, unchanged 38 batches / 1,989 instances.
+Contacts: patrol → combat → no enemies → patrol, only visible machines, airborne attenuation and articulated feet.
+Contact footprint: 1200 sole centers, max normalized extent 0.677, all inside unfaded plane.
+Safe frame gating and adaptive direct fallback markers present. CPU/lifecycle evidence, not physical GPU profiling.

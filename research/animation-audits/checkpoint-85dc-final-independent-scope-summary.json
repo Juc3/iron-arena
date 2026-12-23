@@ -1,0 +1,40 @@
+{
+  "originalDistFiles": 100,
+  "finalDistFiles": 111,
+  "changed": [
+    "arena.css",
+    "combat-mobs.js",
+    "combat-pose.js",
+    "foot-gait.js",
+    "forge-actions.js",
+    "forge-footwork.js",
+    "forge-stance.js",
+    "game.js",
+    "hero-linkages.js",
+    "index.html",
+    "machine-signature.js",
+    "praetor-motion.js",
+    "roster-runtime.js",
+    "spell-fx.js",
+    "weapon-ready.js"
+  ],
+  "added": [
+    "armed-idle-art.js",
+    "forge-cast-art.js",
+    "forge-charge-art.js",
+    "forge-counterarm.js",
+    "forge-motion-trace.js",
+    "forge-performance-variants.js",
+    "forge-pole-art.js",
+    "forge-presentation-clock.js",
+    "forge-roll-stow.js",
+    "forge-support-balance.js",
+    "player-hit-art.js"
+  ],
+  "removed": [],
+  "unchangedAuthoritativeModuleHashes": 46,
+  "allClaimedAuthoritativeHashesMatch": true,
+  "unchangedRosterAssetCount": 23,
+  "unchangedRosterBytes": 22799742,
+  "allRosterHashesMatch": true
+}

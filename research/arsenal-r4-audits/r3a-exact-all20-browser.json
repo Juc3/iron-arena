@@ -1,0 +1,263 @@
+{
+  "engine": "chromium",
+  "results": [
+    {
+      "id": "rivet",
+      "family": "rivet",
+      "resources": {
+        "geometry": 108,
+        "textures": 19,
+        "materials": 53,
+        "programs": 26
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "anvil",
+      "family": "anvil",
+      "resources": {
+        "geometry": 116,
+        "textures": 19,
+        "materials": 55,
+        "programs": 26
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "survey",
+      "family": "survey",
+      "resources": {
+        "geometry": 120,
+        "textures": 19,
+        "materials": 57,
+        "programs": 26
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "weavers",
+      "family": "weavers",
+      "resources": {
+        "geometry": 124,
+        "textures": 19,
+        "materials": 59,
+        "programs": 26
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "aegis",
+      "family": "aegis",
+      "resources": {
+        "geometry": 131,
+        "textures": 19,
+        "materials": 61,
+        "programs": 26
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "sunken-crown",
+      "family": "rivet",
+      "resources": {
+        "geometry": 136,
+        "textures": 25,
+        "materials": 65,
+        "programs": 28
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "ashglass-crescent",
+      "family": "rivet",
+      "resources": {
+        "geometry": 140,
+        "textures": 31,
+        "materials": 68,
+        "programs": 28
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "oathglass-rapier",
+      "family": "rivet",
+      "resources": {
+        "geometry": 146,
+        "textures": 38,
+        "materials": 74,
+        "programs": 28
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "eclipse-talon",
+      "family": "weavers",
+      "resources": {
+        "geometry": 150,
+        "textures": 44,
+        "materials": 77,
+        "programs": 28
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "thornwheel",
+      "family": "survey",
+      "resources": {
+        "geometry": 149,
+        "textures": 44,
+        "materials": 81,
+        "programs": 28
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "carillon-maul",
+      "family": "anvil",
+      "resources": {
+        "geometry": 157,
+        "textures": 54,
+        "materials": 90,
+        "programs": 30
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "caldera-axe",
+      "family": "anvil",
+      "resources": {
+        "geometry": 160,
+        "textures": 57,
+        "materials": 95,
+        "programs": 31
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "lantern-glaive",
+      "family": "survey",
+      "resources": {
+        "geometry": 165,
+        "textures": 61,
+        "materials": 101,
+        "programs": 31
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "gateward",
+      "family": "aegis",
+      "resources": {
+        "geometry": 169,
+        "textures": 63,
+        "materials": 105,
+        "programs": 29
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "rift-talons",
+      "family": "weavers",
+      "resources": {
+        "geometry": 165,
+        "textures": 61,
+        "materials": 109,
+        "programs": 30
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "glass-choir",
+      "family": "rivet",
+      "resources": {
+        "geometry": 163,
+        "textures": 54,
+        "materials": 115,
+        "programs": 34
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "cinder-orrery",
+      "family": "rivet",
+      "resources": {
+        "geometry": 164,
+        "textures": 44,
+        "materials": 115,
+        "programs": 34
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "null-canticle",
+      "family": "survey",
+      "resources": {
+        "geometry": 161,
+        "textures": 36,
+        "materials": 115,
+        "programs": 34
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "sable-codex",
+      "family": "aegis",
+      "resources": {
+        "geometry": 159,
+        "textures": 27,
+        "materials": 116,
+        "programs": 31
+      },
+      "draws": 0,
+      "triangles": 0
+    },
+    {
+      "id": "thunder-reliquary",
+      "family": "weavers",
+      "resources": {
+        "geometry": 162,
+        "textures": 27,
+        "materials": 116,
+        "programs": 30
+      },
+      "draws": 0,
+      "triangles": 0
+    }
+  ],
+  "cycles": [
+    {
+      "geometry": 162,
+      "textures": 27,
+      "materials": 116,
+      "programs": 30
+    },
+    {
+      "geometry": 162,
+      "textures": 27,
+      "materials": 116,
+      "programs": 30
+    }
+  ],
+  "conceptRequests": [
+    "sunken-crown.webp"
+  ],
+  "textureRequests": 104
+}

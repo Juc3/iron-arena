@@ -1,0 +1,25 @@
+{
+  "renderer": "Chromium WebGL2 SwiftShader",
+  "rows": [
+    {
+      "id": "cinder-orrery",
+      "mesh": 10,
+      "tri": 24512,
+      "primeMs": 932.5,
+      "geometryMs": 2.5999999940395355,
+      "textureWaitMs": 0.30000001192092896,
+      "textureStatus": {
+        "pending": 0,
+        "failed": 0,
+        "loaded": 3
+      },
+      "primeStatus": {
+        "source": "baked",
+        "packedBytes": 471558,
+        "rawBytes": 1356616,
+        "elapsedMs": 842.0999999940395
+      }
+    }
+  ],
+  "restore": null
+}

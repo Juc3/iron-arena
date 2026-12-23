@@ -1,0 +1,33 @@
+--- a/dist/weapon-ready.js
++++ b/dist/weapon-ready.js
+@@ -81,3 +81,30 @@
+  out[5]+=(v[5]+mirror*(a[5]*sideWave+a[6]*side*.60+a[12]*sideBias))*w;
+  return true;
+ }
++
++// The occupied support arm previously reached through the chest during the
++// ordinary two-hand carry. These original rig-specific rigid goal fits
++// keep both exact grip stations, lower the idle silhouette, and open the
++// support elbow's feasible arc. They never modify active contact samples.
++export const READY_SUPPORT_FIT=Object.freeze({
++ anvil:Object.freeze({goal:Object.freeze([-.082,-.025,.055,.313,.515,-.543]),angle:-.60,fade:.82}),
++ survey:Object.freeze({goal:Object.freeze([-.188,-.029,.095,.041,-.270,-.143]),angle:-1.193,fade:.70})
++});
++export function readySupportWeight(frame,id){
++ if(!Object.hasOwn(READY_SUPPORT_FIT,id))return 0;
++ if(!frame)return 1;
++ if(!Number.isFinite(frame.phaseProgress)||!frame.move?.action)return 0;
++ const p=frame.phaseProgress,f=READY_SUPPORT_FIT[id].fade;
++ // The larger two-hand rest correction has its own continuous handoff;
++ // zero before the authored load endpoint, contact and every active phase.
++ if(frame.phase==='windup')return 1-smooth(p/f);
++ if(frame.phase==='recovery')return smooth((visualRecoveryProgress(frame,p)-(1-f))/f);
++ return 0;
++}
++export function applyReadySupportFit(out,id,frame){
++ const w=readySupportWeight(frame,id);
++ if(w<=0)return false;
++ const goal=READY_SUPPORT_FIT[id].goal;
++ for(let i=0;i<6;i++)out[i]+=goal[i]*w;
++ return true;
++}

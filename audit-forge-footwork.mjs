@@ -56,7 +56,7 @@ for(const move of Object.values(FORGE_MOVES).flat()){
   }
   hero.group.position.set(root.x,0,root.z);hero.group.rotation.y=yaw;hero.pose({});
   sampleForgeStance(frame,stance);
-  hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
+  hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;hero.rig.hips.rotation.y+=stance.turn??0;
   solve(out,yaw,stance.crouch);
   for(let i=0;i<hero.rig.legs.length;i++){
    const leg=hero.rig.legs[i];

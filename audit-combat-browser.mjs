@@ -52,7 +52,7 @@ try {
     const src=readFileSync('dist/game.js','utf8');
     let source=src
       .replace(/sky\.update\(elapsed,eye,state,\{[^;]+\);/, m => 'if(!loading.hidden)'+m)
-      .replace('renderer.render(world,eye);', 'if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;}');
+      .replace('preferences.filmEffects!==false','false').replace("preferences.art??'original'","preferences.art??'ink-and-brass'").replace('renderer.render(world,eye);', 'if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;}');
     assert.notEqual(source,src);
     if(process.env.CAPTURE_QA)source=source.replace("powerPreference:'high-performance'", "preserveDrawingBuffer:true,powerPreference:'high-performance'");
     await page.route('**/game.js', r => r.fulfill({contentType:'text/javascript',body:source}));

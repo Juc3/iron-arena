@@ -1,0 +1,101 @@
+{
+  "scope": "exact R4B Cross; rejected offline alternatives, not shipped",
+  "originalDense": {
+    "standard": {
+      "cases": 624,
+      "failures": 4
+    },
+    "ultra": {
+      "cases": 624,
+      "failures": 4
+    },
+    "failure": "active .325 pace0/.4, unload, Cross Cut/Cross Thread, right titanium armed cuff vs base-metal"
+  },
+  "originalSupplementalSurface": {
+    "cases": 1404,
+    "affected": 12,
+    "pairs": 12
+  },
+  "broadDP": {
+    "denseFailuresStdUltra": 0,
+    "surfaceAffectedOf1404": 0,
+    "oldBodyVertices": 147501,
+    "newBodyVertices": 67734,
+    "oldAffectedFrames": 108,
+    "newAffectedFrames": 99,
+    "newAffectedFramesNotInOriginal": 0,
+    "newGlobalMaterialPairs": 0,
+    "newFrameLocalPairOccurrences": 69,
+    "containedVerticesInNewPairs": 555,
+    "opposingArmAffectedFramesBeforeAfter": [
+      0,
+      0
+    ],
+    "originalWorstJointRad": 2.036096,
+    "candidateWorstJointRad": 1.761694,
+    "maxIndividualRegressionRad": 0.29197,
+    "decision": "reject; new frame-local material pair occurrences despite overall body reduction, cadence regression"
+  },
+  "narrowCuffTransport": {
+    "pulseMeters": 0.012,
+    "activeWindow": [
+      0.28,
+      0.31,
+      0.34,
+      0.37
+    ],
+    "contactFrom": 0.43,
+    "denseBothTierFailures": 0,
+    "surfaceAffectedOf1404": 0,
+    "fixedTempoHitArrayDiffs": 0,
+    "maxIndividualJointRegressionRad": 0.005565,
+    "maxIndividualElbowRegressionM": 0.001481,
+    "maxTipPhaseJoinGripPlantRegression": 0,
+    "oldBodyVertices": 147501,
+    "candidateBodyVertices": 147792,
+    "newFramePairOccurrences": 0,
+    "newAffectedFrames": 0,
+    "increasedExistingPairOccurrences": 18,
+    "decision": "reject; modest existing body-pair count increase"
+  },
+  "biasRefinement": {
+    "C0": {
+      "pulseM": 0.014,
+      "peakBiasRad": 0.075,
+      "standardFocusedPropFailures": 0,
+      "standardAffectedBodyVertices": 561,
+      "standardNewOrIncreasedPairCounts": 0,
+      "ultraAffectedBodyVertices": 868,
+      "ultraNewOrIncreasedPairCounts": 2
+    },
+    "C1": {
+      "pulseM": 0.016,
+      "peakBiasRad": 0.075,
+      "standardAffectedBodyVertices": 572,
+      "standardNewOrIncreasedPairCounts": 0,
+      "ultraAffectedBodyVertices": 890,
+      "ultraNewOrIncreasedPairCounts": 2
+    },
+    "C2": {
+      "pulseM": 0.016,
+      "peakBiasRad": 0.1,
+      "standardFocusedPropFailures": 0,
+      "standardAffectedBodyVertices": 500,
+      "standardNewOrIncreasedPairCounts": 0,
+      "ultraAffectedBodyVertices": 785,
+      "ultraNewOrIncreasedPairCounts": 1
+    },
+    "adaptive": {
+      "standardAffectedBodyVertices": 599,
+      "standardNewOrIncreasedPairCounts": 0,
+      "ultraAffectedBodyVertices": 936,
+      "ultraNewOrIncreasedPairCounts": 2
+    },
+    "baselineAffectedStandardUltraVertices": [
+      659,
+      1035
+    ],
+    "decision": "reject all; Ultra new witness-mark vertex/material pair despite Standard improvement"
+  },
+  "limitations": "Comparative sampled actual mesh volume counts, not penetration depth; no claim all body intersections eliminated. Original residual remains in final; no new Cross code shipped."
+}

@@ -1,0 +1,48 @@
+{
+  "phase": 0.04901960784313725,
+  "samePhasePaints": 600,
+  "hiddenLaneDrift": 85.38116120069758,
+  "perPaint": 0.14230193533449595,
+  "upperBound2h120": 190080,
+  "initialVisiblePose": [
+    true,
+    -0.33637680144723947,
+    1.2022982480562152,
+    0.7066243367633649,
+    0.1383674168095012,
+    0.017575410211253115,
+    0.024294021867278897,
+    0.9899269485284679,
+    0.35317302120684213,
+    0.35317302120684213,
+    0.35317302120684213
+  ],
+  "visibleUnchanged": true,
+  "pairedGripAfterDrift": [
+    9.945640348601413e-16,
+    1.3732700395566711e-15
+  ],
+  "pairedMountLengthAfterDrift": 1.4059092563995788,
+  "results": [
+    {
+      "label": "twin equip overwrites old unused lane",
+      "weapon": "weavers",
+      "rolling": true,
+      "visible": true,
+      "mode": "combat",
+      "phase": 0.04901960784313725,
+      "latches": 0,
+      "visibleProps": 2
+    },
+    {
+      "label": "twin complete",
+      "weapon": "weavers",
+      "rolling": false,
+      "visible": true,
+      "mode": "combat",
+      "phase": null,
+      "latches": 0,
+      "visibleProps": 2
+    }
+  ]
+}

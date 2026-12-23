@@ -1,0 +1,195 @@
+{
+  "surfaceAtlas": [
+    1024,
+    1024
+  ],
+  "tilePixels": 256,
+  "padding": 3,
+  "tiles": {
+    "glass-crystal": {
+      "index": 0,
+      "source": "glass-choir",
+      "crop": [
+        302,
+        345,
+        400,
+        383
+      ],
+      "role": "crystal"
+    },
+    "glass-bronze": {
+      "index": 1,
+      "source": "glass-choir",
+      "crop": [
+        1006,
+        431,
+        1080,
+        473
+      ],
+      "role": "metal"
+    },
+    "glass-handle": {
+      "index": 2,
+      "source": "glass-choir",
+      "crop": [
+        1017,
+        505,
+        1068,
+        745
+      ],
+      "role": "stone"
+    },
+    "orrery-amber": {
+      "index": 3,
+      "source": "cinder-orrery",
+      "crop": [
+        634,
+        236,
+        661,
+        259
+      ],
+      "role": "crystal"
+    },
+    "orrery-band": {
+      "index": 4,
+      "source": "cinder-orrery",
+      "crop": null,
+      "role": "metal"
+    },
+    "orrery-ivory": {
+      "index": 5,
+      "source": "cinder-orrery",
+      "crop": [
+        997,
+        332,
+        1119,
+        395
+      ],
+      "role": "stone"
+    },
+    "null-crystal": {
+      "index": 6,
+      "source": "null-canticle",
+      "crop": [
+        1113,
+        184,
+        1145,
+        267
+      ],
+      "role": "crystal"
+    },
+    "null-ivory-panel": {
+      "index": 7,
+      "source": "null-canticle",
+      "crop": [
+        1119,
+        398,
+        1140,
+        489
+      ],
+      "role": "stone"
+    },
+    "thunder-cobalt": {
+      "index": 8,
+      "source": "thunder-reliquary",
+      "crop": [
+        200,
+        376,
+        264,
+        440
+      ],
+      "role": "crystal"
+    },
+    "thunder-band": {
+      "index": 9,
+      "source": "thunder-reliquary",
+      "crop": [
+        397,
+        327,
+        425,
+        407
+      ],
+      "role": "metal"
+    },
+    "thunder-lens": {
+      "index": 10,
+      "source": "thunder-reliquary",
+      "crop": [
+        424,
+        505,
+        496,
+        586
+      ],
+      "role": "crystal"
+    },
+    "orrery-grip": {
+      "index": 11,
+      "source": "cinder-orrery",
+      "crop": [
+        1042,
+        665,
+        1078,
+        780
+      ],
+      "role": "stone"
+    },
+    "codex-cover": {
+      "index": 12,
+      "source": "sable-codex",
+      "crop": [
+        130,
+        506,
+        155,
+        545
+      ],
+      "role": "stone"
+    },
+    "cinder-pommel": {
+      "index": 13,
+      "source": "cinder-orrery",
+      "crop": [
+        1037,
+        790,
+        1079,
+        828
+      ],
+      "role": "stone"
+    },
+    "orrery-shaft": {
+      "index": 14,
+      "source": "cinder-orrery",
+      "crop": [
+        1044,
+        437,
+        1071,
+        603
+      ],
+      "role": "stone"
+    },
+    "null-horn": {
+      "index": 15,
+      "source": "null-canticle",
+      "crop": [
+        1054,
+        178,
+        1072,
+        255
+      ],
+      "role": "metal"
+    }
+  },
+  "bookAtlas": [
+    1024,
+    512
+  ],
+  "bookPadding": 4,
+  "bytes": {
+    "surface": 177804,
+    "normal": 81760,
+    "orm": 8890,
+    "codex-pages": 83230,
+    "codex-emission": 32912,
+    "codex-normal": 27584
+  },
+  "note": "Original ImageGen material swatches and separately rectified page scripts only; no flat render billboard. Mild broad light normalization and highpass normal derivation are estimates, not measured PBR."
+}

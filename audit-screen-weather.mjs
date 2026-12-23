@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {SCREEN_WEATHER_OPTIONS,SCREEN_WEATHER_INTENSITY,makeScreenWeather,screenWeatherBudget,weatherEdgeWeight} from './dist/screen-weather.js';
 const canvas=()=>{const state={requests:0,marks:0,clears:0,fills:0,frame:[],stops:[]};
  const createGradient=()=>({addColorStop(offset,color){state.stops.push([offset,color]);}});
- const ctx={setTransform(){},clearRect(){state.clears++;state.frame=[];state.stops=[];},drawImage(_sprite,x,y,w,h){state.marks++;state.frame.push({x,y,w,h,alpha:this.globalAlpha});},createLinearGradient:createGradient,createRadialGradient:createGradient,fillRect(){state.fills++;},beginPath(){},moveTo(){},lineTo(){},stroke(){}};
+ const ctx={setTransform(){},clearRect(){state.clears++;state.frame=[];state.stops=[];},drawImage(_sprite,x,y,w,h){state.marks++;state.frame.push({x,y,w,h,alpha:this.globalAlpha});},createLinearGradient:createGradient,createRadialGradient:createGradient,fillRect(){state.fills++;},beginPath(){},moveTo(){},lineTo(){},closePath(){},fill(){},stroke(){}};
  return {hidden:false,width:300,height:150,state,getContext(){state.requests++;return ctx;},ownerDocument:{createElement:()=>canvas()}};
 };
 const c=canvas(),fx=makeScreenWeather(c);
@@ -68,6 +68,14 @@ for(const option of SCREEN_WEATHER_OPTIONS.slice(1)){
  e.setIntensity(0);assert(intensityCanvas.hidden);e.draw(.067);assert.equal(e.stats().draws,before);
  e.set('off');e.setIntensity(200);e.draw(.067);assert(intensityCanvas.hidden);assert.equal(e.stats().draws,before);
 }
+// Style swaps recolor sprites only; their density and center falloff stay put.
+const celCanvas=canvas(),celWeather=makeScreenWeather(celCanvas);
+celWeather.resize(390,844);celWeather.set('snow');celWeather.draw(0);
+const originalMarks=celCanvas.state.frame.length,originalSize=celCanvas.width*celCanvas.height;
+celWeather.setCel(true);celWeather.draw(0);
+assert.equal(celCanvas.state.frame.length,originalMarks);
+assert.equal(celCanvas.width*celCanvas.height,originalSize);
+celWeather.setCel(false);celWeather.draw(0);assert.equal(celCanvas.state.frame.length,originalMarks);
 const missing=makeScreenWeather({hidden:false,getContext(){return null;}});
 missing.set('rain');missing.draw(.04);assert(!missing.stats().available);
 console.log('PASS four opt-in screen weather presets, no Off frame work, static Reduce Motion, 0–200% edge intensity, bounded raster/cadence and readable center.');

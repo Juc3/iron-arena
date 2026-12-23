@@ -1,0 +1,146 @@
+{
+  "sourceSha256": "8ed18206bf60d80be97936fff67e2f084516e321e53bef62ad48b2438afec87d",
+  "cases": 1080,
+  "families": {
+    "rivet": {
+      "peak": {
+        "oldMax": 0.8793602506509463,
+        "newMax": 0.6309691115882314,
+        "oldMean": 0.8119466877849688,
+        "newMean": 0.3125558766343432
+      },
+      "seam": {
+        "oldMax": 0.8793602506509463,
+        "newMax": 0.3494759445912171,
+        "oldMean": 0.8119466877849688,
+        "newMean": 0.13349191318671572
+      },
+      "grip": {
+        "oldMax": 0,
+        "newMax": 7.301351988545593e-16,
+        "oldMean": 0,
+        "newMean": 3.906676281544621e-16
+      },
+      "steps": {
+        "oldMax": 0,
+        "newMax": 14,
+        "oldMean": 0,
+        "newMean": 6.888888888888889
+      },
+      "regressedPeakCases": 0,
+      "retainedGripSamples": 1488
+    },
+    "weavers": {
+      "peak": {
+        "oldMax": 0.8766514604865433,
+        "newMax": 0.6418067056842269,
+        "oldMean": 0.827033147822001,
+        "newMean": 0.33997263794813715
+      },
+      "seam": {
+        "oldMax": 0.8766514604865433,
+        "newMax": 0.45590667206907787,
+        "oldMean": 0.827033147822001,
+        "newMean": 0.1302032504702767
+      },
+      "grip": {
+        "oldMax": 0,
+        "newMax": 6.888752704931532e-16,
+        "oldMean": 0,
+        "newMean": 4.449105828130837e-16
+      },
+      "steps": {
+        "oldMax": 0,
+        "newMax": 28,
+        "oldMean": 0,
+        "newMean": 13.777777777777779
+      },
+      "regressedPeakCases": 0,
+      "retainedGripSamples": 2976
+    },
+    "aegis": {
+      "peak": {
+        "oldMax": 0.5566388682174144,
+        "newMax": 0.5547631462052173,
+        "oldMean": 0.49637060684061624,
+        "newMean": 0.2847972567822087
+      },
+      "seam": {
+        "oldMax": 0.5371649892896672,
+        "newMax": 0.2838052686119838,
+        "oldMean": 0.4766615914139755,
+        "newMean": 0.13960462146592348
+      },
+      "grip": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "steps": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "regressedPeakCases": 0,
+      "retainedGripSamples": 0
+    },
+    "anvil": {
+      "peak": {
+        "oldMax": 0.9557731964354558,
+        "newMax": 0.9557731964354558,
+        "oldMean": 0.9088083566625953,
+        "newMean": 0.9088083566625953
+      },
+      "seam": {
+        "oldMax": 0.9557731964354558,
+        "newMax": 0.9557731964354558,
+        "oldMean": 0.9088083566625953,
+        "newMean": 0.9088083566625953
+      },
+      "grip": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "steps": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "regressedPeakCases": 0,
+      "retainedGripSamples": 0
+    },
+    "survey": {
+      "peak": {
+        "oldMax": 1.1113408981923611,
+        "newMax": 1.1113408981923611,
+        "oldMean": 1.072727119764558,
+        "newMean": 1.072727119764558
+      },
+      "seam": {
+        "oldMax": 1.1113408981923611,
+        "newMax": 1.1113408981923611,
+        "oldMean": 1.072727119764558,
+        "newMean": 1.072727119764558
+      },
+      "grip": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "steps": {
+        "oldMax": 0,
+        "newMax": 0,
+        "oldMean": 0,
+        "newMean": 0
+      },
+      "regressedPeakCases": 0,
+      "retainedGripSamples": 0
+    }
+  }
+}

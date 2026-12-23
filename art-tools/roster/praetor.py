@@ -105,6 +105,12 @@ def tube(j,k,name,pts,r,n=7):
         fs.extend((q*n+k,q*n+(k+1)%n,(q+1)*n+(k+1)%n,(q+1)*n+k) for k in range(n))
     fs.append(tuple((len(pts)-1)*n+k for k in range(n)))
     return stash(j,k,mesh(name,vs,fs,k,True))
+def forged_face(j,k,name,points,thickness=.017):
+    # Faceted forged applique cut around hard points and retained by the armor below.
+    n=len(points)
+    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,n*2))]
+    faces.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
+    return stash(j,k,bevel(mesh(name,[(x,y,z-thickness) for x,y,z in points]+points,faces,k),.004))
 def pin(j,x,y,z,s=.010,axis=(0,0,1)):
     ax=Vector(axis);p=Vector((x,y,z))
     disc(j,'d','Undercut socket',p,ax,s*1.2,s*1.2,.010,8)
@@ -139,8 +145,13 @@ chassis('torso','d','Dorsal heat exchange chassis',[(.091,0,-.117,.146,.179),(.2
 for s in (-1,1):
     # Two machined slots in both chest castings. Blackened inner wall with room
     # for a climate-control rack, not printed squares pretending to be openings.
-    chassis('torso','p','Ported upper ceramic cuirass',[(.271,s*.126,.148,.145,.179),(.366,s*.165,.177,.233,.186),(.495,s*.179,.183,.253,.208),(.541,s*.188,.129,.226,.159),(.571,s*.177,.106,.168,.130)],.018,
+    chassis('torso','s','Ported upper ceramic cuirass',[(.271,s*.126,.148,.145,.179),(.366,s*.165,.177,.233,.186),(.495,s*.179,.183,.253,.208),(.541,s*.188,.129,.226,.159),(.571,s*.177,.106,.168,.130)],.018,
             ports=(((s*.180,.429,.211),(.050,.105,.255)),((s*.238,.440,.218),(.036,.073,.224))))
+    # Large broken chevron: enameled outer shoulder plate and pale inner face
+    # run around the machined air ports without extending the rig envelope.
+    forged_face('torso','p','Oxblood gusset',[(s*.209,.523,.225),(s*.286,.507,.211),(s*.299,.456,.210),(s*.266,.410,.216),(s*.243,.454,.237)],.024)
+    forged_face('torso','i','Ceramic load-spreading breastplate',[(s*.050,.453,.249),(s*.068,.510,.245),(s*.131,.504,.269),(s*.153,.468,.277),(s*.111,.416,.263)],.037)
+    forged_face('torso','p','V-shaped lower breast yoke',[(s*.082,.350,.252),(s*.119,.330,.251),(s*.164,.329,.257),(s*.214,.355,.266),(s*.204,.376,.274),(s*.143,.361,.270),(s*.108,.384,.254)],.024)
     ribs('torso',s*.182,.431,.229,s,3,.021)
     pin('torso',s*.099,.506,.250,.012);pin('torso',s*.257,.490,.219,.011)
     chassis('torso','s','Swept abdominal louver',[(.095,s*.096,.117,.076,.102),(.142,s*.122,.132,.135,.115),(.242,s*.160,.138,.171,.157),(.283,s*.165,.123,.133,.136)],.009)
@@ -165,6 +176,14 @@ disc('torso','m','Neck output bearing',(0,.673,0),(0,1,0),.096,.088,.037,16,.063
 disc('torso','m','Chest iris mount',(0,.419,.247),(0,0,1),.079,.074,.053,12,.041)
 disc('torso','e','Translucent chest inspection glass',(0,.419,.271),(0,0,1),.037,.034,.010,10)
 
+# Forged command crest: contrasting cheek rails, collar grades and chest lattice.
+for s in (-1,1):
+    chassis('torso','i','Field-command laminated yoke',[(.472,s*.253,.223,.094,.034),(.529,s*.230,.204,.140,.043),(.559,s*.188,.169,.118,.038)],.007)
+    chassis('torso','m','Angular lamellar midriff rail',[(.175,s*.135,.193,.061,.032),(.208,s*.168,.203,.089,.036),(.254,s*.174,.196,.077,.038)],.006)
+    plate('torso','b','Bronze coolant node',(s*.098,.320,.227),(.045,.057,.022),s*.28,.004)
+    for i in range(3):
+        plate('torso','i','Inlaid service grade',(s*(.159+i*.026),.269+i*.014,.216),(.019,.011,.013),s*.22,.002)
+
 # Slanted visor helmet with blue undercut visor and throat armour, roof does
 # not read as domed steel or the old crown. Brow overhang shields the light.
 disc('head','d','Cervical yaw kingpin through helmet and neck cuff',(0,.010,-.005),(0,1,0),.064,.070,.117,14)
@@ -172,15 +191,22 @@ disc('head','m','Cervical rear throat collar',(0,.048,-.021),(0,1,0),.079,.068,.
 for s in (-1,1):
     bar('head','m','Cervical paired sweep link',(s*.037,-.029,-.040),(s*.075,.089,-.052),.018,.016)
 chassis('head','d','Full helmet black polymer under-shell',[(.059,0,.016,.166,.204),(.137,0,-.004,.247,.255),(.250,0,-.010,.257,.250),(.287,0,-.025,.181,.222)],.016)
-chassis('head','p','Swept visor hood',[ (.185,0,.027,.253,.328),(.224,0,.015,.274,.316),(.288,0,-.019,.220,.277),(.323,0,-.045,.132,.220),(.348,0,-.091,.087,.122)],.014)
+chassis('head','s','Swept visor hood',[ (.185,0,.027,.253,.328),(.224,0,.015,.274,.316),(.288,0,-.019,.220,.277),(.323,0,-.045,.132,.220),(.348,0,-.091,.087,.122)],.014)
 chassis('head','m','Pointed plated mandible',[(.052,0,.091,.076,.137),(.084,0,.113,.171,.158),(.127,0,.091,.233,.173),(.158,0,.078,.226,.148)],.008)
 for s in (-1,1):
-    plate('head','e','Recessed panoramic visor segment',(s*.059,.174,.164),(.102,.026,.021),s*.18,.006)
+    forged_face('head','d','Deep split visor sill',[(s*.016,.156,.179),(s*.101,.163,.165),(s*.122,.191,.143),(s*.082,.213,.160),(s*.019,.194,.178)],.029)
+    forged_face('head','e','Tapered cyan optic behind brow',[(s*.015,.174,.182),(s*.084,.178,.169),(s*.103,.190,.159),(s*.022,.190,.176)],.007)
+    forged_face('head','p','Sheltering enameled brow',[(s*.009,.195,.189),(s*.065,.196,.190),(s*.117,.208,.159),(s*.099,.237,.158),(s*.023,.232,.181)],.024)
+    forged_face('head','i','Ceramic cheek respirator',[(s*.015,.077,.180),(s*.071,.089,.188),(s*.101,.134,.172),(s*.056,.150,.181),(s*.011,.128,.189)],.025)
+    for i in range(3):
+        plate('head','d','Respirator air slot',(s*(.029+i*.014),.113+i*.005,.189-i*.002),(.006,.021,.010),s*-.46,.001)
     chassis('head','s','Atmospheric side cheek',[(.085,s*.092,.040,.057,.174),(.124,s*.116,.012,.095,.240),(.196,s*.127,-.034,.105,.224),(.237,s*.103,-.062,.087,.167)],.009)
     hinge('head',(s*.132,.172,-.047),.046,(s,0,0))
     plate('head','m','Lower face baffle',(s*.066,.106,.176),(.053,.017,.016),-s*.23,.004)
     tube('head','d','Exposed rear conduit',[(s*.085,.239,-.139),(s*.098,.202,-.174),(s*.082,.144,-.162),(s*.055,.101,-.082)],.012)
-plate('head','i','Sensor witness stripe',(0,.254,.129),(.045,.015,.016),0,.002)
+chassis('head','i','Split ceramic crest',[(.224,0,.157,.063,.024),(.265,0,.127,.079,.029),(.299,0,.086,.060,.030),(.328,0,.016,.035,.024)],.005)
+for s in (-1,1):
+    chassis('head','b','Tapered cheek rail',[(.103,s*.119,.108,.038,.067),(.145,s*.138,.097,.037,.081),(.210,s*.129,.079,.033,.073)],.004)
 
 for s,side in [(-1,'L'),(1,'R')]:
     sh,el,th,kn,an=[q+'_'+side for q in ('shoulder','elbow','thigh','knee','ankle')]
@@ -191,6 +217,9 @@ for s,side in [(-1,'L'),(1,'R')]:
         (-.104,s*.114,-.030,.190,.255),(-.017,s*.105,-.014,.257,.298),
         (.052,s*.064,.003,.217,.280),(.096,s*.024,-.007,.127,.244)],.013,
         ports=(((s*.095,-.038,-.041),(.064,.059,.34)),))
+    forged_face(sh,'i' if s<0 else 'm','Split front collar laminate',[(s*.042,.065,.123),(s*.103,.045,.14),(s*.178,.015,.125),(s*.207,-.029,.098),(s*.142,-.014,.138),(s*.084,.002,.140)],.024)
+    forged_face(sh,'d','Front floating strap gasket',[(s*.074,-.021,.129),(s*.157,-.037,.139),(s*.211,-.065,.096),(s*.192,-.084,.096),(s*.140,-.068,.133),(s*.074,-.049,.128)],.021)
+    forged_face(sh,'b' if s<0 else 'i','Overscaled shoulder rank slash',[(s*.105,.026,.135),(s*.131,.018,.138),(s*.159,-.018,.144),(s*.132,-.021,.144)],.015)
     chassis(sh,'m','Separate back spaulder edge',
         [(-.100,s*.119,-.123,.141,.077),(-.071,s*.135,-.135,.187,.105),(-.010,s*.086,-.138,.172,.106)],.009)
     chevron(sh,'i',s*.056,.002,-.168,s)

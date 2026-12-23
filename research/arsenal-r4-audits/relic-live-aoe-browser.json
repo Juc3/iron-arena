@@ -1,0 +1,2255 @@
+{
+  "engine": "chromium",
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "mounted": {
+        "s": {
+          "equipment": "sunken-crown",
+          "family": "rivet",
+          "model": 5,
+          "preview": "sunken-crown",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:sunken-crown",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown"
+            ],
+            "catalogEntries": 2,
+            "recentResources": {
+              "geometry": 5,
+              "material": 4,
+              "texture": 6
+            },
+            "protectedAndRecent": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "catalogResources": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "estimatedRecentDecodedMipBytes": 3844782,
+            "estimatedCatalogDecodedMipBytes": 3844782,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "sunken-crown",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 113,
+            "textures": 25,
+            "materials": 57,
+            "programs": 28
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 180.34977911887583,
+          "minY": 211.8573560758235,
+          "maxX": 269.97965093647343,
+          "maxY": 381.8659919344091,
+          "width": 89.6298718175976,
+          "height": 170.00863585858562,
+          "n": 6239,
+          "panelTop": 512
+        }
+      },
+      "front": {
+        "s": {
+          "equipment": "sunken-crown",
+          "family": "rivet",
+          "model": 5,
+          "preview": "sunken-crown",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": 0,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:sunken-crown",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown"
+            ],
+            "catalogEntries": 2,
+            "recentResources": {
+              "geometry": 5,
+              "material": 4,
+              "texture": 6
+            },
+            "protectedAndRecent": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "catalogResources": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "estimatedRecentDecodedMipBytes": 3844782,
+            "estimatedCatalogDecodedMipBytes": 3844782,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "sunken-crown",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 113,
+            "textures": 25,
+            "materials": 57,
+            "programs": 31
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 121.04204172041844,
+          "minY": 71.11152982836579,
+          "maxX": 268.92901817719616,
+          "maxY": 558.1655309412155,
+          "width": 147.88697645677772,
+          "height": 487.0540011128497,
+          "n": 6239,
+          "panelTop": 597.5
+        }
+      },
+      "side": {
+        "s": {
+          "equipment": "sunken-crown",
+          "family": "rivet",
+          "model": 5,
+          "preview": "sunken-crown",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:sunken-crown",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown"
+            ],
+            "catalogEntries": 2,
+            "recentResources": {
+              "geometry": 5,
+              "material": 4,
+              "texture": 6
+            },
+            "protectedAndRecent": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "catalogResources": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "estimatedRecentDecodedMipBytes": 3844782,
+            "estimatedCatalogDecodedMipBytes": 3844782,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "sunken-crown",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 113,
+            "textures": 25,
+            "materials": 57,
+            "programs": 31
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 175.2982081674669,
+          "minY": 79.7279708528455,
+          "maxX": 215.64612756716505,
+          "maxY": 552.7925892641574,
+          "width": 40.347919399698156,
+          "height": 473.0646184113119,
+          "n": 6239,
+          "panelTop": 597.5
+        }
+      },
+      "studio": {
+        "s": {
+          "equipment": "sunken-crown",
+          "family": "rivet",
+          "model": 5,
+          "preview": "sunken-crown",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "rivet:sunken-crown",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown"
+            ],
+            "catalogEntries": 2,
+            "recentResources": {
+              "geometry": 5,
+              "material": 4,
+              "texture": 6
+            },
+            "protectedAndRecent": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "catalogResources": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "estimatedRecentDecodedMipBytes": 3844782,
+            "estimatedCatalogDecodedMipBytes": 3844782,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "sunken-crown",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 113,
+            "textures": 25,
+            "materials": 57,
+            "programs": 31
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 175.2982081674669,
+          "minY": 79.7279708528455,
+          "maxX": 215.64612756716505,
+          "maxY": 552.7925892641574,
+          "width": 40.347919399698156,
+          "height": 473.0646184113119,
+          "n": 6239,
+          "panelTop": 597.5
+        }
+      },
+      "restored": {
+        "s": {
+          "equipment": "sunken-crown",
+          "family": "rivet",
+          "model": 5,
+          "preview": "sunken-crown",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "rivet:sunken-crown",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown"
+            ],
+            "catalogEntries": 2,
+            "recentResources": {
+              "geometry": 5,
+              "material": 4,
+              "texture": 6
+            },
+            "protectedAndRecent": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "catalogResources": {
+              "geometry": 9,
+              "material": 10,
+              "texture": 6
+            },
+            "estimatedRecentDecodedMipBytes": 3844782,
+            "estimatedCatalogDecodedMipBytes": 3844782,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "sunken-crown",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 113,
+            "textures": 25,
+            "materials": 57,
+            "programs": 46
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 179.61891326967176,
+          "minY": 214.24919206683882,
+          "maxX": 269.2710069098833,
+          "maxY": 379.70516032362065,
+          "width": 89.65209364021152,
+          "height": 165.45596825678183,
+          "n": 6239,
+          "panelTop": 512
+        }
+      },
+      "end": {
+        "equipment": "sunken-crown",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "relic": false,
+        "relicChildren": 0,
+        "heroVisible": true,
+        "viewYaw": 0.52,
+        "scale": 0.72,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "rivet:sunken-crown",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown"
+          ],
+          "catalogEntries": 2,
+          "recentResources": {
+            "geometry": 5,
+            "material": 4,
+            "texture": 6
+          },
+          "protectedAndRecent": {
+            "geometry": 9,
+            "material": 10,
+            "texture": 6
+          },
+          "catalogResources": {
+            "geometry": 9,
+            "material": 10,
+            "texture": 6
+          },
+          "estimatedRecentDecodedMipBytes": 3844782,
+          "estimatedCatalogDecodedMipBytes": 3844782,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "sunken-crown",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 113,
+          "textures": 25,
+          "materials": 57,
+          "programs": 46
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "carillon-maul",
+      "mounted": {
+        "s": {
+          "equipment": "carillon-maul",
+          "family": "anvil",
+          "model": 10,
+          "preview": "carillon-maul",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "anvil:carillon-maul",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul"
+            ],
+            "catalogEntries": 3,
+            "recentResources": {
+              "geometry": 18,
+              "material": 16,
+              "texture": 26
+            },
+            "protectedAndRecent": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "catalogResources": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "estimatedRecentDecodedMipBytes": 21524494,
+            "estimatedCatalogDecodedMipBytes": 21524494,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "carillon-maul",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 128,
+            "textures": 45,
+            "materials": 68,
+            "programs": 50
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 74.03849432149785,
+          "minY": 191.68495027958795,
+          "maxX": 217.83874867057392,
+          "maxY": 353.5303869604725,
+          "width": 143.80025434907606,
+          "height": 161.84543668088457,
+          "n": 23000,
+          "panelTop": 512
+        }
+      },
+      "front": {
+        "s": {
+          "equipment": "carillon-maul",
+          "family": "anvil",
+          "model": 10,
+          "preview": "carillon-maul",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -1.5707963267948966,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "anvil:carillon-maul",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul"
+            ],
+            "catalogEntries": 3,
+            "recentResources": {
+              "geometry": 18,
+              "material": 16,
+              "texture": 26
+            },
+            "protectedAndRecent": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "catalogResources": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "estimatedRecentDecodedMipBytes": 21524494,
+            "estimatedCatalogDecodedMipBytes": 21524494,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "carillon-maul",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 128,
+            "textures": 45,
+            "materials": 68,
+            "programs": 53
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 70.13448067199438,
+          "minY": 77.28750515316035,
+          "maxX": 319.8655193280056,
+          "maxY": 556.5572530669201,
+          "width": 249.7310386560112,
+          "height": 479.2697479137598,
+          "n": 23000,
+          "panelTop": 597.5
+        }
+      },
+      "side": {
+        "s": {
+          "equipment": "carillon-maul",
+          "family": "anvil",
+          "model": 10,
+          "preview": "carillon-maul",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -3.1707963267948975,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "anvil:carillon-maul",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul"
+            ],
+            "catalogEntries": 3,
+            "recentResources": {
+              "geometry": 18,
+              "material": 16,
+              "texture": 26
+            },
+            "protectedAndRecent": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "catalogResources": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "estimatedRecentDecodedMipBytes": 21524494,
+            "estimatedCatalogDecodedMipBytes": 21524494,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "carillon-maul",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 128,
+            "textures": 45,
+            "materials": 68,
+            "programs": 53
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 142.67795304960072,
+          "minY": 100.69001632281623,
+          "maxX": 249.8290379678815,
+          "maxY": 538.7846782377777,
+          "width": 107.15108491828079,
+          "height": 438.0946619149615,
+          "n": 23000,
+          "panelTop": 597.5
+        }
+      },
+      "studio": {
+        "s": {
+          "equipment": "carillon-maul",
+          "family": "anvil",
+          "model": 10,
+          "preview": "carillon-maul",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -3.1707963267948975,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "anvil:carillon-maul",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul"
+            ],
+            "catalogEntries": 3,
+            "recentResources": {
+              "geometry": 18,
+              "material": 16,
+              "texture": 26
+            },
+            "protectedAndRecent": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "catalogResources": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "estimatedRecentDecodedMipBytes": 21524494,
+            "estimatedCatalogDecodedMipBytes": 21524494,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "carillon-maul",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 128,
+            "textures": 45,
+            "materials": 68,
+            "programs": 53
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 143.37192940719032,
+          "minY": 100.88482117699674,
+          "maxX": 250.39503702862723,
+          "maxY": 538.6010740591048,
+          "width": 107.0231076214369,
+          "height": 437.71625288210805,
+          "n": 23000,
+          "panelTop": 597.5
+        }
+      },
+      "restored": {
+        "s": {
+          "equipment": "carillon-maul",
+          "family": "anvil",
+          "model": 10,
+          "preview": "carillon-maul",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "anvil:carillon-maul",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul"
+            ],
+            "catalogEntries": 3,
+            "recentResources": {
+              "geometry": 18,
+              "material": 16,
+              "texture": 26
+            },
+            "protectedAndRecent": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "catalogResources": {
+              "geometry": 22,
+              "material": 22,
+              "texture": 26
+            },
+            "estimatedRecentDecodedMipBytes": 21524494,
+            "estimatedCatalogDecodedMipBytes": 21524494,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "carillon-maul",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 128,
+            "textures": 45,
+            "materials": 68,
+            "programs": 56
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 73.97991837184881,
+          "minY": 188.62616403279765,
+          "maxX": 217.43652049618737,
+          "maxY": 355.81688595568755,
+          "width": 143.45660212433856,
+          "height": 167.1907219228899,
+          "n": 23000,
+          "panelTop": 512
+        }
+      },
+      "end": {
+        "equipment": "carillon-maul",
+        "family": "anvil",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "relic": false,
+        "relicChildren": 0,
+        "heroVisible": true,
+        "viewYaw": 0.52,
+        "scale": 0.72,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "anvil:carillon-maul",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown",
+            "anvil:carillon-maul"
+          ],
+          "catalogEntries": 3,
+          "recentResources": {
+            "geometry": 18,
+            "material": 16,
+            "texture": 26
+          },
+          "protectedAndRecent": {
+            "geometry": 22,
+            "material": 22,
+            "texture": 26
+          },
+          "catalogResources": {
+            "geometry": 22,
+            "material": 22,
+            "texture": 26
+          },
+          "estimatedRecentDecodedMipBytes": 21524494,
+          "estimatedCatalogDecodedMipBytes": 21524494,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "carillon-maul",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "waltz",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 128,
+          "textures": 45,
+          "materials": 68,
+          "programs": 56
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "glass-choir",
+      "mounted": {
+        "s": {
+          "equipment": "glass-choir",
+          "family": "rivet",
+          "model": 15,
+          "preview": "glass-choir",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:glass-choir",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir"
+            ],
+            "catalogEntries": 4,
+            "recentResources": {
+              "geometry": 24,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "glass-choir",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 134,
+            "textures": 50,
+            "materials": 73,
+            "programs": 59
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 164.9489206259351,
+          "minY": 255.02265329483356,
+          "maxX": 272.6227620470632,
+          "maxY": 400.0376641856769,
+          "width": 107.67384142112809,
+          "height": 145.0150108908433,
+          "n": 32236,
+          "panelTop": 512
+        }
+      },
+      "front": {
+        "s": {
+          "equipment": "glass-choir",
+          "family": "rivet",
+          "model": 15,
+          "preview": "glass-choir",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": 0,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:glass-choir",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir"
+            ],
+            "catalogEntries": 4,
+            "recentResources": {
+              "geometry": 24,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "glass-choir",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 134,
+            "textures": 50,
+            "materials": 73,
+            "programs": 62
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 102.5277473201865,
+          "minY": 73.97050417890256,
+          "maxX": 287.49161592920075,
+          "maxY": 553.2994370147599,
+          "width": 184.96386860901424,
+          "height": 479.3289328358573,
+          "n": 32236,
+          "panelTop": 597.5
+        }
+      },
+      "side": {
+        "s": {
+          "equipment": "glass-choir",
+          "family": "rivet",
+          "model": 15,
+          "preview": "glass-choir",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet:glass-choir",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir"
+            ],
+            "catalogEntries": 4,
+            "recentResources": {
+              "geometry": 24,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "glass-choir",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 134,
+            "textures": 50,
+            "materials": 73,
+            "programs": 62
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 156.24971109964957,
+          "minY": 86.32937889560283,
+          "maxX": 235.74646875555436,
+          "maxY": 543.7058911845435,
+          "width": 79.49675765590479,
+          "height": 457.37651228894066,
+          "n": 32236,
+          "panelTop": 597.5
+        }
+      },
+      "studio": {
+        "s": {
+          "equipment": "glass-choir",
+          "family": "rivet",
+          "model": 15,
+          "preview": "glass-choir",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 1,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "rivet:glass-choir",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir"
+            ],
+            "catalogEntries": 4,
+            "recentResources": {
+              "geometry": 24,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "glass-choir",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 134,
+            "textures": 50,
+            "materials": 73,
+            "programs": 62
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 156.24971109964957,
+          "minY": 86.32937889560283,
+          "maxX": 235.74646875555436,
+          "maxY": 543.7058911845435,
+          "width": 79.49675765590479,
+          "height": 457.37651228894066,
+          "n": 32236,
+          "panelTop": 597.5
+        }
+      },
+      "restored": {
+        "s": {
+          "equipment": "glass-choir",
+          "family": "rivet",
+          "model": 15,
+          "preview": "glass-choir",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "rivet:glass-choir",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir"
+            ],
+            "catalogEntries": 4,
+            "recentResources": {
+              "geometry": 24,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 28,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "glass-choir",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 134,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 157.37837629868986,
+          "minY": 260.24455092218733,
+          "maxX": 270.1908818653835,
+          "maxY": 391.40418782304755,
+          "width": 112.81250556669366,
+          "height": 131.15963690086022,
+          "n": 32236,
+          "panelTop": 512
+        }
+      },
+      "end": {
+        "equipment": "glass-choir",
+        "family": "rivet",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "relic": false,
+        "relicChildren": 0,
+        "heroVisible": true,
+        "viewYaw": 0.52,
+        "scale": 0.72,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "rivet:glass-choir",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown",
+            "anvil:carillon-maul",
+            "rivet:glass-choir"
+          ],
+          "catalogEntries": 4,
+          "recentResources": {
+            "geometry": 24,
+            "material": 22,
+            "texture": 31
+          },
+          "protectedAndRecent": {
+            "geometry": 28,
+            "material": 28,
+            "texture": 31
+          },
+          "catalogResources": {
+            "geometry": 28,
+            "material": 28,
+            "texture": 31
+          },
+          "estimatedRecentDecodedMipBytes": 34205712,
+          "estimatedCatalogDecodedMipBytes": 34205712,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "glass-choir",
+        "offhand": null,
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 134,
+          "textures": 50,
+          "materials": 73,
+          "programs": 65
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "id": "thunder-reliquary",
+      "mounted": {
+        "s": {
+          "equipment": "thunder-reliquary",
+          "family": "weavers",
+          "model": 19,
+          "preview": "thunder-reliquary",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "weavers:thunder-reliquary",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "thunder-reliquary",
+          "offhand": "thunder-reliquary",
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 144,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 71.21004609916793,
+          "minY": 295.13205419657686,
+          "maxX": 254.20678590503496,
+          "maxY": 351.02372599631326,
+          "width": 182.99673980586704,
+          "height": 55.8916717997364,
+          "n": 22692,
+          "panelTop": 512
+        }
+      },
+      "front": {
+        "s": {
+          "equipment": "thunder-reliquary",
+          "family": "weavers",
+          "model": 19,
+          "preview": "thunder-reliquary",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 2,
+          "heroVisible": false,
+          "viewYaw": 0,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "weavers:thunder-reliquary",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "thunder-reliquary",
+          "offhand": "thunder-reliquary",
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 144,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 52.39759022210571,
+          "minY": 256.03866556981467,
+          "maxX": 338.13133323757097,
+          "maxY": 395.35344548353333,
+          "width": 285.7337430154653,
+          "height": 139.31477991371867,
+          "n": 22692,
+          "panelTop": 597.5
+        }
+      },
+      "side": {
+        "s": {
+          "equipment": "thunder-reliquary",
+          "family": "weavers",
+          "model": 19,
+          "preview": "thunder-reliquary",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 2,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "weavers:thunder-reliquary",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "thunder-reliquary",
+          "offhand": "thunder-reliquary",
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 144,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 112.19492442783508,
+          "minY": 259.20080519228065,
+          "maxX": 282.1956907539621,
+          "maxY": 437.0329598942377,
+          "width": 170.000766326127,
+          "height": 177.83215470195705,
+          "n": 22692,
+          "panelTop": 597.5
+        }
+      },
+      "studio": {
+        "s": {
+          "equipment": "thunder-reliquary",
+          "family": "weavers",
+          "model": 19,
+          "preview": "thunder-reliquary",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": true,
+          "relicChildren": 2,
+          "heroVisible": false,
+          "viewYaw": -1.5999999999999999,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "weavers:thunder-reliquary",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "thunder-reliquary",
+          "offhand": "thunder-reliquary",
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 144,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 112.34553737054456,
+          "minY": 259.50793683410035,
+          "maxX": 282.28140118022014,
+          "maxY": 437.301065839309,
+          "width": 169.9358638096756,
+          "height": 177.79312900520864,
+          "n": 22692,
+          "panelTop": 597.5
+        }
+      },
+      "restored": {
+        "s": {
+          "equipment": "thunder-reliquary",
+          "family": "weavers",
+          "model": 19,
+          "preview": "thunder-reliquary",
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 1,
+          "studio": true,
+          "style": "original",
+          "residency": {
+            "active": "weavers:thunder-reliquary",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "thunder-reliquary",
+          "offhand": "thunder-reliquary",
+          "hp": 100,
+          "reserve": 100,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": null,
+          "cooldown": 0,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 144,
+            "textures": 50,
+            "materials": 73,
+            "programs": 65
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "b": {
+          "minX": 72.3484208782778,
+          "minY": 295.3883088320488,
+          "maxX": 253.33548574733095,
+          "maxY": 351.0520032390373,
+          "width": 180.98706486905314,
+          "height": 55.6636944069885,
+          "n": 22692,
+          "panelTop": 512
+        }
+      },
+      "end": {
+        "equipment": "thunder-reliquary",
+        "family": "weavers",
+        "model": -1,
+        "preview": null,
+        "previewCast": null,
+        "previewBusy": false,
+        "previewProgress": null,
+        "relic": false,
+        "relicChildren": 0,
+        "heroVisible": true,
+        "viewYaw": 0.52,
+        "scale": 0.72,
+        "studio": false,
+        "style": "ink-and-brass",
+        "residency": {
+          "active": "weavers:thunder-reliquary",
+          "limit": 4,
+          "recent": [
+            "rivet:sunken-crown",
+            "anvil:carillon-maul",
+            "rivet:glass-choir",
+            "weavers:thunder-reliquary"
+          ],
+          "catalogEntries": 5,
+          "recentResources": {
+            "geometry": 34,
+            "material": 22,
+            "texture": 31
+          },
+          "protectedAndRecent": {
+            "geometry": 38,
+            "material": 28,
+            "texture": 31
+          },
+          "catalogResources": {
+            "geometry": 38,
+            "material": 28,
+            "texture": 31
+          },
+          "estimatedRecentDecodedMipBytes": 34205712,
+          "estimatedCatalogDecodedMipBytes": 34205712,
+          "evictions": 0,
+          "reactivations": 0,
+          "disposed": {
+            "geometry": 0,
+            "material": 0,
+            "texture": 0
+          }
+        },
+        "mounted": "thunder-reliquary",
+        "offhand": "thunder-reliquary",
+        "hp": 100,
+        "reserve": 100,
+        "attack": null,
+        "spell": "sparks",
+        "pending": null,
+        "aoe": null,
+        "cooldown": 0,
+        "roll": null,
+        "mode": "combat",
+        "resources": {
+          "geometry": 144,
+          "textures": 50,
+          "materials": 73,
+          "programs": 65
+        },
+        "draws": 0,
+        "triangles": 0
+      }
+    }
+  ],
+  "liveArea": {
+    "areaRows": [
+      {
+        "spell": "sparks",
+        "before": {
+          "enemyHP": 85,
+          "x": 1.8384776310850235,
+          "z": -5.1615223689149765
+        },
+        "active": {
+          "equipment": "rivet",
+          "family": "rivet",
+          "model": -1,
+          "preview": null,
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "rivet",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 94.71666666666671,
+          "attack": null,
+          "spell": "sparks",
+          "pending": null,
+          "aoe": "sparks",
+          "cooldown": 3.816666666666669,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 187,
+            "textures": 50,
+            "materials": 75,
+            "programs": 75
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "end": {
+          "id": "rook",
+          "enemyHP": 61,
+          "events": [
+            {
+              "kind": "cast",
+              "id": "sparks",
+              "reserve": 72,
+              "enemyHP": 85,
+              "clock": 16.084599999999963
+            },
+            {
+              "kind": "hit",
+              "id": "sparks",
+              "damage": 12,
+              "reserve": 73.93333333333334,
+              "enemyHP": 85,
+              "clock": 16.146599999999964
+            },
+            {
+              "kind": "hit",
+              "id": "sparks",
+              "damage": 12,
+              "reserve": 95.20000000000005,
+              "enemyHP": 73,
+              "clock": 16.789899999999964
+            }
+          ],
+          "aoe": null,
+          "age": null,
+          "pending": null,
+          "cooldown": 2.68333333333334,
+          "reserve": 100,
+          "roll": null
+        }
+      },
+      {
+        "spell": "waltz",
+        "before": {
+          "enemyHP": 85,
+          "x": 1.6970562748477138,
+          "z": -5.302943725152286
+        },
+        "active": {
+          "equipment": "rivet",
+          "family": "rivet",
+          "model": -1,
+          "preview": null,
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "rivet",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 95.23333333333338,
+          "attack": null,
+          "spell": "waltz",
+          "pending": null,
+          "aoe": "waltz",
+          "cooldown": 3.4333333333333362,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 194,
+            "textures": 50,
+            "materials": 75,
+            "programs": 79
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "end": {
+          "id": "rook",
+          "enemyHP": 58,
+          "events": [
+            {
+              "kind": "cast",
+              "id": "waltz",
+              "reserve": 73,
+              "enemyHP": 85,
+              "clock": 19.4858999999999
+            },
+            {
+              "kind": "hit",
+              "id": "waltz",
+              "damage": 9,
+              "reserve": 73.48333333333333,
+              "enemyHP": 85,
+              "clock": 19.502599999999912
+            },
+            {
+              "kind": "hit",
+              "id": "waltz",
+              "damage": 9,
+              "reserve": 87.50000000000003,
+              "enemyHP": 76,
+              "clock": 19.909799999999905
+            },
+            {
+              "kind": "hit",
+              "id": "waltz",
+              "damage": 9,
+              "reserve": 100,
+              "enemyHP": 67,
+              "clock": 20.562499999999897
+            }
+          ],
+          "aoe": null,
+          "age": null,
+          "pending": null,
+          "cooldown": 2.6166666666666725,
+          "reserve": 100,
+          "roll": null
+        }
+      },
+      {
+        "spell": "halo",
+        "before": {
+          "enemyHP": 85,
+          "x": 2.4041630560342613,
+          "z": -4.595836943965738
+        },
+        "active": {
+          "equipment": "rivet",
+          "family": "rivet",
+          "model": -1,
+          "preview": null,
+          "previewCast": null,
+          "previewBusy": false,
+          "previewProgress": null,
+          "relic": false,
+          "relicChildren": 0,
+          "heroVisible": true,
+          "viewYaw": 0.52,
+          "scale": 0.72,
+          "studio": false,
+          "style": "ink-and-brass",
+          "residency": {
+            "active": "rivet",
+            "limit": 4,
+            "recent": [
+              "rivet:sunken-crown",
+              "anvil:carillon-maul",
+              "rivet:glass-choir",
+              "weavers:thunder-reliquary"
+            ],
+            "catalogEntries": 5,
+            "recentResources": {
+              "geometry": 34,
+              "material": 22,
+              "texture": 31
+            },
+            "protectedAndRecent": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "catalogResources": {
+              "geometry": 38,
+              "material": 28,
+              "texture": 31
+            },
+            "estimatedRecentDecodedMipBytes": 34205712,
+            "estimatedCatalogDecodedMipBytes": 34205712,
+            "evictions": 0,
+            "reactivations": 0,
+            "disposed": {
+              "geometry": 0,
+              "material": 0,
+              "texture": 0
+            }
+          },
+          "mounted": "rivet",
+          "offhand": null,
+          "hp": 100,
+          "reserve": 86.43333333333337,
+          "attack": null,
+          "spell": "halo",
+          "pending": null,
+          "aoe": "halo",
+          "cooldown": 3.4333333333333353,
+          "roll": null,
+          "mode": "combat",
+          "resources": {
+            "geometry": 199,
+            "textures": 50,
+            "materials": 75,
+            "programs": 80
+          },
+          "draws": 0,
+          "triangles": 0
+        },
+        "end": {
+          "id": "rook",
+          "enemyHP": 67,
+          "events": [
+            {
+              "kind": "cast",
+              "id": "halo",
+              "reserve": 70,
+              "enemyHP": 85,
+              "clock": 21.65299999999987
+            },
+            {
+              "kind": "hit",
+              "id": "halo",
+              "damage": 18,
+              "reserve": 77.73333333333335,
+              "enemyHP": 85,
+              "clock": 21.93169999999988
+            }
+          ],
+          "aoe": null,
+          "age": null,
+          "pending": null,
+          "cooldown": 2.9500000000000037,
+          "reserve": 100,
+          "roll": null
+        }
+      }
+    ],
+    "cancel": {
+      "id": "rook",
+      "enemyHP": 85,
+      "events": [],
+      "aoe": null,
+      "age": null,
+      "pending": null,
+      "cooldown": 0,
+      "reserve": 75,
+      "roll": 0.08333333333333333
+    }
+  }
+}

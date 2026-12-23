@@ -1,0 +1,55 @@
+[
+  {
+    "id": "carillon-maul",
+    "samples": 301,
+    "normalChanges": 300,
+    "maxFloat": 0.002999997692092497,
+    "maxBoundsDelta": 0,
+    "decorativeGroups": [
+      "carillon-chime"
+    ],
+    "reducedMotion": true
+  },
+  {
+    "id": "caldera-axe",
+    "samples": 301,
+    "normalChanges": 0,
+    "maxFloat": 0,
+    "maxBoundsDelta": 0,
+    "decorativeGroups": [],
+    "reducedMotion": true
+  },
+  {
+    "id": "lantern-glaive",
+    "samples": 301,
+    "normalChanges": 300,
+    "maxFloat": 0.005999659844294469,
+    "maxBoundsDelta": 0,
+    "decorativeGroups": [
+      "lantern-crystal"
+    ],
+    "reducedMotion": true
+  },
+  {
+    "id": "gateward",
+    "samples": 301,
+    "normalChanges": 300,
+    "maxFloat": 0,
+    "maxBoundsDelta": 0,
+    "decorativeGroups": [
+      "gate-swirl"
+    ],
+    "reducedMotion": true
+  },
+  {
+    "id": "rift-talons",
+    "samples": 301,
+    "normalChanges": 300,
+    "maxFloat": 0.0029999993695594405,
+    "maxBoundsDelta": 0.002999999369559414,
+    "decorativeGroups": [
+      "rift-light"
+    ],
+    "reducedMotion": true
+  }
+]

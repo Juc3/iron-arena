@@ -1,0 +1,32 @@
+[
+  {
+    "id": "caldera-axe",
+    "absoluteMeanRGB8": 0.0019125514663755894,
+    "foregroundMeanRGB8": 0.01854369416832924,
+    "pixelsAbove20": 6.172839506172839e-06
+  },
+  {
+    "id": "carillon-maul",
+    "absoluteMeanRGB8": 0.00550102861598134,
+    "foregroundMeanRGB8": 0.04061627388000488,
+    "pixelsAbove20": 0.00010185185185185185
+  },
+  {
+    "id": "gateward",
+    "absoluteMeanRGB8": 0.006151440553367138,
+    "foregroundMeanRGB8": 0.02452307939529419,
+    "pixelsAbove20": 1.1111111111111112e-05
+  },
+  {
+    "id": "lantern-glaive",
+    "absoluteMeanRGB8": 0.0005473251221701503,
+    "foregroundMeanRGB8": 0.010290706530213356,
+    "pixelsAbove20": 2.469135802469136e-06
+  },
+  {
+    "id": "rift-talons",
+    "absoluteMeanRGB8": 0.0023432099260389805,
+    "foregroundMeanRGB8": 0.014272831380367279,
+    "pixelsAbove20": 4.3209876543209875e-06
+  }
+]

@@ -18,10 +18,10 @@ for(const yaw of [0,.613,2.37]){
   let prev=null;
   for(const name of phase)for(let i=0;i<=24;i++){
    assert(sampleForgeStance({move,phase:name,phaseProgress:i/24},stance));
-   const current=[stance.x,stance.crouch,stance.z];
+   const current=[stance.x,stance.crouch,stance.z,stance.turn??0];
    if(prev&&i===0)assert(Math.hypot(...current.map((value,j)=>value-prev[j]))<1e-10,move.action);
    prev=current;
-   hero.pose();hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;
+   hero.pose();hero.rig.hips.position.x=stance.x;hero.rig.hips.position.z=stance.z;hero.rig.hips.rotation.y+=stance.turn??0;
    const lowered=feet(gait.data,yaw,stance.crouch);
    maxCrouch=Math.max(maxCrouch,-lowered);
    assert(lowered>=-.11&&lowered<=1e-10);

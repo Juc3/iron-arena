@@ -1,0 +1,279 @@
+{
+  "detail": "standard",
+  "revision": "180",
+  "rounds": 7,
+  "repeats": 2,
+  "summary": {
+    "gaitMsPerPose": {
+      "old": 0.12616143333333438,
+      "current": 0.11809952666666808,
+      "delta": -0.0011623522222200533
+    },
+    "strikeMsPerPose": {
+      "old": 0.1546976328807028,
+      "current": 0.19076164064015327,
+      "delta": 0.04055007468476504
+    },
+    "totalMsPerPose": {
+      "old": 0.12231157509062826,
+      "current": 0.14053714034179257,
+      "delta": 0.02667550310719921
+    },
+    "gaitCpuMsPerPose": {
+      "old": 0.14067333333333332,
+      "current": 0.22169166666666668,
+      "delta": 0.04046833333333333
+    },
+    "strikeCpuMsPerPose": {
+      "old": 0.1875237633365664,
+      "current": 0.22540446168768183,
+      "delta": 0.08159068865179439
+    },
+    "totalCpuMsPerPose": {
+      "old": 0.154918694976696,
+      "current": 0.2560269290523045,
+      "delta": 0.0584577938891766
+    }
+  },
+  "rows": [
+    {
+      "old": {
+        "gaitMs": 213.54417099999773,
+        "strikeMs": 172.26076300000568,
+        "gaitCpuMs": 345.68999999999994,
+        "strikeCpuMs": 222.295,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.7340335487825,
+        "gaitMsPerPose": 0.11863565055555429,
+        "strikeMsPerPose": 0.08354062221144795,
+        "totalMsPerPose": 0.09989770429829192,
+        "gaitCpuMsPerPose": 0.19204999999999997,
+        "strikeCpuMsPerPose": 0.10780552861299708,
+        "totalCpuMsPerPose": 0.14707017089590882
+      },
+      "current": {
+        "gaitMs": 211.45193700000164,
+        "strikeMs": 304.0478629999943,
+        "gaitCpuMs": 328.38699999999994,
+        "strikeCpuMs": 390.535,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.11747329833333424,
+        "strikeMsPerPose": 0.14745289185256757,
+        "totalMsPerPose": 0.13348001035732676,
+        "gaitCpuMsPerPose": 0.1824372222222222,
+        "strikeCpuMsPerPose": 0.18939621726479147,
+        "totalCpuMsPerPose": 0.18615277058518903
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 182.30295799999658,
+        "strikeMs": 211.41526899999917,
+        "gaitCpuMs": 211.622,
+        "strikeCpuMs": 386.6739999999999,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.549909798314,
+        "gaitMsPerPose": 0.10127942111110921,
+        "strikeMsPerPose": 0.10252922841901027,
+        "totalMsPerPose": 0.10194671853961568,
+        "gaitCpuMsPerPose": 0.11756777777777778,
+        "strikeCpuMsPerPose": 0.1875237633365664,
+        "totalCpuMsPerPose": 0.154918694976696
+      },
+      "current": {
+        "gaitMs": 212.57914800000253,
+        "strikeMs": 324.64685400000053,
+        "gaitCpuMs": 399.045,
+        "strikeCpuMs": 589.731,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.11809952666666808,
+        "strikeMsPerPose": 0.1574427032007762,
+        "totalMsPerPose": 0.13910564526152333,
+        "gaitCpuMsPerPose": 0.22169166666666668,
+        "strikeCpuMsPerPose": 0.2859995150339476,
+        "totalCpuMsPerPose": 0.2560269290523045
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 766.4017270000022,
+        "strikeMs": 385.4737559999976,
+        "gaitCpuMs": 1292.046,
+        "strikeCpuMs": 501.5469999999999,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.89550541724,
+        "gaitMsPerPose": 0.4257787372222234,
+        "strikeMsPerPose": 0.1869416857419969,
+        "totalMsPerPose": 0.2982587993267736,
+        "gaitCpuMsPerPose": 0.7178033333333333,
+        "strikeCpuMsPerPose": 0.24323326867119296,
+        "totalCpuMsPerPose": 0.4644207664422579
+      },
+      "current": {
+        "gaitMs": 188.3939879999998,
+        "strikeMs": 246.18615000000136,
+        "gaitCpuMs": 274.598,
+        "strikeCpuMs": 464.78399999999993,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.10466332666666656,
+        "strikeMsPerPose": 0.11939192531522859,
+        "totalMsPerPose": 0.11252722371828099,
+        "gaitCpuMsPerPose": 0.15255444444444446,
+        "strikeCpuMsPerPose": 0.22540446168768183,
+        "totalCpuMsPerPose": 0.19145054375971
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 238.31020499999977,
+        "strikeMs": 618.7541629999905,
+        "gaitCpuMs": 249.529,
+        "strikeCpuMs": 641.0809999999999,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.642772909656,
+        "gaitMsPerPose": 0.13239455833333322,
+        "strikeMsPerPose": 0.30007476382152787,
+        "totalMsPerPose": 0.22192241532884263,
+        "gaitCpuMsPerPose": 0.1386272222222222,
+        "strikeCpuMsPerPose": 0.31090252182347233,
+        "totalCpuMsPerPose": 0.2306084930088037
+      },
+      "current": {
+        "gaitMs": 566.7346579999976,
+        "strikeMs": 393.350502999996,
+        "gaitCpuMs": 704.46,
+        "strikeCpuMs": 411.914,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.3148525877777764,
+        "strikeMsPerPose": 0.19076164064015327,
+        "totalMsPerPose": 0.24859791843604184,
+        "gaitCpuMsPerPose": 0.3913666666666667,
+        "strikeCpuMsPerPose": 0.1997643064985451,
+        "totalCpuMsPerPose": 0.2890662868979803
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 293.6971190000004,
+        "strikeMs": 430.03498400000353,
+        "gaitCpuMs": 337.38100000000003,
+        "strikeCpuMs": 477.526,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.618882095096,
+        "gaitMsPerPose": 0.1631650661111113,
+        "strikeMsPerPose": 0.2085523685742015,
+        "totalMsPerPose": 0.18739826592439252,
+        "gaitCpuMsPerPose": 0.1874338888888889,
+        "strikeCpuMsPerPose": 0.23158389912706112,
+        "totalCpuMsPerPose": 0.2110064733298809
+      },
+      "current": {
+        "gaitMs": 213.7383439999976,
+        "strikeMs": 466.76914099999703,
+        "gaitCpuMs": 410.224,
+        "strikeCpuMs": 711.2219999999999,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.11874352444444311,
+        "strikeMsPerPose": 0.22636718768186084,
+        "totalMsPerPose": 0.17620597747281064,
+        "gaitCpuMsPerPose": 0.22790222222222223,
+        "strikeCpuMsPerPose": 0.3449185257032007,
+        "totalCpuMsPerPose": 0.29037959606421543
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 227.09058000000186,
+        "strikeMs": 172.58132000000842,
+        "gaitCpuMs": 253.212,
+        "strikeCpuMs": 178.18,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.893856860117,
+        "gaitMsPerPose": 0.12616143333333438,
+        "strikeMsPerPose": 0.08369608147430088,
+        "totalMsPerPose": 0.10348832211289753,
+        "gaitCpuMsPerPose": 0.14067333333333332,
+        "strikeCpuMsPerPose": 0.08641125121241514,
+        "totalCpuMsPerPose": 0.11170170895908856
+      },
+      "current": {
+        "gaitMs": 783.9104879999977,
+        "strikeMs": 687.4372010000025,
+        "gaitCpuMs": 769.695,
+        "strikeCpuMs": 738.923,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.4355058266666654,
+        "strikeMsPerPose": 0.3333837056256074,
+        "totalMsPerPose": 0.3809807584153289,
+        "gaitCpuMsPerPose": 0.42760833333333337,
+        "strikeCpuMsPerPose": 0.3583525703200776,
+        "totalCpuMsPerPose": 0.39063127912998447
+      }
+    },
+    {
+      "old": {
+        "gaitMs": 153.38078399999722,
+        "strikeMs": 318.98651900000914,
+        "gaitCpuMs": 180.579,
+        "strikeCpuMs": 291.31,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7662.574969737607,
+        "gaitMsPerPose": 0.08521154666666513,
+        "strikeMsPerPose": 0.1546976328807028,
+        "totalMsPerPose": 0.12231157509062826,
+        "gaitCpuMsPerPose": 0.10032166666666667,
+        "strikeCpuMsPerPose": 0.14127546071774977,
+        "totalCpuMsPerPose": 0.12218772656654583
+      },
+      "current": {
+        "gaitMs": 140.15366300000824,
+        "strikeMs": 402.60077299999466,
+        "gaitCpuMs": 181.819,
+        "strikeCpuMs": 377.029,
+        "gaitPoses": 1800,
+        "strikePoses": 2062,
+        "sequenceCount": 3862,
+        "digest": 7687.563733906009,
+        "gaitMsPerPose": 0.07786314611111568,
+        "strikeMsPerPose": 0.19524770756546783,
+        "totalMsPerPose": 0.14053714034179257,
+        "gaitCpuMsPerPose": 0.10101055555555555,
+        "strikeCpuMsPerPose": 0.1828462657613967,
+        "totalCpuMsPerPose": 0.1447042982910409
+      }
+    }
+  ],
+  "scope": "actual CPU hero rig/linkage updates; no renderer, AI, input DOM or GPU"
+}

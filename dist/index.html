@@ -21,13 +21,19 @@
 </aside>
 <div id="practiceLive" role="status" aria-atomic="true" class="sr-only"></div>
 <div id="stamina" role="meter" aria-label="Hydraulic reserve; dodge costs 25" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span><span class="reserve-long">HYDRAULIC </span>RESERVE</span><div class="track"><b></b></div></div>
-<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small id="modelHint">Drag to inspect the armor</small><button id="playSwing" type="button" aria-describedby="modelHint" hidden>Play move</button></div><button id="modelNext" aria-label="Next model">›</button></div>
-<div id="help">WASD <span>Move</span> &nbsp; Click machine <span>Lock on</span> &nbsp; Space <span>Roll</span> &nbsp; F <span>Lock</span> &nbsp; Q/E <span>Switch</span> &nbsp; J/K/L <span>Moves</span> &nbsp; R <span>Reset</span></div>
-<div id="touchHint" aria-hidden="true">LEFT THUMB MOVES · TAP MACHINE TO LOCK</div>
+<div id="modelControls" hidden><button id="modelPrev" aria-label="Previous model">‹</button><div><strong id="modelName"></strong><small id="modelJob"></small><small id="modelHint" aria-live="polite">Drag to inspect the armor</small><button id="playSwing" type="button" aria-describedby="modelHint" hidden>Play move</button><button id="armoryStudio" type="button" aria-pressed="false" hidden>Studio light</button><button id="armoryConcept" type="button" hidden>Concept art</button><button id="armoryRelic" type="button" aria-pressed="false" hidden>Relic view</button><div id="armoryPreviewOptions" hidden><button id="replaySwing" type="button" disabled>Replay</button><label class="sr-only" for="previewVariation">Motion variation</label><select id="previewVariation" aria-label="Motion variation"><option value="auto">Cycle variations</option><option value="0">Variation A</option><option value="1">Variation B</option><option value="2">Variation C</option></select><label class="sr-only" for="previewRate">Playback speed</label><select id="previewRate" aria-label="Playback speed"><option value="0.5">0.5× speed</option><option value="1" selected>1× speed</option><option value="1.25">1.25× speed</option></select></div></div><button id="modelNext" aria-label="Next model">›</button></div>
+<section id="motionCompareControls" hidden aria-label="Die Drop animation comparison">
+ <div class="motionCompareHeader"><strong>Die Drop · A/B Lab</strong><output id="motionCompareTime" aria-live="off" for="motionCompareFrame"></output></div>
+ <p id="motionCompareStatus" role="status"></p>
+ <label for="motionCompareFrame" class="sr-only">Scrub Die Drop timeline</label>
+ <input type="range" id="motionCompareFrame" min="0" max="1000" step="1" value="0">
+ <div class="motionCompareButtons"><button type="button" id="motionCompareOriginal" aria-pressed="true">Current</button><button type="button" id="motionCompareCandidate" aria-pressed="false" disabled>Candidate</button><button type="button" id="motionCompareReplay">Replay</button><button type="button" id="motionComparePause">Play</button></div>
+</section>
 <div id="controls" aria-label="Game controls"><div id="stick" aria-hidden="true"><span>MOVE</span><div id="knob"></div></div>
-<button id="orbit" aria-label="Rotate camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
-<span id="orbitHelp" class="sr-only">Hold and drag horizontally to rotate. Use left or right arrow keys while focused.</span>
+<button id="orbit" aria-label="Rotate and zoom camera" aria-describedby="orbitHelp"><b aria-hidden="true">↻</b><span>CAMERA</span></button>
+<span id="orbitHelp" class="sr-only">Hold and drag left or right to rotate. Drag up to zoom in or down to zoom out. Use arrow keys while focused.</span>
 <button id="cast" aria-describedby="castNote" hidden><span>CAST</span><small id="castCount">2/2</small></button>
+<button id="protocolCast" type="button" aria-label="Cast equipped protocol" hidden><span>CAST</span><small id="protocolReadout">31 R</small></button>
 <span id="castNote" class="sr-only"></span><button id="attack" aria-label="Attack with Rivet Edge"><b aria-hidden="true">⟐</b><span id="attackName">Sweep</span></button>
 <div id="attackChoices" role="group" aria-label="Alternate weapon moves" hidden><button id="attackAlt1" type="button"><span id="attackAltName1">Cleave</span></button><button id="attackAlt2" type="button"><span id="attackAltName2">Rising</span></button></div>
 <button id="roll" aria-label="Dodge roll" aria-describedby="rollReadiness"><b aria-hidden="true">◈</b><span>ROLL</span><small id="rollReadiness">Ready</small></button></div>
@@ -36,14 +42,20 @@
 <div class="report-head"><div><small>THE FOUNDRY</small><h2 id="practiceTitle">Practice station</h2></div><button id="practiceClose" aria-label="Close practice station">×</button></div>
 <div class="practiceMenu">
 <button id="mode-combat"><strong>Combat lab</strong><small>Switch to a clear floor for weapons and single-machine encounters.</small></button>
+<button id="mode-endless"><strong>Endless</strong><small>Fight one random machine at a time without healing between rounds.</small></button>
 <button id="mode-rail"><strong>Rail &amp; Pike</strong><small>Step off Guide Rail and answer with Survey Pike.</small></button>
 <button id="mode-annex"><strong>Calibration Annex</strong><small>Cast a harmless field and practice moving through it.</small></button>
 <button id="mode-circuit"><strong>Circuit</strong><small>Follow the marks, hold three locks, and finish one locked roll.</small></button>
 <button id="mode-timing"><strong>Dodge timing</strong><small>Three safe cues. Roll when the panel says ROLL NOW.</small></button>
 <button id="mode-free"><strong>Free floor</strong><small>Explore the ring without an objective.</small></button>
 </div>
-<p class="note">Tap a machine to lock on. Tap another to switch targets. Restarting preserves your sky and graphics options.</p>
+
 <button id="dock">Return to dock</button>
+</dialog>
+<dialog id="armoryConceptDialog" aria-labelledby="armoryConceptTitle">
+<div class="report-head"><div><small>ORIGINAL ARSENAL CONCEPT</small><h2 id="armoryConceptTitle">Equipment reference</h2></div><button id="armoryConceptClose" type="button" aria-label="Close concept art">×</button></div>
+<img id="armoryConceptImage" loading="lazy" decoding="async" alt="Original concept art">
+<p class="note">The model was authored from this generated design reference. Close to rotate the actual in-game prop.</p>
 </dialog>
 <dialog id="report" aria-labelledby="debugTitle">
 <div class="report-head"><div><small>IRON ARENA / 0.0.2</small><h2 id="debugTitle">Debug menu</h2></div><button id="close" aria-label="Close debug menu">×</button></div>
@@ -55,8 +67,12 @@
 <div class="debugPane" id="debugPaneCombat">
 <section class="debugSection" aria-labelledby="combatTitle">
 <h3 id="combatTitle">Combat bench</h3>
+<label for="protocolSelect">Protocol</label><select id="protocolSelect" aria-describedby="protocolNote"><option value="arc">Arc Lance</option><option value="flux">Flux Pin</option><option value="shell">Temper Shell</option></select>
+<p id="protocolNote" class="note debugFull"></p>
 <label for="equipWeapon">Player weapon</label><select id="equipWeapon" aria-describedby="equipNote"></select>
-<p id="equipNote" class="note debugFull"></p>
+<p id="equipNote" class="note debugFull" aria-live="polite"></p>
+<label for="forgeCharge">Hold to charge Attack 3</label><input id="forgeCharge" type="checkbox" aria-describedby="forgeChargeNote">
+<p id="forgeChargeNote" class="note debugFull">Optional touch finisher. Brief tap still uses the standard move; holding and releasing trades more reserve and recovery for damage.</p>
 <details id="armoryRecord" class="debugFull">
  <summary>Foundry armory record</summary>
  <p id="recordArchive" class="recordArchive"></p>
@@ -65,8 +81,10 @@
  <p id="recordStats"></p>
  <ol id="recordMoves" aria-label="Weapon moves"></ol>
  <dl id="recordParts"></dl>
- <div class="armoryButtons"><button id="inspectWeapon" type="button">Inspect weapon in hand</button><button id="weaponSound" type="button" aria-pressed="false">Impact sound off</button></div>
+ <details id="recordConcept" hidden><summary>Original concept artwork</summary><a id="recordConceptLink" target="_blank" rel="noopener" aria-label="Open concept reference full size"><img id="recordConceptImage" alt="Original concept reference" loading="lazy" decoding="async"></a><small class="note">Tap the concept to view its hero and profile studies.</small></details>
+ <div class="armoryButtons"><button id="inspectWeapon" type="button">Inspect weapon in hand</button><button id="weaponSound" type="button" aria-pressed="false">Combat sound off</button></div>
 </details>
+<div class="debugActions debugFull" id="motionCompareEntry" hidden><button id="motionCompareOpen" type="button">Compare Die Drop animation</button></div>
 <label for="enemyType">Enemy machine</label><select id="enemyType" aria-describedby="enemyProfile spawnNote"></select>
 <p id="enemyProfile" class="note debugFull"></p>
 <div class="debugActions debugFull"><button id="spawnEnemy">Spawn machine</button><button id="clearEnemy">Clear floor</button></div>
@@ -78,7 +96,7 @@
 <h3 id="lookTitle">Art &amp; characters</h3>
 <label for="artStyle">Art style</label><select id="artStyle" aria-describedby="styleDescription"></select>
 <p id="styleDescription" class="note debugFull"></p>
-<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Original</option><option value="detail">High detail (about 2×)</option></select>
+<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Standard (former High)</option><option value="detail">Ultra (2× Standard)</option></select>
 <p id="meshStatus" role="status" class="note debugFull"></p>
 <div class="debugActions debugFull"><button id="models">Inspect models</button></div>
 </section>
@@ -102,19 +120,50 @@
 <section class="debugSection" aria-labelledby="cameraTitle">
 <h3 id="cameraTitle">Camera & motion</h3>
 <div class="motion-options debugFull"><button id="bobOpt" aria-pressed="true">Camera bob on</button><button id="blurOpt" aria-pressed="true">Roll accent on</button></div>
+<div class="motion-options debugFull"><button id="traceOpt" aria-pressed="false">Weapon traces off</button></div><p class="note debugFull">Subtle visual trails only; reduced motion disables them.</p>
+<div class="zoom-option debugFull">
+ <div><label for="cameraZoom">Camera zoom</label><output id="cameraZoomValue" for="cameraZoom">100%</output>
+ <p id="cameraZoomNote" class="note">Up is closer. Lock-on keeps both fighters in frame.</p></div>
+ <input id="cameraZoom" type="range" min="80" max="145" step="1" value="100" orient="vertical" aria-orientation="vertical" aria-describedby="cameraZoomNote">
+</div>
 </section>
 </div>
 <div class="debugPane" id="debugPaneSystem" hidden>
 <section class="debugSection" aria-labelledby="systemTitle">
 <h3 id="systemTitle">Performance</h3>
 <label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
-<p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
+<p id="qualityNote" class="note debugFull">Auto adapts to this device. Detail also increases shadow map resolution. Steady uses the direct renderer.</p>
+<label for="filmEffects">Cinematic effects</label><select id="filmEffects" aria-describedby="filmEffectsNote"><option value="on">On · HDR bloom &amp; edge AA</option><option value="off">Off · Direct renderer</option></select>
+<p id="filmEffectsNote" class="note debugFull">Auto and Detail use conservative HDR bloom and spatial edge smoothing in PBR styles. Cel shading, Steady, and reference inspection stay direct. Auto can shed effects if the device slows down.</p>
+<label for="filmMotion">Camera motion blur</label><select id="filmMotion" aria-describedby="filmMotionNote"><option value="off">Off · Crisp motion</option><option value="on">On · Detail only</option></select>
+<p id="filmMotionNote" class="note debugFull">Small depth-aware camera-motion blur, not per-object motion blur. Reduced Motion always disables it.</p>
 </section>
+<section class="debugSection" aria-labelledby="tempoTitle">
+<h3 id="tempoTitle">Gameplay</h3>
+<label for="gameTempo">Game speed</label><select id="gameTempo" aria-describedby="gameTempoNote">
+<option value="100">100% · Original</option><option value="115" selected>115% · Faster</option><option value="125">125% · Fastest</option>
+</select>
+<p id="gameTempoNote" class="note debugFull">Affects Free, Combat and Endless. Guided drills keep their original timing.</p>
+</section>
+<div class="debugActions debugFull"><button type="button" id="editTouchLayout" aria-haspopup="dialog">Edit touch layout</button></div>
+<details id="controlGuide"><summary>Controls</summary><p class="note">Touch: move with the left stick, tap a machine to lock on, hold Camera and drag sideways to rotate or vertically to zoom. Keyboard: WASD to move, Space to roll, F to lock, Q/E to switch, J/K/L to attack (or focus protocols), C to cast, R to reset.</p></details>
 <details id="diagnostics"><summary>Self-audit &amp; performance</summary><div id="results"></div><small class="note">These figures apply to the current browser session, not every device.</small></details>
 <section class="debugSection" aria-labelledby="sessionTitle">
 <h3 id="sessionTitle">Session</h3>
 <div class="debugActions debugFull"><button id="reset">Reset to dock</button></div>
 </section>
 </div>
+</dialog>
+<div id="touchLayoutSafe" aria-hidden="true"></div>
+<dialog id="touchLayoutEditor" aria-labelledby="touchLayoutTitle">
+ <header class="report-head"><div><small id="touchLayoutOrientation">Portrait</small><h2 id="touchLayoutTitle">Touch Layout</h2></div><button id="touchLayoutCancel" type="button">Cancel</button></header>
+ <div id="touchLayoutMap" aria-label="Safe-screen preview"></div>
+ <div class="touch-layout-tools">
+  <label for="touchLayoutControl">Control</label><select id="touchLayoutControl"></select>
+  <label for="touchLayoutSize">Size <output id="touchLayoutReadout" for="touchLayoutSize">52 px</output></label>
+  <input type="range" id="touchLayoutSize" min="44" max="126" step="1" value="52">
+ </div>
+ <p id="touchLayoutStatus" role="status"></p>
+ <footer><button id="touchLayoutReset" type="button">Reset this orientation</button><button id="touchLayoutSave" type="button">Save layout</button></footer>
 </dialog>
 </main><script type="module" src="./game.js"></script></body></html>
