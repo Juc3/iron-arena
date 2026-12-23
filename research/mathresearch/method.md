@@ -68,7 +68,7 @@ python summarize.py "$work"/{0,64,128,192,256,320,384,448}.csv > "$work/discover
 python summarize.py "$work"/{512,576}.csv > "$work/holdout.csv"
 ```
 
-Use Bash for the brace expansion above. The aggregator expects all six scenarios in the default order and disjoint seed blocks. A single-scenario smoke run is for direct inspection only. Its summary tables overlap by design. Filter by **one scope** before summing. The role rows cover all observations, enemy rows subdivide each role by opponent, action rows subdivide by button or spell and item-action rows resolve duplicates. The main stored tables retain the role, enemy and action rows. The command also regenerates the detailed item-action rows.
+Use Bash for the brace expansion above. The aggregator expects all six scenarios in the default order and disjoint seed blocks. A single-scenario smoke run is for direct inspection only. Its summary tables overlap by design. Filter by **one scope** before summing. The role rows cover all observations, enemy rows subdivide each role by opponent, action rows subdivide by button or spell and item-action rows resolve duplicates. The main stored tables retain the role, enemy and action rows. The command also regenerates the detailed item-action rows. The [item snapshot](items.csv) keeps the discovery rows where scenario is live and scope is item-action.
 
 ### Cast selection and distance sensitivity
 
