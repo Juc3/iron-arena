@@ -403,3 +403,11 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 @media(pointer:fine) and (min-width:671px){
  #controls :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b,#controls :is(#attackCost,#attackAltCost1,#attackAltCost2){display:none}
 }
+
+/* Keep Safari's page recognizers out of play, including taps between controls.
+   Unlike a locked viewport, modal readers retain scroll and pinch accessibility. */
+html:has(#game),#game{touch-action:manipulation}
+html:has(#game):not(:has(#game dialog[open])),#game:not(:has(dialog[open])){touch-action:none}
+#game > :is(#view,#hud,#fieldTools,#controls,#combatHud,#stamina,#modelControls,#motionCompareControls){touch-action:none}
+#game :is(#hud,#fieldTools,#controls,#modelControls,#motionCompareControls) button{touch-action:none}
+#game dialog{touch-action:manipulation}

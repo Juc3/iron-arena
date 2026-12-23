@@ -91,3 +91,16 @@ get('editTouchLayout').ev.click();select.value='stick';select.ev.change();
 area.ev.click({target:area,clientX:190,clientY:240});get('touchLayoutSave').ev.click();
 assert.equal(JSON.parse(stored).portrait.stick.x,.5);assert.equal(JSON.parse(stored).portrait.stick.y,.5);
 console.log('PASS single-pointer tap placement without dragging.');
+
+// Browser double-tap recognition must be suppressed before pointerdown on the
+// full gameplay root and actual control surfaces, rather than by blocking all zoom.
+const markup=readFileSync(new URL('./dist/index.html',import.meta.url),'utf8');
+const viewport=markup.match(/<meta name="viewport" content="([^"]+)"/)[1];
+assert(!/user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:[,\s]|$)/i.test(viewport));
+assert.match(css,/html:has\(#game\):not\(:has\(#game dialog\[open\]\)\),#game:not\(:has\(dialog\[open\]\)\)\{touch-action:none\}/);
+assert.match(css,/html:has\(#game\),#game\{touch-action:manipulation\}/);
+assert.match(css,/#game > :is\(#view,#hud,#fieldTools,#controls,#combatHud,#stamina,#modelControls,#motionCompareControls\)\{touch-action:none\}/);
+assert.match(css,/#game :is\(#hud,#fieldTools,#controls,#modelControls,#motionCompareControls\) button\{touch-action:none\}/);
+assert.match(css,/#game dialog\{touch-action:manipulation\}/);
+assert.match(css,/#touchLayoutMap\{[^}]*touch-action:none/);
+console.log('PASS gameplay double-tap policy, direct surfaces and modal pinch allowance; viewport remains scalable.');

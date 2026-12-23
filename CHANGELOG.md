@@ -1,5 +1,8 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Touch Lab double-tap fix
+- Disable native page double-tap zoom on the gameplay document and touch surfaces, including gaps between buttons, without locking viewport scale. Dialog text can still scroll and pinch on supported mobile browsers. Camera hold + vertical drag remains the intentional in-game zoom. Physical iPhone confirmation pending.
+
 ## 2026-12-23 UTC — Mobile Touch Layout Lab (0.0.2, separate test branch)
 - Default Forge Arc mobile HUD with a compact original action cluster, distinctive roll/spell/readiness states, true reserve costs and cooldown, and compact HP/reserve plates. Mirror and Classic presets by orientation; adjustable opacity and floating/fixed joystick, existing drag/resize/save/reset plus tap placement.
 - Correct mirrored/relocated floating capture and visual translation, retain old v1 custom coordinates, temporary safety fallback for overlapping modern anchors, no attack/camera/gameplay timing changes.
