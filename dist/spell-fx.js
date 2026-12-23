@@ -39,9 +39,9 @@ export function spellVisuals(T,world){
  glyphBacking.position.z=-.014;
  const prongGeo=new T.ConeGeometry(.065,.22,3);prongGeo.rotateZ(Math.PI);
  for(const x of [-.35,.35]) mesh(mark,prongGeo,violet).position.set(x,.22,0);
- const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.57,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
+ const seal=mat(PALETTE.shell,.83,T.DoubleSide), shield=decorateElemental(T,mat(PALETTE.shell,.74,T.DoubleSide),SHAPES.shield,ELEMENTAL_PALETTES.gold);
  // A translucent segmented envelope rather than a solid flat polyhedron.
- const field=mesh(shell,new T.SphereGeometry(.80,24,12),shield);field.scale.set(1,1.37,1);
+ const field=mesh(shell,new T.SphereGeometry(.89,36,20),shield);field.scale.set(1,1.21,1);
  const belt=mesh(shell,ring(.82,.059,32),seal);belt.rotation.x=-Math.PI/2;belt.position.y=-.48;
  const crown=mesh(shell,ring(.62,.043,24),seal);crown.rotation.x=-Math.PI/2;crown.position.y=.47;
  const cueInk=mat(PALETTE.arc,.82,T.DoubleSide);
@@ -69,7 +69,7 @@ export function spellVisuals(T,world){
   }
   if(shell.visible){
    shell.position.set(p.x,1.02,p.z);shell.rotation.y=reduced?0:time*1.15;
-   crown.rotation.z=reduced?0:-time*.53;field.visible=!reduced;animateElemental(shield,reduced?0:time%120,false,ink);
+   crown.rotation.z=reduced?0:-time*.53;field.visible=!reduced;belt.visible=crown.visible=reduced;animateElemental(shield,reduced?0:time%120,false,ink);
   }
   if(cue.visible){
    cue.position.set(p.x,.078,p.z);cueInk.color.setHex(cueStyle?.rim??PALETTE[s.pending.id]??PALETTE.arc);
