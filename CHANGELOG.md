@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Orientation-safe touch controls (0.0.2)
+- Reject transient zero, stale and contradictory viewport/safe-area measurements instead of persisting tiny/offscreen HUD controls. Native CSS fallbacks remain visible, bounded reflow and safe-area observation restore the correct saved portrait or landscape layout, and genuine touch capability stays latched through pointer-media transitions.
+- Preserve editor drafts and block side-specific changes while rotating; clear held input once per settled orientation, synchronize renderer only if the valid viewport actually changed, retain camera zoom and browser double-tap policy. Physical iPhone retest pending. [Root cause and validation](research/mobile-touch-layout-002.md#orientation-recovery-follow-up).
+
 ## 2026-12-23 UTC — Maximum quality and display cadence (0.0.2)
 - Quality-first startup: Maximum Detail, Ultra roster before first frame, 200% selected screen weather, cinematic bloom and camera-motion effects, lights and mounted trails on. One-time migration of older visual settings, then explicit opt-downs persist. Existing weather/style, selected equipment, controls, movement and combat tempo remain.
 - Higher native resolution up to 3× DPR/3.6M pixels and 4K directional shadows within GPU limits; 576×288 24-step clouds, 60 Hz screen weather, stronger bounded bloom and sharper cel mask. Detail chooses fidelity without automatic performance downshift. Ultra failure retains Standard with a retry notice; existing direct-path fallback and Reduce Motion remain.

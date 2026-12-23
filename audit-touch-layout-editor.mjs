@@ -27,9 +27,15 @@ const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element());ret
 const doc={getElementById:get,createElement:()=>new Element()};
 const safe=get('touchLayoutSafe'),area=get('touchLayoutMap');
 safe.rect={left:9,top:13,width:372,height:792};area.rect={left:100,top:50,width:180,height:380};
-let pauses=0,resize,stored=null;
-globalThis.getComputedStyle=()=>({});globalThis.addEventListener=(e,f)=>{if(e==='resize')resize=f;};
-installTouchLayout(doc,{pause:()=>pauses++,storage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;}}});
+let pauses=0,renderSyncs=0,resize,stored=null,coarse=false,rafCallback=null,observerCallback=null;
+const eventCallbacks={},viewportCallbacks={},orientationCallbacks={},timers=new Map();let timerId=0;
+globalThis.getComputedStyle=()=>({});globalThis.addEventListener=(e,f)=>{eventCallbacks[e]=f;if(e==='resize')resize=f;};
+globalThis.matchMedia=q=>({matches:(q.includes('coarse')&&coarse)});
+globalThis.visualViewport={addEventListener:(e,f)=>viewportCallbacks[e]=f};globalThis.screen={orientation:{addEventListener:(e,f)=>orientationCallbacks[e]=f}};
+globalThis.requestAnimationFrame=f=>{rafCallback=f;return 1;};globalThis.setTimeout=(f,ms)=>{timers.set(++timerId,{f,ms});return timerId;};globalThis.clearTimeout=id=>timers.delete(id);
+globalThis.ResizeObserver=class{constructor(f){observerCallback=f;}observe(){}};
+const settle=()=>{if(rafCallback){const f=rafCallback;rafCallback=null;f();}for(const [id,{f}] of [...timers]){timers.delete(id);f();}};
+installTouchLayout(doc,{pause:()=>pauses++,onViewport:()=>renderSyncs++,storage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;}}});
 get('report').showModal();get('editTouchLayout').ev.click();
 assert(get('touchLayoutEditor').open&&!get('report').open);
 const select=get('touchLayoutControl');select.value='stick';select.ev.change();
@@ -82,7 +88,7 @@ for(const [w,h] of rects)for(const mirrored of [false,true]){
 assert.equal(cleanTouchHud(null,priorLayout).portrait,'classic');assert.equal(cleanTouchHud(null,{portrait:{},landscape:{}}).portrait,'forge');
 const savedOverlap={attack:{x:.30,y:.85,size:64},roll:{x:.50,y:.85,size:64}};
 const fallback=resolveForgeAnchors(320,568,'forge',savedOverlap);assert(fallback.fallback);assert.deepEqual(fallback.points,forgeTouchLayout(320,568));assert.equal(savedOverlap.attack.x,.30);
-safe.rect={left:9,top:13,width:372,height:792};resize();get('editTouchLayout').ev.click();get('touchLayoutPreset').value='mirror';get('touchLayoutPreset').ev.change();get('touchLayoutOpacity').value='72';get('touchLayoutOpacity').ev.input();get('touchLayoutMovement').value='fixed';get('touchLayoutMovement').ev.change();get('touchLayoutSave').ev.click();
+doc.documentElement={clientWidth:390,clientHeight:844};safe.rect={left:9,top:13,width:372,height:792};resize();get('editTouchLayout').ev.click();get('touchLayoutPreset').value='mirror';get('touchLayoutPreset').ev.change();get('touchLayoutOpacity').value='72';get('touchLayoutOpacity').ev.input();get('touchLayoutMovement').value='fixed';get('touchLayoutMovement').ev.change();get('touchLayoutSave').ev.click();
 assert.equal(JSON.parse(stored).hud.portrait,'mirror');assert.equal(JSON.parse(stored).hud.opacity,72);assert.equal(JSON.parse(stored).hud.movement,'fixed');
 assert.equal(get('game').style['--touch-opacity'],'0.72');assert.equal(get('stick').attrs['data-movement'],'fixed');
 console.log('PASS 22 geometry cases, mirror, 44px min, collision fallback, v1 preservation and appearance/movement persistence.');
@@ -104,3 +110,39 @@ assert.match(css,/#game :is\(#hud,#fieldTools,#controls,#modelControls,#motionCo
 assert.match(css,/#game dialog\{touch-action:manipulation\}/);
 assert.match(css,/#touchLayoutMap\{[^}]*touch-action:none/);
 console.log('PASS gameplay double-tap policy, direct surfaces and modal pinch allowance; viewport remains scalable.');
+
+// Safari-like orientation lifecycle: viewport updates before fixed safe-area
+// layout, sometimes reports zero, then settles after its final resize event.
+get('report').close();coarse=true;resize();settle();assert.equal(get('game').attrs['data-touch-ui'],'true');
+const storedBeforeRotation=stored,activeIds=['stick','roll','attack','attackAlt1','attackAlt2','orbit'];
+const bounded=()=>{for(const id of activeIds){const el=get(id),size=parseFloat(el.style['--touch-size']),x=parseFloat(el.style['--touch-x']),y=parseFloat(el.style['--touch-y']);assert(size>=44,id);assert(x-size/2>=safe.rect.left-.03&&x+size/2<=safe.rect.left+safe.rect.width+.03,id);assert(y-size/2>=safe.rect.top-.03&&y+size/2<=safe.rect.top+safe.rect.height+.03,id);}};
+bounded();const beforePause=pauses,beforeRenderSync=renderSyncs;
+coarse=false;doc.documentElement={clientWidth:844,clientHeight:390};eventCallbacks.orientationchange();
+for(const id of activeIds){assert(!get(id).classList.contains('touch-anchored'));assert(!get(id).classList.contains('touch-relocated'));assert.equal(get(id).style['--touch-size'],undefined);}
+assert.equal(get('game').attrs['data-touch-ui'],'true');
+safe.rect={left:0,top:0,width:0,height:0};viewportCallbacks.resize();
+for(const id of activeIds)assert.equal(get(id).style['--touch-size'],undefined);
+safe.rect={left:46,top:5,width:752,height:364};settle();bounded();assert.equal(pauses,beforePause+1);assert.equal(stored,storedBeforeRotation);
+// Rotation back, without a window resize, via screen.orientation then the safe rect observer.
+doc.documentElement={clientWidth:390,clientHeight:844};orientationCallbacks.change();
+assert.equal(get('stick').style['--touch-size'],undefined);
+safe.rect={left:9,top:13,width:372,height:792};observerCallback();settle();bounded();
+assert.equal(pauses,beforePause+2);assert.equal(renderSyncs,beforeRenderSync+2);assert.equal(stored,storedBeforeRotation);assert.equal(get('stick').attrs['data-movement'],'fixed');
+assert.equal(parseFloat(get('stick').style['--touch-x']),195);assert.equal(parseFloat(get('stick').style['--touch-y']),409);
+assert.match(css,/#game\[data-touch-ui=true\] #controls #stick\{display:grid/);
+assert.match(css,/#game\[data-touch-ui=true\] :is\(\.touch-relocated,\.touch-anchored\)\{position:fixed/);
+console.log('PASS portrait→stale/zero landscape→silent settle→portrait, sticky touch UI, preserved custom coordinates, fixed movement, exactly one input cleanup per valid side change.');
+
+// visualViewport can report the new orientation first (innerWidth/doc still old).
+Object.assign(globalThis.visualViewport,{width:844,height:390,scale:1});viewportCallbacks.resize();
+assert.equal(get('stick').style['--touch-size'],undefined);assert.equal(stored,storedBeforeRotation);
+// Returning to the original dimensions silently must restore the custom layout.
+Object.assign(globalThis.visualViewport,{width:390,height:844,scale:1});settle();bounded();
+assert.equal(pauses,beforePause+2);assert.equal(renderSyncs,beforeRenderSync+2);
+// An edit dialog opened mid-rotation cannot reset or save the wrong profile.
+doc.documentElement={clientWidth:844,clientHeight:390};get('report').showModal();get('editTouchLayout').ev.click();
+get('touchLayoutReset').ev.click();get('touchLayoutPreset').value='classic';get('touchLayoutPreset').ev.change();get('touchLayoutSave').ev.click();
+assert(get('touchLayoutEditor').open);assert.equal(stored,storedBeforeRotation);
+Object.assign(globalThis.visualViewport,{width:844,height:390,scale:1});safe.rect={left:46,top:5,width:752,height:364};observerCallback();settle();
+get('touchLayoutCancel').ev.click();assert.equal(stored,storedBeforeRotation);bounded();
+console.log('PASS visualViewport-first orientation, silent recovery, editor save/reset/preset guarded while geometry is unsettled.');

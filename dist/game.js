@@ -695,7 +695,7 @@ let stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,look
 let lookStartX=0,lookStartY=0,lookLock=null,tapHit=null,tapAt=0,floatingTap=false;
 const TAP_SLOP=10,TAP_TIMEOUT=450;
 const pointerTime=e=>Number.isFinite(e.timeStamp)?e.timeStamp:performance.now();
-function size(){const w=innerWidth,h=innerHeight;screenWeather.resize(w,h);const dpr=Number.isFinite(devicePixelRatio)?Math.max(.5,devicePixelRatio):1;
+function size(){const w=innerWidth,h=innerHeight;if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)return;screenWeather.resize(w,h);const dpr=Number.isFinite(devicePixelRatio)?Math.max(.5,devicePixelRatio):1;
  // Unthrottled Detail uses up to native 3× resolution on supported phones.
  // Bound the world + HDR targets by real pixel and texture dimensions.
  const hardware=renderer.capabilities?.maxTextureSize??8192;
@@ -1404,7 +1404,7 @@ function chooseDebugSection(active){
 }
 for(const name of debugSections)by('debug'+name).addEventListener('click',()=>chooseDebugSection(name));
 chooseDebugSection('Combat');
-installTouchLayout(document,{pause:()=>{clearInput();accum=0;}});
+installTouchLayout(document,{pause:()=>{clearInput();accum=0;},onViewport:()=>{if(innerWidth!==lastW||innerHeight!==lastH)size();}});
 by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report').showModal();});
 by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});

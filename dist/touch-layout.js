@@ -81,7 +81,7 @@ export function resolveForgeAnchors(w,h,scheme,overrides={}){
  const conflict=Object.entries(points).some(([id,p])=>touchLayoutConflict(id,p,points,w,h)!==null);
  return {points:conflict?preset:points,fallback:conflict};
 }
-export function installTouchLayout(doc,{pause=()=>{},storage}={}){
+export function installTouchLayout(doc,{pause=()=>{},onViewport=()=>{},storage}={}){
  const get=id=>doc.getElementById(id),dialog=get('touchLayoutEditor'),edit=get('editTouchLayout');
  if(!dialog?.querySelector||!edit?.addEventListener||typeof globalThis.getComputedStyle!=='function')return;
  const area=get('touchLayoutMap'),safe=get('touchLayoutSafe'),report=get('report');
@@ -94,10 +94,33 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  const preset=get('touchLayoutPreset'),opacity=get('touchLayoutOpacity'),opacityValue=get('touchLayoutOpacityValue'),movement=get('touchLayoutMovement');
  let draft=null,draftHud=null,active=TOUCH_LAYOUT_CONTROLS[0].id,points={},defaults={},drag=null;
  const nodes=new Map();
- const screen=()=>{
-  const r=safe.getBoundingClientRect();
-  return {r,w:Math.max(1,r.width),h:Math.max(1,r.height),side:r.width>r.height?'landscape':'portrait'};
- };
+ // iOS can report a transient zero safe rect or the previous orientation's
+ // fixed rect after the viewport dimensions change. Never turn that into a
+ // persistent one-pixel layout; let native CSS carry the field until settled.
+ let lastScreen=null,lastAppliedSide=null,lastAppliedViewport=null,touchCapable=false,editorScreen=null;
+ const validSize=(w,h)=>Number.isFinite(w)&&Number.isFinite(h)&&w>=160&&h>=160;
+ function readScreen(){
+  const r=safe?.getBoundingClientRect();if(!r||!validSize(r.width,r.height)||!Number.isFinite(r.left)||!Number.isFinite(r.top))return null;
+  const iw=globalThis.innerWidth,ih=globalThis.innerHeight,dw=doc.documentElement?.clientWidth,dh=doc.documentElement?.clientHeight;
+  const viewport=validSize(iw,ih)?[iw,ih]:validSize(dw,dh)?[dw,dh]:null;
+  if(validSize(iw,ih)&&validSize(dw,dh)&&(iw>ih)!==(dw>dh))return null;
+  const vv=globalThis.visualViewport,modal=dialog.open||report?.open||doc.querySelector?.('#game dialog[open]');
+  // A visual viewport can rotate first, before inner dimensions and the
+  // fixed safe rectangle. Ignore pinch/keyboard changes in modal readers.
+  if(!modal&&viewport&&validSize(vv?.width,vv?.height)&&Math.abs((vv.scale??1)-1)<.02&&(vv.width>vv.height)!==(viewport[0]>viewport[1]))return null;
+  if(viewport&&(r.left< -2||r.top< -2||r.left+r.width>viewport[0]+2||r.top+r.height>viewport[1]+2||(r.width>r.height)!==(viewport[0]>viewport[1])))return null;
+  const side=viewport?(viewport[0]>viewport[1]?'landscape':'portrait'):(r.width>r.height?'landscape':'portrait');
+  return lastScreen={r:{left:r.left,top:r.top,width:r.width,height:r.height},w:r.width,h:r.height,side,vw:viewport?.[0]??r.width,vh:viewport?.[1]??r.height};
+ }
+ const screen=()=>readScreen()??lastScreen??{r:{left:0,top:0,width:320,height:568},w:320,h:568,side:'portrait'};
+ function refreshTouchCapability(){
+  const mq=q=>!!globalThis.matchMedia?.(q)?.matches,nav=globalThis.navigator;
+  // Stable on genuine touch screens even if Safari temporarily reclassifies
+  // its primary pointer during rotation. Narrow mouse-only windows continue
+  // to use the existing CSS width query, not a sticky desktop change.
+  touchCapable||=mq('(pointer:coarse)')||mq('(any-pointer:coarse)')||((nav?.maxTouchPoints??0)>0&&(mq('(max-width:1024px)')||/iPhone|iPad|iPod|Android/i.test(nav?.userAgent??'')));
+  if(touchCapable)get('game')?.setAttribute('data-touch-ui','true');
+ }
  function clearOverrides(){
   for(const {id} of TOUCH_LAYOUT_CONTROLS){
    const el=get(id);el?.classList.remove('touch-relocated');el?.classList.remove('touch-anchored');el?.removeAttribute?.('data-compact');
@@ -111,8 +134,17 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   el.style.setProperty('--touch-size',p.size+'px');el.setAttribute('data-compact',String(p.size<=48));el.classList.add(custom?'touch-relocated':'touch-anchored');
  }
  function apply(){
+  refreshTouchCapability();
+  const current=readScreen();
+  // Removing only geometric overrides restores visible safe-area CSS defaults
+  // during malformed/stale frames without touching saved custom layouts.
+  if(!current){clearOverrides();return false;}
   clearOverrides();
-  const {r,w,h,side}=screen(),scheme=hud[side];
+  const {r,w,h,side}=current,scheme=hud[side];
+  if(lastAppliedSide!==null&&lastAppliedSide!==side)pause();
+  lastAppliedSide=side;
+  const viewportKey=current.vw+'x'+current.vh;
+  if(lastAppliedViewport!==viewportKey){lastAppliedViewport=viewportKey;onViewport();}
   const resolved=scheme==='classic'?null:resolveForgeAnchors(w,h,scheme,saved[side]);
   if(resolved)for(const [id,p] of Object.entries(resolved.points))place(id,p,r,w,h,!resolved.fallback&&!!saved[side][id]);
   for(const [id,p] of Object.entries(saved[side]))if(!resolved||!Object.hasOwn(resolved.points,id)){
@@ -122,6 +154,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   game?.setAttribute('data-touch-layout-fallback',String(!!resolved?.fallback));
   game?.style.setProperty('--touch-opacity',String(hud.opacity/100));
   stick?.setAttribute('data-movement',hud.movement);
+  return true;
  }
  // When editing from a guided drill, the Combat control is hidden. Match
  // its real right-rail anchors rather than guessing from portrait fractions.
@@ -129,7 +162,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   if(id!=='protocolCast'&&id!=='lock')return null;
   const vw=doc.documentElement?.clientWidth||w,vh=doc.documentElement?.clientHeight||h;
   const safeR=Math.max(0,vw-r.left-w),safeB=Math.max(0,vh-r.top-h);
-  const desktop=vw>670&&globalThis.matchMedia?.('(pointer:fine)').matches;
+  const desktop=vw>670&&!touchCapable&&globalThis.matchMedia?.('(pointer:fine)').matches;
   if(desktop)return null;
   const bottom=Math.max(45,safeB+20)+Math.max(72,Math.min(vw*.19,105))+12;
   const cast=id==='protocolCast',size=cast?48:70;
@@ -137,7 +170,9 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    y:(vh-bottom-(cast?66:0)-24-r.top)/h,size:cast?48:70};
  }
  function measure(){
-  const {r,w,h,side}=screen();
+  const current=readScreen();if(!current){editorScreen=null;return false;}
+  const {r,w,h,side}=current;
+  editorScreen=current;
   area.style.aspectRatio=w+'/'+h;
   // A preview always represents the whole current safe-screen rectangle.
   // The actual controls stay inert under the modal.
@@ -155,7 +190,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   }
   heading.textContent=side==='landscape'?'Landscape':'Portrait';
   if(preset)preset.value=scheme;if(opacity)opacity.value=String(draftHud.opacity);if(opacityValue)opacityValue.textContent=draftHud.opacity+'%';if(movement)movement.value=draftHud.movement;
-  apply();
+  apply();return true;
  }
  function paint(){
   const {w,h}=screen(),p=points[active];
@@ -177,15 +212,24 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    el.setAttribute('aria-pressed',String(active===id));
   }
  }
+ function readyEditor(){
+  const current=readScreen();
+  if(!draft||!current||!editorScreen||current.side!==editorScreen.side||Math.abs(current.w-editorScreen.w)>.5||Math.abs(current.h-editorScreen.h)>.5){
+   if(draft)status.textContent='Screen is rotating. Wait for the layout to settle.';
+   return null;
+  }
+  return current;
+ }
  function choose(id){
-  if(!specs.has(id))return;
-  active=id;const {w,h,side}=screen(),scheme=draftHud[side];
+  const current=readyEditor();if(!specs.has(id)||!current)return false;
+  active=id;const {w,h,side}=current,scheme=draftHud[side];
   status.textContent=scheme!=='classic'&&resolveForgeAnchors(w,h,scheme,draft[side]).fallback?
-   'Saved anchors overlap at this screen size. The live preset is used temporarily; adjust or reset before saving.':'Drag the highlighted icon, tap a free spot, or use the size slider.';paint();
+   'Saved anchors overlap at this screen size. The live preset is used temporarily; adjust or reset before saving.':'Drag the highlighted icon, tap a free spot, or use the size slider.';paint();return true;
  }
  function set(next){
   if(!draft)return false;
-  const {w,h,side}=screen();
+  const current=readyEditor();if(!current)return false;
+  const {w,h,side}=current;
   const p=fitTouchControl(next,w,h),other=touchLayoutConflict(active,p,points,w,h);
   if(other){status.textContent='Move away from '+specs.get(other).label+' to keep both controls tappable.';paint();return false;}
   points[active]=p;
@@ -200,7 +244,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    practice:'P',lock:'L',cycle:'N',audit:'D',retryEndless:'E',retryRail:'R',modelExit:'×',modelPrev:'‹',modelNext:'›',playSwing:'▶'
   })[spec.id];b.setAttribute('aria-label',spec.label);
   b.addEventListener('pointerdown',e=>{
-   if(!draft||e.button>0||drag)return;choose(spec.id);
+   if(!draft||e.button>0||drag||!choose(spec.id))return;
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:{...points[active]}};
    b.setPointerCapture(e.pointerId);e.preventDefault();b.focus({preventScroll:true});
   });
@@ -214,8 +258,8 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   b.addEventListener('keydown',e=>{
    const offsets={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
    const v=offsets[e.key];if(!v)return;
-   e.preventDefault();e.stopPropagation();if(active!==spec.id)choose(spec.id);
-   const {w,h}=screen(),p=points[active],n=e.shiftKey?10:3;
+   e.preventDefault();e.stopPropagation();const current=readyEditor();if(!current)return;if(active!==spec.id&&!choose(spec.id))return;
+   const {w,h}=current,p=points[active],n=e.shiftKey?10:3;
    set({...p,x:p.x+v[0]*n/w,y:p.y+v[1]*n/h});
   });
   area.append(b);nodes.set(spec.id,b);
@@ -225,23 +269,23 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   const r=area.getBoundingClientRect();
   if(r.width>0&&r.height>0)set({...points[active],x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});
  });
- function cancel(){if(!draft)return;draft=null;draftHud=null;drag=null;dialog.close();pause();apply();report.showModal();edit.focus();}
+ function cancel(){if(!draft)return;draft=null;draftHud=null;drag=null;editorScreen=null;dialog.close();pause();apply();report.showModal();edit.focus();}
  dialog.addEventListener('cancel',e=>{e.preventDefault();cancel();});
  edit.addEventListener('click',()=>{
   pause();draft=cleanTouchLayout(saved);draftHud={...hud};
-  report.close();dialog.showModal();measure();choose(active);select.focus();
+  report.close();dialog.showModal();if(measure())choose(active);else status.textContent='Screen is rotating. Wait for the layout to settle.';select.focus();
  });
  select.addEventListener('change',()=>choose(select.value));
  scale.addEventListener('input',()=>set({...points[active],size:Number(scale.value)}));
  get('touchLayoutCancel').addEventListener('click',cancel);
  get('touchLayoutReset').addEventListener('click',()=>{
-  if(!draft)return;
-  const {side}=screen();draft[side]={};draftHud[side]='forge';measure();paint();
+  const current=readyEditor();if(!current)return;
+  const {side}=current;draft[side]={};draftHud[side]='forge';measure();paint();
   status.textContent='Restored '+side+' defaults in the preview. Save to apply.';
  });
  preset?.addEventListener('change',()=>{
-  if(!draft||!TOUCH_HUD_SCHEMES.includes(preset.value))return;
-  const {side}=screen();draftHud[side]=preset.value;draft[side]={};measure();paint();
+  const current=readyEditor();if(!current||!TOUCH_HUD_SCHEMES.includes(preset.value))return;
+  const {side}=current;draftHud[side]=preset.value;draft[side]={};measure();paint();
   status.textContent='Preset preview: Save to apply, or Cancel to keep your layout.';
  });
  opacity?.addEventListener('input',()=>{
@@ -253,12 +297,24 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   status.textContent='Movement preference ready to save.';
  });
  get('touchLayoutSave').addEventListener('click',()=>{
-  if(!draft)return;
+  if(!readyEditor())return;
   try{storage?.setItem(key,JSON.stringify({...draft,hud:draftHud}));}catch{status.textContent='Could not save this layout on this device.';return;}
   saved=draft;hud=draftHud;cancel();
  });
- const refresh=()=>{if(draft){drag=null;measure();paint();}else apply();};
- globalThis.addEventListener('resize',refresh,{passive:true});
- globalThis.visualViewport?.addEventListener('resize',refresh,{passive:true});
- apply();
+ const refresh=()=>{if(draft){drag=null;if(measure())paint();else{status.textContent='Screen is rotating. Wait for the layout to settle.';apply();}}else apply();};
+ let raf=null,retries=[];
+ function reflow(){
+  refresh();
+  if(raf===null&&typeof globalThis.requestAnimationFrame==='function')raf=globalThis.requestAnimationFrame(()=>{raf=null;refresh();});
+  // Safari can settle safe areas / viewport after the last delivered resize.
+  // Bounded retries only recalculate HUD geometry, never the renderer.
+  for(const timer of retries)globalThis.clearTimeout(timer);
+  retries=[80,180,350].map(delay=>globalThis.setTimeout(refresh,delay));
+ }
+ globalThis.addEventListener('resize',reflow,{passive:true});
+ globalThis.addEventListener('orientationchange',reflow,{passive:true});
+ globalThis.screen?.orientation?.addEventListener?.('change',reflow,{passive:true});
+ globalThis.visualViewport?.addEventListener('resize',reflow,{passive:true});
+ if(typeof globalThis.ResizeObserver==='function'&&safe)new globalThis.ResizeObserver(reflow).observe(safe);
+ reflow();
 }

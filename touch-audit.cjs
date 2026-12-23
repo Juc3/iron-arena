@@ -50,3 +50,11 @@ canvas.events.pointerdown(e(31,100,625));assert.equal(ctx.get().stickID,null);as
 stick.dataset={movement:'fixed'};canvas.events.pointerdown(e(32,300,625));assert.equal(ctx.get().stickID,null);canvas.events.pointercancel(e(32,300,625));
 stick.events.pointerdown(e(33,340,726));assert.equal(ctx.get().stickID,33);assert.equal(stick.style.translate,'');stick.events.pointerup(e(33,340,726));
 console.log('PASS mirrored floating ownership, visual translation, opposite-side selection and fixed-mode direct stick.');
+
+// Exercise actual orientationchange handler while 3 independent owners are held.
+const interrupts={};ctx.addEventListener=(name,handler)=>{interrupts[name]=handler};Object.assign(ctx,{motionTrace:{clear(){}},chargePerformance:{reset(){}},combatInput:{action:'idle'},keys:new Set(),clearBuffer(){},cancelAnnexCast(){},annex:{},protocol:{pending:null}});
+vm.runInContext(file.slice(file.indexOf('function clearInput'),file.indexOf('function requestAttack'))+';let attackQueued=false,attackSlot=0,attackCharged=false;'+file.split('\n').find(x=>x.includes("addEventListener('orientationchange'")),ctx);
+stick.dataset={movement:'floating'};stick.events.pointerdown(e(80,340,726));orbitButton.events.pointerdown(e(81,34,540));rollButton.events.pointerdown(e(82,330,725));
+assert.equal(ctx.get().stickID,80);assert.equal(ctx.get().orbitID,81);assert.equal(ctx.get().rollID,82);interrupts.orientationchange();
+assert.equal(ctx.get().stickID,null);assert.equal(ctx.get().orbitID,null);assert.equal(ctx.get().rollID,null);assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().stickZ,0);assert.equal(stick.style.translate,'');assert.equal(stick.captures.size,0);assert.equal(orbitButton.captures.size,0);assert.equal(rollButton.captures.size,0);
+console.log('PASS actual orientationchange clears all held pointer owners and analog art.');
