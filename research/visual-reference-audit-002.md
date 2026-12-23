@@ -1,0 +1,31 @@
+# Visual-reference audit (0.0.2) — 2026-12-23
+
+**Status: in progress; visual acceptance has not been granted.** Review window 17:41–18:41 UTC. No release or version change.
+
+## Reviewed snapshots
+
+- Eclipse Crucible: [4e4b5255](https://github.com/Juc3/iron-arena/commit/4e4b5255b15e10fdc23e4e5e7b93b3382c9c48a4), staged tree `6ff18c99a024c2760b4dcdddbd942010fa25c74d`.
+- Effects Lab: [5d0880db](https://github.com/Juc3/iron-arena/commit/5d0880db79696bd7dacdd4256db79acc3f0bc8e0), staged tree `9937e0dd7a799caeeacfda6df67dcded8492b354`.
+- [Selected Eclipse concept](../concept-art/coliseum/README.md) is the art target; a supplied short effects-reel reference is the motion/look target, retained privately rather than redistributing the reel.
+
+## Initial independent finding: visual acceptance failed
+
+1. **Architecture:** prior geometry audit proved ground clearance and seam correctness but not visual richness. Against the selected concept, prior offline geometry pictures show sparse thin upper arches, repetitive smooth rectangular surfaces, a small flat gate rather than a recessed monumental portal, low-contrast stairs and floor. The chosen concept's heavy masonry structure, silhouette, deep layered detail, and warm fire against cool wet masonry are not established by triangle counts.
+2. **Effects:** the actual short reference reel has varied dense volumetric-looking flame, ice/crystal expansion, articulated lightning, smoke, tornadic swirls and shield forms. Existing independent test counts drawables, resource identities, transforms, buffer finiteness, lifetime and depth states. It does not inspect pixels or measure whether those silhouettes are legible at gameplay scale. A visible node is not necessarily a visible or convincing effect.
+3. **Material readiness:** `dist/game.js` gates streamed texture and HDR work behind low-motion/idle or Debug and services armor before floor before graphics. EGL/browser baseline verification is underway. An active player can remain in neutral placeholders until an idle window; this is a plausible contributor, not a confirmed device-specific cause.
+4. **Validation limitation:** the hosted private page reaches sign-in in the cloud browser; the existing hosted Effects screenshot displays a WebGL 2 fallback screen. We will not substitute deployment success or that screenshot for playable visual proof. The local renderer/device emulation must be labeled accurately; physical iPhone verification remains outstanding.
+
+## Acceptance gates
+
+- Capture the real runtime at matching reference-facing composition and default isometric gameplay scale, where available; use same camera, lighting and resolution for before/after. Clearly label offline geometry/material proxies.
+- A reviewer who did not author the candidate independently compares massing, silhouette, weathered materials, recessed detail, light contrast and readability. Require each priority visual defect to be substantially improved, not merely an increase in polygons.
+- Test effect peak and trajectory (windup, contact, fade) at actual gameplay zoom, on both bright and night backgrounds; compare reference morphology, brightness, layered motion, and distinct silhouettes. Confirm effect remains attached to intended target/weapon, no cue obstruction or accidental gameplay change.
+- Test texture readiness from cold start, active input before idle and after asset delay; errors/fallbacks must be observable. Preserve gameplay and the 60 Hz authoritative simulation, Max graphics preference, control layouts, cooldowns and effect timing.
+- Record browser/runtime status, exact commits, visual evidence, functional/performance tests, and remaining device gaps; no candidate gets a fidelity claim or release just from a passing numerical test.
+
+## Technical sources reviewed
+
+- [Three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html): independent surface maps must be aligned and appropriate to scale.
+- [Blender bevel modifier](https://docs.blender.org/manual/en/4.0/modeling/modifiers/generate/bevel.html): authored edge shaping can create real highlight and silhouette detail.
+- [Poly Haven stone brick wall 001](https://polyhaven.com/a/stone_brick_wall_001), [castle brick 01](https://polyhaven.com/a/castle_brick_01): CC0 candidate PBR material sources; list only actual licensed assets in the final provenance record.
+- [Epic Niagara flipbook baking](https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-flipbook-baker-quick-start-guide-in-unreal-engine) and [smoke/fire sprite material](https://dev.epicgames.com/community/learning/tutorials/VEvX/unreal-engine-niagara-examples-pack-smoke-and-fire-sprites-material): reference for dense baked animation layers with bounded real-time emission.
