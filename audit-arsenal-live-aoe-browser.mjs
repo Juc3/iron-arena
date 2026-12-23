@@ -36,7 +36,7 @@ try{
  await openReport();await click('debugSystem');await select('quality','steady');await closeReport();await click('practice');await click('mode-combat');
  const rows=[],area=()=>page.evaluate(()=>window.qaArea());
  for(const [spell,d,cap,delta] of [['sparks',2.6,2,12],['waltz',2.4,3,9],['halo',3.4,1,18]]){
-  await openReport();await click('debugCombat');await select('equipWeapon','rivet');await select('protocolSelect',spell);await select('enemyType','rook');await click('spawnEnemy');
+  await openReport();await click('debugCombat');await select('equipWeapon','sunken-crown');await page.waitForFunction(()=>window.qaArsenal().equipment==='sunken-crown');await select('protocolSelect',spell);await select('enemyType','rook');await click('spawnEnemy');
   const before=await page.evaluate(d=>window.qaPlaceMachine(d),d);await page.locator('#protocolCast').tap();
   await page.waitForFunction(id=>window.qaArea().aoe===id&&window.qaArea().age>=.35,spell);const active=await composite('live-'+spell);
   await page.waitForFunction(()=>window.qaArea().pending===null&&window.qaArea().aoe===null&&window.qaArea().events.some(e=>e.kind==='cast'));

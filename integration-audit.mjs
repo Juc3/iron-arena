@@ -1,6 +1,6 @@
 import {makeLatestSelection} from './dist/arsenal-selection.js';
 import {makeAllCastArt} from './dist/aoe-cast-art.js';
-import {fitArsenalRange} from './dist/arsenal-inspection.js';
+import {fitArsenalRange,arsenalViewWindow,centerArsenalAssembly} from './dist/arsenal-inspection.js';
 import {makeForgePresentationClock} from './dist/forge-presentation-clock.js';
 import {makeForgeMotionTrace} from './dist/forge-motion-trace.js';
 import {applyForgeSupportBalance} from './dist/forge-support-balance.js';
@@ -59,7 +59,7 @@ const ctx={createLinearGradient(){return grad},createRadialGradient(){return gra
 const els=new Map(),events={},queue=[];
 const mock=()=>({style:{},dataset:{},classList:{add(){},remove(){}},events:{},captures:new Set(),
  addEventListener(k,f){this.events[k]=f;},setPointerCapture(id){this.captures.add(id);},hasPointerCapture(id){return this.captures.has(id);},releasePointerCapture(id){this.captures.delete(id);},
- getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},querySelector(){return mock()},append(){},replaceChildren(){},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
+ getBoundingClientRect(){return {left:20,top:687,width:78,height:78}},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},querySelector(){return mock()},append(...children){(this.children??=[]).push(...children);},replaceChildren(...children){this.children=children;},getContext(){return ctx},showModal(){this.open=true},close(){this.open=false}
 });
 const doc={getElementById(id){if(!els.has(id))els.set(id,mock());if(id==='view')els.get(id).getBoundingClientRect=()=>({left:0,top:0,width:390,height:844});return els.get(id);},createElement:mock,addEventListener(k,f){if(k==='visibilitychange')events.visibilitychange=f;},hidden:false};
 let rendered=0,worldEye=null;
@@ -87,13 +87,19 @@ import * as ArsenalRegistry from './dist/arsenal-registry.js';
 import * as ArsenalProps from './dist/arsenal-props.js';
 import * as NewSpells from './dist/aoe-protocols.js';
 import {aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE} from './dist/aoe-protocol-fx.js';
-const globals={makeLatestSelection,makeAllCastArt,fitArsenalRange,...ArsenalRegistry,...ArsenalProps,...NewSpells,aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE,makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:{...Three,WebGLRenderer:Renderer},installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
- document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>q.includes('prefers-reduced-motion')?reducedMedia:({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
+const testT={...Three,WebGLRenderer:Renderer};
+const packets=new Map();for(const item of ArsenalRegistry.ARSENAL)packets.set(item.id,await ArsenalProps.primeArsenalProp(testT,item.id));
+assert(ArsenalRegistry.ARSENAL.every(x=>packets.get(x.id)||!ArsenalProps.arsenalRequiresPrepared(x.id)));
+let savedPrefs={equipment:'rivet',protocolId:'arc'},railPacket=null;
+const localStorage={getItem:()=>JSON.stringify(savedPrefs),setItem:(k,v)=>{savedPrefs=JSON.parse(v);}};
+const primePrepared=(T,id)=>id==='lantern-glaive'&&railPacket?railPacket():packets.get(id)??false;
+const globals={makeLatestSelection,makeAllCastArt,fitArsenalRange,arsenalViewWindow,centerArsenalAssembly,...ArsenalRegistry,...ArsenalProps,...NewSpells,aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE,makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:testT,installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
+ primeArsenalProp:primePrepared,localStorage,document:doc,window:{},innerWidth:390,innerHeight:844,devicePixelRatio:3,matchMedia:q=>q.includes('prefers-reduced-motion')?reducedMedia:({matches:q.includes('coarse')}),requestAnimationFrame:f=>queue.push(f),addEventListener:(k,f)=>events[k]=f,HTMLButtonElement:class{}};
 const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'');
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt,armoryIds});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -103,6 +109,15 @@ try{
  const tapTarget=(t,id=11)=>{const e=pointer(id,...point(t));canvas.events.pointerdown(e);canvas.events.pointerup(e);};
  
  frame(4);assert.equal(els.get('loading').hidden,true);
+ const choices=ArsenalRegistry.ARSENAL.map(a=>a.id);
+ assert.deepEqual(els.get('equipWeapon').children.map(o=>o.value),choices);
+ assert.deepEqual(state().armoryIds,choices);
+ assert.equal(state().lab.equipment,'sunken-crown');
+ assert.equal(state().weaponPose.assetRoot().userData.arsenalId,'sunken-crown');
+ assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(els.get('protocolSelect').value,'arc');
+ els.get('equipWeapon').value='anvil';els.get('equipWeapon').events.change();
+ assert.equal(state().lab.equipment,'sunken-crown');assert.equal(els.get('equipWeapon').value,'sunken-crown');
+ console.log('PASS retired starter equipment rejected, old preference migrated, actual replacement mounted and both pickers enumerate exactly 15 relics.');
  assert.equal(els.get('debugPaneCombat').hidden,false);
  assert.equal(els.get('debugPaneVisuals').hidden,true);
  els.get('debugVisuals').events.click();
@@ -147,15 +162,15 @@ try{
  assert.equal(state().perspective,'iso');assert(worldEye.isOrthographicCamera);assert(state().actor.visible);
  const attackControls=['attack','attackAlt1','attackAlt2'];
  for(const [id,moves] of Object.entries(FORGE_MOVES))for(let slot=0;slot<3;slot++){
-  els.get('reset').events.click();els.get('equipWeapon').value=id;els.get('equipWeapon').events.change();frame(2);
+  els.get('reset').events.click();els.get('equipWeapon').value=ArsenalRegistry.normalizeEquipmentChoice(id);els.get('equipWeapon').events.change();frame(2);
   assert.equal(els.get('attackChoices').hidden,false);
   const btn=els.get(attackControls[slot]), touch=pointer(70+slot,205+slot*45,690);
   btn.events.pointerdown(touch);btn.events.pointerup(touch);frame(3);
   assert.equal(state().lab.heroFrame?.move?.action,moves[slot].action);
   assert.equal(canvas.dataset.attackMove,moves[slot].action);
-  assert.equal(state().state.stamina,100-moves[slot].cost);
+  assert.equal(state().state.stamina,100-ArsenalRegistry.arsenalMoveFor(state().lab.equipment,slot).cost);
  }
- els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(3);
+ els.get('reset').events.click();els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();frame(3);
  const variations=[];
  for(let i=0;i<4;i++){
   state().state.stamina=100;
@@ -171,7 +186,7 @@ try{
  assert.deepEqual(variations,[0,1,2,0]);
  els.get('reset').events.click();frame(2);
  down('KeyJ');up('KeyJ');frame(2);assert.equal(state().lab.heroFrame.presentationVariant,0);
- els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(3);
+ els.get('reset').events.click();els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();frame(3);
  down('KeyL');up('KeyL');frame(2);assert.equal(canvas.dataset.attackMove,'rivet-return');
  const alternate=els.get('attackAlt1'),altTouch=pointer(90,250,690);
  while(state().combatant.attack.spec.duration-state().combatant.attack.elapsed+state().combatant.attack.spec.cooldown>.10)frame(1);
@@ -180,7 +195,7 @@ try{
  els.get('reset').events.click();frame(2);
  // The actual Roll button reports the same states accepted by the buffer.
  for(const cancelled of [false,true]){
-  els.get('reset').events.click();els.get('equipWeapon').value='weavers';els.get('equipWeapon').events.change();frame(2);
+  els.get('reset').events.click();els.get('equipWeapon').value='eclipse-talon';els.get('equipWeapon').events.change();frame(2);
   down('KeyL');up('KeyL');frame(2);
   assert.equal(els.get('rollReadiness').textContent,'Committed');
   while(state().combatant.attack&&state().combatant.attack.spec.duration-state().combatant.attack.elapsed>.10)frame(1);
@@ -192,7 +207,7 @@ try{
   assert.equal(state().state.rolls,cancelled?0:1);
   if(!cancelled)assert(state().combatant.cooldown>0,'dodge starts while attack cooldown remains');
  }
- els.get('reset').events.click();els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();frame(2);
+ els.get('reset').events.click();els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();frame(2);
  const firstYaw=state().cameraYaw,firstEye=worldEye.quaternion.clone();
  const orbit=els.get('orbit');
  orbit.events.pointerdown(pointer(25,32,560));orbit.events.pointermove(pointer(25,82,563));frame(3);
@@ -245,7 +260,7 @@ try{
  const empty=pointer(24,350,110);canvas.events.pointerdown(empty);canvas.events.pointerup(empty);assert.equal(state().locked,enemy,'empty tap preserves lock');
  stick.events.pointercancel(moveTouch);assert(!stick.captures.has(23));
  
- els.get('audit').events.click();assert.equal(els.get('recordName').textContent,'Rivet Edge');
+ els.get('audit').events.click();assert.equal(els.get('recordName').textContent,'Sunken Crown');
  const previousCarry={pace:state().gait.data.carryPace,threat:state().gait.data.carryThreat};
  state().gait.data.carryPace=.91;state().gait.data.carryThreat=.87;
  const originalDraw=state().weaponPose.draw;let previewDraw=null;
@@ -274,9 +289,9 @@ try{
  assert(state().armoryMotion.clock>0&&state().armoryMotion.clock<.1);frame(200);assert.equal(state().armoryMotion.frame,null);
  assert.equal(state().combatant.hp,armoryHp);assert.deepEqual([state().state.x,state().state.z],armoryRoot);
  els.get('previewVariation').value='auto';els.get('previewRate').value='1';
- els.get('modelNext').events.click();frame(2);assert.equal(els.get('modelName').textContent,'Anvil Driver');assert.equal(state().lab.weapon,'rivet');
+ els.get('modelNext').events.click();frame(2);assert.equal(els.get('modelName').textContent,'Ashglass Crescent');assert.equal(state().lab.weapon,'rivet');assert.equal(state().lab.equipment,'sunken-crown');
  els.get('playSwing').events.click();frame(12);
- assert.equal(state().armoryMotion.frame?.move.id,'anvil');
+ assert.equal(state().armoryMotion.frame?.move.id,'rivet');
  els.get('modelExit').events.click();assert(els.get('report').open);assert.equal(state().armoryIndex,-1);assert.equal(state().armoryMotion.frame,null);assert(els.get('playSwing').hidden);
  els.get('close').events.click();frame(2);assert(worldEye.isOrthographicCamera);assert.equal(state().locked,enemy);
  const atLock={...state().state};down('KeyD');frame(13);up('KeyD');frame(2);
@@ -397,14 +412,20 @@ try{
  els.get('practice').events.click();frame(12);const tick=state().practice.ticks;frame(12);assert.equal(state().practice.ticks,tick);
 
  els.get('practiceClose').events.click();
- els.get('practice').events.click();els.get('mode-rail').events.click();frame(4);
- assert.equal(state().practice.mode,'rail');assert.equal(state().lab.weapon,'survey');assert.equal(els.get('attackChoices').hidden,true);
+ els.get('practice').events.click();
+ railPacket=()=>false;await els.get('mode-rail').events.click();
+ assert.equal(state().practice.mode,'timing');assert.equal(state().lab.equipment,'sunken-crown');assert(els.get('practiceDialog').open);assert.match(els.get('railPrepare').textContent,/retry/);
+ let releaseRail;railPacket=()=>new Promise(resolve=>{releaseRail=resolve;});
+ const pendingRail=els.get('mode-rail').events.click();els.get('practiceClose').events.click();releaseRail(true);await pendingRail;
+ assert.equal(state().practice.mode,'timing');assert.equal(state().lab.equipment,'sunken-crown');assert(!els.get('practiceDialog').open);
+ railPacket=null;els.get('practice').events.click();await els.get('mode-rail').events.click();frame(4);
+ assert.equal(state().practice.mode,'rail');assert.equal(state().lab.weapon,'survey');assert.equal(state().lab.equipment,'lantern-glaive');assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().weaponPose.assetRoot().userData.arsenalId,'lantern-glaive');assert.equal(els.get('attackChoices').hidden,true);
  assert(Math.abs(Math.hypot(state().lab.mob.target.x-state().state.x,state().lab.mob.target.z-state().state.z)-3)<1e-6);
  frame(170);
  assert.equal(state().lab.drill.result,'would-hit');assert.equal(state().combatant.hp,100);
  els.get('retryRail').events.click();frame(3);assert.equal(state().lab.drill.phase,'ready');
  els.get('practice').events.click();els.get('mode-annex').events.click();frame(3);
- assert.equal(state().practice.mode,'annex');assert.equal(state().lab.weapon,'rivet');assert.equal(state().annex.charges,2);
+ assert.equal(state().practice.mode,'annex');assert.equal(state().lab.weapon,'rivet');assert.equal(state().lab.equipment,'sunken-crown');assert.equal(savedPrefs.equipment,'sunken-crown');assert.equal(state().annex.charges,2);
  assert(state().opponents.targets.every(t=>!t.group.visible));
  els.get('cast').events.click();frame(23);assert.equal(state().annex.charges,1);assert.equal(state().annex.phase,'marked');
  assert.equal(state().combatant.hp,100);assert.equal(state().lab.mob,null);
@@ -452,7 +473,7 @@ try{
   if(mode==='combat'){
    els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame(1);
   }
-  els.get('equipWeapon').value='anvil';els.get('equipWeapon').events.change();
+  els.get('equipWeapon').value='carillon-maul';els.get('equipWeapon').events.change();
   const e=state().lab.mob,p=state().state,playerCombat=state().combatant,move=ENEMY_MOVES[e.id][0];
   assert.equal(state().practice.mode,mode);
   e.target.x=0;e.target.z=-1;e.heading=0;
@@ -484,8 +505,8 @@ try{
  console.log('PASS game tempo: movement in one second (original/faster/fastest)',[original,faster,fastest].map(r=>r.distance.toFixed(2)).join('/'),'meters; guided drill ticks unchanged.');
  // Verify the hit-confirmed route's actual button cue and input.
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();
- els.get('equipWeapon').value='rivet';els.get('equipWeapon').events.change();
- const opener=forgeMoveFor('rivet',0),next=ForgeCombo.forgeFollowupFor(opener.action);
+ els.get('equipWeapon').value='sunken-crown';els.get('equipWeapon').events.change();
+ const opener=ArsenalRegistry.arsenalMoveFor('sunken-crown',0),next=ForgeCombo.forgeFollowupFor(opener.action);
  assert(startAttack(state().combatant,opener,state().state.heading));
  const opening=state().combatant.attack;opening.confirmedHit=true;
  opening.elapsed=opener.windup+opener.active+opener.recovery*next.finish-.02;
@@ -503,7 +524,7 @@ try{
  third.events.pointerdown(press);frame(3);assert.equal(state().combatant.attack,null);
  assert.equal(third.dataset.charge,'holding');third.events.pointercancel(press);frame(2);
  assert.equal(state().combatant.attack,null);assert.equal(state().forgeCharge.hold,null);
- const chargePose=()=>{const h=state().hero,m=h.group.children.find(g=>g.children.some(o=>o.userData.armamentId===state().lab.weapon));assert(m);return [...m.position.toArray(),...m.quaternion.toArray(),...h.rig.torso.rotation.toArray().slice(0,3)];};
+ const chargePose=()=>{const h=state().hero,m=h.group.children.find(g=>g.children.some(o=>o.userData.armamentId===state().lab.equipment));assert(m);return [...m.position.toArray(),...m.quaternion.toArray(),...h.rig.torso.rotation.toArray().slice(0,3)];};
  const steady=chargePose(),reserve=state().state.stamina;
  third.events.pointerdown(press);state().forgeCharge.hold.started-=1;frame(8);
  assert.equal(third.dataset.charge,'release');assert.equal(state().combatant.attack,null);assert(state().state.stamina>=reserve);
@@ -547,6 +568,7 @@ try{
  };
  els.get('practice').events.click();els.get('mode-combat').events.click();frame();
  assert.equal(els.get('protocolCast').hidden,false);
+ els.get('protocolSelect').value='arc';els.get('protocolSelect').events.change();
  els.get('protocolCast').events.click();frame(5);
  assert.match(els.get('combatCue').textContent,/Lock a live machine first/);
  els.get('audit').events.click();els.get('enemyType').value='rook';els.get('spawnEnemy').events.click();frame();
@@ -583,7 +605,7 @@ try{
  els.get('protocolCast').events.click();frame(39);
  assert.equal(wave.actor.hp,0);assert.equal(wave.target.group.visible,false);
  frame(38);assert.notEqual(state().lab.mob,wave);assert(state().lab.mob);
- els.get('practice').events.click();els.get('mode-rail').events.click();frame();
+ els.get('practice').events.click();await els.get('mode-rail').events.click();frame();
  assert.equal(els.get('protocolCast').hidden,true);
  console.log('PASS Combat Cast touch/keyboard entry: all three real body/held-prop windups differ; Arc hits once, Flux marks, Shell guards; cancel/cooldown and drill hiding unchanged.');
  // Actual entry: selected armed idle reaches held assembly and respects

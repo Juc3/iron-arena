@@ -34,7 +34,7 @@
 <span id="orbitHelp" class="sr-only">Hold and drag left or right to rotate. Drag up to zoom in or down to zoom out. Use arrow keys while focused.</span>
 <button id="cast" aria-describedby="castNote" hidden><b aria-hidden="true">✧</b><span>CAST</span><small id="castCount">2/2</small></button>
 <button id="protocolCast" type="button" aria-label="Cast equipped protocol" hidden><b aria-hidden="true">✧</b><span id="protocolName">CAST</span><small id="protocolReadout">31 R</small></button>
-<span id="castNote" class="sr-only"></span><button id="attack" aria-describedby="attackCost" aria-label="Attack with Rivet Edge"><b aria-hidden="true">⟐</b><span id="attackName">Sweep</span><small id="attackCost"></small></button>
+<span id="castNote" class="sr-only"></span><button id="attack" aria-describedby="attackCost" aria-label="Attack with Sunken Crown"><b aria-hidden="true">⟐</b><span id="attackName">Sweep</span><small id="attackCost"></small></button>
 <div id="attackChoices" role="group" aria-label="Alternate weapon moves" hidden><button id="attackAlt1" type="button" aria-describedby="attackAltCost1"><b aria-hidden="true">Ⅱ</b><span id="attackAltName1">Cleave</span><small id="attackAltCost1"></small></button><button id="attackAlt2" type="button" aria-describedby="attackAltCost2"><b aria-hidden="true">Ⅲ</b><span id="attackAltName2">Rising</span><small id="attackAltCost2"></small></button></div>
 <button id="roll" aria-label="Dodge roll" aria-describedby="rollReadiness"><b aria-hidden="true">◈</b><span>ROLL</span><small id="rollReadiness">Ready</small></button></div>
 <div id="loading" role="status"><p>THE FOUNDRY</p><small id="loadDetail">PREPARING THE MACHINE ROSTER…</small><progress id="loadProgress" value="0" max="6" aria-label="Machines loaded"></progress><button id="retryLoad" hidden>Reload the Foundry</button></div>
@@ -43,7 +43,7 @@
 <div class="practiceMenu">
 <button id="mode-combat"><strong>Combat lab</strong><small>Switch to a clear floor for weapons and single-machine encounters.</small></button>
 <button id="mode-endless"><strong>Endless</strong><small>Fight one random machine at a time without healing between rounds.</small></button>
-<button id="mode-rail"><strong>Rail &amp; Pike</strong><small>Step off Guide Rail and answer with Survey Pike.</small></button>
+<button id="mode-rail"><strong>Rail &amp; Glaive</strong><small id="railPrepare" aria-live="polite">Step off Guide Rail and answer with Lantern Glaive.</small></button>
 <button id="mode-annex"><strong>Calibration Annex</strong><small>Cast a harmless field and practice moving through it.</small></button>
 <button id="mode-circuit"><strong>Circuit</strong><small>Follow the marks, hold three locks, and finish one locked roll.</small></button>
 <button id="mode-timing"><strong>Dodge timing</strong><small>Three safe cues. Roll when the panel says ROLL NOW.</small></button>
@@ -120,7 +120,7 @@
 <section class="debugSection" aria-labelledby="cameraTitle">
 <h3 id="cameraTitle">Camera & motion</h3>
 <div class="motion-options debugFull"><button id="bobOpt" aria-pressed="true">Camera bob on</button><button id="blurOpt" aria-pressed="true">Roll accent on</button></div>
-<div class="motion-options debugFull"><button id="traceOpt" aria-pressed="false">Weapon traces off</button></div><p class="note debugFull">Subtle visual trails only; reduced motion disables them.</p>
+<div class="motion-options debugFull"><button id="traceOpt" aria-pressed="true">Weapon traces on</button></div><p class="note debugFull">Elemental swing trails are visual only; reduced motion disables them.</p>
 <div class="zoom-option debugFull">
  <div><label for="cameraZoom">Camera zoom</label><output id="cameraZoomValue" for="cameraZoom">100%</output>
  <p id="cameraZoomNote" class="note">Up is closer. Lock-on keeps both fighters in frame.</p></div>

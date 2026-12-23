@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Effects Lab (0.0.2, separate test branch)
+- Retired the five original starter weapon choices from the playable roster and Armory. Fresh loadout is Sunken Crown; legacy saved choices migrate to comparable relics. Rail & Glaive prepares Lantern Glaive before entering and restores the prior loadout afterward. Fifteen concept-derived relics remain: ten melee and five cast-only foci. The existing five motion/physics families and archived art are retained internally, not offered as equipment.
+- Original reference-inspired elemental presentation: six palettes, raised facet/particle/plume variants for Arc Moths and Kiln Halo, layered rotating Furnace Waltz ribbon, crossed Arc Lance bolt, segmented Temper Shell, and sharper cast cues, plus local asymmetric contact chips and smoke. Reduced Motion retains readable range cues and disables decorative movement. No extra fullscreen postprocessing pass or gameplay/damage/timing changes.
+- Active melee trails follow actual mounted relic mesh stations with a bright crease and fading tapered wake; no contact event on a miss, no cast-only traces. One draw per hand, eight history samples, cap 112 triangles. Default enabled unless explicitly saved off.
+- [Effects reference research and audit](research/effects-reference-002.md) · [weapon trail research and audit](research/elemental-weapon-traces-002.md). Prior hosted builds remain unchanged, and the version remains 0.0.2. Physical iPhone performance and full reference fidelity are not claimed.
+
 ## 2026-12-23 UTC — Touch Lab double-tap fix
 - Disable native page double-tap zoom on the gameplay document and touch surfaces, including gaps between buttons, without locking viewport scale. Dialog text can still scroll and pinch on supported mobile browsers. Camera hold + vertical drag remains the intentional in-game zoom. Physical iPhone confirmation pending.
 

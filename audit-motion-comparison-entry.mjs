@@ -86,6 +86,9 @@ Object.assign(bindings,{
 });
 const unbind = /^import .*;\s*$/gm;
 const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+const prepared=new Map();
+for(const id of [bindings.DEFAULT_EQUIPMENT,'carillon-maul'])prepared.set(id,await bindings.primeArsenalProp(bindings.T,id));
+bindings.primeArsenalProp=(T,id)=>prepared.get(id)??false;
 const savedDoc = global.document;
 global.document = doc;
 
@@ -101,7 +104,7 @@ globalThis.location={search:'?motionLab=1'};
 try{
  const modified=game.replace(unbind,'').replace("import('./motion-comparison.js')",'abModule()');
  const read=await new AsyncFunction(...Object.keys(bindings),'abModule',modified+
- '\nreturn ()=>({motionCompare,state,lab,locked,combatant,world,eye:isoCamera,actor,styles,modelIndex});')(...Object.values(bindings),abModule);
+ '\nreturn ()=>({motionCompare,state,lab,locked,combatant,world,eye:isoCamera,actor,styles,modelIndex,weaponPose});')(...Object.values(bindings),abModule);
  const frame=(ms=16.667)=>{const draw=frames.shift();assert(draw);draw(now+=ms);};
  const el=id=>els.get(id), fire=(id,event='click')=>el(id).fire(event,{});
  frame();assert.equal(read().motionCompare.open,false);assert.equal(reads,0,'no startup decode');
@@ -109,7 +112,7 @@ try{
  fire('audit');fire('motionCompareOpen');
  for(let i=0;i<12&&!read().motionCompare.asset;i++)await new Promise(r=>setTimeout(r,10));
  assert.equal(reads,1);assert(read().motionCompare.asset);
- frame();assert(read().motionCompare.open);assert(read().actor.visible);assert(read().motionCompare.marker.visible);
+ frame();assert(read().motionCompare.open);assert.equal(read().weaponPose.assetRoot().userData.arsenalId,'carillon-maul');assert(read().actor.visible);assert(read().motionCompare.marker.visible);
  el('motionCompareFrame').value=550;fire('motionCompareFrame','input');frame();
  const t=read().motionCompare.time, camera=read().eye.matrixWorld.elements.slice(), target=read().motionCompare.marker.position.toArray();
  fire('motionCompareCandidate');frame();

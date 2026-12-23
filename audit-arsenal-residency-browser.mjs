@@ -27,7 +27,7 @@ try{
  const closeReport=async()=>{if(await page.locator('#report').evaluate(e=>e.open))await click('close');};
  const composite=async()=>{await page.evaluate(()=>window.qaForceComposite=true);await page.waitForFunction(()=>window.qaForceComposite===false);return status();};
  await click('practice');await click('mode-combat');const cold=await composite(),cycles=[],samples=[];
- const items=process.env.IRON_RESIDENCY_FAST==='1'?ARSENAL.filter(x=>['rivet','sunken-crown','ashglass-crescent','oathglass-rapier','carillon-maul','glass-choir','sable-codex','thunder-reliquary'].includes(x.id)):ARSENAL;
+ const items=process.env.IRON_RESIDENCY_FAST==='1'?ARSENAL.filter(x=>['sunken-crown','ashglass-crescent','oathglass-rapier','carillon-maul','glass-choir','sable-codex','thunder-reliquary'].includes(x.id)):ARSENAL;
  for(let cycle=0;cycle<3;cycle++){
   for(const item of items){
    await openReport();await click('debugCombat');await select('equipWeapon',item.id);await closeReport();
@@ -35,9 +35,9 @@ try{
    const row=await composite();assert.equal(row.equipment,item.id);assert.equal(row.mounted,item.id);assert(row.residency.recent.length<=4);assert.equal(row.residency.active,item.concept?item.family+':'+item.id:item.id);
    samples.push({cycle,id:item.id,resources:row.resources,residency:row.residency});console.error(cycle,item.id,JSON.stringify({gpu:row.resources,recent:row.residency.recent.length,bytes:row.residency.estimatedRecentDecodedMipBytes,disposed:row.residency.disposed.texture}));
   }
-  await openReport();await click('debugCombat');await select('equipWeapon','rivet');await closeReport();await page.waitForFunction(()=>window.qaArsenal().mounted==='rivet');const end=await composite();cycles.push({resources:end.resources,residency:end.residency});
+  await openReport();await click('debugCombat');await select('equipWeapon','sunken-crown');await closeReport();await page.waitForFunction(()=>window.qaArsenal().mounted==='sunken-crown');const end=await composite();cycles.push({resources:end.resources,residency:end.residency});
  }
- assert.deepEqual(cycles[2].resources,cycles[1].resources,'same post-warm GPU resource counts after all 20');
+ assert.deepEqual(cycles[2].resources,cycles[1].resources,'same post-warm GPU resource counts after all 15');
  assert.equal(cycles[2].residency.recent.length,4);assert(cycles[2].residency.disposed.texture>0);
  assert(cycles[2].residency.estimatedRecentDecodedMipBytes<cycles[2].residency.estimatedCatalogDecodedMipBytes);
  assert.equal(conceptRequests.length,0);assert.deepEqual(errors,[]);

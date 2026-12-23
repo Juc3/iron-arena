@@ -91,7 +91,7 @@ export function combatPosePhase(frame){
  return phase==='windup'?[0,1,u]:phase==='active'?u<.76?[1,2,ease(u/.76)]:[2,3,ease((u-.76)/.24)]:[3,0,u];
 }
 
-export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
+export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null,initialEquipment=null){
  const viewmodel=new T.Group();viewmodel.name='first-person-combat';viewmodel.visible=false;
  // The first-person presentation uses the same authored contact stations
  // as world IK, including an outboard cuff anchored to each articulated glove.
@@ -700,7 +700,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    }
   }
  }
- equip(equipped);
+ if(initialEquipment) equip(initialEquipment.family,initialEquipment.id);else equip(equipped);
  return {viewmodel,equip,draw,residencyStats:residency.stats,assetRoot(lane=0){return mounts[lane]?.children[0]??null;},traceProp(lane=0){
   const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
  }};

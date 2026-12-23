@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { resolve, sep, extname } from 'node:path';
 import { stat, createReadStream, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import {ARSENAL,normalizeEquipmentChoice} from './dist/arsenal-registry.js';
 import {ISO_YAW,isoFrame,isoScreen} from './dist/isometric.js';
 
 const require = createRequire(import.meta.url);
@@ -126,7 +127,7 @@ try {
   }
   assert(!(await page.locator('#attack').evaluate(e => !!e.closest('#report'))),'Attack stays on field');
   const optionValues = id => page.locator('#' + id + ' option').evaluateAll(opts => opts.map(o => o.value));
-  for (const id of weapons) assert((await optionValues('equipWeapon')).includes(id), 'weapon ' + id);
+  assert.deepEqual(await optionValues('equipWeapon'),ARSENAL.map(x=>x.id));
   for (const id of mobs) assert((await optionValues('enemyType')).includes(id), 'mob ' + id);
   await tap('close');
 
@@ -154,9 +155,10 @@ try {
   for (const perspective of ['iso']) {
     for (const id of weapons) {
       await tap('audit');
-      await select('equipWeapon',id);
+      await select('equipWeapon',normalizeEquipmentChoice(id));
+      await page.waitForFunction(id=>document.getElementById('equipWeapon').value===id,normalizeEquipmentChoice(id));
       await tap('close');
-      assert.equal(await data('weapon'),id);
+      await waitData('weapon',id);
       await waitData('phase','idle');
       await page.waitForFunction(() => Number(document.querySelector('#stamina').getAttribute('aria-valuenow')) >= 65);
       await page.evaluate(() => window.qaPhases.length = 0);

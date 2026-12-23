@@ -45,7 +45,7 @@ import {ART_STYLES,makeArtStyles} from './art-styles.js';
 import {makeModelDensity} from './model-density.js';
 import {ARMAMENT_ART} from './combat-art.js';
 import {createArsenalProp,poseArsenalDetail,primeArsenalProp,arsenalRequiresPrepared} from './arsenal-props.js';
-import {ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,focusCastCooldownFactor,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
+import {ARSENAL,DEFAULT_EQUIPMENT,normalizeEquipmentChoice,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalFocusPoint,focusCastCooldownFactor,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './arsenal-registry.js';
 import {makeCombatPose} from './combat-pose.js';
 import {FORGE_MOVES,forgeMoveFor} from './forge-moves.js';
 import {sampleForgeStance} from './forge-stance.js';
@@ -77,6 +77,23 @@ const prefKey='iron-arena-art-settings';
 let preferences={};
 try{const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))preferences=saved;}catch{}
 const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(prefKey,JSON.stringify(preferences));}catch{}};
+// Prepare the selected relic before the first frame. The retired starter
+// props never mount, not even temporarily during loading. A missing saved
+// packet falls back to the current default, with a visible retry on failure.
+async function prepareEquipment(id){
+ try{return !!(await primeArsenalProp(T,id))||!arsenalRequiresPrepared(id);}
+ catch{return !arsenalRequiresPrepared(id);}
+}
+let bootEquipment=normalizeEquipmentChoice(preferences.equipment??preferences.weapon);
+loadingLabel.textContent='PREPARING '+arsenalEntry(bootEquipment).name.toUpperCase()+'…';
+if(!await prepareEquipment(bootEquipment)){
+ bootEquipment=DEFAULT_EQUIPMENT;
+ if(!await prepareEquipment(bootEquipment)){
+  loadingLabel.textContent='Could not prepare the starting relic. Reload the Foundry.';loadingMeter.hidden=true;reload.hidden=false;
+  throw Error('Starting relic unavailable');
+ }
+}
+
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
 let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null,post=null;
@@ -304,9 +321,14 @@ compareUI.entry.addEventListener('click',async()=>{
   compareUI.entry.textContent='Animation comparison unavailable';
   compareUI.entry.disabled=false;return;
  }
+ // This opt-in authoring comparison retains its archived candidate clip,
+ // but its playable-rig side uses the current heavy relic, not a retired prop.
+ const prepared=await prepareEquipment('carillon-maul');
  compareUI.entry.disabled=false;
+ if(!prepared){compareUI.entry.textContent='Heavy relic unavailable · try again';return;}
  if(modelIndex>=0||state.rollTime!==null||!by('report').open)return;
- by('report').close();toggleModels();inspectionLabels(true);chooseArmory(armoryIds.indexOf('anvil'));
+ by('report').close();toggleModels();inspectionLabels(true);applyArmorySelection('carillon-maul');
+ if(armoryIndex<0){toggleModels();by('report').showModal();return;}
  const c=motionCompare;c.open=true;c.playing=false;c.frame=compareFrame(0);c.lightTime=elapsed;
  c.priorStyle=styles.stats().style;styles.set('original');comic.set(false);modelYaw=ISO_YAW;modelPitch=.12;viewSnap=true;
  armoryGait.reset(COMPARE_ANCHOR);ensureCompareTarget();c.marker.visible=true;
@@ -346,9 +368,9 @@ function presentComparisonCandidate(){
 
 const annex=createAnnexCast(),annexMarker=makeAnnexMarker(T,world),castButton=by('cast'),castNote=by('castNote'),castCount=by('castCount');
 const combatInput=makeInputBuffer();
-let railPriorWeapon=null;
+let railPriorWeapon=null,railEntrySerial=0;
 const performanceSelector=makePerformanceSelector();
-const lab={drill:null,weapon:'rivet',equipment:'rivet',mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0,variant:0};
+const lab={drill:null,weapon:arsenalFamily(bootEquipment),equipment:bootEquipment,mob:null,heroFrame:null,mobFrame:null,event:'',notice:0,mark:'',checks:0,deferrals:0,hits:0,dodges:0,variant:0};
 const chargeControl=by('forgeCharge'),forgeCharge=makeForgeCharge();
 chargeControl.checked=preferences.forgeCharge===true;
 chargeControl.addEventListener('change',()=>{clearAttackInput();remember('forgeCharge',chargeControl.checked);});
@@ -358,13 +380,13 @@ const HUD_PROTOCOL_NAMES=Object.freeze({sparks:'Moths',halo:'Halo',arc:'Lance',f
 const attackLabels=[by('attackName'),by('attackAltName1'),by('attackAltName2')];
 const attackCosts=[by('attackCost'),by('attackAltCost1'),by('attackAltCost2')];
 const attackChoices=by('attackChoices');
-const weaponTips={rivet:'Balanced one-handed sweep',anvil:'Slow, heavy two-handed overhead',survey:'Long two-handed line',weavers:'Quick paired sweep at close range',aegis:'Short shield bash · no guard'};
+const motionFamilyNames=Object.freeze({rivet:'One-handed',anvil:'Heavy',survey:'Long two-handed',weavers:'Paired',aegis:'Ward'});
 const escapeTips={nod:'Leave the front arc',sweep:'Leave the arc',slam:'Step off the ring',vent:'Leave the marked area',paired:'Leave the arc',thrust:'Step off the line',rail:'Leave the rails',brace:'Leave the marked area',fold:'Leave the marked area'};
 const speeds={rook:.97,kilnback:.54,loomstalker:1.23,trunnion:.74,ray:.91};
 function addOption(select,id,label){const o=document.createElement('option');o.value=id;o.textContent=label;select.append(o);}
 for(const item of ARSENAL)addOption(equip,item.id,item.name+(item.spells?' · focus':''));
 for(const id of FIXED_COMBAT_IDS)addOption(enemyType,id,opponents.targets.find(t=>t.id===MOB_IDS[id]).name);
-equip.value='rivet';enemyType.value='rook';
+equip.value=bootEquipment;enemyType.value='rook';
 function showEnemyProfile(){
  const id=enemyType.value;
  if(ARMAMENT_ART[id])by('enemyProfile').textContent=ARMAMENT_ART[id].name+' · '+ENEMY_MOVES[id].map(m=>m.name).join(' / ');
@@ -387,7 +409,7 @@ function updateArmoryRecord(id){
  const art=arsenalEntry(id),spec=arsenalBase(id),family=art.family;
  by('recordArchive').textContent=art.concept?'Expansion · '+(art.spells?'Arcana focus':'Foundry relic'):art.archive;
  by('recordName').textContent=art.name;by('recordStory').textContent=art.story;
- by('recordStats').textContent=art.spells?art.role+' · 3 shortcuts · shared reserve · assigned damage recharges 20% sooner':art.role+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach · '+armamentPhysics(family).mass.toFixed(2)+' relative load · 3 moves'+(art.concept?' · '+WEAPONS[family].name+' motion family':'');
+ by('recordStats').textContent=art.spells?art.role+' · 3 shortcuts · shared reserve · assigned damage recharges 20% sooner':art.role+' · '+spec.damage+' integrity · '+spec.cost+' reserve · '+spec.range.toFixed(2)+' m game reach · '+armamentPhysics(family).mass.toFixed(2)+' relative load · 3 moves'+(art.concept?' · '+motionFamilyNames[family]+' motion family':'');
  const records=art.spells?art.spells.map(id=>({name:abilityName(id),cost:ALL_SPELLS[id].cost,description:abilityDescription(id,true)})):arsenalMoves(id);
  by('recordMoves').replaceChildren(...records.map((move,i)=>{
   const row=document.createElement('li'),key=document.createElement('kbd'),name=document.createElement('strong'),data=document.createElement('small');
@@ -403,9 +425,9 @@ function updateArmoryRecord(id){
  conceptImage.setAttribute('alt',art.name+' original concept reference, hero and profile views');
 }
 const equipmentSelection=makeLatestSelection(),armorySelection=makeLatestSelection();
-function equipmentNote(entry){const id=entry.id;return entry.spells?'Cast-only focus · J/K/L shortcuts · assigned damage cooldown −20% · no physical strikes':(weaponTips[id]??entry.role)+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');}
+function equipmentNote(entry){const id=entry.id;return entry.spells?'Cast-only focus · J/K/L shortcuts · assigned damage cooldown −20% · no physical strikes':entry.role+' · '+arsenalBase(id).cost+' reserve'+(entry.affinity?' · Suggested: '+abilityName(entry.affinity):'');}
 function cancelEquipmentSelection(){equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;if(lab.equipment)by('equipNote').textContent=equipmentNote(equippedEntry());}
-function setWeapon(id){
+function setWeapon(id,persist=false,suggest=true){
  equipmentSelection.cancel();equip.removeAttribute('aria-busy');delete equip.dataset.pending;
  const entry=arsenalEntry(id);if(!entry)return false;
  const old=lab.equipment;
@@ -418,7 +440,7 @@ function setWeapon(id){
  lab.equipment=id;lab.weapon=entry.family;equip.value=id;
  gripWeight.value=gripWeight.velocity=0;updateArmoryRecord(id);
  if(old!==id){protocol.pending=null;cancelAoe(protocol);}
- if(entry.affinity)protocolId=allSpellId(entry.affinity);updateProtocolChoice();
+ if(suggest&&entry.affinity)protocolId=allSpellId(entry.affinity);updateProtocolChoice();
  chargeControl.disabled=!!entry.spells;
  by('equipNote').textContent=equipmentNote(entry);
  for(let i=0;i<attackButtons.length;i++){
@@ -427,6 +449,7 @@ function setWeapon(id){
   button.setAttribute('aria-label',(cast?abilityName(cast):move.name)+' with '+entry.name);
   attackLabels[i].textContent=cast?(HUD_PROTOCOL_NAMES[cast]??abilityName(cast)):move.short;
  }
+ if(persist){remember('equipment',id);remember('protocolId',protocolId);}
  return true;
 }
 function commitReadyWeapon(){
@@ -437,12 +460,12 @@ function commitReadyWeapon(){
  if(modelIndex>=0||!by('report').open&&(state.rollTime!==null||combatant.attack||rollQueued||attackQueued||protocol.pending))return;
  const next=equipmentSelection.take();if(!next)return;
  if(!next.prepared&&arsenalRequiresPrepared(next.id)){equip.removeAttribute('aria-busy');delete equip.dataset.pending;equip.value=lab.equipment;by('equipNote').textContent='Could not prepare '+arsenalEntry(next.id).name+'. '+equippedEntry().name+' remains equipped. Select again to retry.';return;}
- setWeapon(next.id);
+ setWeapon(next.id,true);
 }
 function requestWeapon(id){
- const entry=arsenalEntry(id);if(!entry)return;
+ const entry=arsenalEntry(id);if(!entry){equip.value=lab.equipment;return;}
  const next=equipmentSelection.request(id,key=>primeArsenalProp(T,key));
- if(!next.loading){if(!next.prepared&&arsenalRequiresPrepared(id)){equip.value=lab.equipment;by('equipNote').textContent='Could not prepare '+entry.name+'. Select again to retry.';return;}setWeapon(id);return;}
+ if(!next.loading){if(!next.prepared&&arsenalRequiresPrepared(id)){equip.value=lab.equipment;by('equipNote').textContent='Could not prepare '+entry.name+'. Select again to retry.';return;}setWeapon(id,true);return;}
  equip.value=lab.equipment;equip.dataset.pending=id;equip.setAttribute('aria-busy','true');by('equipNote').textContent='Preparing '+entry.name+'… current equipment remains ready.';
  next.promise.then(valid=>{if(valid)commitReadyWeapon();});
 }
@@ -452,7 +475,7 @@ let surfaceUploadAt=0;
 styles=makeArtStyles(T,{arena,exterior:horizon,armor:armorRoots,subject:hero.group,scene:world,renderer,sun,rim,layers:[sky,screenWeather,contactFX,nightFx,motionTrace]});
 for(const prop of pendingStyledProps)styles.registerProp(prop);
 pendingStyledProps.length=0;
-const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArsenalDetail);
+const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArsenalDetail,arsenalEntry(bootEquipment));
 const linkages=makeHeroLinkages(T,hero);
 styles.registerProp(hero.group);
 const comic=makeComicHero(T,hero);
@@ -575,7 +598,7 @@ const presentationClock=makeForgePresentationClock();
 const armedIdleArt=makeArmedIdleArt(),chargePerformance=makeForgeChargeArt();
 const idleDirector=makeIdleDirector((Math.random()*0xffffffff)>>>0);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false,trace:preferences.trace===true};
+const toggles={bob:preferences.bob!==false,blur:preferences.blur!==false,trace:preferences.trace!==false};
 const lockRingPaint=new T.ShaderMaterial({
  transparent:true,depthWrite:false,toneMapped:false,
  uniforms:{pulse:{value:.42}},
@@ -1040,7 +1063,7 @@ function stepDuel(oldX,oldZ,wasRolling){
    if(!m?.actor.hp)return;
    const damage=Math.min(effect.damage,m.actor.hp);m.actor.hp-=damage;
    if(damage>0&&Object.hasOwn(AOE_SPELLS,effect.id))weaponSound.hit(effect.id+'-hit');
-   contactFX.emit(m.target.x,Math.max(.55,m.target.height*.7),m.target.z,state.heading,({sparks:'weavers',waltz:'rivet',halo:'anvil'})[effect.id]??'survey','foe');
+   contactFX.emit(m.target.x,Math.max(.55,m.target.height*.7),m.target.z,state.heading,({sparks:'weavers',waltz:'rivet',halo:'anvil'})[effect.id]??'survey','foe',undefined,lab.equipment);
    announceCombat((ALL_SPELLS[effect.id??'arc']?.name??'Protocol')+' · '+damage+' integrity');
    if(!m.actor.hp){cancelAttack(m.actor);finishMachine(m);return;}
   }
@@ -1085,7 +1108,7 @@ function stepDuel(oldX,oldZ,wasRolling){
  const hit=drill?.phase==='done'?null:resolveHit(lab.heroFrame,state,m.actor,m.target,{invulnerable:!!drill});
  if(hit){
   lab.hits++;const t=m.target,yaw=lab.heroFrame.yaw,d=Math.max(.34,Math.min(.82,m.collider.radius*.57));
-  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe',lab.heroFrame?.move?.action);
+  contactFX.emit(t.x-Math.sin(yaw)*d,Math.max(.55,t.height*.72),t.z-Math.cos(yaw)*d,yaw,lab.weapon,'foe',lab.heroFrame?.move?.action,lab.equipment);
   weaponSound.hit(lab.weapon);
   if(!drill){
    const load=armamentPhysics(lab.weapon);
@@ -1197,8 +1220,8 @@ function restart(mode=practice.mode){
  viewSnap=true;viewX=state.x;viewZ=state.z;rolled=moved=turned=false;lockHintUntil=0;setLock(null);clearInput();
  practiceLive.textContent='Returned to the dock.';
  equip.disabled=mode==='rail';
- if(mode==='rail'){setWeapon(RAIL_DRILL.weapon);startDuel(RAIL_DRILL.enemy,true);}
- else if(restore)setWeapon(restore);
+ if(mode==='rail'){setWeapon(RAIL_DRILL.equipment,false,false);startDuel(RAIL_DRILL.enemy,true);}
+ else if(restore)setWeapon(restore,false,false);
  if(mode==='endless'){practice.endless={round:0,last:null,wait:0};spawnEndless();}
 }
 function auditLine(name,value,ok=true){
@@ -1372,10 +1395,24 @@ by('audit').addEventListener('click',()=>{clearInput();paintAudit();by('report')
 by('close').addEventListener('click',()=>by('report').close());
 by('diagnostics').addEventListener('toggle',()=>{if(by('diagnostics').open)paintAudit();});
 by('practice').addEventListener('click',()=>{clearInput();practiceDialog.showModal();});
-by('practiceClose').addEventListener('click',()=>{practiceDialog.close();});
-for(const mode of ['combat','circuit','timing','free','annex','rail','endless'])by('mode-'+mode).addEventListener('click',()=>{restart(mode);practiceDialog.close();});
+function cancelRailEntry(){railEntrySerial++;by('mode-rail').disabled=false;by('railPrepare').textContent='Step off Guide Rail and answer with Lantern Glaive.';}
+by('practiceClose').addEventListener('click',()=>{cancelRailEntry();practiceDialog.close();});
+practiceDialog.addEventListener('cancel',cancelRailEntry);
+for(const mode of ['combat','circuit','timing','free','annex','endless'])by('mode-'+mode).addEventListener('click',()=>{cancelRailEntry();restart(mode);practiceDialog.close();});
+by('mode-rail').addEventListener('click',async()=>{
+ const token=++railEntrySerial;by('mode-rail').disabled=true;by('railPrepare').textContent='Preparing Lantern Glaive…';
+ const ready=await prepareEquipment(RAIL_DRILL.equipment);
+ if(token!==railEntrySerial||!practiceDialog.open)return;
+ by('mode-rail').disabled=false;
+ if(!ready){by('railPrepare').textContent='Could not load Lantern Glaive. Tap to retry.';return;}
+ // Commit before clearing the paused encounter; a failed mount keeps it.
+ const prior=lab.equipment;
+ if(!setWeapon(RAIL_DRILL.equipment,false,false)){by('railPrepare').textContent='Could not equip Lantern Glaive. Tap to retry.';return;}
+ if(practice.mode!=='rail')railPriorWeapon=prior;
+ cancelRailEntry();restart('rail');practiceDialog.close();
+});
 by('retryRail').addEventListener('click',()=>{if(practice.mode==='rail')restart('rail');});
-by('dock').addEventListener('click',()=>{restart();practiceDialog.close();});
+by('dock').addEventListener('click',()=>{cancelRailEntry();restart();practiceDialog.close();});
 by('reset').addEventListener('click',()=>{restart();by('report').close();});
 equip.addEventListener('change',()=>{if(practice.mode!=='rail')requestWeapon(equip.value);});
 by('spawnEnemy').addEventListener('click',()=>startDuel(enemyType.value));
@@ -1383,7 +1420,7 @@ by('clearEnemy').addEventListener('click',()=>{
  if(practice.mode!=='combat')restart('combat');
  clearCombat();setLock(null);clearInput();by('report').close();paintCombat();
 });
-setWeapon('rivet');paintCombat();setLock(null);
+setWeapon(bootEquipment,true,false);paintCombat();setLock(null);
 function render(now){
  requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;
  const ms=now-prev;traceDodge(firstDodge,'gap',now,prev);prev=now;
@@ -1495,7 +1532,7 @@ function render(now){
   rolling:!!r,rollArt:r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
   leanX:leanX+armedIdle.leanX,leanZ:leanZ+armedIdle.leanZ,idleLeanY:armedIdle.leanY+(chargeArt.active?chargeArt.channels[1]:0),armedIdle,chargeArt,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.contactPhase,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
  // Use rendered mount transforms, never abstract reach or target positions.
- motionTrace.update(lab.heroFrame,{weapon:lab.weapon,propAt:weaponPose.traceProp,reduced:reduce.matches,
+ motionTrace.update(lab.heroFrame,{weapon:lab.weapon,equipment:lab.equipment,propAt:weaponPose.traceProp,reduced:reduce.matches,
   enabled:toggles.trace&&actor.visible&&inLab&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&combatant.hp>0&&!viewSnap&&!hitArt.active,
   moving:gait.data.move,x:state.x,z:state.z,rolling:!!r});
  presentComparisonCandidate();
@@ -1614,8 +1651,8 @@ function render(now){
   castFocus=prop?prop.localToWorld(castFocusPoint.fromArray(point)):spellFocus(hero.rig,visualSpellPending(shownProtocol.pending).id,shownFamily,castFocusPoint);
  }
  const cueStyle=areaCueStyle(shownProtocol.pending?.id,shownProtocol.pending?.palette)??(arsenalIsFocus(shownId)?FOCUS_PERSPECTIVE_CUE:null);
- drawProtocol(legacyVisualState(shownProtocol),shownPlayer,showProtocol,reduce.matches,elapsed,castFocus,eye,cueStyle);
- drawAoe(shownProtocol,shownPlayer,showProtocol,reduce.matches,elapsed);
+ drawProtocol(legacyVisualState(shownProtocol),shownPlayer,showProtocol,reduce.matches,elapsed,castFocus,eye,cueStyle,shownId,comicOn);
+ drawAoe(shownProtocol,shownPlayer,showProtocol,reduce.matches,elapsed,comicOn);
  annexMarker.draw(annex,{visible:annexActive&&modelIndex<0,reduced:reduce.matches});
  paintCombat();
  // Live duels already show the current instruction in the top combat cue.

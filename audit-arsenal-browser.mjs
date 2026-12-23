@@ -20,7 +20,7 @@ try{
  const engine=process.env.BROWSER_ENGINE||'chromium';browser=await (engine==='webkit'?webkit:chromium).launch({...(process.env.BROWSER_BINARY?{executablePath:process.env.BROWSER_BINARY}:{}),...(engine==='chromium'?{args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
  const page=await browser.newPage({...devices['iPhone 13'],viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'no-preference'});const errors=[],conceptRequests=[],assetRequests=[];page.on('pageerror',e=>{console.error('PAGE ERROR',e.stack||String(e));errors.push(e.stack||String(e));});page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('favicon'))errors.push(m.text());});page.on('response',r=>{if(!r.ok()&&!r.url().endsWith('/favicon.ico'))errors.push(`${r.status()} ${r.url()}`);});page.on('request',r=>{if(r.url().includes('/arsenal/concepts/'))conceptRequests.push(r.url().split('/').at(-1));if(r.url().includes('/arsenal-textures/')||r.url().includes('/arsenal/materials/')||r.url().includes('/arsenal-models/'))assetRequests.push(r.url().split('/').at(-1));});page.setDefaultTimeout(120000);
  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('#loading').waitFor({state:'hidden'});
- assert.equal(conceptRequests.length,0);assert.equal(assetRequests.length,0);
+ assert.equal(conceptRequests.length,0);assert(assetRequests.length>0&&assetRequests.every(name=>name.startsWith('sunken-crown')),'only current default relic may fetch at startup');
  const click=id=>page.evaluate(id=>document.getElementById(id).click(),id),select=(id,val)=>page.locator('#'+id).selectOption(val),status=()=>page.evaluate(()=>window.qaArsenal());
  const waitMounted=id=>page.waitForFunction(id=>window.qaArsenal().mounted===id,id);
  const composite=async name=>{await page.evaluate(()=>window.qaForceComposite=true);await page.waitForFunction(()=>window.qaForceComposite===false);if(name&&process.env.IRON_BROWSER_NO_SCREENSHOT!=='1')await page.screenshot({path:resolve(out,engine+'-'+name+'.png'),animations:'disabled'});return status();};
@@ -37,16 +37,16 @@ try{
    if(cycle===0){const row=await composite(item.id+'-field');assert.equal(row.equipment,item.id);assert.equal(row.family,item.family);assert.equal(row.mounted,item.id);assert.equal(row.offhand,item.family==='weavers'?item.id:null);results.push({id:item.id,family:item.family,resources:row.resources,draws:row.draws,triangles:row.triangles});console.error('equipped',item.id,row.resources);}
    else {await composite();console.error('cycled',item.id);}
   }
-  // Return to same original and let shared resource caches settle identically.
-  await openReport();await select('equipWeapon','rivet');await page.waitForFunction(()=>window.qaArsenal().equipment==='rivet');await closeReport();await waitMounted('rivet');await composite();cycles.push((await status()).resources);
+  // Return to same current relic and let shared resource caches settle identically.
+  await openReport();await select('equipWeapon','sunken-crown');await page.waitForFunction(()=>window.qaArsenal().equipment==='sunken-crown');await closeReport();await waitMounted('sunken-crown');await composite();cycles.push((await status()).resources);
  }
  assert.equal(conceptRequests.length,0,'unopened artwork cannot load at startup or select');
- if(maxCycles>1)assert.deepEqual(cycles[1],cycles[0],'full 20-item second cycle must not allocate more GPU geometries/textures/materials/programs');console.error('cycles',JSON.stringify(cycles));
+ if(maxCycles>1)assert.deepEqual(cycles[1],cycles[0],'full 15-item second cycle must not allocate more GPU geometries/textures/materials/programs');console.error('cycles',JSON.stringify(cycles));
  // Equipment and family remain distinct throughout actual armory preview. Art only loads on toggle.
  await openReport();await select('equipWeapon','sunken-crown');await page.waitForFunction(()=>window.qaArsenal().equipment==='sunken-crown');await page.locator('#armoryRecord').evaluate(e=>e.open=true);await page.locator('#recordConcept').evaluate(e=>e.open=true);expectedConcepts++;
  await page.waitForFunction(()=>document.getElementById('recordConceptImage').complete&&document.getElementById('recordConceptImage').naturalWidth>0);assert.equal(conceptRequests.length,expectedConcepts);
  await click('inspectWeapon');await page.waitForFunction(()=>window.qaArsenal().preview==='sunken-crown');
- for(const item of [...ARSENAL.slice(5),...ARSENAL.slice(0,5)]){
+ for(const item of ARSENAL){
   await page.waitForFunction(id=>window.qaArsenal().preview===id,item.id);await waitMounted(item.id);assert.equal(await page.locator('#modelName').textContent(),item.name);
   assert.equal(await page.locator('#playSwing').evaluate(e=>e.hidden),false);if(item.spells){const before=await status();await page.evaluate(()=>window.qaFreezePreviewAt=.6);await click('playSwing');await page.waitForFunction(()=>window.qaArsenal().previewProgress>=.6);await composite(item.id+'-armory-cast');await page.evaluate(()=>window.qaFreezePreviewAt=null);await page.waitForFunction(()=>!window.qaArsenal().previewBusy);const after=await status();assert.equal(after.reserve,before.reserve);assert.equal(after.cooldown,before.cooldown);assert.equal(after.attack,before.attack);}
   if(item.id==='sunken-crown'){assert.equal(await page.locator('#armoryConcept').evaluate(e=>e.hidden),false);await click('armoryConcept');await page.waitForFunction(()=>document.getElementById('armoryConceptDialog').open&&document.getElementById('armoryConceptImage').complete&&document.getElementById('armoryConceptImage').naturalWidth>0);await click('armoryConceptClose');assert(!await page.locator('#armoryConceptDialog').evaluate(e=>e.open));}
@@ -66,7 +66,7 @@ try{
   assert.equal((await status()).attack,null);await page.waitForFunction(()=>window.qaArsenal().cooldown>0);await composite(item.id+'-cast');
  }
  // All six spell choices available. New AoE effects cast and clear, old ones still selectable.
- await openReport();assert.equal(await page.locator('#protocolSelect option').count(),6);await select('equipWeapon','rivet');
+ await openReport();assert.equal(await page.locator('#protocolSelect option').count(),6);await select('equipWeapon','sunken-crown');await page.waitForFunction(()=>window.qaArsenal().equipment==='sunken-crown');
  for(const spell of ['sparks','waltz','halo']){
   await select('protocolSelect',spell);await closeReport();await page.keyboard.press('KeyR');await page.locator('#protocolCast').tap();
   await page.waitForFunction(id=>window.qaArsenal().aoe===id,spell);await composite('aoe-'+spell);await page.waitForFunction(()=>window.qaArsenal().aoe===null);await openReport();

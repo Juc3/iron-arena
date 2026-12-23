@@ -1,6 +1,7 @@
 // Character-local effects from confirmed simulation contact. Nothing here
 // changes damage, handling, the authoritative warning, or the camera.
 import {ARMAMENT_PHYSICS} from './forge-physics.js';
+import {ELEMENTAL_PALETTES,SHAPES,elementalPalette,decorateElemental,tintElemental,animateElemental,setElementalShape} from './elemental-fx.js';
 const style=(color,kind,count,duration,spread,reach)=>Object.freeze({color,kind,count,duration,spread,reach,puffs:kind==='crush'||kind==='fan'?3:kind==='shock'?2:0});
 export const IMPACT_STYLES=Object.freeze({
  rivet:style(0xffe0ae,'shear',7,.23,.92,.35),
@@ -30,23 +31,33 @@ const speeds=new Float32Array(maxChips),lifts=new Float32Array(maxChips);
 for(let i=0;i<maxChips;i++){speeds[i]=.72+(i%4)*.15;lifts[i]=.38+(i%3)*.26;}
 
 export function makeCombatFX(T,world){
- const chip=new T.OctahedronGeometry(.045,0),rim=new T.RingGeometry(.23,.265,24);
+ const chip=new T.OctahedronGeometry(.082,0),rim=new T.PlaneGeometry(.98,.98);
  const pose=new T.Object3D();let celMode=false;
  // Two contacts per side allow the second of a paired strike to coexist with
  // the first. Expired slots are reused before any live slot is overwritten.
  const lanes=[makeLane('Opponent contact'),makeLane('Opponent contact follow-up'),makeLane('Praetor contact'),makeLane('Praetor contact follow-up')];
  function makeLane(name){
   const material=(color)=>new T.MeshBasicMaterial({color,toneMapped:false,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:0});
-  const sparkMat=material(0xffcf90),ringMat=material(0xffe1a2);
+  const sparkMat=material(0xffcf90),ringMat=decorateElemental(T,material(0xffe1a2),SHAPES.shock);
+  sparkMat.forceSinglePass=true;
   const sparks=new T.InstancedMesh(chip,sparkMat,maxChips),ring=new T.Mesh(rim,ringMat);
   sparks.instanceMatrix.setUsage(T.DynamicDrawUsage);
   sparks.name='Contact chips';ring.name='Local contact arc';
-  const dustGeo=new T.BufferGeometry(),dustPos=new T.BufferAttribute(new Float32Array(9),3);
+  const dustGeo=new T.BufferGeometry(),dustPos=new T.BufferAttribute(new Float32Array(36),3);
+  const pointRoles=new Float32Array(12),pointSizes=new Float32Array(12);
+  for(let i=0;i<12;i++){pointRoles[i]=i%4===0?0:i%4===3?2:1;pointSizes[i]=.72+(i%3)*.23;}
+  dustGeo.setAttribute('pointRole',new T.BufferAttribute(pointRoles,1));dustGeo.setAttribute('pointSize',new T.BufferAttribute(pointSizes,1));
   dustPos.setUsage(T.DynamicDrawUsage);dustGeo.setAttribute('position',dustPos);
   const dustMat=new T.ShaderMaterial({
-   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0},ink:{value:0}},
-   vertexShader:'uniform float life;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=6.+life*20.;}',
-   fragmentShader:'uniform float life,ink;void main(){float a=1.-smoothstep(.12,.5,length(gl_PointCoord-.5));if(ink>.5)a=a>.72?.94:a>.26?.45:0.;gl_FragColor=vec4(.44,.36,.30,a*.23*(1.-life));}'
+   transparent:true,depthWrite:false,toneMapped:false,uniforms:{life:{value:0},ink:{value:0},tint:{value:new T.Color(0xa48c73)},hot:{value:new T.Color(0xffecbe)}},
+   vertexShader:'uniform float life;attribute float pointRole,pointSize;varying float vRole;void main(){vRole=pointRole;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=pointSize*(pointRole<.5?9.+life*24.:pointRole>1.5?6.+life*15.:3.+(1.-life)*4.);}',
+   fragmentShader:`uniform float life,ink;uniform vec3 tint,hot;varying float vRole;
+  void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=0.;vec3 c;
+   if(vRole<.5||vRole>1.5){a=(1.-smoothstep(.04,.50,r))*(.64+.36*cos(p.x*17.+life*5.)*cos(p.y*21.-life*4.));c=mix(tint,vec3(.21,.17,.14),.34+.66*life);a*=vRole<.5?.39:.23;}
+   else {float v=length(p*vec2(2.3,.95));a=1.-smoothstep(.10,.48,v);c=mix(tint,hot,1.-smoothstep(.05,.28,v));a*=.92;}
+   if(ink>.5)a=a>.70?.88:a>.25?.36:0.;gl_FragColor=vec4(c,a*(1.-life));
+   #include <colorspace_fragment>
+  }`
   });
   const smoke=new T.Points(dustGeo,dustMat);smoke.name='Local contact smoke';
   const group=new T.Group();group.name=name;
@@ -54,7 +65,7 @@ export function makeCombatFX(T,world){
   world.add(group);
   return {sparks,ring,smoke,dustGeo,dustPos,dustMat,sparkMat,ringMat,center:new T.Vector3(),yaw:0,since:Infinity,load:.3,style:IMPACT_STYLES.impact,kind:'shock',incoming:false};
  }
- function emit(x,y,z,yaw,type='impact',side='foe',action){
+ function emit(x,y,z,yaw,type='impact',side='foe',action,equipment=null){
   if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z)||!Number.isFinite(yaw))return;
   const incoming=side==='player',i=incoming?2:0,a=lanes[i],b=lanes[i+1];
   const lane=a.since>=a.style.duration?a:b.since>=b.style.duration?b:a.since>=b.since?a:b;
@@ -62,9 +73,14 @@ export function makeCombatFX(T,world){
   lane.load=Object.hasOwn(ARMAMENT_PHYSICS,type)?ARMAMENT_PHYSICS[type].mass:.35;
   lane.style=spec;lane.kind=Object.hasOwn(actions,action)?actions[action]:spec.kind;
   lane.since=0;lane.center.set(x,y,z);lane.yaw=yaw;lane.incoming=incoming;
-  lane.sparkMat.color.setHex(spec.color);
-  lane.ringMat.color.setHex(incoming&&spec.kind!=='dodge'?0xf38a78:spec.color);
-  lane.sparks.count=spec.count;lane.dustGeo.setDrawRange(0,spec.puffs);
+  const basePalette=lane.kind==='pierce'?ELEMENTAL_PALETTES.frost:lane.kind==='split'?ELEMENTAL_PALETTES.void:lane.kind==='shock'?ELEMENTAL_PALETTES.storm:ELEMENTAL_PALETTES.fire;
+  const palette=!incoming?elementalPalette(equipment,basePalette):basePalette;
+  const color=equipment&&!incoming?palette.bright:spec.color;
+  lane.sparkMat.color.setHex(color);
+  lane.ringMat.color.setHex(incoming&&spec.kind!=='dodge'?0xf38a78:color);
+  tintElemental(lane.ringMat,incoming&&spec.kind!=='dodge'?ELEMENTAL_PALETTES.fire:palette);lane.dustMat.uniforms.tint.value.setHex(palette.mid);lane.dustMat.uniforms.hot.value.setHex(palette.white);lane.theme=palette.kind;
+  setElementalShape(lane.ringMat,SHAPES[lane.kind]??SHAPES.shock);
+  lane.sparks.count=spec.count;lane.smokeCount=spec.count?Math.max(4,spec.puffs*4):0;lane.dustGeo.setDrawRange(0,lane.smokeCount);
  }
  function draw(dt,{reduced=false,visible=true,camera=null,ink=celMode}={}){
   dt=Number.isFinite(dt)?Math.max(0,Math.min(dt,.067)):0;
@@ -72,31 +88,35 @@ export function makeCombatFX(T,world){
    const {style:spec,kind,ring,sparks,smoke,dustMat,dustPos,center,yaw,incoming}=lane;
    lane.since+=dt;
    const u=lane.since/spec.duration,active=visible&&u<1;
-   ring.visible=active;sparks.visible=active&&!reduced&&spec.count>0;smoke.visible=active&&!reduced&&spec.puffs>0;
+   ring.visible=active;sparks.visible=active&&!reduced&&spec.count>0;smoke.visible=active&&!reduced&&lane.smokeCount>0;
    if(!active)continue;
    const fade=(1-u)*(1-u),ease=1-(1-u)*(1-u),fx=Math.sin(yaw),fz=Math.cos(yaw);
    const floorShock=!reduced&&kind==='crush';
+   animateElemental(lane.ringMat,reduced?0:u,reduced,ink);
    ring.position.set(center.x,center.y,center.z);
    if(floorShock)ring.position.y=Math.max(.075,center.y-.31*ease);
    if(reduced&&camera)ring.quaternion.copy(camera.quaternion);
    else if(floorShock)ring.rotation.set(-Math.PI/2,0,yaw);
    else if(kind==='dodge'&&camera)ring.quaternion.copy(camera.quaternion);
+   else if(kind==='pierce')ring.rotation.set(-Math.PI/2,0,-yaw);
    else ring.rotation.set(0,yaw,kind==='shear'?-.35:0);
    const radius=reduced?.61:.53+ease*(kind==='crush'?.91:kind==='dodge'?.49:.54);
-   ring.scale.set(radius*(reduced?1:kind==='shear'||kind==='fan'?1.32:1),
-    radius*(reduced?1:kind==='shear'?.43:kind==='pierce'?.57:1),radius);
+   ring.scale.set(radius*(reduced?1:kind==='shear'||kind==='fan'?1.32:kind==='pierce'?.64:1),
+    radius*(reduced?1:kind==='shear'?.65:kind==='pierce'?1.52:1),radius);
    // Reduced Motion is strictly stationary and does not pulse or drift.
-   lane.ringMat.opacity=reduced?.57:(incoming?.75:.66)*fade;
+   lane.ringMat.opacity=reduced?.65:(incoming?.91:.90)*Math.pow(1-u,.72);
    if(smoke.visible){
     dustMat.uniforms.life.value=u;dustMat.uniforms.ink.value=ink?1:0;
-    for(let j=0;j<spec.puffs;j++){
-     const theta=j*2.399+yaw;
-     dustPos.setXYZ(j,center.x+Math.cos(theta)*ease*.20,center.y-.14+u*(.15+j*.056),center.z+Math.sin(theta)*ease*.20);
+    for(let j=0;j<lane.smokeCount;j++){
+     const theta=j*2.399+yaw,k=j%4,loft=k===0||k===3?.11+.2*u:.25+.48*ease;
+     const spread=(k===0||k===3?.20:.55)*ease*(.74+.11*(j%5));
+     const burst=lane.theme===2?1.65:lane.theme===1||lane.theme===5?1.25:1;
+     dustPos.setXYZ(j,center.x+Math.cos(theta)*spread,center.y-.09+loft*burst-(k===1||k===2?.21*u*u:0),center.z+Math.sin(theta)*spread);
     }
     dustPos.needsUpdate=true;
    }
    if(!sparks.visible)continue;
-   lane.sparkMat.opacity=.89*(ink?Math.ceil(fade*4)/4:fade);
+   lane.sparkMat.opacity=.95*(ink?Math.ceil(fade*4)/4:Math.pow(1-u,.78));
    const drift=lane.since,drag=1.65-lane.load*.64,loft=-Math.expm1(-drift*drag)/drag;
    const drop=(.72+lane.load*1.33)*drift*drift;
    const stretch=kind==='pierce'?2.6:kind==='split'?1.80:kind==='shear'?1.58:1.15;
@@ -111,8 +131,9 @@ export function makeCombatFX(T,world){
     else if(kind==='shear'){lift*=.52+Math.abs(s)*.29;}
     pose.position.set(center.x+(fz*lateral+fx*forward)*loft,center.y+lift*loft-drop,center.z+(-fx*lateral+fz*forward)*loft);
     pose.rotation.set(kind==='pierce'?Math.PI*.43:0,yaw+u*.83,s*1.1+.22);
-    const size=1-u*.73;
-    pose.scale.set(size*.39,size*stretch,size*.47);pose.updateMatrix();sparks.setMatrixAt(j,pose.matrix);
+    const size=(1-u*.73)*(.79+.10*(j%4));
+    const crystal=lane.theme===2?1.5:lane.theme===1?.85:1;
+    pose.scale.set(size*.65,size*stretch*crystal,size*.55);pose.updateMatrix();sparks.setMatrixAt(j,pose.matrix);
    }
    sparks.instanceMatrix.needsUpdate=true;
   }

@@ -86,6 +86,10 @@ Object.assign(bindings,{
 });
 const unbind = /^import .*;\s*$/gm;
 const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+// The browser primes only its selected relic. This CPU harness uses the
+// same decoded source model with no network/image requests before faking DOM.
+const defaultPrepared=await bindings.primeArsenalProp(bindings.T,bindings.DEFAULT_EQUIPMENT);
+assert(defaultPrepared);bindings.primeArsenalProp=(T,id)=>id===bindings.DEFAULT_EQUIPMENT&&defaultPrepared;
 const savedDoc = global.document;
 global.document = doc;
 try {

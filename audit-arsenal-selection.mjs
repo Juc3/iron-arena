@@ -13,5 +13,5 @@ console.log({latestIntentCases:checks+4});
 const syncFailure=controller.request('bad-sync',()=>{throw Error('bad packet')});assert.equal(syncFailure.loading,false);assert.equal(syncFailure.prepared,false);assert.equal(controller.pending(),null);
 const syncFalse=controller.request('missing',()=>false);assert.equal(syncFalse.prepared,false);assert.equal(controller.pending(),null);
 const {ARSENAL}=await import('./dist/arsenal-registry.js');const {arsenalRequiresPrepared}=await import('./dist/arsenal-props.js');
-assert.equal(ARSENAL.filter(x=>arsenalRequiresPrepared(x.id)).length,10);assert(ARSENAL.slice(0,5).every(x=>!arsenalRequiresPrepared(x.id)));assert(ARSENAL.filter(x=>x.spells).every(x=>!arsenalRequiresPrepared(x.id)));
+assert.equal(ARSENAL.filter(x=>arsenalRequiresPrepared(x.id)).length,10);assert(ARSENAL.slice(0,10).every(x=>arsenalRequiresPrepared(x.id)));assert(ARSENAL.filter(x=>x.spells).every(x=>!arsenalRequiresPrepared(x.id)));
 console.log({syncFailures:2,requiredPackets:10,explicitArcanaFallback:5});

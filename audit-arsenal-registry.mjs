@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {ARSENAL,NEW_ARSENAL,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './dist/arsenal-registry.js';
+import {ARSENAL,NEW_ARSENAL,DEFAULT_EQUIPMENT,normalizeEquipmentChoice,arsenalEntry,arsenalFamily,arsenalIsNew,arsenalIsFocus,arsenalFocusSlots,arsenalMove,arsenalMoveFor,arsenalMoves,arsenalBase} from './dist/arsenal-registry.js';
 import {WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit,inAttackFootprint} from './dist/combat-core.js';
 import {FORGE_MOVES} from './dist/forge-moves.js';
 import {forgeFollowupFor} from './dist/forge-combos.js';
 import {forgeChargedMoveFor} from './dist/forge-charge.js';
 import {ALL_SPELLS} from './dist/aoe-protocols.js';
-assert.equal(ARSENAL.length,20);assert.equal(NEW_ARSENAL.length,15);assert.equal(new Set(ARSENAL.map(x=>x.id)).size,20);
+assert.equal(ARSENAL.length,15);assert.equal(NEW_ARSENAL.length,15);assert.equal(new Set(ARSENAL.map(x=>x.id)).size,15);assert.equal(ARSENAL,NEW_ARSENAL);
 assert.equal(arsenalEntry('__proto__'),null);assert.equal(arsenalFamily('not-a-prop'),'not-a-prop');
 for(const id of Object.keys(WEAPONS)){
- assert(!arsenalIsNew(id));assert(!arsenalIsFocus(id));assert.equal(arsenalBase(id),WEAPONS[id]);
+ assert(!arsenalIsNew(id));assert(!arsenalIsFocus(id));assert.equal(arsenalEntry(id),null);assert.equal(arsenalFamily(normalizeEquipmentChoice(id)),id);assert.equal(arsenalBase(id),WEAPONS[id]);
  for(let n=0;n<3;n++)assert.equal(arsenalMoveFor(id,n),FORGE_MOVES[id][n]);
  assert.equal(arsenalMove(id,forgeChargedMoveFor(id)),forgeChargedMoveFor(id));
 }
@@ -19,7 +19,9 @@ const clock=move=>{
  return {hits,samples,paid};
 };
 let compared=0,focuses=0;const rows=[];const without=(m,gesture)=>Object.fromEntries(Object.entries(m).filter(([k])=>!['cost','damage','name','arsenalGesture',...(gesture?['short','pose','angle','width']:[])].includes(k)));
+for(const id of [null,undefined,42,{},'__proto__','not-a-prop','constructor',''])assert.equal(normalizeEquipmentChoice(id),DEFAULT_EQUIPMENT);
 for(const item of NEW_ARSENAL){
+ assert.equal(normalizeEquipmentChoice(item.id),item.id);
  assert(arsenalIsNew(item.id));assert(WEAPONS[item.family]);const recordSpec=arsenalBase(item.id);assert(recordSpec&&recordSpec.id===item.family&&Number.isFinite(recordSpec.damage)&&Number.isFinite(recordSpec.cost));assert(recordSpec.range===WEAPONS[item.family].range);assert(ALL_SPELLS[item.affinity]);assert(existsSync(new URL('./dist/'+item.concept.slice(2),import.meta.url)));assert(item.story&&item.parts.length===3);
  if(item.spells){focuses++;assert.equal(arsenalFocusSlots(item.id).length,3);assert(new Set(item.spells).size===3);for(const s of item.spells)assert(ALL_SPELLS[s]);continue;}
  const baseMoves=FORGE_MOVES[item.family],variants=arsenalMoves(item.id);assert.equal(variants.length,3);let cost=0,damage=0,bCost=0,bDamage=0;
@@ -31,4 +33,4 @@ for(const item of NEW_ARSENAL){
  }
  assert((cost>bCost&&damage>=bDamage)||(cost<bCost&&damage<=bDamage),item.id+' needs a real budget tradeoff');rows.push({id:item.id,family:item.family,cost,damage,bCost,bDamage,affinity:item.affinity});
 }
-assert.equal(focuses,5);console.log(JSON.stringify({equipment:20,focuses,melee:10,authorityComparisons:compared,rows}));
+assert.equal(focuses,5);console.log(JSON.stringify({equipment:15,focuses,melee:10,authorityComparisons:compared,rows}));
