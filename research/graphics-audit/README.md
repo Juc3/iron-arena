@@ -7,3 +7,7 @@ On Mesa llvmpipe OpenGL ES 3.2, the extracted cinematic shaders compiled and exe
 Independent model-space checks sampled 1,200 machine sole centers across 120 patrol frames: all within the unfaded plane after widening; maximum normalized offset 0.677 versus 0.78 fade start. 315 lifted contacts and up to 0.135 m lift. Previous 754 fringe/clipped samples were resolved. Arena normal/roughness bindings cover 1,533 instances across 27 mesh batches, total prior scene geometry unchanged.
 
 Cloud browser preview reached the loaded arena, but it returned a baseline-looking frame and subsequent DOM/control interactions timed out. Integrated visual comparison, true browser postprocess verification and physical iPhone performance remain unverified. The test is private and includes direct-renderer/Steady fallbacks.
+
+## Final release verification (2026-12-22 CT)
+
+The exact frozen runtime passed the complete 96-command `npm test` chain (exit 0). The owner-only Graphics Lab deployment was verified; the root HTML returned HTTP 200 with both new controls and version 0.0.2, and ten selected runtime assets (game, lighting, arena, roster, post, both HDRs, ash color/normal, HDR loader) matched the checked-in bytes. Runtime tree `6be44e5f4c05da5169add3bcd54d0432874e4933` contains 272 files / 40,039,791 bytes; production staging matched every file before packaging. GitHub branch is separate from main, whose only change was the changelog index. Integrated browser visual quality and physical iPhone performance are still unverified.
