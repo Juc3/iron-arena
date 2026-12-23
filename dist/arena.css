@@ -297,7 +297,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #touchLayoutEditor .report-head{margin-bottom:8px}
 #touchLayoutEditor button,#touchLayoutEditor select{min-height:44px}
 #touchLayoutMap{position:relative;width:min(100%,180px);max-width:100%;margin:0 auto 9px;background:radial-gradient(ellipse,#66513d,#3d322d);border:1px solid #a38e74;border-radius:9px;touch-action:none;user-select:none;overflow:hidden}
-@media (orientation:landscape){#touchLayoutMap{width:min(100%,300px)}}
+@media (orientation:landscape){#touchLayoutMap{width:min(100%,360px)}}
 #touchLayoutMap button{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;font-size:clamp(5px,1.8vw,9px);border-radius:8px;touch-action:none;background:#221b26}
 #touchLayoutMap button[hidden]{display:none}
 #touchLayoutMap button[aria-pressed=true]{z-index:2;background:#ffca7b;color:#1c1614;outline:2px solid #fff}
@@ -332,3 +332,74 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 /* HDR compositing already gives a soft photographic shoulder. Keep the HUD
    framing but avoid muddying every corner with twice the old vignette. */
 #view[data-cinematic="true"]~.grade{background:radial-gradient(ellipse at 50% 45%,transparent 48%,#0f13183d 100%),linear-gradient(180deg,#0b13165e,transparent 21%,transparent 78%,#0a12155c)}
+
+/* Forge Arc: thumb-scale dark brass controls, one coherent contrast plate.
+   Fixed positions derive from the same safe-screen geometry as the editor. */
+#controls button small{font:650 9px/1.1 system-ui;letter-spacing:.015em;white-space:nowrap;color:#d8dcd0}
+#controls button b{pointer-events:none}
+#controls :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b{font:700 18px/1 Georgia;color:#e9d5a5}
+#controls button[data-cooldown-step]:not([data-cooldown-step="0"])::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(#eac98fa0 var(--cooldown-angle),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+#reserveValue{font-variant-numeric:tabular-nums;color:#dbe8c0;margin-left:.25rem}
+#touchLayoutMap button:not([aria-pressed=true]){background:rgb(22 29 24 / var(--preview-opacity,1));color:#f4e7d3}
+#touchLayoutEditor .touch-layout-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+#touchLayoutEditor .touch-layout-tools label{line-height:1.2}
+#touchLayoutEditor :is(#touchLayoutPreset,#touchLayoutMovement){font-size:12px}
+
+@media(pointer:coarse),(max-width:670px){
+ #game .touch-anchored{position:fixed!important;left:var(--touch-x)!important;top:var(--touch-y)!important;right:auto!important;bottom:auto!important;width:var(--touch-size)!important;height:var(--touch-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3}
+ #game .touch-anchored[hidden]{display:none!important}
+ #game #stick{border:1px solid #bfa06d;border-radius:50%;background:rgb(16 23 23 / var(--touch-opacity,1));box-shadow:inset 0 0 0 5px #98734d38,inset 0 0 0 7px #131b1a,0 2px 10px #0009;touch-action:none;isolation:isolate}
+ #game #stick::after{content:"";position:absolute;inset:14%;border:1px dashed #c7c3a64a;border-radius:50%;pointer-events:none}
+ #game #stick span{font:750 8px/1 system-ui;color:#f6e7c2;bottom:8px;letter-spacing:.08em;z-index:1}
+ #game #knob{width:42%;height:42%;border:1px solid #f3ddab;background:radial-gradient(circle at 34% 26%,#cfb98b,#826645 57%,#39312c 94%);box-shadow:0 2px 7px #000c,inset 0 0 0 3px #bba37e3f;z-index:1}
+ #game #stick.held{border-color:#e8dcb5;box-shadow:inset 0 0 0 6px #a3c9aa50,0 0 0 3px #c3dfc7,0 0 0 5px #101713,0 4px 12px #0009}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle){display:grid;align-content:center;justify-items:center;gap:1px;padding:3px;line-height:1.08;letter-spacing:0;border:1px solid #c8ad78;border-radius:50%;color:#f9efd8;background:rgb(19 25 24 / var(--touch-opacity,1));box-shadow:inset 0 0 0 3px #c0a57b20,0 3px 8px #030706ba;touch-action:none}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle)[hidden]{display:none!important}
+ #game :is(#attack,#roll){border-width:2px}
+ #game #attack{background:rgb(47 36 26 / var(--touch-opacity,1));border-color:#e0bd81;box-shadow:inset 0 0 0 3px #d5a96b30,0 3px 8px #030706ba}
+ #game #roll{background:rgb(25 42 39 / var(--touch-opacity,1));border-color:#9cccb5;box-shadow:inset 0 0 0 3px #abc9b22b,0 3px 8px #030706ba}
+ #game #roll>b{font:700 22px/.9 Georgia;color:#cbe7c8}
+ #game :is(#protocolCast,#cast){background:rgb(19 37 42 / var(--touch-opacity,1));border-color:#a2c9da}
+ #game :is(#orbit,#lock,#cycle){border-color:#a0aba0;border-radius:14px;background:rgb(15 24 24 / var(--touch-opacity,1));font:750 10px/1 system-ui;letter-spacing:.01em}
+ #game #lock[aria-pressed=true]{border-color:#f0ad9a;color:#ffe0ca;box-shadow:inset 0 0 0 3px #da7f5f52,0 0 0 1px #f1b4a5}
+ #game #controls button :is(span,small){max-width:100%;text-align:center;font:700 10px/1.02 system-ui;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere;pointer-events:none}
+ #game #controls button small{font-size:9px;font-weight:650;color:#ecebdd}
+ #game :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b{font-size:15px}
+ #game #controls button[data-compact=true]>b{display:none}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle):is(:active,.held){background:#465d4c;border-color:#f5dfac;box-shadow:0 0 0 3px #e0c18c,0 0 0 5px #132016,0 2px 8px #000b}
+ #game #controls button[data-ready=false]:not(.held):not([data-link=true]){background:rgb(27 30 29 / var(--touch-opacity,1));border-style:dashed;color:#e5e7d7}
+ #game #controls button[data-link=true]{outline:2px solid #9ce9cd;outline-offset:2px}
+ #game #roll[data-go=true]:not(.held){border-color:#e0f6c8;box-shadow:0 0 0 3px #d8efc7,0 0 0 5px #101916;background:#234637}
+ #game #attackAlt2[data-charge=release]{outline:2px solid #ffca76;outline-offset:3px}
+ #game #attackAlt2[data-charge=holding]{border-color:#e8bc80}
+ #game #controls button:focus-visible,#game :is(#lock,#cycle):focus-visible{outline:3px solid #ffe3aa;outline-offset:3px}
+ #game #combatHud{top:calc(max(8px,env(safe-area-inset-top)) + 55px);right:max(10px,env(safe-area-inset-right));left:auto;transform:none;width:min(49vw,220px);gap:3px}
+ #game #combatVitals{background:#131b1ae6;border:1px solid #b7b3a16b;border-radius:6px;padding:5px 6px;gap:4px;text-shadow:none}
+ #game #combatVitals>div{grid-template-columns:minmax(0,1fr) minmax(22px,.85fr) 3ch;gap:4px}
+ #game #combatVitals span{font-size:10px;letter-spacing:.025em}
+ #game #combatVitals meter{height:9px}
+ #game #stamina,#game:has(#attack:not([hidden])) #stamina{top:calc(max(8px,env(safe-area-inset-top)) + 106px);bottom:auto;left:auto;right:max(10px,env(safe-area-inset-right));transform:none;width:min(46vw,202px);height:27px;padding:3px 6px;background:#131d19e6;border:1px solid #b8c3aa5c;border-radius:5px;text-align:right}
+ #game #stamina span{font:700 9px/1.1 system-ui;letter-spacing:.07em;color:#eee6ce}
+ #game #stamina .track{height:5px;margin-top:2px}
+ #game #stamina .reserve-long{display:none}
+ #game :is(#lock,#cycle){font-size:8px;white-space:nowrap}
+ #game #attackAlt2:is([data-charge=holding],[data-charge=release])>span{font-size:8px;white-space:nowrap}
+ #game #controls #orbit span{font-size:8px;white-space:nowrap;overflow-wrap:normal;text-wrap:nowrap}
+}
+@media(pointer:coarse) and (orientation:landscape),(max-width:670px) and (orientation:landscape){
+ #game #combatHud{top:max(6px,env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(31vw,255px)}
+ #game #stamina,#game:has(#attack:not([hidden])) #stamina{top:calc(max(6px,env(safe-area-inset-top)) + 49px);left:50%;right:auto;transform:translateX(-50%);width:min(23vw,180px)}
+ #game .brand strong{font-size:clamp(12px,2.5vw,22px);letter-spacing:.08em}
+ #game .brand small{font-size:8px;letter-spacing:.055em}
+ #game .brand .crest{display:none}
+}
+@media(prefers-reduced-motion:reduce){#game #controls button{transition:none;animation:none}}
+
+@media(pointer:coarse) and (orientation:portrait),(max-width:670px) and (orientation:portrait){
+ #game #fieldTools:has(#retryRail:not([hidden])){flex-direction:column;align-items:flex-start;gap:4px}
+}
+
+/* Desktop keeps the recognizable compact keyboard HUD. */
+@media(pointer:fine) and (min-width:671px){
+ #controls :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b,#controls :is(#attackCost,#attackAltCost1,#attackAltCost2){display:none}
+}

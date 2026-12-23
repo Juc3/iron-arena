@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Mobile Touch Layout Lab (0.0.2, separate test branch)
+- Default Forge Arc mobile HUD with a compact original action cluster, distinctive roll/spell/readiness states, true reserve costs and cooldown, and compact HP/reserve plates. Mirror and Classic presets by orientation; adjustable opacity and floating/fixed joystick, existing drag/resize/save/reset plus tap placement.
+- Correct mirrored/relocated floating capture and visual translation, retain old v1 custom coordinates, temporary safety fallback for overlapping modern anchors, no attack/camera/gameplay timing changes.
+- [Research, independent geometry and input checks, and limitations](research/mobile-touch-layout-002.md). Existing main/runtime sites are not changed by this lab.
+
 ## 2026-12-23 UTC — Main integration (0.0.2)
 - Consolidated the verified Graphics Lab, Arsenal R5, and the preceding Animation mega-swarm/Endless & Ink work into `main` at the user's release decision. The runtime is exactly the verified Graphics Lab `dist` tree `6be44e5f4c05da5169add3bcd54d0432874e4933`; no new combat, animation, or arena geometry changes and no version bump.
 - The 20 equipment choices (15 concept-derived additions), six protocols including three area effects, standalone Relic view, earlier animation refinements, and tested mobile-quality fallbacks are now the main source. Day/night HDR, tiled PBR, articulated contact shadows, optional bloom and spatial AA, and Detail-only camera motion blur are included.

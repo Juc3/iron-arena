@@ -9,7 +9,7 @@ const stick=mock(),knob=mock(),rollButton=mock(),canvas=mock(),orbitButton=mock(
 const ctx={forgeCharge,clearForgeCharge,attackOwnerMock,ISO_ELEVATION,normalizeIsoZoom,isoOrbitGesture,firstDodge:[],traceDodge:(t,event)=>t.push(event),stick,knob,rollButton,canvas,orbitButton,innerWidth:390,innerHeight:844,performance:{now:()=>1},isPaused:()=>false,combatMode:()=>false,presentedIso:{},state:{rollTime:null},practice:{mode:'free'},fieldTargets:()=>[],isoTap:()=>null};
 vm.createContext(ctx);vm.runInContext('const TAP_SLOP=10,TAP_TIMEOUT=450;const pointerTime=e=>1,remember=()=>{},setCameraZoom=v=>{cameraZoom=normalizeIsoZoom(v);};let cameraYaw=.785,cameraElevation=ISO_ELEVATION,orbitStartX=0,orbitStartY=0,orbitBaseYaw=.785,orbitBaseZoom=100,cameraZoom=100,orbitID=null,orbitTurning=false,orbitZooming=false,cameraManual=false,shadowAt=0;let attackID=43,attackOwner=attackOwnerMock;let tapHit=null,tapAt=0,floatingTap=false,lookStartX=0,lookStartY=0,lookLock=null,stickID=null,lookID=null,lastLookX=0,lastLookY=0,rollQueued=false,stickOriginX=0,stickOriginY=0,stickRange=30,stickOwner=null,rollID=null,lookStarted=false,stickX=0,stickZ=0,yaw=0,pitch=0,turned=false,locked=false,modelIndex=-1,modelYaw=0,modelPitch=0;' + file.slice(file.indexOf('function stickAxis'),file.indexOf('const recognized=')) + file.slice(file.indexOf('function clearAttackInput'),file.indexOf('function clearInput')) + ';get=()=>({stickID,lookID,rollID,rollQueued,stickX,stickZ,yaw,pitch,turned,cameraYaw,cameraElevation,cameraZoom,orbitID});',ctx);
 const e=(pointerId,clientX,clientY,pointerType='touch')=>({pointerId,clientX,clientY,pointerType,button:0,preventDefault(){},stopPropagation(){}});
-canvas.events.pointerdown(e(11,120,630));assert.equal(ctx.get().stickID,11);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.transform.includes('61px'));
+canvas.events.pointerdown(e(11,120,630));assert.equal(ctx.get().stickID,11);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.translate.includes('61px'));
 canvas.events.pointermove(e(11,121,629));assert.equal(ctx.get().stickX,0);assert.equal(ctx.get().stickZ,0);
 canvas.events.pointermove(e(11,150,600));assert.ok(Math.abs(Math.hypot(ctx.get().stickX,ctx.get().stickZ)-1)<1e-9);
 canvas.events.pointerdown(e(12,260,500));canvas.events.pointermove(e(12,262,500));assert.equal(ctx.get().yaw,0);
@@ -40,3 +40,13 @@ assert.equal(ctx.get().cameraElevation,ISO_ELEVATION);assert.equal(ctx.get().cam
 orbitButton.events.pointercancel(e(22,34,700));
 assert.equal(ctx.get().orbitID,null);assert(!orbitButton.captures.has(22));
 console.log('PASS vertical touch zoom, dead zone, pointer ownership, keyboard zoom and cancellation.');
+
+// A mirrored visual thumb side carries the broad logical gesture zone too.
+let right=true;stick.getBoundingClientRect=()=>({left:right?302:20,top:687,width:78,height:78});
+canvas.events.pointerdown(e(30,300,625));assert.equal(ctx.get().stickID,30);assert.equal(ctx.get().stickX,0);assert.ok(stick.style.translate);
+canvas.events.pointermove(e(30,270,595));assert(ctx.get().stickX<0&&ctx.get().stickZ>0);
+canvas.events.pointerup(e(30,270,595));assert.equal(stick.style.translate,'');assert.equal(ctx.get().stickID,null);
+canvas.events.pointerdown(e(31,100,625));assert.equal(ctx.get().stickID,null);assert.equal(ctx.get().lookID,31);canvas.events.pointercancel(e(31,100,625));
+stick.dataset={movement:'fixed'};canvas.events.pointerdown(e(32,300,625));assert.equal(ctx.get().stickID,null);canvas.events.pointercancel(e(32,300,625));
+stick.events.pointerdown(e(33,340,726));assert.equal(ctx.get().stickID,33);assert.equal(stick.style.translate,'');stick.events.pointerup(e(33,340,726));
+console.log('PASS mirrored floating ownership, visual translation, opposite-side selection and fixed-mode direct stick.');

@@ -354,7 +354,9 @@ chargeControl.checked=preferences.forgeCharge===true;
 chargeControl.addEventListener('change',()=>{clearAttackInput();remember('forgeCharge',chargeControl.checked);});
 const equip=by('equipWeapon'), enemyType=by('enemyType'), attack=by('attack'), combatCue=by('combatCue');
 const attackButtons=[attack,by('attackAlt1'),by('attackAlt2')];
+const HUD_PROTOCOL_NAMES=Object.freeze({sparks:'Moths',halo:'Halo',arc:'Lance',flux:'Pin',shell:'Shell',waltz:'Waltz'});
 const attackLabels=[by('attackName'),by('attackAltName1'),by('attackAltName2')];
+const attackCosts=[by('attackCost'),by('attackAltCost1'),by('attackAltCost2')];
 const attackChoices=by('attackChoices');
 const weaponTips={rivet:'Balanced one-handed sweep',anvil:'Slow, heavy two-handed overhead',survey:'Long two-handed line',weavers:'Quick paired sweep at close range',aegis:'Short shield bash · no guard'};
 const escapeTips={nod:'Leave the front arc',sweep:'Leave the arc',slam:'Step off the ring',vent:'Leave the marked area',paired:'Leave the arc',thrust:'Step off the line',rail:'Leave the rails',brace:'Leave the marked area',fold:'Leave the marked area'};
@@ -423,7 +425,7 @@ function setWeapon(id){
   const button=attackButtons[i];const move=arsenalMoveFor(id,i);const cast=entry.spells?.[i];
   button.dataset.link='';button.dataset.linkName='';button.dataset.charge='';
   button.setAttribute('aria-label',(cast?abilityName(cast):move.name)+' with '+entry.name);
-  attackLabels[i].textContent=cast?({sparks:'Moths',halo:'Halo',arc:'Lance',flux:'Pin',shell:'Shell',waltz:'Waltz'}[cast]??abilityName(cast)):move.short;
+  attackLabels[i].textContent=cast?(HUD_PROTOCOL_NAMES[cast]??abilityName(cast)):move.short;
  }
  return true;
 }
@@ -634,7 +636,7 @@ const fieldTargets=()=>practice.mode==='annex'?EMPTY:combatMode()?(lab.mob&&lab.
 const EMPTY=Object.freeze([]);
 const fixedBounds=()=>arena.radius-.63;
 const drillIndex=by('drillIndex'),drillDots=by('drillState'),objective=by('objective'),practiceLive=by('practiceLive');
-const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),reserveMeter=by('stamina');
+const practiceDialog=by('practiceDialog'),rollReadiness=by('rollReadiness'),reserveMeter=by('stamina'),reserveValue=by('reserveValue');
 const isPaused=()=>!gameplayReady||graphicsPaused||by('report').open||by('touchLayoutEditor').open||practiceDialog.open||modelIndex>=0;
 const track=by('stamina').querySelector('b'), status=by('status'), goal=by('goal');
 const keys=new Set(),stick=by('stick'),knob=by('knob'),rollButton=by('roll'),orbitButton=by('orbit');
@@ -681,23 +683,37 @@ function dragStick(e){
  stickX=x;stickZ=z;knob.style.transform='translate('+(x*stickRange*.79)+'px,'+(-z*stickRange*.79)+'px)';
 }
 function releaseCapture(target,id){if(id!==null&&target?.hasPointerCapture?.(id))target.releasePointerCapture(id);}
+function touchSafeRect(){
+ const r=typeof document!=='undefined'?document.getElementById('touchLayoutSafe')?.getBoundingClientRect():null;
+ return r?.width>0&&r?.height>0?r:{left:0,top:0,width:innerWidth,height:innerHeight};
+}
+function leftMovementSide(r=stick.getBoundingClientRect()){
+ const safe=touchSafeRect();return r.left+r.width*.5<=safe.left+safe.width*.5;
+}
+function floatingMovementPoint(e){
+ const r=touchSafeRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ return stick.dataset?.movement!=='fixed'&&x>=0&&x<=r.width&&y>r.height*.43&&y<=r.height&&
+  (leftMovementSide()?x<r.width*.45:x>r.width*.55);
+}
 function startStick(e,owner,origin=e){
- if(stickID!==null||e.button>0)return;
+ if(stickID!==null||e.button>0||isPaused())return;
  const r=stick.getBoundingClientRect();
  if(!r.width)return;
  const cx=r.left+r.width*.5,cy=r.top+r.height*.5;
  stickID=e.pointerId;stickOwner=owner;stickRange=r.width*.37;
- stickOriginX=e.pointerType==='touch'?origin.clientX:cx;
- stickOriginY=e.pointerType==='touch'?origin.clientY:cy;
- // Clamp the artwork only; analog zero always remains under the resting thumb.
- const minX=cx-(r.left-Math.max(8,r.left-7));
- const minY=r.height*.5+8,maxY=innerHeight-r.height*.5-12;
- if(e.pointerType==='touch')stick.style.transform='translate('+(Math.max(minX,stickOriginX)-cx)+'px,'+(Math.max(minY,Math.min(maxY,stickOriginY))-cy)+'px)';
- stick.classList.add('held');owner.setPointerCapture(e.pointerId);dragStick(e);e.preventDefault();
+ const floating=e.pointerType==='touch'&&stick.dataset?.movement!=='fixed';
+ stickOriginX=floating?origin.clientX:cx;
+ stickOriginY=floating?origin.clientY:cy;
+ // Clamp artwork to the safe viewport on both sides. The logical analog
+ // zero remains under the resting thumb, even when the art hits an edge.
+ const safe=touchSafeRect(),minX=safe.left+r.width*.5,maxX=safe.left+safe.width-r.width*.5;
+ const minY=safe.top+r.height*.5,maxY=safe.top+safe.height-r.height*.5;
+ if(floating)stick.style.translate=(Math.max(minX,Math.min(maxX,stickOriginX))-cx)+'px '+(Math.max(minY,Math.min(maxY,stickOriginY))-cy)+'px';
+ stick.classList.add('held');try{owner.setPointerCapture(e.pointerId);}catch{clearStick();return;}dragStick(e);e.preventDefault();
 }
 function clearStick(){
  const id=stickID,owner=stickOwner;stickID=null;stickOwner=null;
- stickX=stickZ=0;knob.style.transform='';stick.style.transform='';stick.classList.remove('held');releaseCapture(owner,id);
+ stickX=stickZ=0;knob.style.transform='';stick.style.translate='';stick.classList.remove('held');releaseCapture(owner,id);
 }
 function clearLook(release=true){const id=lookID;lookID=null;lookStarted=false;lookLock=null;tapHit=null;floatingTap=false;if(release)releaseCapture(canvas,id);}
 function clearRoll(){const id=rollID;rollID=null;rollButton.classList.remove('held');releaseCapture(rollButton,id);}
@@ -753,7 +769,7 @@ function pickTap(e){
 canvas.addEventListener('pointerdown',e=>{
  if(e.button>0||e.pointerId===stickID||e.pointerId===lookID)return;
  if(modelIndex<0&&isPaused())return;
- const floating=modelIndex<0&&e.pointerType==='touch'&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.43&&stickID===null;
+ const floating=modelIndex<0&&e.pointerType==='touch'&&floatingMovementPoint(e)&&stickID===null;
  const hit=modelIndex<0?pickTap(e):null;
  if(floating&&!hit){startStick(e,canvas);return;}
  if(lookID!==null)return;
@@ -802,11 +818,11 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 });
 const attackKeys=Object.freeze({KeyJ:0,KeyK:1,KeyL:2});
 const recognized=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyR','KeyQ','KeyE','KeyF','KeyJ','KeyK','KeyL','KeyC']);
-addEventListener('keydown',e=>{if(motionCompare.open){if(e.code==='Escape'){e.preventDefault();toggleModels();}return;}if(!gameplayReady||graphicsPaused||by('report').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
+addEventListener('keydown',e=>{if(motionCompare.open){if(e.code==='Escape'){e.preventDefault();toggleModels();}return;}if(!gameplayReady||graphicsPaused||by('report').open||by('touchLayoutEditor').open||practiceDialog.open||e.target?.tagName==='SELECT'||!recognized.has(e.code)||(e.code==='Space'&&e.target instanceof HTMLButtonElement))return;
  e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)queueRoll();if(!e.repeat){const slot=attackKeys[e.code];if(slot!==undefined)requestAttack(slot);}if(e.code==='KeyC'&&!e.repeat)castAction();if(e.code==='KeyR'&&!e.repeat)restart();if(e.code==='KeyF'&&!e.repeat)toggleLock();if(locked&&!e.repeat&&(e.code==='KeyQ'||e.code==='KeyE'))changeTarget(e.code==='KeyE'?1:-1);});
 addEventListener('keyup',e=>keys.delete(e.code));
 function clearAttackInput(){
- const id=attackID,owner=attackOwner;attackID=null;attackOwner=null;clearForgeCharge(forgeCharge);releaseCapture(owner,id);
+ const id=attackID,owner=attackOwner;attackID=null;attackOwner=null;owner?.classList?.remove('held');clearForgeCharge(forgeCharge);releaseCapture(owner,id);
 }
 function clearInput(){chargePerformance.reset();if(rollQueued||combatInput.action==='roll')traceDodge(firstDodge,'cancel',performance.now());keys.clear();clearStick();clearLook();clearRoll();clearOrbit();clearAttackInput();clearBuffer(combatInput);rollQueued=false;attackQueued=false;attackSlot=0;attackCharged=false;cancelAnnexCast(annex);protocol.pending=null;}
 function requestAttack(slot,charged=false){
@@ -821,7 +837,7 @@ attackButtons.forEach((button,slot)=>{
   const focus=!!focusIds(),willHold=!focus&&chargeControl.checked&&slot===2&&spellMode(practice.mode);
   // Focus shortcuts fire on release; a canceled touch never spends reserve.
   if(!focus&&(willHold?!beginForgeCharge(forgeCharge,e.pointerId,lab.weapon,performance.now()/1000):!requestAttack(slot)))return;
-  attackID=e.pointerId;attackOwner=button;
+  attackID=e.pointerId;attackOwner=button;button.classList.add('held');
   try{button.setPointerCapture(e.pointerId);}catch{clearAttackInput();}
   e.preventDefault();
  });
@@ -843,8 +859,16 @@ addEventListener('blur',()=>{motionTrace.clear();clearInput();});addEventListene
 document.addEventListener('visibilitychange',()=>{motionTrace.clear();clearInput();playerHitArt.reset();prev=performance.now();if(document.hidden){cancelAoe(protocol);traceDodge(firstDodge,'hidden',prev);}accum=0;});
 addEventListener('pageshow',e=>{if(e.persisted){cancelAoe(protocol);motionTrace.clear();clearInput();accum=0;prev=performance.now();viewSnap=true;}});
 const key=(a,b)=>keys.has(a)||keys.has(b);
-const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote');
-let protocolId=allSpellId(preferences.protocolId),protocol=makeAllSpellState();
+const protocolSelect=by('protocolSelect'),protocolCast=by('protocolCast'),protocolNote=by('protocolNote'),protocolName=by('protocolName');
+let protocolId=allSpellId(preferences.protocolId),protocol=makeAllSpellState(),hudCooldownPeak=0;
+function paintHudCooldown(button,remaining,peak){
+ const step=remaining>0&&peak>0?Math.min(24,Math.ceil(24*remaining/peak)):0;
+ if(button.dataset.cooldownStep!==String(step)){
+  button.dataset.cooldownStep=String(step);button.style.setProperty?.('--cooldown-angle',String(step*15)+'deg');
+ }
+}
+function hudCost(el,label){if(el&&el.textContent!==label)el.textContent=label;}
+
 for(const [id,spec] of Object.entries(AOE_SPELLS))addOption(protocolSelect,id,spec.name);
 const castPerformance=makeAllCastArt(),armoryCastPerformance=makeAllCastArt(),castFocusPoint=new T.Vector3();
 const drawProtocol=spellVisuals(T,world),drawAoe=aoeVisuals(T,world);
@@ -899,6 +923,7 @@ function paintCombat(){
   if(focus){
    const spec=ALL_SPELLS[focus[i]],targetReady=!spec.reach||!!(m?.hp&&locked===mob.target&&Math.hypot(mob.target.x-state.x,mob.target.z-state.z)<=spec.reach),ready=String(able&&targetReady&&!combatant.attack&&protocol.cooldown<=0&&!protocol.aoe&&state.stamina>=spec.cost);
    if(button.dataset.ready!==ready)button.dataset.ready=ready;
+   hudCost(attackCosts[i],protocol.cooldown>0?Math.ceil(protocol.cooldown)+'s':spec.cost+' R');paintHudCooldown(button,protocol.cooldown,hudCooldownPeak);
    continue;
   }
   const charge=i===2?forgeChargeCue(forgeCharge,performance.now()/1000):null;
@@ -906,12 +931,16 @@ function paintCombat(){
    const chargeLabel=charge?(charge.ready?'release':'holding'):'';
    if(button.dataset.charge!==chargeLabel){button.dataset.charge=chargeLabel;attackLabels[i].textContent=chargeLabel==='release'?'Release':chargeLabel==='holding'?'Charging':activeMoveFor(i).short;}
   }
-  const link=able&&!lab.drill?forgeLink(combatant,lab.weapon,i):null;
+  const chargedMove=charge?.ready?arsenalMove(lab.equipment,forgeChargedMoveFor(lab.weapon,i)??forgeMoveFor(lab.weapon,i)):null;
+  const baseMove=lab.drill?WEAPONS[lab.weapon]:activeMoveFor(i);
+  const link=able&&!lab.drill&&!chargedMove?forgeLink(combatant,lab.weapon,i):null;
   const wait=link?forgeLinkWait(combatant,lab.weapon,i):Infinity;
   const affordLink=!!link&&state.stamina>=activeLinkMove(link).cost;
   const cue=String(affordLink&&wait<=.12);
-  const ready=String(canAttack&&state.stamina>=activeMoveFor(i).cost||affordLink&&wait<=0);
+  const costMove=chargedMove??(affordLink&&wait<=.12?activeLinkMove(link):baseMove);
+  const ready=String(canAttack&&state.stamina>=(chargedMove??baseMove).cost||affordLink&&wait<=0);
   if(button.dataset.ready!==ready)button.dataset.ready=ready;
+  hudCost(attackCosts[i],costMove.cost+' R');paintHudCooldown(button,0,0);
   if(button.dataset.link!==cue||cue==='true'&&button.dataset.linkName!==link.move.name){
    button.dataset.link=cue;
    button.dataset.linkName=cue==='true'?link.move.name:'';
@@ -1564,13 +1593,19 @@ function render(now){
   const note=annexCastStatus(annex);if(castNote.textContent!==note)castNote.textContent=note;
   if(castButton.dataset.phase!==annex.phase)castButton.dataset.phase=annex.phase;
  }
+ hudCooldownPeak=protocol.cooldown>0?Math.max(hudCooldownPeak,protocol.cooldown):0;
  const protocolActive=spellMode(practice.mode)&&modelIndex<0;
  protocolCast.hidden=!protocolActive;
  if(protocolActive){
   const spec=ALL_SPELLS[protocolId],cost=protocol.pending?'Hold':protocol.cooldown>0?Math.ceil(protocol.cooldown)+'s':spec.cost+' R';
-  const label=spec.name+' · '+cost;
+  const label='Cast '+spec.name+' · '+cost;
   if(protocolCast.dataset.readout!==label){protocolCast.dataset.readout=label;protocolCast.setAttribute('aria-label',label);}
   if(by('protocolReadout').textContent!==cost)by('protocolReadout').textContent=cost;
+  hudCost(protocolName,HUD_PROTOCOL_NAMES[protocolId]??'CAST');
+  const targetReady=!spec.reach||!!(lab.mob?.actor.hp&&locked===lab.mob.target&&Math.hypot(lab.mob.target.x-state.x,lab.mob.target.z-state.z)<=spec.reach);
+  const ready=String(!!combatant.hp&&!protocol.pending&&protocol.cooldown<=0&&!protocol.aoe&&!combatant.attack&&state.rollTime===null&&!rollQueued&&!attackQueued&&!forgeCharge.hold&&state.stamina>=spec.cost&&targetReady);
+  if(protocolCast.dataset.ready!==ready)protocolCast.dataset.ready=ready;
+  paintHudCooldown(protocolCast,protocol.cooldown,hudCooldownPeak);
  }
  let castFocus=null;
  const shownProtocol=castPreview?.protocol??protocol,shownPlayer=castPreview?.player??state,shownId=castPreview?armoryIds[armoryIndex]:lab.equipment,shownFamily=arsenalFamily(shownId),showProtocol=protocolActive||!!castPreview;
@@ -1600,7 +1635,7 @@ function render(now){
  if(rollButton.dataset.go!==pulse)rollButton.dataset.go=pulse;
  if(rollReadiness.textContent!==readiness)rollReadiness.textContent=readiness;
  const reserve=String(Math.round(state.stamina)),bar='scaleX('+(Number(reserve)/100)+')';
- if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);}
+ if(track.style.transform!==bar){track.style.transform=bar;reserveMeter.setAttribute('aria-valuenow',reserve);hudCost(reserveValue,reserve);}
  const ready=String(readiness==='Ready');if(rollButton.dataset.ready!==ready)rollButton.dataset.ready=ready;
  const visualTime=comparing?motionCompare.lightTime:elapsed;
  arena.update?.(visualTime);mistMaterial.uniforms.time.value=visualTime;

@@ -20,6 +20,29 @@ export const TOUCH_LAYOUT_CONTROLS=Object.freeze([
 ]);
 const specs=new Map(TOUCH_LAYOUT_CONTROLS.map(x=>[x.id,x]));
 const limit=(x,min,max)=>Math.max(min,Math.min(max,x));
+// Original, corner-anchored Forge Arc: one deterministic geometry contract
+// serves the live field, hidden controls and the editor. All dimensions CSS px.
+export const TOUCH_HUD_SCHEMES=Object.freeze(['forge','mirror','classic']);
+export function forgeTouchLayout(w,h,mirror=false){
+ const out={},compact=w<350||h<330;
+ const add=(id,x,y,size)=>{out[id]=fitTouchControl({x:(mirror?w-x:x)/w,y:y/h,size},w,h);};
+ const sizes=compact?{stick:76,main:64,roll:60,alt:48,util:44}:{stick:84,main:70,roll:66,alt:52,util:48};
+ const {stick,main,roll,alt,util}=sizes;
+ const bot=Math.max(main,roll)/2+9, right=roll/2+9, mainX=right+roll/2+main/2+11;
+ const upper=bot+main/2+alt/2+9, rail=upper+alt/2+util/2+9;
+ add('stick',stick/2+10,h-stick/2-11,stick);
+ add('orbit',util/2+10,h-stick-11-util/2-11,util);
+ add('roll',w-right,h-bot,roll);add('attack',w-mainX,h-bot,main);
+ add('attackAlt1',w-mainX,h-upper,alt);add('attackAlt2',w-right,h-upper,alt);
+ add('protocolCast',w-right,h-rail,util);add('cast',w-right,h-rail,util);
+ add('lock',w-right-util-10,h-rail,util);add('cycle',w-right-2*(util+10),h-rail,util);
+ return out;
+}
+export function cleanTouchHud(data,saved){
+ const raw=data?.hud;
+ const scheme=side=>TOUCH_HUD_SCHEMES.includes(raw?.[side])?raw[side]:Object.keys(saved[side]).length?'classic':'forge';
+ return {portrait:scheme('portrait'),landscape:scheme('landscape'),opacity:limit(Number.isFinite(raw?.opacity)?Math.round(raw.opacity):100,72,100),movement:raw?.movement==='fixed'?'fixed':'floating'};
+}
 export function cleanTouchLayout(data){
  const out={portrait:{},landscape:{}};
  for(const orientation of Object.keys(out))for(const [id,p] of Object.entries(data?.[orientation]??{})){
@@ -50,6 +73,14 @@ export function touchLayoutConflict(id,p,all,w,h){
  return null;
 }
 
+// Reflow only an incompatible modern custom anchor set when viewport size
+// changes. Never overwrite the saved coordinates. Classic stays v1-compatible.
+export function resolveForgeAnchors(w,h,scheme,overrides={}){
+ const preset=forgeTouchLayout(w,h,scheme==='mirror'),points={...preset};
+ for(const id of Object.keys(preset))if(overrides[id])points[id]=fitTouchControl(overrides[id],w,h);
+ const conflict=Object.entries(points).some(([id,p])=>touchLayoutConflict(id,p,points,w,h)!==null);
+ return {points:conflict?preset:points,fallback:conflict};
+}
 export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  const get=id=>doc.getElementById(id),dialog=get('touchLayoutEditor'),edit=get('editTouchLayout');
  if(!dialog?.querySelector||!edit?.addEventListener||typeof globalThis.getComputedStyle!=='function')return;
@@ -57,10 +88,11 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  try{storage??=globalThis.localStorage;}catch{}
  const select=get('touchLayoutControl'),scale=get('touchLayoutSize'),readout=get('touchLayoutReadout');
  const heading=get('touchLayoutOrientation'),status=get('touchLayoutStatus');
- let saved=cleanTouchLayout(null);
+ let saved=cleanTouchLayout(null),hud=cleanTouchHud(null,saved);
  const key='iron-arena-touch-layout-v1';
- try{saved=cleanTouchLayout(JSON.parse(storage?.getItem(key)??'null'));}catch{}
- let draft=null,active=TOUCH_LAYOUT_CONTROLS[0].id,points={},defaults={},drag=null;
+ try{const raw=JSON.parse(storage?.getItem(key)??'null');saved=cleanTouchLayout(raw);hud=cleanTouchHud(raw,saved);}catch{}
+ const preset=get('touchLayoutPreset'),opacity=get('touchLayoutOpacity'),opacityValue=get('touchLayoutOpacityValue'),movement=get('touchLayoutMovement');
+ let draft=null,draftHud=null,active=TOUCH_LAYOUT_CONTROLS[0].id,points={},defaults={},drag=null;
  const nodes=new Map();
  const screen=()=>{
   const r=safe.getBoundingClientRect();
@@ -68,19 +100,28 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  };
  function clearOverrides(){
   for(const {id} of TOUCH_LAYOUT_CONTROLS){
-   const el=get(id);el?.classList.remove('touch-relocated');
+   const el=get(id);el?.classList.remove('touch-relocated');el?.classList.remove('touch-anchored');el?.removeAttribute?.('data-compact');
    for(const property of ['--touch-x','--touch-y','--touch-size'])el?.style.removeProperty(property);
   }
  }
+ function place(id,entry,r,w,h,custom){
+  const el=get(id),p=fitTouchControl(entry,w,h);if(!el)return;
+  el.style.setProperty('--touch-x',(r.left+p.x*w).toFixed(2)+'px');
+  el.style.setProperty('--touch-y',(r.top+p.y*h).toFixed(2)+'px');
+  el.style.setProperty('--touch-size',p.size+'px');el.setAttribute('data-compact',String(p.size<=48));el.classList.add(custom?'touch-relocated':'touch-anchored');
+ }
  function apply(){
   clearOverrides();
-  const {r,w,h,side}=screen();
-  for(const [id,entry] of Object.entries(saved[side])){
-   const el=get(id),p=fitTouchControl(entry,w,h);if(!el)continue;
-   el.style.setProperty('--touch-x',(r.left+p.x*w).toFixed(2)+'px');
-   el.style.setProperty('--touch-y',(r.top+p.y*h).toFixed(2)+'px');
-   el.style.setProperty('--touch-size',p.size+'px');el.classList.add('touch-relocated');
+  const {r,w,h,side}=screen(),scheme=hud[side];
+  const resolved=scheme==='classic'?null:resolveForgeAnchors(w,h,scheme,saved[side]);
+  if(resolved)for(const [id,p] of Object.entries(resolved.points))place(id,p,r,w,h,!resolved.fallback&&!!saved[side][id]);
+  for(const [id,p] of Object.entries(saved[side]))if(!resolved||!Object.hasOwn(resolved.points,id)){
+   get(id)?.classList.remove('touch-anchored');place(id,p,r,w,h,true);
   }
+  const game=get('game'),stick=get('stick');
+  game?.setAttribute('data-touch-layout-fallback',String(!!resolved?.fallback));
+  game?.style.setProperty('--touch-opacity',String(hud.opacity/100));
+  stick?.setAttribute('data-movement',hud.movement);
  }
  // When editing from a guided drill, the Combat control is hidden. Match
  // its real right-rail anchors rather than guessing from portrait fractions.
@@ -102,15 +143,18 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   // The actual controls stay inert under the modal.
   clearOverrides();
   defaults={};points={};
+  const scheme=draftHud[side],anchors=scheme==='classic'?{}:forgeTouchLayout(w,h,scheme==='mirror');
   for(const spec of TOUCH_LAYOUT_CONTROLS){
+   if(!get(spec.id))continue;
    const box=get(spec.id)?.getBoundingClientRect();
    const live=box?.width>0&&box?.height>0;
-   const r0=live?
-    {x:(box.left+box.width/2-r.left)/w,y:(box.top+box.height/2-r.top)/h,size:Math.max(box.width,box.height)}:(hiddenRightRailDefault(spec.id,r,w,h)??spec);
+   const r0=anchors[spec.id]??(live?
+    {x:(box.left+box.width/2-r.left)/w,y:(box.top+box.height/2-r.top)/h,size:Math.max(box.width,box.height)}:(hiddenRightRailDefault(spec.id,r,w,h)??spec));
    defaults[spec.id]=fitTouchControl(r0,w,h);
    points[spec.id]=fitTouchControl(draft[side][spec.id]??defaults[spec.id],w,h);
   }
   heading.textContent=side==='landscape'?'Landscape':'Portrait';
+  if(preset)preset.value=scheme;if(opacity)opacity.value=String(draftHud.opacity);if(opacityValue)opacityValue.textContent=draftHud.opacity+'%';if(movement)movement.value=draftHud.movement;
   apply();
  }
  function paint(){
@@ -123,6 +167,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
    el.style.width=(100*entry.size/w)+'%';el.style.height=(100*entry.size/h)+'%';
    // Only show controls that can coexist with the selected control.
    // Mode-specific buttons remain selectable from the list.
+   el.style.setProperty('--preview-opacity',String(draftHud.opacity/100));
    const a=specs.get(active).group,g=specs.get(id).group;
    const context=a==='all'||a==='field'?'combat':a;
    el.hidden=(g==='model'&&context!=='model')||
@@ -134,7 +179,9 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  }
  function choose(id){
   if(!specs.has(id))return;
-  active=id;status.textContent='Drag the highlighted icon, or use the size slider.';paint();
+  active=id;const {w,h,side}=screen(),scheme=draftHud[side];
+  status.textContent=scheme!=='classic'&&resolveForgeAnchors(w,h,scheme,draft[side]).fallback?
+   'Saved anchors overlap at this screen size. The live preset is used temporarily; adjust or reset before saving.':'Drag the highlighted icon, tap a free spot, or use the size slider.';paint();
  }
  function set(next){
   if(!draft)return false;
@@ -146,6 +193,7 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   status.textContent=specs.get(active).label+' updated. Save to apply.';paint();return true;
  }
  for(const spec of TOUCH_LAYOUT_CONTROLS){
+  if(!get(spec.id))continue; // tolerate obsolete v1 saved IDs without showing phantom buttons
   const option=doc.createElement('option');option.value=spec.id;option.textContent=spec.label;select.append(option);
   const b=doc.createElement('button');b.type='button';b.textContent=({
    stick:'✥',orbit:'↻',roll:'ROLL',attack:'ATK',attackAlt1:'2',attackAlt2:'3',cast:'CAST',protocolCast:'CAST',
@@ -172,10 +220,15 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
   });
   area.append(b);nodes.set(spec.id,b);
  }
- function cancel(){if(!draft)return;draft=null;drag=null;dialog.close();pause();apply();report.showModal();edit.focus();}
+ area.addEventListener('click',e=>{
+  if(!draft||drag||e.target!==area)return;
+  const r=area.getBoundingClientRect();
+  if(r.width>0&&r.height>0)set({...points[active],x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});
+ });
+ function cancel(){if(!draft)return;draft=null;draftHud=null;drag=null;dialog.close();pause();apply();report.showModal();edit.focus();}
  dialog.addEventListener('cancel',e=>{e.preventDefault();cancel();});
  edit.addEventListener('click',()=>{
-  pause();draft=cleanTouchLayout(saved);
+  pause();draft=cleanTouchLayout(saved);draftHud={...hud};
   report.close();dialog.showModal();measure();choose(active);select.focus();
  });
  select.addEventListener('change',()=>choose(select.value));
@@ -183,13 +236,26 @@ export function installTouchLayout(doc,{pause=()=>{},storage}={}){
  get('touchLayoutCancel').addEventListener('click',cancel);
  get('touchLayoutReset').addEventListener('click',()=>{
   if(!draft)return;
-  const {side}=screen();draft[side]={};measure();paint();
+  const {side}=screen();draft[side]={};draftHud[side]='forge';measure();paint();
   status.textContent='Restored '+side+' defaults in the preview. Save to apply.';
+ });
+ preset?.addEventListener('change',()=>{
+  if(!draft||!TOUCH_HUD_SCHEMES.includes(preset.value))return;
+  const {side}=screen();draftHud[side]=preset.value;draft[side]={};measure();paint();
+  status.textContent='Preset preview: Save to apply, or Cancel to keep your layout.';
+ });
+ opacity?.addEventListener('input',()=>{
+  if(!draft)return;draftHud.opacity=limit(Math.round(Number(opacity.value)||100),72,100);opacityValue.textContent=draftHud.opacity+'%';
+  paint();status.textContent='Opacity preview. Save to apply.';
+ });
+ movement?.addEventListener('change',()=>{
+  if(!draft)return;draftHud.movement=movement.value==='fixed'?'fixed':'floating';
+  status.textContent='Movement preference ready to save.';
  });
  get('touchLayoutSave').addEventListener('click',()=>{
   if(!draft)return;
-  try{storage?.setItem(key,JSON.stringify(draft));}catch{status.textContent='Could not save this layout on this device.';return;}
-  saved=draft;cancel();
+  try{storage?.setItem(key,JSON.stringify({...draft,hud:draftHud}));}catch{status.textContent='Could not save this layout on this device.';return;}
+  saved=draft;hud=draftHud;cancel();
  });
  const refresh=()=>{if(draft){drag=null;measure();paint();}else apply();};
  globalThis.addEventListener('resize',refresh,{passive:true});

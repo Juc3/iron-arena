@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {cleanTouchLayout,fitTouchControl,installTouchLayout,sharesTouchView,TOUCH_LAYOUT_CONTROLS,touchLayoutConflict} from './dist/touch-layout.js';
+import {cleanTouchLayout,fitTouchControl,installTouchLayout,forgeTouchLayout,resolveForgeAnchors,cleanTouchHud,sharesTouchView,TOUCH_LAYOUT_CONTROLS,touchLayoutConflict} from './dist/touch-layout.js';
 const required=['stick','orbit','roll','attack','attackAlt1','attackAlt2','protocolCast','cast','practice','lock','cycle','audit','retryEndless','retryRail','modelExit','modelPrev','modelNext','playSwing'];
 assert.deepEqual(TOUCH_LAYOUT_CONTROLS.map(x=>x.id),required);
 const clean=cleanTouchLayout({landscape:{attack:{x:99,y:-2,size:10},noise:{x:1,y:1,size:120}},portrait:{stick:{x:0,y:0,size:500},roll:{x:'0',y:1,size:50}}});
@@ -35,18 +35,18 @@ assert(get('touchLayoutEditor').open&&!get('report').open);
 const select=get('touchLayoutControl');select.value='stick';select.ev.change();
 const slider=get('touchLayoutSize');slider.value='63';slider.ev.input();
 const stick=area.children[0];stick.ev.pointerdown({pointerId:1,button:0,clientX:123,clientY:385,preventDefault(){}});
-stick.ev.pointermove({pointerId:1,clientX:132,clientY:370});stick.ev.pointerup({pointerId:1});
+stick.ev.pointermove({pointerId:1,clientX:145,clientY:375});stick.ev.pointerup({pointerId:1});
 get('touchLayoutSave').ev.click();
 assert(get('report').open&&!get('touchLayoutEditor').open);assert(pauses>=2);
 assert.equal(JSON.parse(stored).portrait.stick.size,63);
-assert(JSON.parse(stored).portrait.stick.y<.88);
+assert(JSON.parse(stored).portrait.stick.y<forgeTouchLayout(372,792).stick.y);
 assert.equal(get('stick').style['--touch-size'],'63px');
 safe.rect={left:14,top:0,width:810,height:385};resize();assert(!get('stick').classList.contains('touch-relocated'));
 safe.rect={left:9,top:13,width:372,height:792};resize();assert(get('stick').classList.contains('touch-relocated'));
 get('editTouchLayout').ev.click();get('touchLayoutReset').ev.click();get('touchLayoutCancel').ev.click();
 assert(get('stick').classList.contains('touch-relocated'));
 get('editTouchLayout').ev.click();get('touchLayoutReset').ev.click();get('touchLayoutSave').ev.click();
-assert(!get('stick').classList.contains('touch-relocated'));
+assert(!get('stick').classList.contains('touch-relocated')&&get('stick').classList.contains('touch-anchored'));
 console.log('PASS touch editor: coverage, safe bounds, overlap block, drag, resize, persistence, cancel/reset and orientation separation.');
 
 // The editor can open from a mode where both controls are hidden. Its
@@ -64,10 +64,30 @@ for(const [w,h,left,right,bottom] of [[320,568,0,0,0],[390,844,0,0,34],[499,856,
   return {x:parseFloat(style.left)/100,y:parseFloat(style.top)/100,size:parseFloat(style.width)/100*safe.rect.width};
  };
  const cast=read('protocolCast'),lock=read('lock');
- assert(Math.abs((lock.y-cast.y)*safe.rect.height-66)<1e-7);
+ assert(Math.abs((lock.y-cast.y)*safe.rect.height)<1e-7);
+ assert(Math.abs(lock.x-cast.x)*safe.rect.width>=44);
  assert.equal(touchLayoutConflict('protocolCast',cast,{lock},safe.rect.width,safe.rect.height),null);
 }
 get('touchLayoutCancel').ev.click();
 const priorLayout={portrait:{roll:{x:.8,y:.75,size:65}},landscape:{lock:{x:.8,y:.2,size:59}}};
 assert.deepEqual(cleanTouchLayout(priorLayout),priorLayout);
-console.log('PASS right-rail Cast/Unlock separation at five phone viewports with safe areas; legacy layouts unchanged.');
+console.log('PASS Forge Arc Cast/Unlock separation at five phone viewports with safe areas; legacy layouts unchanged.');
+
+// Preset geometry, handedness, size and compatibility use one contract.
+const rects=[[310,558],[280,486],[365,657],[380,787],[420,872],[558,310],[657,365],[750,364],[814,409],[768,1024],[1024,768]];
+for(const [w,h] of rects)for(const mirrored of [false,true]){
+ const p=forgeTouchLayout(w,h,mirrored),other=forgeTouchLayout(w,h,!mirrored);
+ for(const [id,a] of Object.entries(p)){assert(a.size>=44);assert(a.x*w-a.size/2>=-1e-8&&a.x*w+a.size/2<=w+1e-8&&a.y*h-a.size/2>=-1e-8&&a.y*h+a.size/2<=h+1e-8);assert(Math.abs(a.x+other[id].x-1)<1e-8);assert.equal(touchLayoutConflict(id,a,p,w,h),null,id);}
+}
+assert.equal(cleanTouchHud(null,priorLayout).portrait,'classic');assert.equal(cleanTouchHud(null,{portrait:{},landscape:{}}).portrait,'forge');
+const savedOverlap={attack:{x:.30,y:.85,size:64},roll:{x:.50,y:.85,size:64}};
+const fallback=resolveForgeAnchors(320,568,'forge',savedOverlap);assert(fallback.fallback);assert.deepEqual(fallback.points,forgeTouchLayout(320,568));assert.equal(savedOverlap.attack.x,.30);
+safe.rect={left:9,top:13,width:372,height:792};resize();get('editTouchLayout').ev.click();get('touchLayoutPreset').value='mirror';get('touchLayoutPreset').ev.change();get('touchLayoutOpacity').value='72';get('touchLayoutOpacity').ev.input();get('touchLayoutMovement').value='fixed';get('touchLayoutMovement').ev.change();get('touchLayoutSave').ev.click();
+assert.equal(JSON.parse(stored).hud.portrait,'mirror');assert.equal(JSON.parse(stored).hud.opacity,72);assert.equal(JSON.parse(stored).hud.movement,'fixed');
+assert.equal(get('game').style['--touch-opacity'],'0.72');assert.equal(get('stick').attrs['data-movement'],'fixed');
+console.log('PASS 22 geometry cases, mirror, 44px min, collision fallback, v1 preservation and appearance/movement persistence.');
+
+get('editTouchLayout').ev.click();select.value='stick';select.ev.change();
+area.ev.click({target:area,clientX:190,clientY:240});get('touchLayoutSave').ev.click();
+assert.equal(JSON.parse(stored).portrait.stick.x,.5);assert.equal(JSON.parse(stored).portrait.stick.y,.5);
+console.log('PASS single-pointer tap placement without dragging.');
