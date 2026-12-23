@@ -218,12 +218,40 @@ export function makeFoundryMobs(T,scene,assets){
   const t={id,name,job:m.job,x,z,height,radius,range:13,group};
   targets.push(t);runtime.push({m,t,state:{},chains,casters,shell,feet:makeFootSolver(T,group,chains),wheels:pivot('wheel_').map(pedal),rotors:rotors.map(pedal),fins:fins.map(pedal)});
  }
- const contact=new T.InstancedMesh(
-  new T.PlaneGeometry(2,2),new T.ShaderMaterial({transparent:true,depthWrite:false,
-   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
-   fragmentShader:'varying vec2 v;void main(){vec2 p=(v-.5)*vec2(2.1,2.3);float k=max(0.,1.-dot(p,p));gl_FragColor=vec4(.055,.07,.06,.38*k*k);}'
+ // One pooled instance draw for the complete roster. Broad occlusion uses
+ // chassis volume; tight patches follow each rendered foot after animation.
+ const contactGeo=new T.PlaneGeometry(2,2),shadowMeta=new T.InstancedBufferAttribute(new Float32Array(targets.length*4),4);
+ const soleAttrs=Array.from({length:4},(_,i)=>{const a=new T.InstancedBufferAttribute(new Float32Array(targets.length*4),4);contactGeo.setAttribute('shadowFoot'+i,a);return a;});
+ contactGeo.setAttribute('shadowMeta',shadowMeta);
+ const contact=new T.InstancedMesh(contactGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,
+   vertexShader:`attribute vec4 shadowMeta,shadowFoot0,shadowFoot1,shadowFoot2,shadowFoot3;
+   varying vec2 v,worldXZ;varying vec4 meta,f0,f1,f2,f3;
+   void main(){v=uv;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);worldXZ=p.xz;meta=shadowMeta;f0=shadowFoot0;f1=shadowFoot1;f2=shadowFoot2;f3=shadowFoot3;gl_Position=projectionMatrix*viewMatrix*p;}`,
+   fragmentShader:`varying vec2 v,worldXZ;varying vec4 meta,f0,f1,f2,f3;
+   float foot(vec4 f){float h=max(f.z,0.);vec2 p=(worldXZ-f.xy)/(.16+h*.54);return f.w*.46*exp(-dot(p,p)*1.4-h*9.);}
+   void main(){vec2 p=(v-.5)*vec2(2.0,2.0);vec2 bodyP=p*max(meta.y,1.);float body=exp(-dot(bodyP,bodyP)*3.8)*meta.x;
+   float a=1.-(1.-body)*(1.-foot(f0))*(1.-foot(f1))*(1.-foot(f2))*(1.-foot(f3));
+   a*=1.-smoothstep(.78,1.,max(abs(p.x),abs(p.y)));gl_FragColor=vec4(vec3(.016,.021,.025),a);
+   #include <colorspace_fragment>
+   }`
   }),targets.length);
- contact.frustumCulled=false;scene.add(contact);const shadowPose=new T.Object3D();
+ contact.name='Machine contact occlusion';contact.frustumCulled=false;scene.add(contact);const shadowPose=new T.Object3D(),soleWorld=new T.Vector3();
+ function updateContacts(){
+  let shown=false;
+  for(let k=0;k<runtime.length;k++){
+   const r=runtime[k],visible=r.t.group.visible,air=r.m.type==='air';shown||=visible;
+   if(!visible){shadowMeta.setXYZW(k,0,0,0,0);for(const a of soleAttrs)a.setXYZW(k,0,0,0,0);continue;}
+   const p=r.t.group.position,scale=r.t.radius*(air?1.35:1.82);
+   shadowPose.position.set(p.x,.024,p.z);shadowPose.rotation.x=-PI/2;shadowPose.scale.setScalar(scale);shadowPose.updateMatrix();contact.setMatrixAt(k,shadowPose.matrix);
+   shadowMeta.setXYZW(k,air?.17/(1.+Math.max(0,p.y)*1.6):.32,air?1:1.82/1.08,0,0);
+   for(let i=0;i<soleAttrs.length;i++){
+    const limb=r.chains[i],a=soleAttrs[i];
+    if(!limb||air){a.setXYZW(k,0,0,0,0);continue;}
+    limb.foot.getWorldPosition(soleWorld);a.setXYZW(k,soleWorld.x,soleWorld.z,Math.max(0,soleWorld.y-limb.rest.y),1);
+   }
+  }
+  contact.visible=shown;contact.instanceMatrix.needsUpdate=true;shadowMeta.needsUpdate=true;for(const a of soleAttrs)a.needsUpdate=true;
+ }
  const xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0),zAxis=new T.Vector3(0,0,1),q=new T.Quaternion(),shellAngles=new T.Euler(),patrolMotion={};
  function spin(engine,ax,value){engine.n.quaternion.copy(engine.base).multiply(q.setFromAxisAngle(ax,value));}
  function update(t){
@@ -292,5 +320,5 @@ export function makeFoundryMobs(T,scene,assets){
   }
  }
  update(0);
- return {targets,update,presentCombat,shadowBudget,rigs:runtime};
+ return {targets,update,presentCombat,shadowBudget,updateContacts,rigs:runtime};
 }

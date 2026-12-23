@@ -37,19 +37,44 @@ export function makeArena(T, scene) {
  const coals=material(0x201515,{roughness:.96,emissive:0xa33512,emissiveIntensity:.24});
  const weatheredArches=lime.clone();weatheredArches.vertexColors=true;
  const texAudit={source:'Poly Haven Stone Block Wall (Amal Kumar, CC0)',maps:'procedural fallback',floor:'128 px procedural placeholder'};
- let bakedFloor=null;
+ let bakedFloor=null;const pendingDetails=[];let detailReady=0;
+ // Existing albedo remains the authority. Bind neutral PBR maps immediately
+ // so streamed surface detail does not trigger first-dodge shader variants.
+ function detailPlaceholder(pixel,repeat){
+  const c=document.createElement('canvas');c.width=c.height=2;const ctx=c.getContext('2d'),d=ctx.createImageData(2,2);
+  for(let i=0;i<4;i++)d.data.set(pixel,i*4);ctx.putImageData(d,0,0);
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.NoColorSpace;t.repeat.setScalar(repeat);t.anisotropy=2;t.minFilter=T.LinearMipmapLinearFilter;return t;
+ }
+ const detailPairs=new Map();
+ function assignDetails(id,mats,repeat,strength){
+  const normal=detailPlaceholder([128,128,255,255],repeat),rough=detailPlaceholder([255,255,255,255],repeat);
+  for(const m of mats){m.normalMap=normal;m.normalScale.setScalar(strength);m.roughnessMap=rough;}
+  detailPairs.set(id,[normal,rough]);
+ }
+ assignDetails('ash',[ash],15,.75);
+ assignDetails('masonry',[lime,dark,weatheredArches,clay],1,.58);
+ assignDetails('timber',[wood],1,.64);
+ assignDetails('forged',[rust,iron,brass],1,.56);
+ texAudit.detail='8 neutral PBR detail bindings';
  const presentMaps=[];
  const noteMap=name=>{presentMaps.push(name);texAudit.maps='local CC0 '+presentMaps.slice().sort().join(', ');};
  function applyBakedFloor(){
-   if(!bakedFloor)return false;
+   if(!bakedFloor){
+    if(!pendingDetails.length)return false;
+    const [t,image]=pendingDetails.shift();t.image=image;t.needsUpdate=true;detailReady++;texAudit.detail=detailReady+'/8 normal/roughness maps';return true;
+   }
    // Preserve the map already bound by the arena and exterior. Swapping only
    // its image needs no new shader program or sampler on the first dodge.
    slag.image=bakedFloor;slag.anisotropy=4;slag.needsUpdate=true;
-   texAudit.floor='768 px layered ash';bakedFloor=null;return true;
+   texAudit.floor='1024 px cinematic ash';bakedFloor=null;return true;
  }
  if(typeof Image!=='undefined' && typeof document!=='undefined') {
     const loader=new T.TextureLoader();
-    loader.load(new URL('./art-materials/foundry-ash.webp',import.meta.url).href,t=>{bakedFloor=t.image;t.dispose();},undefined,()=>{});
+    for(const [id,textures] of detailPairs)for(const [i,suffix] of ['normal.png','rough.webp'].entries()){
+      const url=new URL('./lighting/'+id+'-'+suffix,import.meta.url).href;
+      loader.load(url,t=>{if(t.image)pendingDetails.push([textures[i],t.image]);t.dispose();},undefined,()=>{});
+    }
+    loader.load(new URL('./lighting/ash-color.webp',import.meta.url).href,t=>{bakedFloor=t.image;t.dispose();},undefined,()=>{});
     function stream(name,color,done){
       const url=new URL('./roster/environment/stone-'+name+'.jpg',import.meta.url);
       loader.load(url.href,t=>{if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;done(t);photographed.needsUpdate=true;},undefined,()=>{});

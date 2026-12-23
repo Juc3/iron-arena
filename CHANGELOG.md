@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Graphics Lab (0.0.2, separate experimental rendering branch)
+- Two locally bundled CC0 captured HDR sources (day/night), lazy safe-frame PMREM, original weather and direct fallback. Four shared PBR normal/roughness pairs and richer 1024px ash-albedo texture; no arena geometry or collision changes.
+- Body-plus-articulated foot contact shadow treatment for hero and entire enemy roster; 2048px optional Detail shadow on touch. Existing fog, volumetric cloud approximation and gallery/weather cues remain.
+- Optional linear HDR bloom, spatial edge AA and ACES output. Detail-only opt-in depth-reprojected camera motion blur; reduced-motion, hard cuts and direct-render fallbacks. No true dynamic TAA or object motion blur claims. Original Foundry fresh default, prior saved preferences/styles preserved.
+- [Graphics research, audit and limits](research/graphics-overhaul-002.md) · [asset provenance](dist/lighting/SOURCES.md). Original R5 and live sites unaffected.
+
 ## 2026-12-22 — Arsenal R5 verified release (0.0.2 experimental branch)
 - Final fifteen original concept-derived models, reference-facing standalone Studio views, all twenty equipment selections, and three new area protocols. Original five and prior builds preserved.
 - R5e Arcana detail and exact cue positions; Carillon outer bell normals and side relief; native gzip Heavy packet transport with raw fallback; source-facing Eclipse viewer-only ordering.

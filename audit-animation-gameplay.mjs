@@ -18,7 +18,7 @@ function instrument(source){
  source=source.replace('function advance(){','function advance(){if(window.qaFreeze)return;');
  source=source.replace('requestAnimationFrame(render);if(document.hidden||graphicsPaused)return;','requestAnimationFrame(render);if(document.hidden||graphicsPaused||(window.qaFreeze&&!window.qaPoseRequested))return;if(window.qaFreeze)window.qaPoseRequested=false;');
  source=source.replace('const dt=Math.min(.062,Math.max(0,ms/1000));elapsed+=dt;','const dt=window.qaFreeze?1/60:Math.min(.062,Math.max(0,ms/1000));if(window.qaFreeze)elapsed=1+Math.max(0,window.qaPoseTime??0);else elapsed+=dt;');
- source=source.replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaCompositeDone=(window.qaCompositeDone??0)+1;}if(window.qaFreeze)window.qaPoseDone=(window.qaPoseDone??0)+1;');
+ source=source.replace('preferences.filmEffects!==false','false').replace("preferences.art??'original'","preferences.art??'ink-and-brass'").replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaCompositeDone=(window.qaCompositeDone??0)+1;}if(window.qaFreeze)window.qaPoseDone=(window.qaPoseDone??0)+1;');
  source=source.replace(/sky\.update\(visualTime,eye,state,\{[^;]+\);/,m=>'if(!loading.hidden||window.qaForceComposite)'+m);
  source=source.replace('silhouette.renderMask(renderer,eye);','if(!loading.hidden||window.qaForceComposite)silhouette.renderMask(renderer,eye);');
  if(source===original||!source.includes('window.qaCompositeDone'))throw Error('fixture route did not match renderer/advance');

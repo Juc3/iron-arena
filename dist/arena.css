@@ -329,3 +329,6 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #armoryConceptDialog::backdrop{background:#0a1319c9}
 #armoryConceptImage{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;margin:8px auto 0;background:#12191c}
 #armoryConceptClose{min-width:44px;min-height:44px}
+/* HDR compositing already gives a soft photographic shoulder. Keep the HUD
+   framing but avoid muddying every corner with twice the old vignette. */
+#view[data-cinematic="true"]~.grade{background:radial-gradient(ellipse at 50% 45%,transparent 48%,#0f13183d 100%),linear-gradient(180deg,#0b13165e,transparent 21%,transparent 78%,#0a12155c)}

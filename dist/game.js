@@ -79,9 +79,13 @@ try{const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');if(saved&&typeof
 const remember=(key,value)=>{preferences[key]=value;try{localStorage.setItem(prefKey,JSON.stringify(preferences));}catch{}};
 const motionAudit=runAudit();
 const touch=matchMedia('(pointer:coarse)').matches;
-let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null;
+let renderer,graphicsPaused=false,gameplayReady=false,motionTrace=null,post=null;
+let filmEnabled=preferences.filmEffects!==false,filmMotion=preferences.filmMotion===true,filmBudget=true;
 try{renderer=new T.WebGLRenderer({canvas,antialias:!touch,alpha:false,powerPreference:'high-performance'});}
 catch{loadingLabel.textContent='This preview needs WebGL 2. Try opening the link in Safari.';loadingMeter.hidden=true;reload.hidden=false;throw Error('WebGL 2 unavailable');}
+// This optional module never gates the playable renderer. The mock-renderer
+// simulation tests also intentionally retain their direct scene path.
+if(renderer.isWebGLRenderer)try{const {makeCinematicPost}=await import('./cinematic-post.js');post=makeCinematicPost(T,renderer);}catch{}
 canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault();graphicsPaused=true;gameplayReady=false;cancelAoe(protocol);motionTrace?.clear();traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
  screenWeather.draw(0,{visible:false});
@@ -95,7 +99,7 @@ canvas.addEventListener('webglcontextrestored',()=>{
  // Three restores its GPU caches before this handler (registered first).
  // Restart the rendering clock, never replay stale touches or apply catch-up.
  graphicsPaused=false;motionTrace?.clear();clearInput();accum=0;prev=performance.now();traceDodge(firstDodge,'restored',prev);viewSnap=true;
- sky.invalidateGPU?.();graphics.invalidateGPU?.();
+ sky.invalidateGPU?.();graphics.invalidateGPU?.();post?.invalidateGPU();
  reload.hidden=true;loadingLabel.textContent='RESTORING THE ARENA…';
 });
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.21;
@@ -144,17 +148,30 @@ atmosphereSelect.addEventListener('change',()=>{
 });
 function changeSky(id){
  const p=sky.setPreset(id);galleryLevel=p.arenaLights??0;midnightSubject=p.id==='foundry-midnight';gallery.setLevel(galleryLevel);
- styles?.apply();skySelect.value=p.id;by('skyDescription').textContent=p.description;remember('sky',p.id);
+ graphics.setWeather?.(p.id);styles?.apply();post?.resetHistory();skySelect.value=p.id;by('skyDescription').textContent=p.description;remember('sky',p.id);
 }
 changeSky(preferences.sky||sky.presets[0].id);
 skySelect.addEventListener('change',()=>changeSky(skySelect.value));
 const cutaway=installIsoCutaway(arena);
 body.position.y=1.04;hero.group.position.y=-1.04;body.add(hero.group);actor.add(body);world.add(actor);
-const contact=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.ShaderMaterial({
- transparent:true,depthWrite:false, uniforms:{},
- vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec2 v;void main(){vec2 p=(v-.5)*vec2(1.8,2.3);float f=max(0.,1.-dot(p,p)*3.7);gl_FragColor=vec4(.09,.063,.061, .50*f*f);}'
-}));contact.rotation.x=-Math.PI/2;contact.position.y=.023;world.add(contact);
+// One ground-plane draw: broad chassis occlusion plus two articulated sole
+// contacts. World-space shoe height controls density/spread through the gait
+// and roll, so raised feet never leave a stamped black shadow behind.
+const shoeUniforms={feet:{value:[new T.Vector4(),new T.Vector4()]},bodyHeight:{value:0},bodyYaw:{value:0}};
+const contact=new T.Mesh(new T.PlaneGeometry(3.1,3.1),new T.ShaderMaterial({
+ transparent:true,depthWrite:false,toneMapped:false,uniforms:shoeUniforms,
+ vertexShader:'varying vec2 localXZ;varying vec2 worldXZ;void main(){localXZ=position.xy;worldXZ=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec2 localXZ,worldXZ;uniform vec4 feet[2];uniform float bodyHeight,bodyYaw;
+ float sole(vec4 foot){vec2 p=worldXZ-foot.xy;float c=cos(foot.w),s=sin(foot.w);vec2 q=vec2(c*p.x-s*p.y,s*p.x+c*p.y);float h=max(0.,foot.z);
+ vec2 spread=vec2(.15,.275)+h*.58;float coverage=exp(-dot(q/spread,q/spread)*1.5);return coverage*.58*exp(-h*10.);}
+ void main(){float c=cos(bodyYaw),s=sin(bodyYaw);vec2 p=vec2(c*localXZ.x+s*localXZ.y,-s*localXZ.x+c*localXZ.y);
+ float d=dot(p/vec2(.54,.72),p/vec2(.54,.72));float body=.30*exp(-d*1.7)/(1.+4.*max(0.,bodyHeight));
+ float a=1.-(1.-body)*(1.-sole(feet[0]))*(1.-sole(feet[1]));a*=1.-smoothstep(1.25,1.50,max(abs(localXZ.x),abs(localXZ.y)));
+ gl_FragColor=vec4(vec3(.018,.021,.026),a);
+ #include <colorspace_fragment>
+ }`
+}));contact.rotation.x=-Math.PI/2;contact.position.y=.023;contact.name='Articulated sole contact occlusion';world.add(contact);
+const shadowFoot=new T.Vector3(),shadowForward=new T.Vector3();
 // Soft columns integrate a procedural density field over several sample rows.
 // This is an art-directed translucent approximation, not a full-scene volume.
 const haze=new T.Group();world.add(haze);
@@ -444,8 +461,8 @@ let comicOn=false;
 let totalDraws=0;
 const styleSelect=by('artStyle');
 for(const style of ART_STYLES){const o=document.createElement('option');o.value=style.id;o.textContent=style.label;styleSelect.append(o);}
-function setArtStyle(id){const style=styles.set(id);comicOn=style.id==='ink-and-brass';comic.set(comicOn);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);}
-setArtStyle(preferences.art??'ink-and-brass');
+function setArtStyle(id){const style=styles.set(id);comicOn=style.id==='ink-and-brass';comic.set(comicOn);styleSelect.value=style.id;by('styleDescription').textContent=style.description;remember('art',style.id);post?.resetHistory();}
+setArtStyle(preferences.art??'original');
 styleSelect.addEventListener('change',()=>{if(armoryStudioOn)exitArmoryStudio();setArtStyle(styleSelect.value);});
 // Optional inspection-only light: preserve the selected world style and
 // preferences. Lights are allocated once and attached only during review.
@@ -496,6 +513,7 @@ let armoryStudioOn=false,studioPrior=null,armoryRelicOn=false,relicPrior=null;
   if(on){
    if(armoryIndex<0||!arsenalIsNew(armoryIds[armoryIndex])||armorySelection.pending())return;
    if(!rebuildRelicDisplay())return;
+   post?.invalidateGPU();
    relicPrior={yaw:modelYaw,pitch:modelPitch,studio:armoryStudioOn};resetArmoryMotion();armoryRelicOn=true;relicScene.environment=world.environment??null;relicScene.environmentIntensity=.78;modelYaw=relicYawFor(armoryIds[armoryIndex]);modelPitch=.045;
    if(!armoryStudioOn)setArmoryStudio(true);
   }else{
@@ -567,7 +585,11 @@ const lockRingPaint=new T.ShaderMaterial({
   float band=smoothstep(.946,1.023,r);
   vec3 rgb=mix(vec3(.47,.014,.036),vec3(1.,.23,.26),band);
   rgb=mix(rgb,vec3(1.,.48,.42),pulse*.26);
-  gl_FragColor=vec4(rgb,edge*(.78+.17*pulse));
+  // The stored ramp is display-authored; convert to scene-linear for HDR
+  // targets and back at direct output. Signal remains unmistakably red.
+  vec3 linearRGB=mix(rgb/12.92,pow((rgb+.055)/1.055,vec3(2.4)),step(vec3(.04045),rgb));
+  gl_FragColor=vec4(linearRGB,edge*(.78+.17*pulse));
+  #include <colorspace_fragment>
  }`
 });
 const lockRing=new T.Mesh(new T.RingGeometry(.932,1.043,64),lockRingPaint);
@@ -644,7 +666,7 @@ function size(){const w=innerWidth,h=innerHeight;screenWeather.resize(w,h);let t
  scale=Math.max(.63,target);if(w!==lastW||h!==lastH||scale!==lastScale){renderer.setPixelRatio(scale);renderer.setSize(w,h,false);lastW=w;lastH=h;lastScale=scale;}
  if(camera.aspect!==w/h)presentedIso=null;
  camera.aspect=w/h;camera.fov=viewFov('third',camera.aspect);camera.updateProjectionMatrix();
- sky.setMode(mode);shadowAt=0;haze.visible=mode!=='steady';if(armoryIndex>=0)updateArmoryPanelFit();
+ sky.setMode(mode);graphics.setQuality?.(mode);post?.resetHistory();shadowAt=0;haze.visible=mode!=='steady';if(armoryIndex>=0)updateArmoryPanelFit();
 }
 addEventListener('resize',size,{passive:true});window.visualViewport?.addEventListener('resize',size,{passive:true});size();
 // A radial dead zone removes resting-thumb drift without losing analog pacing.
@@ -1160,8 +1182,8 @@ function frameStats(){
 }
 function paintAudit(){
  let f=frameStats();
- const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats();
- const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued'),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single scene pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
+ const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats(),fx=post?.stats();
+ const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued'),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single geometry pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('HDR load',g.hdrStatus??'fallback'),auditLine('Arena PBR detail',arena.audit.texture?.detail??'legacy'),auditLine('Cinematic post',fx?.active?fx.passes+' extra draws · '+fx.aa:mode==='auto'&&!filmBudget?'Auto budget fallback':fx?.reason??'direct'),auditLine('Post memory',fx?.active?fx.memoryMiB+' MiB est.':'none'),auditLine('Camera velocity blur',fx?.cameraBlur?'active':'off / no motion'),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
  auditLine('Roll commitment',ROLL.duration.toFixed(2)+' s · drill '+ROLL.distance.toFixed(2)+' m'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Outer Foundry',horizon.audit.batches+' scenery batches · no colliders'),auditLine('Frame rate · recent median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(activeProfile.hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Training rolls · this session',String(state.rolls))];
  if(practice.mode==='combat')items.push(auditLine('Route checks / deferrals',lab.checks+' / '+lab.deferrals),auditLine('Attack contacts / protected rolls',lab.hits+' / '+lab.dodges));
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
@@ -1294,11 +1316,15 @@ for(const [k,label] of [['bob','Camera bob '],['blur','Roll accent '],['trace','
 }
 lockBtn.addEventListener('click',toggleLock);
 switchBtn.addEventListener('click',()=>changeTarget());
+const filmSelect=by('filmEffects'),filmMotionSelect=by('filmMotion');
+filmSelect.value=filmEnabled?'on':'off';filmMotionSelect.value=filmMotion?'on':'off';
+filmSelect.addEventListener('change',()=>{filmEnabled=filmSelect.value==='on';filmBudget=true;remember('filmEffects',filmEnabled);post?.resetHistory();});
+filmMotionSelect.addEventListener('change',()=>{filmMotion=filmMotionSelect.value==='on';remember('filmMotion',filmMotion);post?.resetHistory();});
 const qualitySelect=by('quality');qualitySelect.value=mode;
 qualitySelect.addEventListener('change',()=>{
  const value=qualitySelect.value;
  if(!['auto','steady','detail'].includes(value))return;
- mode=value;remember('quality',mode);
+ mode=value;filmBudget=true;remember('quality',mode);
  activeProfile.frames.length=0;activeProfile.hitches=0;activeProfile.tuned=elapsed;size();
 });
 const debugSections=['Combat','Visuals','System'];
@@ -1342,6 +1368,9 @@ function render(now){
  if(mode==='auto'&&!reviewQuality&&state.rollTime===null&&!rollQueued&&!combatant.attack&&!attackQueued&&elapsed-activeProfile.tuned>4&&frames.length>60){
   activeProfile.tuned=elapsed;let old=activeProfile.scale,f=frameStats();if(f.p95>32)activeProfile.scale=Math.max(.65,old-.08);else if(f.p95<20)activeProfile.scale=Math.min(touch?.92:1.02,old+.04);
   if(old!==activeProfile.scale)size();
+  // Auto can shed post entirely after reaching its lower render-scale bound.
+  // It remains off for the session until the owner retries the setting.
+  if(activeProfile.scale<=.67&&f.p95>39&&filmBudget){filmBudget=false;post?.resetHistory();}
  }
  const playDt=dt*gameTempoForMode(practice.mode,gameTempo);
  if(!isPaused()){patrolTime+=playDt;if(!combatMode()&&practice.mode!=='annex')opponents.update(patrolTime);}
@@ -1442,7 +1471,15 @@ function render(now){
   moving:gait.data.move,x:state.x,z:state.z,rolling:!!r});
  presentComparisonCandidate();
  linkages.update({visible:actor.visible});
- contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
+ contact.visible=actor.visible;contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
+ if(contact.visible){
+  shoeUniforms.bodyYaw.value=actualHeading;shoeUniforms.bodyHeight.value=actor.position.y;
+  for(let i=0;i<hero.rig.legs.length;i++){
+   const ankle=hero.rig.legs[i].ankle;
+   ankle.localToWorld(shadowFoot.set(0,-.163,.05));ankle.localToWorld(shadowForward.set(0,-.163,.35));
+   shoeUniforms.feet.value[i].set(shadowFoot.x,shadowFoot.z,Math.max(0,shadowFoot.y),Math.atan2(shadowForward.x-shadowFoot.x,shadowForward.z-shadowFoot.z));
+  }
+ }
  const follow=viewSnap?1:1-Math.exp(-dt*(r?8:11));viewX+=(state.x-viewX)*follow;viewZ+=(state.z-viewZ)*follow;
  const isometric=modelIndex<0,eye=isometric||comparing?isoCamera:camera;
  const hardCut=viewSnap||isPaused()||document.hidden;
@@ -1507,6 +1544,7 @@ function render(now){
   const m=lab.mob,visibleTarget=modelIndex>=0?selected:m?.target;
   mobPose.draw({target:visibleTarget??null,frame:modelIndex<0?lab.mobFrame:null,time:elapsed,active:!!visibleTarget,camera:eye,reduced:reduce.matches,weight:modelIndex<0&&m?.actor.hp?m.weight:null,bodyId:m?.id});
  }
+ opponents.updateContacts?.();
  lockRing.visible=!!locked&&modelIndex<0;
  if(locked&&modelIndex<0){
   lockRing.position.set(locked.x,.034,locked.z);
@@ -1574,14 +1612,19 @@ function render(now){
  const surfaceSafe=!r&&!rollQueued&&!attackQueued&&!armoryMotion.frame&&!armoryMotion.cast&&
   (by('report').open||!combatant.attack&&!lab.mobFrame&&state.move<.08&&elapsed>1.8);
  if(!gameplayReady||surfaceSafe&&elapsed>=surfaceUploadAt){
-  const uploaded=armor.applyPending(1)||Number(arena.applyBakedFloor?.()??false);
+  const uploaded=armor.applyPending(1)||Number(arena.applyBakedFloor?.()??false)||(gameplayReady&&!armoryStudioOn&&!armoryRelicOn?Number(graphics.update?.()??false):0);
   if(uploaded)surfaceUploadAt=elapsed+.075;
  }
  if(!armoryRelicOn)sky.update(visualTime,eye,state,{deferRefresh:!!r,fogDepthScale:Math.pow(Math.min(1,18/(presentedIso?.distance??18)),.72)});
  contactFX.draw(isPaused()?0:dt,{reduced:reduce.matches,visible:inLab&&modelIndex<0,camera:eye});
  silhouette.update(comicOn&&hero.group.visible&&!comparing&&!armoryRelicOn,innerWidth,innerHeight,1.05);
  silhouette.renderMask(renderer,eye);
- if(armoryRelicOn)renderer.render(relicScene,eye);else renderer.render(world,eye);
+ const postEnabled=filmEnabled&&(mode!=='auto'||filmBudget)&&!armoryStudioOn&&!armoryRelicOn&&!comparing;
+ if(armoryRelicOn)renderer.render(relicScene,eye);
+ else if(post&&postEnabled&&mode!=='steady'&&!comicOn){post.render(world,eye,{mode,style:'foundry',enabled:true,reduced:reduce.matches,hardCut,motionBlur:filmMotion});}
+ else {post?.bypass(comicOn?'cel':mode==='steady'?'steady':!filmBudget&&mode==='auto'?'Auto budget fallback':'off');renderer.render(world,eye);}
+ const filmActive=String(!!post?.isActive?.()&&postEnabled&&mode!=='steady'&&!comicOn);
+ if(canvas.dataset.cinematic!==filmActive)canvas.dataset.cinematic=filmActive;
  if(r)traceDodge(firstDodge,'submitted',performance.now());
  const accent=isoRollAccent({rolling:!!r,rollPhase:r?.u??0,enabled:toggles.blur,reduced:reduce.matches,steady:mode==='steady',hardCut});
  const opacity=String(Math.round(14*accent)/100);

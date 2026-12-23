@@ -12,7 +12,7 @@ const server=createServer(async(req,res)=>{
  let data=await readFile(path);
  if(path.endsWith('/game.js')){
   // Skip repeated expensive software rasterization, but retain every real scene update and on-demand captures.
-  data=data.toString().replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaComposite=(window.qaComposite??0)+1;}').replace(/sky\.update\(visualTime,eye,state,\{[^;]+\);/,m=>'if(!loading.hidden||window.qaForceComposite)'+m).replace('silhouette.renderMask(renderer,eye);','if(!loading.hidden||window.qaForceComposite)silhouette.renderMask(renderer,eye);');
+  data=data.toString().replace('preferences.filmEffects!==false','false').replace("preferences.art??'original'","preferences.art??'ink-and-brass'").replace('renderer.render(world,eye);','if(!loading.hidden||window.qaForceComposite){renderer.render(world,eye);window.qaForceComposite=false;window.qaComposite=(window.qaComposite??0)+1;}').replace(/sky\.update\(visualTime,eye,state,\{[^;]+\);/,m=>'if(!loading.hidden||window.qaForceComposite)'+m).replace('silhouette.renderMask(renderer,eye);','if(!loading.hidden||window.qaForceComposite)silhouette.renderMask(renderer,eye);');
   data+="\nwindow.qaArmoryState=()=>({mode:armoryIndex,frame:armoryMotion.frame?.move?.action,variant:armoryMotion.frame?.presentationVariant,clock:armoryMotion.clock,hp:combatant.hp,weapon:lab.weapon});";
  }
  res.writeHead(200,{'Content-Type':mime[extname(path)]??'application/octet-stream'}).end(data);

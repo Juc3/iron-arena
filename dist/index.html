@@ -132,7 +132,11 @@
 <section class="debugSection" aria-labelledby="systemTitle">
 <h3 id="systemTitle">Performance</h3>
 <label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
-<p id="qualityNote" class="note debugFull">Auto adapts to this device. Use Steady if play stutters.</p>
+<p id="qualityNote" class="note debugFull">Auto adapts to this device. Detail also increases shadow map resolution. Steady uses the direct renderer.</p>
+<label for="filmEffects">Cinematic effects</label><select id="filmEffects" aria-describedby="filmEffectsNote"><option value="on">On · HDR bloom &amp; edge AA</option><option value="off">Off · Direct renderer</option></select>
+<p id="filmEffectsNote" class="note debugFull">Auto and Detail use conservative HDR bloom and spatial edge smoothing in PBR styles. Cel shading, Steady, and reference inspection stay direct. Auto can shed effects if the device slows down.</p>
+<label for="filmMotion">Camera motion blur</label><select id="filmMotion" aria-describedby="filmMotionNote"><option value="off">Off · Crisp motion</option><option value="on">On · Detail only</option></select>
+<p id="filmMotionNote" class="note debugFull">Small depth-aware camera-motion blur, not per-object motion blur. Reduced Motion always disables it.</p>
 </section>
 <section class="debugSection" aria-labelledby="tempoTitle">
 <h3 id="tempoTitle">Gameplay</h3>

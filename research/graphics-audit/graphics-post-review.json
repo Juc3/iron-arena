@@ -1,0 +1,257 @@
+[
+  {
+    "label": "auto",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "steady",
+    "active": false,
+    "passes": 0,
+    "reason": "steady",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "cel",
+    "active": false,
+    "passes": 0,
+    "reason": "cel",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "disabled",
+    "active": false,
+    "passes": 0,
+    "reason": "off",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "detail-first",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "camera-moved",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": true,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "hard-cut",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "after-hard-cut",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "reduced",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "landscape",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      844,
+      390
+    ],
+    "bloomResolution": [
+      211,
+      98
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  },
+  {
+    "label": "pixel-budget",
+    "active": false,
+    "passes": 0,
+    "reason": "framebuffer budget",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "no-hdr",
+    "active": false,
+    "passes": 0,
+    "reason": "HDR unavailable",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "incomplete-framebuffer",
+    "active": false,
+    "passes": 0,
+    "reason": "GPU fallback",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "fallback persists",
+    "active": false,
+    "passes": 0,
+    "reason": "GPU fallback",
+    "resolution": [
+      0,
+      0
+    ],
+    "bloomResolution": [
+      0,
+      0
+    ],
+    "cameraBlur": false,
+    "aa": "direct",
+    "memoryMiB": 0
+  },
+  {
+    "label": "GPU recovery",
+    "active": true,
+    "passes": 4,
+    "reason": "",
+    "resolution": [
+      390,
+      844
+    ],
+    "bloomResolution": [
+      98,
+      211
+    ],
+    "cameraBlur": false,
+    "aa": "spatial edge smoothing",
+    "memoryMiB": 4.1
+  }
+]
