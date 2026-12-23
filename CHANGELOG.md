@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Coliseum preproduction concepts
+
+- Two original full-resolution concept images archived in [concept-art/coliseum](concept-art/coliseum/README.md): The Ashen Basilica (warm Roman forge cathedral) and The Eclipse Crucible (moonlit mechanical ruins). Both delivered for owner selection before modeling. Concept-only; no runtime, level, version or hosted build changes.
+
 ## 2026-12-23 UTC — Effects Lab locomotion, stamina and speed trails
 
 - [Verified branch commit](https://github.com/Juc3/iron-arena/commit/c0641b0a4ffc2253582512cb11ad5c3833b938d4): full-speed forward steps increased from 0.5225 m to 0.760 m (+45.5%) at unchanged travel speed, with a smoothly blended analog walk/jog/run gait, direction-sensitive foot placement and boundary-aware corrections. Stamina capacity increased from 100 to 200 while health, individual costs and regeneration rate stay unchanged; eight consecutive rolls instead of four. Subtle six-ribbon wind contrails follow full-speed movement in one pooled draw; suppressed when blocked, rolling or reduced motion is enabled.
