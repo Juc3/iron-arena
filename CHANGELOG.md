@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-22 — Graphics Lab (0.0.2, experimental)
+
+- Separate R5-derived [graphics-overhaul branch](https://github.com/Juc3/iron-arena/tree/lab/graphics-overhaul): measured daylight/night HDR lighting, new tiled PBR maps, articulated ground contact shadows, optional cinematic bloom and spatial AA, and depth-aware camera-motion blur on Detail. Main gameplay and existing releases are unchanged.
+- [Rendering research, quality presets and tradeoffs](https://github.com/Juc3/iron-arena/blob/lab/graphics-overhaul/research/graphics-overhaul-002.md) · [independent shader and lifecycle evidence](https://github.com/Juc3/iron-arena/tree/lab/graphics-overhaul/research/graphics-audit). Full moving-object TAA, local ray-traced reflections and physical iPhone performance remain unverified or unimplemented.
+
 ## 2026-12-22 — Arsenal Lab (0.0.2, R5 verified)
 
 - Concept-art-first 15-prop and area-effect research trial, based on the verified Animation Lab. Source and incremental changes: [lab/arsenal-mega](https://github.com/Juc3/iron-arena/tree/lab/arsenal-mega), [plan and audit gates](https://github.com/Juc3/iron-arena/blob/lab/arsenal-mega/research/arsenal-mega-plan.md).
