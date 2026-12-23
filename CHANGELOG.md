@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-23 UTC — Maximum quality and display cadence (0.0.2)
+- Quality-first startup: Maximum Detail, Ultra roster before first frame, 200% selected screen weather, cinematic bloom and camera-motion effects, lights and mounted trails on. One-time migration of older visual settings, then explicit opt-downs persist. Existing weather/style, selected equipment, controls, movement and combat tempo remain.
+- Higher native resolution up to 3× DPR/3.6M pixels and 4K directional shadows within GPU limits; 576×288 24-step clouds, 60 Hz screen weather, stronger bounded bloom and sharper cel mask. Detail chooses fidelity without automatic performance downshift. Ultra failure retains Standard with a retry notice; existing direct-path fallback and Reduce Motion remain.
+- Uncapped browser display callbacks with the original fixed 60 Hz simulation. 120 Hz presentation when supported, not an asserted hardware frame rate. [Quality decisions, primary sources and validation limits](research/maximum-graphics-002.md) · [independent startup/cadence audit](research/maximum-graphics-independent-002.md).
+
 ## 2026-12-23 UTC — Effects Lab (0.0.2, separate test branch)
 - Retired the five original starter weapon choices from the playable roster and Armory. Fresh loadout is Sunken Crown; legacy saved choices migrate to comparable relics. Rail & Glaive prepares Lantern Glaive before entering and restores the prior loadout afterward. Fifteen concept-derived relics remain: ten melee and five cast-only foci. The existing five motion/physics families and archived art are retained internally, not offered as equipment.
 - Original reference-inspired elemental presentation: six palettes, raised facet/particle/plume variants for Arc Moths and Kiln Halo, layered rotating Furnace Waltz ribbon, crossed Arc Lance bolt, segmented Temper Shell, and sharper cast cues, plus local asymmetric contact chips and smoke. Reduced Motion retains readable range cues and disables decorative movement. No extra fullscreen postprocessing pass or gameplay/damage/timing changes.

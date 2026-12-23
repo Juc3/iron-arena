@@ -96,7 +96,7 @@
 <h3 id="lookTitle">Art &amp; characters</h3>
 <label for="artStyle">Art style</label><select id="artStyle" aria-describedby="styleDescription"></select>
 <p id="styleDescription" class="note debugFull"></p>
-<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Standard (former High)</option><option value="detail">Ultra (2× Standard)</option></select>
+<label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Standard (former High)</option><option value="detail" selected>Ultra (2× Standard)</option></select>
 <p id="meshStatus" role="status" class="note debugFull"></p>
 <div class="debugActions debugFull"><button id="models">Inspect models</button></div>
 </section>
@@ -112,8 +112,8 @@
 <p id="screenWeatherDescription" class="note debugFull"></p>
 <div class="debugIntensity debugFull">
  <label for="screenWeatherIntensity">Screen weather intensity</label>
- <output id="screenWeatherLevel" for="screenWeatherIntensity" aria-hidden="true">100%</output>
- <input id="screenWeatherIntensity" type="range" min="0" max="200" step="5" value="100" aria-describedby="screenWeatherIntensityNote">
+ <output id="screenWeatherLevel" for="screenWeatherIntensity" aria-hidden="true">200%</output>
+ <input id="screenWeatherIntensity" type="range" min="0" max="200" step="5" value="200" aria-describedby="screenWeatherIntensityNote">
  <small id="screenWeatherIntensityNote" class="note">100% is the original look. This only affects screen weather.</small>
 </div>
 </section>
@@ -131,11 +131,11 @@
 <div class="debugPane" id="debugPaneSystem" hidden>
 <section class="debugSection" aria-labelledby="systemTitle">
 <h3 id="systemTitle">Performance</h3>
-<label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail">Detail</option></select>
-<p id="qualityNote" class="note debugFull">Auto adapts to this device. Detail also increases shadow map resolution. Steady uses the direct renderer.</p>
+<label for="quality">Graphics quality</label><select id="quality" aria-describedby="qualityNote"><option value="auto">Auto</option><option value="steady">Steady</option><option value="detail" selected>Maximum · Detail</option></select>
+<p id="qualityNote" class="note debugFull">Maximum targets native resolution (up to 3×) with higher-resolution clouds and shadow maps. Rendering follows available browser refresh, up to 120 Hz if supported; simulation stays 60 Hz. Auto and Steady are optional lower settings.</p>
 <label for="filmEffects">Cinematic effects</label><select id="filmEffects" aria-describedby="filmEffectsNote"><option value="on">On · HDR bloom &amp; edge AA</option><option value="off">Off · Direct renderer</option></select>
 <p id="filmEffectsNote" class="note debugFull">Auto and Detail use conservative HDR bloom and spatial edge smoothing in PBR styles. Cel shading, Steady, and reference inspection stay direct. Auto can shed effects if the device slows down.</p>
-<label for="filmMotion">Camera motion blur</label><select id="filmMotion" aria-describedby="filmMotionNote"><option value="off">Off · Crisp motion</option><option value="on">On · Detail only</option></select>
+<label for="filmMotion">Camera motion blur</label><select id="filmMotion" aria-describedby="filmMotionNote"><option value="off">Off · Crisp motion</option><option value="on" selected>On · Detail only</option></select>
 <p id="filmMotionNote" class="note debugFull">Small depth-aware camera-motion blur, not per-object motion blur. Reduced Motion always disables it.</p>
 </section>
 <section class="debugSection" aria-labelledby="tempoTitle">

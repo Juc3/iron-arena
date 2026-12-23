@@ -26,8 +26,15 @@ assert.equal(c.state.requests,1);
 assert.equal(fx.set('invalid').id,'off');assert(c.hidden);const clears=c.state.clears;fx.draw(.06);assert.equal(c.state.clears,clears);
 for(const quality of ['auto','steady','detail','typo'])for(const [w,h] of [[320,568],[844,390],[1280,720],[3840,2160],[4320,7680],[Infinity,NaN]]){
  const d=screenWeatherBudget(w,h,quality);
- assert(d.width>0&&d.height>0&&d.width*d.height<=400000&&Math.max(d.width,d.height)<=960);
+ assert(d.width>0&&d.height>0&&d.width*d.height<=(quality==='detail'?600000:400000)&&Math.max(d.width,d.height)<=(quality==='detail'?1280:960));
 }
+const high=canvas(),maxFX=makeScreenWeather(high);
+maxFX.resize(390,844);maxFX.set('snow');maxFX.setIntensity(200);
+maxFX.draw(0,{quality:'detail'});
+const highFrames=maxFX.stats().draws;
+for(let i=0;i<120;i++)maxFX.draw(1/120,{quality:'detail'});
+assert.equal(maxFX.stats().draws-highFrames,60);
+assert.equal(high.width,390);assert.equal(high.height,844);
 assert.equal(weatherEdgeWeight(.5,.49),0);assert(weatherEdgeWeight(.04,.11)>.8);
 assert(weatherEdgeWeight(.19,.49)<weatherEdgeWeight(.04,.49));
 assert.deepEqual(SCREEN_WEATHER_INTENSITY,{min:0,max:200,default:100});

@@ -183,7 +183,7 @@ export function makeCinematicPost(T,renderer){
    if(w<8||h<8)return direct(scene,camera,'surface unavailable');
    // Memory remains bounded on high DPR desktop/phone rendering; when a
    // framebuffer is unusually large, retain the direct antialiased path.
-   if(w*h>2600000)return direct(scene,camera,'framebuffer budget');
+   if(w*h>(mode==='detail'?3600000:2600000))return direct(scene,camera,'framebuffer budget');
    const useDepth=mode==='detail'&&motionBlur&&!reduced;
    const old=renderer.getRenderTarget();
    const oldFace=renderer.getActiveCubeFace(),oldMip=renderer.getActiveMipmapLevel();
@@ -205,7 +205,7 @@ export function makeCinematicPost(T,renderer){
      output.uniforms.nearPlane.value=camera.near;output.uniforms.farPlane.value=camera.far;
      // Threshold compensates exposure so high exposure doesn't make every stone glow.
      bright.uniforms.threshold.value=Math.max(.9,1.35/Math.max(.55,renderer.toneMappingExposure||1));
-     output.uniforms.bloomStrength.value=mode==='detail'?.17:.105;
+     output.uniforms.bloomStrength.value=mode==='detail'?.205:.105;
      bright.uniforms.source.value=target.texture;
      quad.material=bright;renderer.setRenderTarget(bloomA);renderer.render(fullScreen,screenCamera);
      quad.material=filter;filter.uniforms.source.value=bloomA.texture;

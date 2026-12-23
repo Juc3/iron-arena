@@ -110,7 +110,7 @@ check('quality tiers cap offscreen pixels, sampling, and update rates',async()=>
   const target={
     steady:{width:192,height:96,steps:8,interval:.65},
     auto:{width:288,height:144,steps:12,interval:.34},
-    detail:{width:416,height:208,steps:16,interval:.25}
+    detail:{width:576,height:288,steps:24,interval:.35}
   };
   assert.deepEqual(Object.keys(SKY_QUALITY).sort(),Object.keys(target).sort());
   for(const [tier,want] of Object.entries(target)){
@@ -118,9 +118,10 @@ check('quality tiers cap offscreen pixels, sampling, and update rates',async()=>
     for(const [key,value] of Object.entries(want))
       assert.equal(got[key],value,`${tier}.${key} unexpectedly changed`);
     const upper=got.width*got.height*got.steps/got.interval;
-    const limit=tier==='steady'?227000:tier==='auto'?1464000:5538000;
+    const limit=tier==='steady'?227000:tier==='auto'?1464000:11376000;
     assert.ok(upper<limit,`${tier} declared cost exceeds sample budget: ${upper}`);
   }
+  assert.match(shader,/for\(int i=0;i<24;i\+\+\)/,'Detail shader must execute the declared 24-step bound');
   assert.match(shader,/WebGLRenderTarget|RenderTarget/i,'No declared offscreen render target');
   assert.match(shader,/fallback|haze/i,'Missing named haze/fallback path');
   // Static declared bounds do not prove GPU execution or throughput.

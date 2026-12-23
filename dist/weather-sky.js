@@ -2,7 +2,7 @@ import {SKY_PRESETS} from './sky-presets.js';
 export const SKY_QUALITY=Object.freeze({
  steady:Object.freeze({width:192,height:96,steps:8,interval:.65}),
  auto:Object.freeze({width:288,height:144,steps:12,interval:.34}),
- detail:Object.freeze({width:416,height:208,steps:16,interval:.25})
+ detail:Object.freeze({width:576,height:288,steps:24,interval:.35})
 });
 export const WEATHER_POINTS=192;
 const KINDS={none:0,dust:1,rain:2,storm:2,snow:3,pollen:4};
@@ -43,7 +43,7 @@ const VOLUME=`
    float entry=altitude/max(d.y,.04),exit=min((altitude+depth)/max(d.y,.04),940.);
    float stride=max(0.,(exit-entry)/float(steps)),seed=fract(sin(dot(uv0,vec2(12.9898,78.233)))*43758.5453);
    if(stride>.0){
-    for(int i=0;i<16;i++){
+    for(int i=0;i<24;i++){
      if(i>=steps||trans<.055)break;
      float t=entry+(float(i)+.20+.57*seed)*stride;
      vec3 p=d*t;float f=density(p,clamp((p.y-altitude)/depth,0.,1.));

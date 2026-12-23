@@ -90,7 +90,7 @@ import {aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE} from './dist/aoe-protocol
 const testT={...Three,WebGLRenderer:Renderer};
 const packets=new Map();for(const item of ArsenalRegistry.ARSENAL)packets.set(item.id,await ArsenalProps.primeArsenalProp(testT,item.id));
 assert(ArsenalRegistry.ARSENAL.every(x=>packets.get(x.id)||!ArsenalProps.arsenalRequiresPrepared(x.id)));
-let savedPrefs={equipment:'rivet',protocolId:'arc'},railPacket=null;
+let savedPrefs={equipment:'rivet',protocolId:'arc',quality:'steady',meshLevel:'base',screenWeatherIntensity:5,arenaAtmosphere:'off',filmEffects:false,filmMotion:false,bob:false,blur:false,trace:false,sky:'golden-dawn',art:'original',screenWeather:'off',gameTempo:115},railPacket=null;
 const localStorage={getItem:()=>JSON.stringify(savedPrefs),setItem:(k,v)=>{savedPrefs=JSON.parse(v);}};
 const primePrepared=(T,id)=>id==='lantern-glaive'&&railPacket?railPacket():packets.get(id)??false;
 const globals={makeLatestSelection,makeAllCastArt,fitArsenalRange,arsenalViewWindow,centerArsenalAssembly,...ArsenalRegistry,...ArsenalProps,...NewSpells,aoeVisuals,areaCueStyle,FOCUS_PERSPECTIVE_CUE,makeForgeChargeArt,makeArmedIdleArt,makeForgePresentationClock,makeForgeMotionTrace,applyForgeSupportBalance,makePlayerHitArt,makePerformanceSelector,makeForgeCastArt,spellVisuals,spellFocus,...ForgeCharge,...Spell,...ForgeCombo,normalizeGameTempo,gameTempoForMode,...ForgePhysics,FORGE_MOVES,forgeMoveFor,sampleForgeStance,forgePreviewRange,makeForgeFootwork,describeDodgeTrace,makeDodgeTrace,traceDodge,makeHeroLinkages,createArmament,ARMAMENT_ART,poseArmamentDetail,ARMORY_RECORDS,ENEMY_MOVES,makeInputBuffer,clearBuffer,bufferTick,combatInputGates,combatRollCue,makeCombatFX,makeWeaponSound,RAIL_DRILL,createRailDrill,stepRailDrill,railDrillText,createAnnexCast,requestAnnexCast,stepAnnexCast,resetAnnexCast,cancelAnnexCast,annexCastStatus,makeAnnexMarker,makeCombatMobs,makeCombatPose,WEAPONS,createCombatant,startAttack,advanceCombat,resolveHit:auditedResolveHit,cancelAttack,resetCombatant,FIXED_COMBAT_IDS,MOB_IDS,HP,spawnPoint,normalizedBearing,canWalkClear,chooseMove,steerMachine,T:testT,installTouchLayout,makeArena,makeComicHero,makeCharacterInkOutline,makeArenaHorizon,makeArenaLights,createNightFx,loadRoster,makeFoundryHero,makeFoundryMobs,installIOSGraphics,makeWeatherSky,SCREEN_WEATHER_OPTIONS,makeScreenWeather,ISO_YAW,ISO_NEAR,ISO_ELEVATION,isoAxes,isoFrame,normalizeIsoZoom,clampIsoElevation,isoOrbitGesture,isoLock,isoSwipe,installIsoCutaway,isoTap,isoScreen,viewFov,firstAimPitch,firstFrame,applyArmorMaterials,makeGait,buildFootIK,applyGroundedArt,motionCues,isoRollAccent,makeIdleDirector,applyIdleArt,IDLE_VARIANTS,ROLL,DIRECTIONAL_ROLLS,applyForgeDodgeRig,forgeDodgeLift,createState,step,rollPose,runAudit,nearbyLock,targetBearing,easeHeading,lockFrame,clearTargetOverlap,acquireTarget,cycleTarget,pickSwipeTarget,ART_STYLES,makeArtStyles,makeModelDensity,spawnPractice,makePractice,stepPractice,practiceLockChange,practiceHud,rollPhaseLabel,swipeDirection,
@@ -99,7 +99,7 @@ const code=fs.readFileSync(new URL('./dist/game.js',import.meta.url),'utf8').rep
 const before=global.document;global.document=doc;
 try{
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt,armoryIds});')(...Object.values(globals));
+ const state=await new AsyncFunction(...Object.keys(globals),code+'\nreturn ()=>({state,locked,world,camera,isoCamera,opponents,sky,nightFx,gallery,perspective,presentedIso,cameraYaw,cameraElevation,cameraZoom,lockSource,lockRing,actor,gait,modelIndex,armoryIndex,annex,practice,patrolTime,styles,density,lab,combatant,armoryMotion,protocol,forgeCharge,hero,weaponPose,playerHitArt,armoryIds,mode,scale,filmEnabled,filmMotion,graphics,dtFixed});')(...Object.values(globals));
  let now=performance.now();const paint=ms=>queue.shift()(now+=ms);
  const frame=(n=1)=>{for(let i=0;i<n;i++)paint(1000/60);};
  const down=code=>events.keydown({code,target:null,preventDefault(){},repeat:false});const up=code=>events.keyup({code});
@@ -109,6 +109,13 @@ try{
  const tapTarget=(t,id=11)=>{const e=pointer(id,...point(t));canvas.events.pointerdown(e);canvas.events.pointerup(e);};
  
  frame(4);assert.equal(els.get('loading').hidden,true);
+ assert.equal(state().mode,'detail');assert.equal(state().scale,3);assert.equal(state().dtFixed,1/60);
+ assert.deepEqual(state().density.stats(),{level:'detail',triangles:288880,cached:true});
+ assert.equal(state().graphics.stats().shadowSize,4096);assert.equal(state().sky.stats().cloudBudget.steps,24);
+ assert(state().filmEnabled&&state().filmMotion);assert.equal(els.get('quality').value,'detail');assert.equal(els.get('meshLevel').value,'detail');
+ assert.equal(els.get('screenWeatherIntensity').value,'200');assert.equal(savedPrefs.maxGraphicsProfile,1);
+ for(const [k,v] of Object.entries({quality:'detail',meshLevel:'detail',screenWeatherIntensity:200,arenaAtmosphere:'on',filmEffects:true,filmMotion:true,bob:true,blur:true,trace:true,sky:'golden-dawn',art:'original',screenWeather:'off',gameTempo:115}))assert.equal(savedPrefs[k],v,k);
+ console.log('PASS Maximum startup: legacy low settings migrate once, full Ultra loaded before first frame, 3× at 390×844 DPR3, 4K shadows, 24-step clouds, effects on; selected weather, style and gameplay speed retained.');
  const choices=ArsenalRegistry.ARSENAL.map(a=>a.id);
  assert.deepEqual(els.get('equipWeapon').children.map(o=>o.value),choices);
  assert.deepEqual(state().armoryIds,choices);
@@ -391,17 +398,19 @@ try{
  assert.equal(state().state.rollTime,null);assert.equal(state().perspective,'iso');assert.equal(state().actor.visible,true);assert.equal(state().locked.id,lockAfterCycle.id);
  els.get('models').events.click();frame(1);assert.equal(state().modelIndex,0);els.get('modelNext').events.click();frame(1);assert.equal(state().modelIndex,1);els.get('modelExit').events.click();assert.equal(state().modelIndex,-1);
  els.get('audit').events.click();assert(els.get('report').open);
- const oldPos=state().state.x,oldRolls=state().state.rolls,baseCount=state().density.stats().triangles;
- assert.equal(baseCount,144440);assert.equal(state().density.stats().cached,false);
+ const oldPos=state().state.x,oldRolls=state().state.rolls;
+ assert.equal(state().density.stats().triangles,288880);assert.equal(state().density.stats().cached,true);
+ els.get('meshLevel').value='base';await els.get('meshLevel').events.change();const baseCount=state().density.stats().triangles;
+ assert.equal(baseCount,144440);assert.equal(state().density.stats().cached,true);assert.equal(savedPrefs.meshLevel,'base');
  const swapped=[];
  for(const id of ['cobalt-noir','ivory-monument','ember-graphic','ink-and-brass','original']){
   els.get('artStyle').value=id;els.get('artStyle').events.change();assert.equal(state().styles.stats().style,id);swapped.push(els.get('styleDescription').textContent);
  }
  assert.equal(new Set(swapped).size,5);
- els.get('meshLevel').value='detail';await els.get('meshLevel').events.change();assert.equal(state().density.stats().triangles,baseCount*2);
+ els.get('meshLevel').value='detail';await els.get('meshLevel').events.change();assert.equal(state().density.stats().triangles,baseCount*2);assert.equal(savedPrefs.meshLevel,'detail');
  assert.equal(state().state.x,oldPos);assert.equal(state().state.rolls,oldRolls);assert.equal(state().locked.id,lockAfterCycle.id);
  els.get('meshLevel').value='base';await els.get('meshLevel').events.change();assert.equal(state().density.stats().triangles,baseCount);
- els.get('quality').value='steady';els.get('quality').events.change();assert.equal(state().sky.stats().mode,'steady');
+ els.get('quality').value='steady';els.get('quality').events.change();assert.equal(state().sky.stats().mode,'steady');assert.equal(savedPrefs.quality,'steady');assert.equal(savedPrefs.maxGraphicsProfile,1);
  assert.equal(state().sky.stats().preset,'distant-thunder');
  els.get('reset').events.click();assert.equal(state().state.rolls,0);assert.equal(state().locked,null);assert.equal(state().patrolTime,0);assert.equal(state().state.z,-7);
  els.get('practice').events.click();assert(els.get('practiceDialog').open);

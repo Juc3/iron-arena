@@ -31,7 +31,7 @@ camera.position.x+=.05; camera.lookAt(0,0,0);
 assert.equal(frame('reduced',{mode:'detail',motionBlur:true,reduced:true},true).cameraBlur,false);
 w=844;h=390;
 assert.deepEqual(frame('landscape',{mode:'detail'},true).resolution,[844,390]);
-w=1920;h=1440;frame('pixel-budget',{},false);
+w=1920;h=1440;frame('pixel-budget',{},false);frame('detail-higher-pixel-budget',{mode:'detail'},true);w=2160;h=1920;frame('detail-hard-pixel-budget',{mode:'detail'},false);
 w=390;h=844;extensions=false;frame('no-hdr',{},false);
 extensions=true;complete=false;frame('incomplete-framebuffer',{},false);
 complete=true;frame('fallback persists',{},false);

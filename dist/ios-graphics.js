@@ -162,7 +162,10 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
     setQuality(mode){
       quality=mode;
       const sh=sun?.shadow;if(!sh)return;
-      const edge=touch&&mode!=='detail'?1024:2048;
+      const requested=mode==='detail'?4096:touch?1024:2048;
+      // A single shadow map, never larger than the renderer can address.
+      const maximum=renderer.capabilities?.maxTextureSize??4096;
+      const edge=Math.min(requested,2**Math.floor(Math.log2(Math.max(1,maximum))));
       if(sh.mapSize.x===edge&&sh.mapSize.y===edge)return;
       sh.map?.dispose();sh.map=null;sh.mapSize.setScalar(edge);sh.needsUpdate=true;
     },

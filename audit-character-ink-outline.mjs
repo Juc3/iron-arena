@@ -39,8 +39,10 @@ assert.strictEqual(ink.mesh.geometry,base);assert.equal(tex[(ink.stats().parts-1
 const first=hero.casters[0].matrixWorld.elements;for(let j=0;j<16;j++)assert.ok(Math.abs(tex[j]-first[j])<1e-5);
 await density.set('detail');ink.update(true,844,390);ink.renderMask(mock,camera);
 assert.notStrictEqual(ink.mesh.geometry,base);assert(ink.stats().triangles<110000);
+ink.update(true,390,844,1.05,true);ink.renderMask(mock,camera);
+assert.equal(ink.stats().maskPixels,710*1536);assert.equal(ink.mesh.material.uniforms.cssWidth.value,1.05);
 ink.update(false,320,568);ink.renderMask(mock,camera);comic.set(false);
-assert.equal(ink.stats().draws,0);assert.equal(draws,2);assert(comic.groups.every(m=>!m.visible));
+assert.equal(ink.stats().draws,0);assert.equal(draws,3);assert(comic.groups.every(m=>!m.visible));
 ink.dispose();assert(!scene.getObjectByName('Praetor ink silhouette surface'));
 // CPU raster contract: two overlapping armor plates, one foreground weapon.
 const coverage=(x,y)=>(x>=4&&x<=10&&y>=3&&y<=8)||(x>=8&&x<=14&&y>=4&&y<=9);
