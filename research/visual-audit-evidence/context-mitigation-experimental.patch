@@ -1,0 +1,19 @@
+--- a/game.js
++++ b/game.js
+@@ -115,6 +115,8 @@
+ canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();graphicsPaused=true;gameplayReady=false;cancelAoe(protocol);motionTrace?.clear();traceDodge(firstDodge,'lost',performance.now());clearInput();accum=0;
+  screenWeather.draw(0,{visible:false});
++ // Dispose stale GPU targets before Three replaces its resource caches.
++ sky.invalidateGPU?.();graphics.invalidateGPU?.();post?.invalidateGPU();
+  if(practiceDialog.open)practiceDialog.close();if(by('report').open)by('report').close();
+  loading.hidden=false;loadingMeter.hidden=true;reload.hidden=false;
+  loadingLabel.textContent='Graphics paused by this device. Reload to return to the arena.';
+@@ -125,7 +127,6 @@
+  // Three restores its GPU caches before this handler (registered first).
+  // Restart the rendering clock, never replay stale touches or apply catch-up.
+  graphicsPaused=false;motionTrace?.clear();clearInput();accum=0;prev=performance.now();traceDodge(firstDodge,'restored',prev);viewSnap=true;
+- sky.invalidateGPU?.();graphics.invalidateGPU?.();post?.invalidateGPU();
+  reload.hidden=true;loadingLabel.textContent='RESTORING THE ARENA…';
+ });
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.21;

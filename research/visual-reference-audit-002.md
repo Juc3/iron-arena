@@ -1,6 +1,6 @@
 # Visual-reference audit (0.0.2) — 2026-12-23
 
-**Status: exact candidate functionally verified; qualified visual improvement, not a full reference match.** Review window 17:41–18:41 UTC. No main gameplay or version change.
+**Status: exact candidate passed 111 automated commands and normal native runtime checks; qualified visual improvement; transient GPU-restoration defect remains. Not a full reference match.** Review window 17:41–18:41 UTC. No main gameplay or version change.
 
 ## Reviewed snapshots
 
@@ -96,3 +96,25 @@ Independent actual gameplay visual comparisons matched 15 active frames by effec
 
 **Performance and scope:** software-rendered WebKitGTK validates actual shader, upload and picture correctness, not physical iPhone touch/FPS/thermal performance. Heavy textures are ~8.75 MiB encoded with ~65 MiB theoretical RGBA8 mip residency, not measured device use. No 120 Hz guarantee, no local ray tracing or dynamic object TAA. A private isolated comparison preview is available to the owner; the existing Sites/main runtime were not overwritten. Version remains 0.0.2. Human review on the actual iPhone is still the final artistic and device gate.
 
+
+## Daylight and Cel cross-audit
+
+[Independent Day/Cel follow-up](day-cel-visual-audit-002.md): 14 actual ready-state captures (seven per aspect) with matching measured night/day HDR, all 18 architecture/floor/armor maps applied (plus metal independently from runtime checks), zero GL/compiler errors. Original post active, Cel intentionally bypasses. Landscape/portrait median inlay contrast at night +.173/+.173, noon Original +.222/+.228, noon Cel +.246/+.247. Readability remains acceptable; Cel is distinct but still has patchy quantized reflections, flat pale drainage, dark internal armor seams and cutaway fragments. Not complete scene-wide Borderlands-style ink. [Landscape](visual-audit-evidence/release-final-daycel-landscape-board.jpg) · [Portrait](visual-audit-evidence/release-final-daycel-portrait-board.jpg). No new runtime modification.
+
+
+## Bright-scene effects and Reduced Motion
+
+[Independent bright-scene report](bright-scene-effects-audit-002.md): nine actual normal/reduced active frames at matching phase and HP, Clear Noon direct light, zero GL errors and active four-pass post. Storm and Cinder Halo remain visible against pale stone; reduced Halo removes decorative plumes while retaining the two expanding authoritative rings. Armor and floor maps fully applied; on these short normal casts architecture atlases still streamed and measured day HDR was waiting or decoded rather than converted. This is a genuine brighter preset test, not verified measured-day VFX. [Storm](visual-audit-evidence/release-noon-storm-comparison.jpg) · [Halo normal/reduced](visual-audit-evidence/release-noon-halo-comparison.jpg).
+
+## Additional forced GPU-context recovery finding
+
+[Actual context recovery follow-up](context-recovery-audit-002.md) exercised the true WebGL loss/restoration extension while movement was held. Loss properly pauses, clears input and shows Reload. Two independent runs exposed a briefly blank first restored frame despite a ready HUD, old render-target disposal GL errors and one transient trapped draw error. Continued run showed actual scene and 19 maps/HDR/post restored by +0.30 simulation seconds (about 2.94 wall seconds in software rendering); no further trapped draw errors, fresh roll consumes25, direct/film switching works. **This is a real transient presentation defect, not a sustained freeze.** No evidence that it is the same as a physical iPhone startup freeze. [Before/lost/first-restored/settled images](visual-audit-evidence/context-exact-recovery-board.jpg). Existing browser mock had passed and did not catch the blank frame. Exact preview is a test candidate, not production approval. A separate experimental mitigation was evaluated without altering this frozen source.
+
+
+## Preview publication and hosted asset identity
+
+A separate owner-only comparison preview was deployed successfully from the exact frozen source, with the original deployments unchanged. Local archive verification matched all 298 runtime files byte-for-byte with the reviewed manifest; the only extra archive member was the hosting manifest. Native deployment confirmed the matching saved source commit and 299-file archive. Fourteen authenticated served assets (game/cinematic/Cel/touch, architecture/sentinel/brazier, effect modules, two photo maps and the plume atlas) returned HTTP 200 and matched exact local SHA256 bytes. The explicit index.html path canonical-redirected and the root-page HTTP check timed out, so hosted visual playback itself is not claimed. Independent browser frames came from the exact local runtime, not iPhone/hosted Safari.
+
+### Experimental recovery mitigation — independent actual improvement
+
+Move sky/HDR/post invalidation into the real context-loss event before Three replaces its GPU caches, rather than disposing stale GL handles after restoration. Native isolated candidate shows the textured arena in its very first restored frame, eliminates stale-delete and trapped draw errors, and later rehydrates measured HDR with all 19 maps. Fresh roll and direct/film switching pass. Focused retained cold-roll and integration mocked-lifecycle tests both exit 0. Only `dist/game.js` differs (297/298 runtime files identical), separate manifest digest `3a43b12a3b14e413fa968ce8edaef02af4f846eb4fff3edf14d947f7df73e3f7`. [Patch and actual comparison](context-recovery-audit-002.md). The candidate remains an **experimental mitigation**, not deployed or merged. Full retained suite started on the separate exact mitigation checkout near the end of the audit; results are recorded separately if completed. Frozen preview remains at manifest c9a239d0… and retains the known transient defect.
