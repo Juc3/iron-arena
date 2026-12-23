@@ -1,8 +1,8 @@
 # Iron Arena changelog
 
-## 2026-12-23 UTC — Effects reference revisit (work underway)
+## 2026-12-23 UTC — Effects reference revisit (verified isolated playtest)
 
-- [Research and acceptance gates](https://github.com/Juc3/iron-arena/blob/lab/effects-reference-revisit/research/effects-reference-revisit-002.md) · [isolated follow-up branch](https://github.com/Juc3/iron-arena/tree/lab/effects-reference-revisit). Re-examined all 114 frames of the private reference. Rebuilding filled colored effects, angular ice, fire, sweeping crescents, shield and impact layers. Actual WebGL early/peak/late checks and independent rejection/revision rounds are underway; main game remains unchanged.
+- [Final report](https://github.com/Juc3/iron-arena/blob/lab/effects-reference-revisit/research/vfx-reference-revisit-002.md) · [source and change history](https://github.com/Juc3/iron-arena/tree/lab/effects-reference-revisit). Three independent revision rounds, fuller colored effects, preserved game authority. 111 retained checks plus 2,416 focused checks and real shader-prefix regression passed. Frost remains partial and live trail visual unverified. Separate owner-private comparison; main runtime and existing builds unchanged.
 
 ## 2026-12-23 UTC — Independent visual-reference audit (qualified isolated candidate)
 
