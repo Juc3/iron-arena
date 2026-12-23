@@ -18,7 +18,7 @@ const equipment=Object.freeze({
  'thunder-reliquary':storm
 });
 export function elementalPalette(id,fallback){return Object.hasOwn(equipment,id)?equipment[id]:fallback;}
-export const SHAPES=Object.freeze({ring:0,shear:1,crush:2,pierce:3,split:4,fan:5,shock:6,dodge:7,orb:8,bolt:9,shield:10,detail:11,ribbon:12,flame:13,crystal:14,electricField:15});
+export const SHAPES=Object.freeze({ring:0,shear:1,crush:2,pierce:3,split:4,fan:5,shock:6,dodge:7,orb:8,bolt:9,shield:10,detail:11,ribbon:12,flame:13,crystal:14,electricField:15,crystalGrowth:16,groundPlasma:17,haloMantle:18,stormWake:19});
 const common=`
 varying vec2 vElementUv;
 varying vec3 vElementWorld;
@@ -66,7 +66,7 @@ float elementHex(vec2 p){
 }
 `;
 const fragment=`
-vec2 eP=vElementUv*2.0-1.0;
+vec2 eUv=vElementUv;if(elementShape==16.)eUv.y=mod(eUv.y,2.);vec2 eP=eUv*2.0-1.0;
 float eR=length(eP),eA=atan(eP.y,eP.x),eT=elementPhase;
 float eMask=0.,eHot=0.,eFeather=0.,eFleck=0.,eSmoke=0.;
 float eWave=sin(7.0*eA+eT*5.0)*.032+sin(13.0*eA-eT*7.0)*.021;
@@ -138,14 +138,14 @@ if(elementQuiet>.5||elementShape==7.){
  // translucent colored glass with faint cell seams, while the outer
  // Fresnel rim and edge-on cells carry the luminous energy. Keep the
  // player silhouette visible; don't stack an opaque white mesh cage.
- vec2 lattice=vElementUv*vec2(11.,9.53);
+ vec2 lattice=vElementUv*vec2(8.,6.93);
  float d=elementHex(lattice),edge=smoothstep(.437,.497,d);
  float pole=pow(abs(sin(vElementUv.y*3.14159265)),.65);
  float front=clamp(vElementFacing,0.,1.),fres=pow(1.-front,2.1);
- float rear=gl_FrontFacing?1.:.58;
+ float rear=gl_FrontFacing?1.:.39;
  float glow=elementFbm(vElementUv*vec2(22.,15.)+vec2(eT*.23,-eT*.12));
- eMask=clamp((.105+.32*edge+.21*edge*fres)*pole+.47*fres,0.,1.)*rear;
- eHot=clamp((.29*edge+.34*edge*fres)*pole+.52*fres+.065*glow,0.,1.)*rear;
+ eMask=clamp((.18+.53*edge+.15*edge*fres)*pole+.56*fres,0.,1.)*rear;
+ eHot=clamp((.42*edge+.30*edge*fres)*pole+.49*fres+.10*glow,0.,1.)*rear;
  eFeather=.14*glow*pole*(.35+.65*fres)*rear;
  }else if(elementShape==11.){
  // Lit bevels and central ember across existing authored glyph meshes.
@@ -160,12 +160,14 @@ if(elementQuiet>.5||elementShape==7.){
  // repeated triangular sawteeth and flat, opaque aiming wedges.
  float u=vElementUv.x,v=vElementUv.y;
  float noise=elementFbm(vec2(u*12.-eT*4.1,v*6.2+eT*.51)+vElementWorld.xz*.26);
- float warp=v+.035*sin(u*12.-eT*8.)+.064*(noise-.5);
+ float warp=v+.014*sin(u*12.-eT*8.)+.038*(noise-.5);
  float edge=smoothstep(0.,.16,u)*(1.-smoothstep(.83,1.,u));
- float inner=elementStroke(warp-.48,.36),outer=elementStroke(warp-.67,.16);
- eMask=min(1.,.96*inner+.25*outer)*edge*(.72+.28*noise);
- eHot=elementStroke(warp-.53,.10)*(.63+.37*noise)*edge;
- eFeather=.62*elementStroke(warp-.51,.48)*edge*(.58+.42*noise);
+ float inner=elementStroke(warp-.48,.43),outer=elementStroke(warp-.75,.21);
+ eMask=min(1.,.96*inner+.35*outer)*edge*(.86+.14*noise);
+ eHot=elementStroke(warp-.67,.13)*(.64+.36*noise)*edge;
+ eFeather=.78*elementStroke(warp-.48,.51)*edge*(.72+.28*noise);
+ float embers=pow(max(0.,sin(u*87.-eT*20.+noise*4.)*cos(v*21.+noise*7.)),18.);
+ eHot=max(eHot,embers*.65*edge*elementStroke(warp-.83,.15));
  }else if(elementShape==13.){
  // Rising turbulent plume. The lower incandescent region rolls into
  // fading ragged smoke; color is decomposed from density and heat.
@@ -217,11 +219,50 @@ if(elementQuiet>.5||elementShape==7.){
  float radial=elementWindow(eR,.07,.97)*(.64+.36*n);
  float branches=max((1.-smoothstep(.045,.40,armA)),(1.-smoothstep(.03,.29,armB))*.65)*radial;
  float inner=1.-smoothstep(.05,.34,eR);
- float mantle=(1.-smoothstep(.26,.97,eR))*(.43+.57*n);
+ float mantle=(1.-smoothstep(.43,1.,eR))*(.57+.43*n);
  float rim=elementStroke(eR-(.62+.14*(n-.5)),.12)*smoothstep(.18,.67,n);
- eMask=max(mantle*.88,max(branches*.96,rim*.64));
- eHot=max(max((1.-smoothstep(.035,.13,armA))*radial*.73,(1.-smoothstep(.020,.10,armB))*radial*.44),inner*.85);
- eFeather=mantle*.66;
+ eMask=max(mantle*.76,max(branches*.98,rim*.64));
+ eHot=max(max((1.-smoothstep(.035,.19,armA))*radial*.91,(1.-smoothstep(.020,.16,armB))*radial*.60),inner*.72);
+ eFeather=mantle*.83;
+ }else if(elementShape==16.){
+ // Faceted blue ice masses with dark mineral interior and hot fracture
+ // ridges; only the smallest GPU animated fragments use the second UV lane.
+ float h=eUv.y;
+ float veins=elementFbm(eUv*vec2(5.,8.)+vElementWorld.xz*.55);
+ float ridges=elementStroke(eUv.x-.075,.068);
+ float sharp=elementStroke(sin(eUv.x*9.+h*13.+veins*3.),.10);
+ eMask=.93+.07*veins;
+ eHot=clamp(.06+.49*ridges+.05*sharp+(elementTheme==2.?.63:.20)*smoothstep(.74,.98,h),0.,1.);
+ eFeather=.08*sharp;
+ }else if(elementShape==17.){
+ // Diffuse grounded, irregular plasma. Build opacity from noise rather
+ // than outline; bright scattered crystalline/magical glints ride on top.
+ float n=elementFbm(eP*6.2+vec2(eT*.6,-eT*.87)+vElementWorld.xz*.63);
+ float edge=1.-smoothstep(.40,.99,eR+(.5-n)*.18);
+ float glint=pow(max(0.,sin(eP.x*24.+n*17.)*cos(eP.y*22.-n*14.)),7.);
+ eMask=edge*(.53+.47*n);eHot=edge*(.18+.34*n+.46*glint);
+ eFeather=edge*.78;
+ }else if(elementShape==18.){
+ // A broad irregular burning ground band, inside the actual pulse rim.
+ float n=elementFbm(vec2(eA*8.,eR*10.-eT*3.)+vElementWorld.xz*.56);
+ float swell=.84+.055*(n-.5)+.035*sin(eA*13.+eT*3.);
+ float band=elementStroke(eR-swell,.25);
+ eMask=band*(.65+.35*n);eHot=elementStroke(eR-swell+.018,.11)*(.44+.56*n);
+ eFeather=band*.82;
+ }else if(elementShape==19.){
+ // Stretch the existing traversed trail, not the contact radius. Multiple
+ // short bent filaments sit inside a blue-violet low plasma wake.
+ float y=eP.y,x=eP.x,seed=floor(vElementWorld.x*2.+vElementWorld.z*2.3);
+ float t=floor(eT*13.),env=elementWindow(y,-1.,1.);
+ float n=elementFbm(eP*vec2(5.,6.)+vec2(seed,eT*2.));
+ float spine=.27*electricPath(y,seed,t);
+ float branchA=spine+.25*(y+.50)+.38*electricPath(y,seed+19.,t);
+ float branchB=spine-.40*(y-.21)+.37*electricPath(y,seed+41.,t);
+ float main=elementStroke(x-spine,.14),a=elementStroke(x-branchA,.11),b=elementStroke(x-branchB,.09);
+ float body=(1.-smoothstep(.22,.94,abs(x)+.20*(.5-n)))*env;
+ eMask=max(body*.73,max(main,max(a,b))*.92*env);
+ eHot=max(main*.79,max(a*.64,b*.65))*env;
+ eFeather=body*.65;
  }
  // Shape-specific elemental motifs, not just hue swaps. Break up outer
 // silhouettes and bright interiors; no stochastic per-frame changes.
@@ -239,9 +280,9 @@ if(elementQuiet<.5&&(elementShape==8.||elementShape==13.)){
  }
 }
 float eCover=1.-smoothstep(.89,1.,eR);
-if(elementShape==10.||elementShape==11.||elementShape==12.)eCover=1.;
+if(elementShape==10.||elementShape==11.||elementShape==12.||elementShape==16.)eCover=1.;
 else if(elementShape==13.||elementShape==14.)eCover=1.-smoothstep(.92,1.3,eR);
-else if(elementShape==0.) eCover=1.-smoothstep(.97,1.,eR);
+else if(elementShape==0.||elementShape==18.) eCover=1.-smoothstep(.97,1.,eR);
 if(elementQuiet>.5)eCover=1.;
 if(elementQuiet<.5&&elementShape!=10.&&elementShape!=12.){
  vec2 cell=floor((eP+.02*eT)*15.);
@@ -251,15 +292,26 @@ float eAlpha=clamp(max(max(eMask,eSmoke*.68),max(eFeather,eFleck))*eCover,0.,1.)
 if(elementInk>.5){eAlpha=eAlpha>.74?.92:eAlpha>.34?.49:eAlpha>.11?.19:0.;eHot=step(.54,eHot);}
 vec3 eColor=mix(elementOuter,diffuseColor.rgb,clamp(eMask*1.22,0.,1.));
 float hotMix=clamp(max(eHot,eFleck*.65),0.,1.);
-if(elementShape==13.&&elementTheme==1.){
- vec3 hotOrange=mix(vec3(1.,.42,.026),elementCore,smoothstep(.67,.97,eHot));
- eColor=mix(eColor,hotOrange,hotMix);
-}else if(elementTheme==3.&&(elementShape==3.||elementShape==9.||elementShape==15.)){
+if((elementShape==13.||elementShape==12.||elementShape==18.)&&elementTheme==1.){
+ vec3 bodyOrange=mix(vec3(.30,.024,.003),vec3(1.,.18,.012),clamp(eMask,0.,1.));
+ vec3 hotOrange=mix(vec3(1.,.47,.035),elementCore,smoothstep(.82,.99,eHot)*.61);
+ eColor=mix(bodyOrange,hotOrange,hotMix);
+ 
+}else if(elementTheme==3.&&(elementShape==3.||elementShape==9.||elementShape==15.||elementShape==19.)){
  // Saturated blue corona, small white fork junctions. Do not let the
  // new bloom turn the entire spark into an overexposed icicle.
  vec3 stormBody=mix(vec3(.035,.045,.37),vec3(.09,.24,1.0),eMask);
  eColor=mix(eColor,stormBody,eMask*.73);
  eColor=mix(eColor,elementCore,smoothstep(.58,1.,hotMix)*.75);
+ }else if(elementShape==16.&&elementTheme==2.){
+ // Not a white icicle: azure/cyan facets with selective pale highlights.
+ float facet=clamp(diffuseColor.b*1.12,.10,.94);
+ vec3 icyBody=mix(vec3(.012,.043,.13),vec3(.045,.34,.70),facet);
+ eColor=mix(icyBody,diffuseColor.rgb,.14);
+ eColor=mix(eColor,elementCore,smoothstep(.35,.83,hotMix)*.84);
+ }else if(elementShape==17.&&elementTheme==2.){
+ vec3 mist=mix(vec3(.012,.055,.20),vec3(.025,.28,.62),eMask);
+ eColor=mix(mist,elementCore,smoothstep(.60,.95,hotMix)*.37);
  }else if(elementShape==10.){
  // Saturated translucent cells and a sparse bright edge; white only
  // at glancing Fresnel crests, not every panel over the player.
@@ -272,7 +324,11 @@ if(elementShape==13.&&elementTheme==1.){
 // marker; direct/ink rendering still has the same authored alpha boundary.
 if(elementQuiet<.5&&elementInk<.5){
  float flare=elementShape==0.?1.35:elementShape==11.?1.15:elementShape==10.?1.48:3.45;
- if(elementTheme==3.&&(elementShape==3.||elementShape==9.||elementShape==15.))flare=1.58;
+ if(elementTheme==3.&&(elementShape==3.||elementShape==9.||elementShape==15.||elementShape==19.))flare=1.58;
+ if(elementShape==16.||elementShape==17.)flare=.70;
+ if(elementShape==16.&&elementTheme==2.)flare=.98;
+ if(elementShape==12.||elementShape==18.)flare=1.25;
+ if(elementShape==13.&&elementTheme==1.)flare=1.8;
  eColor*=1.+flare*pow(max(eHot,eFleck*.45),1.15);
  if(elementShape==13.){vec3 soot=mix(elementOuter,vec3(.075,.069,.064),elementTheme==1.?.8:.31);eColor=mix(eColor,soot,eSmoke*(1.-eHot)*.76);}
 }
@@ -307,8 +363,21 @@ export function decorateElemental(T,material,shape,palette=gold){
  material.userData.elemental=state;
  material.onBeforeCompile=shader=>{
   prior(shader);Object.assign(shader.uniforms,state,getElementalPlumeBook(T));
-  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vElementUv;\nvarying vec3 vElementWorld;\nvarying float vElementFacing;').replace('#include <begin_vertex>',`#include <begin_vertex>
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vElementUv;\nvarying vec3 vElementWorld;\nvarying float vElementFacing;\nuniform float elementShape;\nuniform float elementPhase;').replace('#include <begin_vertex>',`#include <begin_vertex>
 vElementUv=uv;
+if(elementShape==16.){
+  float seed=dot(position.xz,vec2(2.17,4.31));
+  float t=fract(elementPhase*1.36+seed*.17+.24);
+  if(uv.y>1.5){
+    float lift=max(0.,4.*t*(1.-t))*.30;
+    transformed.y+=lift;
+    transformed.xz*=.89+.32*t;
+  }else{
+    // Repeated roaming spark crystals rise irregularly out of the floor;
+    // actual world position and contact radius remain authoritative.
+    transformed.y*=.86+.14*sin(elementPhase*6.+seed);
+  }
+}
 vec4 elementalPos=vec4(transformed,1.);
 #ifdef USE_INSTANCING
  elementalPos=instanceMatrix*elementalPos;
