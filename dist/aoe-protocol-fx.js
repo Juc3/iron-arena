@@ -50,9 +50,9 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
    const len=Math.hypot(x1-x0,z1-z0)||1,dx=-(z1-z0)/len*width*.5,dz=(x1-x0)/len*width*.5;
    face([[x0-dx,y0,z0-dz],[x0+dx,y0,z0+dz],[x1+dx,y1,z1+dz],[x1-dx,y1,z1-dz]],[[0,0],[1,0],[1,1],[0,1]]);
   }
-  function prism(x,z,base,height,half,angle,lean){const sides=5;for(let j=0;j<sides;j++){const a=angle+j*TAU/sides,b=angle+(j+1)*TAU/sides,px=Math.cos(a),pz=Math.sin(a),qx=Math.cos(b),qz=Math.sin(b),rx=lean*Math.cos(angle),rz=lean*Math.sin(angle),c=.34+(j%3)*.28;
-    const p=[x+px*half,base,z+pz*half],q=[x+qx*half,base,z+qz*half],r=[x+rx*.7+px*half*.74,base+height*.70,z+rz*.7+pz*half*.74],s=[x+rx*.7+qx*half*.74,base+height*.70,z+rz*.7+qz*half*.74],tip=[x+rx,base+height,z+rz];
-    face([p,q,s,r],[[0,.04],[1,.04],[1,.72],[0,.72]],c);face([r,s,tip],[[0,.72],[1,.72],[.5,1]],Math.min(1,c+.15));
+  function prism(x,z,base,height,half,angle,lean,debris=false){const sides=4;for(let j=0;j<sides;j++){const a=angle+j*TAU/sides,b=angle+(j+1)*TAU/sides,px=Math.cos(a),pz=Math.sin(a),qx=Math.cos(b),qz=Math.sin(b),rx=lean*Math.cos(angle),rz=lean*Math.sin(angle),c=.34+(j%3)*.28;
+    const p=[x+px*half,base,z+pz*half],q=[x+qx*half,base,z+qz*half],r=[x+rx*.7+px*half*.67,base+height*.60,z+rz*.7+pz*half*.67],s=[x+rx*.7+qx*half*.67,base+height*.60,z+rz*.7+qz*half*.67],tip=[x+rx,base+height,z+rz];
+    const d=debris?2:0;face([p,q,s,r],[[0,.04+d],[1,.04+d],[1,.72+d],[0,.72+d]],c);face([r,s,tip],[[0,.72+d],[1,.72+d],[.5,1+d]],Math.min(1,c+.15));
   }}
   function finish(){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(ix);geo.computeBoundingSphere();return geo;}
   return {quad,slant,prism,finish};
@@ -62,10 +62,15 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   if(kind===2||kind===6){
    // Tall, splayed crystal growth with distinct central needles and
    // shorter irregular peripheral fragments. Vertices remain < radius 1.
-   for(let i=0;i<12;i++){
-    const a=i*2.399,r=i<3?.12:.32+.12*(i%3),x=Math.sin(a)*r,z=Math.cos(a)*r;
-    const h=(kind===2?1.13:.73)*(i<3?.93+.11*(i%3):.36+.17*(i%4));
-    m.prism(x,z,.012,h,.12+.026*(i%3),a,i<3?.07:.18);
+   for(let i=0;i<15;i++){
+    const a=i*2.399,r=i<4?.07+.025*i:.19+.13*(i%3),x=Math.sin(a)*r,z=Math.cos(a)*r;
+    const h=(kind===2?.59:.41)*(i<4?1.0+.21*(i%3):.31+.19*(i%4));
+    m.prism(x,z,.012,h,i<4?.26+.033*(i%3):.17+.037*(i%3),Math.PI*.5-a,i<4?.36:.40);
+   }
+   // Fragments share the shard draw. GPU age supplies rise/fall and breakup.
+   for(let i=0;i<9;i++){
+    const a=i*2.399+.4,r=.25+.04*(i%5);
+    m.prism(Math.cos(a)*r,Math.sin(a)*r,.08+.055*(i%4),.07+.035*(i%4),.057+.009*(i%3),a,.10,true);
    }
   }else if(kind===3){
    // Fan out low lightning sheets from a common center to splayed
@@ -85,7 +90,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   return m.finish();
  }
  const sparkShapes=Object.freeze([null,...[1,2,3,4,5,6].map(sparkShape)]);
- const shapeForTheme=theme=>theme===2||theme===6?SHAPES.detail:theme===3?SHAPES.bolt:theme===4?SHAPES.orb:SHAPES.flame;
+ const shapeForTheme=theme=>theme===2||theme===6?SHAPES.crystalGrowth:theme===3?SHAPES.bolt:theme===4?SHAPES.orb:SHAPES.flame;
  const sparks=group('Arc Moths'),waltz=group('Furnace Waltz'),halo=group('Kiln Halo');
  const mothDark=material(0x12324c,.48),mothGlow=material(0xffffff,.58),mothCore=material(0xffffff,.96),mothTrail=material(0xffffff,.52);
  const mothBacking=inst(sparks,ring(.68,1,TAU,0,24),mothDark);
@@ -109,15 +114,21 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
  // a radial/horizontal sheet carries the broad warm body, a vertical
  // sheet gives visible height at every orbit azimuth. Same indexed draw.
  // No invented range or flat opaque targeting wedge.
- const paths=[{u0:0,u1:1,r0:.51,r1:.975,h:.93,w:.48,tone:.98},{u0:.04,u1:.78,r0:.42,r1:.87,h:.62,w:.38,tone:.78},{u0:.18,u1:.93,r0:.68,r1:.94,h:.37,w:.34,tone:.63}];
+ const paths=[
+  // Sweep extends only backwards as a tapered decorative wake; exact
+  // authoritative sector and floor rim remain unchanged and separate.
+  {u0:-.35,u1:1,r0:.86,r1:.96,h:.50,w:.48,tone:.99},
+  {u0:-.26,u1:.96,r0:.65,r1:.72,h:.70,w:.42,tone:.85},
+  {u0:-.11,u1:.91,r0:.43,r1:.52,h:.89,w:.35,tone:.70}
+ ];
  const segments=42;
  for(const path of paths)for(let cross=0;cross<2;cross++){
   const base=ribbonPositions.length/3;
   for(let i=0;i<=segments;i++){
    const u=i/segments,t=path.u0+(path.u1-path.u0)*u,a=-WALTZ_HALF_ARC+t*2*WALTZ_HALF_ARC,swell=Math.pow(Math.sin(Math.PI*u),.55);
-   const yawCurve=.05*Math.sin(u*Math.PI),r=Math.min(WALTZ_RADIUS-.034,(path.r0+(path.r1-path.r0)*u)*WALTZ_RADIUS);
-   const h=.085+path.h*swell*(.54+.46*u)+.065*Math.sin(u*11.)*swell;
-   const width=path.w*(.10+.90*swell)*(1-.26*u),roll=.37+.48*u;
+   const yawCurve=.018*Math.sin(u*Math.PI),r=Math.min(WALTZ_RADIUS-.034,(path.r0+(path.r1-path.r0)*u)*WALTZ_RADIUS);
+   const h=.085+path.h*swell*(.85+.15*u)+.035*Math.sin(u*8.)*swell;
+   const width=path.w*(.08+.92*swell)*(1-.16*u),roll=.64+.20*u;
    for(let j=0;j<5;j++){
     const v=j/4,d=v*2-1,shade=Math.pow(Math.max(0,1-d*d),.6);
     let off,dy;
@@ -150,10 +161,10 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   for(let i=0;i<count;i++){
     const angle=(i+(seed(i,0)-.5)*.84)*TAU/count,phase=i*2.399,r=.90+.069*seed(i,1),x=Math.sin(angle)*r,z=Math.cos(angle)*r;
     if(cold){
-      const h=(kind===2?1.38:1.05)*(.43+.14*(i%4)+.20*Math.sin(i*1.72)**2);
-      m.prism(x,z,.02,h,.070+.015*(i%3),phase,.048);
-      if(i%2===0)m.prism(x*.94,z*.94,.02,h*.71,.066,phase+.8,.028);
-      if(i%3===0)m.prism(x*.89,z*.89,.01,h*.51,.041,phase+1.7,.028);
+      const h=(kind===2?.94:.70)*(.43+.14*(i%4)+.20*Math.sin(i*1.72)**2);
+      m.prism(x,z,.02,h,.084+.023*(i%3),phase,.065);
+      if(i%2===0)m.prism(x*.94,z*.94,.02,h*.71,.075,phase+.8,.040);
+      if(i%3===0)m.prism(x*.89,z*.89,.01,h*.51,.060,phase+1.7,.045);
     }else if(storm){
       // Low ragged corona arcs over the expanding edge, rather than
       // pillar-shaped electric tongues. Same world radius and draw.
@@ -164,32 +175,32 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
       // billows and irregular taller updrafts. Seeded angular drift
       // avoids repeated pickets while world-offset flipbook supplies phase.
       const tall=seed(i,2)>.68,scale=kind===5?1.23:kind===4?.86:1.0;
-      const h=scale*(tall?.94+.59*seed(i,3):.34+.51*seed(i,3));
-      const w=tall?.25+.12*seed(i,4):.33+.20*seed(i,4),tangent=-angle+(seed(i,5)-.5)*.37;
+      const h=scale*(tall?.93+.49*seed(i,3):.43+.53*seed(i,3));
+      const w=tall?.30+.13*seed(i,4):.36+.19*seed(i,4),tangent=-angle+(seed(i,5)-.5)*.37;
       const shade=.66+.34*seed(i,6),lean=(seed(i,7)-.5)*.17;
       m.quad(x,z,.015,h,w,tangent,shade,lean);
       // Broad lower smoke/fire mantle in offset inner band. Width and
       // height variation are independent from the main upright tongues.
       const b=angle+(seed(i,9)-.5)*.09,rr=.79+.064*seed(i,10);
-      m.quad(Math.sin(b)*rr,Math.cos(b)*rr,.015,.19+.28*seed(i,11),.34+.18*seed(i,12),tangent+.26+.49*seed(i,13),.46+.20*seed(i,14),lean*.61);
+      m.quad(Math.sin(b)*rr,Math.cos(b)*rr,.015,.31+.35*seed(i,11),.39+.21*seed(i,12),tangent+.26+.49*seed(i,13),.63+.24*seed(i,14),lean*.61);
     }
   }return m.finish();
  }
  const haloShapes=Object.freeze([null,...[1,2,3,4,5,6].map(haloShape)]);
 
- const haloBack=mesh(halo,ring(.83,1.17),haloDark),haloField=mesh(halo,haloShapes[1],haloWarm),haloLight=mesh(halo,ring(.965,1.035),haloRim),haloTrace=mesh(halo,marks(),haloEtch);
- decorateElemental(T,haloDark,SHAPES.ring,ELEMENTAL_PALETTES.fire);haloWarm.vertexColors=true;decorateElemental(T,haloWarm,SHAPES.flame,ELEMENTAL_PALETTES.fire);
+ const haloBack=mesh(halo,ring(.72,1.16),haloDark),haloField=mesh(halo,haloShapes[1],haloWarm),haloLight=mesh(halo,ring(.965,1.035),haloRim),haloTrace=mesh(halo,marks(),haloEtch);
+ decorateElemental(T,haloDark,SHAPES.haloMantle,ELEMENTAL_PALETTES.fire);haloWarm.vertexColors=true;decorateElemental(T,haloWarm,SHAPES.flame,ELEMENTAL_PALETTES.fire);
  haloBack.position.y=.062;haloField.position.y=.072;haloLight.position.y=.085;haloTrace.position.y=.078;
  const a0={x:0,z:0},a1={x:0,z:0},obj=new T.Object3D(),colorScratch=new T.Color();
- let tintLast=Symbol('not yet');let activeId=Symbol('not yet');
+ let tintLast=Symbol('not yet');let activeId=Symbol('not yet'),themeKind=3;
  const layers=[mothGlow,mothCore,mothTrail,sectorBand,haloDark,haloWarm];
  let lastRef=null,lastId=null,lastAge=0,lastX=0,lastZ=0,lastPhase=0,lastDuration=0,lastPalette=null,lastReduced=false,lastInk=false;
  function tint(item,id){
   if(item===tintLast&&id===activeId)return;tintLast=item;activeId=id;
   const p=Object.hasOwn(paletteByItem,item)?paletteByItem[item]:null,[dark,mid,bright,white]=p??warm;
-  const theme=elementalPalette(item,id==='sparks'?ELEMENTAL_PALETTES.storm:ELEMENTAL_PALETTES.fire);
+  const theme=elementalPalette(item,id==='sparks'?ELEMENTAL_PALETTES.storm:ELEMENTAL_PALETTES.fire);themeKind=theme.kind;
   for(const mat of layers)tintElemental(mat,theme);
-  if(id==='sparks'){mothLight.geometry=sparkShapes[theme.kind];setElementalShape(mothGlow,shapeForTheme(theme.kind));setElementalShape(mothCore,theme.kind===3?SHAPES.electricField:SHAPES.bolt);}
+  if(id==='sparks'){mothLight.geometry=sparkShapes[theme.kind];setElementalShape(mothGlow,shapeForTheme(theme.kind));setElementalShape(mothCore,theme.kind===3?SHAPES.electricField:SHAPES.groundPlasma);setElementalShape(mothTrail,theme.kind===3?SHAPES.stormWake:SHAPES.groundPlasma);}
   if(id==='halo'){haloField.geometry=haloShapes[theme.kind];setElementalShape(haloWarm,shapeForTheme(theme.kind));}
   if(id==='waltz')ribbon.scale.y=theme.kind===2?1.35:theme.kind===4?.70:theme.kind===5?1.24:1;
   sectorInk.color.setHex(dark);sectorFill.color.setHex(mid);sectorHot.color.setHex(bright);sectorBand.color.setHex(bright);quietWaltz.color.setHex(bright);
@@ -202,7 +213,7 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   }
   for(const o of [mothLight,mothStreak,mothGlyph])o.instanceColor.needsUpdate=true;
  }
- function set(o,i,x,z,y,yaw,sx,sz){obj.position.set(x,y,z);obj.rotation.set(0,yaw,0);obj.scale.set(sx,1,sz);obj.updateMatrix();o.setMatrixAt(i,obj.matrix);}
+ function set(o,i,x,z,y,yaw,sx,sz,sy=1){obj.position.set(x,y,z);obj.rotation.set(0,yaw,0);obj.scale.set(sx,sy,sz);obj.updateMatrix();o.setMatrixAt(i,obj.matrix);}
  function draw(s,p,active,reduced=false,time=0,ink=false){
   const a=active&&s?.aoe;
   sparks.visible=!!a&&a.id==='sparks';waltz.visible=!!a&&a.id==='waltz';halo.visible=!!a&&a.id==='halo';
@@ -219,24 +230,32 @@ if(aoeRadialFade<=0.0) discard;`).replace('#include <color_fragment>','#include 
   const q=clamp(a.age/a.duration,0,1),fade=clamp((1-q)/.15,0,1);
   if(sparks.visible){
    mothLight.visible=!reduced;mothStreak.visible=!reduced;
-   mothDark.opacity=.62*fade;mothGlow.opacity=.98*fade;mothCore.opacity=.98*fade;mothTrail.opacity=.82*fade;
+   mothDark.opacity=(reduced?.62:.27)*fade;mothGlow.opacity=.98*fade;mothCore.opacity=.92*fade;mothTrail.opacity=.65*fade;
    for(let i=0;i<AOE_SPARKS;i++){
     sparkAt(a,i,a.age,a1);sparkAt(a,i,Math.max(0,a.age-.20),a0);
     const dx=a1.x-a0.x,dz=a1.z-a0.z,d=Math.hypot(dx,dz),yaw=Math.atan2(dx,dz);
     set(mothBacking,i,a1.x,a1.z,.068,yaw,SPARK_RADIUS,SPARK_RADIUS);
-    set(mothGlyph,i,a1.x,a1.z,.090,yaw,reduced?.135:.20,reduced?.19:.22);
-    if(!reduced){set(mothLight,i,a1.x,a1.z,.078,yaw,SPARK_RADIUS,SPARK_RADIUS);set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.16,Math.max(.05,d*1.06));}
+    set(mothGlyph,i,a1.x,a1.z,.090,yaw,reduced?.135:SPARK_RADIUS,reduced?.19:SPARK_RADIUS);
+    if(!reduced){
+      const cold=themeKind===2||themeKind===6;
+      // Cosmetic eruption height only. Core location, radius, and quiet
+      // marker remain exact. Low stages read as moving mist, not sliding ice.
+      const pulse=(a.age*1.65+i*.173)%1,grow=clamp(pulse/.21,0,1),shatter=clamp((.86-pulse)/.49,0,1);
+      const sy=cold?.34+.66*Math.min(grow,shatter):1;
+      set(mothLight,i,a1.x,a1.z,.078,yaw,SPARK_RADIUS,SPARK_RADIUS,sy);
+      set(mothStreak,i,(a0.x+a1.x)/2,(a0.z+a1.z)/2,.081,yaw,.22,Math.max(.05,d*1.06));
+    }
    }
    for(const o of reduced?mothQuiet:mothAll)o.instanceMatrix.needsUpdate=true;
   }
   if(waltz.visible){
    waltz.position.set(a.x,0,a.z);waltz.rotation.y=reduced?0:waltzAngle(a,a.age);
    for(const o of sectorParts)o.visible=!reduced;quiet.visible=true;
-   sectorInk.opacity=.22*fade;sectorFill.opacity=.045*fade;sectorHot.opacity=.76*fade;sectorBand.opacity=.99*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
+   sectorInk.opacity=.22*fade;sectorFill.opacity=.045*fade;sectorHot.opacity=.48*fade;sectorBand.opacity=.99*fade;quietWaltz.opacity=(reduced?.78:.14)*fade;
   }
   if(halo.visible){
    const radius=haloRadius(a,a.age);halo.position.set(a.x,0,a.z);halo.scale.set(radius,1,radius);
-   haloTrace.visible=!reduced;haloField.visible=!reduced;haloDark.opacity=.62*fade;haloWarm.opacity=.96*fade;haloRim.opacity=.94*fade;haloEtch.opacity=.82*fade;
+   haloTrace.visible=!reduced;haloField.visible=!reduced;haloDark.opacity=(reduced?.62:.90)*fade;haloWarm.opacity=.96*fade;haloRim.opacity=(reduced?.94:.51)*fade;haloEtch.opacity=(reduced?.82:.40)*fade;
   }
  }
  draw.root=root;draw(root,null,false);return draw;
