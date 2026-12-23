@@ -55,9 +55,9 @@ Rivet and Anvil have the same burst rate here. Anvil wins the 85 HP race and los
 
 **How to read the CSV.** The dummy stands one unit directly ahead. Ticks are one-based from the first input. A full cycle includes the cooldown before another start. A kill ends on the damaging tick. Burst rate is full damage divided by that cycle. For monotonic long-run reserve balance the average cycle cannot be shorter than `max(cycleTicks/60, busyTicks/60 + cost/29)`. The ceiling ignores misses and includes no extra dodge reserve. Both the cash balance and loss of recovery during a roll matter.
 
-- The charged trial begins holding after the previous action is ready. Holding can overlap idle reserve generation here. It does not assume pre-charging during another swing. The bound is specific to this policy.
+- The charged trial begins holding after the previous action is ready. Holding can overlap idle reserve generation here. It does not assume pre-charging during another swing. The table assumes 100% tempo and rounds the real-time hold up to a 60 Hz input sample. The bound is specific to this policy.
 - A link requests the permitted follow-up on the first eligible confirmed tick. In the full-route test both are affordable. Repeated routes skip a link if it cannot be paid while eligible. An activation in a linked row counts the opener. The contact sequence shows the full payable route.
-- The final two slots of a dual strike are contact opportunities, not two purchases. Weavers L costs 22 and resolves at ticks 18 and 31 for 12 each. A miss on one beat cuts a nominal 24 to 12. A once-per-attack bonus must explicitly choose which event receives it.
+- The two beats of a dual strike are contact opportunities, not two purchases. Weavers L costs 22 and resolves at ticks 18 and 31 for 12 each. A miss on one beat cuts a nominal 24 to 12. A once-per-attack bonus must explicitly choose which event receives it.
 - Oathglass Point narrows the opening sweep's footprint. Unit-distance dummy tests cannot measure its real aiming penalty. Item scaling preserves family clocks but modifies the integer result. Eclipse's L rounds `12 × 1.03` back to 12. This bonus is invisible on that contact.
 
 ## Spell and focus economics
@@ -97,6 +97,19 @@ An extra **Halo** cast takes about 4.38 s before other delays. Ray has exactly 9
 | All | 320 | 25 | 269 | 9 |
 
 Example of a rounding reversal — Anvil J hits Ray twice at 45 × 2 = 90. Matched +25% produces `round(45 × 1.25) = 56` and `round(90 × 1.25) = 113`. Two hits total 112. Conversely, Aegis L against Trunnion goes from `38 × 3 = 114 < 115` to `48 × 3 = 144` against 144. It saves one. These are integer effects, independent of aiming or policy. If exact parity matters, choose explicit contact budgets at design time or compare internally in fixed units before display rounding.
+
+## Count the two clocks separately
+
+[Game tempo](../../dist/game-tempo.js) changes how much fixed-step time is processed per wall second in combat and Endless. The choices are 100%, 115% (fallback if no valid option is supplied) and 125%. [Charge input](../../dist/game.js) uses `performance.now()` for press and release. Scaling the entire held attack by the game tempo would therefore be wrong.
+
+| Interval | 100% | 115% | 125% |
+|---|---:|---:|---:|
+| 24-tick walk-clearance reaction allowance | 400 ms | 348 ms | 320 ms |
+| 0.92 s Loomstalker windup | 920 ms | 800 ms | 736 ms |
+| Nominal 0.18 s dodge invulnerability window | 180 ms | 157 ms | 144 ms |
+| Anvil input qualification | 660 ms | 660 ms | 660 ms |
+
+At 125% a 660 ms hold spans approximately 0.825 simulated seconds. Assuming no overlap, estimate wall commitment with `holdSeconds + simulatedActionSeconds / tempoFactor`. Reserve regained during an eligible hold also depends on how many simulation ticks fit inside that wall interval. These conversions ignore rendering delays, tick alignment and time clamping. The duel study reports simulated seconds with synthetic responses, so it cannot measure how a person's reaction changes with this setting. Recheck at real 100%, 115% and 125% before changing action speed.
 
 ## Regenerate
 
