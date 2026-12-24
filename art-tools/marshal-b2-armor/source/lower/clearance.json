@@ -1,0 +1,504 @@
+{
+  "neutral": {
+    "Armor_Lower_Cuisse_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_L": 242
+      }
+    },
+    "Armor_Lower_Cuisse_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_R": 234
+      }
+    },
+    "Armor_Lower_Fauld_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 103,
+        "Garment_Tunic": 119
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 62
+      }
+    },
+    "Armor_Lower_Fauld_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 99,
+        "Garment_Tunic": 124
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_R": 66
+      }
+    },
+    "Armor_Lower_Greave_AnkleLame_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 220
+      }
+    },
+    "Armor_Lower_Greave_AnkleLame_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 216
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 380
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 382
+      }
+    },
+    "Armor_Lower_Greave_Shield_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_L": 75,
+        "Marshal_Regalia_Boots_Upper_L": 124
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_L": 1192
+      }
+    },
+    "Armor_Lower_Greave_Shield_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 79,
+        "Marshal_Regalia_Boots_Upper_R": 134
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_R": 1203
+      }
+    },
+    "Armor_Lower_Kneecop_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Kneecop_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Articulation_A_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_L": 295,
+        "Armor_Lower_Sabaton_Instep_L": 278
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_A_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_R": 293,
+        "Armor_Lower_Sabaton_Instep_R": 280
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_L": 271
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_R": 263
+      }
+    },
+    "Armor_Lower_Sabaton_Instep_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_L": 338,
+        "Marshal_Regalia_Boots_Upper_L": 211
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Instep_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 338,
+        "Marshal_Regalia_Boots_Upper_R": 221
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_L": 174
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_R": 164
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Lower_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 264
+      }
+    },
+    "Armor_Lower_Tasset_Lower_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_R": 254
+      }
+    },
+    "Armor_Lower_Tasset_Upper_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 154
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Upper_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 177
+      },
+      "other_armor_overlap_pairs": {}
+    }
+  },
+  "stride": {
+    "Armor_Lower_Cuisse_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 310
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_L": 242
+      }
+    },
+    "Armor_Lower_Cuisse_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 51
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_R": 234
+      }
+    },
+    "Armor_Lower_Fauld_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 309,
+        "Garment_Tunic": 119
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 1166
+      }
+    },
+    "Armor_Lower_Fauld_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 95,
+        "Garment_Tunic": 175
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Greave_AnkleLame_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_L": 88
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 220,
+        "Armor_Lower_Sabaton_Instep_L": 448
+      }
+    },
+    "Armor_Lower_Greave_AnkleLame_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 216
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 16
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 380
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 382
+      }
+    },
+    "Armor_Lower_Greave_Shield_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_L": 75,
+        "Marshal_Regalia_Boots_Upper_L": 124
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_L": 526
+      }
+    },
+    "Armor_Lower_Greave_Shield_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 79,
+        "Marshal_Regalia_Boots_Upper_R": 134
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_R": 1203
+      }
+    },
+    "Armor_Lower_Kneecop_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Kneecop_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Articulation_A_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_L": 140,
+        "Armor_Lower_Sabaton_Instep_L": 281
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_A_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_R": 293,
+        "Armor_Lower_Sabaton_Instep_R": 282
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_L": 4
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_L": 275
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_R": 269
+      }
+    },
+    "Armor_Lower_Sabaton_Instep_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 10,
+        "Marshal_Regalia_Boots_Upper_L": 218
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Instep_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 338,
+        "Marshal_Regalia_Boots_Upper_R": 221
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Sole_L": 31,
+        "Marshal_Regalia_Boots_Upper_L": 196,
+        "Marshal_Regalia_Boots_Welt_L": 24
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_R": 164
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Lower_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 264
+      }
+    },
+    "Armor_Lower_Tasset_Lower_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 45
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_R": 254
+      }
+    },
+    "Armor_Lower_Tasset_Upper_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 162,
+        "Garment_Tunic": 118
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Upper_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 149
+      },
+      "other_armor_overlap_pairs": {}
+    }
+  },
+  "crouch": {
+    "Armor_Lower_Cuisse_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 334
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_L": 242
+      }
+    },
+    "Armor_Lower_Cuisse_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 332
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Lower_R": 234
+      }
+    },
+    "Armor_Lower_Fauld_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 341,
+        "Garment_Tunic": 50
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 840
+      }
+    },
+    "Armor_Lower_Fauld_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 329,
+        "Garment_Tunic": 46
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_R": 956
+      }
+    },
+    "Armor_Lower_Greave_AnkleLame_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 220
+      }
+    },
+    "Armor_Lower_Greave_AnkleLame_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 216
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 95
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_L": 380
+      }
+    },
+    "Armor_Lower_Greave_KneeLame_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 68
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Greave_Shield_R": 382
+      }
+    },
+    "Armor_Lower_Greave_Shield_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_L": 75,
+        "Marshal_Regalia_Boots_Upper_L": 124
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_L": 1192
+      }
+    },
+    "Armor_Lower_Greave_Shield_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 79,
+        "Marshal_Regalia_Boots_Upper_R": 134
+      },
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Instep_R": 1203
+      }
+    },
+    "Armor_Lower_Kneecop_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Kneecop_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Articulation_A_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_L": 295,
+        "Armor_Lower_Sabaton_Instep_L": 281
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_A_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_Articulation_B_R": 293,
+        "Armor_Lower_Sabaton_Instep_R": 283
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_L": 282
+      }
+    },
+    "Armor_Lower_Sabaton_Articulation_B_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Sabaton_RoundedToe_R": 270
+      }
+    },
+    "Armor_Lower_Sabaton_Instep_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_L": 338,
+        "Marshal_Regalia_Boots_Upper_L": 211
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_Instep_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Cuff_R": 338,
+        "Marshal_Regalia_Boots_Upper_R": 221
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_L": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_L": 174
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Sabaton_RoundedToe_R": {
+      "garment_overlap_pairs": {
+        "Marshal_Regalia_Boots_Upper_R": 164
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Lower_L": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_L": 264
+      }
+    },
+    "Armor_Lower_Tasset_Lower_R": {
+      "garment_overlap_pairs": {},
+      "other_armor_overlap_pairs": {
+        "Armor_Lower_Tasset_Upper_R": 254
+      }
+    },
+    "Armor_Lower_Tasset_Upper_L": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 167,
+        "Garment_Tunic": 124,
+        "Marshal_Regalia_Belt_Edge_Lower": 14,
+        "Marshal_Regalia_Belt_Main": 83
+      },
+      "other_armor_overlap_pairs": {}
+    },
+    "Armor_Lower_Tasset_Upper_R": {
+      "garment_overlap_pairs": {
+        "Garment_Trousers": 171,
+        "Garment_Tunic": 131,
+        "Marshal_Regalia_Belt_Edge_Lower": 18,
+        "Marshal_Regalia_Belt_Main": 87
+      },
+      "other_armor_overlap_pairs": {}
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "bind": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_02_L": 6,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 18,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 6.0835758854516087e-05
+  },
+  "relaxed": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_02_L": 6,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 18,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0002592150052448394
+  },
+  "guard": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_02_L": 6,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 18,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.000707595344644929
+  },
+  "stride": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_02_L": 6,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 18,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00033913873943824946
+  },
+  "light_grip": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 24,
+      "Armor_Gauntlets_Index_02_L": 8,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 26,
+      "Armor_Gauntlets_Index_01_R": 24,
+      "Armor_Gauntlets_Middle_01_R": 14,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0004749748816822441
+  },
+  "deep_grip": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 16,
+      "Armor_Gauntlets_Index_02_L": 10,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 12,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00035338142090068914
+  },
+  "wrist_bend": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_02_L": 6,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Index_01_R": 22,
+      "Armor_Gauntlets_Middle_01_R": 18,
+      "Armor_Gauntlets_Middle_02_R": 6,
+      "Armor_Gauntlets_WristCuff_R": 4
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00029542153099049173
+  }
+}

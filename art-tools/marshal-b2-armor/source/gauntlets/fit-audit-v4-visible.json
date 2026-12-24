@@ -1,0 +1,255 @@
+{
+  "bind": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 18,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 18,
+      "Armor_Gauntlets_Middle_01_R": 12
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 11,
+        "GAUNTLET / dark iron plate underside": 7
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / dark iron plate underside": 4,
+        "GAUNTLET / tarnished brass chased edge": 4
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 8,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 11,
+        "GAUNTLET / dark iron plate underside": 7
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 4,
+        "GAUNTLET / dark iron plate underside": 8
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 3.8214205340336704e-05
+  },
+  "relaxed": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 18,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 18,
+      "Armor_Gauntlets_Middle_01_R": 12
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / tarnished brass chased edge": 4,
+        "GAUNTLET / dark iron plate underside": 4
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 8,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / dark iron plate underside": 8,
+        "GAUNTLET / tarnished brass chased edge": 4
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00021201529625658466
+  },
+  "guard": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 18,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 18,
+      "Armor_Gauntlets_Middle_01_R": 12
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / dark iron plate underside": 4,
+        "GAUNTLET / tarnished brass chased edge": 4
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 8,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 11,
+        "GAUNTLET / dark iron plate underside": 7
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / dark iron plate underside": 8,
+        "GAUNTLET / tarnished brass chased edge": 4
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0003305505233499595
+  },
+  "stride": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 18,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 18,
+      "Armor_Gauntlets_Middle_01_R": 12
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / dark iron plate underside": 4,
+        "GAUNTLET / tarnished brass chased edge": 4
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 8,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / dark iron plate underside": 8,
+        "GAUNTLET / tarnished brass chased edge": 4
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00022125455742039168
+  },
+  "light_grip": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Index_03_L": 10,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 20,
+      "Armor_Gauntlets_Middle_01_R": 12,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 13,
+        "GAUNTLET / dark iron plate underside": 9
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / tarnished brass chased edge": 5,
+        "GAUNTLET / dark iron plate underside": 5
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / dark iron plate underside": 8,
+        "GAUNTLET / tarnished brass chased edge": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / dark iron plate underside": 9,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / dark iron plate underside": 8,
+        "GAUNTLET / tarnished brass chased edge": 4
+      },
+      "Armor_Gauntlets_Middle_02_R": {
+        "GAUNTLET / dark iron plate underside": 3,
+        "GAUNTLET / tarnished brass chased edge": 3
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00029439063502589846
+  },
+  "deep_grip": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 16,
+      "Armor_Gauntlets_Index_03_L": 10,
+      "Armor_Gauntlets_Middle_01_L": 12,
+      "Armor_Gauntlets_Index_01_R": 20,
+      "Armor_Gauntlets_Middle_01_R": 12,
+      "Armor_Gauntlets_Middle_02_R": 6
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 9
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / tarnished brass chased edge": 5,
+        "GAUNTLET / dark iron plate underside": 5
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / dark iron plate underside": 5,
+        "GAUNTLET / tarnished brass chased edge": 7
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 11,
+        "GAUNTLET / dark iron plate underside": 9
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 4,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Middle_02_R": {
+        "GAUNTLET / tarnished brass chased edge": 3,
+        "GAUNTLET / dark iron plate underside": 3
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0002111673745698317
+  },
+  "wrist_bend": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Index_01_L": 18,
+      "Armor_Gauntlets_Index_03_L": 8,
+      "Armor_Gauntlets_Middle_01_L": 16,
+      "Armor_Gauntlets_Index_01_R": 18,
+      "Armor_Gauntlets_Middle_01_R": 12,
+      "Armor_Gauntlets_WristCuff_R": 4
+    },
+    "glove_crossing_materials": {
+      "Armor_Gauntlets_Index_01_L": {
+        "GAUNTLET / dark iron plate underside": 7,
+        "GAUNTLET / tarnished brass chased edge": 11
+      },
+      "Armor_Gauntlets_Index_03_L": {
+        "GAUNTLET / dark iron plate underside": 4,
+        "GAUNTLET / tarnished brass chased edge": 4
+      },
+      "Armor_Gauntlets_Middle_01_L": {
+        "GAUNTLET / tarnished brass chased edge": 8,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_Index_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 11,
+        "GAUNTLET / dark iron plate underside": 7
+      },
+      "Armor_Gauntlets_Middle_01_R": {
+        "GAUNTLET / tarnished brass chased edge": 4,
+        "GAUNTLET / dark iron plate underside": 8
+      },
+      "Armor_Gauntlets_WristCuff_R": {
+        "GAUNTLET / tarnished brass chased edge": 2,
+        "GAUNTLET / dark iron plate underside": 2
+      }
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0001692372452826163
+  }
+}

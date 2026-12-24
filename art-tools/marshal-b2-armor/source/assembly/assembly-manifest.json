@@ -1,0 +1,3577 @@
+{
+  "base": "marshal-body-v7-correctives/studio-body-v7.blend",
+  "mask_faces": 11794,
+  "bodyNodes": [
+    "Body_Inspection"
+  ],
+  "clothedBodyNodes": [
+    "Body_ClothedSkin"
+  ],
+  "eyeNodes": [
+    "Marshal_ScanEyeFixed_R",
+    "Marshal_ScanEyeFixed_L"
+  ],
+  "modules": [
+    {
+      "group": "tunic",
+      "meshNodes": [
+        "Garment_Tunic"
+      ]
+    },
+    {
+      "group": "trousers",
+      "meshNodes": [
+        "Garment_Trousers"
+      ]
+    },
+    {
+      "group": "boots",
+      "meshNodes": [
+        "Marshal_Regalia_Boots_Welt_R",
+        "Marshal_Regalia_Boots_Welt_L",
+        "Marshal_Regalia_Boots_Upper_R",
+        "Marshal_Regalia_Boots_Upper_L",
+        "Marshal_Regalia_Boots_Strap_R",
+        "Marshal_Regalia_Boots_Strap_L",
+        "Marshal_Regalia_Boots_Sole_R",
+        "Marshal_Regalia_Boots_Sole_L",
+        "Marshal_Regalia_Boots_Cuff_R",
+        "Marshal_Regalia_Boots_Cuff_L"
+      ]
+    },
+    {
+      "group": "belt",
+      "meshNodes": [
+        "Marshal_Regalia_Belt_Main",
+        "Marshal_Regalia_Belt_Edge_Upper",
+        "Marshal_Regalia_Belt_Edge_Lower",
+        "Marshal_Regalia_Belt_ClaspTongue",
+        "Marshal_Regalia_Belt_Clasp"
+      ]
+    },
+    {
+      "group": "mantle",
+      "meshNodes": [
+        "Marshal_Regalia_Mantle_ShoulderFold_R",
+        "Marshal_Regalia_Mantle_ShoulderFold_L",
+        "Marshal_Regalia_Mantle_OxbloodPanel",
+        "Marshal_Regalia_Mantle_DrapedWool"
+      ]
+    },
+    {
+      "group": "armor-torso",
+      "meshNodes": [
+        "Armor_Torso_UpperInlay_1",
+        "Armor_Torso_UpperInlay_-1",
+        "Armor_Torso_SweepInlay_1",
+        "Armor_Torso_SweepInlay_-1",
+        "Armor_Torso_SunDisc",
+        "Armor_Torso_SealWing_1_2",
+        "Armor_Torso_SealWing_1_1",
+        "Armor_Torso_SealWing_1_0",
+        "Armor_Torso_SealWing_-1_2",
+        "Armor_Torso_SealWing_-1_1",
+        "Armor_Torso_SealWing_-1_0",
+        "Armor_Torso_Sash_Tail",
+        "Armor_Torso_Sash_Stitch_1",
+        "Armor_Torso_Sash_Stitch_-1",
+        "Armor_Torso_Sash_SealRay_3",
+        "Armor_Torso_Sash_SealRay_2",
+        "Armor_Torso_Sash_SealRay_1",
+        "Armor_Torso_Sash_SealRay_0",
+        "Armor_Torso_Sash_Main",
+        "Armor_Torso_Sash_ArchivistSeal",
+        "Armor_Torso_RaisedChevron_2",
+        "Armor_Torso_RaisedChevron_1",
+        "Armor_Torso_Gorget_Front",
+        "Armor_Torso_Gorget_Back",
+        "Armor_Torso_Fauld_F_1",
+        "Armor_Torso_Fauld_F_0",
+        "Armor_Torso_Fauld_B_1",
+        "Armor_Torso_Fauld_B_0",
+        "Armor_Torso_ChevronEtch_2",
+        "Armor_Torso_ChevronEtch_1",
+        "Armor_Torso_Breastplate",
+        "Armor_Torso_Backplate",
+        "Armor_Torso_AxialInlay"
+      ]
+    },
+    {
+      "group": "armor-shoulders",
+      "meshNodes": [
+        "Armor_Shoulders_Lame_R_2",
+        "Armor_Shoulders_Lame_R_1",
+        "Armor_Shoulders_Lame_L_2",
+        "Armor_Shoulders_Lame_L_1",
+        "Armor_Shoulders_Feather_R_2_1",
+        "Armor_Shoulders_Feather_R_2_-1",
+        "Armor_Shoulders_Feather_R_1_1",
+        "Armor_Shoulders_Feather_R_1_-1",
+        "Armor_Shoulders_Feather_R_0_1",
+        "Armor_Shoulders_Feather_R_0_-1",
+        "Armor_Shoulders_Feather_L_2_1",
+        "Armor_Shoulders_Feather_L_2_-1",
+        "Armor_Shoulders_Feather_L_1_1",
+        "Armor_Shoulders_Feather_L_1_-1",
+        "Armor_Shoulders_Feather_L_0_1",
+        "Armor_Shoulders_Feather_L_0_-1",
+        "Armor_Shoulders_CentralSeal_R",
+        "Armor_Shoulders_CentralSeal_L",
+        "Armor_Shoulders_Cap_R",
+        "Armor_Shoulders_Cap_L"
+      ]
+    },
+    {
+      "group": "armor-arms",
+      "meshNodes": [
+        "Armor_Arms_Vambrace_R",
+        "Armor_Arms_Vambrace_L",
+        "Armor_Arms_Taper_R_1",
+        "Armor_Arms_Taper_R_-1",
+        "Armor_Arms_Taper_L_1",
+        "Armor_Arms_Taper_L_-1",
+        "Armor_Arms_Ridge_R",
+        "Armor_Arms_Ridge_L",
+        "Armor_Arms_Couter_R",
+        "Armor_Arms_Couter_L"
+      ]
+    },
+    {
+      "group": "armor-lower",
+      "meshNodes": [
+        "Armor_Lower_Tasset_R",
+        "Armor_Lower_Tasset_L",
+        "Armor_Lower_Sabaton_RoundedToe_R",
+        "Armor_Lower_Sabaton_RoundedToe_L",
+        "Armor_Lower_Sabaton_Instep_R",
+        "Armor_Lower_Sabaton_Instep_L",
+        "Armor_Lower_Sabaton_Articulation_B_R",
+        "Armor_Lower_Sabaton_Articulation_B_L",
+        "Armor_Lower_Sabaton_Articulation_A_R",
+        "Armor_Lower_Sabaton_Articulation_A_L",
+        "Armor_Lower_Kneecop_R",
+        "Armor_Lower_Kneecop_L",
+        "Armor_Lower_Greave_Shield_R",
+        "Armor_Lower_Greave_Shield_L",
+        "Armor_Lower_Greave_KneeLame_R",
+        "Armor_Lower_Greave_KneeLame_L",
+        "Armor_Lower_Greave_AnkleLame_R",
+        "Armor_Lower_Greave_AnkleLame_L",
+        "Armor_Lower_Fauld_Center",
+        "Armor_Lower_Cuisse_R",
+        "Armor_Lower_Cuisse_L"
+      ]
+    },
+    {
+      "group": "armor-gauntlets",
+      "meshNodes": [
+        "Armor_Gauntlets_WristCuff_R",
+        "Armor_Gauntlets_WristCuff_L",
+        "Armor_Gauntlets_Thumb_03_R",
+        "Armor_Gauntlets_Thumb_03_L",
+        "Armor_Gauntlets_Thumb_02_R",
+        "Armor_Gauntlets_Thumb_02_L",
+        "Armor_Gauntlets_Ring_02_R",
+        "Armor_Gauntlets_Ring_02_L",
+        "Armor_Gauntlets_Ring_01_R",
+        "Armor_Gauntlets_Ring_01_L",
+        "Armor_Gauntlets_Pinky_03_R",
+        "Armor_Gauntlets_Pinky_03_L",
+        "Armor_Gauntlets_Pinky_02_R",
+        "Armor_Gauntlets_Pinky_02_L",
+        "Armor_Gauntlets_Pinky_01_R",
+        "Armor_Gauntlets_Pinky_01_L",
+        "Armor_Gauntlets_Middle_03_R",
+        "Armor_Gauntlets_Middle_03_L",
+        "Armor_Gauntlets_Middle_02_R",
+        "Armor_Gauntlets_Middle_02_L",
+        "Armor_Gauntlets_Middle_01_R",
+        "Armor_Gauntlets_Middle_01_L",
+        "Armor_Gauntlets_Index_03_R",
+        "Armor_Gauntlets_Index_03_L",
+        "Armor_Gauntlets_Index_02_R",
+        "Armor_Gauntlets_Index_02_L",
+        "Armor_Gauntlets_Index_01_R",
+        "Armor_Gauntlets_Index_01_L",
+        "Armor_Gauntlets_Glove_R",
+        "Armor_Gauntlets_Glove_L",
+        "Armor_Gauntlets_DorsalShield_R",
+        "Armor_Gauntlets_DorsalShield_L"
+      ]
+    }
+  ],
+  "maskRequiredModules": [
+    "tunic",
+    "trousers"
+  ],
+  "maskRequiredNodes": [
+    "Garment_Tunic",
+    "Garment_Trousers"
+  ],
+  "mesh": {
+    "Body_Inspection": {
+      "vertices": 42342,
+      "triangles": 84680,
+      "bounds": [
+        [
+          -0.47131451964378357,
+          -0.19190102815628052,
+          0.0
+        ],
+        [
+          0.4709685742855072,
+          0.11885412782430649,
+          1.850000023841858
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 1.00000761449337e-07,
+      "materials": [
+        "Opaque anatomy review layer / neutral skin"
+      ],
+      "shapeKeys": []
+    },
+    "Body_ClothedSkin": {
+      "vertices": 42342,
+      "triangles": 61092,
+      "bounds": [
+        [
+          -0.47131451964378357,
+          -0.19190102815628052,
+          0.0
+        ],
+        [
+          0.4709685742855072,
+          0.11885412782430649,
+          1.850000023841858
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 1.00000761449337e-07,
+      "materials": [
+        "Opaque anatomy review layer / neutral skin"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "vertices": 546,
+      "triangles": 1088,
+      "bounds": [
+        [
+          -0.04790772125124931,
+          -0.14282071590423584,
+          1.7189805507659912
+        ],
+        [
+          -0.022281376644968987,
+          -0.11728725582361221,
+          1.7446253299713135
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Neutral sclera with subdued brown iris"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "vertices": 546,
+      "triangles": 1088,
+      "bounds": [
+        [
+          0.022292321547865868,
+          -0.14280158281326294,
+          1.7189805507659912
+        ],
+        [
+          0.04791128635406494,
+          -0.11729110032320023,
+          1.7446253299713135
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Neutral sclera with subdued brown iris"
+      ],
+      "shapeKeys": []
+    },
+    "Garment_Tunic": {
+      "vertices": 9355,
+      "triangles": 18430,
+      "bounds": [
+        [
+          -0.4252949059009552,
+          -0.18249070644378662,
+          0.9494048953056335
+        ],
+        [
+          0.4257369339466095,
+          0.13481076061725616,
+          1.6135460138320923
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Charcoal diamond-stitched padded gambeson",
+        "Blackened leather sewn aperture"
+      ],
+      "shapeKeys": []
+    },
+    "Garment_Trousers": {
+      "vertices": 3707,
+      "triangles": 7276,
+      "bounds": [
+        [
+          -0.2363496571779251,
+          -0.16253195703029633,
+          0.29130473732948303
+        ],
+        [
+          0.2358771115541458,
+          0.1268739551305771,
+          1.1147185564041138
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 3.5390257835388184e-08,
+      "materials": [
+        "Matte graphite twill trousers",
+        "Blackened leather sewn aperture.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.30385884642601013,
+          -0.15614312887191772,
+          0.014000000432133675
+        ],
+        [
+          -0.15167856216430664,
+          0.12366490811109543,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          0.151666060090065,
+          -0.156142920255661,
+          0.014000000432133675
+        ],
+        [
+          0.30386021733283997,
+          0.12367396056652069,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "bounds": [
+        [
+          -0.3028123676776886,
+          -0.1548880636692047,
+          0.014999999664723873
+        ],
+        [
+          -0.08446816354990005,
+          0.14112183451652527,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | oiled black leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "bounds": [
+        [
+          0.08500155806541443,
+          -0.1548878699541092,
+          0.014999999664723873
+        ],
+        [
+          0.30281364917755127,
+          0.1412045955657959,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | oiled black leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          -0.2477371096611023,
+          -0.00916890799999237,
+          0.23000000417232513
+        ],
+        [
+          -0.10419292747974396,
+          0.13765642046928406,
+          0.2549999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          0.10424279421567917,
+          -0.00915886927396059,
+          0.23000000417232513
+        ],
+        [
+          0.24788711965084076,
+          0.13777244091033936,
+          0.2549999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "vertices": 320,
+      "triangles": 636,
+      "bounds": [
+        [
+          -0.30472198128700256,
+          -0.1591305285692215,
+          0.0
+        ],
+        [
+          -0.15022394061088562,
+          0.1268831491470337,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | layered black sole"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "vertices": 320,
+      "triangles": 636,
+      "bounds": [
+        [
+          0.15021106600761414,
+          -0.1591295450925827,
+          0.0
+        ],
+        [
+          0.3047235608100891,
+          0.12689335644245148,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | layered black sole"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.25516241788864136,
+          -0.03451905399560928,
+          0.3700000047683716
+        ],
+        [
+          -0.07847954332828522,
+          0.1464851349592209,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          0.07900692522525787,
+          -0.034426249563694,
+          0.3700000047683716
+        ],
+        [
+          0.2545495331287384,
+          0.14659030735492706,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          -0.1908445805311203,
+          -0.17494691908359528,
+          1.034999966621399
+        ],
+        [
+          0.18995781242847443,
+          0.11687110364437103,
+          1.090000033378601
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | oiled black leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.18666742742061615,
+          -0.17844533920288086,
+          1.0829999446868896
+        ],
+        [
+          0.18650484085083008,
+          0.10104783624410629,
+          1.0870000123977661
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.1943441480398178,
+          -0.17058362066745758,
+          1.0379999876022339
+        ],
+        [
+          0.19345737993717194,
+          0.12037110328674316,
+          1.0420000553131104
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "vertices": 30,
+      "triangles": 56,
+      "bounds": [
+        [
+          -0.035374317318201065,
+          -0.19098994135856628,
+          1.0598008632659912
+        ],
+        [
+          0.03156344220042229,
+          -0.1799238920211792,
+          1.0681970119476318
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | tarnished clasp"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "vertices": 640,
+      "triangles": 1280,
+      "bounds": [
+        [
+          -0.047600001096725464,
+          -0.18632178008556366,
+          1.0363999605178833
+        ],
+        [
+          0.047600001096725464,
+          -0.17757205665111542,
+          1.0916000604629517
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | tarnished clasp"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          -0.21280238032341003,
+          1.4080876111984253
+        ],
+        [
+          -0.07999999821186066,
+          0.1974661946296692,
+          1.6113874912261963
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 1.4901161193847656e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "ArmorFit_V8"
+      ]
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "bounds": [
+        [
+          0.07999999821186066,
+          -0.2128068059682846,
+          1.4080888032913208
+        ],
+        [
+          0.18000000715255737,
+          0.19748970866203308,
+          1.611747145652771
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 1.4901161193847656e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "ArmorFit_V8"
+      ]
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "vertices": 2418,
+      "triangles": 4832,
+      "bounds": [
+        [
+          -0.2141840010881424,
+          0.12217038869857788,
+          1.0173627138137817
+        ],
+        [
+          -0.09264999628067017,
+          0.2468472570180893,
+          1.5572710037231445
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "ArmorFit_V8"
+      ]
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "vertices": 11682,
+      "triangles": 23360,
+      "bounds": [
+        [
+          -0.25699999928474426,
+          0.08677186071872711,
+          0.7980445027351379
+        ],
+        [
+          0.25699999928474426,
+          0.23851323127746582,
+          1.565000057220459
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Marshal | ceremonial dark wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "ArmorFit_V8"
+      ]
+    },
+    "Armor_Torso_UpperInlay_1": {
+      "vertices": 70,
+      "triangles": 68,
+      "bounds": [
+        [
+          -0.0004088816058356315,
+          -0.19512546062469482,
+          1.433892846107483
+        ],
+        [
+          0.17380978167057037,
+          -0.1568627804517746,
+          1.4657776355743408
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_UpperInlay_-1": {
+      "vertices": 70,
+      "triangles": 68,
+      "bounds": [
+        [
+          -0.17380978167057037,
+          -0.19512546062469482,
+          1.433892846107483
+        ],
+        [
+          0.0004088816058356315,
+          -0.1568627804517746,
+          1.4657776355743408
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SweepInlay_1": {
+      "vertices": 80,
+      "triangles": 78,
+      "bounds": [
+        [
+          0.015754470601677895,
+          -0.24000458419322968,
+          1.254126787185669
+        ],
+        [
+          0.19377028942108154,
+          -0.1597277969121933,
+          1.4039667844772339
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SweepInlay_-1": {
+      "vertices": 80,
+      "triangles": 78,
+      "bounds": [
+        [
+          -0.19377028942108154,
+          -0.24000458419322968,
+          1.254126787185669
+        ],
+        [
+          -0.015754470601677895,
+          -0.1597277969121933,
+          1.4039667844772339
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SunDisc": {
+      "vertices": 84,
+      "triangles": 82,
+      "bounds": [
+        [
+          -0.024207720533013344,
+          -0.22667528688907623,
+          1.3855183124542236
+        ],
+        [
+          0.0242051612585783,
+          -0.20877981185913086,
+          1.4280211925506592
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_1_2": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          0.02551090531051159,
+          -0.20745129883289337,
+          1.4073024988174438
+        ],
+        [
+          0.06433569639921188,
+          -0.20261725783348083,
+          1.4328593015670776
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_1_1": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          0.0263244416564703,
+          -0.21241816878318787,
+          1.3940856456756592
+        ],
+        [
+          0.06585551053285599,
+          -0.20873065292835236,
+          1.4192239046096802
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_1_0": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          0.027035897597670555,
+          -0.2172248214483261,
+          1.3808692693710327
+        ],
+        [
+          0.06732607632875443,
+          -0.21414078772068024,
+          1.4055992364883423
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_-1_2": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          -0.06433569639921188,
+          -0.20745129883289337,
+          1.4073024988174438
+        ],
+        [
+          -0.02551090531051159,
+          -0.20261725783348083,
+          1.4328593015670776
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_-1_1": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          -0.06585551053285599,
+          -0.21241816878318787,
+          1.3940856456756592
+        ],
+        [
+          -0.0263244416564703,
+          -0.20873065292835236,
+          1.4192239046096802
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_SealWing_-1_0": {
+      "vertices": 44,
+      "triangles": 42,
+      "bounds": [
+        [
+          -0.06732607632875443,
+          -0.2172248214483261,
+          1.3808692693710327
+        ],
+        [
+          -0.027035897597670555,
+          -0.21414078772068024,
+          1.4055992364883423
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_Tail": {
+      "vertices": 418,
+      "triangles": 832,
+      "bounds": [
+        [
+          0.08738084137439728,
+          -0.21516680717468262,
+          1.104750633239746
+        ],
+        [
+          0.1709568202495575,
+          -0.13840311765670776,
+          1.2276991605758667
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor oxblood leather strap",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_Stitch_1": {
+      "vertices": 66,
+      "triangles": 64,
+      "bounds": [
+        [
+          -0.07279837131500244,
+          -0.246789813041687,
+          1.2455012798309326
+        ],
+        [
+          0.1588362753391266,
+          -0.18244613707065582,
+          1.4837932586669922
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_Stitch_-1": {
+      "vertices": 66,
+      "triangles": 64,
+      "bounds": [
+        [
+          -0.13180780410766602,
+          -0.2528592646121979,
+          1.2315646409988403
+        ],
+        [
+          0.09392916411161423,
+          -0.17529726028442383,
+          1.4737062454223633
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_SealRay_3": {
+      "vertices": 18,
+      "triangles": 16,
+      "bounds": [
+        [
+          -0.007350332569330931,
+          -0.2519959807395935,
+          1.3454186916351318
+        ],
+        [
+          0.005999756045639515,
+          -0.25061294436454773,
+          1.359343409538269
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_SealRay_2": {
+      "vertices": 18,
+      "triangles": 16,
+      "bounds": [
+        [
+          -0.02721271850168705,
+          -0.2486213743686676,
+          1.3627485036849976
+        ],
+        [
+          -0.01489541120827198,
+          -0.24632593989372253,
+          1.364979863166809
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_SealRay_1": {
+      "vertices": 18,
+      "triangles": 16,
+      "bounds": [
+        [
+          -0.026745492592453957,
+          -0.24711769819259644,
+          1.367256760597229
+        ],
+        [
+          -0.01420248206704855,
+          -0.2403900921344757,
+          1.381670594215393
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_SealRay_0": {
+      "vertices": 18,
+      "triangles": 16,
+      "bounds": [
+        [
+          -0.006707395892590284,
+          -0.24943864345550537,
+          1.3621749877929688
+        ],
+        [
+          0.005767274182289839,
+          -0.24900226294994354,
+          1.3638584613800049
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_Main": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          -0.14254534244537354,
+          -0.2523150146007538,
+          1.2244900465011597
+        ],
+        [
+          0.1699267327785492,
+          -0.16673649847507477,
+          1.491172194480896
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor oxblood leather strap",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Sash_ArchivistSeal": {
+      "vertices": 70,
+      "triangles": 68,
+      "bounds": [
+        [
+          -0.0376901812851429,
+          -0.25222542881965637,
+          1.342415452003479
+        ],
+        [
+          0.017406852915883064,
+          -0.23809777200222015,
+          1.3849560022354126
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_RaisedChevron_2": {
+      "vertices": 1062,
+      "triangles": 2120,
+      "bounds": [
+        [
+          -0.22263549268245697,
+          -0.24338196218013763,
+          1.3269399404525757
+        ],
+        [
+          0.22263549268245697,
+          -0.14276880025863647,
+          1.3920180797576904
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_RaisedChevron_1": {
+      "vertices": 1062,
+      "triangles": 2120,
+      "bounds": [
+        [
+          -0.22276857495307922,
+          -0.244948610663414,
+          1.2655400037765503
+        ],
+        [
+          0.22276857495307922,
+          -0.14289605617523193,
+          1.349263072013855
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Gorget_Front": {
+      "vertices": 1350,
+      "triangles": 2696,
+      "bounds": [
+        [
+          -0.2701530456542969,
+          -0.13207553327083588,
+          1.5099999904632568
+        ],
+        [
+          0.26862648129463196,
+          -0.011403387412428856,
+          1.591996192932129
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Gorget_Back": {
+      "vertices": 1350,
+      "triangles": 2696,
+      "bounds": [
+        [
+          -0.26907122135162354,
+          -0.0045922910794615746,
+          1.5099999904632568
+        ],
+        [
+          0.26673775911331177,
+          0.1351405829191208,
+          1.591996192932129
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "bounds": [
+        [
+          -0.20522546768188477,
+          -0.21049486100673676,
+          1.0950000286102295
+        ],
+        [
+          0.20427800714969635,
+          -0.0549217127263546,
+          1.1759999990463257
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "bounds": [
+        [
+          -0.20269975066184998,
+          -0.21443389356136322,
+          1.156000018119812
+        ],
+        [
+          0.20284849405288696,
+          -0.05311371386051178,
+          1.2289999723434448
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "bounds": [
+        [
+          -0.18733401596546173,
+          0.050358846783638,
+          1.0950000286102295
+        ],
+        [
+          0.18733401596546173,
+          0.131850004196167,
+          1.1759999990463257
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "bounds": [
+        [
+          -0.19281220436096191,
+          0.04916418343782425,
+          1.156000018119812
+        ],
+        [
+          0.19320908188819885,
+          0.13779999315738678,
+          1.2289999723434448
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_ChevronEtch_2": {
+      "vertices": 110,
+      "triangles": 108,
+      "bounds": [
+        [
+          -0.21874593198299408,
+          -0.24267101287841797,
+          1.3442416191101074
+        ],
+        [
+          0.21874593198299408,
+          -0.14841431379318237,
+          1.3901320695877075
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_ChevronEtch_1": {
+      "vertices": 110,
+      "triangles": 108,
+      "bounds": [
+        [
+          -0.2197883129119873,
+          -0.24563269317150116,
+          1.282841682434082
+        ],
+        [
+          0.2197883129119873,
+          -0.14903336763381958,
+          1.3468536138534546
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Breastplate": {
+      "vertices": 2254,
+      "triangles": 4504,
+      "bounds": [
+        [
+          -0.23820553719997406,
+          -0.24044251441955566,
+          1.1979999542236328
+        ],
+        [
+          0.23820553719997406,
+          -0.10485094785690308,
+          1.5049999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_Backplate": {
+      "vertices": 2254,
+      "triangles": 4504,
+      "bounds": [
+        [
+          -0.22935627400875092,
+          0.12923581898212433,
+          1.218000054359436
+        ],
+        [
+          0.23067925870418549,
+          0.21855460107326508,
+          1.5049999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Torso_AxialInlay": {
+      "vertices": 62,
+      "triangles": 60,
+      "bounds": [
+        [
+          -0.0010000000474974513,
+          -0.2411433905363083,
+          1.2348400354385376
+        ],
+        [
+          0.0010000000474974513,
+          -0.18706615269184113,
+          1.4681600332260132
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "bounds": [
+        [
+          -0.36148929595947266,
+          -0.08881610631942749,
+          1.306736707687378
+        ],
+        [
+          -0.24715664982795715,
+          0.12650276720523834,
+          1.4085907936096191
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "bounds": [
+        [
+          -0.34489360451698303,
+          -0.10797502100467682,
+          1.3478081226348877
+        ],
+        [
+          -0.22475402057170868,
+          0.1316828578710556,
+          1.4578893184661865
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "bounds": [
+        [
+          0.24714238941669464,
+          -0.08812910318374634,
+          1.3067148923873901
+        ],
+        [
+          0.36148929595947266,
+          0.1273193061351776,
+          1.4085907936096191
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "bounds": [
+        [
+          0.22475402057170868,
+          -0.1080695241689682,
+          1.3478081226348877
+        ],
+        [
+          0.34489360451698303,
+          0.1320314258337021,
+          1.4578893184661865
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_2_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.3205025792121887,
+          -0.05062556266784668,
+          1.4546563625335693
+        ],
+        [
+          -0.30587831139564514,
+          -0.01271077897399664,
+          1.4843461513519287
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_2_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.3205025792121887,
+          0.049462635070085526,
+          1.4474838972091675
+        ],
+        [
+          -0.30587831139564514,
+          0.08428846299648285,
+          1.480916142463684
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_1_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.3187767565250397,
+          -0.043785590678453445,
+          1.466773509979248
+        ],
+        [
+          -0.3095249533653259,
+          -0.00210870080627501,
+          1.4956188201904297
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_1_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.3187767565250397,
+          0.04012584313750267,
+          1.460270881652832
+        ],
+        [
+          -0.3095249533653259,
+          0.07878489792346954,
+          1.4932533502578735
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_0_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.316550612449646,
+          -0.035487089306116104,
+          1.478736162185669
+        ],
+        [
+          -0.3117215633392334,
+          0.00890659261494875,
+          1.5063250064849854
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_R_0_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          -0.316550612449646,
+          0.03031698800623417,
+          1.4730610847473145
+        ],
+        [
+          -0.311721533536911,
+          0.07181436568498611,
+          1.5050733089447021
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_2_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.30587831139564514,
+          -0.05062556266784668,
+          1.4546563625335693
+        ],
+        [
+          0.3205025792121887,
+          -0.01271077897399664,
+          1.4843461513519287
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_2_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.30587831139564514,
+          0.049462635070085526,
+          1.4474838972091675
+        ],
+        [
+          0.3205025792121887,
+          0.08428846299648285,
+          1.480916142463684
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_1_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.3095249533653259,
+          -0.043785590678453445,
+          1.466773509979248
+        ],
+        [
+          0.3187767565250397,
+          -0.00210870080627501,
+          1.4956188201904297
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_1_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.3095249533653259,
+          0.04012584313750267,
+          1.460270881652832
+        ],
+        [
+          0.3187767565250397,
+          0.07878489792346954,
+          1.4932533502578735
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_0_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.3117215633392334,
+          -0.035487089306116104,
+          1.478736162185669
+        ],
+        [
+          0.316550612449646,
+          0.00890659261494875,
+          1.5063250064849854
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Feather_L_0_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "bounds": [
+        [
+          0.311721533536911,
+          0.03031698800623417,
+          1.4730610847473145
+        ],
+        [
+          0.316550612449646,
+          0.07181436568498611,
+          1.5050733089447021
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_CentralSeal_R": {
+      "vertices": 80,
+      "triangles": 78,
+      "bounds": [
+        [
+          -0.3227093815803528,
+          -0.0019606619607657194,
+          1.4882436990737915
+        ],
+        [
+          -0.31008681654930115,
+          0.040718771517276764,
+          1.5133464336395264
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_CentralSeal_L": {
+      "vertices": 80,
+      "triangles": 78,
+      "bounds": [
+        [
+          0.31008681654930115,
+          -0.0019606619607657194,
+          1.4882436990737915
+        ],
+        [
+          0.3227093815803528,
+          0.040718771517276764,
+          1.5133464336395264
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Cap_R": {
+      "vertices": 1890,
+      "triangles": 3776,
+      "bounds": [
+        [
+          -0.3324010968208313,
+          -0.1107979565858841,
+          1.394675850868225
+        ],
+        [
+          -0.19308984279632568,
+          0.12893569469451904,
+          1.542857050895691
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Shoulders_Cap_L": {
+      "vertices": 1890,
+      "triangles": 3776,
+      "bounds": [
+        [
+          0.19308671355247498,
+          -0.11237290501594543,
+          1.3947010040283203
+        ],
+        [
+          0.3324010968208313,
+          0.12893569469451904,
+          1.542857050895691
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Vambrace_R": {
+      "vertices": 2236,
+      "triangles": 4468,
+      "bounds": [
+        [
+          -0.44411951303482056,
+          -0.11405288428068161,
+          1.022993564605713
+        ],
+        [
+          -0.3087672293186188,
+          0.08149370551109314,
+          1.2304872274398804
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Vambrace_L": {
+      "vertices": 2236,
+      "triangles": 4468,
+      "bounds": [
+        [
+          0.3087672293186188,
+          -0.11422474682331085,
+          1.022993564605713
+        ],
+        [
+          0.44413191080093384,
+          0.08149370551109314,
+          1.2305046319961548
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Taper_R_1": {
+      "vertices": 76,
+      "triangles": 74,
+      "bounds": [
+        [
+          -0.44245970249176025,
+          -0.08349945396184921,
+          1.093904733657837
+        ],
+        [
+          -0.40002530813217163,
+          -0.019201738759875298,
+          1.2068496942520142
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Taper_R_-1": {
+      "vertices": 76,
+      "triangles": 74,
+      "bounds": [
+        [
+          -0.4437362849712372,
+          -0.028500013053417206,
+          1.0886821746826172
+        ],
+        [
+          -0.4034617245197296,
+          0.03787234053015709,
+          1.2000515460968018
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Taper_L_1": {
+      "vertices": 76,
+      "triangles": 74,
+      "bounds": [
+        [
+          0.3999065160751343,
+          -0.08346842229366302,
+          1.0939174890518188
+        ],
+        [
+          0.44249236583709717,
+          -0.0191911980509758,
+          1.2067666053771973
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Taper_L_-1": {
+      "vertices": 76,
+      "triangles": 74,
+      "bounds": [
+        [
+          0.4028288424015045,
+          -0.0285197626799345,
+          1.0886561870574951
+        ],
+        [
+          0.4436544179916382,
+          0.037206001579761505,
+          1.1999530792236328
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Ridge_R": {
+      "vertices": 70,
+      "triangles": 68,
+      "bounds": [
+        [
+          -0.4447103440761566,
+          -0.039295490831136703,
+          1.0922116041183472
+        ],
+        [
+          -0.40837547183036804,
+          -0.007533223368227482,
+          1.2032026052474976
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Ridge_L": {
+      "vertices": 70,
+      "triangles": 68,
+      "bounds": [
+        [
+          0.407825767993927,
+          -0.03929532319307327,
+          1.092212200164795
+        ],
+        [
+          0.4447934627532959,
+          -0.0075863441452383995,
+          1.2030059099197388
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor restrained gilt engraving"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Couter_R": {
+      "vertices": 1258,
+      "triangles": 2512,
+      "bounds": [
+        [
+          -0.411032110452652,
+          -0.09900329262018204,
+          1.1733108758926392
+        ],
+        [
+          -0.3041962683200836,
+          0.10457398742437363,
+          1.2834460735321045
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Arms_Couter_L": {
+      "vertices": 1258,
+      "triangles": 2512,
+      "bounds": [
+        [
+          0.3041961193084717,
+          -0.09900329262018204,
+          1.173176646232605
+        ],
+        [
+          0.411032110452652,
+          0.10487248003482819,
+          1.2834460735321045
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Upper armor aged dark steel",
+        "Upper armor burnished old bronze",
+        "Upper armor edge shadow"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Tasset_R": {
+      "vertices": 2870,
+      "triangles": 5736,
+      "bounds": [
+        [
+          -0.23283272981643677,
+          -0.17534972727298737,
+          0.7572498321533203
+        ],
+        [
+          -0.0010696324752643704,
+          -0.03713444620370865,
+          0.9779999852180481
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal V8 | forged tasset",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Tasset_L": {
+      "vertices": 2870,
+      "triangles": 5736,
+      "bounds": [
+        [
+          0.0011222315952181816,
+          -0.17525555193424225,
+          0.7572498321533203
+        ],
+        [
+          0.23246195912361145,
+          -0.03703045845031738,
+          0.9779999852180481
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal V8 | forged tasset",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_RoundedToe_R": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          -0.2978612780570984,
+          -0.15849998593330383,
+          0.03620000183582306
+        ],
+        [
+          -0.1977653056383133,
+          -0.11349999904632568,
+          0.07526667416095734
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_RoundedToe_L": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          0.19776035845279694,
+          -0.15849998593330383,
+          0.03619999438524246
+        ],
+        [
+          0.29785633087158203,
+          -0.11349998414516449,
+          0.07526666671037674
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Instep_R": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          -0.310444712638855,
+          -0.06750001013278961,
+          0.03320000320672989
+        ],
+        [
+          -0.1537560224533081,
+          -0.027500001713633537,
+          0.11433333158493042
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Instep_L": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          0.15375106036663055,
+          -0.06750000268220901,
+          0.03320000320672989
+        ],
+        [
+          0.31043973565101624,
+          -0.027500001713633537,
+          0.11433333158493042
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Articulation_B_R": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          -0.3039952218532562,
+          -0.12349999696016312,
+          0.03320000320672989
+        ],
+        [
+          -0.18336479365825653,
+          -0.0885000005364418,
+          0.08680000901222229
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Articulation_B_L": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          0.18335984647274017,
+          -0.12349998205900192,
+          0.03319999575614929
+        ],
+        [
+          0.30399027466773987,
+          -0.08849998563528061,
+          0.0868000015616417
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Articulation_A_R": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          -0.3101460337638855,
+          -0.09850000590085983,
+          0.03620000183582306
+        ],
+        [
+          -0.16429468989372253,
+          -0.05750000476837158,
+          0.10200000554323196
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Sabaton_Articulation_A_L": {
+      "vertices": 858,
+      "triangles": 1712,
+      "bounds": [
+        [
+          0.16428972780704498,
+          -0.09849999845027924,
+          0.03620000183582306
+        ],
+        [
+          0.31014108657836914,
+          -0.057500001043081284,
+          0.10200000554323196
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged sabatons",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Kneecop_R": {
+      "vertices": 2970,
+      "triangles": 5936,
+      "bounds": [
+        [
+          -0.21935459971427917,
+          -0.13892604410648346,
+          0.5099999904632568
+        ],
+        [
+          -0.04000423476099968,
+          -0.03451099991798401,
+          0.6629999876022339
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged knee",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Kneecop_L": {
+      "vertices": 2970,
+      "triangles": 5936,
+      "bounds": [
+        [
+          0.04026191309094429,
+          -0.1395813226699829,
+          0.5099999904632568
+        ],
+        [
+          0.21967878937721252,
+          -0.03574863448739052,
+          0.6629999876022339
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged knee",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_Shield_R": {
+      "vertices": 4590,
+      "triangles": 9176,
+      "bounds": [
+        [
+          -0.2675342857837677,
+          -0.07774287462234497,
+          0.14000000059604645
+        ],
+        [
+          -0.068944051861763,
+          0.033946216106414795,
+          0.49000000953674316
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged greave",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_Shield_L": {
+      "vertices": 4590,
+      "triangles": 9176,
+      "bounds": [
+        [
+          0.06862873584032059,
+          -0.078262560069561,
+          0.14000000059604645
+        ],
+        [
+          0.2675497829914093,
+          0.034022580832242966,
+          0.49000000953674316
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged greave",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_KneeLame_R": {
+      "vertices": 1406,
+      "triangles": 2808,
+      "bounds": [
+        [
+          -0.21567372977733612,
+          -0.08707944303750992,
+          0.46700000762939453
+        ],
+        [
+          -0.07674671709537506,
+          -0.01803862489759922,
+          0.5220000147819519
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_KneeLame_L": {
+      "vertices": 1406,
+      "triangles": 2808,
+      "bounds": [
+        [
+          0.07683496922254562,
+          -0.0874713584780693,
+          0.46700000762939453
+        ],
+        [
+          0.21522489190101624,
+          -0.017709454521536827,
+          0.5220000147819519
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_AnkleLame_R": {
+      "vertices": 1406,
+      "triangles": 2808,
+      "bounds": [
+        [
+          -0.24972045421600342,
+          -0.04528765007853508,
+          0.11299999803304672
+        ],
+        [
+          -0.12089835107326508,
+          0.02938692830502987,
+          0.16099999845027924
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Greave_AnkleLame_L": {
+      "vertices": 1406,
+      "triangles": 2808,
+      "bounds": [
+        [
+          0.12083758413791656,
+          -0.04511222615838051,
+          0.11299999803304672
+        ],
+        [
+          0.24981249868869781,
+          0.029512232169508934,
+          0.16099999845027924
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Fauld_Center": {
+      "vertices": 1960,
+      "triangles": 3916,
+      "bounds": [
+        [
+          -0.18253077566623688,
+          -0.2015019655227661,
+          0.9679999947547913
+        ],
+        [
+          0.18212902545928955,
+          -0.12149590998888016,
+          1.027999997138977
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged tasset",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Cuisse_R": {
+      "vertices": 2870,
+      "triangles": 5736,
+      "bounds": [
+        [
+          -0.22437262535095215,
+          -0.1619165688753128,
+          0.6282498240470886
+        ],
+        [
+          -0.020802795886993408,
+          -0.05189615860581398,
+          0.8349999785423279
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Lower_Cuisse_L": {
+      "vertices": 2870,
+      "triangles": 5736,
+      "bounds": [
+        [
+          0.020592402666807175,
+          -0.16189070045948029,
+          0.6282498240470886
+        ],
+        [
+          0.22422471642494202,
+          -0.05272667482495308,
+          0.8349999785423279
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal V8 | forged cuisse",
+        "Marshal V8 | aged brass lower trim",
+        "Marshal V8 | tempered crease edge",
+        "Marshal V8 | blackened inner plate"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_WristCuff_R": {
+      "vertices": 384,
+      "triangles": 768,
+      "bounds": [
+        [
+          -0.42364442348480225,
+          -0.09654872864484787,
+          0.9982573986053467
+        ],
+        [
+          -0.3529878556728363,
+          -0.013435114175081253,
+          1.050549864768982
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_WristCuff_L": {
+      "vertices": 384,
+      "triangles": 768,
+      "bounds": [
+        [
+          0.3531304895877838,
+          -0.0967290997505188,
+          0.9982969760894775
+        ],
+        [
+          0.4237441420555115,
+          -0.013430919498205185,
+          1.0504106283187866
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Thumb_03_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4147692918777466,
+          -0.18735015392303467,
+          0.9124489426612854
+        ],
+        [
+          -0.4026968479156494,
+          -0.1699696034193039,
+          0.9255459308624268
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Thumb_03_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.4002496302127838,
+          -0.1884918361902237,
+          0.9117453694343567
+        ],
+        [
+          0.41480201482772827,
+          -0.16881003975868225,
+          0.925686240196228
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Thumb_02_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.412663072347641,
+          -0.16527782380580902,
+          0.9296875
+        ],
+        [
+          -0.40189871191978455,
+          -0.15218539535999298,
+          0.9457626342773438
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Thumb_02_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.40231797099113464,
+          -0.16580766439437866,
+          0.9279481172561646
+        ],
+        [
+          0.4125765264034271,
+          -0.14800885319709778,
+          0.9465989470481873
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Ring_02_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4791439175605774,
+          -0.1138007789850235,
+          0.8521362543106079
+        ],
+        [
+          -0.46600452065467834,
+          -0.09280778467655182,
+          0.8781371116638184
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Ring_02_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.46722978353500366,
+          -0.11385070532560349,
+          0.8521851897239685
+        ],
+        [
+          0.479153037071228,
+          -0.09306251257658005,
+          0.8779475092887878
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Ring_01_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4689514935016632,
+          -0.10055647790431976,
+          0.8875586986541748
+        ],
+        [
+          -0.4558863341808319,
+          -0.0860963687300682,
+          0.9181588888168335
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Ring_01_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.455735981464386,
+          -0.10008500516414642,
+          0.8875350952148438
+        ],
+        [
+          0.46893948316574097,
+          -0.08546918630599976,
+          0.9175298810005188
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_03_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4671037197113037,
+          -0.07305485010147095,
+          0.8211914300918579
+        ],
+        [
+          -0.45911601185798645,
+          -0.06117730960249901,
+          0.8439844846725464
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_03_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.4592383801937103,
+          -0.07293114066123962,
+          0.8208584785461426
+        ],
+        [
+          0.46717581152915955,
+          -0.06120820716023445,
+          0.8440679907798767
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_02_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4662676453590393,
+          -0.07617136090993881,
+          0.8574369549751282
+        ],
+        [
+          -0.4561672508716583,
+          -0.06082635000348091,
+          0.8803583383560181
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_02_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.4560822546482086,
+          -0.07613728940486908,
+          0.8574373126029968
+        ],
+        [
+          0.4662400484085083,
+          -0.06082352623343468,
+          0.8803027272224426
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_01_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4529871940612793,
+          -0.07130806148052216,
+          0.9015821218490601
+        ],
+        [
+          -0.4328102767467499,
+          -0.05330796539783478,
+          0.9335725903511047
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Pinky_01_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.43230345845222473,
+          -0.07134892046451569,
+          0.9010534882545471
+        ],
+        [
+          0.45302823185920715,
+          -0.05284202843904495,
+          0.9334444999694824
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_03_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.47022736072540283,
+          -0.1245870441198349,
+          0.8089640736579895
+        ],
+        [
+          -0.4626390337944031,
+          -0.11267112195491791,
+          0.8170667886734009
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_03_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.46161791682243347,
+          -0.12580463290214539,
+          0.8097546100616455
+        ],
+        [
+          0.4703318476676941,
+          -0.11283606290817261,
+          0.818549633026123
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_02_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.47878727316856384,
+          -0.14490105211734772,
+          0.8608772158622742
+        ],
+        [
+          -0.46716567873954773,
+          -0.13819941878318787,
+          0.8706293702125549
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_02_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.47060710191726685,
+          -0.14504587650299072,
+          0.8590335845947266
+        ],
+        [
+          0.4801236689090729,
+          -0.12746737897396088,
+          0.8717384934425354
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_01_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.46779146790504456,
+          -0.13612785935401917,
+          0.8987383842468262
+        ],
+        [
+          -0.45028799772262573,
+          -0.11768866330385208,
+          0.9335381388664246
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Middle_01_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.4508342742919922,
+          -0.13672366738319397,
+          0.8978706002235413
+        ],
+        [
+          0.46794039011001587,
+          -0.11683119833469391,
+          0.9328616261482239
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_03_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4754880666732788,
+          -0.1596420705318451,
+          0.8173348307609558
+        ],
+        [
+          -0.4673861861228943,
+          -0.14593839645385742,
+          0.8266522288322449
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_03_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.4647296369075775,
+          -0.1599808633327484,
+          0.8164442181587219
+        ],
+        [
+          0.47560828924179077,
+          -0.1449129432439804,
+          0.8271576166152954
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_02_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.46378520131111145,
+          -0.18353790044784546,
+          0.8425015807151794
+        ],
+        [
+          -0.45342400670051575,
+          -0.1690058410167694,
+          0.8654947280883789
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_02_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.45251551270484924,
+          -0.1830723136663437,
+          0.8429139852523804
+        ],
+        [
+          0.46359798312187195,
+          -0.17005756497383118,
+          0.8652856945991516
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_01_R": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          -0.4650806188583374,
+          -0.15743865072727203,
+          0.8858948349952698
+        ],
+        [
+          -0.45039495825767517,
+          -0.14327411353588104,
+          0.9060132503509521
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Index_01_L": {
+      "vertices": 146,
+      "triangles": 288,
+      "bounds": [
+        [
+          0.45043787360191345,
+          -0.15761223435401917,
+          0.8861615657806396
+        ],
+        [
+          0.4650954306125641,
+          -0.14317284524440765,
+          0.9059621095657349
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Glove_R": {
+      "vertices": 3035,
+      "triangles": 6027,
+      "bounds": [
+        [
+          -0.4734775125980377,
+          -0.19408845901489258,
+          0.8057926297187805
+        ],
+        [
+          -0.35554856061935425,
+          -0.013540608808398247,
+          1.0510201454162598
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "GAUNTLET / oiled charcoal calf glove"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_Glove_L": {
+      "vertices": 3036,
+      "triangles": 6029,
+      "bounds": [
+        [
+          0.35572120547294617,
+          -0.19377489387989044,
+          0.8060024380683899
+        ],
+        [
+          0.4731324017047882,
+          -0.01359052024781704,
+          1.0508886575698853
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "GAUNTLET / oiled charcoal calf glove"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_DorsalShield_R": {
+      "vertices": 194,
+      "triangles": 384,
+      "bounds": [
+        [
+          -0.4463997185230255,
+          -0.1004834994673729,
+          0.9441074132919312
+        ],
+        [
+          -0.41958579421043396,
+          -0.05196290835738182,
+          1.0056707859039307
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    },
+    "Armor_Gauntlets_DorsalShield_L": {
+      "vertices": 194,
+      "triangles": 384,
+      "bounds": [
+        [
+          0.4195321798324585,
+          -0.10077281296253204,
+          0.9439951181411743
+        ],
+        [
+          0.4464111328125,
+          -0.05225221812725067,
+          1.0055584907531738
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "GAUNTLET / night-forged tempered steel",
+        "GAUNTLET / tarnished brass chased edge",
+        "GAUNTLET / dark iron plate underside"
+      ],
+      "shapeKeys": []
+    }
+  },
+  "v8_cloth_fit": {
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "modified_vertices": 6780,
+      "max_displacement_m": 0.10638249808549882,
+      "mean_displacement_m": 0.026181758841567353,
+      "mode": "rear",
+      "body_unchanged": true,
+      "weight_unchanged": true
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "modified_vertices": 2418,
+      "max_displacement_m": 0.08737015867233278,
+      "mean_displacement_m": 0.0379204592212641,
+      "mode": "rear",
+      "body_unchanged": true,
+      "weight_unchanged": true
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "modified_vertices": 1550,
+      "max_displacement_m": 0.06906814353168012,
+      "mean_displacement_m": 0.029310936620628666,
+      "mode": "radial",
+      "body_unchanged": true,
+      "weight_unchanged": true
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "modified_vertices": 1550,
+      "max_displacement_m": 0.0689177647382021,
+      "mean_displacement_m": 0.02944228363378957,
+      "mode": "radial",
+      "body_unchanged": true,
+      "weight_unchanged": true
+    }
+  },
+  "mantleFitMorph": {
+    "name": "ArmorFit_V8",
+    "meshNodes": [
+      "Marshal_Regalia_Mantle_DrapedWool",
+      "Marshal_Regalia_Mantle_OxbloodPanel",
+      "Marshal_Regalia_Mantle_ShoulderFold_L",
+      "Marshal_Regalia_Mantle_ShoulderFold_R"
+    ],
+    "activeWhenAnyModules": [
+      "armor-torso",
+      "armor-shoulders"
+    ],
+    "defaultWeight": 1.0
+  },
+  "assembly_base": "marshal-body-v7-assembly/marshal-clothed-v1.blend",
+  "armor_sources": [
+    {
+      "path": "marshal-body-v8-upper/upper-v2.blend",
+      "groups": {
+        "armor-torso": "Armor_Torso_",
+        "armor-shoulders": "Armor_Shoulders_",
+        "armor-arms": "Armor_Arms_"
+      },
+      "sha256": "21b0e3fb859dc129109e50ffbb068858885f2b9e4219d327ed258210658e7029"
+    },
+    {
+      "path": "marshal-body-v8-lower/lower-v4-final-local.blend",
+      "groups": {
+        "armor-lower": "Armor_Lower_"
+      },
+      "sha256": "76cb1d07178c310f983cbb9ce403d4499b4988c964173f2bfebea18a175cfac0"
+    },
+    {
+      "path": "marshal-body-v8-gauntlets/marshal-v8-gauntlets-v7.blend",
+      "groups": {
+        "armor-gauntlets": "Armor_Gauntlets_"
+      },
+      "sha256": "360e8a56780fe1d27d1a9c53236efe8b41613ddb45e9874a5a7d9946e3a9638f"
+    }
+  ],
+  "coverage_changes": "Body mask unchanged. All armor independently overlays opaque V7 garment modules; optional V8 mantle localized cloth fit recorded separately.",
+  "final_glb_sha256": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+  "final_authoring_sha256": "838a27838f0fe7b2b30ff91d31d621222392cdf6660d71f9e6649bfe69ca0952"
+}

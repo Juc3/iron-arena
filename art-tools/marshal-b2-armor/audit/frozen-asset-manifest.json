@@ -1,0 +1,32 @@
+{
+  "V8": {
+    "source_sha256": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+    "bufferViews": 1737,
+    "exact_byte_equivalence": true,
+    "parts": [
+      {
+        "file": "armored-v8-0.bin",
+        "size": 12572208,
+        "sha256": "614c4017388d1205a1edbc09862356098a87efe1c8bfed7dc0a9fbfbfbf99f8c"
+      },
+      {
+        "file": "armored-v8-1.bin",
+        "size": 12099224,
+        "sha256": "29f5130d631b6182fb767100902bd39376f5b807227bf901733ffb2ddbff3798"
+      },
+      {
+        "file": "armored-v8-2.bin",
+        "size": 9222408,
+        "sha256": "4ba7995bf13e7db03fd3f3153d1645a201ee89de0c375d4be660e575bf67778e"
+      },
+      {
+        "file": "marshal-armored-v8.gltf",
+        "size": 357639,
+        "sha256": "1e44fb2baac9a6d9ec5cbab0fcdd731161138029af12f7c796a77edb041025c5"
+      }
+    ]
+  },
+  "V7_sha256": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "B2_sha256": "e46a68070a72befe4ab9469f9ad5f3f3c559a0a30657f7b3a23b8ebd34104087",
+  "candidates_sha256": "3bcfe2d4a2bb039a22d00a1fa9a4baa853f13a08a8cfdd778c5966bb2feffaa9"
+}

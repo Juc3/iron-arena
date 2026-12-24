@@ -1,0 +1,89 @@
+{
+  "bind": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 22,
+      "Armor_Gauntlets_Middle_01_R": 8
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 7.138622174562848e-05
+  },
+  "relaxed": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 22,
+      "Armor_Gauntlets_Middle_01_R": 8
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.0002234464399899494
+  },
+  "guard": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 22,
+      "Armor_Gauntlets_Middle_01_R": 8
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00038026818767433745
+  },
+  "stride": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 22,
+      "Armor_Gauntlets_Middle_01_R": 8
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00034195560215710685
+  },
+  "light_grip": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 24,
+      "Armor_Gauntlets_Ring_02_L": 14,
+      "Armor_Gauntlets_Middle_01_R": 28,
+      "Armor_Gauntlets_Ring_02_R": 10
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00024058895807010927
+  },
+  "deep_grip": {
+    "body_crossings": {
+      "Armor_Gauntlets_Index_01_L": 20,
+      "Armor_Gauntlets_Middle_01_L": 20,
+      "Armor_Gauntlets_Ring_02_L": 11,
+      "Armor_Gauntlets_Index_01_R": 9,
+      "Armor_Gauntlets_Middle_01_R": 20
+    },
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_DorsalShield_L": 23,
+      "Armor_Gauntlets_Thumb_01_L": 6,
+      "Armor_Gauntlets_Index_01_L": 22,
+      "Armor_Gauntlets_Middle_01_L": 28,
+      "Armor_Gauntlets_Middle_02_L": 71,
+      "Armor_Gauntlets_Ring_02_L": 37,
+      "Armor_Gauntlets_Pinky_02_L": 18,
+      "Armor_Gauntlets_DorsalShield_R": 27,
+      "Armor_Gauntlets_Thumb_01_R": 5,
+      "Armor_Gauntlets_Index_01_R": 20,
+      "Armor_Gauntlets_Middle_01_R": 29,
+      "Armor_Gauntlets_Middle_02_R": 60,
+      "Armor_Gauntlets_Ring_02_R": 29,
+      "Armor_Gauntlets_Pinky_02_R": 20
+    },
+    "plate_plate_crossings": {
+      "Armor_Gauntlets_Index_01_L / Armor_Gauntlets_Middle_02_L": 4,
+      "Armor_Gauntlets_Index_01_R / Armor_Gauntlets_Middle_02_R": 4
+    },
+    "max_rigid_edge_change": 0.00043265827484484376
+  },
+  "wrist_bend": {
+    "body_crossings": {},
+    "plate_glove_crossings": {
+      "Armor_Gauntlets_Middle_01_L": 22,
+      "Armor_Gauntlets_Middle_01_R": 8,
+      "Armor_Gauntlets_WristCuff_R": 4
+    },
+    "plate_plate_crossings": {},
+    "max_rigid_edge_change": 0.00014878217265013038
+  }
+}

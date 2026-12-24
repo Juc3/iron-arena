@@ -1,0 +1,172 @@
+{
+  "Body_Inspection": {
+    "vertices": 42342,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_ScanEyeFixed_R": {
+    "vertices": 546,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_ScanEyeFixed_L": {
+    "vertices": 546,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Garment_Tunic": {
+    "vertices": 9355,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Garment_Trousers": {
+    "vertices": 3707,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Welt_R": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Welt_L": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Upper_R": {
+    "vertices": 1840,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Upper_L": {
+    "vertices": 1840,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Strap_R": {
+    "vertices": 320,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Strap_L": {
+    "vertices": 320,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Sole_R": {
+    "vertices": 320,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Sole_L": {
+    "vertices": 320,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Cuff_R": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Boots_Cuff_L": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Belt_Main": {
+    "vertices": 320,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Belt_Edge_Upper": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Belt_Edge_Lower": {
+    "vertices": 240,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Belt_ClaspTongue": {
+    "vertices": 30,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Belt_Clasp": {
+    "vertices": 640,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  },
+  "Marshal_Regalia_Mantle_ShoulderFold_R": {
+    "vertices": 1550,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": [
+      "Basis",
+      "ArmorFit_V8"
+    ],
+    "morphDefault": 1.0,
+    "morphMaxDisplacementM": 0.06891775532929517
+  },
+  "Marshal_Regalia_Mantle_ShoulderFold_L": {
+    "vertices": 1550,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": [
+      "Basis",
+      "ArmorFit_V8"
+    ],
+    "morphDefault": 1.0,
+    "morphMaxDisplacementM": 0.0690681621651529
+  },
+  "Marshal_Regalia_Mantle_OxbloodPanel": {
+    "vertices": 2418,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": [
+      "Basis",
+      "ArmorFit_V8"
+    ],
+    "morphDefault": 1.0,
+    "morphMaxDisplacementM": 0.08737015724182129
+  },
+  "Marshal_Regalia_Mantle_DrapedWool": {
+    "vertices": 11682,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": [
+      "Basis",
+      "ArmorFit_V8"
+    ],
+    "morphDefault": 1.0,
+    "morphMaxDisplacementM": 0.10638249665498734
+  },
+  "Body_ClothedSkin": {
+    "vertices": 42342,
+    "basisCoordinateError": 0.0,
+    "weightsEdgesPolygonsIdentical": true,
+    "shapeKeys": []
+  }
+}

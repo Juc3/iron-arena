@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "path": "marshal-body-v8-upper/upper-v2.blend",
+      "groups": {
+        "armor-torso": "Armor_Torso_",
+        "armor-shoulders": "Armor_Shoulders_",
+        "armor-arms": "Armor_Arms_"
+      }
+    },
+    {
+      "path": "marshal-body-v8-lower/lower-v4-final-local.blend",
+      "groups": {
+        "armor-lower": "Armor_Lower_"
+      }
+    },
+    {
+      "path": "marshal-body-v8-gauntlets/marshal-v8-gauntlets-v7.blend",
+      "groups": {
+        "armor-gauntlets": "Armor_Gauntlets_"
+      }
+    }
+  ],
+  "fit_mantle": true
+}

@@ -1,0 +1,499 @@
+{
+  "source_sha": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "target_sha": "1969f579a3c81eab0e75ee5001cd05fdadd2554c21e2d0c7f31770fa39da8216",
+  "source_nodes": 25,
+  "target_nodes": 141,
+  "missing": [],
+  "added": [
+    "Armor_Arms_Couter_L",
+    "Armor_Arms_Couter_R",
+    "Armor_Arms_Ridge_L",
+    "Armor_Arms_Ridge_R",
+    "Armor_Arms_Taper_L_-1",
+    "Armor_Arms_Taper_L_1",
+    "Armor_Arms_Taper_R_-1",
+    "Armor_Arms_Taper_R_1",
+    "Armor_Arms_Vambrace_L",
+    "Armor_Arms_Vambrace_R",
+    "Armor_Gauntlets_DorsalShield_L",
+    "Armor_Gauntlets_DorsalShield_R",
+    "Armor_Gauntlets_Glove_L",
+    "Armor_Gauntlets_Glove_R",
+    "Armor_Gauntlets_Index_01_L",
+    "Armor_Gauntlets_Index_01_R",
+    "Armor_Gauntlets_Index_02_L",
+    "Armor_Gauntlets_Index_02_R",
+    "Armor_Gauntlets_Index_03_L",
+    "Armor_Gauntlets_Index_03_R",
+    "Armor_Gauntlets_Middle_01_L",
+    "Armor_Gauntlets_Middle_01_R",
+    "Armor_Gauntlets_Middle_02_L",
+    "Armor_Gauntlets_Middle_02_R",
+    "Armor_Gauntlets_Middle_03_L",
+    "Armor_Gauntlets_Middle_03_R",
+    "Armor_Gauntlets_Pinky_01_L",
+    "Armor_Gauntlets_Pinky_01_R",
+    "Armor_Gauntlets_Pinky_02_L",
+    "Armor_Gauntlets_Pinky_02_R",
+    "Armor_Gauntlets_Pinky_03_L",
+    "Armor_Gauntlets_Pinky_03_R",
+    "Armor_Gauntlets_Ring_01_L",
+    "Armor_Gauntlets_Ring_01_R",
+    "Armor_Gauntlets_Ring_02_L",
+    "Armor_Gauntlets_Ring_02_R",
+    "Armor_Gauntlets_Thumb_02_L",
+    "Armor_Gauntlets_Thumb_02_R",
+    "Armor_Gauntlets_Thumb_03_L",
+    "Armor_Gauntlets_Thumb_03_R",
+    "Armor_Gauntlets_WristCuff_L",
+    "Armor_Gauntlets_WristCuff_R",
+    "Armor_Lower_Cuisse_L",
+    "Armor_Lower_Cuisse_R",
+    "Armor_Lower_Fauld_Center",
+    "Armor_Lower_Greave_AnkleLame_L",
+    "Armor_Lower_Greave_AnkleLame_R",
+    "Armor_Lower_Greave_KneeLame_L",
+    "Armor_Lower_Greave_KneeLame_R",
+    "Armor_Lower_Greave_Shield_L",
+    "Armor_Lower_Greave_Shield_R",
+    "Armor_Lower_Kneecop_L",
+    "Armor_Lower_Kneecop_R",
+    "Armor_Lower_Sabaton_Articulation_A_L",
+    "Armor_Lower_Sabaton_Articulation_A_R",
+    "Armor_Lower_Sabaton_Articulation_B_L",
+    "Armor_Lower_Sabaton_Articulation_B_R",
+    "Armor_Lower_Sabaton_Instep_L",
+    "Armor_Lower_Sabaton_Instep_R",
+    "Armor_Lower_Sabaton_RoundedToe_L",
+    "Armor_Lower_Sabaton_RoundedToe_R",
+    "Armor_Lower_Tasset_L",
+    "Armor_Lower_Tasset_R",
+    "Armor_Shoulders_Cap_L",
+    "Armor_Shoulders_Cap_R",
+    "Armor_Shoulders_CentralSeal_L",
+    "Armor_Shoulders_CentralSeal_R",
+    "Armor_Shoulders_Feather_L_0_-1",
+    "Armor_Shoulders_Feather_L_0_1",
+    "Armor_Shoulders_Feather_L_1_-1",
+    "Armor_Shoulders_Feather_L_1_1",
+    "Armor_Shoulders_Feather_L_2_-1",
+    "Armor_Shoulders_Feather_L_2_1",
+    "Armor_Shoulders_Feather_R_0_-1",
+    "Armor_Shoulders_Feather_R_0_1",
+    "Armor_Shoulders_Feather_R_1_-1",
+    "Armor_Shoulders_Feather_R_1_1",
+    "Armor_Shoulders_Feather_R_2_-1",
+    "Armor_Shoulders_Feather_R_2_1",
+    "Armor_Shoulders_Lame_L_1",
+    "Armor_Shoulders_Lame_L_2",
+    "Armor_Shoulders_Lame_R_1",
+    "Armor_Shoulders_Lame_R_2",
+    "Armor_Torso_AxialInlay",
+    "Armor_Torso_Backplate",
+    "Armor_Torso_Breastplate",
+    "Armor_Torso_ChevronEtch_1",
+    "Armor_Torso_ChevronEtch_2",
+    "Armor_Torso_Fauld_B_0",
+    "Armor_Torso_Fauld_B_1",
+    "Armor_Torso_Fauld_F_0",
+    "Armor_Torso_Fauld_F_1",
+    "Armor_Torso_Gorget_Back",
+    "Armor_Torso_Gorget_Front",
+    "Armor_Torso_RaisedChevron_1",
+    "Armor_Torso_RaisedChevron_2",
+    "Armor_Torso_Sash_ArchivistSeal",
+    "Armor_Torso_Sash_Main",
+    "Armor_Torso_Sash_SealRay_0",
+    "Armor_Torso_Sash_SealRay_1",
+    "Armor_Torso_Sash_SealRay_2",
+    "Armor_Torso_Sash_SealRay_3",
+    "Armor_Torso_Sash_Stitch_-1",
+    "Armor_Torso_Sash_Stitch_1",
+    "Armor_Torso_Sash_Tail",
+    "Armor_Torso_SealWing_-1_0",
+    "Armor_Torso_SealWing_-1_1",
+    "Armor_Torso_SealWing_-1_2",
+    "Armor_Torso_SealWing_1_0",
+    "Armor_Torso_SealWing_1_1",
+    "Armor_Torso_SealWing_1_2",
+    "Armor_Torso_SunDisc",
+    "Armor_Torso_SweepInlay_-1",
+    "Armor_Torso_SweepInlay_1",
+    "Armor_Torso_UpperInlay_-1",
+    "Armor_Torso_UpperInlay_1"
+  ],
+  "base_node_checks": {
+    "Body_ClothedSkin": {
+      "triangle_count_source": 61092,
+      "triangle_count_target": 61092,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 30692,
+      "target_signature_count": 30692,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Body_Inspection": {
+      "triangle_count_source": 84680,
+      "triangle_count_target": 84680,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 42342,
+      "target_signature_count": 42342,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Garment_Trousers": {
+      "triangle_count_source": 7276,
+      "triangle_count_target": 7276,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 3707,
+      "target_signature_count": 3707,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0,
+        0
+      ]
+    },
+    "Garment_Tunic": {
+      "triangle_count_source": 18430,
+      "triangle_count_target": 18430,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 9355,
+      "target_signature_count": 9355,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0,
+        0
+      ]
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "triangle_count_source": 1280,
+      "triangle_count_target": 1280,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 640,
+      "target_signature_count": 640,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "triangle_count_source": 56,
+      "triangle_count_target": 56,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 30,
+      "target_signature_count": 30,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "triangle_count_source": 480,
+      "triangle_count_target": 480,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 320,
+      "target_signature_count": 320,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "triangle_count_source": 636,
+      "triangle_count_target": 636,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 320,
+      "target_signature_count": 320,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "triangle_count_source": 636,
+      "triangle_count_target": 636,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 320,
+      "target_signature_count": 320,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "triangle_count_source": 480,
+      "triangle_count_target": 480,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 320,
+      "target_signature_count": 320,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "triangle_count_source": 480,
+      "triangle_count_target": 480,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 320,
+      "target_signature_count": 320,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "triangle_count_source": 3520,
+      "triangle_count_target": 3520,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 1840,
+      "target_signature_count": 1840,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "triangle_count_source": 3520,
+      "triangle_count_target": 3520,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 1840,
+      "target_signature_count": 1840,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "triangle_count_source": 320,
+      "triangle_count_target": 320,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 240,
+      "target_signature_count": 240,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "triangle_count_source": 23360,
+      "triangle_count_target": 23360,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 11682,
+      "target_signature_count": 11682,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [
+        "ArmorFit_V8"
+      ],
+      "morph_default_weights": [
+        1
+      ],
+      "morph_target_counts": [
+        1,
+        1
+      ]
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "triangle_count_source": 4832,
+      "triangle_count_target": 4832,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 2418,
+      "target_signature_count": 2418,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [
+        "ArmorFit_V8"
+      ],
+      "morph_default_weights": [
+        1
+      ],
+      "morph_target_counts": [
+        1,
+        1
+      ]
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "triangle_count_source": 3096,
+      "triangle_count_target": 3096,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 1550,
+      "target_signature_count": 1550,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [
+        "ArmorFit_V8"
+      ],
+      "morph_default_weights": [
+        1
+      ],
+      "morph_target_counts": [
+        1,
+        1
+      ]
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "triangle_count_source": 3096,
+      "triangle_count_target": 3096,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 1550,
+      "target_signature_count": 1550,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [
+        "ArmorFit_V8"
+      ],
+      "morph_default_weights": [
+        1
+      ],
+      "morph_target_counts": [
+        1,
+        1
+      ]
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "triangle_count_source": 1088,
+      "triangle_count_target": 1088,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 546,
+      "target_signature_count": 546,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "triangle_count_source": 1088,
+      "triangle_count_target": 1088,
+      "joint_weighted_vertex_signature_exact_1um": true,
+      "source_signature_count": 546,
+      "target_signature_count": 546,
+      "pos_source_to_target_max_m": 0.0,
+      "pos_target_to_source_max_m": 0.0,
+      "morph_target_names": [],
+      "morph_default_weights": [],
+      "morph_target_counts": [
+        0
+      ]
+    }
+  }
+}

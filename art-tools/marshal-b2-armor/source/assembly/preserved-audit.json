@@ -1,0 +1,129 @@
+{
+  "source_sha256": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "candidate_sha256": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+  "preserved_nodes": 25,
+  "exact_accessors": 191,
+  "checks": {
+    "Body_ClothedSkin": {
+      "primitives": 1,
+      "exact_accessors": 7
+    },
+    "Body_Inspection": {
+      "primitives": 1,
+      "exact_accessors": 7
+    },
+    "Garment_Trousers": {
+      "primitives": 2,
+      "exact_accessors": 14
+    },
+    "Garment_Tunic": {
+      "primitives": 2,
+      "exact_accessors": 14
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "primitives": 2,
+      "exact_accessors": 11
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "primitives": 2,
+      "exact_accessors": 11
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "primitives": 2,
+      "exact_accessors": 12
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "primitives": 2,
+      "exact_accessors": 11
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "primitives": 1,
+      "exact_accessors": 7
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "primitives": 1,
+      "exact_accessors": 7
+    }
+  },
+  "mismatches": [],
+  "intentional_cloth_fit_changes": [
+    [
+      "Marshal_Regalia_Mantle_DrapedWool",
+      0,
+      "NORMAL",
+      "documented cloth fit"
+    ],
+    [
+      "Marshal_Regalia_Mantle_OxbloodPanel",
+      1,
+      "NORMAL",
+      "documented cloth fit"
+    ],
+    [
+      "Marshal_Regalia_Mantle_ShoulderFold_R",
+      1,
+      "NORMAL",
+      "documented cloth fit"
+    ]
+  ]
+}

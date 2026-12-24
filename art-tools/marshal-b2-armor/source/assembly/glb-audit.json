@@ -1,0 +1,17 @@
+[
+  {
+    "file": "marshal-armored-v8.glb",
+    "mesh_count": 141,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 141,
+    "skinned_primitives": 289,
+    "skinned_vertices": 295782,
+    "max_weight_sum_error": 1.3923272490501404e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  }
+]

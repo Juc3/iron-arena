@@ -1,0 +1,178 @@
+{
+  "rig": "MarshalStudio53Rig",
+  "bones": 53,
+  "nodes": [
+    {
+      "name": "Armor_Lower_Cuisse_L",
+      "vertices": 2870,
+      "triangles": 5736,
+      "groups": [
+        "thigh_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Cuisse_R",
+      "vertices": 2870,
+      "triangles": 5736,
+      "groups": [
+        "thigh_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Fauld_Center",
+      "vertices": 1960,
+      "triangles": 3916,
+      "groups": [
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_AnkleLame_L",
+      "vertices": 1406,
+      "triangles": 2808,
+      "groups": [
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_AnkleLame_R",
+      "vertices": 1406,
+      "triangles": 2808,
+      "groups": [
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_KneeLame_L",
+      "vertices": 1406,
+      "triangles": 2808,
+      "groups": [
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_KneeLame_R",
+      "vertices": 1406,
+      "triangles": 2808,
+      "groups": [
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_Shield_L",
+      "vertices": 4590,
+      "triangles": 9176,
+      "groups": [
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Greave_Shield_R",
+      "vertices": 4590,
+      "triangles": 9176,
+      "groups": [
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Kneecop_L",
+      "vertices": 2970,
+      "triangles": 5936,
+      "groups": [
+        "thigh_l",
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Kneecop_R",
+      "vertices": 2970,
+      "triangles": 5936,
+      "groups": [
+        "thigh_r",
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Articulation_A_L",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "foot_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Articulation_A_R",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "foot_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Articulation_B_L",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "ball_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Articulation_B_R",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "ball_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Instep_L",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "foot_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_Instep_R",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "foot_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_RoundedToe_L",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "ball_l"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Sabaton_RoundedToe_R",
+      "vertices": 858,
+      "triangles": 1712,
+      "groups": [
+        "ball_r"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Tasset_L",
+      "vertices": 2870,
+      "triangles": 5736,
+      "groups": [
+        "thigh_l",
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Armor_Lower_Tasset_R",
+      "vertices": 2870,
+      "triangles": 5736,
+      "groups": [
+        "thigh_r",
+        "pelvis"
+      ]
+    }
+  ]
+}

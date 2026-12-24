@@ -1,0 +1,194 @@
+{
+  "L": {
+    "selected_shift_mm": 26.0,
+    "remaining_pairs": 13,
+    "options": [
+      [
+        544,
+        0,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 173,
+          "Armor_Lower_Sabaton_Articulation_B_L": 85,
+          "Armor_Lower_Sabaton_Instep_L": 167,
+          "Armor_Lower_Sabaton_RoundedToe_L": 119
+        }
+      ],
+      [
+        367,
+        0.003,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 115,
+          "Armor_Lower_Sabaton_Articulation_B_L": 74,
+          "Armor_Lower_Sabaton_Instep_L": 145,
+          "Armor_Lower_Sabaton_RoundedToe_L": 33
+        }
+      ],
+      [
+        296,
+        0.006,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 73,
+          "Armor_Lower_Sabaton_Articulation_B_L": 69,
+          "Armor_Lower_Sabaton_Instep_L": 131,
+          "Armor_Lower_Sabaton_RoundedToe_L": 23
+        }
+      ],
+      [
+        247,
+        0.009,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 41,
+          "Armor_Lower_Sabaton_Articulation_B_L": 62,
+          "Armor_Lower_Sabaton_Instep_L": 121,
+          "Armor_Lower_Sabaton_RoundedToe_L": 23
+        }
+      ],
+      [
+        217,
+        0.012,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 31,
+          "Armor_Lower_Sabaton_Articulation_B_L": 56,
+          "Armor_Lower_Sabaton_Instep_L": 113,
+          "Armor_Lower_Sabaton_RoundedToe_L": 17
+        }
+      ],
+      [
+        139,
+        0.015,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 25,
+          "Armor_Lower_Sabaton_Articulation_B_L": 0,
+          "Armor_Lower_Sabaton_Instep_L": 108,
+          "Armor_Lower_Sabaton_RoundedToe_L": 6
+        }
+      ],
+      [
+        107,
+        0.018,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 9,
+          "Armor_Lower_Sabaton_Articulation_B_L": 0,
+          "Armor_Lower_Sabaton_Instep_L": 98,
+          "Armor_Lower_Sabaton_RoundedToe_L": 0
+        }
+      ],
+      [
+        76,
+        0.022,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 0,
+          "Armor_Lower_Sabaton_Articulation_B_L": 0,
+          "Armor_Lower_Sabaton_Instep_L": 76,
+          "Armor_Lower_Sabaton_RoundedToe_L": 0
+        }
+      ],
+      [
+        13,
+        0.026,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_L": 0,
+          "Armor_Lower_Sabaton_Articulation_B_L": 0,
+          "Armor_Lower_Sabaton_Instep_L": 13,
+          "Armor_Lower_Sabaton_RoundedToe_L": 0
+        }
+      ]
+    ]
+  },
+  "R": {
+    "selected_shift_mm": 26.0,
+    "remaining_pairs": 19,
+    "options": [
+      [
+        581,
+        0,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 183,
+          "Armor_Lower_Sabaton_Articulation_B_R": 88,
+          "Armor_Lower_Sabaton_Instep_R": 191,
+          "Armor_Lower_Sabaton_RoundedToe_R": 119
+        }
+      ],
+      [
+        405,
+        0.003,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 125,
+          "Armor_Lower_Sabaton_Articulation_B_R": 74,
+          "Armor_Lower_Sabaton_Instep_R": 169,
+          "Armor_Lower_Sabaton_RoundedToe_R": 37
+        }
+      ],
+      [
+        320,
+        0.006,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 77,
+          "Armor_Lower_Sabaton_Articulation_B_R": 69,
+          "Armor_Lower_Sabaton_Instep_R": 149,
+          "Armor_Lower_Sabaton_RoundedToe_R": 25
+        }
+      ],
+      [
+        265,
+        0.009,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 49,
+          "Armor_Lower_Sabaton_Articulation_B_R": 63,
+          "Armor_Lower_Sabaton_Instep_R": 135,
+          "Armor_Lower_Sabaton_RoundedToe_R": 18
+        }
+      ],
+      [
+        232,
+        0.012,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 37,
+          "Armor_Lower_Sabaton_Articulation_B_R": 57,
+          "Armor_Lower_Sabaton_Instep_R": 125,
+          "Armor_Lower_Sabaton_RoundedToe_R": 13
+        }
+      ],
+      [
+        153,
+        0.015,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 27,
+          "Armor_Lower_Sabaton_Articulation_B_R": 0,
+          "Armor_Lower_Sabaton_Instep_R": 119,
+          "Armor_Lower_Sabaton_RoundedToe_R": 7
+        }
+      ],
+      [
+        118,
+        0.018,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 10,
+          "Armor_Lower_Sabaton_Articulation_B_R": 0,
+          "Armor_Lower_Sabaton_Instep_R": 108,
+          "Armor_Lower_Sabaton_RoundedToe_R": 0
+        }
+      ],
+      [
+        80,
+        0.022,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 0,
+          "Armor_Lower_Sabaton_Articulation_B_R": 0,
+          "Armor_Lower_Sabaton_Instep_R": 80,
+          "Armor_Lower_Sabaton_RoundedToe_R": 0
+        }
+      ],
+      [
+        19,
+        0.026,
+        {
+          "Armor_Lower_Sabaton_Articulation_A_R": 0,
+          "Armor_Lower_Sabaton_Articulation_B_R": 0,
+          "Armor_Lower_Sabaton_Instep_R": 19,
+          "Armor_Lower_Sabaton_RoundedToe_R": 0
+        }
+      ]
+    ]
+  }
+}
