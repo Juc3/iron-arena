@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — V9 whole-character exploration rejected; head reset
+
+- Owner rejected the V9 face. The assembled V9 aged head and hair will not be released; prior V8 review remains live. Preserve new reversible long cloak, tome/pouch regalia, editable source and the tested render fallback. Prior body proportions and armor are unchanged.
+- [Rejected iteration and engineering archive](https://github.com/Juc3/iron-arena/tree/lab/marshal-complete-character/art-tools/marshal-complete-character) commit `a27274f6979a412bddb4c584d05f1f5c9e2e7ed1`. Includes exact geometry audit plus source-export color correction evidence. Newly generated original-concept-derived head turnaround will guide new distinct geometry candidates rather than further V9 texture tweaks. No main runtime or version changes.
+
 ## 2026-12-24 UTC — Marshal V8 modular armor review
 
 - Iteratively redesigned torso, shoulder/forearm, leg and hand armor; refined cloak fit and completed independent layer toggles. Exact 25 V7 underlayer meshes and 53 B2 joint binds retained. 116 added armor/accessory nodes, 389,136 source triangles, 289 skinned primitives, 29 image textures.
