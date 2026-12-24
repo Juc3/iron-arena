@@ -1,0 +1,223 @@
+{
+  "bytes": 33408596,
+  "triangles": 300690,
+  "mesh_count": 103,
+  "primitive_draws": 105,
+  "material_count": 32,
+  "texture_count": 52,
+  "embedded_images": 45,
+  "external_images": 0,
+  "named_nodes": [
+    "head",
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L",
+    "hand.R",
+    "forearm.R",
+    "upper_arm.R",
+    "torso",
+    "foot.L",
+    "shin.L",
+    "thigh.L",
+    "foot.R",
+    "shin.R",
+    "thigh.R",
+    "pelvis",
+    "MarshalRig"
+  ],
+  "animation_count": 0,
+  "material_maps": [
+    {
+      "name": "Marshal ashen skin PBR",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal ear PBR",
+      "baseColor": true,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Marshal amber eye corneal relief",
+      "baseColor": true,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Marshal hair painted fiber relief",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Hair silver | old ash",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Hair silver | slate",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Hair silver | ivory",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Hair silver | highlight",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Marshal Armor leather",
+      "baseColor": true,
+      "normal": false,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor obsidian",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor silver",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor bronze",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor scroll",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor gold",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor chain",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor heraldic",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor cloth",
+      "baseColor": true,
+      "normal": false,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal Armor engraved",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Marshal ashen neck PBR",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": true
+    },
+    {
+      "name": "Regalia_CharcoalMantle",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_OxbloodLining",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_DulledEmbroidery",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_CharcoalLining",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_TarnishedBronze",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_OxidizedHardware",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_CampaignSash",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Marshal Armor enchanted amber",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_GiltPageEdges",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_PageGrooves",
+      "baseColor": false,
+      "normal": false,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_AgedLeather",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_AtlasCover",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    },
+    {
+      "name": "Regalia_CampaignParchment",
+      "baseColor": true,
+      "normal": true,
+      "metalRough": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+RIG_CHECK {"bones": ["pelvis", "torso", "head", "upper_arm.L", "forearm.L", "hand.L", "upper_arm.R", "forearm.R", "hand.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R"], "tested": [{"bone": "upper_arm.L", "moved": 53, "own": 20, "unexpected": 0}, {"bone": "upper_arm.R", "moved": 53, "own": 20, "unexpected": 0}, {"bone": "forearm.L", "moved": 32, "own": 9, "unexpected": 0}, {"bone": "forearm.R", "moved": 32, "own": 9, "unexpected": 0}, {"bone": "thigh.L", "moved": 38, "own": 12, "unexpected": 0}, {"bone": "thigh.R", "moved": 38, "own": 12, "unexpected": 0}, {"bone": "shin.L", "moved": 25, "own": 14, "unexpected": 0}, {"bone": "shin.R", "moved": 25, "own": 14, "unexpected": 0}, {"bone": "head", "moved": 14, "own": 14, "unexpected": 0}], "maxRestRecoveryM": 0.0, "note": "15 degree isolated rigid group checks, not full combat or cloth animation."}
+Blender 4.3.2
+Read blend: "/tmp/iron-marshal/authoring-source/marshal.blend"
+
+Blender quit

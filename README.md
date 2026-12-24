@@ -163,3 +163,8 @@ Add a dated entry here with each new release. Keep older entries and tag release
 ## Archived test builds and research
 
 The [historical test build log](CHANGELOG.md#december-21-2026-test-build-log) indexes Praetor Motion Lab, the animation overhaul, Endless & Ink and Foundry asset/combat test. [Animation mega-swarm](https://github.com/Juc3/iron-arena/tree/lab/animation-mega-swarm), [Arsenal Lab](https://github.com/Juc3/iron-arena/tree/lab/arsenal-mega) and [Graphics Lab](https://github.com/Juc3/iron-arena/tree/lab/graphics-overhaul) retain their original separate development history. Main is now the verified source; the [earlier public Foundry test](https://iron-arena-endless-test.freshbunch13.chatgpt.site) and owner-only previews are unchanged. [Math research](https://github.com/Juc3/iron-arena/tree/mathresearch) remains an independent R4-based research branch, not a gameplay merge.
+
+
+### Marshal character lab (2026-12-24 UTC)
+
+- [Independent preview evidence and source](art-tools/marshal/README.md) · [final report](research/marshal-character-002.md). Separate private visual review; not integrated into gameplay.

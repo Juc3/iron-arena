@@ -1,0 +1,25 @@
+# Marshal model integration contract (preview stage)
+
+Current gameplay and deployed builds remain unchanged. The visual review is isolated. The authored concept uses a physical 3D character, not a flat photo substituted for the geometry.
+
+## Existing game requirements found in source
+- `dist/roster-assets.js`: `ROSTER_IDS` and `ROOT_PARTS` require 13 named Praetor articulation groups. `readRosterAsset` validates names but not world/local bone axes. Geometry tiers are pre-existing separate roster URLs.
+- `dist/roster-runtime.js`: `makeFoundryHero` constructs the robot-specific hierarchy in Three. It moves child meshes directly out of the parsed GLB rather than adopting its armature. It uses hard-coded pivots: hips at 1.03 m, torso +.15 m, head +.69 m. Robot shoulder lateral ±.370m and vertical +.514m, upper arm .319m, knee .438m, ankle .426m; sole contact is an approximate six-sided boot envelope.
+- `dist/combat-pose.js`: `HERO_SOCKET=[0,-.335,.042]`, robot forearm grip geometry and separate articulated fist shell. Cuff extraction matches robot-specific geometry names; Marshal fingers must not be hidden or duplicated by it. Combat IK depends on shoulder-to-elbow fore length and exact weapon station. Retarget must preserve hit-event authority, but skeletal reach, wrist bore and mesh clearance require independent recalibration.
+- `dist/foot-gait.js`: world-space foot planting includes chassis-specific pelvis/swivel behavior, ankle thickness .163m and hip height bounds .76–1.061m. Do not directly use new organic joints without calibrating left/right rest and shoe sole.
+- `dist/model-density.js`: topology swap expects same mesh count and stable names in standard and ultra. Regenerate both tiers jointly, or provide explicit preview only. Do not leave broken high-detail menu.
+- `dist/hero-linkages.js` and `dist/comic-hero.js`: robot hardware appearance, mechanical authored attachments; do not mount piston linkages/old comic geometry on a ghoul. Rebuild/disable as part of a character-specific appearance implementation.
+- `dist/game.js`: still owns original input, damage, stance, roll, hit FX, target lock, locomotion, styles, weapon mounting and shadows. No combat authority changes are needed for pure preview. For future runtime implementation, separate player skeleton/calibration from presentation, preserve existing game speed/physics.
+
+## Safe follow-up approach
+1. Keep approved source art, editable Blender file and embedded-texture GLB with stable named segment bones and explicit rest axes. Existing armor palette code must not overwrite the new baked/map-authored textures.
+2. Define the new hierarchy via pelvis/torso/head, upper_arm.L/R, forearm.L/R, hand.L/R, thigh.L/R, shin.L/R, foot.L/R. Derive local bone bases from rest matrices, not assumed Euler orientations. Store mesh rest pose and armature transforms in native coordinate space; glTF Y-up and +Z facing after standard Blender export.
+3. Implement motion retarget with delta rotations relative to source rest and new rest, never directly move the old game mesh group. Existing world gait goals and weapon contact targets stay authoritative; solve with new chain lengths. Explicit hand socket per grip, stable two-hand support anchors, segmented cape motion with bounded clearance.
+4. Verify against old motion contract: all weapon grips, idle carry, attacks, spell cast, interruptions, roll, gait turnover, four headings and frame-rate variants; require planted feet no slide, no skin/armor clipping, no cape intersections with boots or held weapons. Use independent actual-render review, not numbers alone.
+5. Test exact mobile portrait and landscape in real WebKit and then user iPhone. None of the steps above is implied complete merely by a successful static preview.
+
+## Standalone 3D viewer
+`preview/` is self-contained except final `assets/marshal.glb` input; root must supply actual model. Served with ordinary static HTTP. Uses local Three r180, GLTFLoader from official r180 source and local CC0 environment image. No CDN dependencies or live-game changes. Supports hero/front/side/back/isometric/face/grimoire views, drag/pinch, zoom and reset, optional rotation and moonlight, accessible buttons, concept comparison and real mesh count. The isometric view uses the existing game elevation (35.264°), but close framing for detail rather than the actual 14 m arena window.
+
+## V1 actual rig measurements
+`calibrate-rig.mjs` reads GLB/glTF joints and outputs local/world rest transforms, mapping old joint roles to the 15 authored bones. V1 result (`v1-rig-calibration.json`): shoulder width .50m vs old .74m, upper arm .298m vs old .319m, forearm-to-wrist .247m vs old .338m forearm-to-grip (different endpoints), thigh .491m vs .438m, shin .491m vs .426m, hip width .244m vs .318m. These measurements rule out direct loader replacement. New armature local Y points along bone, while old group children use world-aligned rest axes; convert rotational deltas against the saved parent world orientation and target rest quaternion before retargeting. Recalibrate final export after refinements.

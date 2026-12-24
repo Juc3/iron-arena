@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — The Eighth Century Marshal (isolated character preview)
+
+- [Character lab report](research/marshal-character-002.md) · [complete source, exact model reconstruction and visual audit](art-tools/marshal/README.md). Four audited assembly passes, 300,690 triangles, 32 PBR materials, exact V4 cape correction, real phone-width WebKit zero observed GL errors. Partial art fidelity, not literal 1:1; game and version unchanged.
+
 ## 2026-12-23 UTC — Effects reference revisit (0.0.2, isolated playtest)
 
 - Three reviewed iterations: fuller connected Storm Sparks, orange-red Cinder Halo, three sweeping crescents, cell-patterned shield, improved cold facets/wakes and stronger contact flash, smoke and embers. Frost remains partial; mounted trail native screenshots unverified. Bright day / reduced-motion representative tests pass. 111 retained tests plus 2,416 focused checks and actual shader-prefix regression passed. [Research](research/vfx-reference-revisit-002.md) · [Runtime manifest](research/visual-audit-evidence/vfx-reference-revisit-runtime.sha256). Prior builds/main runtime remain unchanged.

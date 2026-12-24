@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>The Eighth Century Marshal · Iron Arena</title>
+<meta name="description" content="Interactive 3D character review for Iron Arena: The Proving Ring.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="./" aria-label="Iron Arena character review"><span class="sigil" aria-hidden="true">✦</span><span>IRON ARENA<small>THE PROVING RING</small></span></a>
+  <span class="status-badge"><i></i> CHARACTER LAB</span>
+  <span class="version">0.0.2 · CONCEPT TO MODEL</span>
+</header>
+<main>
+<section class="heading">
+  <div><p class="kicker">RELIC ARCHIVE / 01 &nbsp;·&nbsp; THE IMMORTAL GENERAL</p>
+  <h1>The Eighth Century <em>Marshal.</em></h1>
+  <p class="summary">Eight hundred years of forged steel, lost empires and forgotten magic.</p></div>
+  <div class="mode" role="group" aria-label="Review mode">
+    <button id="model-mode" aria-pressed="true" data-mode="model">3D model</button>
+    <button id="compare-mode" aria-pressed="false" data-mode="compare">Compare</button>
+    <button id="concept-mode" aria-pressed="false" data-mode="concept">Concept art</button>
+  </div>
+</section>
+<div class="gallery" id="gallery" data-mode="model">
+<section class="stage" id="stage" aria-label="Interactive 3D model">
+  <canvas id="view" tabindex="0" aria-label="Rotate the character by dragging. Use pinch or scroll to zoom. Arrow keys rotate; plus and minus zoom."></canvas>
+  <div class="stage-top"><span class="stage-label"><i></i> REAL 3D · LIVE VIEW</span><span id="view-name">THREE QUARTER</span></div>
+  <div id="loading" class="loading"><span class="spinner"></span><p id="loading-text">Loading Marshal geometry…</p></div>
+  <div id="error" class="loading error" hidden><p id="error-text"></p><button onclick="location.reload()">Reload preview</button></div>
+  <div id="zoom-controls" class="zoom-controls" aria-label="Zoom controls">
+   <button id="zoom-in" aria-label="Zoom in">+</button>
+   <button id="zoom-out" aria-label="Zoom out">−</button>
+   <button id="reset-camera" aria-label="Reset view">⟲</button>
+  </div>
+  <div class="stage-bottom"><span class="hint">DRAG TO ORBIT · PINCH TO ZOOM</span><span class="stage-scale">STUDIO LIGHT</span></div>
+</section>
+<section class="concept" id="concept" hidden aria-label="Original concept art">
+  <header class="concept-header"><span>REFERENCE / 01</span><a href="./assets/concept.png" target="_blank" rel="noopener">Full size ↗</a></header>
+  <img src="./assets/concept.png" alt="Original Marshal concept sheet with heroic front view, front and rear turnarounds, face and grimoire closeups.">
+  <p>Original approved art. Compare silhouette, armor, facial character, cloth and grimoire.</p>
+</section>
+</div>
+<section id="camera-panel" class="camera-panel" aria-label="Camera controls">
+ <div class="view-tabs" role="group" aria-label="Preset views">
+ <button data-view="hero" aria-pressed="true">Hero</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Side</button><button data-view="back" aria-pressed="false">Back</button><button data-view="iso" aria-pressed="false">Game view</button><button data-view="face" aria-pressed="false">Face</button><button data-view="book" aria-pressed="false">Grimoire</button>
+ </div>
+ <div class="studio-controls" role="group" aria-label="Lighting options"><button id="light-toggle" aria-pressed="false">Moonlight</button><button id="spin-toggle" aria-pressed="false">Rotate model</button></div>
+</section>
+<footer class="detail">
+ <div><span class="label">IDENTITY</span><p>Ghoul knight <span class="muted">/</span> war mage <span class="muted">/</span> historian</p></div>
+ <div><span class="label">MODEL</span><p id="metrics">Awaiting mesh data</p></div>
+ <div><span class="label">STATUS</span><p>Isolated visual review · no live game changes</p></div>
+</footer>
+</main>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>
