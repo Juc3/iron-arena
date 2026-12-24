@@ -1,0 +1,51 @@
+{
+  "source_v9": "b1aa9bfe7df1c92c510a507bc03b58fa28f8c32910283b27e7ab0648df8665fc",
+  "source_v11": "1ff1d1dd6768279dd92f9ffdeba6d23a588f5ee4378d2b372a1b0ba70014a91d",
+  "neck": {
+    "Body_Inspection": {
+      "original_vertices_faces": [
+        42342,
+        42340
+      ],
+      "vertices": 27835,
+      "triangles": 55532,
+      "cut_z": 1.57,
+      "retained": "below",
+      "seam_vertices": 136
+    },
+    "V10_HeadB_ElderDonor": {
+      "original_vertices_faces": [
+        57484,
+        57415
+      ],
+      "vertices": 50558,
+      "triangles": 100608,
+      "cut_z": 1.59,
+      "retained": "above",
+      "seam_vertices": 372
+    },
+    "Body_ClothedSkin": {
+      "original_vertices_faces": [
+        42342,
+        30546
+      ],
+      "vertices": 27835,
+      "triangles": 33060,
+      "cut_z": 1.57,
+      "retained": "below",
+      "seam_vertices": 0
+    },
+    "Character_NeckBridge_V12": {
+      "vertices": 1014,
+      "triangles": 1520,
+      "lower_exact_ring": 136,
+      "upper_exact_ring": 372,
+      "intermediate_ring": 506,
+      "overlap_m": 0,
+      "seam_positions": "copied exact boundary coordinates; shared skin weights and canonical rig"
+    }
+  },
+  "rig_joints": 53,
+  "retired_old_head_related_names": [],
+  "visibility": "Body_Inspection hidden for default; Body_ClothedSkin and separate head neck visible"
+}

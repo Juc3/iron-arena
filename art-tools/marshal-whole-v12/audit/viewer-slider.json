@@ -1,0 +1,1863 @@
+{
+  "success": true,
+  "mode": "slider",
+  "init": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      1.095033998900172,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 100,
+      "bodyWrapperScale": [
+        1,
+        1,
+        1
+      ],
+      "bodyWrapperPosition": [
+        0,
+        0,
+        0
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 100,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 2
+    },
+    "contextLost": false
+  },
+  "larger": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      1.095033998900172,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 100,
+      "bodyWrapperScale": [
+        1,
+        1,
+        1
+      ],
+      "bodyWrapperPosition": [
+        0,
+        0,
+        0
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 115,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0.023755348981106043,
+          "originalRestored": false
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 4
+    },
+    "contextLost": false
+  },
+  "small": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      0.9565810854483899,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 85,
+      "bodyWrapperScale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "bodyWrapperPosition": [
+        7.348790070286355e-05,
+        -2.6804611923485968e-08,
+        0.00013700106902505006
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 115,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0.023755348981106043,
+          "originalRestored": false
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 6
+    },
+    "contextLost": false
+  },
+  "pieceReset": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      0.9565810854483899,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 85,
+      "bodyWrapperScale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "bodyWrapperPosition": [
+        7.348790070286355e-05,
+        -2.6804611923485968e-08,
+        0.00013700106902505006
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 100,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 7
+    },
+    "contextLost": false
+  },
+  "large": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.921697606519516,
+      1.2454072330644723,
+      3.1344826619113673
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 115,
+      "bodyWrapperScale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "bodyWrapperPosition": [
+        -7.34879007028635e-05,
+        2.680461192348595e-08,
+        -0.00013700106902504996
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 100,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 8
+    },
+    "contextLost": false
+  },
+  "resetSizes": {
+    "label": "V12 \u00b7 Whole character review",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "light",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "hero",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      1.095033998900172,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "customization": {
+      "body": 100,
+      "bodyWrapperScale": [
+        1,
+        1,
+        1
+      ],
+      "bodyWrapperPosition": [
+        0,
+        0,
+        0
+      ],
+      "ground": [
+        0.0004899193380190903,
+        -1.7869741282323975e-07,
+        0.0009133404601670003
+      ],
+      "groupCount": 17,
+      "meshCount": 258,
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "value": 100,
+          "center": [
+            3.0531133177191805e-16,
+            1.3048750551866615,
+            0.01715244182212798
+          ],
+          "parts": 35,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "value": 100,
+          "center": [
+            -0.000763282179830127,
+            1.550997743424237,
+            -0.0015323702607061424
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "value": 100,
+          "center": [
+            -0.00047373026609334734,
+            1.0984998426719907,
+            0.03831703940479218
+          ],
+          "parts": 15,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "value": 100,
+          "center": [
+            0.2772879672550391,
+            1.4247856846204416,
+            -0.009829128776077417
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "value": 100,
+          "center": [
+            -0.2772894374634584,
+            1.424796452497413,
+            -0.010442354558359644
+          ],
+          "parts": 16,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "value": 100,
+          "center": [
+            0.374494732536605,
+            1.1532194538572487,
+            0.004676153612543414
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "value": 100,
+          "center": [
+            -0.3744532078144804,
+            1.1532194408690204,
+            0.0047394650231542546
+          ],
+          "parts": 9,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "value": 100,
+          "center": [
+            0.4166270320715669,
+            0.9284452047452345,
+            0.10360289759890731
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "value": 100,
+          "center": [
+            -0.4160657737234371,
+            0.9284060596809385,
+            0.10376175525009906
+          ],
+          "parts": 46,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "value": 100,
+          "center": [
+            0.1167915420714788,
+            0.8031247991852826,
+            0.10614270462331096
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "value": 100,
+          "center": [
+            -0.11695061187578693,
+            0.8031247956297936,
+            0.10624178549758964
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "value": 100,
+          "center": [
+            0.12997017073952255,
+            0.5649998839657693,
+            0.07864548346529367
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "value": 100,
+          "center": [
+            -0.1296792348282355,
+            0.5649999129911287,
+            0.07848242105415987
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "value": 100,
+          "center": [
+            0.1680894644015194,
+            0.30149993780787154,
+            0.02212050138274907
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "value": 100,
+          "center": [
+            -0.16823937554076193,
+            0.30150000445017183,
+            0.02189885340516781
+          ],
+          "parts": 6,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "value": 100,
+          "center": [
+            0.2320953606571139,
+            0.03319980368932559,
+            0.09300016640379857
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "value": 100,
+          "center": [
+            -0.23210034593126083,
+            0.033199831210110456,
+            0.09300017107541518
+          ],
+          "parts": 12,
+          "maxDelta": 0,
+          "originalRestored": true
+        }
+      ]
+    },
+    "customError": null,
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 10
+    },
+    "contextLost": false
+  },
+  "controls": [
+    {
+      "id": "body-size",
+      "w": 334,
+      "h": 44,
+      "x": 28,
+      "right": 362
+    },
+    {
+      "id": "armor-piece",
+      "w": 334,
+      "h": 47,
+      "x": 28,
+      "right": 362
+    },
+    {
+      "id": "armor-size",
+      "w": 334,
+      "h": 44,
+      "x": 28,
+      "right": 362
+    },
+    {
+      "id": "reset-piece",
+      "w": 98.8125,
+      "h": 44,
+      "x": 28,
+      "right": 126.8125
+    },
+    {
+      "id": "reset-customization",
+      "w": 112.609375,
+      "h": 44,
+      "x": 134.8125,
+      "right": 247.421875
+    }
+  ],
+  "viewport": [
+    390,
+    844
+  ]
+}

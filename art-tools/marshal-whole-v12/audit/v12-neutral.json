@@ -1,0 +1,439 @@
+{
+  "asset": "marshal-complete-v12.glb",
+  "asset_sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+  "rig_bones": 53,
+  "visible_body": "Body_ClothedSkin",
+  "inspection_hidden_for_review": "Body_Inspection",
+  "head": "V10_HeadB_ElderDonor",
+  "groom_names": [
+    "Character_Beard_V11_ArticulatedTufts",
+    "Character_Beard_V11_MoustacheTufts",
+    "Character_Hair_V11_BrowTufts",
+    "Character_Hair_V11_CurvedLayeredCards",
+    "Character_Hair_V11_EdgeFringe",
+    "Character_Hair_V11_RecessedCoverage"
+  ],
+  "seam_names": [
+    "Character_NeckBridge_V12"
+  ],
+  "collar_names": [
+    "Armor_Shoulders_Cap_L",
+    "Armor_Shoulders_Cap_R",
+    "Armor_Torso_Gorget_Back",
+    "Armor_Torso_Gorget_Front",
+    "Character_Cloak_ShoulderFold_L",
+    "Character_Cloak_ShoulderFold_R"
+  ],
+  "head_eye_raw": {
+    "V10_HeadB_Eye_L": 154,
+    "V10_HeadB_Eye_R": 200
+  },
+  "head_collar_raw": {
+    "Armor_Shoulders_Cap_L": 0,
+    "Armor_Shoulders_Cap_R": 0,
+    "Armor_Torso_Gorget_Back": 0,
+    "Armor_Torso_Gorget_Front": 0,
+    "Character_Cloak_ShoulderFold_L": 0,
+    "Character_Cloak_ShoulderFold_R": 0
+  },
+  "head_clothedskin_raw": 0,
+  "head_seam_raw": {
+    "Character_NeckBridge_V12": 10
+  },
+  "seam_collar_raw": {
+    "Character_NeckBridge_V12": {
+      "Armor_Shoulders_Cap_L": 0,
+      "Armor_Shoulders_Cap_R": 0,
+      "Armor_Torso_Gorget_Back": 0,
+      "Armor_Torso_Gorget_Front": 0,
+      "Character_Cloak_ShoulderFold_L": 0,
+      "Character_Cloak_ShoulderFold_R": 0
+    }
+  },
+  "groom": {
+    "Character_Beard_V11_ArticulatedTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Beard_V11_MoustacheTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_BrowTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_CurvedLayeredCards": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 105,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_EdgeFringe": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_RecessedCoverage": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {
+        "Armor_Shoulders_Cap_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "Character_Cloak_ShoulderFold_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "head_raw_pairs": 542,
+      "head_deep_alpha_covered_centroids": 0
+    }
+  }
+}

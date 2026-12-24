@@ -1,0 +1,17 @@
+{
+  "final_bytes": 64307132,
+  "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+  "retired": [
+    "Character_Beard_ChinAndSideburns",
+    "Character_Beard_Moustache",
+    "Character_Hair_Backfill",
+    "Character_Hair_Brows",
+    "Character_Hair_SweptLayers",
+    "Marshal_ScanEyeFixed_L",
+    "Marshal_ScanEyeFixed_R"
+  ],
+  "preserved_wardrobe_nodes": 180,
+  "source_skin_matrix_exact": true,
+  "mesh_nodes": 192,
+  "head_material_exact": true
+}

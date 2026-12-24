@@ -1,0 +1,159 @@
+{
+  "V8Fixture": {
+    "success": true,
+    "hashVerified": true,
+    "bytes": 31423692,
+    "chunkVerified": 4,
+    "metrics": {
+      "meshes": 289,
+      "visibleMeshes": 288,
+      "hiddenMeshes": 1,
+      "skinMeshes": 289,
+      "triangles": 389136,
+      "visibleTriangles": 304456,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.2468471971994576
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8499995155070414,
+          0.25285934551703515
+        ]
+      }
+    },
+    "render": {
+      "calls": 289,
+      "triangles": 304520,
+      "pixelRatio": 1,
+      "samples": 0,
+      "count": 2
+    },
+    "contextLoss": "real-extension",
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "V12HighMode": {
+    "success": true,
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "hashVerified": true,
+    "bytes": 64307132,
+    "chunks": 8,
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 4,
+      "count": 2
+    },
+    "contextLoss": "real-extension",
+    "viewport": [
+      390,
+      844
+    ],
+    "captures": [
+      "hero",
+      "front",
+      "side",
+      "back",
+      "portrait",
+      "close"
+    ]
+  },
+  "Sliders": {
+    "success": true,
+    "groups": 17,
+    "meshPrimitives": 258,
+    "shoulder115MaxDisplacement": 0.023755348981106043,
+    "shoulderChangedPixels": 2326,
+    "resetPixelIdentical": true,
+    "body85": [
+      0.85,
+      0.85,
+      0.85
+    ],
+    "body115": [
+      1.15,
+      1.15,
+      1.15
+    ],
+    "controls": [
+      {
+        "id": "body-size",
+        "w": 334,
+        "h": 44,
+        "x": 28,
+        "right": 362
+      },
+      {
+        "id": "armor-piece",
+        "w": 334,
+        "h": 47,
+        "x": 28,
+        "right": 362
+      },
+      {
+        "id": "armor-size",
+        "w": 334,
+        "h": 44,
+        "x": 28,
+        "right": 362
+      },
+      {
+        "id": "reset-piece",
+        "w": 98.8125,
+        "h": 44,
+        "x": 28,
+        "right": 126.8125
+      },
+      {
+        "id": "reset-customization",
+        "w": 112.609375,
+        "h": 44,
+        "x": 134.8125,
+        "right": 247.421875
+      }
+    ],
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "FinalFit": {
+    "success": true,
+    "bodyScale": [
+      1.15,
+      1.15,
+      1.15
+    ],
+    "contextLoss": "real-extension",
+    "customStatus": "Static render shows original 100% sizing. Retry live 3D to customize.",
+    "actualHeroMaximum": "qa/native-fit/body-115-fitted.png"
+  }
+}

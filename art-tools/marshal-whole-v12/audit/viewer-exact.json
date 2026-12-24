@@ -1,0 +1,601 @@
+{
+  "success": true,
+  "viewport": [
+    390,
+    844
+  ],
+  "init": {
+    "label": "V12 whole neutral candidate QA",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "high",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "front",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      1.7971894791303948,
+      1.095033998900172,
+      2.9314047485441437
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 354,
+      "triangles": 487064,
+      "pixelRatio": 1,
+      "samples": 4,
+      "count": 2
+    },
+    "contextLost": false
+  },
+  "captures": {
+    "hero": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "hero",
+      "zoom": 1,
+      "viewCenter": 0.5,
+      "viewSpan": 1.14,
+      "az": 0.55,
+      "el": 0.05,
+      "projection": "perspective",
+      "camera": [
+        1.7971894791303948,
+        1.095033998900172,
+        2.9314047485441437
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 354,
+        "triangles": 487064,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 2
+      },
+      "contextLost": false
+    },
+    "front": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "front",
+      "zoom": 1,
+      "viewCenter": 0.5,
+      "viewSpan": 1.12,
+      "az": 0,
+      "el": 0,
+      "projection": "ortho",
+      "camera": [
+        0.0004899193380190903,
+        0.9230192443144681,
+        5.000913340460167
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 354,
+        "triangles": 487064,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 4
+      },
+      "contextLost": false
+    },
+    "side": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "side",
+      "zoom": 1,
+      "viewCenter": 0.5,
+      "viewSpan": 1.12,
+      "az": 1.5707963267948966,
+      "el": 0,
+      "projection": "ortho",
+      "camera": [
+        5.000489919338019,
+        0.9230192443144681,
+        0.0009133404601673065
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 354,
+        "triangles": 487064,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 6
+      },
+      "contextLost": false
+    },
+    "back": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "back",
+      "zoom": 1,
+      "viewCenter": 0.5,
+      "viewSpan": 1.12,
+      "az": 3.141592653589793,
+      "el": 0,
+      "projection": "ortho",
+      "camera": [
+        0.0004899193380197026,
+        0.9230192443144681,
+        -4.999086659539833
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 354,
+        "triangles": 487064,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 8
+      },
+      "contextLost": false
+    },
+    "portrait": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "portrait",
+      "zoom": 1,
+      "viewCenter": 0.91,
+      "viewSpan": 0.26,
+      "az": 0.3,
+      "el": 0.035,
+      "projection": "perspective",
+      "camera": [
+        0.2323181313392941,
+        1.7073630128846458,
+        0.7503509259155996
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 76,
+        "triangles": 292560,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 10
+      },
+      "contextLost": false
+    },
+    "close": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": false,
+      "posterView": "front",
+      "failReason": null,
+      "view": "portrait",
+      "zoom": 1.15,
+      "viewCenter": 0.91,
+      "viewSpan": 0.26,
+      "az": 0.3,
+      "el": 0.035,
+      "projection": "perspective",
+      "camera": [
+        0.20207966890434523,
+        1.7037802509237194,
+        0.6525981973779346
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 71,
+        "triangles": 290408,
+        "pixelRatio": 1,
+        "samples": 4,
+        "count": 12
+      },
+      "contextLost": false
+    }
+  },
+  "reset": {
+    "label": "V12 whole neutral candidate QA",
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "bytesReceived": 64307132,
+    "bytesVerified": 64307132,
+    "hashVerified": true,
+    "chunkVerified": 8,
+    "quality": "high",
+    "loaded": true,
+    "busy": false,
+    "drawn": true,
+    "poster": false,
+    "posterView": "front",
+    "failReason": null,
+    "view": "hero",
+    "zoom": 1,
+    "viewCenter": 0.5,
+    "viewSpan": 1.14,
+    "az": 0.55,
+    "el": 0.05,
+    "projection": "perspective",
+    "camera": [
+      0.20207966890434523,
+      1.7037802509237194,
+      0.6525981973779346
+    ],
+    "metrics": {
+      "meshes": 354,
+      "visibleMeshes": 353,
+      "hiddenMeshes": 1,
+      "skinMeshes": 354,
+      "triangles": 542532,
+      "visibleTriangles": 487000,
+      "joints": 53,
+      "bounds": {
+        "min": [
+          -0.47914380174165455,
+          -1.7869741282323975e-07,
+          -0.36465267658454537
+        ],
+        "max": [
+          0.48012364041769273,
+          1.8460386673263491,
+          0.36647935750487937
+        ]
+      }
+    },
+    "envReady": true,
+    "envError": null,
+    "errors": [],
+    "render": {
+      "calls": 71,
+      "triangles": 290408,
+      "pixelRatio": 1,
+      "samples": 4,
+      "count": 13
+    },
+    "contextLost": false
+  },
+  "controls": [
+    {
+      "text": "Hero",
+      "w": 54.578125,
+      "h": 44,
+      "x": 24,
+      "right": 78.578125
+    },
+    {
+      "text": "Front",
+      "w": 57.234375,
+      "h": 44,
+      "x": 83.578125,
+      "right": 140.8125
+    },
+    {
+      "text": "Profile",
+      "w": 65.5625,
+      "h": 44,
+      "x": 145.8125,
+      "right": 211.375
+    },
+    {
+      "text": "Back",
+      "w": 56,
+      "h": 44,
+      "x": 216.375,
+      "right": 272.375
+    },
+    {
+      "text": "Face closeup",
+      "w": 108.625,
+      "h": 44,
+      "x": 24,
+      "right": 132.625
+    },
+    {
+      "text": "\u2212",
+      "w": 44,
+      "h": 44,
+      "x": 71.796875,
+      "right": 115.796875
+    },
+    {
+      "text": "+",
+      "w": 44,
+      "h": 44,
+      "x": 188.796875,
+      "right": 232.796875
+    },
+    {
+      "text": "Reset",
+      "w": 60.8125,
+      "h": 44,
+      "x": 237.796875,
+      "right": 298.609375
+    }
+  ],
+  "context": {
+    "induced": "real-extension",
+    "state": {
+      "label": "V12 whole neutral candidate QA",
+      "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+      "bytesReceived": 64307132,
+      "bytesVerified": 64307132,
+      "hashVerified": true,
+      "chunkVerified": 8,
+      "quality": "high",
+      "loaded": true,
+      "busy": false,
+      "drawn": true,
+      "poster": true,
+      "posterView": "front",
+      "failReason": "context-lost",
+      "view": "hero",
+      "zoom": 1,
+      "viewCenter": 0.5,
+      "viewSpan": 1.14,
+      "az": 0.55,
+      "el": 0.05,
+      "projection": "perspective",
+      "camera": [
+        0.20207966890434523,
+        1.7037802509237194,
+        0.6525981973779346
+      ],
+      "metrics": {
+        "meshes": 354,
+        "visibleMeshes": 353,
+        "hiddenMeshes": 1,
+        "skinMeshes": 354,
+        "triangles": 542532,
+        "visibleTriangles": 487000,
+        "joints": 53,
+        "bounds": {
+          "min": [
+            -0.47914380174165455,
+            -1.7869741282323975e-07,
+            -0.36465267658454537
+          ],
+          "max": [
+            0.48012364041769273,
+            1.8460386673263491,
+            0.36647935750487937
+          ]
+        }
+      },
+      "envReady": true,
+      "envError": null,
+      "errors": [],
+      "render": {
+        "calls": 71,
+        "triangles": 290408,
+        "pixelRatio": 1,
+        "samples": null,
+        "count": 13
+      },
+      "contextLost": true
+    }
+  }
+}

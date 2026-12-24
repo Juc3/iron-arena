@@ -1,0 +1,317 @@
+{
+  "model": {
+    "label": "V12 \u00b7 Whole character review",
+    "byteLength": 64307132,
+    "sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+    "parts": [
+      {
+        "file": "assets/parts/chunk-000-df58a3a2b829.bin",
+        "bytes": 8388608,
+        "sha256": "df58a3a2b829c1e49535afed76c29e327193871b246dbb3672c8e2a3556a475d"
+      },
+      {
+        "file": "assets/parts/chunk-001-e0e85a55dae0.bin",
+        "bytes": 8388608,
+        "sha256": "e0e85a55dae08665559304f463062b87da69a456a36e8ce356644cca11b50141"
+      },
+      {
+        "file": "assets/parts/chunk-002-c5a7eaf78aca.bin",
+        "bytes": 8388608,
+        "sha256": "c5a7eaf78aca584887812e32486a006cebedad98ddb3d12c5fa669e1862ae133"
+      },
+      {
+        "file": "assets/parts/chunk-003-8a0ad4e06ce8.bin",
+        "bytes": 8388608,
+        "sha256": "8a0ad4e06ce833ea35e5c177b3423fafe388f5ed4decce86abc146c8019fbaa4"
+      },
+      {
+        "file": "assets/parts/chunk-004-35bc5a820b44.bin",
+        "bytes": 8388608,
+        "sha256": "35bc5a820b44067b392579506f72d14dbf323e13b78c2807e9b3da2daf86725a"
+      },
+      {
+        "file": "assets/parts/chunk-005-77727d148167.bin",
+        "bytes": 8388608,
+        "sha256": "77727d14816709e3d2d7b5289d8b4618957fe25fac3c0886ba81892a2c761d2a"
+      },
+      {
+        "file": "assets/parts/chunk-006-34dd16da289e.bin",
+        "bytes": 8388608,
+        "sha256": "34dd16da289e90559dd4f9dc2319f6353bfb76c5cb49ca704290edfc07ae1bb5"
+      },
+      {
+        "file": "assets/parts/chunk-007-e93496933e53.bin",
+        "bytes": 5586876,
+        "sha256": "e93496933e537b9094089214fe470c132517904cf6ab8760da5014e75b08dea8"
+      }
+    ],
+    "posters": {
+      "hero": "assets/whole-hero.png",
+      "front": "assets/whole-front.png",
+      "side": "assets/whole-side.png",
+      "back": "assets/whole-back.png",
+      "portrait": "assets/whole-portrait.png"
+    },
+    "posterHashes": {
+      "hero": "23dd201b8ccced2e2578b9a1fa087b62525b18ffb81fa53791839d4046f1a20f",
+      "front": "75da7bbe31e686f64fcd53bc5aa5781503c68dea10b4abe6c279e29f81dd908c",
+      "side": "074778943f970b6cf6cd75f152df73d509740207d0b7a99d691098c398b15a45",
+      "back": "465a5ba7f8405e2a333474233165ae1df7f4e1fe41f60c78e5f76770e89382b1",
+      "portrait": "5c419ffc6b2e9c703792add5f1f98a936861956bb2eaebbb9cdbb1ce735d8e88"
+    },
+    "hideNodes": [
+      "Body_Inspection"
+    ],
+    "showNodes": [
+      "Body_ClothedSkin",
+      "V10_HeadB_ElderDonor",
+      "Character_NeckBridge_V12"
+    ],
+    "expectedTriangles": 542532,
+    "expectedJoints": 53,
+    "customization": {
+      "groups": [
+        {
+          "id": "torso",
+          "label": "Chest & back plates",
+          "nodes": [
+            "Armor_Torso_AxialInlay",
+            "Armor_Torso_Backplate",
+            "Armor_Torso_Breastplate",
+            "Armor_Torso_ChevronEtch_1",
+            "Armor_Torso_ChevronEtch_2",
+            "Armor_Torso_RaisedChevron_1",
+            "Armor_Torso_RaisedChevron_2",
+            "Armor_Torso_Sash_ArchivistSeal",
+            "Armor_Torso_Sash_Main",
+            "Armor_Torso_Sash_SealRay_0",
+            "Armor_Torso_Sash_SealRay_1",
+            "Armor_Torso_Sash_SealRay_2",
+            "Armor_Torso_Sash_SealRay_3",
+            "Armor_Torso_Sash_Stitch_-1",
+            "Armor_Torso_Sash_Stitch_1",
+            "Armor_Torso_Sash_Tail",
+            "Armor_Torso_SealWing_-1_0",
+            "Armor_Torso_SealWing_-1_1",
+            "Armor_Torso_SealWing_-1_2",
+            "Armor_Torso_SealWing_1_0",
+            "Armor_Torso_SealWing_1_1",
+            "Armor_Torso_SealWing_1_2",
+            "Armor_Torso_SunDisc",
+            "Armor_Torso_SweepInlay_-1",
+            "Armor_Torso_SweepInlay_1",
+            "Armor_Torso_UpperInlay_-1",
+            "Armor_Torso_UpperInlay_1"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "gorget",
+          "label": "Collar / gorget",
+          "nodes": [
+            "Armor_Torso_Gorget_Back",
+            "Armor_Torso_Gorget_Front"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "waist",
+          "label": "Waist plates",
+          "nodes": [
+            "Armor_Lower_Fauld_Center",
+            "Armor_Torso_Fauld_B_0",
+            "Armor_Torso_Fauld_B_1",
+            "Armor_Torso_Fauld_F_0",
+            "Armor_Torso_Fauld_F_1"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "shoulder-l",
+          "label": "Left shoulder",
+          "nodes": [
+            "Armor_Shoulders_Cap_L",
+            "Armor_Shoulders_CentralSeal_L",
+            "Armor_Shoulders_Feather_L_0_-1",
+            "Armor_Shoulders_Feather_L_0_1",
+            "Armor_Shoulders_Feather_L_1_-1",
+            "Armor_Shoulders_Feather_L_1_1",
+            "Armor_Shoulders_Feather_L_2_-1",
+            "Armor_Shoulders_Feather_L_2_1",
+            "Armor_Shoulders_Lame_L_1",
+            "Armor_Shoulders_Lame_L_2"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "shoulder-r",
+          "label": "Right shoulder",
+          "nodes": [
+            "Armor_Shoulders_Cap_R",
+            "Armor_Shoulders_CentralSeal_R",
+            "Armor_Shoulders_Feather_R_0_-1",
+            "Armor_Shoulders_Feather_R_0_1",
+            "Armor_Shoulders_Feather_R_1_-1",
+            "Armor_Shoulders_Feather_R_1_1",
+            "Armor_Shoulders_Feather_R_2_-1",
+            "Armor_Shoulders_Feather_R_2_1",
+            "Armor_Shoulders_Lame_R_1",
+            "Armor_Shoulders_Lame_R_2"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "forearm-l",
+          "label": "Left forearm & elbow",
+          "nodes": [
+            "Armor_Arms_Couter_L",
+            "Armor_Arms_Ridge_L",
+            "Armor_Arms_Taper_L_-1",
+            "Armor_Arms_Taper_L_1",
+            "Armor_Arms_Vambrace_L"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "forearm-r",
+          "label": "Right forearm & elbow",
+          "nodes": [
+            "Armor_Arms_Couter_R",
+            "Armor_Arms_Ridge_R",
+            "Armor_Arms_Taper_R_-1",
+            "Armor_Arms_Taper_R_1",
+            "Armor_Arms_Vambrace_R"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "gauntlet-l",
+          "label": "Left gauntlet",
+          "nodes": [
+            "Armor_Gauntlets_DorsalShield_L",
+            "Armor_Gauntlets_Glove_L",
+            "Armor_Gauntlets_Index_01_L",
+            "Armor_Gauntlets_Index_02_L",
+            "Armor_Gauntlets_Index_03_L",
+            "Armor_Gauntlets_Middle_01_L",
+            "Armor_Gauntlets_Middle_02_L",
+            "Armor_Gauntlets_Middle_03_L",
+            "Armor_Gauntlets_Pinky_01_L",
+            "Armor_Gauntlets_Pinky_02_L",
+            "Armor_Gauntlets_Pinky_03_L",
+            "Armor_Gauntlets_Ring_01_L",
+            "Armor_Gauntlets_Ring_02_L",
+            "Armor_Gauntlets_Thumb_02_L",
+            "Armor_Gauntlets_Thumb_03_L",
+            "Armor_Gauntlets_WristCuff_L"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "gauntlet-r",
+          "label": "Right gauntlet",
+          "nodes": [
+            "Armor_Gauntlets_DorsalShield_R",
+            "Armor_Gauntlets_Glove_R",
+            "Armor_Gauntlets_Index_01_R",
+            "Armor_Gauntlets_Index_02_R",
+            "Armor_Gauntlets_Index_03_R",
+            "Armor_Gauntlets_Middle_01_R",
+            "Armor_Gauntlets_Middle_02_R",
+            "Armor_Gauntlets_Middle_03_R",
+            "Armor_Gauntlets_Pinky_01_R",
+            "Armor_Gauntlets_Pinky_02_R",
+            "Armor_Gauntlets_Pinky_03_R",
+            "Armor_Gauntlets_Ring_01_R",
+            "Armor_Gauntlets_Ring_02_R",
+            "Armor_Gauntlets_Thumb_02_R",
+            "Armor_Gauntlets_Thumb_03_R",
+            "Armor_Gauntlets_WristCuff_R"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "thigh-l",
+          "label": "Left thigh plates",
+          "nodes": [
+            "Armor_Lower_Cuisse_L",
+            "Armor_Lower_Tasset_L"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "thigh-r",
+          "label": "Right thigh plates",
+          "nodes": [
+            "Armor_Lower_Cuisse_R",
+            "Armor_Lower_Tasset_R"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "knee-l",
+          "label": "Left knee plates",
+          "nodes": [
+            "Armor_Lower_Greave_KneeLame_L",
+            "Armor_Lower_Kneecop_L"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "knee-r",
+          "label": "Right knee plates",
+          "nodes": [
+            "Armor_Lower_Greave_KneeLame_R",
+            "Armor_Lower_Kneecop_R"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "shin-l",
+          "label": "Left shin plates",
+          "nodes": [
+            "Armor_Lower_Greave_AnkleLame_L",
+            "Armor_Lower_Greave_Shield_L"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "shin-r",
+          "label": "Right shin plates",
+          "nodes": [
+            "Armor_Lower_Greave_AnkleLame_R",
+            "Armor_Lower_Greave_Shield_R"
+          ],
+          "anchor": "center"
+        },
+        {
+          "id": "boot-l",
+          "label": "Left boot armor",
+          "nodes": [
+            "Armor_Lower_Sabaton_Articulation_A_L",
+            "Armor_Lower_Sabaton_Articulation_B_L",
+            "Armor_Lower_Sabaton_Instep_L",
+            "Armor_Lower_Sabaton_RoundedToe_L"
+          ],
+          "anchor": "sole"
+        },
+        {
+          "id": "boot-r",
+          "label": "Right boot armor",
+          "nodes": [
+            "Armor_Lower_Sabaton_Articulation_A_R",
+            "Armor_Lower_Sabaton_Articulation_B_R",
+            "Armor_Lower_Sabaton_Instep_R",
+            "Armor_Lower_Sabaton_RoundedToe_R"
+          ],
+          "anchor": "sole"
+        }
+      ],
+      "range": [
+        85,
+        115
+      ],
+      "neutralOnly": true
+    }
+  }
+}

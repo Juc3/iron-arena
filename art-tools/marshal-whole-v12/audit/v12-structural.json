@@ -1,0 +1,743 @@
+{
+  "asset_sha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+  "asset_bytes": 64307132,
+  "v9_sha256": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "v11_sha256": "e863a444e955a592db9c195de28caaad602c457607d9a809959e58c5dfc5b54b",
+  "v9_mesh_nodes": 189,
+  "v11_mesh_nodes": 9,
+  "candidate_mesh_nodes": 192,
+  "candidate_triangle_count": 542532,
+  "expected_rejected_nodes_removed": [
+    "Character_Beard_ChinAndSideburns",
+    "Character_Beard_Moustache",
+    "Character_Hair_Backfill",
+    "Character_Hair_Brows",
+    "Character_Hair_SweptLayers",
+    "Marshal_ScanEyeFixed_L",
+    "Marshal_ScanEyeFixed_R"
+  ],
+  "unexpected_rejected_nodes_present": [],
+  "missing_unmodified_v9_nodes": [],
+  "extra_candidate_nodes": [
+    "Character_NeckBridge_V12"
+  ],
+  "body_layers": {
+    "Body_ClothedSkin": {
+      "1.4": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.45": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.5": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.53": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.55": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.57": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.59": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16611,
+        "candidate_unique_pos": 16611
+      },
+      "1.6": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.6920584160061923,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 16636,
+        "candidate_unique_pos": 16611
+      },
+      "1.62": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.7156266821807302,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 17483,
+        "candidate_unique_pos": 16611
+      },
+      "1.65": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.7427173826140061,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 18831,
+        "candidate_unique_pos": 16611
+      }
+    },
+    "Body_Inspection": {
+      "1.4": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 25290,
+        "candidate_unique_pos": 25290
+      },
+      "1.45": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 25830,
+        "candidate_unique_pos": 25830
+      },
+      "1.5": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 26491,
+        "candidate_unique_pos": 26491
+      },
+      "1.53": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 27015,
+        "candidate_unique_pos": 27015
+      },
+      "1.55": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 27346,
+        "candidate_unique_pos": 27346
+      },
+      "1.57": {
+        "position_weight_signature_exact_1um": true,
+        "source_to_candidate_max_m": 0.0,
+        "candidate_to_source_max_m": 0.0,
+        "source_unique_pos": 27699,
+        "candidate_unique_pos": 27699
+      },
+      "1.59": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.03761939470539094,
+        "candidate_to_source_max_m": 0.004605052659850937,
+        "source_unique_pos": 28076,
+        "candidate_unique_pos": 27835
+      },
+      "1.6": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.04763204966196597,
+        "candidate_to_source_max_m": 0.004605052659850937,
+        "source_unique_pos": 28250,
+        "candidate_unique_pos": 27835
+      },
+      "1.62": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.08668076774579231,
+        "candidate_to_source_max_m": 0.004605052659850937,
+        "source_unique_pos": 29133,
+        "candidate_unique_pos": 27835
+      },
+      "1.65": {
+        "position_weight_signature_exact_1um": false,
+        "source_to_candidate_max_m": 0.11226947915172668,
+        "candidate_to_source_max_m": 0.004605052659850937,
+        "source_unique_pos": 30481,
+        "candidate_unique_pos": 27835
+      }
+    }
+  },
+  "rigs": [
+    {
+      "joint_count": 53,
+      "missing": [],
+      "added": [],
+      "parents_exact": true,
+      "world_max_delta": 0.0,
+      "IBM_max_delta": 0.0
+    }
+  ],
+  "unmodified_v9_nodes_exact": 180,
+  "unmodified_v9_nodes_canonical_exact": 180,
+  "unmodified_v9_node_count": 180,
+  "unmodified_v9_mismatches": {},
+  "head_checks": {
+    "Character_Beard_V11_ArticulatedTufts": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "TANGENT": true,
+            "TEXCOORD_0": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "Character_Beard_V11_MoustacheTufts": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "TANGENT": true,
+            "TEXCOORD_0": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "Character_Hair_V11_BrowTufts": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "TANGENT": true,
+            "TEXCOORD_0": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "Character_Hair_V11_CurvedLayeredCards": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "COLOR_0",
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "COLOR_0",
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "COLOR_0": true,
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "TANGENT": true,
+            "TEXCOORD_0": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "Character_Hair_V11_EdgeFringe": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "COLOR_0",
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "COLOR_0",
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "COLOR_0": true,
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "Character_Hair_V11_RecessedCoverage": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "TANGENT": true,
+            "TEXCOORD_0": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "V10_HeadB_ElderDonor": {
+      "source_primitives": 1,
+      "candidate_primitives": 1,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": false,
+            "NORMAL": false,
+            "POSITION": false,
+            "TEXCOORD_0": false,
+            "WEIGHTS_0": false
+          },
+          "indices_byte_exact": false,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": false
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": false,
+      "canonical_exact": false
+    },
+    "V10_HeadB_Eye_L": {
+      "source_primitives": 4,
+      "candidate_primitives": 4,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    },
+    "V10_HeadB_Eye_R": {
+      "source_primitives": 4,
+      "candidate_primitives": 4,
+      "primitive_checks": [
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        },
+        {
+          "attrs_equal": true,
+          "attr_names_source": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_names_candidate": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "WEIGHTS_0"
+          ],
+          "attr_arrays_byte_exact": {
+            "JOINTS_0": true,
+            "NORMAL": true,
+            "POSITION": true,
+            "WEIGHTS_0": true
+          },
+          "indices_byte_exact": true,
+          "material_exact": true,
+          "morph_target_data_exact": true,
+          "all_exact": true
+        }
+      ],
+      "world_max_delta": 0.0,
+      "morph_names_exact": true,
+      "morph_default_exact": true,
+      "exact": true,
+      "canonical_exact": true
+    }
+  },
+  "head_above_cut_signature": {
+    "1.59": {
+      "all_attributes_skin_exact_1um": false,
+      "source_unique_attributes": 53942,
+      "candidate_unique_attributes": 53942,
+      "material_same": true
+    },
+    "1.6": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 51641,
+      "candidate_unique_attributes": 51641,
+      "material_same": true
+    },
+    "1.605": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 50091,
+      "candidate_unique_attributes": 50091,
+      "material_same": true
+    },
+    "1.61": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 48595,
+      "candidate_unique_attributes": 48595,
+      "material_same": true
+    },
+    "1.62": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 46612,
+      "candidate_unique_attributes": 46612,
+      "material_same": true
+    },
+    "1.63": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 44733,
+      "candidate_unique_attributes": 44733,
+      "material_same": true
+    },
+    "1.65": {
+      "all_attributes_skin_exact_1um": true,
+      "source_unique_attributes": 41383,
+      "candidate_unique_attributes": 41383,
+      "material_same": true
+    }
+  }
+}

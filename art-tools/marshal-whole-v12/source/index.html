@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Iron Arena · Marshal whole-character review</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong>IRON ARENA</strong><span>MARSHAL / WHOLE-CHARACTER REVIEW</span></header>
+<main>
+<div class="intro"><span class="eyebrow">APPEARANCE DEVELOPMENT</span><h1>The ancient Marshal</h1><p id="intro-text">A neutral full-character review of armor, clothing, historian regalia, face and groom. No combat poses or gameplay changes.</p></div>
+<div class="layout">
+<section class="panel viewer" aria-label="Whole character interactive 3D review">
+<div class="comparebar"><span class="eyebrow" id="model-label">Preparing exact model…</span><span class="scope">NEUTRAL · PRIVATE REVIEW</span></div>
+<div class="stage" id="stage">
+<canvas id="canvas" tabindex="0" aria-label="Whole 3D character; drag to orbit, pinch or scroll to zoom"></canvas>
+<div class="status" id="status" role="status" aria-live="polite">Preparing review…</div><div class="view-label" id="view-label">Hero</div>
+<div id="fallback" hidden>
+<img id="poster" alt="Actual Blender render of the whole model">
+<small id="fallback-caption">Static actual model render</small>
+<div id="progress-wrap"><progress id="progress" max="100" value="0"></progress><span id="progress-label">Preparing...</span></div>
+<div class="controls"><button id="retry">Retry 3D</button><button id="light3d">Light 3D</button></div>
+</div></div>
+<div class="control-set"><span class="label">VIEW</span><div class="controls" role="group" aria-label="View angle">
+<button data-view="hero" aria-pressed="true">Hero</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Profile</button><button data-view="back" aria-pressed="false">Back</button><button data-view="portrait" aria-pressed="false">Face closeup</button>
+</div></div>
+<div class="control-set"><span class="label">ZOOM</span><div class="controls"><button id="zoomout" aria-label="Zoom out">−</button><output id="zoom" aria-live="polite">100%</output><button id="zoomin" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+<details class="customize" id="customize">
+<summary>Customize body &amp; armor <span id="custom-count">100% original</span></summary>
+<div class="customize-inner">
+<p class="custom-note">Preview-only sizing. The original model stays untouched. Fit and clipping are not certified at altered sizes.</p>
+<div class="slider-label"><label for="body-size">Overall character size</label><output id="body-size-value" for="body-size">100%</output></div>
+<input type="range" id="body-size" min="85" max="115" step="1" value="100" disabled aria-describedby="body-size-help"><small id="body-size-help">Entire body, rig, armor and cloak scale together from the ground.</small>
+<label class="select-label" for="armor-piece">Armor piece/group</label><select id="armor-piece" disabled></select>
+<div class="slider-label"><label for="armor-size">Selected armor size</label><output id="armor-size-value" for="armor-size">100%</output></div>
+<input type="range" id="armor-size" min="85" max="115" step="1" value="100" disabled aria-describedby="armor-size-help"><small id="armor-size-help">Scales the selected fitted piece around its own anchored center.</small>
+<div class="custom-actions"><button id="reset-piece" disabled>Reset piece</button><button id="reset-customization" disabled>Reset all sizes</button></div>
+<p id="custom-status" class="custom-note" role="status">Customization becomes available once the real model loads.</p>
+</div></details>
+<p class="metric" id="metrics">Loading exact asset…</p>
+<p class="note">Drag to orbit; pinch or scroll to zoom. Static fallback is an actual Blender render, not a fake interactive image. Light 3D keeps the same geometry and textures at a lower render resolution. This neutral preview does not certify combat motion or pose clearance.</p>
+</section>
+<section class="panel reference"><div class="ref-heading"><span class="eyebrow">VISUAL TARGET</span><h2>Reference concept</h2></div><img src="assets/concept.png" alt="Original Marshal armor and cloak concept illustration"><p class="note">Original artwork for design comparison, not the model render.</p></section>
+</div></main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="app.js"></script></body></html>

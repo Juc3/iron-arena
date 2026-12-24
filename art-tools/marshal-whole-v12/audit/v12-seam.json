@@ -1,0 +1,199 @@
+{
+  "asset": "marshal-complete-v12.glb",
+  "head_nodes": [
+    "V10_HeadB_ElderDonor"
+  ],
+  "seam_nodes": [
+    "Character_NeckBridge_V12"
+  ],
+  "body_layer_bounds": {
+    "Body_ClothedSkin": {
+      "min": [
+        -0.47131451964378357,
+        0.0,
+        -0.11535508930683136
+      ],
+      "max": [
+        0.4709685742855072,
+        1.027916431427002,
+        0.19190102815628052
+      ],
+      "vertices_above_1p65m": 0,
+      "tris": 33060
+    },
+    "Body_Inspection": {
+      "min": [
+        -0.47131451964378357,
+        0.0,
+        -0.11885412782430649
+      ],
+      "max": [
+        0.4709685742855072,
+        1.5700000524520874,
+        0.19190102815628052
+      ],
+      "vertices_above_1p65m": 0,
+      "tris": 55532
+    }
+  },
+  "combined_diagnostic": {
+    "Body_ClothedSkin(1.54, 1.62)": {
+      "nodes": [
+        "Body_ClothedSkin",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.54,
+        1.62
+      ],
+      "edge_count": 23017,
+      "boundary_edges": 136,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": [
+        [
+          -0.10575999999999999,
+          1.5699999999999998,
+          -0.050713999999999995
+        ],
+        [
+          0.105876,
+          1.5699999999999998,
+          0.082856
+        ]
+      ]
+    },
+    "Body_ClothedSkin(1.56, 1.6)": {
+      "nodes": [
+        "Body_ClothedSkin",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.56,
+        1.6
+      ],
+      "edge_count": 9035,
+      "boundary_edges": 136,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": [
+        [
+          -0.10575999999999999,
+          1.5699999999999998,
+          -0.050713999999999995
+        ],
+        [
+          0.105876,
+          1.5699999999999998,
+          0.082856
+        ]
+      ]
+    },
+    "Body_ClothedSkin(1.57, 1.595)": {
+      "nodes": [
+        "Body_ClothedSkin",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.57,
+        1.595
+      ],
+      "edge_count": 4793,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    },
+    "Body_ClothedSkin(1.58, 1.59)": {
+      "nodes": [
+        "Body_ClothedSkin",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.58,
+        1.59
+      ],
+      "edge_count": 372,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    },
+    "Body_Inspection(1.54, 1.62)": {
+      "nodes": [
+        "Body_Inspection",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.54,
+        1.62
+      ],
+      "edge_count": 24557,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 1.3504177331924438e-07,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    },
+    "Body_Inspection(1.56, 1.6)": {
+      "nodes": [
+        "Body_Inspection",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.56,
+        1.6
+      ],
+      "edge_count": 9618,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 1.3504177331924438e-07,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    },
+    "Body_Inspection(1.57, 1.595)": {
+      "nodes": [
+        "Body_Inspection",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.57,
+        1.595
+      ],
+      "edge_count": 4793,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    },
+    "Body_Inspection(1.58, 1.59)": {
+      "nodes": [
+        "Body_Inspection",
+        "V10_HeadB_ElderDonor",
+        "Character_NeckBridge_V12"
+      ],
+      "band_m": [
+        1.58,
+        1.59
+      ],
+      "edge_count": 372,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "duplicate_weld_vertex_weight_L1_variation_max": 0.0,
+      "duplicate_weld_vertices_weight_variation_over_1e-4": 0,
+      "boundary_coordinate_bbox_m": null
+    }
+  }
+}

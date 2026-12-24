@@ -1,0 +1,154 @@
+{
+  "asset": "cards-native-r8-facial-v9-frozen.glb",
+  "asset_sha256": "e863a444e955a592db9c195de28caaad602c457607d9a809959e58c5dfc5b54b",
+  "rig_bones": 53,
+  "visible_body": null,
+  "inspection_hidden_for_review": null,
+  "head": "V10_HeadB_ElderDonor",
+  "groom_names": [
+    "Character_Beard_V11_ArticulatedTufts",
+    "Character_Beard_V11_MoustacheTufts",
+    "Character_Hair_V11_BrowTufts",
+    "Character_Hair_V11_CurvedLayeredCards",
+    "Character_Hair_V11_EdgeFringe",
+    "Character_Hair_V11_RecessedCoverage"
+  ],
+  "seam_names": [],
+  "collar_names": [],
+  "head_eye_raw": {
+    "V10_HeadB_Eye_L": 154,
+    "V10_HeadB_Eye_R": 200
+  },
+  "head_collar_raw": {},
+  "head_clothedskin_raw": null,
+  "head_seam_raw": {},
+  "seam_collar_raw": {},
+  "groom": {
+    "Character_Beard_V11_ArticulatedTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Beard_V11_MoustacheTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_BrowTufts": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_CurvedLayeredCards": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 105,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_EdgeFringe": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 0,
+      "head_deep_alpha_covered_centroids": 0
+    },
+    "Character_Hair_V11_RecessedCoverage": {
+      "eye_mask_contact": {
+        "V10_HeadB_Eye_L": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        },
+        "V10_HeadB_Eye_R": {
+          "raw_pairs": 0,
+          "opaque_or_mask_covered_pairs": 0,
+          "mask_below_cutoff_sample_pairs": 0,
+          "unknown_mask_pairs": 0,
+          "samples": 0
+        }
+      },
+      "collar_mask_contact": {},
+      "head_raw_pairs": 542,
+      "head_deep_alpha_covered_centroids": 0
+    }
+  }
+}
