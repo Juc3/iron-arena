@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal continuous anatomy foundation (private A3/B2 review)
+
+- [Two complete skinned anatomical candidates, editable Blender sources, exact GLBs and independent audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-body-foundation/art-tools/marshal-body-foundation). A3 is the 53-bone aged MPFB engineering candidate (26,756 body tris), B2 the 53-bone scan-derived anatomical comparator (84,680 body tris). Three revision rounds removed mannequin-like chest contours, jagged neckline and detached eyes; A3 bind self-pairs 40→0. Both retain known deep-flex collision failures; neither is production-combat-ready. Actual local WebKit verified two candidates, six views and five diagnostic presets, portrait and landscape, skin deformation and exact reset, plus shared Form light. Both are body-only foundations with inspection surface coloring; separate fitted clothes, armor, hair and full gameplay corrections remain next. Private character preview version 3 delivered. **No main gameplay/version changes.**
+
 ## 2026-12-24 UTC — Character production reset (20-minute research)
 
 - Owner rejected both Marshal mannequin passes. [Research and modular pipeline plan](research/character-production-reset-002.md) · [Reproducible Blender/Three.js probes and metrics](research/character-production-probes/README.md). Identified zero active skin nodes on V4/V5; verified a complete 26,756-triangle human with official 53-bone weights, two real skinned modules sharing a skeleton, rigid equipment swaps and aged-face/eye fitting. Independently identified deep-joint/garment intersections and rejected automatic clearance correction. Blender Studio CC0 scan-based sculpt alternative verified. No gameplay/model deployment or version change; the rejected preview is retained as historical evidence.
