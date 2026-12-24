@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Marshal V8 armor review delivered and direction approved by owner.** [Editable Blender, exact GLB, source and independent audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-b2-armor/art-tools/marshal-b2-armor). 116 separate armor/accessory nodes over the preserved B2 body and V7 clothing, 53 original joints, zero neutral armor/body contact, phone-width portrait/landscape viewer verified. Deep crouch/hip/shoulder clearances and full gameplay are not certified. Next: aged face, silver hair, longer cloak and historian regalia. Live runtime remains unchanged.
+
 **Marshal B2 modular clothing foundation delivered.** [Editable Blender assembly, exact GLBs, source and audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-b2-garments/art-tools/marshal-b2-garments). Approved anatomy and 53-joint bind preserved; separate quilted gambeson, trousers, boots, belt and mantle. Joint corrections reduced sampled additional intersections from 1,165 to 6. Private review includes independent layer visibility, pose and WebKit portrait/landscape tests; full combat clearance, face/hair and fitted plate armor remain pending.
 
 **Marshal body foundation review:** [A3 rig-first and B2 scan-first body sources, exact exports and audit](https://github.com/Juc3/iron-arena/tree/lab/marshal-body-foundation/art-tools/marshal-body-foundation). Continuous skin, 53 joints and real pose comparison in a separate owner-private review. Neither is final clothes/armor or combat-approved; live game stays unchanged.
