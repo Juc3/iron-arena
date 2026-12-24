@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal B2 clothing foundation (owner-private review V7)
+
+- Owner-selected B2 neutral anatomy and all 53 bind joints preserved exactly. Corrected 3,689 local weight vectors; independently reimported 13 poses reduced added surface-pair intersections 1,165→6. Original 245 baseline pairs and deep-flex compression remain.
+- Fitted separate quilted gambeson, trousers, leather boots, belt and mantle. Assembled 221,046 triangles, 31 skinned primitives, one shared 53-joint skin. Independent audit sampled 339,456 rays across six poses; four tiny boot-sole exposure samples in stride and deep crouch waist overlap remain. Verified portrait and landscape native WebKit inspection, independent layer toggles and actual pose deformation. Physical iPhone not tested; this is not production combat approval.
+- [Full editable Blender assembly, exact GLBs, scripts, rendered comparisons and audit records](https://github.com/Juc3/iron-arena/tree/lab/marshal-b2-garments/art-tools/marshal-b2-garments) at commit `2dc0c2ea83583cca1f36512fbdb5257010c92636`. Private viewer V7 published; main gameplay and version 0.0.2 untouched.
+
 ## 2026-12-24 UTC — B2 scan-first body silhouette approved
 
 - Owner selected **B2** ("Go with B it looks great") after comparing both bodies. Preserve this scan-derived silhouette, proportions and 53-bone canonical rig; A3 is archived as an engineering reference only. Selection is visual foundation approval, not full armor or production animation approval. Next: improve joint deformation and fit independent dark-fantasy undergarments, boots, belt and cloth layers. Live gameplay remains unchanged.
