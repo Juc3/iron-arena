@@ -1,0 +1,628 @@
+{
+  "base": "marshal-body-v7-correctives/studio-body-v7.blend",
+  "mask_faces": 11794,
+  "bodyNodes": [
+    "Body_Inspection"
+  ],
+  "clothedBodyNodes": [
+    "Body_ClothedSkin"
+  ],
+  "eyeNodes": [
+    "Marshal_ScanEyeFixed_R",
+    "Marshal_ScanEyeFixed_L"
+  ],
+  "modules": [
+    {
+      "group": "tunic",
+      "meshNodes": [
+        "Garment_Tunic"
+      ]
+    },
+    {
+      "group": "trousers",
+      "meshNodes": [
+        "Garment_Trousers"
+      ]
+    },
+    {
+      "group": "boots",
+      "meshNodes": [
+        "Marshal_Regalia_Boots_Welt_R",
+        "Marshal_Regalia_Boots_Welt_L",
+        "Marshal_Regalia_Boots_Upper_R",
+        "Marshal_Regalia_Boots_Upper_L",
+        "Marshal_Regalia_Boots_Strap_R",
+        "Marshal_Regalia_Boots_Strap_L",
+        "Marshal_Regalia_Boots_Sole_R",
+        "Marshal_Regalia_Boots_Sole_L",
+        "Marshal_Regalia_Boots_Cuff_R",
+        "Marshal_Regalia_Boots_Cuff_L"
+      ]
+    },
+    {
+      "group": "belt",
+      "meshNodes": [
+        "Marshal_Regalia_Belt_Main",
+        "Marshal_Regalia_Belt_Edge_Upper",
+        "Marshal_Regalia_Belt_Edge_Lower",
+        "Marshal_Regalia_Belt_ClaspTongue",
+        "Marshal_Regalia_Belt_Clasp"
+      ]
+    },
+    {
+      "group": "mantle",
+      "meshNodes": [
+        "Marshal_Regalia_Mantle_ShoulderFold_R",
+        "Marshal_Regalia_Mantle_ShoulderFold_L",
+        "Marshal_Regalia_Mantle_OxbloodPanel",
+        "Marshal_Regalia_Mantle_DrapedWool"
+      ]
+    }
+  ],
+  "maskRequiredModules": [
+    "tunic",
+    "trousers"
+  ],
+  "maskRequiredNodes": [
+    "Garment_Tunic",
+    "Garment_Trousers"
+  ],
+  "mesh": {
+    "Body_Inspection": {
+      "vertices": 42342,
+      "triangles": 84680,
+      "bounds": [
+        [
+          -0.47131451964378357,
+          -0.19190102815628052,
+          0.0
+        ],
+        [
+          0.4709685742855072,
+          0.11885412782430649,
+          1.850000023841858
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 1.00000761449337e-07,
+      "materials": [
+        "Opaque anatomy review layer / neutral skin"
+      ],
+      "shapeKeys": []
+    },
+    "Body_ClothedSkin": {
+      "vertices": 42342,
+      "triangles": 61092,
+      "bounds": [
+        [
+          -0.47131451964378357,
+          -0.19190102815628052,
+          0.0
+        ],
+        [
+          0.4709685742855072,
+          0.11885412782430649,
+          1.850000023841858
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 1.00000761449337e-07,
+      "materials": [
+        "Opaque anatomy review layer / neutral skin"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "vertices": 546,
+      "triangles": 1088,
+      "bounds": [
+        [
+          -0.04790772125124931,
+          -0.14282071590423584,
+          1.7189805507659912
+        ],
+        [
+          -0.022281376644968987,
+          -0.11728725582361221,
+          1.7446253299713135
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Neutral sclera with subdued brown iris"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "vertices": 546,
+      "triangles": 1088,
+      "bounds": [
+        [
+          0.022292321547865868,
+          -0.14280158281326294,
+          1.7189805507659912
+        ],
+        [
+          0.04791128635406494,
+          -0.11729110032320023,
+          1.7446253299713135
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Neutral sclera with subdued brown iris"
+      ],
+      "shapeKeys": []
+    },
+    "Garment_Tunic": {
+      "vertices": 9355,
+      "triangles": 18430,
+      "bounds": [
+        [
+          -0.4252949059009552,
+          -0.18249070644378662,
+          0.9494048953056335
+        ],
+        [
+          0.4257369339466095,
+          0.13481076061725616,
+          1.6135460138320923
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Charcoal diamond-stitched padded gambeson",
+        "Blackened leather sewn aperture"
+      ],
+      "shapeKeys": []
+    },
+    "Garment_Trousers": {
+      "vertices": 3707,
+      "triangles": 7276,
+      "bounds": [
+        [
+          -0.2363496571779251,
+          -0.16253195703029633,
+          0.29130473732948303
+        ],
+        [
+          0.2358771115541458,
+          0.1268739551305771,
+          1.1147185564041138
+        ]
+      ],
+      "maxInfluences": 4,
+      "maxWeightError": 3.5390257835388184e-08,
+      "materials": [
+        "Matte graphite twill trousers",
+        "Blackened leather sewn aperture.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.30385884642601013,
+          -0.15614312887191772,
+          0.014000000432133675
+        ],
+        [
+          -0.15167856216430664,
+          0.12366490811109543,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          0.151666060090065,
+          -0.156142920255661,
+          0.014000000432133675
+        ],
+        [
+          0.30386021733283997,
+          0.12367396056652069,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "bounds": [
+        [
+          -0.3028123676776886,
+          -0.1548880636692047,
+          0.014999999664723873
+        ],
+        [
+          -0.08446816354990005,
+          0.14112183451652527,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | oiled black leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "bounds": [
+        [
+          0.08500155806541443,
+          -0.1548878699541092,
+          0.014999999664723873
+        ],
+        [
+          0.30281364917755127,
+          0.1412045955657959,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | oiled black leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          -0.2477371096611023,
+          -0.00916890799999237,
+          0.23000000417232513
+        ],
+        [
+          -0.10419292747974396,
+          0.13765642046928406,
+          0.2549999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          0.10424279421567917,
+          -0.00915886927396059,
+          0.23000000417232513
+        ],
+        [
+          0.24788711965084076,
+          0.13777244091033936,
+          0.2549999952316284
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "vertices": 320,
+      "triangles": 636,
+      "bounds": [
+        [
+          -0.30472198128700256,
+          -0.1591305285692215,
+          0.0
+        ],
+        [
+          -0.15022394061088562,
+          0.1268831491470337,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | layered black sole"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "vertices": 320,
+      "triangles": 636,
+      "bounds": [
+        [
+          0.15021106600761414,
+          -0.1591295450925827,
+          0.0
+        ],
+        [
+          0.3047235608100891,
+          0.12689335644245148,
+          0.019999999552965164
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 2.9802322387695312e-08,
+      "materials": [
+        "Marshal | layered black sole"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.25516241788864136,
+          -0.03451905399560928,
+          0.3700000047683716
+        ],
+        [
+          -0.07847954332828522,
+          0.1464851349592209,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          0.07900692522525787,
+          -0.034426249563694,
+          0.3700000047683716
+        ],
+        [
+          0.2545495331287384,
+          0.14659030735492706,
+          0.38199999928474426
+        ]
+      ],
+      "maxInfluences": 1,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "vertices": 320,
+      "triangles": 480,
+      "bounds": [
+        [
+          -0.1908445805311203,
+          -0.17494691908359528,
+          1.034999966621399
+        ],
+        [
+          0.18995781242847443,
+          0.11687110364437103,
+          1.090000033378601
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | oiled black leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.18666742742061615,
+          -0.17844533920288086,
+          1.0829999446868896
+        ],
+        [
+          0.18650484085083008,
+          0.10104783624410629,
+          1.0870000123977661
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "vertices": 240,
+      "triangles": 320,
+      "bounds": [
+        [
+          -0.1943441480398178,
+          -0.17058362066745758,
+          1.0379999876022339
+        ],
+        [
+          0.19345737993717194,
+          0.12037110328674316,
+          1.0420000553131104
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | worn edge leather.001"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "vertices": 30,
+      "triangles": 56,
+      "bounds": [
+        [
+          -0.035374317318201065,
+          -0.19098994135856628,
+          1.0598008632659912
+        ],
+        [
+          0.03156344220042229,
+          -0.1799238920211792,
+          1.0681970119476318
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | tarnished clasp"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "vertices": 640,
+      "triangles": 1280,
+      "bounds": [
+        [
+          -0.047600001096725464,
+          -0.18632178008556366,
+          1.0363999605178833
+        ],
+        [
+          0.047600001096725464,
+          -0.17757205665111542,
+          1.0916000604629517
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 0.0,
+      "materials": [
+        "Marshal | tarnished clasp"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          -0.15346337854862213,
+          1.4055413007736206
+        ],
+        [
+          -0.07999999821186066,
+          0.13965311646461487,
+          1.6083236932754517
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 1.4901161193847656e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "bounds": [
+        [
+          0.07999999821186066,
+          -0.1534886509180069,
+          1.40554678440094
+        ],
+        [
+          0.18000000715255737,
+          0.13978718221187592,
+          1.6085509061813354
+        ]
+      ],
+      "maxInfluences": 2,
+      "maxWeightError": 1.4901161193847656e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "vertices": 2418,
+      "triangles": 4832,
+      "bounds": [
+        [
+          -0.2141840010881424,
+          0.08514130860567093,
+          1.0173627138137817
+        ],
+        [
+          -0.09264999628067017,
+          0.24165748059749603,
+          1.5572710037231445
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Marshal | old red wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": []
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "vertices": 11682,
+      "triangles": 23360,
+      "bounds": [
+        [
+          -0.25699999928474426,
+          0.07289132475852966,
+          0.7980445027351379
+        ],
+        [
+          0.25699999928474426,
+          0.23851323127746582,
+          1.565000057220459
+        ]
+      ],
+      "maxInfluences": 3,
+      "maxWeightError": 4.470348358154297e-08,
+      "materials": [
+        "Marshal | ceremonial dark wool",
+        "Marshal | wine red lining"
+      ],
+      "shapeKeys": []
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "source": "Marshal_Studio_ContinuousAnatomy",
+  "rig": "MarshalStudio53Rig",
+  "bones": 53,
+  "modules": [
+    {
+      "name": "Marshal_Regalia_Boots_Sole_L",
+      "vertices": 320,
+      "triangles": 636,
+      "groups": [
+        "foot_l",
+        "ball_l",
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Upper_L",
+      "vertices": 1840,
+      "triangles": 3520,
+      "groups": [
+        "foot_l",
+        "ball_l",
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Welt_L",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "foot_l",
+        "ball_l",
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Cuff_L",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Strap_L",
+      "vertices": 320,
+      "triangles": 480,
+      "groups": [
+        "calf_l"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Sole_R",
+      "vertices": 320,
+      "triangles": 636,
+      "groups": [
+        "foot_r",
+        "ball_r",
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Upper_R",
+      "vertices": 1840,
+      "triangles": 3520,
+      "groups": [
+        "foot_r",
+        "calf_r",
+        "ball_r"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Welt_R",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "foot_r",
+        "calf_r",
+        "ball_r"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Cuff_R",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Boots_Strap_R",
+      "vertices": 320,
+      "triangles": 480,
+      "groups": [
+        "calf_r"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Belt_Main",
+      "vertices": 320,
+      "triangles": 480,
+      "groups": [
+        "pelvis",
+        "spine_01"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Belt_Edge_Lower",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "pelvis",
+        "spine_01"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Belt_Edge_Upper",
+      "vertices": 240,
+      "triangles": 320,
+      "groups": [
+        "pelvis",
+        "spine_01"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Belt_Clasp",
+      "vertices": 640,
+      "triangles": 1280,
+      "groups": [
+        "pelvis",
+        "spine_01"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Belt_ClaspTongue",
+      "vertices": 30,
+      "triangles": 56,
+      "groups": [
+        "pelvis",
+        "spine_01"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Mantle_DrapedWool",
+      "vertices": 11682,
+      "triangles": 23360,
+      "groups": [
+        "spine_03",
+        "spine_02",
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Mantle_OxbloodPanel",
+      "vertices": 2418,
+      "triangles": 4832,
+      "groups": [
+        "spine_03",
+        "spine_02",
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Mantle_ShoulderFold_L",
+      "vertices": 1550,
+      "triangles": 3096,
+      "groups": [
+        "spine_03",
+        "spine_02"
+      ]
+    },
+    {
+      "name": "Marshal_Regalia_Mantle_ShoulderFold_R",
+      "vertices": 1550,
+      "triangles": 3096,
+      "groups": [
+        "spine_03",
+        "spine_02"
+      ]
+    }
+  ]
+}

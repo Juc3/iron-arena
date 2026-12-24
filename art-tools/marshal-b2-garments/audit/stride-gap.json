@@ -1,0 +1,1333 @@
+{
+  "asset": "marshal-clothed-v1.glb",
+  "sha256": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "body": "Body_Inspection",
+  "visible_body": "Body_ClothedSkin",
+  "height_m": 1.849999399353834,
+  "bones": 53,
+  "objects": {
+    "Body_ClothedSkin": {
+      "vertices": 47681,
+      "triangles": 61092,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.3923272490501404e-07
+    },
+    "Body_Inspection": {
+      "vertices": 66298,
+      "triangles": 84680,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.3923272490501404e-07
+    },
+    "Garment_Trousers": {
+      "vertices": 4127,
+      "triangles": 7276,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.2665987014770508e-07
+    },
+    "Garment_Tunic": {
+      "vertices": 10355,
+      "triangles": 18430,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.3224780559539795e-07
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "vertices": 640,
+      "triangles": 1280,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "vertices": 30,
+      "triangles": 56,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "vertices": 320,
+      "triangles": 636,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 5.3085386753082275e-08
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "vertices": 320,
+      "triangles": 636,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 3.4691765904426575e-08
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 4.284083843231201e-08
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 5.727633833885193e-08
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 4.0512531995773315e-08
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 5.029141902923584e-08
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "vertices": 11994,
+      "triangles": 23360,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.043081283569336e-07
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "vertices": 2554,
+      "triangles": 4832,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.1920928955078125e-07
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "vertices": 1658,
+      "triangles": 3096,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.4901161193847656e-08
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "vertices": 1658,
+      "triangles": 3096,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.4901161193847656e-08
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "vertices": 578,
+      "triangles": 1088,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "vertices": 578,
+      "triangles": 1088,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    }
+  },
+  "poses": [
+    {
+      "pose": "stride",
+      "bone_flex": {},
+      "body_visible_by_rest_region": {
+        "hands_possible": 286,
+        "head_neck_high": 576,
+        "foot_ankle": 4,
+        "pelvis_or_upper_thigh": 1
+      },
+      "unexpected_visible_region_sample_details": [
+        {
+          "region": "foot_ankle",
+          "cam": [
+            90,
+            0
+          ],
+          "ray": [
+            35,
+            8
+          ],
+          "face": 5785,
+          "rest_center": [
+            -0.25467148423194885,
+            -0.04846293851733208,
+            0.002189904684200883
+          ],
+          "dominant_bones": [
+            [
+              "foot_r",
+              2.1557910442352295
+            ],
+            [
+              "ball_r",
+              0.8442090153694153
+            ]
+          ]
+        },
+        {
+          "region": "foot_ankle",
+          "cam": [
+            135,
+            0
+          ],
+          "ray": [
+            37,
+            9
+          ],
+          "face": 8992,
+          "rest_center": [
+            -0.18967585265636444,
+            0.04768352955579758,
+            0.005292512010782957
+          ],
+          "dominant_bones": [
+            [
+              "foot_r",
+              2.4492700695991516
+            ],
+            [
+              "calf_r",
+              0.5507299304008484
+            ]
+          ]
+        },
+        {
+          "region": "foot_ankle",
+          "cam": [
+            180,
+            0
+          ],
+          "ray": [
+            30,
+            8
+          ],
+          "face": 1739,
+          "rest_center": [
+            -0.26060813665390015,
+            -0.03689384460449219,
+            0.0015888353809714317
+          ],
+          "dominant_bones": [
+            [
+              "foot_r",
+              2.4039087891578674
+            ],
+            [
+              "ball_r",
+              0.596091240644455
+            ]
+          ]
+        },
+        {
+          "region": "foot_ankle",
+          "cam": [
+            225,
+            0
+          ],
+          "ray": [
+            19,
+            9
+          ],
+          "face": 5587,
+          "rest_center": [
+            -0.19661438465118408,
+            0.060242410749197006,
+            0.0020229946821928024
+          ],
+          "dominant_bones": [
+            [
+              "foot_r",
+              2.315480351448059
+            ],
+            [
+              "calf_r",
+              0.6845196485519409
+            ]
+          ]
+        },
+        {
+          "region": "pelvis_or_upper_thigh",
+          "cam": [
+            315,
+            0
+          ],
+          "ray": [
+            25,
+            39
+          ],
+          "face": 29407,
+          "rest_center": [
+            -0.4156121611595154,
+            -0.06071898341178894,
+            1.0210938453674316
+          ],
+          "dominant_bones": [
+            [
+              "lowerarm_r",
+              2.2420652508735657
+            ],
+            [
+              "hand_r",
+              0.7579347491264343
+            ]
+          ]
+        }
+      ],
+      "visible_nearest_mesh_rays": {
+        "Body_ClothedSkin": 867,
+        "Garment_Tunic": 2383,
+        "Marshal_Regalia_Mantle_DrapedWool": 1258,
+        "Marshal_Regalia_Boots_Sole_R": 67,
+        "Marshal_Regalia_Boots_Upper_R": 606,
+        "Garment_Trousers": 1792,
+        "Marshal_Regalia_Belt_Main": 84,
+        "Marshal_Regalia_Boots_Strap_R": 40,
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 136,
+        "Marshal_Regalia_Belt_Clasp": 15,
+        "Marshal_Regalia_Boots_Sole_L": 63,
+        "Marshal_Regalia_Boots_Upper_L": 591,
+        "Marshal_Regalia_Boots_Strap_L": 51,
+        "Marshal_Regalia_Boots_Cuff_L": 28,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 162,
+        "Marshal_Regalia_Boots_Welt_R": 3,
+        "Marshal_Regalia_Belt_Edge_Lower": 2,
+        "Marshal_Regalia_Boots_Welt_L": 8,
+        "Marshal_Regalia_Belt_Edge_Upper": 3,
+        "Marshal_Regalia_Boots_Cuff_R": 16,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 224
+      },
+      "visible_body_intersection_face_rays_by_layer": {},
+      "layer_body_contacts": {
+        "Garment_Trousers": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 4127,
+          "signed_distance_p01_p50_p99_m": [
+            0.0038725403976241067,
+            0.00856201589340344,
+            0.011234531763772104
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Garment_Tunic": {
+          "body_cross_pairs": 480,
+          "body_face_regions": {
+            "arm_side": 221,
+            "torso_or_shoulder": 259
+          },
+          "vertex_count": 10355,
+          "signed_distance_p01_p50_p99_m": [
+            -0.0056682710230597875,
+            0.012103483413739013,
+            0.02655005989421616
+          ],
+          "signed_body_inside_gt2mm": 156,
+          "signed_body_inside_gt10mm": 28
+        },
+        "Marshal_Regalia_Belt_Clasp": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 640,
+          "signed_distance_p01_p50_p99_m": [
+            0.020178926900407533,
+            0.03696326781937387,
+            0.05382371667571533
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_ClaspTongue": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 30,
+          "signed_distance_p01_p50_p99_m": [
+            0.02177603411837481,
+            0.027782184770330787,
+            0.035657654601382094
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Edge_Lower": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.0069205563137984425,
+            0.02530394100176636,
+            0.0397576417687378
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Edge_Upper": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.006736922992859036,
+            0.02486821066122502,
+            0.04407687559956685
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Main": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.0057581632834330775,
+            0.022464183835836593,
+            0.04073994489153847
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Cuff_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.02138242146902485,
+            0.02408115827711299,
+            0.029939271493349216
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Cuff_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.02172997964764363,
+            0.024103509029373527,
+            0.03000038266647606
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Sole_L": {
+          "body_cross_pairs": 633,
+          "body_face_regions": {
+            "foot_ankle": 633
+          },
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.006787069377314765,
+            0.015317072889956762,
+            0.03132803039741702
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Sole_R": {
+          "body_cross_pairs": 855,
+          "body_face_regions": {
+            "foot_ankle": 855
+          },
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.006787623557138431,
+            0.015318434693085692,
+            0.03165280817949679
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Strap_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.023590670554549432,
+            0.025599528808470495,
+            0.027715562283046894
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Strap_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.023577418610075257,
+            0.02553234715014696,
+            0.027851718165911733
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Upper_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1840,
+          "signed_distance_p01_p50_p99_m": [
+            0.007794449417706346,
+            0.021024349876825,
+            0.02533577656140551
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Upper_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1840,
+          "signed_distance_p01_p50_p99_m": [
+            0.0077143548024469055,
+            0.020964661956895725,
+            0.025367829867172984
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Welt_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.0067235499920207074,
+            0.012273905449546874,
+            0.02432711032415682
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Welt_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.006597625313315802,
+            0.012129691353038652,
+            0.02434410991583718
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_DrapedWool": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 11994,
+          "signed_distance_p01_p50_p99_m": [
+            0.01277927771974646,
+            0.08626070199110814,
+            0.1967435521632433
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_OxbloodPanel": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2554,
+          "signed_distance_p01_p50_p99_m": [
+            0.027206647895509375,
+            0.0900572317186743,
+            0.20430822299793358
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1658,
+          "signed_distance_p01_p50_p99_m": [
+            0.01759446016232687,
+            0.025991626953995706,
+            0.034283579559996724
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1658,
+          "signed_distance_p01_p50_p99_m": [
+            0.01762810350919608,
+            0.024880635901354253,
+            0.030662294130597734
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_ScanEyeFixed_L": {
+          "body_cross_pairs": 336,
+          "body_face_regions": {
+            "head_neck_high": 336
+          },
+          "vertex_count": 578,
+          "signed_distance_p01_p50_p99_m": [
+            -0.0012274858918272001,
+            0.0019077952347288374,
+            0.004854861759213236
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_ScanEyeFixed_R": {
+          "body_cross_pairs": 328,
+          "body_face_regions": {
+            "head_neck_high": 328
+          },
+          "vertex_count": 578,
+          "signed_distance_p01_p50_p99_m": [
+            -0.0011734557453746675,
+            0.0019178367947461084,
+            0.0048789485444899585
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        }
+      },
+      "layer_layer_contacts": {
+        "Garment_Trousers <> Garment_Tunic": 89,
+        "Garment_Trousers <> Marshal_Regalia_Belt_Edge_Lower": 35,
+        "Garment_Trousers <> Marshal_Regalia_Belt_Edge_Upper": 34,
+        "Garment_Trousers <> Marshal_Regalia_Belt_Main": 43,
+        "Garment_Tunic <> Marshal_Regalia_Belt_Edge_Lower": 69,
+        "Garment_Tunic <> Marshal_Regalia_Belt_Edge_Upper": 54,
+        "Garment_Tunic <> Marshal_Regalia_Belt_Main": 104,
+        "Garment_Tunic <> Marshal_Regalia_Mantle_DrapedWool": 389,
+        "Garment_Tunic <> Marshal_Regalia_Mantle_ShoulderFold_L": 11,
+        "Marshal_Regalia_Belt_Clasp <> Marshal_Regalia_Belt_Edge_Upper": 16,
+        "Marshal_Regalia_Boots_Cuff_L <> Marshal_Regalia_Boots_Upper_L": 23,
+        "Marshal_Regalia_Boots_Cuff_R <> Marshal_Regalia_Boots_Upper_R": 18,
+        "Marshal_Regalia_Boots_Sole_L <> Marshal_Regalia_Boots_Upper_L": 258,
+        "Marshal_Regalia_Boots_Sole_L <> Marshal_Regalia_Boots_Welt_L": 299,
+        "Marshal_Regalia_Boots_Sole_R <> Marshal_Regalia_Boots_Upper_R": 270,
+        "Marshal_Regalia_Boots_Sole_R <> Marshal_Regalia_Boots_Welt_R": 298,
+        "Marshal_Regalia_Mantle_DrapedWool <> Marshal_Regalia_Mantle_OxbloodPanel": 284,
+        "Marshal_Regalia_Mantle_DrapedWool <> Marshal_Regalia_Mantle_ShoulderFold_L": 369,
+        "Marshal_Regalia_Mantle_DrapedWool <> Marshal_Regalia_Mantle_ShoulderFold_R": 388,
+        "Marshal_Regalia_Mantle_OxbloodPanel <> Marshal_Regalia_Mantle_ShoulderFold_R": 36
+      },
+      "visible_layer_intersection_face_rays": {
+        "Marshal_Regalia_Belt_Main visible <> Garment_Tunic": 8,
+        "Garment_Tunic visible <> Marshal_Regalia_Belt_Edge_Lower": 7,
+        "Marshal_Regalia_Boots_Sole_L visible <> Marshal_Regalia_Boots_Welt_L": 8,
+        "Garment_Tunic visible <> Garment_Trousers": 1,
+        "Marshal_Regalia_Boots_Sole_R visible <> Marshal_Regalia_Boots_Welt_R": 6,
+        "Garment_Trousers visible <> Garment_Tunic": 13,
+        "Marshal_Regalia_Boots_Upper_L visible <> Marshal_Regalia_Boots_Sole_L": 5,
+        "Marshal_Regalia_Boots_Sole_R visible <> Marshal_Regalia_Boots_Upper_R": 2,
+        "Marshal_Regalia_Boots_Welt_L visible <> Marshal_Regalia_Boots_Sole_L": 1,
+        "Marshal_Regalia_Boots_Sole_L visible <> Marshal_Regalia_Boots_Upper_L": 1,
+        "Garment_Tunic visible <> Marshal_Regalia_Belt_Main": 8,
+        "Marshal_Regalia_Mantle_ShoulderFold_L visible <> Marshal_Regalia_Mantle_DrapedWool": 6,
+        "Marshal_Regalia_Boots_Upper_R visible <> Marshal_Regalia_Boots_Sole_R": 6,
+        "Marshal_Regalia_Mantle_DrapedWool visible <> Garment_Tunic": 2,
+        "Marshal_Regalia_Mantle_DrapedWool visible <> Marshal_Regalia_Mantle_ShoulderFold_L": 4,
+        "Marshal_Regalia_Mantle_DrapedWool visible <> Marshal_Regalia_Mantle_ShoulderFold_R": 2,
+        "Marshal_Regalia_Mantle_OxbloodPanel visible <> Marshal_Regalia_Mantle_DrapedWool": 2,
+        "Garment_Tunic visible <> Marshal_Regalia_Mantle_DrapedWool": 13,
+        "Marshal_Regalia_Mantle_DrapedWool visible <> Marshal_Regalia_Mantle_OxbloodPanel": 3,
+        "Marshal_Regalia_Mantle_ShoulderFold_R visible <> Marshal_Regalia_Mantle_DrapedWool": 1,
+        "Marshal_Regalia_Boots_Upper_R visible <> Marshal_Regalia_Boots_Cuff_R": 1,
+        "Marshal_Regalia_Boots_Cuff_R visible <> Marshal_Regalia_Boots_Upper_R": 1
+      },
+      "world_bounds": {
+        "Body_ClothedSkin": {
+          "min": [
+            -0.3544248640537262,
+            -0.49640658497810364,
+            3.8743019104003906e-07
+          ],
+          "max": [
+            0.4010864496231079,
+            0.6020101308822632,
+            1.8101752996444702
+          ]
+        },
+        "Body_Inspection": {
+          "min": [
+            -0.3544248640537262,
+            -0.49640658497810364,
+            3.8743019104003906e-07
+          ],
+          "max": [
+            0.4010864496231079,
+            0.6020101308822632,
+            1.8101752996444702
+          ]
+        },
+        "Garment_Trousers": {
+          "min": [
+            -0.20562049746513367,
+            -0.29125291109085083,
+            0.2872771620750427
+          ],
+          "max": [
+            0.20424634218215942,
+            0.42887306213378906,
+            1.0820884704589844
+          ]
+        },
+        "Garment_Tunic": {
+          "min": [
+            -0.3417361378669739,
+            -0.2892037630081177,
+            0.8700149059295654
+          ],
+          "max": [
+            0.3665141463279724,
+            0.1633128821849823,
+            1.5737210512161255
+          ]
+        },
+        "Marshal_Regalia_Belt_Clasp": {
+          "min": [
+            -0.047600001096725464,
+            -0.18632179498672485,
+            0.9965752959251404
+          ],
+          "max": [
+            0.047600001096725464,
+            -0.1775720715522766,
+            1.051775336265564
+          ]
+        },
+        "Marshal_Regalia_Belt_ClaspTongue": {
+          "min": [
+            -0.035374317318201065,
+            -0.19098994135856628,
+            1.019976019859314
+          ],
+          "max": [
+            0.03156344220042229,
+            -0.1799238920211792,
+            1.0283721685409546
+          ]
+        },
+        "Marshal_Regalia_Belt_Edge_Lower": {
+          "min": [
+            -0.1943441480398178,
+            -0.17058363556861877,
+            0.998175323009491
+          ],
+          "max": [
+            0.19345737993717194,
+            0.12037105858325958,
+            1.002175211906433
+          ]
+        },
+        "Marshal_Regalia_Belt_Edge_Upper": {
+          "min": [
+            -0.18666742742061615,
+            -0.17844536900520325,
+            1.0431751012802124
+          ],
+          "max": [
+            0.18650484085083008,
+            0.10104778409004211,
+            1.0471752882003784
+          ]
+        },
+        "Marshal_Regalia_Belt_Main": {
+          "min": [
+            -0.1908445805311203,
+            -0.17494693398475647,
+            0.995175302028656
+          ],
+          "max": [
+            0.18995781242847443,
+            0.11687105894088745,
+            1.0501753091812134
+          ]
+        },
+        "Marshal_Regalia_Boots_Cuff_L": {
+          "min": [
+            0.048125170171260834,
+            -0.2955406904220581,
+            0.3478076159954071
+          ],
+          "max": [
+            0.22306057810783386,
+            -0.12445671856403351,
+            0.41693103313446045
+          ]
+        },
+        "Marshal_Regalia_Boots_Cuff_R": {
+          "min": [
+            -0.21820564568042755,
+            0.2648095488548279,
+            0.391402930021286
+          ],
+          "max": [
+            -0.04176516830921173,
+            0.3892277479171753,
+            0.525131106376648
+          ]
+        },
+        "Marshal_Regalia_Boots_Sole_L": {
+          "min": [
+            0.0667954534292221,
+            -0.5112005472183228,
+            -0.012116944417357445
+          ],
+          "max": [
+            0.19226303696632385,
+            -0.23755915462970734,
+            0.05732836201786995
+          ]
+        },
+        "Marshal_Regalia_Boots_Sole_R": {
+          "min": [
+            -0.19158993661403656,
+            0.32118868827819824,
+            0.13434752821922302
+          ],
+          "max": [
+            -0.06498236954212189,
+            0.6207871437072754,
+            0.21959178149700165
+          ]
+        },
+        "Marshal_Regalia_Boots_Strap_L": {
+          "min": [
+            0.06374888867139816,
+            -0.3168451189994812,
+            0.21868793666362762
+          ],
+          "max": [
+            0.206985741853714,
+            -0.17511707544326782,
+            0.28981390595436096
+          ]
+        },
+        "Marshal_Regalia_Boots_Strap_R": {
+          "min": [
+            -0.19927115738391876,
+            0.37292957305908203,
+            0.31476959586143494
+          ],
+          "max": [
+            -0.056308940052986145,
+            0.4863092303276062,
+            0.43394896388053894
+          ]
+        },
+        "Marshal_Regalia_Boots_Upper_L": {
+          "min": [
+            0.0534721240401268,
+            -0.5094306468963623,
+            0.001177918165922165
+          ],
+          "max": [
+            0.21754786372184753,
+            -0.12806551158428192,
+            0.4166034460067749
+          ]
+        },
+        "Marshal_Regalia_Boots_Upper_R": {
+          "min": [
+            -0.2127675861120224,
+            0.265470415353775,
+            0.14833997189998627
+          ],
+          "max": [
+            -0.04679328203201294,
+            0.6128237843513489,
+            0.5244004130363464
+          ]
+        },
+        "Marshal_Regalia_Boots_Welt_L": {
+          "min": [
+            0.06964534521102905,
+            -0.5085138082504272,
+            -4.3895095586776733e-05
+          ],
+          "max": [
+            0.19273892045021057,
+            -0.24080514907836914,
+            0.05750400200486183
+          ]
+        },
+        "Marshal_Regalia_Boots_Welt_R": {
+          "min": [
+            -0.19186194241046906,
+            0.323738157749176,
+            0.14718592166900635
+          ],
+          "max": [
+            -0.06623733788728714,
+            0.6148369312286377,
+            0.21984119713306427
+          ]
+        },
+        "Marshal_Regalia_Mantle_DrapedWool": {
+          "min": [
+            -0.25699999928474426,
+            0.07289116829633713,
+            0.7582198977470398
+          ],
+          "max": [
+            0.25699999928474426,
+            0.23851320147514343,
+            1.5251752138137817
+          ]
+        },
+        "Marshal_Regalia_Mantle_OxbloodPanel": {
+          "min": [
+            -0.2141840010881424,
+            0.0851411521434784,
+            0.9775380492210388
+          ],
+          "max": [
+            -0.09264999628067017,
+            0.24165740609169006,
+            1.5174461603164673
+          ]
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_L": {
+          "min": [
+            0.07999999821186066,
+            -0.15348874032497406,
+            1.3657219409942627
+          ],
+          "max": [
+            0.18000000715255737,
+            0.13978701829910278,
+            1.5687260627746582
+          ]
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_R": {
+          "min": [
+            -0.18000000715255737,
+            -0.1534634679555893,
+            1.3657164573669434
+          ],
+          "max": [
+            -0.07999999821186066,
+            0.13965295255184174,
+            1.5684988498687744
+          ]
+        },
+        "Marshal_ScanEyeFixed_L": {
+          "min": [
+            0.022292321547865868,
+            -0.14280176162719727,
+            1.6791558265686035
+          ],
+          "max": [
+            0.04791128635406494,
+            -0.11729127168655396,
+            1.7048006057739258
+          ]
+        },
+        "Marshal_ScanEyeFixed_R": {
+          "min": [
+            -0.04790772125124931,
+            -0.14282089471817017,
+            1.6791558265686035
+          ],
+          "max": [
+            -0.022281376644968987,
+            -0.11728742718696594,
+            1.7048006057739258
+          ]
+        }
+      },
+      "camera_hits": {
+        "0@0": {
+          "Body_ClothedSkin": 52,
+          "Garment_Tunic": 257,
+          "Marshal_Regalia_Mantle_DrapedWool": 17,
+          "Marshal_Regalia_Boots_Sole_R": 3,
+          "Marshal_Regalia_Boots_Upper_R": 24,
+          "Garment_Trousers": 149,
+          "Marshal_Regalia_Belt_Main": 9,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 11,
+          "Marshal_Regalia_Belt_Clasp": 3,
+          "Marshal_Regalia_Boots_Sole_L": 3,
+          "Marshal_Regalia_Boots_Upper_L": 38,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 7
+        },
+        "0@40": {
+          "Body_ClothedSkin": 46,
+          "Garment_Tunic": 219,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Marshal_Regalia_Boots_Upper_R": 12,
+          "Garment_Trousers": 100,
+          "Marshal_Regalia_Belt_Main": 6,
+          "Marshal_Regalia_Belt_Edge_Lower": 1,
+          "Marshal_Regalia_Mantle_DrapedWool": 3,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 16,
+          "Marshal_Regalia_Boots_Sole_R": 2,
+          "Marshal_Regalia_Belt_Clasp": 4,
+          "Marshal_Regalia_Boots_Upper_L": 42,
+          "Marshal_Regalia_Boots_Strap_L": 2,
+          "Marshal_Regalia_Boots_Cuff_L": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 13
+        },
+        "45@0": {
+          "Body_ClothedSkin": 62,
+          "Garment_Tunic": 232,
+          "Marshal_Regalia_Boots_Sole_L": 5,
+          "Marshal_Regalia_Boots_Upper_L": 45,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 6,
+          "Garment_Trousers": 117,
+          "Marshal_Regalia_Belt_Clasp": 3,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Boots_Cuff_L": 3,
+          "Marshal_Regalia_Belt_Main": 13,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 11,
+          "Marshal_Regalia_Boots_Upper_R": 36,
+          "Marshal_Regalia_Mantle_DrapedWool": 37,
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Welt_R": 1
+        },
+        "45@40": {
+          "Body_ClothedSkin": 60,
+          "Garment_Tunic": 196,
+          "Marshal_Regalia_Boots_Upper_L": 45,
+          "Marshal_Regalia_Boots_Welt_L": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 6,
+          "Garment_Trousers": 90,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Belt_Edge_Lower": 1,
+          "Marshal_Regalia_Boots_Sole_L": 1,
+          "Marshal_Regalia_Boots_Cuff_L": 1,
+          "Marshal_Regalia_Belt_Main": 7,
+          "Marshal_Regalia_Belt_Edge_Upper": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 18,
+          "Marshal_Regalia_Mantle_DrapedWool": 16,
+          "Marshal_Regalia_Boots_Upper_R": 21,
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Marshal_Regalia_Boots_Cuff_R": 2,
+          "Marshal_Regalia_Boots_Strap_R": 2
+        },
+        "90@0": {
+          "Marshal_Regalia_Boots_Upper_L": 45,
+          "Marshal_Regalia_Boots_Sole_L": 4,
+          "Body_ClothedSkin": 69,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Garment_Trousers": 153,
+          "Garment_Tunic": 150,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Marshal_Regalia_Belt_Main": 9,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 11,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 2,
+          "Marshal_Regalia_Mantle_DrapedWool": 27,
+          "Marshal_Regalia_Boots_Upper_R": 48,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Boots_Sole_R": 7,
+          "Marshal_Regalia_Boots_Strap_R": 3
+        },
+        "90@40": {
+          "Marshal_Regalia_Boots_Upper_L": 41,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Body_ClothedSkin": 58,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Garment_Trousers": 96,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Garment_Tunic": 143,
+          "Marshal_Regalia_Belt_Main": 7,
+          "Marshal_Regalia_Belt_Edge_Upper": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 19,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 2,
+          "Marshal_Regalia_Mantle_DrapedWool": 30,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 14,
+          "Marshal_Regalia_Boots_Cuff_R": 2,
+          "Marshal_Regalia_Boots_Upper_R": 45,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Marshal_Regalia_Boots_Sole_R": 2
+        },
+        "135@0": {
+          "Marshal_Regalia_Boots_Sole_L": 5,
+          "Marshal_Regalia_Boots_Upper_L": 39,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 3,
+          "Garment_Trousers": 129,
+          "Body_ClothedSkin": 51,
+          "Garment_Tunic": 102,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 11,
+          "Marshal_Regalia_Mantle_DrapedWool": 141,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 3,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 34,
+          "Marshal_Regalia_Boots_Upper_R": 44,
+          "Marshal_Regalia_Boots_Sole_R": 8,
+          "Marshal_Regalia_Boots_Strap_R": 2
+        },
+        "135@40": {
+          "Marshal_Regalia_Boots_Upper_L": 26,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Garment_Trousers": 67,
+          "Body_ClothedSkin": 46,
+          "Garment_Tunic": 89,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 18,
+          "Marshal_Regalia_Mantle_DrapedWool": 130,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 7,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 31,
+          "Marshal_Regalia_Boots_Upper_R": 44,
+          "Marshal_Regalia_Boots_Sole_R": 5,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Boots_Strap_R": 3
+        },
+        "180@0": {
+          "Body_ClothedSkin": 48,
+          "Garment_Tunic": 73,
+          "Marshal_Regalia_Mantle_DrapedWool": 211,
+          "Marshal_Regalia_Boots_Upper_L": 29,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 3,
+          "Garment_Trousers": 113,
+          "Marshal_Regalia_Boots_Sole_L": 5,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 8,
+          "Marshal_Regalia_Boots_Sole_R": 7,
+          "Marshal_Regalia_Boots_Upper_R": 31,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 43,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 3,
+          "Marshal_Regalia_Boots_Cuff_R": 1
+        },
+        "180@40": {
+          "Body_ClothedSkin": 40,
+          "Garment_Tunic": 78,
+          "Marshal_Regalia_Mantle_DrapedWool": 184,
+          "Marshal_Regalia_Boots_Upper_L": 16,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Garment_Trousers": 63,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 14,
+          "Marshal_Regalia_Boots_Strap_L": 1,
+          "Marshal_Regalia_Boots_Sole_R": 1,
+          "Marshal_Regalia_Boots_Upper_R": 41,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 40,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 6
+        },
+        "225@0": {
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Marshal_Regalia_Boots_Upper_R": 43,
+          "Body_ClothedSkin": 62,
+          "Marshal_Regalia_Mantle_DrapedWool": 158,
+          "Garment_Tunic": 115,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 6,
+          "Garment_Trousers": 99,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 23,
+          "Marshal_Regalia_Boots_Upper_L": 38,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 7,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Belt_Main": 8,
+          "Marshal_Regalia_Boots_Sole_L": 10
+        },
+        "225@40": {
+          "Marshal_Regalia_Boots_Upper_R": 49,
+          "Body_ClothedSkin": 52,
+          "Marshal_Regalia_Mantle_DrapedWool": 146,
+          "Marshal_Regalia_Boots_Sole_R": 2,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Garment_Tunic": 97,
+          "Garment_Trousers": 72,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 11,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 23,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 13,
+          "Marshal_Regalia_Belt_Main": 3,
+          "Marshal_Regalia_Boots_Upper_L": 19,
+          "Marshal_Regalia_Boots_Sole_L": 3,
+          "Marshal_Regalia_Boots_Strap_L": 1,
+          "Marshal_Regalia_Boots_Welt_L": 2
+        },
+        "270@0": {
+          "Marshal_Regalia_Boots_Sole_R": 6,
+          "Marshal_Regalia_Boots_Upper_R": 48,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Garment_Trousers": 156,
+          "Marshal_Regalia_Mantle_DrapedWool": 26,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 5,
+          "Body_ClothedSkin": 56,
+          "Garment_Tunic": 157,
+          "Marshal_Regalia_Belt_Main": 9,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 10,
+          "Marshal_Regalia_Boots_Upper_L": 43,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Marshal_Regalia_Boots_Sole_L": 9
+        },
+        "270@40": {
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Marshal_Regalia_Boots_Upper_R": 45,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Garment_Trousers": 106,
+          "Marshal_Regalia_Mantle_DrapedWool": 43,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 8,
+          "Garment_Tunic": 131,
+          "Marshal_Regalia_Belt_Main": 9,
+          "Body_ClothedSkin": 55,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 3,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 16,
+          "Marshal_Regalia_Boots_Upper_L": 39,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Sole_L": 4
+        },
+        "315@0": {
+          "Marshal_Regalia_Boots_Sole_R": 5,
+          "Marshal_Regalia_Boots_Upper_R": 38,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Garment_Trousers": 161,
+          "Marshal_Regalia_Mantle_DrapedWool": 60,
+          "Garment_Tunic": 180,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 12,
+          "Marshal_Regalia_Belt_Main": 3,
+          "Body_ClothedSkin": 50,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 6,
+          "Marshal_Regalia_Boots_Upper_L": 44,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Sole_L": 6,
+          "Marshal_Regalia_Boots_Cuff_L": 2
+        },
+        "315@40": {
+          "Marshal_Regalia_Boots_Sole_R": 3,
+          "Marshal_Regalia_Boots_Upper_R": 37,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Garment_Trousers": 121,
+          "Marshal_Regalia_Mantle_DrapedWool": 29,
+          "Garment_Tunic": 164,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 18,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 1,
+          "Body_ClothedSkin": 60,
+          "Marshal_Regalia_Belt_Clasp": 1,
+          "Marshal_Regalia_Belt_Main": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 6,
+          "Marshal_Regalia_Boots_Upper_L": 42,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Boots_Cuff_L": 1,
+          "Marshal_Regalia_Boots_Welt_L": 1
+        }
+      }
+    }
+  ]
+}

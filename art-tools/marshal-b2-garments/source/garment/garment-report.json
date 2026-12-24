@@ -1,0 +1,103 @@
+{
+  "source": "Marshal_Studio_ContinuousAnatomy",
+  "source_vertices": 42342,
+  "source_faces": 42340,
+  "rig_bones": 53,
+  "tunic": {
+    "normal_ease_m_min": 0.008022280912975965,
+    "normal_ease_m_max": 0.030284451616839902,
+    "normal_ease_m_mean": 0.013582624473027417
+  },
+  "trousers": {
+    "normal_ease_m_min": 0.008499995675837146,
+    "normal_ease_m_max": 0.012264067265097801,
+    "normal_ease_m_mean": 0.009080244136486556
+  },
+  "mask_faces": 11794,
+  "tunic_faces": 8931,
+  "trouser_faces": 3498,
+  "overlap_faces": 635,
+  "visible_faces": 30546,
+  "poses": {
+    "rest": {
+      "Garment_Tunic": {
+        "vertices": 9355,
+        "finite": true,
+        "edge_ratio_p95": 1.0,
+        "edge_ratio_max": 1.0
+      },
+      "Garment_Trousers": {
+        "vertices": 3707,
+        "finite": true,
+        "edge_ratio_p95": 1.0,
+        "edge_ratio_max": 1.0
+      },
+      "Garment_VisibleSkin": {
+        "vertices": 30692,
+        "finite": true,
+        "edge_ratio_p95": 1.0,
+        "edge_ratio_max": 1.0
+      }
+    },
+    "stride": {
+      "Garment_Tunic": {
+        "vertices": 9355,
+        "finite": true,
+        "edge_ratio_p95": 1.0546474474290954,
+        "edge_ratio_max": 2.27228250687843
+      },
+      "Garment_Trousers": {
+        "vertices": 3707,
+        "finite": true,
+        "edge_ratio_p95": 1.0954173768561994,
+        "edge_ratio_max": 3.6123025773536823
+      },
+      "Garment_VisibleSkin": {
+        "vertices": 30692,
+        "finite": true,
+        "edge_ratio_p95": 1.00000689014395,
+        "edge_ratio_max": 1.0000874857849036
+      }
+    },
+    "guard": {
+      "Garment_Tunic": {
+        "vertices": 9355,
+        "finite": true,
+        "edge_ratio_p95": 1.0763903428318558,
+        "edge_ratio_max": 1.7440132257792955
+      },
+      "Garment_Trousers": {
+        "vertices": 3707,
+        "finite": true,
+        "edge_ratio_p95": 1.000330312410383,
+        "edge_ratio_max": 1.1765022829357679
+      },
+      "Garment_VisibleSkin": {
+        "vertices": 30692,
+        "finite": true,
+        "edge_ratio_p95": 1.0000079300452276,
+        "edge_ratio_max": 1.0001036764324114
+      }
+    },
+    "crouch": {
+      "Garment_Tunic": {
+        "vertices": 9355,
+        "finite": true,
+        "edge_ratio_p95": 1.0361484216751073,
+        "edge_ratio_max": 2.5409374284856487
+      },
+      "Garment_Trousers": {
+        "vertices": 3707,
+        "finite": true,
+        "edge_ratio_p95": 1.2063407565836175,
+        "edge_ratio_max": 1.5732655210096018
+      },
+      "Garment_VisibleSkin": {
+        "vertices": 30692,
+        "finite": true,
+        "edge_ratio_p95": 1.0000256213971506,
+        "edge_ratio_max": 1.0007168374491733
+      }
+    }
+  }
+}

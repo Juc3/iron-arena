@@ -1,0 +1,32 @@
+{
+  "source_sha256": "e46a68070a72befe4ab9469f9ad5f3f3c559a0a30657f7b3a23b8ebd34104087",
+  "candidate_sha256": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "source_body": "Marshal_Studio_ContinuousAnatomy",
+  "candidate_body": "Body_Inspection",
+  "bones_source": 53,
+  "bones_candidate": 53,
+  "candidate_skins": 1,
+  "missing_bones": [],
+  "added_bones": [],
+  "parent_mismatch": [],
+  "max_joint_world_matrix_abs_delta": 0.0,
+  "max_inverse_bind_abs_delta": 0.0,
+  "max_body_node_world_matrix_abs_delta": 0.0,
+  "source_body_triangles": 84680,
+  "candidate_body_triangles": 84680,
+  "source_body_welded_1um_points": 42342,
+  "candidate_body_welded_1um_points": 42342,
+  "candidate_shape_keys": [],
+  "source_to_candidate_nearest_dist_m": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "over_0p5mm": 0
+  },
+  "candidate_to_source_nearest_dist_m": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "over_0p5mm": 0
+  }
+}

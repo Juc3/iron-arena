@@ -1,0 +1,15 @@
+{
+  "joints": 53,
+  "skin_count": 1,
+  "mesh_nodes": 25,
+  "inverse_bind_max_abs_error": 0.0,
+  "manifest_matches_mesh_nodes": true,
+  "body_nodes": [
+    "Body_Inspection"
+  ],
+  "clothed_body_nodes": [
+    "Body_ClothedSkin"
+  ],
+  "sha256": "ce8d6c4154ad7d3009b8fb79bfa4bbd5fd9f43767951d65e6368fff340c93f2d",
+  "authoring_sha256": "1580c0edf1573ca054c720ea358950592493587b010b5708b406a88521aebbc6"
+}

@@ -1,0 +1,234 @@
+{
+  "bind": {
+    "Marshal_Regalia_Belt_Clasp": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.024910720083198612,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.03478487901156768,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.020686731062596664,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.021310421638190746,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.018453589134878712,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.021178143069846556,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.02128121114219539,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005160063603398157,
+      "overlap_triangle_pairs": 628
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005245736163487891,
+      "overlap_triangle_pairs": 649
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.023148159962147474,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.023108821362257004,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.004963606858837011,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.004948558016621973,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.00561587364609295,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005692866219760617,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.011031696107238531,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.025274462765082717,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.015462235314771533,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.015165995806455612,
+      "overlap_triangle_pairs": 0
+    }
+  },
+  "testStride": {
+    "Marshal_Regalia_Belt_Clasp": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.02082038032597211,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.0237303979229182,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.00972906470997259,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.00799873226787895,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.007470560376532376,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.021178122027777135,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.021281129913404584,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005157952707577351,
+      "overlap_triangle_pairs": 683
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005245744920102879,
+      "overlap_triangle_pairs": 643
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.0233586800750345,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.02341208909638226,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.004952853615463937,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.004976233656634577,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.0056321561423828825,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.005692817008821294,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.011031874688342214,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.025274708401411772,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.015461913542822003,
+      "overlap_triangle_pairs": 0
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "inside_beyond_3mm": 0,
+      "inside_beyond_10mm": 0,
+      "minSignedM": 0.015166023978963494,
+      "overlap_triangle_pairs": 0
+    }
+  }
+}

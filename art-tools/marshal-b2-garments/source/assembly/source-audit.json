@@ -1,0 +1,23 @@
+{
+  "body_position_error": 0.0,
+  "body_weight_error": 0.0,
+  "mask_weight_error": 0.0,
+  "masked_polygon_count": 30546,
+  "full_polygon_count": 42340,
+  "garments": {
+    "Garment_Tunic": {
+      "vertices": 9355,
+      "source_mapped_weight_error": 1.1920928955078125e-07
+    },
+    "Garment_Trousers": {
+      "vertices": 3707,
+      "source_mapped_weight_error": 2.9802322387695312e-08
+    }
+  },
+  "runtime_author_default": {
+    "fullBodyHiddenViewport": true,
+    "fullBodyHiddenRender": true,
+    "maskedVisibleViewport": true,
+    "maskedVisibleRender": true
+  }
+}
