@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal anatomy-first body remake (isolated character preview)
+
+- [Redesign report](https://github.com/Juc3/iron-arena/blob/lab/marshal-anatomy-redo/research/marshal-anatomy-redo-002.md) · [same-camera comparison](https://github.com/Juc3/iron-arena/blob/lab/marshal-anatomy-redo/art-tools/marshal/body-redo-comparison.jpg) · [exact source and model](https://github.com/Juc3/iron-arena/tree/lab/marshal-anatomy-redo/art-tools/marshal). Rejected mannequin body rebuilt from fitted human anatomy and angular formed armor. Closed steel footwear and waist corrected after visual rejection; final actual phone-width WebKit passed all seven views, 15 controls, 43 hydrated textures, zero observed GL errors. Private character viewer updated; main gameplay unchanged.
+
 ## 2026-12-24 UTC — The Eighth Century Marshal (isolated character preview)
 
 - [Lab report](https://github.com/Juc3/iron-arena/blob/lab/marshal-character/research/marshal-character-002.md) · [Source, exact model and audit](https://github.com/Juc3/iron-arena/tree/lab/marshal-character/art-tools/marshal). Four audited build passes, 300,690 triangles, 32 PBR materials, exact V4 rear-cape assignment, real phone-width WebKit review with no observed GL errors. Actual 3D preview delivered separately; partial art fidelity, not 1:1; main gameplay unchanged.
