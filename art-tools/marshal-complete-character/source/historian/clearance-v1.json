@@ -1,0 +1,265 @@
+{
+  "bind": {
+    "raw_cross_layer_pairs": 0,
+    "contact_sources": []
+  },
+  "guard": {
+    "raw_cross_layer_pairs": 0,
+    "contact_sources": []
+  },
+  "stride": {
+    "raw_cross_layer_pairs": 1478,
+    "contact_sources": [
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 274
+      },
+      {
+        "historian": "Character_Historian_Tome_Pages",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 210
+      },
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 128
+      },
+      {
+        "historian": "Character_Historian_Tome_RolledSpine",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 125
+      },
+      {
+        "historian": "Character_Historian_Tome_Pages",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 122
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_5",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 84
+      },
+      {
+        "historian": "Character_Historian_Tome_RolledSpine",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 79
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_1",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 57
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_0",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 54
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_5",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 46
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_2",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 42
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_0",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 42
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_3",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 40
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_4",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 38
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_1",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 34
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_3",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 32
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_2",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 28
+      },
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Garment_Trousers",
+        "pairs": 25
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_4",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 18
+      }
+    ]
+  },
+  "crouch": {
+    "raw_cross_layer_pairs": 3318,
+    "contact_sources": [
+      {
+        "historian": "Character_Historian_Tome_Pages",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 288
+      },
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 268
+      },
+      {
+        "historian": "Character_Historian_Pouch_0_Gusset",
+        "base": "Armor_Lower_Tasset_R",
+        "pairs": 256
+      },
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 232
+      },
+      {
+        "historian": "Character_Historian_Tome_Pages",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 228
+      },
+      {
+        "historian": "Character_Historian_Tome_FrontBoard",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 222
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_6",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 144
+      },
+      {
+        "historian": "Character_Historian_Pouch_1_Gusset",
+        "base": "Armor_Lower_Tasset_R",
+        "pairs": 142
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_1",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 134
+      },
+      {
+        "historian": "Character_Historian_Tome_RolledSpine",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 131
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_0",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 120
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_2",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 118
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_4",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 92
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_3",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 90
+      },
+      {
+        "historian": "Character_Historian_Tome_RolledSpine",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 89
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_5",
+        "base": "Armor_Lower_Cuisse_L",
+        "pairs": 79
+      },
+      {
+        "historian": "Character_Historian_Tome_BackBoard",
+        "base": "Garment_Trousers",
+        "pairs": 69
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_5",
+        "base": "Garment_Trousers",
+        "pairs": 66
+      },
+      {
+        "historian": "Character_Historian_Tome_Pages",
+        "base": "Garment_Trousers",
+        "pairs": 65
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_5",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 63
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_0",
+        "base": "Garment_Trousers",
+        "pairs": 54
+      },
+      {
+        "historian": "Character_Historian_Pouch_0_Gusset",
+        "base": "Armor_Lower_Cuisse_R",
+        "pairs": 51
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_1",
+        "base": "Garment_Trousers",
+        "pairs": 50
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_2",
+        "base": "Garment_Trousers",
+        "pairs": 50
+      },
+      {
+        "historian": "Character_Historian_Tome_FrontBoard",
+        "base": "Garment_Trousers",
+        "pairs": 46
+      },
+      {
+        "historian": "Character_Historian_Tome_RolledSpine",
+        "base": "Garment_Trousers",
+        "pairs": 43
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_3",
+        "base": "Garment_Trousers",
+        "pairs": 42
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_4",
+        "base": "Garment_Trousers",
+        "pairs": 42
+      },
+      {
+        "historian": "Character_Historian_Tome_FrontBoard",
+        "base": "Armor_Lower_Tasset_L",
+        "pairs": 22
+      },
+      {
+        "historian": "Character_Historian_Tome_DetailAtlas_6",
+        "base": "Garment_Trousers",
+        "pairs": 22
+      }
+    ]
+  }
+}
