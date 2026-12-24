@@ -1,0 +1,80 @@
+[
+  {
+    "tag": "bind",
+    "raw_pairs": {
+      "chest vs fore_L": 0,
+      "chest vs fore_R": 0,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  },
+  {
+    "tag": "rivet-sweep:frame20",
+    "raw_pairs": {
+      "chest vs fore_L": 358,
+      "chest vs fore_R": 0,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  },
+  {
+    "tag": "anvil-drop:frame40",
+    "raw_pairs": {
+      "chest vs fore_L": 0,
+      "chest vs fore_R": 600,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  },
+  {
+    "tag": "anvil-ram:frame32",
+    "raw_pairs": {
+      "chest vs fore_L": 0,
+      "chest vs fore_R": 767,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  },
+  {
+    "tag": "anvil-upper:frame34",
+    "raw_pairs": {
+      "chest vs fore_L": 0,
+      "chest vs fore_R": 558,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  },
+  {
+    "tag": "anvil-upper:frame36",
+    "raw_pairs": {
+      "chest vs fore_L": 0,
+      "chest vs fore_R": 498,
+      "chest vs glove_L": 0,
+      "chest vs glove_R": 0,
+      "fore_L vs fore_R": 0,
+      "glove_L vs glove_R": 0,
+      "thigh_L vs thigh_R": 0,
+      "shin_L vs shin_R": 0
+    }
+  }
+]

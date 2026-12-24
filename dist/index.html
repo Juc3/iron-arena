@@ -10,11 +10,11 @@
 <div id="metrics"><span><i></i><span id="activityLabel">COMBAT LAB</span></span><span id="status">AT REST</span></div>
 <div id="tools"><button id="modelExit" aria-label="Exit model viewer" hidden>EXIT MODEL</button><button id="cycle" aria-label="Switch lock to next target" hidden>NEXT</button><button id="lock" aria-label="Lock onto a training target" aria-pressed="false">LOCK</button><button id="audit" aria-label="Open debug menu" aria-haspopup="dialog">DEBUG</button></div>
 </header>
-<div id="fieldTools"><button id="retryRail" hidden>RETRY DRILL</button><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
+<div id="marshalLoadNotice" role="status" hidden>Marshal unavailable · original hero loaded <button id="marshalRetry" type="button">Retry</button></div><div id="fieldTools"><button id="retryRail" hidden>RETRY DRILL</button><button id="practice" aria-haspopup="dialog">PRACTICE</button></div>
 <div id="objective"><span id="drillIndex">COMBAT LAB</span><span id="goal">Spawn a machine from Debug, or try your weapon on the empty floor.</span><span id="drillState"></span></div>
 <aside id="combatHud" aria-label="Combat status">
 <div id="combatVitals">
- <div><span>PRAETOR</span><meter id="playerHp" min="0" max="100" value="100" aria-label="Praetor integrity"></meter><b id="playerHpText">100</b></div>
+ <div><span id="playerTitle">PRAETOR</span><meter id="playerHp" min="0" max="100" value="100" aria-label="Praetor integrity"></meter><b id="playerHpText">100</b></div>
  <div id="enemyVital" hidden><span id="enemyName">MACHINE</span><meter id="enemyHp" min="0" max="100" value="100" aria-label="Machine integrity"></meter><b id="enemyHpText">100</b></div>
 </div>
 <p id="combatCue" data-phase="idle">No machine deployed</p>
@@ -98,6 +98,8 @@
 <p id="styleDescription" class="note debugFull"></p>
 <label for="meshLevel">Character geometry</label><select id="meshLevel" aria-describedby="meshStatus"><option value="base">Standard (former High)</option><option value="detail" selected>Ultra (2× Standard)</option></select>
 <p id="meshStatus" role="status" class="note debugFull"></p>
+<p id="marshalStatus" class="note debugFull" role="status">Preparing Marshal</p>
+<div id="marshalFitControls" class="debugFull" hidden></div>
 <div class="debugActions debugFull"><button id="models">Inspect models</button></div>
 </section>
 <section class="debugSection" aria-labelledby="weatherTitle">

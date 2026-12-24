@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "8e8918201aa72d1249400c87f4a3ca1194f163ae",
+  "unchanged_files": 295,
+  "changed": [
+    "arena.css",
+    "game.js",
+    "index.html"
+  ],
+  "deleted": [],
+  "added": [
+    "marshal-armor-size.js",
+    "marshal-fit-correctives.js",
+    "marshal-fit-ui.js",
+    "marshal-ink.js",
+    "marshal-player.js",
+    "marshal/armor-controls.json",
+    "marshal/manifest.json",
+    "marshal/v12-00.bin",
+    "marshal/v12-01.bin",
+    "marshal/v12-02.bin",
+    "marshal/v12-03.bin",
+    "marshal/v12-04.bin",
+    "marshal/v12-05.bin",
+    "marshal/v12-06.bin"
+  ],
+  "exact_asset_sha256": "7f3dd07c97df193b9ac5104cf9bdfee7e89a0f1dd258e24428d6887bd79d0ddc",
+  "asset_bytes": 51270888,
+  "candidate_hashes": {
+    "arena.css": "9b95d84217e3e917306f47c79bc96a724836b00e311e0bf7a466a9a90ab46da1",
+    "game.js": "5a46e6e318da4e7b618d3edf298503c4450678e9ac98593b59ed18838c9f926d",
+    "index.html": "d0d93ff79b7fabf2bd39bd9be5798a3017c4a810adf7bb2ff7c298181543b490",
+    "marshal-armor-size.js": "bf842004c681767348fe005297ea7020f9f25b3bd4eed7769ab9fe70d42bdee8",
+    "marshal-fit-correctives.js": "abd3f008c7136768d0b7f285faa83bea6dda6b373dac1f1732e44eebedd59e58",
+    "marshal-fit-ui.js": "b174c5ec5381ab6c251bc491d6b8f9405069fdc46c24e5afdcee8475e776f8ed",
+    "marshal-ink.js": "99dd1232fdbd751e89c53a1b86ed31ed0f0d37efa78956a117bca8157dde796b",
+    "marshal-player.js": "edb2e8f611f394d162b28f465d4c301abe654a56a4eeea6a8a1662bf05460d40",
+    "marshal/armor-controls.json": "d532131ca4a3457949c50147fd4c83f1bf6a22d2e3ed26900dd70b41edd84e42",
+    "marshal/manifest.json": "f9a5f78f7a1ad57319c072b3d18e8955545cd682952a1628e66c41c756d2f581",
+    "marshal/v12-00.bin": "efadea285d21a1c54a50b4264d44d185883f94a60dad49cb210cb183c4176138",
+    "marshal/v12-01.bin": "f0bd030b08e2bae02ad65dffc32e8359ce5c414f23a285635a98bc6dc456562d",
+    "marshal/v12-02.bin": "ed5b90441d240364acef30cfb801227f3508e3edbda5de9865ec918f847d227d",
+    "marshal/v12-03.bin": "65615c5c000ad1a880a261e66ef32d0b7921a45c654934077927eb021dba8c42",
+    "marshal/v12-04.bin": "eacf40bc9b6f3b91a601947feb89db9e345240259368aedb7a8c2b4e36471b54",
+    "marshal/v12-05.bin": "a1d16dd9d298528d7bf05b61d67eeba21ee9b58d2d5372d395919c384a5eae93",
+    "marshal/v12-06.bin": "d8c7d134b3190039558cd389a1e1353d3cb6fcd280bc85b2763a62d623d7bf10"
+  }
+}

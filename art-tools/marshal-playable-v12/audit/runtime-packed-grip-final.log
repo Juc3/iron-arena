@@ -1,0 +1,412 @@
+{
+  "gripSurfaceMin": 0.030425573681602876,
+  "gripSurfaceUnder15mm": 0,
+  "gripSurfaceUnder25mm": 0,
+  "gripSurfaceSamples": 811,
+  "rollMeshMin": -0.0017270363186388353,
+  "rollMeshBelow18mm": 0,
+  "rollWorst": [],
+  "rollSamples": 612,
+  "bodyScaleRanges": {
+    "1": {
+      "count": 979,
+      "gripMax": 0.0005573082828603927,
+      "footMax": 0.028687652970141204,
+      "plantMin": -0.0038126165837621745,
+      "plantMax": 0.003024664851174686
+    },
+    "0.97": {
+      "count": 979,
+      "gripMax": 0.007716058279377025,
+      "footMax": 0.02554540903887185,
+      "plantMin": -0.003972040190997604,
+      "plantMax": 0.0030629651583660724
+    },
+    "1.03": {
+      "count": 979,
+      "gripMax": 2.522514380490654e-7,
+      "footMax": 0.07791605823029675,
+      "plantMin": -0.0036799403165575255,
+      "plantMax": 0.002986687166450781
+    }
+  },
+  "source": "exact packaged 7f3dd07c97df193b9ac5104cf9bdfee7e89a0f1dd258e24428d6887bd79d0ddc",
+  "assetTris": 487000,
+  "calibrationScale": 1.17,
+  "selectedSamples": {
+    "sole_l": 377,
+    "sole_r": 363,
+    "glove_l": 1673,
+    "glove_r": 1619,
+    "neck": 0,
+    "other": 0
+  },
+  "samples": 2937,
+  "held": 3243,
+  "gripMax": 0.007716058279377025,
+  "gripP95": 1.7495972653412837e-7,
+  "gripOver25mm": 0,
+  "gripOver70mm": 0,
+  "footAnchorMax": 0.07791605823029675,
+  "footAnchorP95": 0.000024829799660953783,
+  "footOver25mm": 24,
+  "observedFloorMin": -0.003972040190997604,
+  "plantedFloorMin": -0.003972040190997604,
+  "plantedFloorMax": 0.0030629651583660724,
+  "legStretchMax": 0.000005365682854030496,
+  "armStretchMax": 1.0605437855693012e-7,
+  "elbowAngleMin": 60.66632475592702,
+  "elbowAngleMax": 170.68991444389584,
+  "neckAngleMax": 5.999999964763092,
+  "perAction": {
+    "rivet-sweep": {
+      "samples": 66,
+      "gripMax": 1.4104602693755194e-7,
+      "footMax": 0.000024143240499030957,
+      "floorMin": -0.0028617321881653814
+    },
+    "rivet-cleave": {
+      "samples": 81,
+      "gripMax": 1.2104159680558638e-7,
+      "footMax": 0.00002462624226652009,
+      "floorMin": -0.003939512425608293
+    },
+    "rivet-return": {
+      "samples": 69,
+      "gripMax": 1.203563270122543e-7,
+      "footMax": 0.00002461404041576357,
+      "floorMin": -0.001330503108679891
+    },
+    "anvil-drop": {
+      "samples": 117,
+      "gripMax": 0.007716058279377025,
+      "footMax": 0.00002555647859099314,
+      "floorMin": -0.002817735349753064
+    },
+    "anvil-ram": {
+      "samples": 96,
+      "gripMax": 1.9091516508247232e-7,
+      "footMax": 0.000025430477636091505,
+      "floorMin": -0.003972040190997604
+    },
+    "anvil-upper": {
+      "samples": 105,
+      "gripMax": 1.8724921879116388e-7,
+      "footMax": 0.000026094159502856948,
+      "floorMin": -0.001772280697164499
+    },
+    "survey-thrust": {
+      "samples": 81,
+      "gripMax": 1.7647543393568136e-7,
+      "footMax": 0.00002503268707491864,
+      "floorMin": -0.003776257600358382
+    },
+    "survey-rake": {
+      "samples": 90,
+      "gripMax": 1.8219453778975032e-7,
+      "footMax": 0.000024712400373476255,
+      "floorMin": -0.0015455830837188354
+    },
+    "survey-jab": {
+      "samples": 60,
+      "gripMax": 1.667259191093309e-7,
+      "footMax": 0.000022917111050065978,
+      "floorMin": -0.0013125619674767444
+    },
+    "weavers-cross": {
+      "samples": 60,
+      "gripMax": 2.522514380490654e-7,
+      "footMax": 0.00002393521310737875,
+      "floorMin": -0.0014452294091520696
+    },
+    "weavers-shear": {
+      "samples": 72,
+      "gripMax": 2.378758153535127e-7,
+      "footMax": 0.000024984420336218015,
+      "floorMin": -0.001366282626802187
+    },
+    "weavers-double": {
+      "samples": 93,
+      "gripMax": 2.2198706133646634e-7,
+      "footMax": 0.000024731118763151458,
+      "floorMin": -0.0013125619674767444
+    },
+    "aegis-shove": {
+      "samples": 78,
+      "gripMax": 2.2626012655245895e-7,
+      "footMax": 0.000025001307461652658,
+      "floorMin": -0.00264082174645938
+    },
+    "aegis-swipe": {
+      "samples": 69,
+      "gripMax": 1.9810272878118543e-7,
+      "footMax": 0.000024769383794984955,
+      "floorMin": -0.0013740598807416892
+    },
+    "aegis-drop": {
+      "samples": 108,
+      "gripMax": 2.1915937127363921e-7,
+      "footMax": 0.000024882484358939624,
+      "floorMin": -0.0013402426065594524
+    },
+    "gait-0.3": {
+      "samples": 270,
+      "gripMax": 1.2386090240044246e-7,
+      "footMax": 0.00002348057331152538,
+      "floorMin": -0.001326232511465483
+    },
+    "gait-0.55": {
+      "samples": 270,
+      "gripMax": 1.2280012125988498e-7,
+      "footMax": 0.000024770937517672763,
+      "floorMin": -0.0012915658543267148
+    },
+    "gait-0.75": {
+      "samples": 270,
+      "gripMax": 1.2891224806138721e-7,
+      "footMax": 0.000026281398485038777,
+      "floorMin": -0.0012838369030013202
+    },
+    "gait-1": {
+      "samples": 270,
+      "gripMax": 1.306185416507016e-7,
+      "footMax": 0.000026159999235811348,
+      "floorMin": -0.001274104757204634
+    },
+    "roll-forward-0": {
+      "samples": 51,
+      "gripMax": 1.1418618430948966e-7,
+      "footMax": 0.032075575659377964,
+      "floorMin": 0.005303547365788735
+    },
+    "roll-forward-1": {
+      "samples": 51,
+      "gripMax": 8.406240053433525e-8,
+      "footMax": 0.02124820903355075,
+      "floorMin": 0.005303547365788735
+    },
+    "roll-forward-2": {
+      "samples": 51,
+      "gripMax": 8.771176817542953e-8,
+      "footMax": 0.019963986011907395,
+      "floorMin": 0.005303547365788735
+    },
+    "roll-left-0": {
+      "samples": 51,
+      "gripMax": 8.634817643065227e-8,
+      "footMax": 0.07455952429725687,
+      "floorMin": 0.003620313731194779
+    },
+    "roll-left-1": {
+      "samples": 51,
+      "gripMax": 8.575491724740905e-8,
+      "footMax": 0.051768119361590426,
+      "floorMin": 0.004066260481065352
+    },
+    "roll-left-2": {
+      "samples": 51,
+      "gripMax": 8.700436301698798e-8,
+      "footMax": 0.07746668030854284,
+      "floorMin": 0.0030528201070320407
+    },
+    "roll-right-0": {
+      "samples": 51,
+      "gripMax": 7.796521090620305e-8,
+      "footMax": 0.07480069641139771,
+      "floorMin": 0.0036206291824520277
+    },
+    "roll-right-1": {
+      "samples": 51,
+      "gripMax": 7.796521090620305e-8,
+      "footMax": 0.05174498337898987,
+      "floorMin": 0.004066580481016654
+    },
+    "roll-right-2": {
+      "samples": 51,
+      "gripMax": 8.012327406877834e-8,
+      "footMax": 0.07791605823029675,
+      "floorMin": 0.0030531250680974954
+    },
+    "roll-back-0": {
+      "samples": 51,
+      "gripMax": 7.796521113386699e-8,
+      "footMax": 0.03182989990448414,
+      "floorMin": 0.005303547365788735
+    },
+    "roll-back-1": {
+      "samples": 51,
+      "gripMax": 8.113693395670686e-8,
+      "footMax": 0.023320161625805167,
+      "floorMin": 0.005303547365788735
+    },
+    "roll-back-2": {
+      "samples": 51,
+      "gripMax": 8.773023697574804e-8,
+      "footMax": 0.024317566211344004,
+      "floorMin": 0.005303547365788735
+    }
+  },
+  "worst": [
+    {
+      "tag": "roll-right-2:0.368:l",
+      "kind": "foot",
+      "val": 0.07791605823029675
+    },
+    {
+      "tag": "roll-right-2:0.368:r",
+      "kind": "foot",
+      "val": 0.07790431433667132
+    },
+    {
+      "tag": "roll-left-2:0.368:l",
+      "kind": "foot",
+      "val": 0.07746668030854284
+    },
+    {
+      "tag": "roll-left-2:0.368:r",
+      "kind": "foot",
+      "val": 0.0774661200057591
+    },
+    {
+      "tag": "roll-right-0:0.368:l",
+      "kind": "foot",
+      "val": 0.07480069641139771
+    },
+    {
+      "tag": "roll-right-0:0.368:r",
+      "kind": "foot",
+      "val": 0.07478898402087619
+    },
+    {
+      "tag": "roll-left-0:0.368:l",
+      "kind": "foot",
+      "val": 0.07455952429725687
+    },
+    {
+      "tag": "roll-left-0:0.368:r",
+      "kind": "foot",
+      "val": 0.07455882506146451
+    },
+    {
+      "tag": "roll-left-1:0.368:l",
+      "kind": "foot",
+      "val": 0.051768119361590426
+    },
+    {
+      "tag": "roll-left-1:0.368:r",
+      "kind": "foot",
+      "val": 0.05176777508169817
+    },
+    {
+      "tag": "roll-right-1:0.368:l",
+      "kind": "foot",
+      "val": 0.05174498337898987
+    },
+    {
+      "tag": "roll-right-1:0.368:r",
+      "kind": "foot",
+      "val": 0.05173355669198861
+    },
+    {
+      "tag": "roll-forward-0:0.368:r",
+      "kind": "foot",
+      "val": 0.032075575659377964
+    },
+    {
+      "tag": "roll-forward-0:0.368:l",
+      "kind": "foot",
+      "val": 0.03206962205288909
+    },
+    {
+      "tag": "roll-back-0:0.184:l",
+      "kind": "foot",
+      "val": 0.03182989990448414
+    },
+    {
+      "tag": "roll-back-0:0.184:r",
+      "kind": "foot",
+      "val": 0.031828232008024746
+    },
+    {
+      "tag": "roll-back-0:0.184:l",
+      "kind": "foot",
+      "val": 0.028687652970141204
+    },
+    {
+      "tag": "roll-back-0:0.184:r",
+      "kind": "foot",
+      "val": 0.028686014062771662
+    },
+    {
+      "tag": "roll-right-2:0.368:l",
+      "kind": "foot",
+      "val": 0.0260846149453234
+    },
+    {
+      "tag": "roll-right-2:0.368:r",
+      "kind": "foot",
+      "val": 0.026073198455667114
+    }
+  ],
+  "poses": [
+    "rivet-sweep:frame0",
+    "rivet-sweep:frame20",
+    "rivet-cleave:frame0",
+    "rivet-cleave:frame28",
+    "rivet-return:frame0",
+    "rivet-return:frame18",
+    "anvil-drop:frame0",
+    "anvil-drop:frame40",
+    "anvil-ram:frame0",
+    "anvil-ram:frame32",
+    "anvil-upper:frame0",
+    "anvil-upper:frame34",
+    "anvil-upper:frame36",
+    "survey-thrust:frame0",
+    "survey-thrust:frame28",
+    "survey-rake:frame0",
+    "survey-rake:frame34",
+    "survey-jab:frame0",
+    "survey-jab:frame16",
+    "weavers-cross:frame0",
+    "weavers-cross:frame18",
+    "weavers-shear:frame0",
+    "weavers-shear:frame24",
+    "weavers-double:frame0",
+    "weavers-double:frame28",
+    "aegis-shove:frame0",
+    "aegis-shove:frame26",
+    "aegis-swipe:frame0",
+    "aegis-swipe:frame22",
+    "aegis-drop:frame0",
+    "aegis-drop:frame36",
+    "gait-0.3:frame55",
+    "gait-0.55:frame55",
+    "gait-0.75:frame55",
+    "gait-1:frame55",
+    "roll-forward-0:0.490",
+    "roll-forward-0:0.551",
+    "roll-forward-1:0.490",
+    "roll-forward-1:0.551",
+    "roll-forward-2:0.490",
+    "roll-forward-2:0.551",
+    "roll-left-0:0.490",
+    "roll-left-0:0.551",
+    "roll-left-1:0.490",
+    "roll-left-1:0.551",
+    "roll-left-2:0.490",
+    "roll-left-2:0.551",
+    "roll-right-0:0.490",
+    "roll-right-0:0.551",
+    "roll-right-1:0.490",
+    "roll-right-1:0.551",
+    "roll-right-2:0.490",
+    "roll-right-2:0.551",
+    "roll-back-0:0.490",
+    "roll-back-0:0.551",
+    "roll-back-1:0.490",
+    "roll-back-1:0.551",
+    "roll-back-2:0.490",
+    "roll-back-2:0.551"
+  ]
+}

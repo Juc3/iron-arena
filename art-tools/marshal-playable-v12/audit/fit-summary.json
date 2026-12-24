@@ -1,0 +1,22 @@
+{
+  "beforeFit": {
+    "sum": 12979.815137632453,
+    "sq": 18639.324420772195,
+    "count": 32723,
+    "body": 1
+  },
+  "afterFit": {
+    "sum": 12980.390395338749,
+    "sq": 18641.715985473566,
+    "count": 32723,
+    "body": 1.03
+  },
+  "resetFit": {
+    "sum": 12979.815137632453,
+    "sq": 18639.324420772195,
+    "count": 32723,
+    "body": 1
+  },
+  "region": "shoulder L",
+  "piece": "Armor_Shoulders_Cap_L"
+}

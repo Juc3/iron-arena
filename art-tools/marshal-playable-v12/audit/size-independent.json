@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "groups": 25,
+    "pieces": 175,
+    "batches": 40,
+    "byteCopies": 1957056,
+    "allDefault": true
+  },
+  "checks": 111062928,
+  "allVertexComparisons": 207227619,
+  "nonPositionBuffersUnchanged": 278,
+  "resetByteExact": true,
+  "source": "actual shipped chunk binary loaded into Three.BufferGeometry/SkinnedMesh; not browser or full GLTFLoader"
+}

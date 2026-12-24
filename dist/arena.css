@@ -424,3 +424,9 @@ html:has(#game):not(:has(#game dialog[open])),#game:not(:has(dialog[open])){touc
 #game[data-touch-ui=true] :is(.touch-relocated,.touch-anchored)[hidden]{display:none!important}
 #game[data-touch-ui=true] #help{display:none}
 }
+
+#marshalLoadNotice{position:absolute;z-index:10;top:calc(env(safe-area-inset-top) + 65px);left:50%;transform:translateX(-50%);background:#17131c;color:#f5bf76;padding:6px 12px;font-size:11px;border:1px solid #9d6a36;pointer-events:none}#marshalLoadNotice[hidden]{display:none}
+
+#marshalFitControls{display:grid;gap:8px;padding:10px 0;border-top:1px solid #50505b}#marshalFitControls[hidden]{display:none}#marshalFitControls label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#marshalFitControls input[type=range]{width:100%}#marshalFitControls select{width:100%;min-width:0}#marshalFitControls output{font-size:.8rem;color:#d2ab7a}
+
+#marshalLoadNotice button{pointer-events:auto;min-height:38px;margin-left:5px}

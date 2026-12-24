@@ -1,0 +1,4385 @@
+{
+  "source": "marshal-body-v12-assembly/marshal-complete-v12.glb",
+  "sourceSha256": "63a8cc16e57af126198fa8e22eb64a0fc7722b35f5550b68b0c4c17541793b64",
+  "output": "marshal-runtime-packed.glb",
+  "sha256": "7f3dd07c97df193b9ac5104cf9bdfee7e89a0f1dd258e24428d6887bd79d0ddc",
+  "sourceBytes": 64307132,
+  "packedBytes": 51270888,
+  "sourceTriangles": 542532,
+  "packedTriangles": 487000,
+  "sourcePrimitives": 354,
+  "packedPrimitives": 63,
+  "sourceImages": 45,
+  "packedImages": 41,
+  "sourceTextures": 75,
+  "packedTextures": 44,
+  "uniqueRawRgbaMipMiB": 291.3333333333333,
+  "sourceSkinJointCount": 53,
+  "packedSkinJointCount": 53,
+  "dropped": [
+    {
+      "name": "Body_Inspection",
+      "triangles": 55532
+    }
+  ],
+  "retainedMorphs": [
+    {
+      "name": "Character_Cloak_OxbloodTrain",
+      "targetNames": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "primitives": 3
+    },
+    {
+      "name": "Character_Cloak_Train_L",
+      "targetNames": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "primitives": 3
+    },
+    {
+      "name": "Character_Cloak_Train_R",
+      "targetNames": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "primitives": 3
+    }
+  ],
+  "sourceSliceChecks": 2155,
+  "copiedViewsVerified": 204,
+  "exactBoneBind": true,
+  "batches": {
+    "MarshalBatch_00_00": {
+      "material": 0,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 12742,
+      "indexCount": 69600,
+      "sourceRanges": [
+        {
+          "node": "Armor_Arms_Couter_L",
+          "mesh": "Armor_Arms_Couter_L formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 525,
+          "indexStart": 0,
+          "indexCount": 2856
+        },
+        {
+          "node": "Armor_Arms_Couter_R",
+          "mesh": "Armor_Arms_Couter_R formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 525,
+          "vertexCount": 525,
+          "indexStart": 2856,
+          "indexCount": 2856
+        },
+        {
+          "node": "Armor_Arms_Vambrace_L",
+          "mesh": "Armor_Arms_Vambrace_L formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 1050,
+          "vertexCount": 984,
+          "indexStart": 5712,
+          "indexCount": 5520
+        },
+        {
+          "node": "Armor_Arms_Vambrace_R",
+          "mesh": "Armor_Arms_Vambrace_R formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 2034,
+          "vertexCount": 984,
+          "indexStart": 11232,
+          "indexCount": 5520
+        },
+        {
+          "node": "Armor_Shoulders_Cap_L",
+          "mesh": "Armor_Shoulders_Cap_L formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 3018,
+          "vertexCount": 817,
+          "indexStart": 16752,
+          "indexCount": 4536
+        },
+        {
+          "node": "Armor_Shoulders_Cap_R",
+          "mesh": "Armor_Shoulders_Cap_R formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 3835,
+          "vertexCount": 817,
+          "indexStart": 21288,
+          "indexCount": 4536
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_1",
+          "mesh": "Armor_Shoulders_Lame_L_1 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 4652,
+          "vertexCount": 533,
+          "indexStart": 25824,
+          "indexCount": 2880
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_2",
+          "mesh": "Armor_Shoulders_Lame_L_2 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 5185,
+          "vertexCount": 533,
+          "indexStart": 28704,
+          "indexCount": 2880
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_1",
+          "mesh": "Armor_Shoulders_Lame_R_1 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 5718,
+          "vertexCount": 533,
+          "indexStart": 31584,
+          "indexCount": 2880
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_2",
+          "mesh": "Armor_Shoulders_Lame_R_2 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 6251,
+          "vertexCount": 533,
+          "indexStart": 34464,
+          "indexCount": 2880
+        },
+        {
+          "node": "Armor_Torso_Backplate",
+          "mesh": "Armor_Torso_Backplate formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 6784,
+          "vertexCount": 987,
+          "indexStart": 37344,
+          "indexCount": 5520
+        },
+        {
+          "node": "Armor_Torso_Breastplate",
+          "mesh": "Armor_Torso_Breastplate formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 7771,
+          "vertexCount": 987,
+          "indexStart": 42864,
+          "indexCount": 5520
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_0",
+          "mesh": "Armor_Torso_Fauld_B_0 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 8758,
+          "vertexCount": 451,
+          "indexStart": 48384,
+          "indexCount": 2400
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_1",
+          "mesh": "Armor_Torso_Fauld_B_1 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 9209,
+          "vertexCount": 451,
+          "indexStart": 50784,
+          "indexCount": 2400
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_0",
+          "mesh": "Armor_Torso_Fauld_F_0 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 9660,
+          "vertexCount": 451,
+          "indexStart": 53184,
+          "indexCount": 2400
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_1",
+          "mesh": "Armor_Torso_Fauld_F_1 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 10111,
+          "vertexCount": 451,
+          "indexStart": 55584,
+          "indexCount": 2400
+        },
+        {
+          "node": "Armor_Torso_Gorget_Back",
+          "mesh": "Armor_Torso_Gorget_Back formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 10562,
+          "vertexCount": 559,
+          "indexStart": 57984,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_Gorget_Front",
+          "mesh": "Armor_Torso_Gorget_Front formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 11121,
+          "vertexCount": 559,
+          "indexStart": 61008,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_RaisedChevron_1",
+          "mesh": "Armor_Torso_RaisedChevron_1 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 11680,
+          "vertexCount": 531,
+          "indexStart": 64032,
+          "indexCount": 2784
+        },
+        {
+          "node": "Armor_Torso_RaisedChevron_2",
+          "mesh": "Armor_Torso_RaisedChevron_2 formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 12211,
+          "vertexCount": 531,
+          "indexStart": 66816,
+          "indexCount": 2784
+        }
+      ],
+      "nodeIndex": 57
+    },
+    "MarshalBatch_01_01": {
+      "material": 1,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 6228,
+      "indexCount": 25056,
+      "sourceRanges": [
+        {
+          "node": "Armor_Arms_Couter_L",
+          "mesh": "Armor_Arms_Couter_L formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 304,
+          "indexStart": 0,
+          "indexCount": 1224
+        },
+        {
+          "node": "Armor_Arms_Couter_R",
+          "mesh": "Armor_Arms_Couter_R formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 304,
+          "vertexCount": 304,
+          "indexStart": 1224,
+          "indexCount": 1224
+        },
+        {
+          "node": "Armor_Arms_Vambrace_L",
+          "mesh": "Armor_Arms_Vambrace_L formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 608,
+          "vertexCount": 394,
+          "indexStart": 2448,
+          "indexCount": 1584
+        },
+        {
+          "node": "Armor_Arms_Vambrace_R",
+          "mesh": "Armor_Arms_Vambrace_R formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 1002,
+          "vertexCount": 394,
+          "indexStart": 4032,
+          "indexCount": 1584
+        },
+        {
+          "node": "Armor_Shoulders_Cap_L",
+          "mesh": "Armor_Shoulders_Cap_L formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 1396,
+          "vertexCount": 376,
+          "indexStart": 5616,
+          "indexCount": 1512
+        },
+        {
+          "node": "Armor_Shoulders_Cap_R",
+          "mesh": "Armor_Shoulders_Cap_R formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 1772,
+          "vertexCount": 376,
+          "indexStart": 7128,
+          "indexCount": 1512
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_1",
+          "mesh": "Armor_Shoulders_Lame_L_1 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 2148,
+          "vertexCount": 328,
+          "indexStart": 8640,
+          "indexCount": 1320
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_2",
+          "mesh": "Armor_Shoulders_Lame_L_2 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 2476,
+          "vertexCount": 328,
+          "indexStart": 9960,
+          "indexCount": 1320
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_1",
+          "mesh": "Armor_Shoulders_Lame_R_1 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 2804,
+          "vertexCount": 328,
+          "indexStart": 11280,
+          "indexCount": 1320
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_2",
+          "mesh": "Armor_Shoulders_Lame_R_2 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 3132,
+          "vertexCount": 328,
+          "indexStart": 12600,
+          "indexCount": 1320
+        },
+        {
+          "node": "Armor_Torso_Backplate",
+          "mesh": "Armor_Torso_Backplate formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 3460,
+          "vertexCount": 412,
+          "indexStart": 13920,
+          "indexCount": 1656
+        },
+        {
+          "node": "Armor_Torso_Breastplate",
+          "mesh": "Armor_Torso_Breastplate formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 3872,
+          "vertexCount": 412,
+          "indexStart": 15576,
+          "indexCount": 1656
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_0",
+          "mesh": "Armor_Torso_Fauld_B_0 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 4284,
+          "vertexCount": 316,
+          "indexStart": 17232,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_1",
+          "mesh": "Armor_Torso_Fauld_B_1 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 4600,
+          "vertexCount": 316,
+          "indexStart": 18504,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_0",
+          "mesh": "Armor_Torso_Fauld_F_0 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 4916,
+          "vertexCount": 316,
+          "indexStart": 19776,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_1",
+          "mesh": "Armor_Torso_Fauld_F_1 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 5232,
+          "vertexCount": 316,
+          "indexStart": 21048,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Torso_Gorget_Back",
+          "mesh": "Armor_Torso_Gorget_Back formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 5548,
+          "vertexCount": 340,
+          "indexStart": 22320,
+          "indexCount": 1368
+        },
+        {
+          "node": "Armor_Torso_Gorget_Front",
+          "mesh": "Armor_Torso_Gorget_Front formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 5888,
+          "vertexCount": 340,
+          "indexStart": 23688,
+          "indexCount": 1368
+        }
+      ],
+      "nodeIndex": 58
+    },
+    "MarshalBatch_02_02": {
+      "material": 2,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 58424,
+      "indexCount": 87744,
+      "sourceRanges": [
+        {
+          "node": "Armor_Arms_Couter_L",
+          "mesh": "Armor_Arms_Couter_L formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 0,
+          "vertexCount": 2304,
+          "indexStart": 0,
+          "indexCount": 3456
+        },
+        {
+          "node": "Armor_Arms_Couter_R",
+          "mesh": "Armor_Arms_Couter_R formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 2304,
+          "vertexCount": 2304,
+          "indexStart": 3456,
+          "indexCount": 3456
+        },
+        {
+          "node": "Armor_Arms_Vambrace_L",
+          "mesh": "Armor_Arms_Vambrace_L formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 4608,
+          "vertexCount": 4200,
+          "indexStart": 6912,
+          "indexCount": 6300
+        },
+        {
+          "node": "Armor_Arms_Vambrace_R",
+          "mesh": "Armor_Arms_Vambrace_R formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 8808,
+          "vertexCount": 4200,
+          "indexStart": 13212,
+          "indexCount": 6300
+        },
+        {
+          "node": "Armor_Shoulders_Cap_L",
+          "mesh": "Armor_Shoulders_Cap_L formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 13008,
+          "vertexCount": 3520,
+          "indexStart": 19512,
+          "indexCount": 5280
+        },
+        {
+          "node": "Armor_Shoulders_Cap_R",
+          "mesh": "Armor_Shoulders_Cap_R formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 16528,
+          "vertexCount": 3520,
+          "indexStart": 24792,
+          "indexCount": 5280
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_1",
+          "mesh": "Armor_Shoulders_Lame_L_1 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 20048,
+          "vertexCount": 2352,
+          "indexStart": 30072,
+          "indexCount": 3528
+        },
+        {
+          "node": "Armor_Shoulders_Lame_L_2",
+          "mesh": "Armor_Shoulders_Lame_L_2 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 22400,
+          "vertexCount": 2352,
+          "indexStart": 33600,
+          "indexCount": 3528
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_1",
+          "mesh": "Armor_Shoulders_Lame_R_1 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 24752,
+          "vertexCount": 2352,
+          "indexStart": 37128,
+          "indexCount": 3528
+        },
+        {
+          "node": "Armor_Shoulders_Lame_R_2",
+          "mesh": "Armor_Shoulders_Lame_R_2 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 27104,
+          "vertexCount": 2352,
+          "indexStart": 40656,
+          "indexCount": 3528
+        },
+        {
+          "node": "Armor_Torso_Backplate",
+          "mesh": "Armor_Torso_Backplate formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 29456,
+          "vertexCount": 4224,
+          "indexStart": 44184,
+          "indexCount": 6336
+        },
+        {
+          "node": "Armor_Torso_Breastplate",
+          "mesh": "Armor_Torso_Breastplate formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 33680,
+          "vertexCount": 4224,
+          "indexStart": 50520,
+          "indexCount": 6336
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_0",
+          "mesh": "Armor_Torso_Fauld_B_0 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 37904,
+          "vertexCount": 1996,
+          "indexStart": 56856,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_Fauld_B_1",
+          "mesh": "Armor_Torso_Fauld_B_1 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 39900,
+          "vertexCount": 2008,
+          "indexStart": 59880,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_0",
+          "mesh": "Armor_Torso_Fauld_F_0 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 41908,
+          "vertexCount": 2016,
+          "indexStart": 62904,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_Fauld_F_1",
+          "mesh": "Armor_Torso_Fauld_F_1 formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 43924,
+          "vertexCount": 2016,
+          "indexStart": 65928,
+          "indexCount": 3024
+        },
+        {
+          "node": "Armor_Torso_Gorget_Back",
+          "mesh": "Armor_Torso_Gorget_Back formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 45940,
+          "vertexCount": 2464,
+          "indexStart": 68952,
+          "indexCount": 3696
+        },
+        {
+          "node": "Armor_Torso_Gorget_Front",
+          "mesh": "Armor_Torso_Gorget_Front formed shell",
+          "sourcePrimitive": 2,
+          "vertexStart": 48404,
+          "vertexCount": 2464,
+          "indexStart": 72648,
+          "indexCount": 3696
+        },
+        {
+          "node": "Armor_Torso_RaisedChevron_1",
+          "mesh": "Armor_Torso_RaisedChevron_1 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 50868,
+          "vertexCount": 2360,
+          "indexStart": 76344,
+          "indexCount": 3576
+        },
+        {
+          "node": "Armor_Torso_RaisedChevron_2",
+          "mesh": "Armor_Torso_RaisedChevron_2 formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 53228,
+          "vertexCount": 2364,
+          "indexStart": 79920,
+          "indexCount": 3576
+        },
+        {
+          "node": "Armor_Torso_Sash_Main",
+          "mesh": "Armor_Torso_Sash_Main formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 55592,
+          "vertexCount": 1888,
+          "indexStart": 83496,
+          "indexCount": 2832
+        },
+        {
+          "node": "Armor_Torso_Sash_Tail",
+          "mesh": "Armor_Torso_Sash_Tail formed shell",
+          "sourcePrimitive": 1,
+          "vertexStart": 57480,
+          "vertexCount": 944,
+          "indexStart": 86328,
+          "indexCount": 1416
+        }
+      ],
+      "nodeIndex": 59
+    },
+    "MarshalBatch_03_03": {
+      "material": 3,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 4604,
+      "indexCount": 6906,
+      "sourceRanges": [
+        {
+          "node": "Armor_Arms_Ridge_L",
+          "mesh": "Armor_Arms_Ridge_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 136,
+          "indexStart": 0,
+          "indexCount": 204
+        },
+        {
+          "node": "Armor_Arms_Ridge_R",
+          "mesh": "Armor_Arms_Ridge_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 136,
+          "vertexCount": 136,
+          "indexStart": 204,
+          "indexCount": 204
+        },
+        {
+          "node": "Armor_Arms_Taper_L_-1",
+          "mesh": "Armor_Arms_Taper_L_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 272,
+          "vertexCount": 148,
+          "indexStart": 408,
+          "indexCount": 222
+        },
+        {
+          "node": "Armor_Arms_Taper_L_1",
+          "mesh": "Armor_Arms_Taper_L_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 420,
+          "vertexCount": 148,
+          "indexStart": 630,
+          "indexCount": 222
+        },
+        {
+          "node": "Armor_Arms_Taper_R_-1",
+          "mesh": "Armor_Arms_Taper_R_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 568,
+          "vertexCount": 148,
+          "indexStart": 852,
+          "indexCount": 222
+        },
+        {
+          "node": "Armor_Arms_Taper_R_1",
+          "mesh": "Armor_Arms_Taper_R_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 716,
+          "vertexCount": 148,
+          "indexStart": 1074,
+          "indexCount": 222
+        },
+        {
+          "node": "Armor_Shoulders_CentralSeal_L",
+          "mesh": "Armor_Shoulders_CentralSeal_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 864,
+          "vertexCount": 156,
+          "indexStart": 1296,
+          "indexCount": 234
+        },
+        {
+          "node": "Armor_Shoulders_CentralSeal_R",
+          "mesh": "Armor_Shoulders_CentralSeal_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1020,
+          "vertexCount": 156,
+          "indexStart": 1530,
+          "indexCount": 234
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_0_-1",
+          "mesh": "Armor_Shoulders_Feather_L_0_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1176,
+          "vertexCount": 92,
+          "indexStart": 1764,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_0_1",
+          "mesh": "Armor_Shoulders_Feather_L_0_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1268,
+          "vertexCount": 92,
+          "indexStart": 1902,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_1_-1",
+          "mesh": "Armor_Shoulders_Feather_L_1_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1360,
+          "vertexCount": 92,
+          "indexStart": 2040,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_1_1",
+          "mesh": "Armor_Shoulders_Feather_L_1_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1452,
+          "vertexCount": 92,
+          "indexStart": 2178,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_2_-1",
+          "mesh": "Armor_Shoulders_Feather_L_2_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1544,
+          "vertexCount": 92,
+          "indexStart": 2316,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_L_2_1",
+          "mesh": "Armor_Shoulders_Feather_L_2_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1636,
+          "vertexCount": 92,
+          "indexStart": 2454,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_0_-1",
+          "mesh": "Armor_Shoulders_Feather_R_0_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1728,
+          "vertexCount": 92,
+          "indexStart": 2592,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_0_1",
+          "mesh": "Armor_Shoulders_Feather_R_0_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1820,
+          "vertexCount": 92,
+          "indexStart": 2730,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_1_-1",
+          "mesh": "Armor_Shoulders_Feather_R_1_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1912,
+          "vertexCount": 92,
+          "indexStart": 2868,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_1_1",
+          "mesh": "Armor_Shoulders_Feather_R_1_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 2004,
+          "vertexCount": 92,
+          "indexStart": 3006,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_2_-1",
+          "mesh": "Armor_Shoulders_Feather_R_2_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 2096,
+          "vertexCount": 92,
+          "indexStart": 3144,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Shoulders_Feather_R_2_1",
+          "mesh": "Armor_Shoulders_Feather_R_2_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 2188,
+          "vertexCount": 92,
+          "indexStart": 3282,
+          "indexCount": 138
+        },
+        {
+          "node": "Armor_Torso_AxialInlay",
+          "mesh": "Armor_Torso_AxialInlay",
+          "sourcePrimitive": 0,
+          "vertexStart": 2280,
+          "vertexCount": 120,
+          "indexStart": 3420,
+          "indexCount": 180
+        },
+        {
+          "node": "Armor_Torso_ChevronEtch_1",
+          "mesh": "Armor_Torso_ChevronEtch_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 2400,
+          "vertexCount": 216,
+          "indexStart": 3600,
+          "indexCount": 324
+        },
+        {
+          "node": "Armor_Torso_ChevronEtch_2",
+          "mesh": "Armor_Torso_ChevronEtch_2",
+          "sourcePrimitive": 0,
+          "vertexStart": 2616,
+          "vertexCount": 216,
+          "indexStart": 3924,
+          "indexCount": 324
+        },
+        {
+          "node": "Armor_Torso_Sash_ArchivistSeal",
+          "mesh": "Armor_Torso_Sash_ArchivistSeal",
+          "sourcePrimitive": 0,
+          "vertexStart": 2832,
+          "vertexCount": 136,
+          "indexStart": 4248,
+          "indexCount": 204
+        },
+        {
+          "node": "Armor_Torso_Sash_SealRay_0",
+          "mesh": "Armor_Torso_Sash_SealRay_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 2968,
+          "vertexCount": 32,
+          "indexStart": 4452,
+          "indexCount": 48
+        },
+        {
+          "node": "Armor_Torso_Sash_SealRay_1",
+          "mesh": "Armor_Torso_Sash_SealRay_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3000,
+          "vertexCount": 32,
+          "indexStart": 4500,
+          "indexCount": 48
+        },
+        {
+          "node": "Armor_Torso_Sash_SealRay_2",
+          "mesh": "Armor_Torso_Sash_SealRay_2",
+          "sourcePrimitive": 0,
+          "vertexStart": 3032,
+          "vertexCount": 32,
+          "indexStart": 4548,
+          "indexCount": 48
+        },
+        {
+          "node": "Armor_Torso_Sash_SealRay_3",
+          "mesh": "Armor_Torso_Sash_SealRay_3",
+          "sourcePrimitive": 0,
+          "vertexStart": 3064,
+          "vertexCount": 32,
+          "indexStart": 4596,
+          "indexCount": 48
+        },
+        {
+          "node": "Armor_Torso_Sash_Stitch_-1",
+          "mesh": "Armor_Torso_Sash_Stitch_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3096,
+          "vertexCount": 128,
+          "indexStart": 4644,
+          "indexCount": 192
+        },
+        {
+          "node": "Armor_Torso_Sash_Stitch_1",
+          "mesh": "Armor_Torso_Sash_Stitch_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3224,
+          "vertexCount": 128,
+          "indexStart": 4836,
+          "indexCount": 192
+        },
+        {
+          "node": "Armor_Torso_SealWing_-1_0",
+          "mesh": "Armor_Torso_SealWing_-1_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 3352,
+          "vertexCount": 84,
+          "indexStart": 5028,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SealWing_-1_1",
+          "mesh": "Armor_Torso_SealWing_-1_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3436,
+          "vertexCount": 84,
+          "indexStart": 5154,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SealWing_-1_2",
+          "mesh": "Armor_Torso_SealWing_-1_2",
+          "sourcePrimitive": 0,
+          "vertexStart": 3520,
+          "vertexCount": 84,
+          "indexStart": 5280,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SealWing_1_0",
+          "mesh": "Armor_Torso_SealWing_1_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 3604,
+          "vertexCount": 84,
+          "indexStart": 5406,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SealWing_1_1",
+          "mesh": "Armor_Torso_SealWing_1_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3688,
+          "vertexCount": 84,
+          "indexStart": 5532,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SealWing_1_2",
+          "mesh": "Armor_Torso_SealWing_1_2",
+          "sourcePrimitive": 0,
+          "vertexStart": 3772,
+          "vertexCount": 84,
+          "indexStart": 5658,
+          "indexCount": 126
+        },
+        {
+          "node": "Armor_Torso_SunDisc",
+          "mesh": "Armor_Torso_SunDisc",
+          "sourcePrimitive": 0,
+          "vertexStart": 3856,
+          "vertexCount": 164,
+          "indexStart": 5784,
+          "indexCount": 246
+        },
+        {
+          "node": "Armor_Torso_SweepInlay_-1",
+          "mesh": "Armor_Torso_SweepInlay_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 4020,
+          "vertexCount": 156,
+          "indexStart": 6030,
+          "indexCount": 234
+        },
+        {
+          "node": "Armor_Torso_SweepInlay_1",
+          "mesh": "Armor_Torso_SweepInlay_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 4176,
+          "vertexCount": 156,
+          "indexStart": 6264,
+          "indexCount": 234
+        },
+        {
+          "node": "Armor_Torso_UpperInlay_-1",
+          "mesh": "Armor_Torso_UpperInlay_-1",
+          "sourcePrimitive": 0,
+          "vertexStart": 4332,
+          "vertexCount": 136,
+          "indexStart": 6498,
+          "indexCount": 204
+        },
+        {
+          "node": "Armor_Torso_UpperInlay_1",
+          "mesh": "Armor_Torso_UpperInlay_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 4468,
+          "vertexCount": 136,
+          "indexStart": 6702,
+          "indexCount": 204
+        }
+      ],
+      "nodeIndex": 60
+    },
+    "MarshalBatch_04_04": {
+      "material": 4,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 1832,
+      "indexCount": 8892,
+      "sourceRanges": [
+        {
+          "node": "Armor_Gauntlets_DorsalShield_L",
+          "mesh": "DorsalShield_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 73,
+          "indexStart": 0,
+          "indexCount": 360
+        },
+        {
+          "node": "Armor_Gauntlets_DorsalShield_R",
+          "mesh": "DorsalShield_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 73,
+          "vertexCount": 73,
+          "indexStart": 360,
+          "indexCount": 360
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_L",
+          "mesh": "Index_01_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 146,
+          "vertexCount": 55,
+          "indexStart": 720,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_R",
+          "mesh": "Index_01_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 201,
+          "vertexCount": 55,
+          "indexStart": 990,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_L",
+          "mesh": "Index_02_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 256,
+          "vertexCount": 55,
+          "indexStart": 1260,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_R",
+          "mesh": "Index_02_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 311,
+          "vertexCount": 55,
+          "indexStart": 1530,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_L",
+          "mesh": "Index_03_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 366,
+          "vertexCount": 55,
+          "indexStart": 1800,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_R",
+          "mesh": "Index_03_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 421,
+          "vertexCount": 55,
+          "indexStart": 2070,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_L",
+          "mesh": "Middle_01_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 476,
+          "vertexCount": 55,
+          "indexStart": 2340,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_R",
+          "mesh": "Middle_01_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 531,
+          "vertexCount": 55,
+          "indexStart": 2610,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_L",
+          "mesh": "Middle_02_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 586,
+          "vertexCount": 55,
+          "indexStart": 2880,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_R",
+          "mesh": "Middle_02_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 641,
+          "vertexCount": 55,
+          "indexStart": 3150,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_L",
+          "mesh": "Middle_03_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 696,
+          "vertexCount": 55,
+          "indexStart": 3420,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_R",
+          "mesh": "Middle_03_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 751,
+          "vertexCount": 55,
+          "indexStart": 3690,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_L",
+          "mesh": "Pinky_01_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 806,
+          "vertexCount": 55,
+          "indexStart": 3960,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_R",
+          "mesh": "Pinky_01_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 861,
+          "vertexCount": 55,
+          "indexStart": 4230,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_L",
+          "mesh": "Pinky_02_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 916,
+          "vertexCount": 55,
+          "indexStart": 4500,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_R",
+          "mesh": "Pinky_02_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 971,
+          "vertexCount": 55,
+          "indexStart": 4770,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_L",
+          "mesh": "Pinky_03_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1026,
+          "vertexCount": 55,
+          "indexStart": 5040,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_R",
+          "mesh": "Pinky_03_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1081,
+          "vertexCount": 55,
+          "indexStart": 5310,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_L",
+          "mesh": "Ring_01_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1136,
+          "vertexCount": 55,
+          "indexStart": 5580,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_R",
+          "mesh": "Ring_01_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1191,
+          "vertexCount": 55,
+          "indexStart": 5850,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_L",
+          "mesh": "Ring_02_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1246,
+          "vertexCount": 55,
+          "indexStart": 6120,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_R",
+          "mesh": "Ring_02_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1301,
+          "vertexCount": 55,
+          "indexStart": 6390,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_L",
+          "mesh": "Thumb_02_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1356,
+          "vertexCount": 55,
+          "indexStart": 6660,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_R",
+          "mesh": "Thumb_02_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1411,
+          "vertexCount": 55,
+          "indexStart": 6930,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_L",
+          "mesh": "Thumb_03_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1466,
+          "vertexCount": 55,
+          "indexStart": 7200,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_R",
+          "mesh": "Thumb_03_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1521,
+          "vertexCount": 55,
+          "indexStart": 7470,
+          "indexCount": 270
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_L",
+          "mesh": "WristCuff_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 1576,
+          "vertexCount": 128,
+          "indexStart": 7740,
+          "indexCount": 576
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_R",
+          "mesh": "WristCuff_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 1704,
+          "vertexCount": 128,
+          "indexStart": 8316,
+          "indexCount": 576
+        }
+      ],
+      "nodeIndex": 61
+    },
+    "MarshalBatch_05_05": {
+      "material": 5,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 1932,
+      "indexCount": 7728,
+      "sourceRanges": [
+        {
+          "node": "Armor_Gauntlets_DorsalShield_L",
+          "mesh": "DorsalShield_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 72,
+          "indexStart": 0,
+          "indexCount": 288
+        },
+        {
+          "node": "Armor_Gauntlets_DorsalShield_R",
+          "mesh": "DorsalShield_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 72,
+          "vertexCount": 72,
+          "indexStart": 288,
+          "indexCount": 288
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_L",
+          "mesh": "Index_01_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 144,
+          "vertexCount": 54,
+          "indexStart": 576,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_R",
+          "mesh": "Index_01_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 198,
+          "vertexCount": 54,
+          "indexStart": 792,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_L",
+          "mesh": "Index_02_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 252,
+          "vertexCount": 54,
+          "indexStart": 1008,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_R",
+          "mesh": "Index_02_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 306,
+          "vertexCount": 54,
+          "indexStart": 1224,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_L",
+          "mesh": "Index_03_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 360,
+          "vertexCount": 54,
+          "indexStart": 1440,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_R",
+          "mesh": "Index_03_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 414,
+          "vertexCount": 54,
+          "indexStart": 1656,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_L",
+          "mesh": "Middle_01_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 468,
+          "vertexCount": 54,
+          "indexStart": 1872,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_R",
+          "mesh": "Middle_01_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 522,
+          "vertexCount": 54,
+          "indexStart": 2088,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_L",
+          "mesh": "Middle_02_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 576,
+          "vertexCount": 54,
+          "indexStart": 2304,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_R",
+          "mesh": "Middle_02_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 630,
+          "vertexCount": 54,
+          "indexStart": 2520,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_L",
+          "mesh": "Middle_03_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 684,
+          "vertexCount": 54,
+          "indexStart": 2736,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_R",
+          "mesh": "Middle_03_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 738,
+          "vertexCount": 54,
+          "indexStart": 2952,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_L",
+          "mesh": "Pinky_01_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 792,
+          "vertexCount": 54,
+          "indexStart": 3168,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_R",
+          "mesh": "Pinky_01_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 846,
+          "vertexCount": 54,
+          "indexStart": 3384,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_L",
+          "mesh": "Pinky_02_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 900,
+          "vertexCount": 54,
+          "indexStart": 3600,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_R",
+          "mesh": "Pinky_02_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 954,
+          "vertexCount": 54,
+          "indexStart": 3816,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_L",
+          "mesh": "Pinky_03_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1008,
+          "vertexCount": 54,
+          "indexStart": 4032,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_R",
+          "mesh": "Pinky_03_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1062,
+          "vertexCount": 54,
+          "indexStart": 4248,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_L",
+          "mesh": "Ring_01_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1116,
+          "vertexCount": 54,
+          "indexStart": 4464,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_R",
+          "mesh": "Ring_01_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1170,
+          "vertexCount": 54,
+          "indexStart": 4680,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_L",
+          "mesh": "Ring_02_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1224,
+          "vertexCount": 54,
+          "indexStart": 4896,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_R",
+          "mesh": "Ring_02_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1278,
+          "vertexCount": 54,
+          "indexStart": 5112,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_L",
+          "mesh": "Thumb_02_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1332,
+          "vertexCount": 54,
+          "indexStart": 5328,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_R",
+          "mesh": "Thumb_02_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1386,
+          "vertexCount": 54,
+          "indexStart": 5544,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_L",
+          "mesh": "Thumb_03_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1440,
+          "vertexCount": 54,
+          "indexStart": 5760,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_R",
+          "mesh": "Thumb_03_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1494,
+          "vertexCount": 54,
+          "indexStart": 5976,
+          "indexCount": 216
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_L",
+          "mesh": "WristCuff_L",
+          "sourcePrimitive": 1,
+          "vertexStart": 1548,
+          "vertexCount": 192,
+          "indexStart": 6192,
+          "indexCount": 768
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_R",
+          "mesh": "WristCuff_R",
+          "sourcePrimitive": 1,
+          "vertexStart": 1740,
+          "vertexCount": 192,
+          "indexStart": 6960,
+          "indexCount": 768
+        }
+      ],
+      "nodeIndex": 62
+    },
+    "MarshalBatch_06_06": {
+      "material": 6,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2476,
+      "indexCount": 12756,
+      "sourceRanges": [
+        {
+          "node": "Armor_Gauntlets_DorsalShield_L",
+          "mesh": "DorsalShield_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 0,
+          "vertexCount": 97,
+          "indexStart": 0,
+          "indexCount": 504
+        },
+        {
+          "node": "Armor_Gauntlets_DorsalShield_R",
+          "mesh": "DorsalShield_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 97,
+          "vertexCount": 97,
+          "indexStart": 504,
+          "indexCount": 504
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_L",
+          "mesh": "Index_01_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 194,
+          "vertexCount": 73,
+          "indexStart": 1008,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Index_01_R",
+          "mesh": "Index_01_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 267,
+          "vertexCount": 73,
+          "indexStart": 1386,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_L",
+          "mesh": "Index_02_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 340,
+          "vertexCount": 73,
+          "indexStart": 1764,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Index_02_R",
+          "mesh": "Index_02_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 413,
+          "vertexCount": 73,
+          "indexStart": 2142,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_L",
+          "mesh": "Index_03_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 486,
+          "vertexCount": 73,
+          "indexStart": 2520,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Index_03_R",
+          "mesh": "Index_03_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 559,
+          "vertexCount": 73,
+          "indexStart": 2898,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_L",
+          "mesh": "Middle_01_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 632,
+          "vertexCount": 73,
+          "indexStart": 3276,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_01_R",
+          "mesh": "Middle_01_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 705,
+          "vertexCount": 73,
+          "indexStart": 3654,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_L",
+          "mesh": "Middle_02_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 778,
+          "vertexCount": 73,
+          "indexStart": 4032,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_02_R",
+          "mesh": "Middle_02_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 851,
+          "vertexCount": 73,
+          "indexStart": 4410,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_L",
+          "mesh": "Middle_03_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 924,
+          "vertexCount": 73,
+          "indexStart": 4788,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Middle_03_R",
+          "mesh": "Middle_03_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 997,
+          "vertexCount": 73,
+          "indexStart": 5166,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_L",
+          "mesh": "Pinky_01_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1070,
+          "vertexCount": 73,
+          "indexStart": 5544,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_01_R",
+          "mesh": "Pinky_01_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1143,
+          "vertexCount": 73,
+          "indexStart": 5922,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_L",
+          "mesh": "Pinky_02_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1216,
+          "vertexCount": 73,
+          "indexStart": 6300,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_02_R",
+          "mesh": "Pinky_02_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1289,
+          "vertexCount": 73,
+          "indexStart": 6678,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_L",
+          "mesh": "Pinky_03_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1362,
+          "vertexCount": 73,
+          "indexStart": 7056,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Pinky_03_R",
+          "mesh": "Pinky_03_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1435,
+          "vertexCount": 73,
+          "indexStart": 7434,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_L",
+          "mesh": "Ring_01_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1508,
+          "vertexCount": 73,
+          "indexStart": 7812,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_01_R",
+          "mesh": "Ring_01_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1581,
+          "vertexCount": 73,
+          "indexStart": 8190,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_L",
+          "mesh": "Ring_02_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1654,
+          "vertexCount": 73,
+          "indexStart": 8568,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Ring_02_R",
+          "mesh": "Ring_02_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1727,
+          "vertexCount": 73,
+          "indexStart": 8946,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_L",
+          "mesh": "Thumb_02_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1800,
+          "vertexCount": 73,
+          "indexStart": 9324,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_02_R",
+          "mesh": "Thumb_02_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 1873,
+          "vertexCount": 73,
+          "indexStart": 9702,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_L",
+          "mesh": "Thumb_03_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 1946,
+          "vertexCount": 73,
+          "indexStart": 10080,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_Thumb_03_R",
+          "mesh": "Thumb_03_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 2019,
+          "vertexCount": 73,
+          "indexStart": 10458,
+          "indexCount": 378
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_L",
+          "mesh": "WristCuff_L",
+          "sourcePrimitive": 2,
+          "vertexStart": 2092,
+          "vertexCount": 192,
+          "indexStart": 10836,
+          "indexCount": 960
+        },
+        {
+          "node": "Armor_Gauntlets_WristCuff_R",
+          "mesh": "WristCuff_R",
+          "sourcePrimitive": 2,
+          "vertexStart": 2284,
+          "vertexCount": 192,
+          "indexStart": 11796,
+          "indexCount": 960
+        }
+      ],
+      "nodeIndex": 63
+    },
+    "MarshalBatch_07_07": {
+      "material": 7,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 6071,
+      "indexCount": 36168,
+      "sourceRanges": [
+        {
+          "node": "Armor_Gauntlets_Glove_L",
+          "mesh": "Glove_L",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 3036,
+          "indexStart": 0,
+          "indexCount": 18087
+        },
+        {
+          "node": "Armor_Gauntlets_Glove_R",
+          "mesh": "Glove_R",
+          "sourcePrimitive": 0,
+          "vertexStart": 3036,
+          "vertexCount": 3035,
+          "indexStart": 18087,
+          "indexCount": 18081
+        }
+      ],
+      "nodeIndex": 64
+    },
+    "MarshalBatch_08_08": {
+      "material": 8,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 4954,
+      "indexCount": 27648,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Cuisse_L",
+          "mesh": "Armor_Lower_Cuisse_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 1287,
+          "indexStart": 0,
+          "indexCount": 7296
+        },
+        {
+          "node": "Armor_Lower_Cuisse_R",
+          "mesh": "Armor_Lower_Cuisse_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1287,
+          "vertexCount": 1287,
+          "indexStart": 7296,
+          "indexCount": 7296
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_L",
+          "mesh": "Armor_Lower_Greave_AnkleLame_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 2574,
+          "vertexCount": 595,
+          "indexStart": 14592,
+          "indexCount": 3264
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_R",
+          "mesh": "Armor_Lower_Greave_AnkleLame_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 3169,
+          "vertexCount": 595,
+          "indexStart": 17856,
+          "indexCount": 3264
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_L",
+          "mesh": "Armor_Lower_Greave_KneeLame_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 3764,
+          "vertexCount": 595,
+          "indexStart": 21120,
+          "indexCount": 3264
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_R",
+          "mesh": "Armor_Lower_Greave_KneeLame_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 4359,
+          "vertexCount": 595,
+          "indexStart": 24384,
+          "indexCount": 3264
+        }
+      ],
+      "nodeIndex": 65
+    },
+    "MarshalBatch_09_09": {
+      "material": 9,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 7458,
+      "indexCount": 30000,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Cuisse_L",
+          "mesh": "Armor_Lower_Cuisse_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 436,
+          "indexStart": 0,
+          "indexCount": 1752
+        },
+        {
+          "node": "Armor_Lower_Cuisse_R",
+          "mesh": "Armor_Lower_Cuisse_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 436,
+          "vertexCount": 436,
+          "indexStart": 1752,
+          "indexCount": 1752
+        },
+        {
+          "node": "Armor_Lower_Fauld_Center",
+          "mesh": "Armor_Lower_Fauld_CenterMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 872,
+          "vertexCount": 394,
+          "indexStart": 3504,
+          "indexCount": 1584
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_L",
+          "mesh": "Armor_Lower_Greave_AnkleLame_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 1266,
+          "vertexCount": 316,
+          "indexStart": 5088,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_R",
+          "mesh": "Armor_Lower_Greave_AnkleLame_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 1582,
+          "vertexCount": 316,
+          "indexStart": 6360,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_L",
+          "mesh": "Armor_Lower_Greave_KneeLame_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 1898,
+          "vertexCount": 316,
+          "indexStart": 7632,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_R",
+          "mesh": "Armor_Lower_Greave_KneeLame_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 2214,
+          "vertexCount": 316,
+          "indexStart": 8904,
+          "indexCount": 1272
+        },
+        {
+          "node": "Armor_Lower_Greave_Shield_L",
+          "mesh": "Armor_Lower_Greave_Shield_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 2530,
+          "vertexCount": 556,
+          "indexStart": 10176,
+          "indexCount": 2232
+        },
+        {
+          "node": "Armor_Lower_Greave_Shield_R",
+          "mesh": "Armor_Lower_Greave_Shield_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 3086,
+          "vertexCount": 556,
+          "indexStart": 12408,
+          "indexCount": 2232
+        },
+        {
+          "node": "Armor_Lower_Kneecop_L",
+          "mesh": "Armor_Lower_Kneecop_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 3642,
+          "vertexCount": 448,
+          "indexStart": 14640,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Kneecop_R",
+          "mesh": "Armor_Lower_Kneecop_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 4090,
+          "vertexCount": 448,
+          "indexStart": 16440,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 4538,
+          "vertexCount": 256,
+          "indexStart": 18240,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 4794,
+          "vertexCount": 256,
+          "indexStart": 19272,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 5050,
+          "vertexCount": 256,
+          "indexStart": 20304,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 5306,
+          "vertexCount": 256,
+          "indexStart": 21336,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_L",
+          "mesh": "Armor_Lower_Sabaton_Instep_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 5562,
+          "vertexCount": 256,
+          "indexStart": 22368,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_R",
+          "mesh": "Armor_Lower_Sabaton_Instep_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 5818,
+          "vertexCount": 256,
+          "indexStart": 23400,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_L",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 6074,
+          "vertexCount": 256,
+          "indexStart": 24432,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_R",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 6330,
+          "vertexCount": 256,
+          "indexStart": 25464,
+          "indexCount": 1032
+        },
+        {
+          "node": "Armor_Lower_Tasset_L",
+          "mesh": "Armor_Lower_Tasset_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 6586,
+          "vertexCount": 436,
+          "indexStart": 26496,
+          "indexCount": 1752
+        },
+        {
+          "node": "Armor_Lower_Tasset_R",
+          "mesh": "Armor_Lower_Tasset_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 7022,
+          "vertexCount": 436,
+          "indexStart": 28248,
+          "indexCount": 1752
+        }
+      ],
+      "nodeIndex": 66
+    },
+    "MarshalBatch_10_10": {
+      "material": 10,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 20524,
+      "indexCount": 115392,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Cuisse_L",
+          "mesh": "Armor_Lower_Cuisse_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 0,
+          "vertexCount": 1435,
+          "indexStart": 0,
+          "indexCount": 8160
+        },
+        {
+          "node": "Armor_Lower_Cuisse_R",
+          "mesh": "Armor_Lower_Cuisse_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 1435,
+          "vertexCount": 1435,
+          "indexStart": 8160,
+          "indexCount": 8160
+        },
+        {
+          "node": "Armor_Lower_Fauld_Center",
+          "mesh": "Armor_Lower_Fauld_CenterMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 2870,
+          "vertexCount": 980,
+          "indexStart": 16320,
+          "indexCount": 5472
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_L",
+          "mesh": "Armor_Lower_Greave_AnkleLame_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 3850,
+          "vertexCount": 703,
+          "indexStart": 21792,
+          "indexCount": 3888
+        },
+        {
+          "node": "Armor_Lower_Greave_AnkleLame_R",
+          "mesh": "Armor_Lower_Greave_AnkleLame_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 4553,
+          "vertexCount": 703,
+          "indexStart": 25680,
+          "indexCount": 3888
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_L",
+          "mesh": "Armor_Lower_Greave_KneeLame_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 5256,
+          "vertexCount": 703,
+          "indexStart": 29568,
+          "indexCount": 3888
+        },
+        {
+          "node": "Armor_Lower_Greave_KneeLame_R",
+          "mesh": "Armor_Lower_Greave_KneeLame_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 5959,
+          "vertexCount": 703,
+          "indexStart": 33456,
+          "indexCount": 3888
+        },
+        {
+          "node": "Armor_Lower_Greave_Shield_L",
+          "mesh": "Armor_Lower_Greave_Shield_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 6662,
+          "vertexCount": 2295,
+          "indexStart": 37344,
+          "indexCount": 13200
+        },
+        {
+          "node": "Armor_Lower_Greave_Shield_R",
+          "mesh": "Armor_Lower_Greave_Shield_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 8957,
+          "vertexCount": 2295,
+          "indexStart": 50544,
+          "indexCount": 13200
+        },
+        {
+          "node": "Armor_Lower_Kneecop_L",
+          "mesh": "Armor_Lower_Kneecop_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 11252,
+          "vertexCount": 1485,
+          "indexStart": 63744,
+          "indexCount": 8448
+        },
+        {
+          "node": "Armor_Lower_Kneecop_R",
+          "mesh": "Armor_Lower_Kneecop_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 12737,
+          "vertexCount": 1485,
+          "indexStart": 72192,
+          "indexCount": 8448
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 14222,
+          "vertexCount": 429,
+          "indexStart": 80640,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 14651,
+          "vertexCount": 429,
+          "indexStart": 82944,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 15080,
+          "vertexCount": 429,
+          "indexStart": 85248,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 15509,
+          "vertexCount": 429,
+          "indexStart": 87552,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_L",
+          "mesh": "Armor_Lower_Sabaton_Instep_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 15938,
+          "vertexCount": 429,
+          "indexStart": 89856,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_R",
+          "mesh": "Armor_Lower_Sabaton_Instep_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 16367,
+          "vertexCount": 429,
+          "indexStart": 92160,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_L",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 16796,
+          "vertexCount": 429,
+          "indexStart": 94464,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_R",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 17225,
+          "vertexCount": 429,
+          "indexStart": 96768,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Lower_Tasset_L",
+          "mesh": "Armor_Lower_Tasset_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 17654,
+          "vertexCount": 1435,
+          "indexStart": 99072,
+          "indexCount": 8160
+        },
+        {
+          "node": "Armor_Lower_Tasset_R",
+          "mesh": "Armor_Lower_Tasset_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 19089,
+          "vertexCount": 1435,
+          "indexStart": 107232,
+          "indexCount": 8160
+        }
+      ],
+      "nodeIndex": 67
+    },
+    "MarshalBatch_11_11": {
+      "material": 11,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 3420,
+      "indexCount": 19284,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Fauld_Center",
+          "mesh": "Armor_Lower_Fauld_CenterMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 846,
+          "indexStart": 0,
+          "indexCount": 4692
+        },
+        {
+          "node": "Armor_Lower_Tasset_L",
+          "mesh": "Armor_Lower_Tasset_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 846,
+          "vertexCount": 1287,
+          "indexStart": 4692,
+          "indexCount": 7296
+        },
+        {
+          "node": "Armor_Lower_Tasset_R",
+          "mesh": "Armor_Lower_Tasset_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 2133,
+          "vertexCount": 1287,
+          "indexStart": 11988,
+          "indexCount": 7296
+        }
+      ],
+      "nodeIndex": 68
+    },
+    "MarshalBatch_12_12": {
+      "material": 12,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 4214,
+      "indexCount": 24192,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Greave_Shield_L",
+          "mesh": "Armor_Lower_Greave_Shield_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 2107,
+          "indexStart": 0,
+          "indexCount": 12096
+        },
+        {
+          "node": "Armor_Lower_Greave_Shield_R",
+          "mesh": "Armor_Lower_Greave_Shield_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 2107,
+          "vertexCount": 2107,
+          "indexStart": 12096,
+          "indexCount": 12096
+        }
+      ],
+      "nodeIndex": 69
+    },
+    "MarshalBatch_13_13": {
+      "material": 13,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2666,
+      "indexCount": 15120,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Kneecop_L",
+          "mesh": "Armor_Lower_Kneecop_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 1333,
+          "indexStart": 0,
+          "indexCount": 7560
+        },
+        {
+          "node": "Armor_Lower_Kneecop_R",
+          "mesh": "Armor_Lower_Kneecop_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1333,
+          "vertexCount": 1333,
+          "indexStart": 7560,
+          "indexCount": 7560
+        }
+      ],
+      "nodeIndex": 70
+    },
+    "MarshalBatch_14_14": {
+      "material": 14,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2728,
+      "indexCount": 14400,
+      "sourceRanges": [
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 341,
+          "indexStart": 0,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_A_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_A_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 341,
+          "vertexCount": 341,
+          "indexStart": 1800,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_L",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 682,
+          "vertexCount": 341,
+          "indexStart": 3600,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Articulation_B_R",
+          "mesh": "Armor_Lower_Sabaton_Articulation_B_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1023,
+          "vertexCount": 341,
+          "indexStart": 5400,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_L",
+          "mesh": "Armor_Lower_Sabaton_Instep_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1364,
+          "vertexCount": 341,
+          "indexStart": 7200,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_Instep_R",
+          "mesh": "Armor_Lower_Sabaton_Instep_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1705,
+          "vertexCount": 341,
+          "indexStart": 9000,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_L",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 2046,
+          "vertexCount": 341,
+          "indexStart": 10800,
+          "indexCount": 1800
+        },
+        {
+          "node": "Armor_Lower_Sabaton_RoundedToe_R",
+          "mesh": "Armor_Lower_Sabaton_RoundedToe_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 2387,
+          "vertexCount": 341,
+          "indexStart": 12600,
+          "indexCount": 1800
+        }
+      ],
+      "nodeIndex": 71
+    },
+    "MarshalBatch_15_15": {
+      "material": 15,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 638,
+      "indexCount": 3384,
+      "sourceRanges": [
+        {
+          "node": "Armor_Torso_Sash_Main",
+          "mesh": "Armor_Torso_Sash_Main formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 429,
+          "indexStart": 0,
+          "indexCount": 2304
+        },
+        {
+          "node": "Armor_Torso_Sash_Tail",
+          "mesh": "Armor_Torso_Sash_Tail formed shell",
+          "sourcePrimitive": 0,
+          "vertexStart": 429,
+          "vertexCount": 209,
+          "indexStart": 2304,
+          "indexCount": 1080
+        }
+      ],
+      "nodeIndex": 72
+    },
+    "Body_ClothedSkin": {
+      "material": 16,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "TEXCOORD_1",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 25672,
+      "indexCount": 99180,
+      "sourceRanges": [
+        {
+          "node": "Body_ClothedSkin",
+          "mesh": "female_v006lowresUV.004",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 25672,
+          "indexStart": 0,
+          "indexCount": 99180
+        }
+      ],
+      "nodeIndex": 73
+    },
+    "MarshalBatch_17_17": {
+      "material": 17,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 320,
+      "indexCount": 960,
+      "sourceRanges": [
+        {
+          "node": "Character_Cloak_Clasp_L",
+          "mesh": "Character_Cloak_Clasp_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 160,
+          "indexStart": 0,
+          "indexCount": 480
+        },
+        {
+          "node": "Character_Cloak_Clasp_R",
+          "mesh": "Character_Cloak_Clasp_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 160,
+          "vertexCount": 160,
+          "indexStart": 480,
+          "indexCount": 480
+        }
+      ],
+      "nodeIndex": 74
+    },
+    "MarshalBatch_18_18": {
+      "material": 18,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 384,
+      "indexCount": 1536,
+      "sourceRanges": [
+        {
+          "node": "Character_Cloak_Clasp_L",
+          "mesh": "Character_Cloak_Clasp_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 160,
+          "indexStart": 0,
+          "indexCount": 720
+        },
+        {
+          "node": "Character_Cloak_Clasp_R",
+          "mesh": "Character_Cloak_Clasp_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 160,
+          "vertexCount": 160,
+          "indexStart": 720,
+          "indexCount": 720
+        },
+        {
+          "node": "Character_Cloak_ClaspSun_L",
+          "mesh": "Character_Cloak_ClaspSun_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 320,
+          "vertexCount": 32,
+          "indexStart": 1440,
+          "indexCount": 48
+        },
+        {
+          "node": "Character_Cloak_ClaspSun_R",
+          "mesh": "Character_Cloak_ClaspSun_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 352,
+          "vertexCount": 32,
+          "indexStart": 1488,
+          "indexCount": 48
+        }
+      ],
+      "nodeIndex": 75
+    },
+    "MarshalBatch_19_19": {
+      "material": 19,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2300,
+      "indexCount": 12960,
+      "sourceRanges": [
+        {
+          "node": "Character_Cloak_ShoulderFold_L",
+          "mesh": "Character_Cloak_ShoulderFold_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 1150,
+          "indexStart": 0,
+          "indexCount": 6480
+        },
+        {
+          "node": "Character_Cloak_ShoulderFold_R",
+          "mesh": "Character_Cloak_ShoulderFold_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1150,
+          "vertexCount": 1150,
+          "indexStart": 6480,
+          "indexCount": 6480
+        }
+      ],
+      "nodeIndex": 76
+    },
+    "MarshalBatch_20_20": {
+      "material": 20,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2300,
+      "indexCount": 12960,
+      "sourceRanges": [
+        {
+          "node": "Character_Cloak_ShoulderFold_L",
+          "mesh": "Character_Cloak_ShoulderFold_LMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 1150,
+          "indexStart": 0,
+          "indexCount": 6480
+        },
+        {
+          "node": "Character_Cloak_ShoulderFold_R",
+          "mesh": "Character_Cloak_ShoulderFold_RMesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 1150,
+          "vertexCount": 1150,
+          "indexStart": 6480,
+          "indexCount": 6480
+        }
+      ],
+      "nodeIndex": 77
+    },
+    "MarshalBatch_21_21": {
+      "material": 21,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 552,
+      "indexCount": 1656,
+      "sourceRanges": [
+        {
+          "node": "Character_Cloak_ShoulderFold_L",
+          "mesh": "Character_Cloak_ShoulderFold_LMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 0,
+          "vertexCount": 276,
+          "indexStart": 0,
+          "indexCount": 828
+        },
+        {
+          "node": "Character_Cloak_ShoulderFold_R",
+          "mesh": "Character_Cloak_ShoulderFold_RMesh",
+          "sourcePrimitive": 2,
+          "vertexStart": 276,
+          "vertexCount": 276,
+          "indexStart": 828,
+          "indexCount": 828
+        }
+      ],
+      "nodeIndex": 78
+    },
+    "MarshalBatch_24_22": {
+      "material": 24,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 867,
+      "indexCount": 3672,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Pouch_0_BeltLoop",
+          "mesh": "Cube.093",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 131,
+          "indexStart": 0,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Pouch_0_Flap",
+          "mesh": "Cube.092",
+          "sourcePrimitive": 0,
+          "vertexStart": 131,
+          "vertexCount": 131,
+          "indexStart": 564,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Pouch_1_BeltLoop",
+          "mesh": "Cube.096",
+          "sourcePrimitive": 0,
+          "vertexStart": 262,
+          "vertexCount": 131,
+          "indexStart": 1128,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Pouch_1_Flap",
+          "mesh": "Cube.095",
+          "sourcePrimitive": 0,
+          "vertexStart": 393,
+          "vertexCount": 131,
+          "indexStart": 1692,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Seal_Tie",
+          "mesh": "Character_Historian_Seal_Tie",
+          "sourcePrimitive": 0,
+          "vertexStart": 524,
+          "vertexCount": 27,
+          "indexStart": 2256,
+          "indexCount": 96
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspStrap_0",
+          "mesh": "Cube.087",
+          "sourcePrimitive": 0,
+          "vertexStart": 551,
+          "vertexCount": 131,
+          "indexStart": 2352,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspStrap_1",
+          "mesh": "Cube.089",
+          "sourcePrimitive": 0,
+          "vertexStart": 682,
+          "vertexCount": 131,
+          "indexStart": 2916,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_Harness_0",
+          "mesh": "Character_Historian_Tome_Harness_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 813,
+          "vertexCount": 27,
+          "indexStart": 3480,
+          "indexCount": 96
+        },
+        {
+          "node": "Character_Historian_Tome_Harness_1",
+          "mesh": "Character_Historian_Tome_Harness_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 840,
+          "vertexCount": 27,
+          "indexStart": 3576,
+          "indexCount": 96
+        }
+      ],
+      "nodeIndex": 79
+    },
+    "MarshalBatch_25_23": {
+      "material": 25,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 4219,
+      "indexCount": 17736,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Pouch_0_Clasp",
+          "mesh": "Sphere.012",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 480,
+          "indexStart": 0,
+          "indexCount": 672
+        },
+        {
+          "node": "Character_Historian_Pouch_1_Clasp",
+          "mesh": "Sphere.013",
+          "sourcePrimitive": 0,
+          "vertexStart": 480,
+          "vertexCount": 480,
+          "indexStart": 672,
+          "indexCount": 672
+        },
+        {
+          "node": "Character_Historian_Seal_Stamp",
+          "mesh": "Character_Historian_Seal_Stamp",
+          "sourcePrimitive": 0,
+          "vertexStart": 960,
+          "vertexCount": 297,
+          "indexStart": 1344,
+          "indexCount": 1536
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspPlate_0",
+          "mesh": "Cube.088",
+          "sourcePrimitive": 0,
+          "vertexStart": 1257,
+          "vertexCount": 131,
+          "indexStart": 2880,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspPlate_1",
+          "mesh": "Cube.090",
+          "sourcePrimitive": 0,
+          "vertexStart": 1388,
+          "vertexCount": 131,
+          "indexStart": 3444,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspWrap_0",
+          "mesh": "Character_Historian_Tome_ClaspWrap_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 1519,
+          "vertexCount": 36,
+          "indexStart": 4008,
+          "indexCount": 144
+        },
+        {
+          "node": "Character_Historian_Tome_ClaspWrap_1",
+          "mesh": "Character_Historian_Tome_ClaspWrap_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 1555,
+          "vertexCount": 36,
+          "indexStart": 4152,
+          "indexCount": 144
+        },
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_5",
+          "mesh": "Character_Historian_Tome_SpineBand_-0.072",
+          "sourcePrimitive": 0,
+          "vertexStart": 1591,
+          "vertexCount": 2034,
+          "indexStart": 4296,
+          "indexCount": 10368
+        },
+        {
+          "node": "Character_Historian_Tome_HarnessRing_0",
+          "mesh": "Character_Historian_Tome_HarnessRing_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 3625,
+          "vertexCount": 297,
+          "indexStart": 14664,
+          "indexCount": 1536
+        },
+        {
+          "node": "Character_Historian_Tome_HarnessRing_1",
+          "mesh": "Character_Historian_Tome_HarnessRing_1",
+          "sourcePrimitive": 0,
+          "vertexStart": 3922,
+          "vertexCount": 297,
+          "indexStart": 16200,
+          "indexCount": 1536
+        }
+      ],
+      "nodeIndex": 80
+    },
+    "MarshalBatch_26_24": {
+      "material": 26,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 524,
+      "indexCount": 2256,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Pouch_0_Gusset",
+          "mesh": "Cube.091",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 131,
+          "indexStart": 0,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Pouch_1_Gusset",
+          "mesh": "Cube.094",
+          "sourcePrimitive": 0,
+          "vertexStart": 131,
+          "vertexCount": 131,
+          "indexStart": 564,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_BackBoard",
+          "mesh": "Cube.001",
+          "sourcePrimitive": 0,
+          "vertexStart": 262,
+          "vertexCount": 131,
+          "indexStart": 1128,
+          "indexCount": 564
+        },
+        {
+          "node": "Character_Historian_Tome_FrontBoard",
+          "mesh": "Cube.002",
+          "sourcePrimitive": 0,
+          "vertexStart": 393,
+          "vertexCount": 131,
+          "indexStart": 1692,
+          "indexCount": 564
+        }
+      ],
+      "nodeIndex": 81
+    },
+    "MarshalBatch_27_25": {
+      "material": 27,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 1740,
+      "indexCount": 3264,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Pouch_0_Stitch",
+          "mesh": "Character_Historian_Pouch_0_Stitch",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 45,
+          "indexStart": 0,
+          "indexCount": 192
+        },
+        {
+          "node": "Character_Historian_Pouch_1_Stitch",
+          "mesh": "Character_Historian_Pouch_1_Stitch",
+          "sourcePrimitive": 0,
+          "vertexStart": 45,
+          "vertexCount": 45,
+          "indexStart": 192,
+          "indexCount": 192
+        },
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_6",
+          "mesh": "Sphere",
+          "sourcePrimitive": 0,
+          "vertexStart": 90,
+          "vertexCount": 1650,
+          "indexStart": 384,
+          "indexCount": 2880
+        }
+      ],
+      "nodeIndex": 82
+    },
+    "MarshalBatch_24_26": {
+      "material": 24,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 96,
+      "indexCount": 144,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_PouchAnchor_0",
+          "mesh": "Character_Historian_PouchAnchor_0Mesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 24,
+          "indexStart": 0,
+          "indexCount": 36
+        },
+        {
+          "node": "Character_Historian_PouchAnchor_1",
+          "mesh": "Character_Historian_PouchAnchor_1Mesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 24,
+          "vertexCount": 24,
+          "indexStart": 36,
+          "indexCount": 36
+        },
+        {
+          "node": "Character_Historian_Tome_HarnessAnchor_L",
+          "mesh": "Character_Historian_Tome_HarnessAnchor_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 48,
+          "vertexCount": 24,
+          "indexStart": 72,
+          "indexCount": 36
+        },
+        {
+          "node": "Character_Historian_Tome_HarnessAnchor_R",
+          "mesh": "Character_Historian_Tome_HarnessAnchor_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 72,
+          "vertexCount": 24,
+          "indexStart": 108,
+          "indexCount": 36
+        }
+      ],
+      "nodeIndex": 83
+    },
+    "Character_Historian_Seal_Wax": {
+      "material": 28,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 144,
+      "indexCount": 276,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Seal_Wax",
+          "mesh": "Cylinder",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 144,
+          "indexStart": 0,
+          "indexCount": 276
+        }
+      ],
+      "nodeIndex": 84
+    },
+    "Character_Historian_Tome_DetailAtlas_0": {
+      "material": 29,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 238,
+      "indexCount": 612,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_0",
+          "mesh": "Cube.003",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 238,
+          "indexStart": 0,
+          "indexCount": 612
+        }
+      ],
+      "nodeIndex": 85
+    },
+    "Character_Historian_Tome_DetailAtlas_1": {
+      "material": 30,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 224,
+      "indexCount": 576,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_1",
+          "mesh": "Cube.004",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 224,
+          "indexStart": 0,
+          "indexCount": 576
+        }
+      ],
+      "nodeIndex": 86
+    },
+    "Character_Historian_Tome_DetailAtlas_2": {
+      "material": 31,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 252,
+      "indexCount": 648,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_2",
+          "mesh": "Cube.005",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 252,
+          "indexStart": 0,
+          "indexCount": 648
+        }
+      ],
+      "nodeIndex": 87
+    },
+    "Character_Historian_Tome_DetailAtlas_3": {
+      "material": 32,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 238,
+      "indexCount": 612,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_3",
+          "mesh": "Cube.008",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 238,
+          "indexStart": 0,
+          "indexCount": 612
+        }
+      ],
+      "nodeIndex": 88
+    },
+    "Character_Historian_Tome_DetailAtlas_4": {
+      "material": 33,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 224,
+      "indexCount": 576,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_DetailAtlas_4",
+          "mesh": "Cube.011",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 224,
+          "indexStart": 0,
+          "indexCount": 576
+        }
+      ],
+      "nodeIndex": 89
+    },
+    "Character_Historian_Tome_Pages": {
+      "material": 34,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 131,
+      "indexCount": 564,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_Pages",
+          "mesh": "Cube",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 131,
+          "indexStart": 0,
+          "indexCount": 564
+        }
+      ],
+      "nodeIndex": 90
+    },
+    "Character_Historian_Tome_RolledSpine": {
+      "material": 26,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 34,
+      "indexCount": 186,
+      "sourceRanges": [
+        {
+          "node": "Character_Historian_Tome_RolledSpine",
+          "mesh": "Character_Historian_Tome_RolledSpineMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 34,
+          "indexStart": 0,
+          "indexCount": 186
+        }
+      ],
+      "nodeIndex": 91
+    },
+    "Garment_Trousers_Mat35_35": {
+      "material": 35,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 3567,
+      "indexCount": 20988,
+      "sourceRanges": [
+        {
+          "node": "Garment_Trousers",
+          "mesh": "Garment_Trousers_Mesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 3567,
+          "indexStart": 0,
+          "indexCount": 20988
+        }
+      ],
+      "nodeIndex": 92
+    },
+    "Garment_Trousers_Mat36_36": {
+      "material": 36,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 560,
+      "indexCount": 840,
+      "sourceRanges": [
+        {
+          "node": "Garment_Trousers",
+          "mesh": "Garment_Trousers_Mesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 560,
+          "indexStart": 0,
+          "indexCount": 840
+        }
+      ],
+      "nodeIndex": 93
+    },
+    "Garment_Tunic_Mat37_37": {
+      "material": 37,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 9219,
+      "indexCount": 53586,
+      "sourceRanges": [
+        {
+          "node": "Garment_Tunic",
+          "mesh": "Garment_Tunic_Mesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 9219,
+          "indexStart": 0,
+          "indexCount": 53586
+        }
+      ],
+      "nodeIndex": 94
+    },
+    "Garment_Tunic_Mat38_38": {
+      "material": 38,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 1136,
+      "indexCount": 1704,
+      "sourceRanges": [
+        {
+          "node": "Garment_Tunic",
+          "mesh": "Garment_Tunic_Mesh",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 1136,
+          "indexStart": 0,
+          "indexCount": 1704
+        }
+      ],
+      "nodeIndex": 95
+    },
+    "MarshalBatch_39_39": {
+      "material": 39,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 670,
+      "indexCount": 4008,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Belt_Clasp",
+          "mesh": "Marshal_Regalia_Belt_ClaspMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 640,
+          "indexStart": 0,
+          "indexCount": 3840
+        },
+        {
+          "node": "Marshal_Regalia_Belt_ClaspTongue",
+          "mesh": "Marshal_Regalia_Belt_ClaspTongueMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 640,
+          "vertexCount": 30,
+          "indexStart": 3840,
+          "indexCount": 168
+        }
+      ],
+      "nodeIndex": 96
+    },
+    "MarshalBatch_40_40": {
+      "material": 40,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 480,
+      "indexCount": 1920,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Belt_Edge_Lower",
+          "mesh": "Marshal_Regalia_Belt_Edge_LowerMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 240,
+          "indexStart": 0,
+          "indexCount": 960
+        },
+        {
+          "node": "Marshal_Regalia_Belt_Edge_Upper",
+          "mesh": "Marshal_Regalia_Belt_Edge_UpperMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 240,
+          "vertexCount": 240,
+          "indexStart": 960,
+          "indexCount": 960
+        }
+      ],
+      "nodeIndex": 97
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "material": 41,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 320,
+      "indexCount": 1440,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Belt_Main",
+          "mesh": "Marshal_Regalia_Belt_MainMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 320,
+          "indexStart": 0,
+          "indexCount": 1440
+        }
+      ],
+      "nodeIndex": 98
+    },
+    "MarshalBatch_42_42": {
+      "material": 42,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 1600,
+      "indexCount": 6720,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Boots_Cuff_L",
+          "mesh": "Marshal_Regalia_Boots_Cuff_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 240,
+          "indexStart": 0,
+          "indexCount": 960
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Cuff_R",
+          "mesh": "Marshal_Regalia_Boots_Cuff_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 240,
+          "vertexCount": 240,
+          "indexStart": 960,
+          "indexCount": 960
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Strap_L",
+          "mesh": "Marshal_Regalia_Boots_Strap_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 480,
+          "vertexCount": 320,
+          "indexStart": 1920,
+          "indexCount": 1440
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Strap_R",
+          "mesh": "Marshal_Regalia_Boots_Strap_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 800,
+          "vertexCount": 320,
+          "indexStart": 3360,
+          "indexCount": 1440
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Welt_L",
+          "mesh": "Marshal_Regalia_Boots_Welt_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1120,
+          "vertexCount": 240,
+          "indexStart": 4800,
+          "indexCount": 960
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Welt_R",
+          "mesh": "Marshal_Regalia_Boots_Welt_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1360,
+          "vertexCount": 240,
+          "indexStart": 5760,
+          "indexCount": 960
+        }
+      ],
+      "nodeIndex": 99
+    },
+    "MarshalBatch_43_43": {
+      "material": 43,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 640,
+      "indexCount": 3816,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Boots_Sole_L",
+          "mesh": "Marshal_Regalia_Boots_Sole_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 320,
+          "indexStart": 0,
+          "indexCount": 1908
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Sole_R",
+          "mesh": "Marshal_Regalia_Boots_Sole_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 320,
+          "vertexCount": 320,
+          "indexStart": 1908,
+          "indexCount": 1908
+        }
+      ],
+      "nodeIndex": 100
+    },
+    "MarshalBatch_44_44": {
+      "material": 44,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 3680,
+      "indexCount": 21120,
+      "sourceRanges": [
+        {
+          "node": "Marshal_Regalia_Boots_Upper_L",
+          "mesh": "Marshal_Regalia_Boots_Upper_LMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 1840,
+          "indexStart": 0,
+          "indexCount": 10560
+        },
+        {
+          "node": "Marshal_Regalia_Boots_Upper_R",
+          "mesh": "Marshal_Regalia_Boots_Upper_RMesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 1840,
+          "vertexCount": 1840,
+          "indexStart": 10560,
+          "indexCount": 10560
+        }
+      ],
+      "nodeIndex": 101
+    },
+    "MarshalBatch_45_45": {
+      "material": 45,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 10689,
+      "indexCount": 36648,
+      "sourceRanges": [
+        {
+          "node": "Character_Beard_V11_ArticulatedTufts",
+          "mesh": "Character_Beard_V11_ArticulatedTufts editable cards",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 4851,
+          "indexStart": 0,
+          "indexCount": 16632
+        },
+        {
+          "node": "Character_Beard_V11_MoustacheTufts",
+          "mesh": "Character_Beard_V11_MoustacheTufts editable cards",
+          "sourcePrimitive": 0,
+          "vertexStart": 4851,
+          "vertexCount": 3486,
+          "indexStart": 16632,
+          "indexCount": 11952
+        },
+        {
+          "node": "Character_Hair_V11_BrowTufts",
+          "mesh": "Character_Hair_V11_BrowTufts editable cards",
+          "sourcePrimitive": 0,
+          "vertexStart": 8337,
+          "vertexCount": 2352,
+          "indexStart": 28584,
+          "indexCount": 8064
+        }
+      ],
+      "nodeIndex": 102
+    },
+    "Character_Hair_V11_CurvedLayeredCards": {
+      "material": 46,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 24735,
+      "indexCount": 91896,
+      "sourceRanges": [
+        {
+          "node": "Character_Hair_V11_CurvedLayeredCards",
+          "mesh": "V11 curved layered card mesh",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 24735,
+          "indexStart": 0,
+          "indexCount": 91896
+        }
+      ],
+      "nodeIndex": 103
+    },
+    "Character_Hair_V11_EdgeFringe": {
+      "material": 47,
+      "attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 3399,
+      "indexCount": 16578,
+      "sourceRanges": [
+        {
+          "node": "Character_Hair_V11_EdgeFringe",
+          "mesh": "V11 sparse short feathered edge",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 3399,
+          "indexStart": 0,
+          "indexCount": 16578
+        }
+      ],
+      "nodeIndex": 104
+    },
+    "Character_Hair_V11_RecessedCoverage": {
+      "material": 48,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TANGENT",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 3146,
+      "indexCount": 18000,
+      "sourceRanges": [
+        {
+          "node": "Character_Hair_V11_RecessedCoverage",
+          "mesh": "V11 recessed scalp strand coverage",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 3146,
+          "indexStart": 0,
+          "indexCount": 18000
+        }
+      ],
+      "nodeIndex": 105
+    },
+    "MarshalBatch_50_49": {
+      "material": 50,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 55340,
+      "indexCount": 306384,
+      "sourceRanges": [
+        {
+          "node": "V10_HeadB_ElderDonor",
+          "mesh": "Mesh_0",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 54326,
+          "indexStart": 0,
+          "indexCount": 301824
+        },
+        {
+          "node": "Character_NeckBridge_V12",
+          "mesh": "V12 exact weighted neck ring bridge",
+          "sourcePrimitive": 0,
+          "vertexStart": 54326,
+          "vertexCount": 1014,
+          "indexStart": 301824,
+          "indexCount": 4560
+        }
+      ],
+      "nodeIndex": 106
+    },
+    "MarshalBatch_51_50": {
+      "material": 51,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 2162,
+      "indexCount": 12528,
+      "sourceRanges": [
+        {
+          "node": "V10_HeadB_Eye_L",
+          "mesh": "Independent anatomical eyeball",
+          "sourcePrimitive": 0,
+          "vertexStart": 0,
+          "vertexCount": 1081,
+          "indexStart": 0,
+          "indexCount": 6264
+        },
+        {
+          "node": "V10_HeadB_Eye_R",
+          "mesh": "Independent anatomical eyeball.001",
+          "sourcePrimitive": 0,
+          "vertexStart": 1081,
+          "vertexCount": 1081,
+          "indexStart": 6264,
+          "indexCount": 6264
+        }
+      ],
+      "nodeIndex": 107
+    },
+    "MarshalBatch_52_51": {
+      "material": 52,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 288,
+      "indexCount": 864,
+      "sourceRanges": [
+        {
+          "node": "V10_HeadB_Eye_L",
+          "mesh": "Independent anatomical eyeball",
+          "sourcePrimitive": 1,
+          "vertexStart": 0,
+          "vertexCount": 144,
+          "indexStart": 0,
+          "indexCount": 432
+        },
+        {
+          "node": "V10_HeadB_Eye_R",
+          "mesh": "Independent anatomical eyeball.001",
+          "sourcePrimitive": 1,
+          "vertexStart": 144,
+          "vertexCount": 144,
+          "indexStart": 432,
+          "indexCount": 432
+        }
+      ],
+      "nodeIndex": 108
+    },
+    "MarshalBatch_53_52": {
+      "material": 53,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 720,
+      "indexCount": 3456,
+      "sourceRanges": [
+        {
+          "node": "V10_HeadB_Eye_L",
+          "mesh": "Independent anatomical eyeball",
+          "sourcePrimitive": 2,
+          "vertexStart": 0,
+          "vertexCount": 360,
+          "indexStart": 0,
+          "indexCount": 1728
+        },
+        {
+          "node": "V10_HeadB_Eye_R",
+          "mesh": "Independent anatomical eyeball.001",
+          "sourcePrimitive": 2,
+          "vertexStart": 360,
+          "vertexCount": 360,
+          "indexStart": 1728,
+          "indexCount": 1728
+        }
+      ],
+      "nodeIndex": 109
+    },
+    "MarshalBatch_54_53": {
+      "material": 54,
+      "attributes": [
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "WEIGHTS_0"
+      ],
+      "vertexCount": 578,
+      "indexCount": 3024,
+      "sourceRanges": [
+        {
+          "node": "V10_HeadB_Eye_L",
+          "mesh": "Independent anatomical eyeball",
+          "sourcePrimitive": 3,
+          "vertexStart": 0,
+          "vertexCount": 289,
+          "indexStart": 0,
+          "indexCount": 1512
+        },
+        {
+          "node": "V10_HeadB_Eye_R",
+          "mesh": "Independent anatomical eyeball.001",
+          "sourcePrimitive": 3,
+          "vertexStart": 289,
+          "vertexCount": 289,
+          "indexStart": 1512,
+          "indexCount": 1512
+        }
+      ],
+      "nodeIndex": 110
+    }
+  },
+  "images": [
+    {
+      "source": 0,
+      "name": "armor_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "946cbe446d2968499c3be4397328a4214306173507c7bbc595b7e040ae996549",
+      "bytes": 171665
+    },
+    {
+      "source": 1,
+      "name": "obsidian_color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "b602f306cff9df36c68b145f49d0e0d3bce24e93e8573a764667115a5c50586f",
+      "bytes": 152371
+    },
+    {
+      "source": 2,
+      "name": "bronze_rough",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "295ea51c7627771c867b92b12d481f252537370e316c2f5735aee044dc23ee02",
+      "bytes": 961996
+    },
+    {
+      "source": 3,
+      "name": "gold_rough",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "b46830fcac922048a58e121de8e07c6c85197b9367210260f3fb99b5b231c9f2",
+      "bytes": 962166
+    },
+    {
+      "source": 4,
+      "name": "GAUNTLET steel microforge normal 256",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "25e99ed542ae6d08b2b8c5ccbc86c12f904281bd3c3349225d1436700e0fb79e",
+      "bytes": 112719
+    },
+    {
+      "source": 5,
+      "name": "GAUNTLET hide grain normal 256",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "fa68eb0a4a05e93c6878a0e6cab80c8e8dc5cd72d92c0f0e854549ea205a89fa",
+      "bytes": 132735
+    },
+    {
+      "source": 6,
+      "name": "cuisse-color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "94dcd6bcd1b046dbcddde38cb2889c7d738376bba8f34e57474c893bccb76d32",
+      "bytes": 239086
+    },
+    {
+      "source": 7,
+      "name": "forged-rough",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "c23ac63b431381d0f78ae7af7a0ba64087744104d6be03410f8a03865b1c83fd",
+      "bytes": 802035
+    },
+    {
+      "source": 8,
+      "name": "aged-brass-color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "6833ad9fd703dad530efad62c63a08de8d852cee0faad3d418b2b69a27c3bb6c",
+      "bytes": 221033
+    },
+    {
+      "source": 9,
+      "name": "obsidian_rough",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "6b50803270895e4fdf59fb6f7b4657535eab351b6094f05f6c5b8da9f282662a",
+      "bytes": 782257
+    },
+    {
+      "source": 11,
+      "name": "greave-color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "bfd5d02aff6e9323d09bd60a37f46228efca3049fd3a57ac5fec8120fbb40aa1",
+      "bytes": 246750
+    },
+    {
+      "source": 12,
+      "name": "knee-color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "6b593dfbf23502e88324f2eb9d04b1662669a9cc1bb4f3108bdf6558b0c2ab0b",
+      "bytes": 244453
+    },
+    {
+      "source": 13,
+      "name": "sabatons-color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "103029b6e448ae3e5ee9b8d142fd3ceade424fa2c2e48104a473c22131d4410d",
+      "bytes": 212644
+    },
+    {
+      "source": 14,
+      "name": "red_color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "ce85750222beb2bf88540ed0aed8dbdadb608e0508e39f8c1625251c77a1169a",
+      "bytes": 240132
+    },
+    {
+      "source": 15,
+      "name": "leather_rough",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "35b2e3874812dc409863730c01edbcc9752f6020c0aa5ba68fab9436c9d4669d",
+      "bytes": 960779
+    },
+    {
+      "source": 16,
+      "name": "bronze_color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "50da5bca1b604c996983f0bfaf3e1de1f48d1f3eed737c13a978634a59469bd5",
+      "bytes": 222283
+    },
+    {
+      "source": 17,
+      "name": "gold_color",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "8813b63aff852185f392b4f0aa43977354dfcfbc7540cd242507664fec6f3142",
+      "bytes": 239505
+    },
+    {
+      "source": 18,
+      "name": "wool-normal",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "39550387a40f1610d5b19276887a5981987739e0c1062557ade1753c69fd3b3c",
+      "bytes": 304699
+    },
+    {
+      "source": 19,
+      "name": "oxblood-color",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "60795f26370ccd54e0644905669c68fd25b6ecb0859ddc8a59f8228ddb19f13a",
+      "bytes": 443351
+    },
+    {
+      "source": 20,
+      "name": "wool-rough",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "43bba7c4d83a260301b389e7932088677d7d4807ed074128c6719ae83c6aba28",
+      "bytes": 1159298
+    },
+    {
+      "source": 21,
+      "name": "lining-color",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "f3e2cd52b42f724396344e84e39aa1c51f2bd748be536ecdc48d0810225a0ccc",
+      "bytes": 214306
+    },
+    {
+      "source": 22,
+      "name": "hem-color",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "1891758f080255d015c69e5fe2585077e9aee9cc836c041307bf088d6ba22165",
+      "bytes": 212535
+    },
+    {
+      "source": 23,
+      "name": "charcoal-color",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "e2c091d3bae253acb6c2859382f5996d2d184199835418484e7a728f1168b7dc",
+      "bytes": 397322
+    },
+    {
+      "source": 24,
+      "name": "charcoal-plain-color",
+      "size": [
+        1024,
+        2048
+      ],
+      "hash": "47a9935bbd1260d4093eea34e964e12af60b92620234bbca16b7b4eef32443af",
+      "bytes": 350936
+    },
+    {
+      "source": 25,
+      "name": "Twill cloth normal",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "813ca72c992d562b0e2494eed6a3738f03c7094c8d13a7f2e652832f47767297",
+      "bytes": 8944
+    },
+    {
+      "source": 26,
+      "name": "Twill cloth pigment",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "9159baebd7d1d6208057afb6491803802cc7bd21058f586d7e6fbe81cf052084",
+      "bytes": 4590
+    },
+    {
+      "source": 27,
+      "name": "Quilted cloth normal",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "dfa8b24ba57c5f3b0fdb40013282bc3945ce7b9b7842790c1e46c0abcc8a931f",
+      "bytes": 26290
+    },
+    {
+      "source": 28,
+      "name": "Quilted cloth pigment",
+      "size": [
+        256,
+        256
+      ],
+      "hash": "0dc3222bdb8ed86fde1978be71ce65577c7bb18f8dda0e9f8558e029678d38ee",
+      "bytes": 9528
+    },
+    {
+      "source": 29,
+      "name": "leather-normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "e68de86d51e2ece46d7c34b95638be11b082641887fdeaeb4e97992d1967398f",
+      "bytes": 1188070
+    },
+    {
+      "source": 30,
+      "name": "edge-leather-glb",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "06a4b4a2638259dc5ef052b3dfb596fe92d9610df9b0e30866ee7b12f83d8e73",
+      "bytes": 453288
+    },
+    {
+      "source": 31,
+      "name": "oiled-leather-glb",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "dad9b4b9ca22f8f12de881f1d7623e176adbe3d8b29c761cb8636f47dc11e3e2",
+      "bytes": 419734
+    },
+    {
+      "source": 32,
+      "name": "beard-normal-v6",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "86993e9276b669289b91c2563b704bd0116c0c59af1949f08c79bfc2e2e8ff9b",
+      "bytes": 5334
+    },
+    {
+      "source": 33,
+      "name": "beard-atlas-v9-coverage",
+      "size": [
+        1024,
+        1024
+      ],
+      "hash": "b41a695da40446054f61cbb75bef587f234667d0cdda8322fb7269b80707363a",
+      "bytes": 774298
+    },
+    {
+      "source": 34,
+      "name": "atlas-normal",
+      "size": [
+        1536,
+        1536
+      ],
+      "hash": "5843e1429c407b59d7db9428211f97769f86c4f0127f6085a168a21d2bae196a",
+      "bytes": 1533136
+    },
+    {
+      "source": 35,
+      "name": "atlas-orm",
+      "size": [
+        1536,
+        1536
+      ],
+      "hash": "644baf5bbc408a9828dbd233db5b141462d3ed097517c2f250653095744fc614",
+      "bytes": 135308
+    },
+    {
+      "source": 36,
+      "name": "atlas-color",
+      "size": [
+        1536,
+        1536
+      ],
+      "hash": "490d08ca1c81b3b022bef1ebf5e060e8097bafd6ecf4fbce3d261cd4caaf033b",
+      "bytes": 3425740
+    },
+    {
+      "source": 37,
+      "name": "backing-normal",
+      "size": [
+        1536,
+        512
+      ],
+      "hash": "e3d337f58187af4389cae98f63eef25c9629f9b6ed5d8862950abdebe8b8f8d9",
+      "bytes": 265540
+    },
+    {
+      "source": 38,
+      "name": "backing-color",
+      "size": [
+        1536,
+        512
+      ],
+      "hash": "41d918e255963cec9d7b9848382288f222e56f7d36d9dfcb83b0ce32d6a911c4",
+      "bytes": 622779
+    },
+    {
+      "source": 39,
+      "name": "ash-v3-normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "hash": "75820f8901a69f6e9632a7451c31be38ae8eeda577d7e0d583472d10138ec7e5",
+      "bytes": 4278160
+    },
+    {
+      "source": 40,
+      "name": "ash-v3-color",
+      "size": [
+        2048,
+        2048
+      ],
+      "hash": "50798f36d189af21c332048e4b8e4f0a33bbbacf7c867f5080a8e878e1122f04",
+      "bytes": 2987900
+    },
+    {
+      "source": 41,
+      "name": "ash-v3-orm",
+      "size": [
+        2048,
+        2048
+      ],
+      "hash": "1b1eafd60fee4c21000eca20c5294801e4edd52c2172410488a100c83502a528",
+      "bytes": 2168082
+    }
+  ]
+}

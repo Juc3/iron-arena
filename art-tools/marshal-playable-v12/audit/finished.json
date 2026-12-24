@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "ready": true,
+  "hidden": true,
+  "status": "Marshal V12 \u00b7 53 joints \u00b7 487000 visible triangles",
+  "model": true,
+  "modelIndex": 0,
+  "style": "ink-and-brass",
+  "rollTime": null,
+  "rolls": 1,
+  "stamina": 161.38333333333324,
+  "attack": false,
+  "playerHp": 100,
+  "draws": 247,
+  "triangles": 1574784,
+  "marshal": {
+    "samples": 30,
+    "maxGripError": 9.853303683770501e-08,
+    "maxFootError": 4.817033467648239e-06,
+    "gripErrors": 0,
+    "footErrors": 0,
+    "meshes": 63,
+    "joints": 53,
+    "rollFloorSamples": 1819,
+    "maxRollLift": 0.11,
+    "triangles": 487000
+  },
+  "sourceMeshes": 63,
+  "canvas": [
+    280,
+    607
+  ],
+  "glError": 0,
+  "frozen": false,
+  "weapon": "sunken-crown"
+}

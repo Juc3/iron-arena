@@ -1,3 +1,6 @@
+import {setupMarshalFit} from './marshal-fit-ui.js';
+import {loadMarshal,makeMarshalPresentation} from './marshal-player.js';
+import {makeMarshalInk} from './marshal-ink.js';
 import {makeLatestSelection} from './arsenal-selection.js';
 import {fitArsenalRange,arsenalViewWindow,centerArsenalAssembly} from './arsenal-inspection.js';
 import {makeForgePresentationClock} from './forge-presentation-clock.js';
@@ -73,6 +76,10 @@ try{roster=await loadRoster((loaded,total)=>{
 },undefined,'standard');}
 catch(err){loadingLabel.textContent=err.message;loadingMeter.hidden=true;reload.hidden=false;throw err;}
 
+let marshalSource=null,marshalFailure=null;
+try{loadingLabel.textContent='PREPARING MARSHAL V12…';marshalSource=await loadMarshal((done,total)=>{loadingMeter.max=total;loadingMeter.value=done;loadingLabel.textContent='MARSHAL V12 · '+done+' / '+total;});}
+catch(error){marshalFailure=error.message;console.warn('Marshal V12 unavailable; original hero retained:',error);}
+loadingMeter.max=6;
 const density=makeModelDensity(roster,{tier:'standard',load:progress=>loadRoster(progress,undefined,'ultra')});
 const prefKey='iron-arena-art-settings';
 let preferences={};
@@ -499,10 +506,18 @@ pendingStyledProps.length=0;
 const weaponPose=makeCombatPose(T,hero.rig,styledArmament,poseArsenalDetail,arsenalEntry(bootEquipment));
 const linkages=makeHeroLinkages(T,hero);
 styles.registerProp(hero.group);
-const comic=makeComicHero(T,hero);
+let marshal=null;
+if(marshalSource){
+ try{marshal=makeMarshalPresentation(T,hero,marshalSource);styles.registerProp(marshal.group);}
+ catch(error){marshal?.dispose();marshal=null;marshalFailure=error.message;console.warn('Marshal rig unavailable:',error);}
+}
+const marshalStatus=by('marshalStatus');
+if(marshal){setupMarshalFit(by('marshalFitControls'),marshal,marshalSource,{remember,preferences}).catch(e=>{marshalStatus.textContent+=' · Fit sliders unavailable: '+e.message;});marshalStatus.textContent='Marshal V12 · '+marshal.stats.joints+' joints · '+Math.round(marshal.stats.triangles).toLocaleString()+' visible triangles';by('playerTitle').textContent='MARSHAL';}
+else{marshalStatus.textContent='Marshal could not load. Original hero retained. '+(marshalFailure??'Unknown error');by('marshalLoadNotice').hidden=false;by('marshalRetry').onclick=()=>location.reload();}
+const comic=marshal?{groups:[],set(){},stats:()=>({panels:0,extraPasses:0,triangles:0})}:makeComicHero(T,hero);
 for(const part of comic.groups)styles.registerProp(part);
-const silhouette=makeCharacterInkOutline(T,hero.group,hero.casters);
-world.add(silhouette.mesh);
+const silhouette=marshal?makeMarshalInk(T,marshal.visibleMeshes):makeCharacterInkOutline(T,hero.group,hero.casters);
+if(silhouette.mesh)world.add(silhouette.mesh);
 let comicOn=false;
 let totalDraws=0;
 const styleSelect=by('artStyle');
@@ -596,7 +611,7 @@ const meshSelect=by('meshLevel'),meshStatus=by('meshStatus');
 const formatCount=n=>n.toLocaleString('en-US');
 function densityDescription(){
  const {level,triangles}=density.stats();
- meshStatus.textContent=formatCount(triangles)+' total roster triangles · '+(level==='detail'?'Ultra detail, twice Standard.':'Standard (former High). Ultra loads on demand.');
+ meshStatus.textContent=marshal?formatCount(triangles-hero.casters.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0))+' enemy triangles · '+(level==='detail'?'Ultra enemies. ':'Standard enemies. ')+formatCount(marshal.stats.triangles)+' Marshal triangles (fixed).':formatCount(triangles)+' total roster triangles · '+(level==='detail'?'Ultra detail, twice Standard.':'Standard (former High). Ultra loads on demand.');
 }
 let meshChange=0;
 meshSelect.value=density.stats().level;densityDescription();
@@ -1261,7 +1276,7 @@ function frameStats(){
 function paintAudit(){
  let f=frameStats();
  const g=graphics.stats(),weatherStats=sky.stats(),mat=armor.stats(),poly=density.stats(),fx=post?.stats();
- const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued / '+(mat.textureLoadFailures??0)+' failed'),auditLine('Startup texture prewarm',prewarmFailures+' GPU initialization errors'),auditLine('Arena texture readiness',(()=>{const q=arenaSurfaceReadiness();return q?q.applied+'/'+q.expected+' ready; '+q.pending+' queued; '+(q.failed.length?q.failed.join(', ')+' failed':'no failed maps'):'legacy';})()),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single geometry pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('HDR load',g.hdrStatus??'fallback'),auditLine('Arena PBR detail',arena.audit.texture?.detail??'legacy'),auditLine('Cinematic post',fx?.active?fx.passes+' extra draws · '+fx.aa:mode==='auto'&&!filmBudget?'Auto budget fallback':fx?.reason??'direct'),auditLine('Post memory',fx?.active?fx.memoryMiB+' MiB est.':'none'),auditLine('Camera velocity blur',fx?.cameraBlur?'active':'off / no motion'),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
+ const items=[auditLine('First dodge (this session)',describeDodgeTrace(firstDodge)),auditLine('Camera view','Isometric top-down'),auditLine('Art preset',styleSelect.options?.[styleSelect.selectedIndex]?.textContent??styles.stats().style),auditLine('Roster triangles',marshal?formatCount(poly.triangles-hero.casters.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0)+marshal.stats.triangles)+' visible':formatCount(poly.triangles)),auditLine('Hero idle variants',String(IDLE_VARIANTS)),auditLine('Foot contact',solveFeet?'World-planted gait and attack steps':'FK fallback'),auditLine('Planted steps',String(gait.data.landings)),auditLine('Textured batches',String(mat.mapped)),auditLine('Armor texture uploads',(mat.uploadsApplied??0)+' ready / '+(mat.pendingUploads??0)+' queued / '+(mat.textureLoadFailures??0)+' failed'),auditLine('Startup texture prewarm',prewarmFailures+' GPU initialization errors'),auditLine('Arena texture readiness',(()=>{const q=arenaSurfaceReadiness();return q?q.applied+'/'+q.expected+' ready; '+q.pending+' queued; '+(q.failed.length?q.failed.join(', ')+' failed':'no failed maps'):'legacy';})()),auditLine('Floor texture',arena.audit.texture?.floor??'procedural'),auditLine('Moving chassis hardware',marshal?'Legacy driver hidden; Marshal skin active':linkages.audit.instances+' pieces'),auditLine('Roll rendering','Single geometry pass'),auditLine('Live field targets',String(fieldTargets().length)),auditLine('Equipped',equippedEntry().name),auditLine('Procedural swings',Object.values(FORGE_MOVES).reduce((n,a)=>n+a.length,0)+' distinct moves, grip-constrained'),auditLine('Weight physics','60 Hz · relative mass'),auditLine('Combat phases',(lab.heroFrame?.phase??'idle')+' / '+(lab.mobFrame?.phase??'idle')),auditLine('Weather presets',String(sky.presets.length)),auditLine('Cloud detail',weatherStats.volumeTarget?weatherStats.cloudBudget.steps+' volume steps':'sky fallback'),auditLine('Surface reflections',g.ibl),auditLine('HDR load',g.hdrStatus??'fallback'),auditLine('Arena PBR detail',arena.audit.texture?.detail??'legacy'),auditLine('Cinematic post',fx?.active?fx.passes+' extra draws · '+fx.aa:mode==='auto'&&!filmBudget?'Auto budget fallback':fx?.reason??'direct'),auditLine('Post memory',fx?.active?fx.memoryMiB+' MiB est.':'none'),auditLine('Camera velocity blur',fx?.cameraBlur?'active':'off / no motion'),auditLine('Shadow map',String(g.shadowSize??sun.shadow.mapSize.x)+' px'),auditLine('Movement contract',motionAudit.passed+'/'+motionAudit.total+' pass',motionAudit.pass),auditLine('Directional dodge',DIRECTIONAL_ROLLS.forward[1].distance.toFixed(2)+' m forward · '+DIRECTIONAL_ROLLS.left[1].distance.toFixed(2)+' m lateral · '+DIRECTIONAL_ROLLS.back[1].distance.toFixed(2)+' m back'),
  auditLine('Roll commitment',ROLL.duration.toFixed(2)+' s · drill '+ROLL.distance.toFixed(2)+' m'),auditLine('Roll i-frames',Math.round(ROLL.iframeStart*1000)+'–'+Math.round(ROLL.iframeEnd*1000)+' ms'),auditLine('Arena geometry',arena.audit?.bays?arena.audit.bays+' bays':'loaded'),auditLine('Outer Crucible',horizon.audit.batches+' scenery batches · no colliders'),auditLine('Presentation target','Uncapped · 120 Hz if available'),auditLine('Observed render callbacks · median',f?Math.round(1000/f.median)+' FPS':'sampling',!!f&&f.median<36),auditLine('Frame time · 95th percentile',f?f.p95.toFixed(1)+' ms':'sampling',!!f&&f.p95<45),auditLine('Foreground frames over 100 ms',String(activeProfile.hitches)),auditLine('Resolution scale',scale.toFixed(2)+'×'),auditLine('Draw calls · combined passes',String(totalDraws)),auditLine('Training rolls · this session',String(state.rolls))];
  if(practice.mode==='combat')items.push(auditLine('Route checks / deferrals',lab.checks+' / '+lab.deferrals),auditLine('Attack contacts / protected rolls',lab.hits+' / '+lab.dodges));
  for(const c of motionAudit.checks.filter(x=>!x.pass))items.push(auditLine(c.name,c.detail,false));
@@ -1269,8 +1284,8 @@ function paintAudit(){
 }
 function chooseModel(n){
  modelIndex=(n+6)%6;modelYaw=.52;modelPitch=.12;
- by('modelName').textContent=modelIndex===0?'Praetor Vane · Hero':opponents.targets[modelIndex-1].name;
- by('modelJob').textContent=modelIndex===0?'Articulated hydraulic frame with split armor and rear cooling.':opponents.targets[modelIndex-1].job;
+ by('modelName').textContent=modelIndex===0?(marshal?'The Marshal · Hero':'Praetor Vane · Hero'):opponents.targets[modelIndex-1].name;
+ by('modelJob').textContent=modelIndex===0?(marshal?'Ancient ghoul war-general and historian; articulated armor, continuous body and 53-joint skeleton.':'Articulated hydraulic frame with split armor and rear cooling.'):opponents.targets[modelIndex-1].job;
  viewSnap=true;
 }
 function torqueForSwing(frame){
@@ -1482,7 +1497,7 @@ function render(now){
   opponents.presentCombat(m?.target,m?.heading??0,m?.travel??0,y,(selected&&selected===m?.target?m.actor.maxHp:m?.actor.hp)??0,selected,m?.age??0,isPaused()?0:dt);
  }
  if(elapsed>=shadowAt){shadowAt=elapsed+.55;const t=modelIndex>0?opponents.targets[modelIndex-1]:state;opponents.shadowBudget(t.x,t.z,mode);
- const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=j<max;}
+ const max=mode==='detail'?44:mode==='steady'?10:22;for(let j=0;j<hero.casters.length;j++)hero.casters[j].castShadow=!marshal&&j<max;}
  const r=state.rollTime===null?null:rollPose(state.rollTime,state.rollSpec);
  actor.position.set(comparing?COMPARE_ANCHOR.x:state.x,(r?.lift??0)+forgeDodgeLift(r),comparing?COMPARE_ANCHOR.z:state.z);
  actor.visible=(modelIndex<0||modelIndex===0)&&(!comparing||motionCompare.skin==='original')&&!armoryRelicOn;
@@ -1559,6 +1574,7 @@ function render(now){
  weaponPose.draw({frame:motionFrame,variant:inArmory?armoryMotion.variant:lab.variant,first:false,
   rolling:!!r,rollArt:r,visible:actor.visible&&(inLab||inArmory),time:comparing?motionCompare.time:elapsed,move:comparing||inArmory?0:carryGait.move,reduced:reduce.matches,staged:modelIndex>=0,preview:inArmory,
   leanX:leanX+armedIdle.leanX,leanZ:leanZ+armedIdle.leanZ,idleLeanY:armedIdle.leanY+(chargeArt.active?chargeArt.channels[1]:0),armedIdle,chargeArt,stanceX:stance.x,stanceY,stanceZ:stance.z,stanceTurn,authoredMotion:!comparing,castArt,hitArt,carryPhase:carryGait.contactPhase,carrySupport:carryGait.support,carryLoad:carryGait.load,carryLateral:carryGait.lateral,carryForward:carryGait.forward,carryPace:carryGait.carryPace,carryThreat:carryGait.carryThreat,weight:(inArmory?armoryMotion.spring.value:gripWeight.value)*7,reaction:inArmory?0:heroWeight.impact.value*18});
+ if(marshal&&actor.visible)marshal.update({roll:r,dt});
  // Use rendered mount transforms, never abstract reach or target positions.
  motionTrace.update(lab.heroFrame,{weapon:lab.weapon,equipment:lab.equipment,propAt:weaponPose.traceProp,reduced:reduce.matches,
   enabled:toggles.trace&&actor.visible&&inLab&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&combatant.hp>0&&!viewSnap&&!hitArt.active,
@@ -1569,7 +1585,7 @@ function render(now){
   enabled:actor.visible&&modelIndex<0&&!comparing&&!graphicsPaused&&!isPaused()&&!document.hidden&&!viewSnap&&!rollQueued&&!motionFrame&&!hitArt.active&&!castArt.active&&!chargeArt.active&&!protocol.pending&&combatant.hp>0,
   rolling:!!r,reduced:reduce.matches,ink:comicOn});
  presentComparisonCandidate();
- linkages.update({visible:actor.visible});
+ linkages.update({visible:actor.visible&&!marshal});
  contact.visible=actor.visible;contact.position.x=comparing?COMPARE_ANCHOR.x:state.x;contact.position.z=comparing?COMPARE_ANCHOR.z:state.z;
  if(contact.visible){
   shoeUniforms.bodyYaw.value=actualHeading;shoeUniforms.bodyHeight.value=actor.position.y;
