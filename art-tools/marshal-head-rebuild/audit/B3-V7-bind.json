@@ -1,0 +1,10 @@
+{
+  "source_sha": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+  "candidate_sha": "4b6e7821ab1cd0dbdd3831eddc648a3f7aca5297e9141a862e00dc2ffb5443d3",
+  "source_bones": 53,
+  "candidate_bones": 53,
+  "joint_names_exact": true,
+  "parent_mismatch": [],
+  "world_rest_max_delta": 0.0,
+  "IBM_max_delta": 0.0
+}

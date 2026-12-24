@@ -1,0 +1,392 @@
+{
+  "neutral": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 32286,
+      "skin_signed_min_m": 0.0005957424093310237,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4212,
+      "skin_signed_min_m": 0.00011217788869544165,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00019957322081154416,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.0002347778098510389,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    }
+  },
+  "yaw_left": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 32286,
+      "skin_signed_min_m": 0.000595725156813387,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4212,
+      "skin_signed_min_m": -0.007079859991790727,
+      "skin_inside_2mm": 210,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00019960475947300438,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023480533354813815,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    }
+  },
+  "yaw_right": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 32286,
+      "skin_signed_min_m": 0.0005957171961199492,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 3,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4212,
+      "skin_signed_min_m": -0.007687587174586952,
+      "skin_inside_2mm": 193,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00019954250637965742,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.0002348027080643078,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    }
+  },
+  "down": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 32286,
+      "skin_signed_min_m": 0.0005957284654414252,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4212,
+      "skin_signed_min_m": -0.04939179231320168,
+      "skin_inside_2mm": 3487,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 621,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.0001995654608890618,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023485484308594096,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    }
+  },
+  "up": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 32286,
+      "skin_signed_min_m": -0.007334429032198386,
+      "skin_inside_2mm": 45,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 9,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4212,
+      "skin_signed_min_m": 7.441711272804241e-05,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00019955896527790173,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023487583689529856,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {
+        "V10_HeadB_Eye_L": 0,
+        "V10_HeadB_Eye_R": 0
+      },
+      "collar_pairs": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 0,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 0,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 0,
+        "Marshal_Regalia_Mantle_DrapedWool": 0,
+        "Armor_Torso_Gorget_Front": 0,
+        "Armor_Torso_Gorget_Back": 0,
+        "Armor_Shoulders_Cap_R": 0,
+        "Armor_Shoulders_Cap_L": 0
+      }
+    }
+  }
+}

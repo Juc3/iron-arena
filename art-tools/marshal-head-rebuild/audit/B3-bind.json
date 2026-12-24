@@ -1,0 +1,32 @@
+{
+  "source_sha256": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+  "candidate_sha256": "562f6d2a17de462d41c8524ca55f4068b670b7a0cfd8dde2ddbd0c7355984948",
+  "source_body": "Body_Inspection",
+  "candidate_body": "V10_HeadB_ElderDonor",
+  "bones_source": 53,
+  "bones_candidate": 53,
+  "candidate_skins": 1,
+  "missing_bones": [],
+  "added_bones": [],
+  "parent_mismatch": [],
+  "max_joint_world_matrix_abs_delta": 0.0,
+  "max_inverse_bind_abs_delta": 0.0,
+  "max_body_node_world_matrix_abs_delta": 0.0,
+  "source_body_triangles": 84680,
+  "candidate_body_triangles": 114830,
+  "source_body_welded_1um_points": 42342,
+  "candidate_body_welded_1um_points": 57484,
+  "candidate_shape_keys": [],
+  "source_to_candidate_nearest_dist_m": {
+    "median": 0.49447423582948713,
+    "p95": 1.5383866137957123,
+    "max": 1.5496836115110721,
+    "over_0p5mm": 42188
+  },
+  "candidate_to_source_nearest_dist_m": {
+    "median": 0.006179065827324164,
+    "p95": 0.025600763842352336,
+    "max": 0.06017210823961556,
+    "over_0p5mm": 57322
+  }
+}

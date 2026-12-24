@@ -1,0 +1,46 @@
+{
+  "source": "head-a-elder.blend",
+  "head": "V10_HeadA_ElderSculpt",
+  "config": {
+    "center": [
+      0,
+      -0.055,
+      1.745
+    ],
+    "crown": 1.8487,
+    "chin": 1.603,
+    "neck": 1.568,
+    "eye_z": 1.7257,
+    "brow_z": 1.744,
+    "mouth_z": 1.6401,
+    "moustache_z": 1.65,
+    "jaw_width": 0.053,
+    "nose_front": -0.1877,
+    "ear_x": 0.0824,
+    "head_scale": 0.86
+  },
+  "guide_cells": 414,
+  "objects": {
+    "Character_Hair_V10_SweptFibers": {
+      "fibers": 3447,
+      "vertices": 154233,
+      "triangles": 294678
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "fibers": 754,
+      "vertices": 20358,
+      "triangles": 37700
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "fibers": 420,
+      "vertices": 8820,
+      "triangles": 15960
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "fibers": 360,
+      "vertices": 7560,
+      "triangles": 13680
+    }
+  },
+  "material": "per-vertex opaque rough physical fibers; no alpha cards"
+}

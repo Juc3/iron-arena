@@ -1,0 +1,513 @@
+{
+  "source": "marshal-body-v8-assembly/marshal-armored-v8.glb",
+  "materials": [
+    {
+      "index": 0,
+      "name": "Upper armor aged dark steel",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 1,
+      "name": "Upper armor burnished old bronze",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 2,
+      "name": "Upper armor edge shadow",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 3,
+      "name": "Upper armor restrained gilt engraving",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 4,
+      "name": "GAUNTLET / night-forged tempered steel",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": true
+    },
+    {
+      "index": 5,
+      "name": "GAUNTLET / tarnished brass chased edge",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": true
+    },
+    {
+      "index": 6,
+      "name": "GAUNTLET / dark iron plate underside",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": true
+    },
+    {
+      "index": 7,
+      "name": "GAUNTLET / oiled charcoal calf glove",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": true
+    },
+    {
+      "index": 8,
+      "name": "Marshal V8 | forged cuisse",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 9,
+      "name": "Marshal V8 | aged brass lower trim",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 10,
+      "name": "Marshal V8 | blackened inner plate",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 11,
+      "name": "Marshal V8 | forged tasset",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 12,
+      "name": "Marshal V8 | forged greave",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 13,
+      "name": "Marshal V8 | forged knee",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 14,
+      "name": "Marshal V8 | forged sabatons",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 15,
+      "name": "Upper armor oxblood leather strap",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": false
+    },
+    {
+      "index": 16,
+      "name": "Opaque anatomy review layer / neutral skin",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 17,
+      "name": "Matte graphite twill trousers",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 18,
+      "name": "Blackened leather sewn aperture.001",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 19,
+      "name": "Charcoal diamond-stitched padded gambeson",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 20,
+      "name": "Blackened leather sewn aperture",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 21,
+      "name": "Marshal | tarnished clasp",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 22,
+      "name": "Marshal | worn edge leather.001",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 23,
+      "name": "Marshal | oiled black leather.001",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 24,
+      "name": "Marshal | worn edge leather",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 25,
+      "name": "Marshal | layered black sole",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 26,
+      "name": "Marshal | oiled black leather",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 27,
+      "name": "Marshal | ceremonial dark wool",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 28,
+      "name": "Marshal | wine red lining",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 29,
+      "name": "Marshal | old red wool",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 30,
+      "name": "Neutral sclera with subdued brown iris",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    }
+  ],
+  "skins": [
+    {
+      "index": 0,
+      "joint_count": 53,
+      "head_like": [
+        "neck_01",
+        "head"
+      ],
+      "unique_names": 53
+    }
+  ],
+  "head_meshes": [
+    {
+      "name": "Body_ClothedSkin",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 47681,
+          "finite": true,
+          "bounds": [
+            [
+              -0.47131451964378357,
+              0.0,
+              -0.11535508930683136
+            ],
+            [
+              0.4709685742855072,
+              1.850000023841858,
+              0.19190102815628052
+            ]
+          ],
+          "material": {
+            "index": 16,
+            "name": "Opaque anatomy review layer / neutral skin",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 61092,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 1.3923272490501404e-07,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "ball_l": 2383.300177,
+            "ball_r": 2389.570875,
+            "calf_l": 1853.515797,
+            "calf_r": 1770.120503,
+            "clavicle_l": 210.095671,
+            "clavicle_r": 178.606476,
+            "foot_l": 4091.184025,
+            "foot_r": 3998.308618,
+            "hand_l": 775.235984,
+            "hand_r": 739.478808,
+            "head": 18811.960979,
+            "index_01_l": 211.06624,
+            "index_01_r": 200.743157,
+            "index_02_l": 298.87689,
+            "index_02_r": 299.806806,
+            "index_03_l": 243.573922,
+            "index_03_r": 238.690759,
+            "lowerarm_l": 150.384939,
+            "lowerarm_r": 138.967796,
+            "middle_01_l": 523.802812,
+            "middle_01_r": 506.254533,
+            "middle_02_l": 183.133621,
+            "middle_02_r": 172.468092,
+            "middle_03_l": 185.715145,
+            "middle_03_r": 187.068583,
+            "neck_01": 2807.534289,
+            "pinky_01_l": 358.270912,
+            "pinky_01_r": 344.851376,
+            "pinky_02_l": 200.670252,
+            "pinky_02_r": 198.38758,
+            "pinky_03_l": 297.945288,
+            "pinky_03_r": 281.119728,
+            "ring_01_l": 224.42937,
+            "ring_01_r": 219.617593,
+            "ring_02_l": 200.805026,
+            "ring_02_r": 197.527061,
+            "ring_03_l": 88.978542,
+            "ring_03_r": 88.976481,
+            "spine_03": 0.802658,
+            "thumb_01_l": 309.420007,
+            "thumb_01_r": 290.308738,
+            "thumb_02_l": 161.487335,
+            "thumb_02_r": 160.933508,
+            "thumb_03_l": 265.203737,
+            "thumb_03_r": 241.799423
+          }
+        }
+      ]
+    },
+    {
+      "name": "Body_Inspection",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 66298,
+          "finite": true,
+          "bounds": [
+            [
+              -0.47131451964378357,
+              0.0,
+              -0.11885412782430649
+            ],
+            [
+              0.4709685742855072,
+              1.850000023841858,
+              0.19190102815628052
+            ]
+          ],
+          "material": {
+            "index": 16,
+            "name": "Opaque anatomy review layer / neutral skin",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 84680,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 1.3923272490501404e-07,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "ball_l": 2383.300177,
+            "ball_r": 2389.570875,
+            "calf_l": 2884.603104,
+            "calf_r": 2782.71153,
+            "clavicle_l": 1695.248688,
+            "clavicle_r": 1633.86991,
+            "foot_l": 4091.184025,
+            "foot_r": 3998.308618,
+            "hand_l": 789.217446,
+            "hand_r": 753.876523,
+            "head": 18931.533034,
+            "index_01_l": 211.06624,
+            "index_01_r": 200.743157,
+            "index_02_l": 298.87689,
+            "index_02_r": 299.806806,
+            "index_03_l": 243.573922,
+            "index_03_r": 238.690759,
+            "lowerarm_l": 2071.259802,
+            "lowerarm_r": 1935.506542,
+            "middle_01_l": 523.802812,
+            "middle_01_r": 506.254533,
+            "middle_02_l": 183.133621,
+            "middle_02_r": 172.468092,
+            "middle_03_l": 185.715145,
+            "middle_03_r": 187.068583,
+            "neck_01": 3321.662909,
+            "pelvis": 355.550518,
+            "pinky_01_l": 358.270912,
+            "pinky_01_r": 344.851376,
+            "pinky_02_l": 200.670252,
+            "pinky_02_r": 198.38758,
+            "pinky_03_l": 297.945288,
+            "pinky_03_r": 281.119728,
+            "ring_01_l": 224.42937,
+            "ring_01_r": 219.617593,
+            "ring_02_l": 200.805026,
+            "ring_02_r": 197.527061,
+            "ring_03_l": 88.978542,
+            "ring_03_r": 88.976481,
+            "spine_01": 645.799675,
+            "spine_02": 855.438007,
+            "spine_03": 1377.378614,
+            "thigh_l": 1501.333441,
+            "thigh_r": 1518.671619,
+            "thumb_01_l": 309.420007,
+            "thumb_01_r": 290.308738,
+            "thumb_02_l": 161.487335,
+            "thumb_02_r": 160.933508,
+            "thumb_03_l": 265.203737,
+            "thumb_03_r": 241.799423,
+            "upperarm_l": 1526.756832,
+            "upperarm_r": 1473.285782
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marshal_ScanEyeFixed_L",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 578,
+          "finite": true,
+          "bounds": [
+            [
+              0.022292321547865868,
+              1.7189805507659912,
+              0.11729110032320023
+            ],
+            [
+              0.04791128635406494,
+              1.7446253299713135,
+              0.14280158281326294
+            ]
+          ],
+          "material": {
+            "index": 30,
+            "name": "Neutral sclera with subdued brown iris",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 1088,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 578.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marshal_ScanEyeFixed_R",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 578,
+          "finite": true,
+          "bounds": [
+            [
+              -0.04790772125124931,
+              1.7189805507659912,
+              0.11728725582361221
+            ],
+            [
+              -0.022281376644968987,
+              1.7446253299713135,
+              0.14282071590423584
+            ]
+          ],
+          "material": {
+            "index": 30,
+            "name": "Neutral sclera with subdued brown iris",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 1088,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 578.0
+          }
+        }
+      ]
+    }
+  ]
+}

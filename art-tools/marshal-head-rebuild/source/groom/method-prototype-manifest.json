@@ -1,0 +1,46 @@
+{
+  "source": "marshal-armored-v8.blend",
+  "head": "Body_Inspection",
+  "config": {
+    "center": [
+      0,
+      -0.045,
+      1.745
+    ],
+    "crown": 1.85,
+    "chin": 1.614,
+    "neck": 1.585,
+    "eye_z": 1.732,
+    "brow_z": 1.752,
+    "mouth_z": 1.66,
+    "moustache_z": 1.675,
+    "jaw_width": 0.065,
+    "nose_front": -0.175,
+    "ear_x": 0.095,
+    "head_scale": 1.0
+  },
+  "guide_cells": 410,
+  "objects": {
+    "Character_Hair_V10_SweptFibers": {
+      "fibers": 3501,
+      "vertices": 156483,
+      "triangles": 298962
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "fibers": 1164,
+      "vertices": 31428,
+      "triangles": 58200
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "fibers": 340,
+      "vertices": 7140,
+      "triangles": 12920
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "fibers": 360,
+      "vertices": 7560,
+      "triangles": 13680
+    }
+  },
+  "material": "per-vertex opaque rough physical fibers; no alpha cards"
+}

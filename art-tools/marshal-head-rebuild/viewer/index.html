@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Iron Arena · Head Study</title><link rel="stylesheet" href="style.css"></head>
+<body><header><span class="brand">IRON ARENA</span><span>MARSHAL / HEAD STUDY</span></header>
+<main><div class="hgroup"><div><p class="eyebrow">CHARACTER DEVELOPMENT · V10</p><h1>The ancient Marshal</h1><p>New head geometry. The approved body and armor remain untouched.</p></div><span class="pill">PRIVATE · CANDIDATE REVIEW</span></div>
+<div class="layout">
+<section class="panel"><div class="stage" id="stage"><canvas id="canvas" aria-label="Interactive head study, drag to orbit"></canvas><div class="badge" id="status">Loading real 3D head…</div><div id="fallback" hidden><img id="poster" src="assets/front.png" alt="Actual Blender render of candidate head"><small>Static actual model render</small><button id="retry">Retry real 3D</button></div></div>
+<div class="row" role="group" aria-label="View"><button data-view="hero" aria-pressed="true">3/4</button><button data-view="front">Front</button><button data-view="side">Profile</button><button data-view="back">Back</button><button id="zoomout">−</button><button id="zoomin">+</button></div>
+<p class="note">Drag horizontally or vertically to orbit. The view is a standalone appearance study, not a gameplay certification.</p></section>
+<section class="panel ref"><h2>Face direction</h2><img src="assets/reference.jpg" alt="Original concept-derived aged wizard head turnaround"><p class="note">Original-concept-derived art reference, not a 3D render.</p><div id="metrics">Preparing candidate geometry…</div></section></div>
+</main><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script><script type="module" src="app.js"></script></body></html>

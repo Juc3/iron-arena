@@ -1,0 +1,30 @@
+{
+  "filename": "head-b3-v8-combined.glb",
+  "encoding": "gzip",
+  "size": 23057596,
+  "sha256": "db423609b051112853cc6da2ba473ac46c51ec08d4e8a46a6a9a05f6e98ac0cf",
+  "compressed_size": 15663684,
+  "compressed_sha256": "28e1ed3c9cdcdb1d43825c3fc549adab0a405876d77261795ad5958f2143a0b3",
+  "parts": [
+    "head-b3-v8-combined.glb.gzip.part00",
+    "head-b3-v8-combined.glb.gzip.part01",
+    "head-b3-v8-combined.glb.gzip.part02",
+    "head-b3-v8-combined.glb.gzip.part03",
+    "head-b3-v8-combined.glb.gzip.part04",
+    "head-b3-v8-combined.glb.gzip.part05",
+    "head-b3-v8-combined.glb.gzip.part06",
+    "head-b3-v8-combined.glb.gzip.part07",
+    "head-b3-v8-combined.glb.gzip.part08",
+    "head-b3-v8-combined.glb.gzip.part09",
+    "head-b3-v8-combined.glb.gzip.part10",
+    "head-b3-v8-combined.glb.gzip.part11",
+    "head-b3-v8-combined.glb.gzip.part12",
+    "head-b3-v8-combined.glb.gzip.part13",
+    "head-b3-v8-combined.glb.gzip.part14",
+    "head-b3-v8-combined.glb.gzip.part15",
+    "head-b3-v8-combined.glb.gzip.part16",
+    "head-b3-v8-combined.glb.gzip.part17",
+    "head-b3-v8-combined.glb.gzip.part18",
+    "head-b3-v8-combined.glb.gzip.part19"
+  ]
+}

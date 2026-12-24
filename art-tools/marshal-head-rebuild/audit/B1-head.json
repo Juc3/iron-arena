@@ -1,0 +1,365 @@
+{
+  "source": "marshal-body-v10-head/head-b-elder.glb",
+  "materials": [
+    {
+      "index": 0,
+      "name": "Mint CC0 weathered skin",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": true,
+      "normal": true
+    },
+    {
+      "index": 1,
+      "name": "Bone muted sclera",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 2,
+      "name": "Limbal ring",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 3,
+      "name": "Olive amber iris",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    },
+    {
+      "index": 4,
+      "name": "Dark pupil",
+      "alphaMode": "OPAQUE",
+      "baseAlpha": 1,
+      "texture": false,
+      "normal": false
+    }
+  ],
+  "skins": [
+    {
+      "index": 0,
+      "joint_count": 53,
+      "head_like": [
+        "neck_01",
+        "head"
+      ],
+      "unique_names": 53
+    }
+  ],
+  "head_meshes": [
+    {
+      "name": "V10_HeadB_ElderDonor",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 61409,
+          "finite": true,
+          "bounds": [
+            [
+              -0.09207357466220856,
+              1.5299999713897705,
+              -0.07474900037050247
+            ],
+            [
+              0.09207357466220856,
+              1.840000033378601,
+              0.16474899649620056
+            ]
+          ],
+          "material": {
+            "index": 0,
+            "name": "Mint CC0 weathered skin",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": true,
+            "normal": true
+          },
+          "triangles": 114374,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 8.940696716308594e-08,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 51736.481602,
+            "neck_01": 9672.518397
+          }
+        }
+      ]
+    },
+    {
+      "name": "V10_HeadB_Eye_L",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 1081,
+          "finite": true,
+          "bounds": [
+            [
+              -0.050957415252923965,
+              1.7070363759994507,
+              0.09880000352859497
+            ],
+            [
+              -0.017042584717273712,
+              1.7359637022018433,
+              0.1323268562555313
+            ]
+          ],
+          "material": {
+            "index": 1,
+            "name": "Bone muted sclera",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 2088,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 1081.0
+          }
+        },
+        {
+          "verts": 144,
+          "finite": true,
+          "bounds": [
+            [
+              -0.039347629994153976,
+              1.7169387340545654,
+              0.1323268562555313
+            ],
+            [
+              -0.028652368113398552,
+              1.726061224937439,
+              0.13250617682933807
+            ]
+          ],
+          "material": {
+            "index": 2,
+            "name": "Limbal ring",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 144,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 144.0
+          }
+        },
+        {
+          "verts": 432,
+          "finite": true,
+          "bounds": [
+            [
+              -0.03877967596054077,
+              1.7174232006072998,
+              0.13250617682933807
+            ],
+            [
+              -0.029220324009656906,
+              1.7255767583847046,
+              0.13308638334274292
+            ]
+          ],
+          "material": {
+            "index": 3,
+            "name": "Olive amber iris",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 720,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 432.0
+          }
+        },
+        {
+          "verts": 217,
+          "finite": true,
+          "bounds": [
+            [
+              -0.03595069423317909,
+              1.7198361158370972,
+              0.13308638334274292
+            ],
+            [
+              -0.032049305737018585,
+              1.7231638431549072,
+              0.133200004696846
+            ]
+          ],
+          "material": {
+            "index": 4,
+            "name": "Dark pupil",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 360,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 217.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "V10_HeadB_Eye_R",
+      "skin": 0,
+      "primitives": [
+        {
+          "verts": 1081,
+          "finite": true,
+          "bounds": [
+            [
+              0.017042584717273712,
+              1.7070363759994507,
+              0.09880000352859497
+            ],
+            [
+              0.050957415252923965,
+              1.7359637022018433,
+              0.1323268562555313
+            ]
+          ],
+          "material": {
+            "index": 1,
+            "name": "Bone muted sclera",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 2088,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 1081.0
+          }
+        },
+        {
+          "verts": 144,
+          "finite": true,
+          "bounds": [
+            [
+              0.028652368113398552,
+              1.7169387340545654,
+              0.1323268562555313
+            ],
+            [
+              0.039347629994153976,
+              1.726061224937439,
+              0.13250617682933807
+            ]
+          ],
+          "material": {
+            "index": 2,
+            "name": "Limbal ring",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 144,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 144.0
+          }
+        },
+        {
+          "verts": 432,
+          "finite": true,
+          "bounds": [
+            [
+              0.029220324009656906,
+              1.7174232006072998,
+              0.13250617682933807
+            ],
+            [
+              0.03877967596054077,
+              1.7255767583847046,
+              0.13308638334274292
+            ]
+          ],
+          "material": {
+            "index": 3,
+            "name": "Olive amber iris",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 720,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 432.0
+          }
+        },
+        {
+          "verts": 217,
+          "finite": true,
+          "bounds": [
+            [
+              0.032049305737018585,
+              1.7198361158370972,
+              0.13308638334274292
+            ],
+            [
+              0.03595069423317909,
+              1.7231638431549072,
+              0.133200004696846
+            ]
+          ],
+          "material": {
+            "index": 4,
+            "name": "Dark pupil",
+            "alphaMode": "OPAQUE",
+            "baseAlpha": 1,
+            "texture": false,
+            "normal": false
+          },
+          "triangles": 360,
+          "zero_area_tris": 0,
+          "indices_valid": true,
+          "weight_max_error": 0.0,
+          "bad_joint_refs": 0,
+          "weights_used": {
+            "head": 217.0
+          }
+        }
+      ]
+    }
+  ]
+}

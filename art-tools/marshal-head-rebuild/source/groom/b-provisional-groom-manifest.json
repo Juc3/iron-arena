@@ -1,0 +1,46 @@
+{
+  "source": "provisional-b.blend",
+  "head": "Head_Provisional_B",
+  "config": {
+    "center": [
+      0,
+      -0.042,
+      1.748
+    ],
+    "crown": 1.85,
+    "chin": 1.611,
+    "neck": 1.53,
+    "eye_z": 1.714,
+    "brow_z": 1.735,
+    "mouth_z": 1.647,
+    "moustache_z": 1.66,
+    "jaw_width": 0.059,
+    "nose_front": -0.165,
+    "ear_x": 0.092,
+    "head_scale": 0.94
+  },
+  "guide_cells": 192,
+  "objects": {
+    "Character_Hair_V10_SweptFibers": {
+      "fibers": 2325,
+      "vertices": 90018,
+      "triangles": 170736
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "fibers": 464,
+      "vertices": 12528,
+      "triangles": 23200
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "fibers": 310,
+      "vertices": 6510,
+      "triangles": 11780
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "fibers": 160,
+      "vertices": 3360,
+      "triangles": 6080
+    }
+  },
+  "material": "per-vertex opaque rough physical fibers; no alpha cards"
+}

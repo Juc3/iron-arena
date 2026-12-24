@@ -1,0 +1,43 @@
+{
+  "vertices": 71565,
+  "triangles": 142912,
+  "bounds": [
+    [
+      -0.2089223712682724,
+      -0.1877291351556778,
+      1.5327035188674927
+    ],
+    [
+      0.2089223712682724,
+      0.05860304832458496,
+      1.8487261533737183
+    ]
+  ],
+  "eye_centers": [
+    [
+      -0.028884205035865307,
+      -0.1355159692466259,
+      1.7257059812545776
+    ],
+    [
+      0.02888420457020402,
+      -0.1355159692466259,
+      1.7257059812545776
+    ]
+  ],
+  "nose": [
+    0.0,
+    -0.1860891729593277,
+    1.6643556356430054
+  ],
+  "lipapprox": [
+    -1.0913936421275139e-10,
+    -0.1509595364332199,
+    1.6400877237319946
+  ],
+  "raw_nonadjacent_self_pairs": 144,
+  "eye_contact_triangle_pairs": 2407,
+  "max_local_sculpt_delta": 0.012914551653636122,
+  "bones": 53,
+  "source": "MakeHuman CC0 senior macro + official CC0 facial targets, level2 dense head sculpt; exact original UV and true barycentric-fit eyes"
+}

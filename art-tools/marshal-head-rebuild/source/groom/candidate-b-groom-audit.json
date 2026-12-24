@@ -1,0 +1,152 @@
+{
+  "neutral": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 30006,
+      "skin_signed_min_m": -0.0012515036432887428,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4176,
+      "skin_signed_min_m": 0.00013030402442382183,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00022879856521740294,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023551917229269748,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    }
+  },
+  "yaw_left": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 30006,
+      "skin_signed_min_m": -0.0012515155540313572,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4176,
+      "skin_signed_min_m": -0.0009736421270645224,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00022879993412061594,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023564364528283477,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    }
+  },
+  "yaw_right": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 30006,
+      "skin_signed_min_m": -0.0012515772368715261,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4176,
+      "skin_signed_min_m": -0.0007388048161374172,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.0002288234645675402,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023562279943689646,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    }
+  },
+  "down": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 30006,
+      "skin_signed_min_m": -0.001251550595043227,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4176,
+      "skin_signed_min_m": 0.00013028327020947472,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00022884288080149418,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.0002355011294525866,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    }
+  },
+  "up": {
+    "Character_Hair_V10_SweptFibers": {
+      "outer_fiber_sample_points": 30006,
+      "skin_signed_min_m": -0.0745718166581355,
+      "skin_inside_2mm": 2839,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_FineJawFibers": {
+      "outer_fiber_sample_points": 4176,
+      "skin_signed_min_m": 0.0001302578857576009,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Beard_V10_MoustacheFibers": {
+      "outer_fiber_sample_points": 2170,
+      "skin_signed_min_m": 0.00022877041999436187,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    },
+    "Character_Hair_V10_BrowFibers": {
+      "outer_fiber_sample_points": 1120,
+      "skin_signed_min_m": 0.00023559301735076588,
+      "skin_inside_2mm": 0,
+      "eyes_pairs": {},
+      "collar_pairs": {}
+    }
+  }
+}
