@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**V12 whole Marshal and armor-fit review available.** [Exact model, packed Blender and audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-whole-v12/art-tools/marshal-whole-v12). Approved wardrobe and V11 head integrated with weighted neck bridge, all 53 joint binds and visible face exact; private neutral 3D review with 17 armor regions and body sizing. Main gameplay unchanged; actual playable integration requested and being audited in separate branch.
+
 **V11 layered hair comparison available.** [Native Blender, exact runtime source and GLB archive](https://github.com/Juc3/iron-arena/tree/lab/marshal-hair-v11/art-tools/marshal-hair-v11). 54,374 groom triangles, 76.9% fewer; original face, eyes, skin and 53-joint rig exact. Real browser verification sees beard and improved rear coverage. Owner-private review includes V10 vs V11, four angle stills, zoom and lighting. Two extreme pose contacts and visible card layering remain; game integration deferred. Main runtime and V8 wardrobe unchanged.
 
 **Marshal hair research completed.** The owner reports the V10 face and overall direction look better; hair requires another pass. [Layered groom research, actual V8 export findings and independent visual gates](research/marshal-hair-production-003.md). Keep face and armor intact. Research only; playable game unchanged.
