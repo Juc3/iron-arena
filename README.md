@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Marshal hair research completed.** The owner reports the V10 face and overall direction look better; hair requires another pass. [Layered groom research, actual V8 export findings and independent visual gates](research/marshal-hair-production-003.md). Keep face and armor intact. Research only; playable game unchanged.
+
 **V10 standalone head candidate available for owner review.** [Exact GLB, editable Blender, references and independent review](https://github.com/Juc3/iron-arena/tree/lab/marshal-head-rebuild/art-tools/marshal-head-rebuild). Newly fitted real eyes and separate physical silver fibers, stern elderly donor geometry; 356,730 triangles, original 53-joint bind exact. Not integrated or approved for combat; independent neck/pose and mobile limits documented. V8 armor and live game remain unchanged.
 
 **V9 face rejected by owner; do not publish.** [Rejected exploration archive and reusable cloak/regalia/source](https://github.com/Juc3/iron-arena/tree/lab/marshal-complete-character/art-tools/marshal-complete-character). Retain approved B2 body and V8 armor; new head geometry and authentic groom are being evaluated independently against original concept. Current V8 character review and live gameplay remain unchanged.
