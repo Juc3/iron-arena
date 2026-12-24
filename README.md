@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Marshal B2 body approved by owner; garment fitting underway.** Preserve B2 scan-derived proportions; further joint correction, clothes/armor and actual gameplay validation are still pending.
+
 **Marshal body foundation review:** [A3 rig-first and B2 scan-first body sources, exact exports and audit](https://github.com/Juc3/iron-arena/tree/lab/marshal-body-foundation/art-tools/marshal-body-foundation). Continuous skin, 53 joints and real pose comparison in a separate owner-private review. Neither is final clothes/armor or combat-approved; live game stays unchanged.
 
 **Player model research reset (no gameplay change):** the V4/V5 character was rejected. The new [character production research](research/character-production-reset-002.md) documents why and verifies a continuous weighted human, separate clothing and rigid gear on one skeleton, plus explicit clipping failures and two alternative anatomical foundations. [Reproducible probe source and results](research/character-production-probes/README.md). Do not treat the rejected character preview as approved.
