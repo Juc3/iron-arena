@@ -1,5 +1,7 @@
 # Iron Arena — The Proving Ring
 
+**Marshal body foundation review:** [A3 rig-first and B2 scan-first body sources, exact exports and audit](https://github.com/Juc3/iron-arena/tree/lab/marshal-body-foundation/art-tools/marshal-body-foundation). Continuous skin, 53 joints and real pose comparison in a separate owner-private review. Neither is final clothes/armor or combat-approved; live game stays unchanged.
+
 **Player model research reset (no gameplay change):** the V4/V5 character was rejected. The new [character production research](research/character-production-reset-002.md) documents why and verifies a continuous weighted human, separate clothing and rigid gear on one skeleton, plus explicit clipping failures and two alternative anatomical foundations. [Reproducible probe source and results](research/character-production-probes/README.md). Do not treat the rejected character preview as approved.
 
 **Effects reference revisit (separate 0.0.2 candidate):** [final research and validation](https://github.com/Juc3/iron-arena/blob/lab/effects-reference-revisit/research/vfx-reference-revisit-002.md) · [source](https://github.com/Juc3/iron-arena/tree/lab/effects-reference-revisit). Independently reviewed three iterations of Storm, Halo, Waltz, Shell, frost and impacts. 111 existing tests and 2,416 focused checks passed; frost and full trail visual remain short of reference. Main runtime unchanged.
