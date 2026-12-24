@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — The Eighth Century Marshal (isolated character preview)
+
+- [Lab report](https://github.com/Juc3/iron-arena/blob/lab/marshal-character/research/marshal-character-002.md) · [Source, exact model and audit](https://github.com/Juc3/iron-arena/tree/lab/marshal-character/art-tools/marshal). Four audited build passes, 300,690 triangles, 32 PBR materials, exact V4 rear-cape assignment, real phone-width WebKit review with no observed GL errors. Actual 3D preview delivered separately; partial art fidelity, not 1:1; main gameplay unchanged.
+
 ## 2026-12-23 UTC — Effects reference revisit (verified isolated playtest)
 
 - [Final report](https://github.com/Juc3/iron-arena/blob/lab/effects-reference-revisit/research/vfx-reference-revisit-002.md) · [source and change history](https://github.com/Juc3/iron-arena/tree/lab/effects-reference-revisit). Three independent revision rounds, fuller colored effects, preserved game authority. 111 retained checks plus 2,416 focused checks and real shader-prefix regression passed. Frost remains partial and live trail visual unverified. Separate owner-private comparison; main runtime and existing builds unchanged.
