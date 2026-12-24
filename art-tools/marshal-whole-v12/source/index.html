@@ -33,6 +33,10 @@
 <div class="slider-label"><label for="armor-size">Selected armor size</label><output id="armor-size-value" for="armor-size">100%</output></div>
 <input type="range" id="armor-size" min="85" max="115" step="1" value="100" disabled aria-describedby="armor-size-help"><small id="armor-size-help">Scales the selected fitted piece around its own anchored center.</small>
 <div class="custom-actions"><button id="reset-piece" disabled>Reset piece</button><button id="reset-customization" disabled>Reset all sizes</button></div>
+<div class="custom-actions"><button id="save-fit" disabled>Save &amp; copy fit</button></div>
+<p class="custom-note">Save keeps your current sizes in this browser. To share with me, paste the copied fit into chat. Nothing is sent automatically.</p>
+<div id="fit-export" hidden><label class="select-label" for="fit-text">Fit values (select and copy)</label><textarea id="fit-text" rows="8" readonly aria-label="Copyable character fit values" autocapitalize="off" spellcheck="false"></textarea></div>
+<p id="fit-status" class="custom-note" role="status"></p>
 <p id="custom-status" class="custom-note" role="status">Customization becomes available once the real model loads.</p>
 </div></details>
 <p class="metric" id="metrics">Loading exact asset…</p>

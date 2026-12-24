@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {buildCustomization} from './customize.js';
+import {makeFit,formatFit,storageKey,restoreFit} from './fit-transfer.js';
 const $=id=>document.getElementById(id);
 const stage=$('stage'),canvas=$('canvas'),fallback=$('fallback');
 const params=new URLSearchParams(location.search),quality=params.get('quality')==='light'?'light':'high';
@@ -23,7 +24,7 @@ function setPoster(){
 }
 function syncCustom(){
  const enabled=!!customization&&drawn&&!paused&&fallback.hidden;
- for(const id of ['body-size','armor-piece','armor-size','reset-piece','reset-customization'])$(id).disabled=!enabled;
+ for(const id of ['body-size','armor-piece','armor-size','reset-piece','reset-customization','save-fit'])$(id).disabled=!enabled;
  if(!enabled){$('custom-status').textContent=customError?'Sizing unavailable: '+customError:!fallback.hidden?'Static render shows original 100% sizing. Retry live 3D to customize.':'Customization becomes available after 3D loads.';return}
  const selected=customization.groups.get($('armor-piece').value);
  $('body-size').value=customization.body;$('body-size-value').textContent=customization.body+'%';
@@ -141,6 +142,17 @@ $('armor-piece').onchange=syncCustom;
 $('armor-size').oninput=()=>{if(customization?.applyGroup($('armor-piece').value,$('armor-size').value)){syncCustom();request()}};
 $('reset-piece').onclick=()=>{if(customization?.applyGroup($('armor-piece').value,100)){syncCustom();request()}};
 $('reset-customization').onclick=()=>{if(customization){customization.reset();syncCustom();request()}};
+$('save-fit').onclick=async()=>{
+ if(!customization||$('save-fit').disabled)return;
+ const value=formatFit(makeFit(active,customization)), box=$('fit-text');
+ let stored=false;
+ try{localStorage.setItem(storageKey(active),value);stored=true}catch{}
+ $('fit-export').hidden=false;box.value=value;
+ const prefix=stored?'Saved on this browser. ':'Browser storage is unavailable. ';
+ try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value);$('fit-status').textContent=prefix+'Copied. Paste the fit into chat.'}
+ catch{box.focus();box.select();box.setSelectionRange(0,box.value.length);$('fit-status').textContent=prefix+'Select and copy the fit text, then paste it into chat.'}
+};
+
 $('zoomin').onclick=()=>adjustZoom(1.15);$('zoomout').onclick=()=>adjustZoom(1/1.15);$('reset').onclick=()=>preset('hero');
 function retry(mode){const q=new URLSearchParams();if(mode==='light')q.set('quality','light');q.set('view',view==='custom'?'hero':view);location.search=q.toString()}
 $('retry').onclick=()=>retry(quality);$('light3d').onclick=()=>retry('light');
@@ -180,6 +192,7 @@ async function init(){
    if(active.customization?.groups?.length){
     customization=buildCustomization(model,bodyWrapper,active.customization.groups,new T.Vector3(center.x,bounds.min.y,center.z));
     for(const group of customization.groups.values()){const option=document.createElement('option');option.value=group.id;option.textContent=group.label;$('armor-piece').append(option)}
+    try{const saved=localStorage.getItem(storageKey(active));if(saved){restoreFit(JSON.parse(saved),active,customization);$('fit-status').textContent='Restored your last saved fit on this browser.'}}catch(e){$('fit-status').textContent='Saved fit could not be restored; original sizes retained.'}
    }else customError='No verified size groups in this asset';
   }catch(e){customError=String(e.message||e);console.warn('Customization disabled:',e)}
 

@@ -33,3 +33,6 @@ button[aria-pressed=true]{border-color:#d9b981;background:#57412b;color:#fff0d3}
 .select-label{display:block;font-size:.85rem;margin-top:12px;color:#e6dcc4}
 .custom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .customize input:disabled,.customize select:disabled{opacity:.45;cursor:default}
+
+#fit-export textarea{width:100%;min-height:130px;resize:vertical;padding:9px;background:#151915;color:#eee1c9;border:1px solid #5b5748;border-radius:5px;font:16px/1.35 monospace;white-space:pre;overflow:auto;touch-action:pan-y}
+#fit-export[hidden]{display:none}
