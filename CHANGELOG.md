@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal hair research / V11 plan
+
+- Owner reports the new face and remaining features look better; requests better hair. Preserve V10 face and V8 armor. Read-only groom audit found 235,276 triangles, four primitives and 9,535,080 bytes; exported material lacks hair-direction anisotropy, UVs and tangents. Two parallel specialists recommend hand-shaped Blender guide locks, native curve grooming and a layered card/strand Three.js derivative. See [research and exact audit gates](research/marshal-hair-production-003.md). No asset, gameplay, version or hosted preview changes in this pass.
+
 ## 2026-12-24 UTC — V10 standalone head candidate review
 
 - Reset the rejected V9 face with an actual CC0 elderly donor-derived sculpt, two real eye aperture loops, separate eyeballs and editable silver strand groom. V3 localized skin refinement and V8 tapered beard. A2/C2 alternatives archived diagnostically; not selected. Original aged concept remains a separate turnaround reference.
