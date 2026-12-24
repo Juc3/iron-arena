@@ -158,3 +158,8 @@ The [historical test build log](CHANGELOG.md#december-21-2026-test-build-log) in
 ### Character replacement exploration — December 24, 2026 UTC
 
 - [Marshal lab](https://github.com/Juc3/iron-arena/tree/lab/marshal-character/art-tools/marshal): approved art, original Blender authoring source, exact reconstructible GLB, Three.js preview, and visual/rig audit. Separate preview only; no main-game changes.
+
+
+### Marshal body remake after visual feedback
+
+[Anatomy-first new model, sources and same-camera comparison](https://github.com/Juc3/iron-arena/tree/lab/marshal-anatomy-redo/art-tools/marshal) — replaces the prior rounded character body in the isolated viewer only. No gameplay replacement or version bump.
