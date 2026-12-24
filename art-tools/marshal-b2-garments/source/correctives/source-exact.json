@@ -1,0 +1,9 @@
+{
+  "positions_exact": true,
+  "faces_exact": true,
+  "bone_hierarchy_bind_exact": true,
+  "max_weight_delta_expected": 0.0,
+  "max_weight_sum_error": 1.1920928955078125e-07,
+  "max_influences": 4,
+  "changed_vertices": 3689
+}
