@@ -1,0 +1,1042 @@
+{
+  "mpfb-probe.json": {
+    "vertices": 13380,
+    "faces": 13378,
+    "triangles": 26756,
+    "rig_bones": 53,
+    "all_weighted": true,
+    "height_m": 1.6658899784088135,
+    "pose_checks": {
+      "none": {
+        "max_top4_diff_m": 5.960464477539063e-08,
+        "mean_top4_diff_m": 1.1438073892960738e-11,
+        "max_moved_m": 1.9082797281243946e-07,
+        "nan": 0
+      },
+      "left_elbow_60": {
+        "max_top4_diff_m": 5.960464477539063e-08,
+        "mean_top4_diff_m": 1.255176307037835e-11,
+        "max_moved_m": 0.33858887514444114,
+        "nan": 0
+      },
+      "left_elbow_100": {
+        "max_top4_diff_m": 5.960464477539063e-08,
+        "mean_top4_diff_m": 1.589283060263119e-11,
+        "max_moved_m": 0.5187482706006683,
+        "nan": 0
+      },
+      "right_knee_90": {
+        "max_top4_diff_m": 5.960464477539063e-08,
+        "mean_top4_diff_m": 1.1438073892960738e-11,
+        "max_moved_m": 0.6629136582229782,
+        "nan": 0
+      },
+      "squat_diagnostic": {
+        "max_top4_diff_m": 0.004642238229262256,
+        "mean_top4_diff_m": 1.1030039828076487e-05,
+        "max_moved_m": 0.4130618717407694,
+        "nan": 0
+      },
+      "shoulder_elbow_twist": {
+        "max_top4_diff_m": 0.0028348809623608123,
+        "mean_top4_diff_m": 5.521572503528749e-06,
+        "max_moved_m": 0.6040512473473759,
+        "nan": 0
+      }
+    },
+    "note": "Diagnostic rotations, not authored combat poses, not a visual quality approval; no armor or actual game changes."
+  },
+  "mpfb-old-male-probe.json": {
+    "variant": "old-male",
+    "vertices": 13380,
+    "faces": 13378,
+    "triangles": 26756,
+    "rig_bones": 53,
+    "all_weighted": true,
+    "height_m": 1.7182400226593018,
+    "pose_checks": {
+      "none": {
+        "max_top4_diff_m": 8.33000234328132e-09,
+        "mean_top4_diff_m": 6.0229014837218976e-12,
+        "max_moved_m": 2.7314279645418166e-07,
+        "nan": 0
+      },
+      "left_elbow_60": {
+        "max_top4_diff_m": 2.9802322387695312e-08,
+        "mean_top4_diff_m": 8.250279838557122e-12,
+        "max_moved_m": 0.3385889301564533,
+        "nan": 0
+      },
+      "left_elbow_100": {
+        "max_top4_diff_m": 5.960464477539063e-08,
+        "mean_top4_diff_m": 1.0477658193392348e-11,
+        "max_moved_m": 0.5187482131502101,
+        "nan": 0
+      },
+      "right_knee_90": {
+        "max_top4_diff_m": 8.33000234328132e-09,
+        "mean_top4_diff_m": 6.0229014837218976e-12,
+        "max_moved_m": 0.7827325962882942,
+        "nan": 0
+      },
+      "squat_diagnostic": {
+        "max_top4_diff_m": 0.004695970071161556,
+        "mean_top4_diff_m": 1.1751395876816134e-05,
+        "max_moved_m": 0.37622277756222805,
+        "nan": 0
+      },
+      "shoulder_elbow_twist": {
+        "max_top4_diff_m": 0.002877954588975812,
+        "mean_top4_diff_m": 6.045431984584436e-06,
+        "max_moved_m": 0.6106517358791389,
+        "nan": 0
+      }
+    },
+    "note": "Diagnostic rotations, not authored combat poses, not a visual quality approval; no armor or actual game changes."
+  },
+  "three-probe.json": {
+    "threeRevision": "180",
+    "meshCount": 1,
+    "bones": 53,
+    "exportVertices": 14517,
+    "verticesMultiweight": 7412,
+    "triangles": 26756,
+    "maxWeightSumError": 4.470348358154297e-08,
+    "samples": 25,
+    "maxVertexMoveM": 0.6843492923531282,
+    "resetErrorM": 0,
+    "allFinite": true,
+    "notes": "Node CPU glTF/skin sampling only, not visual acceptance or physical iPhone performance."
+  },
+  "modular-blender.json": {
+    "sleeve_vertices": 366,
+    "sleeve_triangles": 648,
+    "skin_vertices": 14517,
+    "rig_bones": 53,
+    "rigid_fixture_count": 2,
+    "source": "research fixtures only; no gameplay or production armor art"
+  },
+  "modular-three.json": {
+    "threeRevision": "180",
+    "actualSkinCount": 2,
+    "sameSkeleton": true,
+    "rigidBoneAttachments": 2,
+    "bones": 53,
+    "poses": 25,
+    "baseVertices": 14517,
+    "clothVertices": 366,
+    "maxRigidLengthErrorM": 5.36814319385126e-09,
+    "maxBodySwapDeltaM": 0,
+    "restCorrespondenceGapMinM": 0.006202771782939229,
+    "restCorrespondenceGapMaxM": 0.012000051816633259,
+    "invalid": 0,
+    "notes": "Vertex distance from nearest rest correspondence across 25 synthetic elbow poses; not a signed penetration or triangle collision guarantee. Diagnostic patch and tokens, not final armor art. CPU loader/skin proof only."
+  },
+  "modular-overlap-probe.json": {
+    "samples": [
+      {
+        "degrees": 0,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.010802681572386064,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 5,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.01076762087905081,
+        "max_signed_nearest_normal_m": 0.01199973452685299
+      },
+      {
+        "degrees": 10,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.010650330572389066,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 15,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.00962981372140348,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 20,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.007873726252000779,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 25,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.00602635063114576,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 30,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.004066593108291272,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 35,
+        "overlapping_triangle_pairs": 0,
+        "negative_nearest_normal_vertex_count": 0,
+        "min_signed_nearest_normal_m": 0.001996839308503695,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 40,
+        "overlapping_triangle_pairs": 24,
+        "negative_nearest_normal_vertex_count": 2,
+        "min_signed_nearest_normal_m": -0.00016558598933613666,
+        "max_signed_nearest_normal_m": 0.011999615919194184
+      },
+      {
+        "degrees": 45,
+        "overlapping_triangle_pairs": 56,
+        "negative_nearest_normal_vertex_count": 8,
+        "min_signed_nearest_normal_m": -0.00315915405008127,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 50,
+        "overlapping_triangle_pairs": 70,
+        "negative_nearest_normal_vertex_count": 13,
+        "min_signed_nearest_normal_m": -0.007514967233873904,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 55,
+        "overlapping_triangle_pairs": 88,
+        "negative_nearest_normal_vertex_count": 10,
+        "min_signed_nearest_normal_m": -0.00922795501537621,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 60,
+        "overlapping_triangle_pairs": 102,
+        "negative_nearest_normal_vertex_count": 15,
+        "min_signed_nearest_normal_m": -0.01173074054531753,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 65,
+        "overlapping_triangle_pairs": 114,
+        "negative_nearest_normal_vertex_count": 14,
+        "min_signed_nearest_normal_m": -0.011783194662712049,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 70,
+        "overlapping_triangle_pairs": 128,
+        "negative_nearest_normal_vertex_count": 14,
+        "min_signed_nearest_normal_m": -0.009691316401585937,
+        "max_signed_nearest_normal_m": 0.011999579262919724
+      },
+      {
+        "degrees": 75,
+        "overlapping_triangle_pairs": 138,
+        "negative_nearest_normal_vertex_count": 16,
+        "min_signed_nearest_normal_m": -0.010967983791488223,
+        "max_signed_nearest_normal_m": 0.011999680908047594
+      },
+      {
+        "degrees": 80,
+        "overlapping_triangle_pairs": 152,
+        "negative_nearest_normal_vertex_count": 20,
+        "min_signed_nearest_normal_m": -0.011964888370130211,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 85,
+        "overlapping_triangle_pairs": 152,
+        "negative_nearest_normal_vertex_count": 22,
+        "min_signed_nearest_normal_m": -0.010415428463602439,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 90,
+        "overlapping_triangle_pairs": 169,
+        "negative_nearest_normal_vertex_count": 19,
+        "min_signed_nearest_normal_m": -0.011001723414665321,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 95,
+        "overlapping_triangle_pairs": 181,
+        "negative_nearest_normal_vertex_count": 28,
+        "min_signed_nearest_normal_m": -0.011883830884471536,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 100,
+        "overlapping_triangle_pairs": 197,
+        "negative_nearest_normal_vertex_count": 27,
+        "min_signed_nearest_normal_m": -0.011972535401582718,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 105,
+        "overlapping_triangle_pairs": 213,
+        "negative_nearest_normal_vertex_count": 32,
+        "min_signed_nearest_normal_m": -0.010559448332060128,
+        "max_signed_nearest_normal_m": 0.01199963499129808
+      },
+      {
+        "degrees": 110,
+        "overlapping_triangle_pairs": 245,
+        "negative_nearest_normal_vertex_count": 36,
+        "min_signed_nearest_normal_m": -0.011778440559282899,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      },
+      {
+        "degrees": 115,
+        "overlapping_triangle_pairs": 263,
+        "negative_nearest_normal_vertex_count": 40,
+        "min_signed_nearest_normal_m": -0.011806231923401356,
+        "max_signed_nearest_normal_m": 0.011999628623016179
+      },
+      {
+        "degrees": 120,
+        "overlapping_triangle_pairs": 263,
+        "negative_nearest_normal_vertex_count": 46,
+        "min_signed_nearest_normal_m": -0.011164966184878722,
+        "max_signed_nearest_normal_m": 0.011999533084235736
+      }
+    ],
+    "note": "BVH overlap and nearest surface normal heuristic on one diagnostic sleeve patch; not full collision/closed mesh containment proof."
+  },
+  "corrective-probe.json": {
+    "training_keys": [
+      {
+        "deg": 0,
+        "uncorrected": [
+          0,
+          0,
+          0.010802681572386064
+        ],
+        "corrected": [
+          0,
+          0,
+          0.010759220109321177
+        ],
+        "inverse_fit_max_error_m": 3.576472706796822e-07,
+        "max_rest_delta_m": 0.0
+      },
+      {
+        "deg": 20,
+        "uncorrected": [
+          0,
+          0,
+          0.007873726252000779
+        ],
+        "corrected": [
+          0,
+          0,
+          0.00787388748722151
+        ],
+        "inverse_fit_max_error_m": 3.7608830523860343e-07,
+        "max_rest_delta_m": 0.0
+      },
+      {
+        "deg": 40,
+        "uncorrected": [
+          24,
+          2,
+          -0.00016558598933613666
+        ],
+        "corrected": [
+          0,
+          0,
+          0.005791906633021426
+        ],
+        "inverse_fit_max_error_m": 3.626374460350858e-07,
+        "max_rest_delta_m": 0.006536580884538666
+      },
+      {
+        "deg": 60,
+        "uncorrected": [
+          102,
+          15,
+          -0.01173074054531753
+        ],
+        "corrected": [
+          0,
+          0,
+          0.005999801855068654
+        ],
+        "inverse_fit_max_error_m": 3.576472706796822e-07,
+        "max_rest_delta_m": 0.031283857934819026
+      },
+      {
+        "deg": 80,
+        "uncorrected": [
+          152,
+          20,
+          -0.011964888370130211
+        ],
+        "corrected": [
+          175,
+          1,
+          -0.02198813046561554
+        ],
+        "inverse_fit_max_error_m": 3.576472706796822e-07,
+        "max_rest_delta_m": 0.061380931880510206
+      },
+      {
+        "deg": 100,
+        "uncorrected": [
+          197,
+          27,
+          -0.011972535401582718
+        ],
+        "corrected": [
+          174,
+          0,
+          0.004841162619413808
+        ],
+        "inverse_fit_max_error_m": 3.576472706796822e-07,
+        "max_rest_delta_m": 0.07485182138753972
+      },
+      {
+        "deg": 120,
+        "uncorrected": [
+          263,
+          46,
+          -0.011164966184878722
+        ],
+        "corrected": [
+          154,
+          0,
+          0.005999725020956248
+        ],
+        "inverse_fit_max_error_m": 3.5956288909952803e-07,
+        "max_rest_delta_m": 0.0871932429448383
+      }
+    ],
+    "heldout_sweep": [
+      {
+        "degree": 0,
+        "before": [
+          0,
+          0,
+          0.010802681572386064
+        ],
+        "after": [
+          0,
+          0,
+          0.010759220109321177
+        ]
+      },
+      {
+        "degree": 5,
+        "before": [
+          0,
+          0,
+          0.01076762087905081
+        ],
+        "after": [
+          0,
+          0,
+          0.010759220109321177
+        ]
+      },
+      {
+        "degree": 10,
+        "before": [
+          0,
+          0,
+          0.010650330572389066
+        ],
+        "after": [
+          0,
+          0,
+          0.010650324926245958
+        ]
+      },
+      {
+        "degree": 15,
+        "before": [
+          0,
+          0,
+          0.00962981372140348
+        ],
+        "after": [
+          0,
+          0,
+          0.009629843174479902
+        ]
+      },
+      {
+        "degree": 20,
+        "before": [
+          0,
+          0,
+          0.007873726252000779
+        ],
+        "after": [
+          0,
+          0,
+          0.00787388748722151
+        ]
+      },
+      {
+        "degree": 25,
+        "before": [
+          0,
+          0,
+          0.00602635063114576
+        ],
+        "after": [
+          0,
+          0,
+          0.00760933302808553
+        ]
+      },
+      {
+        "degree": 30,
+        "before": [
+          0,
+          0,
+          0.004066593108291272
+        ],
+        "after": [
+          0,
+          0,
+          0.007216927740955725
+        ]
+      },
+      {
+        "degree": 35,
+        "before": [
+          0,
+          0,
+          0.001996839308503695
+        ],
+        "after": [
+          0,
+          0,
+          0.006680828411845141
+        ]
+      },
+      {
+        "degree": 40,
+        "before": [
+          24,
+          2,
+          -0.00016558598933613666
+        ],
+        "after": [
+          0,
+          0,
+          0.005791906633021426
+        ]
+      },
+      {
+        "degree": 45,
+        "before": [
+          56,
+          8,
+          -0.00315915405008127
+        ],
+        "after": [
+          0,
+          0,
+          0.006273686272834311
+        ]
+      },
+      {
+        "degree": 50,
+        "before": [
+          70,
+          13,
+          -0.007514967233873904
+        ],
+        "after": [
+          0,
+          0,
+          0.006434912489567068
+        ]
+      },
+      {
+        "degree": 55,
+        "before": [
+          88,
+          10,
+          -0.00922795501537621
+        ],
+        "after": [
+          0,
+          0,
+          0.006424863880965859
+        ]
+      },
+      {
+        "degree": 60,
+        "before": [
+          102,
+          15,
+          -0.01173074054531753
+        ],
+        "after": [
+          0,
+          0,
+          0.005999801855068654
+        ]
+      },
+      {
+        "degree": 65,
+        "before": [
+          114,
+          14,
+          -0.011783194662712049
+        ],
+        "after": [
+          74,
+          10,
+          -0.01050661864792346
+        ]
+      },
+      {
+        "degree": 70,
+        "before": [
+          128,
+          14,
+          -0.009691316401585937
+        ],
+        "after": [
+          94,
+          10,
+          -0.02099914930295199
+        ]
+      },
+      {
+        "degree": 75,
+        "before": [
+          138,
+          16,
+          -0.010967983791488223
+        ],
+        "after": [
+          132,
+          7,
+          -0.009166523697786033
+        ]
+      },
+      {
+        "degree": 80,
+        "before": [
+          152,
+          20,
+          -0.011964888370130211
+        ],
+        "after": [
+          175,
+          1,
+          -0.02198813046561554
+        ]
+      },
+      {
+        "degree": 85,
+        "before": [
+          152,
+          22,
+          -0.010415428463602439
+        ],
+        "after": [
+          209,
+          7,
+          -0.015245517461636382
+        ]
+      },
+      {
+        "degree": 90,
+        "before": [
+          169,
+          19,
+          -0.011001723414665321
+        ],
+        "after": [
+          217,
+          8,
+          -0.023414435825543478
+        ]
+      },
+      {
+        "degree": 95,
+        "before": [
+          181,
+          28,
+          -0.011883830884471536
+        ],
+        "after": [
+          222,
+          4,
+          -0.010066850576549768
+        ]
+      },
+      {
+        "degree": 100,
+        "before": [
+          197,
+          27,
+          -0.011972535401582718
+        ],
+        "after": [
+          174,
+          0,
+          0.004841162619413808
+        ]
+      },
+      {
+        "degree": 105,
+        "before": [
+          213,
+          32,
+          -0.010559448332060128
+        ],
+        "after": [
+          204,
+          7,
+          -0.01286720996722579
+        ]
+      },
+      {
+        "degree": 110,
+        "before": [
+          245,
+          36,
+          -0.011778440559282899
+        ],
+        "after": [
+          201,
+          12,
+          -0.028493913589045405
+        ]
+      },
+      {
+        "degree": 115,
+        "before": [
+          263,
+          40,
+          -0.011806231923401356
+        ],
+        "after": [
+          206,
+          9,
+          -0.01554861081240233
+        ]
+      },
+      {
+        "degree": 120,
+        "before": [
+          263,
+          46,
+          -0.011164966184878722
+        ],
+        "after": [
+          154,
+          0,
+          0.005999725020956248
+        ]
+      }
+    ],
+    "note": "Research-only nearest-surface heuristic + per-vertex inverse linear blend; not an authored garment and not deployed. BVH overlaps and signed nearest normal tests not sufficient to prove global containment. Hard cases should be re-authored, not inflated."
+  },
+  "body-pose-surface.json": {
+    "tests": [
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": -45,
+        "anatomical_elbow_angle_deg": 4.028565100783996,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": -30,
+        "anatomical_elbow_angle_deg": 12.391421399790929,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": -15,
+        "anatomical_elbow_angle_deg": 27.21223180432867,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 0,
+        "anatomical_elbow_angle_deg": 42.155367481806756,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 15,
+        "anatomical_elbow_angle_deg": 57.124451047941726,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 30,
+        "anatomical_elbow_angle_deg": 72.10264608642949,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 45,
+        "anatomical_elbow_angle_deg": 87.08430403082644,
+        "all_nonadjacent_selfpairs": 67,
+        "elbow_region_selfpairs": 27,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 60,
+        "anatomical_elbow_angle_deg": 102.06647423941115,
+        "all_nonadjacent_selfpairs": 83,
+        "elbow_region_selfpairs": 43,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 75,
+        "anatomical_elbow_angle_deg": 117.04646561765063,
+        "all_nonadjacent_selfpairs": 85,
+        "elbow_region_selfpairs": 45,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 0,
+        "elbow_local_rotation_deg": 90,
+        "anatomical_elbow_angle_deg": 132.02013907090785,
+        "all_nonadjacent_selfpairs": 99,
+        "elbow_region_selfpairs": 59,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": -45,
+        "anatomical_elbow_angle_deg": 4.028565100783996,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": -30,
+        "anatomical_elbow_angle_deg": 12.391437621490207,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": -15,
+        "anatomical_elbow_angle_deg": 27.21223180432867,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 0,
+        "anatomical_elbow_angle_deg": 42.155370896901346,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 15,
+        "anatomical_elbow_angle_deg": 57.124447632847136,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 30,
+        "anatomical_elbow_angle_deg": 72.10265291661865,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 45,
+        "anatomical_elbow_angle_deg": 87.08431769120479,
+        "all_nonadjacent_selfpairs": 67,
+        "elbow_region_selfpairs": 27,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 60,
+        "anatomical_elbow_angle_deg": 102.06647423941115,
+        "all_nonadjacent_selfpairs": 83,
+        "elbow_region_selfpairs": 43,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 75,
+        "anatomical_elbow_angle_deg": 117.04647927802897,
+        "all_nonadjacent_selfpairs": 85,
+        "elbow_region_selfpairs": 45,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 20,
+        "elbow_local_rotation_deg": 90,
+        "anatomical_elbow_angle_deg": 132.02013907090785,
+        "all_nonadjacent_selfpairs": 99,
+        "elbow_region_selfpairs": 59,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": -45,
+        "anatomical_elbow_angle_deg": 4.028613338995009,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": -30,
+        "anatomical_elbow_angle_deg": 12.391437621490207,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": -15,
+        "anatomical_elbow_angle_deg": 27.21223180432867,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 0,
+        "anatomical_elbow_angle_deg": 42.155370896901346,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 15,
+        "anatomical_elbow_angle_deg": 57.124440802657965,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 30,
+        "anatomical_elbow_angle_deg": 72.10265291661865,
+        "all_nonadjacent_selfpairs": 40,
+        "elbow_region_selfpairs": 0,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 45,
+        "anatomical_elbow_angle_deg": 87.08431086101561,
+        "all_nonadjacent_selfpairs": 67,
+        "elbow_region_selfpairs": 27,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 60,
+        "anatomical_elbow_angle_deg": 102.06647423941115,
+        "all_nonadjacent_selfpairs": 83,
+        "elbow_region_selfpairs": 43,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 75,
+        "anatomical_elbow_angle_deg": 117.04646561765063,
+        "all_nonadjacent_selfpairs": 85,
+        "elbow_region_selfpairs": 45,
+        "elbow_crossregion_selfpairs": 0
+      },
+      {
+        "upperarm_local_rotation_deg": 40,
+        "elbow_local_rotation_deg": 90,
+        "anatomical_elbow_angle_deg": 132.02012541052952,
+        "all_nonadjacent_selfpairs": 99,
+        "elbow_region_selfpairs": 59,
+        "elbow_crossregion_selfpairs": 0
+      }
+    ],
+    "welded_vertices": 13380,
+    "region_triangles": 641,
+    "note": "UV seam adjacency excluded; not a full collision/production animation proof; synthetic local rotations; upper arm rotation is just a diagnostic, not an authored pose."
+  },
+  "official-blender-asset.json": {
+    "object": "GEO-body_male_realistic",
+    "base_vertices": 10582,
+    "base_faces": 10590,
+    "uv_layers": [
+      "UVMap"
+    ],
+    "armature_modifiers": 0,
+    "scene_loaded": true,
+    "multi": [
+      {
+        "level": 0,
+        "verts": 10582,
+        "tris": 21160
+      },
+      {
+        "level": 1,
+        "verts": 42342,
+        "tris": 84680
+      },
+      {
+        "level": 2,
+        "verts": 169362,
+        "tris": 338720
+      },
+      {
+        "level": 3,
+        "verts": 677442,
+        "tris": 1354880
+      }
+    ]
+  },
+  "eye-fit-probe.json": {
+    "eye_vertices": 1064,
+    "mapped_vertices": 1064,
+    "eyes_separate": true,
+    "axis_scale": [
+      0.8627594045290248,
+      0.9108881122795316,
+      0.8743584587480394
+    ],
+    "source": "MakeHuman CC0 core high-poly eyes with MHCLO fit and brownlight texture; diagnostic material only"
+  }
+}

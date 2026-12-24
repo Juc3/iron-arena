@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Character production reset (20-minute research)
+
+- Owner rejected both Marshal mannequin passes. [Research and modular pipeline plan](research/character-production-reset-002.md) · [Reproducible Blender/Three.js probes and metrics](research/character-production-probes/README.md). Identified zero active skin nodes on V4/V5; verified a complete 26,756-triangle human with official 53-bone weights, two real skinned modules sharing a skeleton, rigid equipment swaps and aged-face/eye fitting. Independently identified deep-joint/garment intersections and rejected automatic clearance correction. Blender Studio CC0 scan-based sculpt alternative verified. No gameplay/model deployment or version change; the rejected preview is retained as historical evidence.
+
 ## 2026-12-24 UTC — Marshal anatomy-first body remake (isolated character preview)
 
 - [Redesign report](https://github.com/Juc3/iron-arena/blob/lab/marshal-anatomy-redo/research/marshal-anatomy-redo-002.md) · [same-camera comparison](https://github.com/Juc3/iron-arena/blob/lab/marshal-anatomy-redo/art-tools/marshal/body-redo-comparison.jpg) · [exact source and model](https://github.com/Juc3/iron-arena/tree/lab/marshal-anatomy-redo/art-tools/marshal). Rejected mannequin body rebuilt from fitted human anatomy and angular formed armor. Closed steel footwear and waist corrected after visual rejection; final actual phone-width WebKit passed all seven views, 15 controls, 43 hydrated textures, zero observed GL errors. Private character viewer updated; main gameplay unchanged.
