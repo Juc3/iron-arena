@@ -1,0 +1,3 @@
+# Marshal whole character review V12
+
+Owner requests to see complete character with revised V11 hair and approved wardrobe. Use exact V9 body, armor and historian/cloak assets with prior rejected face removed; use V11 R8/V9 head, eyes and groom, local neck fit only as required. Preserve canonical 53-joint bind; audit neutral skin seam/visibility and actual model views. Do not modify main game, claim combat clearance, or release as production-ready. Prior V11 two extreme collar intersections remain separate integration risks. Source references: lab/marshal-complete-character and lab/marshal-hair-v11.
