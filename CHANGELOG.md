@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal V8 modular armor review
+
+- Iteratively redesigned torso, shoulder/forearm, leg and hand armor; refined cloak fit and completed independent layer toggles. Exact 25 V7 underlayer meshes and 53 B2 joint binds retained. 116 added armor/accessory nodes, 389,136 source triangles, 289 skinned primitives, 29 image textures.
+- Independent 10-pose audit, 565,760 ray samples: zero visible body contact-face rays, neutral armor/body0 and sabaton/boot0; stress crouch332/682 raw hidden armor/body pairs and elbow90=62, stride32. Review only, not unrestricted combat. Actual native portrait/landscape WebKit verified ten module toggles and seven poses; removing armor reproduces V7 comparator pixel-for-pixel. Physical phone performance unverified.
+- [Exact GLB, editable Blender and source audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-b2-armor/art-tools/marshal-b2-armor) commit `e0e27962ef70796efb2aa89ce01ecbd23ef0fc6b`. Owner said the character is starting to look good and asked to complete whole model. Existing gameplay unchanged.
+
 ## 2026-12-24 UTC — Marshal B2 clothing foundation (owner-private review V7)
 
 - Owner-selected B2 neutral anatomy and all 53 bind joints preserved exactly. Corrected 3,689 local weight vectors; independently reimported 13 poses reduced added surface-pair intersections 1,165→6. Original 245 baseline pairs and deep-flex compression remain.
