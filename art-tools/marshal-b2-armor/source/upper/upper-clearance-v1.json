@@ -1,0 +1,442 @@
+{
+  "rest": {
+    "Armor_Torso_Breastplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": 0.002732002075163109,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Backplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": -0.03462945600040257,
+      "outer_negative_lt_3mm": 24,
+      "plate_tunic_overlap_pairs": 203
+    },
+    "Armor_Torso_Gorget_Front": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.0018554957860033028,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Gorget_Back": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.009713950828881934,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.028972297674044967,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.02458771294914186,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.032681726617738605,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.0275693104340462,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_L": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.024708584183827043,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021270102239213884,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021830647812748794,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_L": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.02532607232569717,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_L": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.01343985273956605,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_R": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.023388277972117066,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.02373774431180209,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.017377194908476667,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_R": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.025800533359870315,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_R": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013553194326959783,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    }
+  },
+  "guard": {
+    "Armor_Torso_Breastplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": 0.006361147854477167,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Backplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": -0.03660235065035522,
+      "outer_negative_lt_3mm": 16,
+      "plate_tunic_overlap_pairs": 222
+    },
+    "Armor_Torso_Gorget_Front": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.002747601807641331,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Gorget_Back": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.009713845734950155,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.02413967961911112,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.02201400650665164,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.03276067995466292,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.02757680823560804,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_L": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.024876390234567225,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.02128294343856396,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.022927873156731948,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_L": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": -0.0016299896742566489,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 12
+    },
+    "Armor_Arms_Vambrace_L": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013439849353744648,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_R": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.023914112331112847,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.023151298926677555,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.020472215430345386,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_R": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.013965152902528644,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_R": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013553194177802652,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    }
+  },
+  "stride": {
+    "Armor_Torso_Breastplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": -0.027207800623727962,
+      "outer_negative_lt_3mm": 18,
+      "plate_tunic_overlap_pairs": 60
+    },
+    "Armor_Torso_Backplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": -0.04324748835460923,
+      "outer_negative_lt_3mm": 37,
+      "plate_tunic_overlap_pairs": 172
+    },
+    "Armor_Torso_Gorget_Front": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.0019823964685201645,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Gorget_Back": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.009713950828881934,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.02145372878294438,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.021667010383680463,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.026484805392101407,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.019696414819918573,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_L": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.022453746857877377,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021075805881991982,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021830687997862697,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_L": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.02532607119064778,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_L": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013439810232512173,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_R": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.020840134893660434,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.02409091299341526,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.018853871733881533,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_R": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.02621021110098809,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_R": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013553248752032232,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    }
+  },
+  "crouch": {
+    "Armor_Torso_Breastplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": 0.002732054874286405,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Backplate": {
+      "outer_vertices": 1127,
+      "nearest_tunic_signed_min_m": -0.03462951956316829,
+      "outer_negative_lt_3mm": 25,
+      "plate_tunic_overlap_pairs": 203
+    },
+    "Armor_Torso_Gorget_Front": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.0018555981296231039,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Gorget_Back": {
+      "outer_vertices": 675,
+      "nearest_tunic_signed_min_m": 0.009713982144603506,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": -0.016367675496439915,
+      "outer_negative_lt_3mm": 6,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.01859173869888764,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.015831957920454443,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "outer_vertices": 559,
+      "nearest_tunic_signed_min_m": 0.012681802443694323,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_L": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.024356584064662457,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.0212700548581779,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021299603511579335,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_L": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.02578051621094346,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_L": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.01343978933005019,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Cap_R": {
+      "outer_vertices": 945,
+      "nearest_tunic_signed_min_m": 0.023388187866657972,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.021791980136185884,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "outer_vertices": 645,
+      "nearest_tunic_signed_min_m": 0.017377309151925147,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Couter_R": {
+      "outer_vertices": 629,
+      "nearest_tunic_signed_min_m": 0.026210180018097162,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    },
+    "Armor_Arms_Vambrace_R": {
+      "outer_vertices": 1118,
+      "nearest_tunic_signed_min_m": 0.013553249370943377,
+      "outer_negative_lt_3mm": 0,
+      "plate_tunic_overlap_pairs": 0
+    }
+  }
+}

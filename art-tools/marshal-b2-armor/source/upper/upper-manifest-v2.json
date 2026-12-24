@@ -1,0 +1,385 @@
+{
+  "source": "marshal-clothed-v1.blend",
+  "rig": "MarshalStudio53Rig",
+  "rest_bones": 53,
+  "objects": {
+    "Armor_Torso_Breastplate": {
+      "vertices": 2254,
+      "faces": 2252,
+      "bone": "spine_03",
+      "thickness_mm": 4.8
+    },
+    "Armor_Torso_Backplate": {
+      "vertices": 2254,
+      "faces": 2252,
+      "bone": "spine_03",
+      "thickness_mm": 4.8
+    },
+    "Armor_Torso_Gorget_Front": {
+      "vertices": 1350,
+      "faces": 1348,
+      "bone": "spine_03",
+      "thickness_mm": 3.8
+    },
+    "Armor_Torso_Gorget_Back": {
+      "vertices": 1350,
+      "faces": 1348,
+      "bone": "spine_03",
+      "thickness_mm": 3.8
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "vertices": 1118,
+      "faces": 1116,
+      "bone": "spine_02",
+      "thickness_mm": 4.2
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "vertices": 1118,
+      "faces": 1116,
+      "bone": "spine_02",
+      "thickness_mm": 4.2
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "vertices": 1118,
+      "faces": 1116,
+      "bone": "spine_01",
+      "thickness_mm": 4.2
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "vertices": 1118,
+      "faces": 1116,
+      "bone": "spine_01",
+      "thickness_mm": 4.2
+    },
+    "Armor_Torso_RaisedChevron_1": {
+      "vertices": 1062,
+      "faces": 1060,
+      "bone": "spine_03",
+      "thickness_mm": 2.7
+    },
+    "Armor_Torso_ChevronEtch_1": {
+      "vertices": 110,
+      "faces": 54,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_RaisedChevron_2": {
+      "vertices": 1062,
+      "faces": 1060,
+      "bone": "spine_03",
+      "thickness_mm": 2.7
+    },
+    "Armor_Torso_ChevronEtch_2": {
+      "vertices": 110,
+      "faces": 54,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_Main": {
+      "vertices": 858,
+      "faces": 856,
+      "bone": "spine_03",
+      "thickness_mm": 3.0
+    },
+    "Armor_Torso_Sash_Tail": {
+      "vertices": 418,
+      "faces": 416,
+      "bone": "spine_02",
+      "thickness_mm": 2.8
+    },
+    "Armor_Torso_Sash_Stitch_-1": {
+      "vertices": 66,
+      "faces": 32,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_Stitch_1": {
+      "vertices": 66,
+      "faces": 32,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_ArchivistSeal": {
+      "vertices": 70,
+      "faces": 34,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_SealRay_0": {
+      "vertices": 18,
+      "faces": 8,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_SealRay_1": {
+      "vertices": 18,
+      "faces": 8,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_SealRay_2": {
+      "vertices": 18,
+      "faces": 8,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_Sash_SealRay_3": {
+      "vertices": 18,
+      "faces": 8,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_AxialInlay": {
+      "vertices": 62,
+      "faces": 30,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SweepInlay_-1": {
+      "vertices": 80,
+      "faces": 39,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_UpperInlay_-1": {
+      "vertices": 70,
+      "faces": 34,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SweepInlay_1": {
+      "vertices": 80,
+      "faces": 39,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_UpperInlay_1": {
+      "vertices": 70,
+      "faces": 34,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_-1_0": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_-1_1": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_-1_2": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_1_0": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_1_1": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SealWing_1_2": {
+      "vertices": 44,
+      "faces": 21,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Torso_SunDisc": {
+      "vertices": 84,
+      "faces": 41,
+      "bone": "spine_03",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Cap_L": {
+      "vertices": 1890,
+      "faces": 1888,
+      "bone": "upperarm_l",
+      "thickness_mm": 5.5
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "vertices": 1290,
+      "faces": 1288,
+      "bone": "upperarm_l",
+      "thickness_mm": 4.5
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "vertices": 1290,
+      "faces": 1288,
+      "bone": "upperarm_l",
+      "thickness_mm": 4.5
+    },
+    "Armor_Shoulders_Feather_L_0_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_L_0_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_L_1_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_L_1_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_L_2_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_L_2_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_CentralSeal_L": {
+      "vertices": 80,
+      "faces": 39,
+      "bone": "upperarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Couter_L": {
+      "vertices": 1258,
+      "faces": 1256,
+      "bone": "lowerarm_l",
+      "thickness_mm": 4.5
+    },
+    "Armor_Arms_Vambrace_L": {
+      "vertices": 2236,
+      "faces": 2234,
+      "bone": "lowerarm_l",
+      "thickness_mm": 4.2
+    },
+    "Armor_Arms_Ridge_L": {
+      "vertices": 70,
+      "faces": 34,
+      "bone": "lowerarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Taper_L_-1": {
+      "vertices": 76,
+      "faces": 37,
+      "bone": "lowerarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Taper_L_1": {
+      "vertices": 76,
+      "faces": 37,
+      "bone": "lowerarm_l",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Cap_R": {
+      "vertices": 1890,
+      "faces": 1888,
+      "bone": "upperarm_r",
+      "thickness_mm": 5.5
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "vertices": 1290,
+      "faces": 1288,
+      "bone": "upperarm_r",
+      "thickness_mm": 4.5
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "vertices": 1290,
+      "faces": 1288,
+      "bone": "upperarm_r",
+      "thickness_mm": 4.5
+    },
+    "Armor_Shoulders_Feather_R_0_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_R_0_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_R_1_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_R_1_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_R_2_-1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_Feather_R_2_1": {
+      "vertices": 48,
+      "faces": 23,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Shoulders_CentralSeal_R": {
+      "vertices": 80,
+      "faces": 39,
+      "bone": "upperarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Couter_R": {
+      "vertices": 1258,
+      "faces": 1256,
+      "bone": "lowerarm_r",
+      "thickness_mm": 4.5
+    },
+    "Armor_Arms_Vambrace_R": {
+      "vertices": 2236,
+      "faces": 2234,
+      "bone": "lowerarm_r",
+      "thickness_mm": 4.2
+    },
+    "Armor_Arms_Ridge_R": {
+      "vertices": 70,
+      "faces": 34,
+      "bone": "lowerarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Taper_R_-1": {
+      "vertices": 76,
+      "faces": 37,
+      "bone": "lowerarm_r",
+      "thickness_mm": 0
+    },
+    "Armor_Arms_Taper_R_1": {
+      "vertices": 76,
+      "faces": 37,
+      "bone": "lowerarm_r",
+      "thickness_mm": 0
+    }
+  }
+}

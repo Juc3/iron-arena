@@ -1,0 +1,5161 @@
+{
+  "asset": "upper-v2.blend",
+  "sha256": "21b0e3fb859dc129109e50ffbb068858885f2b9e4219d327ed258210658e7029",
+  "body": "Body_Inspection",
+  "visible_body": "Body_ClothedSkin",
+  "height_m": 1.850000023841858,
+  "bones": 53,
+  "objects": {
+    "Body_Inspection": {
+      "vertices": 42342,
+      "triangles": 84680,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.00000761449337e-07,
+      "max_influences": 4,
+      "single_joint_weight_1_vertices": 6752,
+      "dominant_joints": {
+        "calf_r": 1657,
+        "foot_r": 2803,
+        "ball_r": 1619,
+        "head": 13649,
+        "neck_01": 755,
+        "clavicle_r": 932,
+        "spine_03": 911,
+        "lowerarm_r": 1268,
+        "upperarm_r": 926,
+        "spine_02": 523,
+        "spine_01": 401,
+        "thigh_r": 936,
+        "pelvis": 146,
+        "pinky_03_r": 185,
+        "middle_03_r": 145,
+        "index_03_r": 149,
+        "index_02_r": 210,
+        "thumb_03_r": 166,
+        "ring_03_r": 43,
+        "ring_02_r": 109,
+        "ring_01_r": 143,
+        "pinky_02_r": 121,
+        "pinky_01_r": 215,
+        "middle_02_r": 116,
+        "middle_01_r": 321,
+        "index_01_r": 116,
+        "thumb_01_r": 182,
+        "thumb_02_r": 93,
+        "hand_r": 516,
+        "calf_l": 1659,
+        "foot_l": 2799,
+        "ball_l": 1621,
+        "clavicle_l": 944,
+        "lowerarm_l": 1268,
+        "upperarm_l": 927,
+        "thigh_l": 938,
+        "pinky_03_l": 185,
+        "middle_03_l": 143,
+        "index_03_l": 149,
+        "index_02_l": 209,
+        "thumb_03_l": 166,
+        "ring_03_l": 45,
+        "ring_02_l": 109,
+        "ring_01_l": 144,
+        "pinky_02_l": 122,
+        "pinky_01_l": 214,
+        "middle_02_l": 116,
+        "middle_01_l": 321,
+        "index_01_l": 116,
+        "thumb_01_l": 182,
+        "thumb_02_l": 93,
+        "hand_l": 516
+      }
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "vertices": 546,
+      "triangles": 1088,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 546,
+      "dominant_joints": {
+        "head": 546
+      }
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "vertices": 546,
+      "triangles": 1088,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 546,
+      "dominant_joints": {
+        "head": 546
+      }
+    },
+    "Garment_Tunic": {
+      "vertices": 9355,
+      "triangles": 18430,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 4.470348358154297e-08,
+      "max_influences": 4,
+      "single_joint_weight_1_vertices": 1292,
+      "dominant_joints": {
+        "clavicle_r": 932,
+        "spine_03": 911,
+        "neck_01": 579,
+        "lowerarm_r": 1269,
+        "upperarm_r": 926,
+        "spine_02": 523,
+        "spine_01": 401,
+        "thigh_r": 269,
+        "pelvis": 138,
+        "clavicle_l": 944,
+        "lowerarm_l": 1270,
+        "upperarm_l": 927,
+        "thigh_l": 266
+      }
+    },
+    "Garment_Trousers": {
+      "vertices": 3707,
+      "triangles": 7276,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 3.5390257835388184e-08,
+      "max_influences": 4,
+      "single_joint_weight_1_vertices": 1073,
+      "dominant_joints": {
+        "spine_01": 165,
+        "thigh_r": 941,
+        "pelvis": 146,
+        "calf_r": 756,
+        "thigh_l": 943,
+        "calf_l": 756
+      }
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 9,
+      "dominant_joints": {
+        "foot_r": 196,
+        "ball_r": 44
+      }
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 9,
+      "dominant_joints": {
+        "foot_l": 196,
+        "ball_l": 44
+      }
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 1032,
+      "dominant_joints": {
+        "foot_r": 540,
+        "ball_r": 67,
+        "calf_r": 1233
+      }
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "vertices": 1840,
+      "triangles": 3520,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 1032,
+      "dominant_joints": {
+        "foot_l": 539,
+        "ball_l": 66,
+        "calf_l": 1235
+      }
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 320,
+      "dominant_joints": {
+        "calf_r": 320
+      }
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 320,
+      "dominant_joints": {
+        "calf_l": 320
+      }
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "vertices": 320,
+      "triangles": 636,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 11,
+      "dominant_joints": {
+        "foot_r": 263,
+        "ball_r": 57
+      }
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "vertices": 320,
+      "triangles": 636,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 11,
+      "dominant_joints": {
+        "foot_l": 263,
+        "ball_l": 57
+      }
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 240,
+      "dominant_joints": {
+        "calf_r": 240
+      }
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 240,
+      "dominant_joints": {
+        "calf_l": 240
+      }
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "vertices": 320,
+      "triangles": 480,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "pelvis": 320
+      }
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "pelvis": 240
+      }
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "vertices": 240,
+      "triangles": 320,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "pelvis": 240
+      }
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "vertices": 30,
+      "triangles": 56,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "pelvis": 30
+      }
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "vertices": 640,
+      "triangles": 1280,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "pelvis": 640
+      }
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_R": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.4901161193847656e-08,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "spine_03": 1550
+      }
+    },
+    "Marshal_Regalia_Mantle_ShoulderFold_L": {
+      "vertices": 1550,
+      "triangles": 3096,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.4901161193847656e-08,
+      "max_influences": 2,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "spine_03": 1550
+      }
+    },
+    "Marshal_Regalia_Mantle_OxbloodPanel": {
+      "vertices": 2418,
+      "triangles": 4832,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 4.470348358154297e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "spine_03": 1682,
+        "spine_02": 736
+      }
+    },
+    "Marshal_Regalia_Mantle_DrapedWool": {
+      "vertices": 11682,
+      "triangles": 23360,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 4.470348358154297e-08,
+      "max_influences": 3,
+      "single_joint_weight_1_vertices": 0,
+      "dominant_joints": {
+        "spine_03": 6576,
+        "spine_02": 5106
+      }
+    },
+    "Body_ClothedSkin": {
+      "vertices": 42342,
+      "triangles": 61092,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 1.00000761449337e-07,
+      "max_influences": 4,
+      "single_joint_weight_1_vertices": 6752,
+      "dominant_joints": {
+        "calf_r": 1657,
+        "foot_r": 2803,
+        "ball_r": 1619,
+        "head": 13649,
+        "neck_01": 755,
+        "clavicle_r": 932,
+        "spine_03": 911,
+        "lowerarm_r": 1268,
+        "upperarm_r": 926,
+        "spine_02": 523,
+        "spine_01": 401,
+        "thigh_r": 936,
+        "pelvis": 146,
+        "pinky_03_r": 185,
+        "middle_03_r": 145,
+        "index_03_r": 149,
+        "index_02_r": 210,
+        "thumb_03_r": 166,
+        "ring_03_r": 43,
+        "ring_02_r": 109,
+        "ring_01_r": 143,
+        "pinky_02_r": 121,
+        "pinky_01_r": 215,
+        "middle_02_r": 116,
+        "middle_01_r": 321,
+        "index_01_r": 116,
+        "thumb_01_r": 182,
+        "thumb_02_r": 93,
+        "hand_r": 516,
+        "calf_l": 1659,
+        "foot_l": 2799,
+        "ball_l": 1621,
+        "clavicle_l": 944,
+        "lowerarm_l": 1268,
+        "upperarm_l": 927,
+        "thigh_l": 938,
+        "pinky_03_l": 185,
+        "middle_03_l": 143,
+        "index_03_l": 149,
+        "index_02_l": 209,
+        "thumb_03_l": 166,
+        "ring_03_l": 45,
+        "ring_02_l": 109,
+        "ring_01_l": 144,
+        "pinky_02_l": 122,
+        "pinky_01_l": 214,
+        "middle_02_l": 116,
+        "middle_01_l": 321,
+        "index_01_l": 116,
+        "thumb_01_l": 182,
+        "thumb_02_l": 93,
+        "hand_l": 516
+      }
+    },
+    "Armor_Torso_Breastplate": {
+      "vertices": 2254,
+      "triangles": 4504,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 2254,
+      "dominant_joints": {
+        "spine_03": 2254
+      }
+    },
+    "Armor_Torso_Backplate": {
+      "vertices": 2254,
+      "triangles": 4504,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 2254,
+      "dominant_joints": {
+        "spine_03": 2254
+      }
+    },
+    "Armor_Torso_Gorget_Front": {
+      "vertices": 1350,
+      "triangles": 2696,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1350,
+      "dominant_joints": {
+        "spine_03": 1350
+      }
+    },
+    "Armor_Torso_Gorget_Back": {
+      "vertices": 1350,
+      "triangles": 2696,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1350,
+      "dominant_joints": {
+        "spine_03": 1350
+      }
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1118,
+      "dominant_joints": {
+        "spine_02": 1118
+      }
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1118,
+      "dominant_joints": {
+        "spine_02": 1118
+      }
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1118,
+      "dominant_joints": {
+        "spine_01": 1118
+      }
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "vertices": 1118,
+      "triangles": 2232,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1118,
+      "dominant_joints": {
+        "spine_01": 1118
+      }
+    },
+    "Armor_Torso_RaisedChevron_1": {
+      "vertices": 1062,
+      "triangles": 2120,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1062,
+      "dominant_joints": {
+        "spine_03": 1062
+      }
+    },
+    "Armor_Torso_ChevronEtch_1": {
+      "vertices": 110,
+      "triangles": 108,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 110,
+      "dominant_joints": {
+        "spine_03": 110
+      }
+    },
+    "Armor_Torso_RaisedChevron_2": {
+      "vertices": 1062,
+      "triangles": 2120,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1062,
+      "dominant_joints": {
+        "spine_03": 1062
+      }
+    },
+    "Armor_Torso_ChevronEtch_2": {
+      "vertices": 110,
+      "triangles": 108,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 110,
+      "dominant_joints": {
+        "spine_03": 110
+      }
+    },
+    "Armor_Torso_Sash_Main": {
+      "vertices": 858,
+      "triangles": 1712,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 858,
+      "dominant_joints": {
+        "spine_03": 858
+      }
+    },
+    "Armor_Torso_Sash_Tail": {
+      "vertices": 418,
+      "triangles": 832,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 418,
+      "dominant_joints": {
+        "spine_02": 418
+      }
+    },
+    "Armor_Torso_Sash_Stitch_-1": {
+      "vertices": 66,
+      "triangles": 64,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 66,
+      "dominant_joints": {
+        "spine_03": 66
+      }
+    },
+    "Armor_Torso_Sash_Stitch_1": {
+      "vertices": 66,
+      "triangles": 64,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 66,
+      "dominant_joints": {
+        "spine_03": 66
+      }
+    },
+    "Armor_Torso_Sash_ArchivistSeal": {
+      "vertices": 70,
+      "triangles": 68,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 70,
+      "dominant_joints": {
+        "spine_03": 70
+      }
+    },
+    "Armor_Torso_Sash_SealRay_0": {
+      "vertices": 18,
+      "triangles": 16,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 18,
+      "dominant_joints": {
+        "spine_03": 18
+      }
+    },
+    "Armor_Torso_Sash_SealRay_1": {
+      "vertices": 18,
+      "triangles": 16,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 18,
+      "dominant_joints": {
+        "spine_03": 18
+      }
+    },
+    "Armor_Torso_Sash_SealRay_2": {
+      "vertices": 18,
+      "triangles": 16,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 18,
+      "dominant_joints": {
+        "spine_03": 18
+      }
+    },
+    "Armor_Torso_Sash_SealRay_3": {
+      "vertices": 18,
+      "triangles": 16,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 18,
+      "dominant_joints": {
+        "spine_03": 18
+      }
+    },
+    "Armor_Torso_AxialInlay": {
+      "vertices": 62,
+      "triangles": 60,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 62,
+      "dominant_joints": {
+        "spine_03": 62
+      }
+    },
+    "Armor_Torso_SweepInlay_-1": {
+      "vertices": 80,
+      "triangles": 78,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 80,
+      "dominant_joints": {
+        "spine_03": 80
+      }
+    },
+    "Armor_Torso_UpperInlay_-1": {
+      "vertices": 70,
+      "triangles": 68,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 70,
+      "dominant_joints": {
+        "spine_03": 70
+      }
+    },
+    "Armor_Torso_SweepInlay_1": {
+      "vertices": 80,
+      "triangles": 78,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 80,
+      "dominant_joints": {
+        "spine_03": 80
+      }
+    },
+    "Armor_Torso_UpperInlay_1": {
+      "vertices": 70,
+      "triangles": 68,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 70,
+      "dominant_joints": {
+        "spine_03": 70
+      }
+    },
+    "Armor_Torso_SealWing_-1_0": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SealWing_-1_1": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SealWing_-1_2": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SealWing_1_0": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SealWing_1_1": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SealWing_1_2": {
+      "vertices": 44,
+      "triangles": 42,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 44,
+      "dominant_joints": {
+        "spine_03": 44
+      }
+    },
+    "Armor_Torso_SunDisc": {
+      "vertices": 84,
+      "triangles": 82,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 84,
+      "dominant_joints": {
+        "spine_03": 84
+      }
+    },
+    "Armor_Shoulders_Cap_L": {
+      "vertices": 1890,
+      "triangles": 3776,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1890,
+      "dominant_joints": {
+        "upperarm_l": 1890
+      }
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1290,
+      "dominant_joints": {
+        "upperarm_l": 1290
+      }
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1290,
+      "dominant_joints": {
+        "upperarm_l": 1290
+      }
+    },
+    "Armor_Shoulders_Feather_L_0_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_Feather_L_0_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_Feather_L_1_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_Feather_L_1_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_Feather_L_2_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_Feather_L_2_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_l": 48
+      }
+    },
+    "Armor_Shoulders_CentralSeal_L": {
+      "vertices": 80,
+      "triangles": 78,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 80,
+      "dominant_joints": {
+        "upperarm_l": 80
+      }
+    },
+    "Armor_Arms_Couter_L": {
+      "vertices": 1258,
+      "triangles": 2512,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1258,
+      "dominant_joints": {
+        "lowerarm_l": 1258
+      }
+    },
+    "Armor_Arms_Vambrace_L": {
+      "vertices": 2236,
+      "triangles": 4468,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 2236,
+      "dominant_joints": {
+        "lowerarm_l": 2236
+      }
+    },
+    "Armor_Arms_Ridge_L": {
+      "vertices": 70,
+      "triangles": 68,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 70,
+      "dominant_joints": {
+        "lowerarm_l": 70
+      }
+    },
+    "Armor_Arms_Taper_L_-1": {
+      "vertices": 76,
+      "triangles": 74,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 76,
+      "dominant_joints": {
+        "lowerarm_l": 76
+      }
+    },
+    "Armor_Arms_Taper_L_1": {
+      "vertices": 76,
+      "triangles": 74,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 76,
+      "dominant_joints": {
+        "lowerarm_l": 76
+      }
+    },
+    "Armor_Shoulders_Cap_R": {
+      "vertices": 1890,
+      "triangles": 3776,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1890,
+      "dominant_joints": {
+        "upperarm_r": 1890
+      }
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1290,
+      "dominant_joints": {
+        "upperarm_r": 1290
+      }
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "vertices": 1290,
+      "triangles": 2576,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1290,
+      "dominant_joints": {
+        "upperarm_r": 1290
+      }
+    },
+    "Armor_Shoulders_Feather_R_0_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_Feather_R_0_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_Feather_R_1_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_Feather_R_1_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_Feather_R_2_-1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_Feather_R_2_1": {
+      "vertices": 48,
+      "triangles": 46,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 48,
+      "dominant_joints": {
+        "upperarm_r": 48
+      }
+    },
+    "Armor_Shoulders_CentralSeal_R": {
+      "vertices": 80,
+      "triangles": 78,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 80,
+      "dominant_joints": {
+        "upperarm_r": 80
+      }
+    },
+    "Armor_Arms_Couter_R": {
+      "vertices": 1258,
+      "triangles": 2512,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 1258,
+      "dominant_joints": {
+        "lowerarm_r": 1258
+      }
+    },
+    "Armor_Arms_Vambrace_R": {
+      "vertices": 2236,
+      "triangles": 4468,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 2236,
+      "dominant_joints": {
+        "lowerarm_r": 2236
+      }
+    },
+    "Armor_Arms_Ridge_R": {
+      "vertices": 70,
+      "triangles": 68,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 70,
+      "dominant_joints": {
+        "lowerarm_r": 70
+      }
+    },
+    "Armor_Arms_Taper_R_-1": {
+      "vertices": 76,
+      "triangles": 74,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 76,
+      "dominant_joints": {
+        "lowerarm_r": 76
+      }
+    },
+    "Armor_Arms_Taper_R_1": {
+      "vertices": 76,
+      "triangles": 74,
+      "skin": true,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0,
+      "max_influences": 1,
+      "single_joint_weight_1_vertices": 76,
+      "dominant_joints": {
+        "lowerarm_r": 76
+      }
+    }
+  },
+  "poses": [
+    {
+      "pose": "bind",
+      "bone_flex": {
+        "elbow_l": 11.983786318614458,
+        "elbow_r": 11.983786318614458,
+        "knee_l": 8.141287523652657,
+        "knee_r": 8.141287523652657
+      },
+      "mesh_edge_deformation": {
+        "Body_Inspection": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999523623559226,
+            0.9999903421964059,
+            1.0000109679290616,
+            1.00013077915565
+          ],
+          "max_abs_edge_length_change_m": 1.7897951866061024e-07
+        },
+        "Marshal_ScanEyeFixed_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Marshal_ScanEyeFixed_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Garment_Tunic": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999152433856394,
+            0.9999887434788974,
+            1.0000117142539378,
+            1.0000237722810725
+          ],
+          "max_abs_edge_length_change_m": 1.2002853965950577e-07
+        },
+        "Garment_Trousers": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999913195694706,
+            0.9999971828945599,
+            1.0000030080433044,
+            1.0000238429131425
+          ],
+          "max_abs_edge_length_change_m": 1.2015915796387278e-07
+        },
+        "Marshal_Regalia_Boots_Welt_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999954161195573,
+            0.9999954378465451,
+            1.0000032481693306,
+            1.0000038379470817
+          ],
+          "max_abs_edge_length_change_m": 2.065614574872643e-08
+        },
+        "Marshal_Regalia_Boots_Welt_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.999995848376283,
+            0.9999974948712751,
+            1.000001977456114,
+            1.0000030207261714
+          ],
+          "max_abs_edge_length_change_m": 3.1823503299568956e-08
+        },
+        "Marshal_Regalia_Boots_Upper_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999964880525529,
+            0.9999983232453675,
+            1.0000016383612018,
+            1.0000036997862292
+          ],
+          "max_abs_edge_length_change_m": 2.9571481569012903e-08
+        },
+        "Marshal_Regalia_Boots_Upper_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999980144446604,
+            0.9999992315089644,
+            1.0000005912935896,
+            1.0000027851633972
+          ],
+          "max_abs_edge_length_change_m": 2.225694469698558e-08
+        },
+        "Marshal_Regalia_Boots_Strap_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999983860121738,
+            0.9999986861235332,
+            1.0000013241520704,
+            1.000001383362274
+          ],
+          "max_abs_edge_length_change_m": 1.6044095507011802e-08
+        },
+        "Marshal_Regalia_Boots_Strap_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999996877247178,
+            0.9999999796962686,
+            1.0000002922567723,
+            1.000000678899827
+          ],
+          "max_abs_edge_length_change_m": 3.725191777444181e-09
+        },
+        "Marshal_Regalia_Boots_Sole_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.99999660734714,
+            0.9999969896132633,
+            1.0000032114785111,
+            1.0000036738019618
+          ],
+          "max_abs_edge_length_change_m": 2.8347151159388573e-08
+        },
+        "Marshal_Regalia_Boots_Sole_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999970626877138,
+            0.9999982861180673,
+            1.0000013826377203,
+            1.0000023004147118
+          ],
+          "max_abs_edge_length_change_m": 3.1794840255408574e-08
+        },
+        "Marshal_Regalia_Boots_Cuff_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999975575137435,
+            0.9999976171164302,
+            1.0000010632317886,
+            1.000001113202883
+          ],
+          "max_abs_edge_length_change_m": 1.907642788526176e-08
+        },
+        "Marshal_Regalia_Boots_Cuff_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999987787771532,
+            0.9999987842915425,
+            1.000001181998276,
+            1.0000012091321437
+          ],
+          "max_abs_edge_length_change_m": 9.538039432051282e-09
+        },
+        "Marshal_Regalia_Belt_Main": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999998716781447,
+            0.9999999379238758,
+            1.0000000638108524,
+            1.0000001171965167
+          ],
+          "max_abs_edge_length_change_m": 1.8384186326048102e-09
+        },
+        "Marshal_Regalia_Belt_Edge_Upper": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999998745688061,
+            0.9999998761501777,
+            1.0000001151078735,
+            1.0000001165852448
+          ],
+          "max_abs_edge_length_change_m": 1.8377006149455921e-09
+        },
+        "Marshal_Regalia_Belt_Edge_Lower": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999999381876424,
+            0.9999999389718703,
+            1.0000000299918972,
+            1.0000000303699859
+          ],
+          "max_abs_edge_length_change_m": 9.281693347934494e-10
+        },
+        "Marshal_Regalia_Belt_ClaspTongue": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Marshal_Regalia_Belt_Clasp": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999950329439989,
+            0.9999960564928088,
+            1.0000040165922044,
+            1.0000049670436653
+          ],
+          "max_abs_edge_length_change_m": 1.4901161193847656e-08
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999950329439989,
+            0.9999961690737079,
+            1.0000049670436653,
+            1.0000049670436653
+          ],
+          "max_abs_edge_length_change_m": 1.4901161193847656e-08
+        },
+        "Marshal_Regalia_Mantle_OxbloodPanel": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999817494794797,
+            0.9999917832435878,
+            1.000002410318839,
+            1.0000049670436653
+          ],
+          "max_abs_edge_length_change_m": 1.1942457421761088e-07
+        },
+        "Marshal_Regalia_Mantle_DrapedWool": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999818059106639,
+            0.9999913624586387,
+            1.000001546337705,
+            1.0000042574750618
+          ],
+          "max_abs_edge_length_change_m": 1.1980410095750738e-07
+        },
+        "Body_ClothedSkin": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999523623559226,
+            0.9999903421964059,
+            1.0000109679290616,
+            1.00013077915565
+          ],
+          "max_abs_edge_length_change_m": 1.7897951866061024e-07
+        },
+        "Armor_Torso_Breastplate": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999968955957818,
+            0.9999990013126897,
+            1.0000009474484177,
+            1.0000031044042184
+          ],
+          "max_abs_edge_length_change_m": 1.4901161193847656e-08
+        },
+        "Armor_Torso_Backplate": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999968955957818,
+            0.9999991546712306,
+            1.0000008454683205,
+            1.0000031044042184
+          ],
+          "max_abs_edge_length_change_m": 1.4901161193847656e-08
+        },
+        "Armor_Torso_Gorget_Front": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999960882428602,
+            0.9999995581361266,
+            1.0000001610738543,
+            1.000003911757215
+          ],
+          "max_abs_edge_length_change_m": 1.4864668385940194e-08
+        },
+        "Armor_Torso_Gorget_Back": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999960882428602,
+            0.9999990573310812,
+            1.0000004156242936,
+            1.0000038352136345
+          ],
+          "max_abs_edge_length_change_m": 1.486466809971082e-08
+        },
+        "Armor_Torso_Fauld_F_0": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999991210037797,
+            0.9999994535942885,
+            1.000000542818162,
+            1.0000010625603402
+          ],
+          "max_abs_edge_length_change_m": 7.424545141881955e-09
+        },
+        "Armor_Torso_Fauld_B_0": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.999998229451248,
+            0.999999467209237,
+            1.000000475882239,
+            1.0000016099834663
+          ],
+          "max_abs_edge_length_change_m": 7.436309101480076e-09
+        },
+        "Armor_Torso_Fauld_F_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999997153326103,
+            0.9999997217849375,
+            1.0,
+            1.0000000156181497
+          ],
+          "max_abs_edge_length_change_m": 3.7205064584711067e-09
+        },
+        "Armor_Torso_Fauld_B_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.000000213435741,
+            1.000000219528507
+          ],
+          "max_abs_edge_length_change_m": 2.7022278147742496e-09
+        },
+        "Armor_Torso_RaisedChevron_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999944842828808,
+            0.9999967329330304,
+            1.000004689704809,
+            1.0000055157171548
+          ],
+          "max_abs_edge_length_change_m": 1.4892401770539437e-08
+        },
+        "Armor_Torso_ChevronEtch_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999989453175895,
+            0.9999989473124876,
+            1.000001088035415,
+            1.0000010891215239
+          ],
+          "max_abs_edge_length_change_m": 1.06405797072745e-08
+        },
+        "Armor_Torso_RaisedChevron_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999944842828808,
+            0.9999957288044573,
+            1.0000046075450193,
+            1.0000055157171548
+          ],
+          "max_abs_edge_length_change_m": 1.4892401770539437e-08
+        },
+        "Armor_Torso_ChevronEtch_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999989977062038,
+            0.9999989991360615,
+            1.0000010014931302,
+            1.0000010020628203
+          ],
+          "max_abs_edge_length_change_m": 9.80222433777378e-09
+        },
+        "Armor_Torso_Sash_Main": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999950342102857,
+            0.999995303522207,
+            1.0000044368355434,
+            1.0000049619798608
+          ],
+          "max_abs_edge_length_change_m": 1.4897355871471007e-08
+        },
+        "Armor_Torso_Sash_Tail": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Armor_Torso_Sash_Stitch_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999993113883374,
+            0.9999993174961382,
+            1.0000007325750653,
+            1.0000007395173554
+          ],
+          "max_abs_edge_length_change_m": 6.7290895737481815e-09
+        },
+        "Armor_Torso_Sash_Stitch_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999992995396488,
+            0.9999993040203765,
+            1.0000006473093932,
+            1.0000006517201696
+          ],
+          "max_abs_edge_length_change_m": 6.985674302906197e-09
+        },
+        "Armor_Torso_Sash_ArchivistSeal": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999978398257447,
+            0.9999986731269402,
+            1.0000012017108848,
+            1.0000012974015304
+          ],
+          "max_abs_edge_length_change_m": 5.781312069699784e-09
+        },
+        "Armor_Torso_Sash_SealRay_0": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999991189986958,
+            0.9999991193972162,
+            1.0000005692810163,
+            1.0000005718842095
+          ],
+          "max_abs_edge_length_change_m": 1.3705587066734776e-09
+        },
+        "Armor_Torso_Sash_SealRay_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999976623058383,
+            0.9999976649617126,
+            1.0000023736834929,
+            1.0000023772077684
+          ],
+          "max_abs_edge_length_change_m": 5.584528763469959e-09
+        },
+        "Armor_Torso_Sash_SealRay_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999980508609961,
+            0.9999980508760842,
+            1.0000020656672055,
+            1.000002065698213
+          ],
+          "max_abs_edge_length_change_m": 3.2227387692079085e-09
+        },
+        "Armor_Torso_Sash_SealRay_3": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_abs_edge_length_change_m": 0.0
+        },
+        "Armor_Torso_AxialInlay": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999991960488904,
+            0.9999991960488904,
+            1.0000007949797252,
+            1.0000007949797252
+          ],
+          "max_abs_edge_length_change_m": 7.11670308448098e-09
+        },
+        "Armor_Torso_SweepInlay_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999983666409801,
+            0.9999983795579617,
+            1.0000016127577673,
+            1.000001639332637
+          ],
+          "max_abs_edge_length_change_m": 8.70608586785171e-09
+        },
+        "Armor_Torso_UpperInlay_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999986415479901,
+            0.9999986494889616,
+            1.0000011774977882,
+            1.0000011833285078
+          ],
+          "max_abs_edge_length_change_m": 8.085454376340062e-09
+        },
+        "Armor_Torso_SweepInlay_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999983666409801,
+            0.9999983795579617,
+            1.0000016127577673,
+            1.000001639332637
+          ],
+          "max_abs_edge_length_change_m": 8.70608586785171e-09
+        },
+        "Armor_Torso_UpperInlay_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999986415479901,
+            0.9999986494889616,
+            1.0000011774977882,
+            1.0000011833285078
+          ],
+          "max_abs_edge_length_change_m": 8.085454376340062e-09
+        },
+        "Armor_Torso_SealWing_-1_0": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.99999843272811,
+            0.9999984564458092,
+            1.0000015383900018,
+            1.0000015410131535
+          ],
+          "max_abs_edge_length_change_m": 2.8088141504518938e-09
+        },
+        "Armor_Torso_SealWing_-1_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999990386951099,
+            0.9999990515726016,
+            1.0000014975527511,
+            1.000001520977595
+          ],
+          "max_abs_edge_length_change_m": 2.6506327495314647e-09
+        },
+        "Armor_Torso_SealWing_-1_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.99999862539822,
+            0.9999986557567468,
+            1.0000014251117075,
+            1.0000014474725114
+          ],
+          "max_abs_edge_length_change_m": 2.587649658349761e-09
+        },
+        "Armor_Torso_SealWing_1_0": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.99999843272811,
+            0.9999984564458092,
+            1.0000015383900018,
+            1.0000015410131535
+          ],
+          "max_abs_edge_length_change_m": 2.8088141504518938e-09
+        },
+        "Armor_Torso_SealWing_1_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999990386951099,
+            0.9999990515726016,
+            1.0000014975527511,
+            1.000001520977595
+          ],
+          "max_abs_edge_length_change_m": 2.6506327495314647e-09
+        },
+        "Armor_Torso_SealWing_1_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.99999862539822,
+            0.9999986557567468,
+            1.0000014251117075,
+            1.0000014474725114
+          ],
+          "max_abs_edge_length_change_m": 2.587649658349761e-09
+        },
+        "Armor_Torso_SunDisc": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999982108839554,
+            0.9999982906081591,
+            1.000001795527649,
+            1.0000018657027476
+          ],
+          "max_abs_edge_length_change_m": 6.190215210213901e-09
+        },
+        "Armor_Shoulders_Cap_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999994654258202,
+            0.9999997042911047,
+            1.0000179586055264,
+            1.0000234682931233
+          ],
+          "max_abs_edge_length_change_m": 1.0647496780352012e-07
+        },
+        "Armor_Shoulders_Lame_L_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999992879666931,
+            0.9999997359415869,
+            1.0000004138825695,
+            1.0000004682914485
+          ],
+          "max_abs_edge_length_change_m": 3.324049663994133e-09
+        },
+        "Armor_Shoulders_Lame_L_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999992879666931,
+            0.9999997315898783,
+            1.0000004117069858,
+            1.0000004404044902
+          ],
+          "max_abs_edge_length_change_m": 3.204138900383957e-09
+        },
+        "Armor_Shoulders_Feather_L_0_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999993158118424,
+            0.9999994188599767,
+            1.0000344362570763,
+            1.0000453409371794
+          ],
+          "max_abs_edge_length_change_m": 8.614863222246825e-08
+        },
+        "Armor_Shoulders_Feather_L_0_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999996365001128,
+            0.999999636563216,
+            1.0000483583869995,
+            1.0000484886472363
+          ],
+          "max_abs_edge_length_change_m": 9.212663720304173e-08
+        },
+        "Armor_Shoulders_Feather_L_1_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.000001275381682,
+            1.0000012770859112
+          ],
+          "max_abs_edge_length_change_m": 2.798190275841994e-09
+        },
+        "Armor_Shoulders_Feather_L_1_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999996432036455,
+            0.999999643308241,
+            1.000000677068126,
+            1.0000006779218946
+          ],
+          "max_abs_edge_length_change_m": 1.4717682879708538e-09
+        },
+        "Armor_Shoulders_Feather_L_2_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0000012672153116,
+            1.0000012693495226
+          ],
+          "max_abs_edge_length_change_m": 2.7540845580660556e-09
+        },
+        "Armor_Shoulders_Feather_L_2_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.999999643667938,
+            0.9999996438470766,
+            1.000000675146231,
+            1.0000006780528685
+          ],
+          "max_abs_edge_length_change_m": 1.4580273880598904e-09
+        },
+        "Armor_Shoulders_CentralSeal_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999993954200179,
+            0.9999994257495292,
+            1.000052092776659,
+            1.0000568027199213
+          ],
+          "max_abs_edge_length_change_m": 1.0639380750195049e-07
+        },
+        "Armor_Arms_Couter_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999415279878768,
+            0.9999557627837138,
+            1.0000437279901975,
+            1.0000584726647153
+          ],
+          "max_abs_edge_length_change_m": 1.1917837489843278e-07
+        },
+        "Armor_Arms_Vambrace_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999791299515439,
+            0.9999808030139392,
+            1.0000193529817372,
+            1.0000209115159537
+          ],
+          "max_abs_edge_length_change_m": 1.1855455912205409e-07
+        },
+        "Armor_Arms_Ridge_L": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999659626766498,
+            0.9999659729088709,
+            1.0000339448862405,
+            1.0000339574937263
+          ],
+          "max_abs_edge_length_change_m": 1.150622496912633e-07
+        },
+        "Armor_Arms_Taper_L_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999657661477116,
+            0.9999680788538967,
+            1.000030775697884,
+            1.0000329194187005
+          ],
+          "max_abs_edge_length_change_m": 1.1915393100837834e-07
+        },
+        "Armor_Arms_Taper_L_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.999977408657674,
+            0.9999782419933132,
+            1.000023143053675,
+            1.0000243195751977
+          ],
+          "max_abs_edge_length_change_m": 9.759042306992788e-08
+        },
+        "Armor_Shoulders_Cap_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999970848478014,
+            0.9999989979612649,
+            1.0000024445516635,
+            1.0000032201161877
+          ],
+          "max_abs_edge_length_change_m": 2.2277043191035184e-08
+        },
+        "Armor_Shoulders_Lame_R_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999990503868132,
+            0.9999995263246801,
+            1.0000016299143626,
+            1.000001846201712
+          ],
+          "max_abs_edge_length_change_m": 1.5626383858755033e-08
+        },
+        "Armor_Shoulders_Lame_R_2": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999991394695442,
+            0.9999995284639901,
+            1.0000005852620713,
+            1.0000020032320804
+          ],
+          "max_abs_edge_length_change_m": 1.5327755672339682e-08
+        },
+        "Armor_Shoulders_Feather_R_0_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999986405045862,
+            0.9999986477998166,
+            1.0000031093136739,
+            1.0000068386922276
+          ],
+          "max_abs_edge_length_change_m": 1.2993643675124691e-08
+        },
+        "Armor_Shoulders_Feather_R_0_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999993183293582,
+            0.9999993189589221,
+            1.0000070131231347,
+            1.0000070747166045
+          ],
+          "max_abs_edge_length_change_m": 1.344224718688447e-08
+        },
+        "Armor_Shoulders_Feather_R_1_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999974458319566,
+            0.9999974492404567,
+            1.0000013564392238,
+            1.0000013573718176
+          ],
+          "max_abs_edge_length_change_m": 5.5963722714151565e-09
+        },
+        "Armor_Shoulders_Feather_R_1_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999993220783819,
+            0.9999993229321544,
+            1.0000013178230316,
+            1.0000013200364333
+          ],
+          "max_abs_edge_length_change_m": 2.837720884663053e-09
+        },
+        "Armor_Shoulders_Feather_R_2_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999987106355611,
+            0.9999987124139178,
+            1.0000013137341075,
+            1.0000013150341056
+          ],
+          "max_abs_edge_length_change_m": 2.8973284123441634e-09
+        },
+        "Armor_Shoulders_Feather_R_2_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999986771628258,
+            0.9999986797236013,
+            1.00000129193737,
+            1.0000012950260484
+          ],
+          "max_abs_edge_length_change_m": 2.82098806597339e-09
+        },
+        "Armor_Shoulders_CentralSeal_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.999998801296749,
+            0.9999989144588903,
+            1.0000068060448095,
+            1.0000073674972965
+          ],
+          "max_abs_edge_length_change_m": 1.3769729189771346e-08
+        },
+        "Armor_Arms_Couter_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999978751977869,
+            0.9999986915025421,
+            1.0000015761892989,
+            1.0000021896915317
+          ],
+          "max_abs_edge_length_change_m": 7.224417366419322e-09
+        },
+        "Armor_Arms_Vambrace_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999982825352313,
+            0.9999992123126773,
+            1.0000008394176583,
+            1.000001717464966
+          ],
+          "max_abs_edge_length_change_m": 7.213361692681719e-09
+        },
+        "Armor_Arms_Ridge_R": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            1.0,
+            1.0,
+            1.0000000233047526,
+            1.0000002247782018
+          ],
+          "max_abs_edge_length_change_m": 4.4955738350699326e-10
+        },
+        "Armor_Arms_Taper_R_-1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999999207613574,
+            0.9999999317638821,
+            1.0000000719382554,
+            1.0000000963457703
+          ],
+          "max_abs_edge_length_change_m": 4.274128958745016e-10
+        },
+        "Armor_Arms_Taper_R_1": {
+          "finite": true,
+          "edge_ratio_min_p01_p99_max": [
+            0.9999984907499551,
+            0.9999992465393291,
+            1.0000009750306253,
+            1.0000010346631274
+          ],
+          "max_abs_edge_length_change_m": 4.3698517374068935e-09
+        }
+      },
+      "body_visible_by_rest_region": {
+        "hands_possible": 247,
+        "head_neck_high": 552,
+        "pelvis_or_upper_thigh": 2
+      },
+      "unexpected_visible_region_sample_details": [
+        {
+          "region": "pelvis_or_upper_thigh",
+          "cam": [
+            90,
+            40
+          ],
+          "ray": [
+            24,
+            27
+          ],
+          "face": 58211,
+          "rest_center": [
+            0.4148007035255432,
+            -0.06445914506912231,
+            1.0221002101898193
+          ],
+          "dominant_bones": [
+            [
+              "lowerarm_l",
+              2.247211277484894
+            ],
+            [
+              "hand_l",
+              0.7527887374162674
+            ]
+          ]
+        },
+        {
+          "region": "pelvis_or_upper_thigh",
+          "cam": [
+            270,
+            40
+          ],
+          "ray": [
+            27,
+            27
+          ],
+          "face": 28228,
+          "rest_center": [
+            -0.41462287306785583,
+            -0.06431684643030167,
+            1.0220450162887573
+          ],
+          "dominant_bones": [
+            [
+              "lowerarm_r",
+              2.2469964623451233
+            ],
+            [
+              "hand_r",
+              0.7530035227537155
+            ]
+          ]
+        }
+      ],
+      "visible_nearest_mesh_rays": {
+        "Body_ClothedSkin": 801,
+        "Garment_Tunic": 791,
+        "Armor_Arms_Vambrace_R": 168,
+        "Armor_Arms_Couter_R": 74,
+        "Armor_Shoulders_Lame_R_2": 75,
+        "Armor_Shoulders_Lame_R_1": 57,
+        "Marshal_Regalia_Boots_Sole_R": 49,
+        "Marshal_Regalia_Boots_Upper_R": 513,
+        "Armor_Shoulders_Cap_R": 152,
+        "Marshal_Regalia_Mantle_DrapedWool": 815,
+        "Marshal_Regalia_Boots_Strap_R": 40,
+        "Marshal_Regalia_Boots_Cuff_R": 43,
+        "Garment_Trousers": 1719,
+        "Armor_Torso_Breastplate": 409,
+        "Armor_Torso_ChevronEtch_2": 4,
+        "Armor_Torso_Gorget_Front": 168,
+        "Marshal_Regalia_Belt_Main": 99,
+        "Armor_Torso_Fauld_F_1": 107,
+        "Armor_Torso_Fauld_F_0": 66,
+        "Armor_Torso_RaisedChevron_1": 37,
+        "Marshal_Regalia_Mantle_ShoulderFold_R": 48,
+        "Armor_Torso_RaisedChevron_2": 38,
+        "Armor_Torso_Sash_Main": 92,
+        "Armor_Torso_ChevronEtch_1": 2,
+        "Marshal_Regalia_Belt_Clasp": 14,
+        "Armor_Torso_SunDisc": 3,
+        "Armor_Torso_Sash_Stitch_1": 5,
+        "Marshal_Regalia_Boots_Upper_L": 515,
+        "Marshal_Regalia_Boots_Cuff_L": 44,
+        "Armor_Torso_Sash_Tail": 32,
+        "Marshal_Regalia_Mantle_ShoulderFold_L": 66,
+        "Marshal_Regalia_Boots_Strap_L": 39,
+        "Marshal_Regalia_Boots_Sole_L": 49,
+        "Armor_Shoulders_Cap_L": 154,
+        "Armor_Shoulders_Lame_L_2": 75,
+        "Armor_Shoulders_Lame_L_1": 58,
+        "Armor_Arms_Vambrace_L": 169,
+        "Armor_Arms_Couter_L": 72,
+        "Armor_Arms_Taper_R_1": 4,
+        "Armor_Torso_Gorget_Back": 257,
+        "Marshal_Regalia_Belt_Edge_Lower": 8,
+        "Armor_Torso_UpperInlay_-1": 3,
+        "Armor_Torso_SweepInlay_1": 1,
+        "Armor_Torso_UpperInlay_1": 3,
+        "Armor_Arms_Taper_L_1": 4,
+        "Armor_Torso_Fauld_B_1": 20,
+        "Armor_Shoulders_Feather_L_2_1": 1,
+        "Marshal_Regalia_Boots_Welt_R": 7,
+        "Marshal_Regalia_Belt_Edge_Upper": 4,
+        "Armor_Torso_Backplate": 412,
+        "Armor_Shoulders_Feather_L_0_1": 1,
+        "Armor_Arms_Taper_L_-1": 1,
+        "Armor_Shoulders_Feather_L_2_-1": 1,
+        "Armor_Torso_Fauld_B_0": 18,
+        "Marshal_Regalia_Mantle_OxbloodPanel": 136,
+        "Marshal_Regalia_Boots_Welt_L": 7,
+        "Armor_Arms_Ridge_L": 2,
+        "Armor_Shoulders_Feather_L_0_-1": 1,
+        "Armor_Shoulders_Feather_R_0_-1": 1,
+        "Armor_Arms_Ridge_R": 2,
+        "Armor_Shoulders_Feather_R_2_-1": 1,
+        "Armor_Arms_Taper_R_-1": 1,
+        "Armor_Shoulders_Feather_R_1_-1": 1,
+        "Armor_Shoulders_Feather_R_2_1": 1,
+        "Armor_Shoulders_Feather_R_0_1": 1,
+        "Armor_Torso_SealWing_1_2": 1
+      },
+      "visible_body_intersection_face_rays_by_layer": {},
+      "layer_body_contacts": {
+        "Marshal_ScanEyeFixed_R": {
+          "body_cross_pairs": 328,
+          "body_face_regions": {
+            "head_neck_high": 328
+          },
+          "vertex_count": 546,
+          "signed_distance_p01_p50_p99_m": [
+            -0.001174066009116359,
+            0.0020447206206881674,
+            0.004880003148343803
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_ScanEyeFixed_L": {
+          "body_cross_pairs": 336,
+          "body_face_regions": {
+            "head_neck_high": 336
+          },
+          "vertex_count": 546,
+          "signed_distance_p01_p50_p99_m": [
+            -0.0012282291782639732,
+            0.0021038660920567054,
+            0.0048565942898676434
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Garment_Tunic": {
+          "body_cross_pairs": 387,
+          "body_face_regions": {
+            "torso_or_shoulder": 227,
+            "arm_side": 160
+          },
+          "vertex_count": 9355,
+          "signed_distance_p01_p50_p99_m": [
+            -0.001771949659532765,
+            0.012520267977379262,
+            0.02689026380732684
+          ],
+          "signed_body_inside_gt2mm": 91,
+          "signed_body_inside_gt10mm": 11
+        },
+        "Garment_Trousers": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 3707,
+          "signed_distance_p01_p50_p99_m": [
+            0.003972961410472636,
+            0.008672975760418922,
+            0.01126546893318846
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Welt_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.00680033887441823,
+            0.012431817511242116,
+            0.02434974525676807
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Welt_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.006657506481315067,
+            0.012325584859354421,
+            0.024391265221638606
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Upper_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1840,
+          "signed_distance_p01_p50_p99_m": [
+            0.007776630058069714,
+            0.020927608387864893,
+            0.025367999683367084
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Upper_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1840,
+          "signed_distance_p01_p50_p99_m": [
+            0.007761516140217282,
+            0.02100722529394261,
+            0.02533638555789366
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Strap_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.02362206533784047,
+            0.025606771228012803,
+            0.027851810225402007
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Strap_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.02363361211726442,
+            0.025557010500051547,
+            0.02771567195071839
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Sole_R": {
+          "body_cross_pairs": 649,
+          "body_face_regions": {
+            "foot_ankle": 649
+          },
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.006851617025822634,
+            0.01529564059455879,
+            0.03167537473607809
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Sole_L": {
+          "body_cross_pairs": 628,
+          "body_face_regions": {
+            "foot_ankle": 628
+          },
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.006714671077461389,
+            0.015322107530664653,
+            0.0316834217030555
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Cuff_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.021730047349410597,
+            0.024088605845463462,
+            0.03000048582063754
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Boots_Cuff_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.021382597669726236,
+            0.024048346804192988,
+            0.029936767010658505
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Main": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 320,
+          "signed_distance_p01_p50_p99_m": [
+            0.018800658614345593,
+            0.021980501333018765,
+            0.030109467415604742
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Edge_Upper": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.021801226094021332,
+            0.0241385374159222,
+            0.027704461390094363
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Edge_Lower": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 240,
+          "signed_distance_p01_p50_p99_m": [
+            0.02096717441570945,
+            0.023539716385130305,
+            0.03440347103285602
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_ClaspTongue": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 30,
+          "signed_distance_p01_p50_p99_m": [
+            0.034791155719431116,
+            0.03844923010910861,
+            0.042162066488454004
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Belt_Clasp": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 640,
+          "signed_distance_p01_p50_p99_m": [
+            0.026392627795322598,
+            0.037019258918007836,
+            0.04548076231963932
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1550,
+          "signed_distance_p01_p50_p99_m": [
+            0.018057926559704354,
+            0.025525119512167294,
+            0.03183436919352971
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1550,
+          "signed_distance_p01_p50_p99_m": [
+            0.018236101850416162,
+            0.025423981159292453,
+            0.03185648991900962
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_OxbloodPanel": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2418,
+          "signed_distance_p01_p50_p99_m": [
+            0.027333334987051785,
+            0.08309495612047613,
+            0.19829824516549707
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Marshal_Regalia_Mantle_DrapedWool": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 11682,
+          "signed_distance_p01_p50_p99_m": [
+            0.015409927975852042,
+            0.0979554108926095,
+            0.18998332571238288
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Breastplate": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2254,
+          "signed_distance_p01_p50_p99_m": [
+            0.046721903784157345,
+            0.07218823744295833,
+            0.0923701697317301
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Backplate": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2254,
+          "signed_distance_p01_p50_p99_m": [
+            0.04685657622496365,
+            0.08122348081087694,
+            0.11706939291005253
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Gorget_Front": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1350,
+          "signed_distance_p01_p50_p99_m": [
+            0.016935189419309608,
+            0.039917089277878404,
+            0.05391425037756562
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Gorget_Back": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1350,
+          "signed_distance_p01_p50_p99_m": [
+            0.022968858862877823,
+            0.03625606678542681,
+            0.04856303495905195
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Fauld_F_0": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1118,
+          "signed_distance_p01_p50_p99_m": [
+            0.04323929150807089,
+            0.052456961187999696,
+            0.05839528706914279
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Fauld_B_0": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1118,
+          "signed_distance_p01_p50_p99_m": [
+            0.03798948557581752,
+            0.043945924495346844,
+            0.06345368972513823
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Fauld_F_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1118,
+          "signed_distance_p01_p50_p99_m": [
+            0.04644165244593751,
+            0.05444977055594791,
+            0.061419908860384564
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Fauld_B_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1118,
+          "signed_distance_p01_p50_p99_m": [
+            0.043756189839914444,
+            0.05136290586233372,
+            0.06508593325823311
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_RaisedChevron_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1062,
+          "signed_distance_p01_p50_p99_m": [
+            0.06784405890379276,
+            0.0802646055817604,
+            0.09343189993540367
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_ChevronEtch_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 110,
+          "signed_distance_p01_p50_p99_m": [
+            0.07134033303249453,
+            0.0810079772491008,
+            0.09492700316215633
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_RaisedChevron_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1062,
+          "signed_distance_p01_p50_p99_m": [
+            0.06676659290154931,
+            0.0736778125865385,
+            0.101652428683301
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_ChevronEtch_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 110,
+          "signed_distance_p01_p50_p99_m": [
+            0.07022758336737751,
+            0.07491509430110455,
+            0.10121162714043748
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_Main": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 858,
+          "signed_distance_p01_p50_p99_m": [
+            0.07900609834468923,
+            0.0929120552900713,
+            0.10970712972462932
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_Tail": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 418,
+          "signed_distance_p01_p50_p99_m": [
+            0.05912445619636855,
+            0.06493487622356042,
+            0.07055714102796629
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_Stitch_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 66,
+          "signed_distance_p01_p50_p99_m": [
+            0.08121793075697496,
+            0.09080010111210868,
+            0.11069970942335203
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_Stitch_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 66,
+          "signed_distance_p01_p50_p99_m": [
+            0.08636882450955455,
+            0.09735094814095646,
+            0.10303401085548103
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_ArchivistSeal": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 70,
+          "signed_distance_p01_p50_p99_m": [
+            0.09570709380146582,
+            0.10548912173362623,
+            0.11198077353226836
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_SealRay_0": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 18,
+          "signed_distance_p01_p50_p99_m": [
+            0.10828544614632847,
+            0.10900293482700363,
+            0.10977269131777576
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_SealRay_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 18,
+          "signed_distance_p01_p50_p99_m": [
+            0.09847153841517865,
+            0.10132336721289903,
+            0.10396337492158636
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_SealRay_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 18,
+          "signed_distance_p01_p50_p99_m": [
+            0.10122786988969892,
+            0.10381599864922464,
+            0.10609834112343379
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_Sash_SealRay_3": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 18,
+          "signed_distance_p01_p50_p99_m": [
+            0.10906781123252586,
+            0.11013631809328217,
+            0.11093249745441426
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_AxialInlay": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 62,
+          "signed_distance_p01_p50_p99_m": [
+            0.08204418505636568,
+            0.09001617413014174,
+            0.10091076006638104
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SweepInlay_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 80,
+          "signed_distance_p01_p50_p99_m": [
+            0.06586183904204518,
+            0.07127975858747959,
+            0.08896944241132587
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_UpperInlay_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 70,
+          "signed_distance_p01_p50_p99_m": [
+            0.0655456335004419,
+            0.07420822751009837,
+            0.08503954138011068
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SweepInlay_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 80,
+          "signed_distance_p01_p50_p99_m": [
+            0.0658856084360741,
+            0.07080912496894598,
+            0.08953897649887949
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_UpperInlay_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 70,
+          "signed_distance_p01_p50_p99_m": [
+            0.06553729337640107,
+            0.07406312302919105,
+            0.08504004887967312
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_-1_0": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.07490295254814555,
+            0.0778172242025903,
+            0.08261995965964161
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_-1_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.07432465410071018,
+            0.07783744373424462,
+            0.082258620247012
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_-1_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.07460114134213654,
+            0.0781282012740121,
+            0.08212140743446071
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_1_0": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.0742854054167401,
+            0.07746610283720656,
+            0.08241744435741566
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_1_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.07383299174776767,
+            0.07773030488351651,
+            0.08226297293556854
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SealWing_1_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 44,
+          "signed_distance_p01_p50_p99_m": [
+            0.07423144537504413,
+            0.07798834037606639,
+            0.08213208404602483
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Torso_SunDisc": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 84,
+          "signed_distance_p01_p50_p99_m": [
+            0.08305443501623813,
+            0.08501578914001584,
+            0.09128608007915318
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Cap_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1890,
+          "signed_distance_p01_p50_p99_m": [
+            0.0297358708945103,
+            0.05074189911829308,
+            0.07198524661362171
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Lame_L_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1290,
+          "signed_distance_p01_p50_p99_m": [
+            0.036412164278273165,
+            0.04474484496495279,
+            0.05982317771646194
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Lame_L_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1290,
+          "signed_distance_p01_p50_p99_m": [
+            0.03407458514062455,
+            0.04498696239897981,
+            0.060518850181542794
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_0_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.07008856085129082,
+            0.0723926245700568,
+            0.07309281167574228
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_0_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.06013582619372755,
+            0.06528889578476083,
+            0.069476398366387
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_1_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.0667043633479625,
+            0.07155384449288249,
+            0.07275615099817515
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_1_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.0561776970513165,
+            0.06213528255466372,
+            0.0674815027529985
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_2_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.061794305639341476,
+            0.06864717416465282,
+            0.0719638906372711
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_L_2_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.05253931391518563,
+            0.059046842507086694,
+            0.06530105380457826
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_CentralSeal_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 80,
+          "signed_distance_p01_p50_p99_m": [
+            0.0679245108971736,
+            0.07021294080186635,
+            0.07267533010337501
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Couter_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1258,
+          "signed_distance_p01_p50_p99_m": [
+            0.04345786739424511,
+            0.05242626345716417,
+            0.06548904115334155
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Vambrace_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2236,
+          "signed_distance_p01_p50_p99_m": [
+            0.02188966802395953,
+            0.03594900398456957,
+            0.046055335468645354
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Ridge_L": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 70,
+          "signed_distance_p01_p50_p99_m": [
+            0.03963203214920327,
+            0.046332917925155925,
+            0.04785300866205944
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Taper_L_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 76,
+          "signed_distance_p01_p50_p99_m": [
+            0.03730332924169488,
+            0.03942554901004769,
+            0.04174595983931795
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Taper_L_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 76,
+          "signed_distance_p01_p50_p99_m": [
+            0.03714588808361441,
+            0.03967676614411175,
+            0.04190961498534307
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Cap_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1890,
+          "signed_distance_p01_p50_p99_m": [
+            0.02937340847682208,
+            0.050792334135621786,
+            0.07165782324969767
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Lame_R_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1290,
+          "signed_distance_p01_p50_p99_m": [
+            0.03628286726772785,
+            0.0445204282150371,
+            0.05981802049675025
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Lame_R_2": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1290,
+          "signed_distance_p01_p50_p99_m": [
+            0.03407983126118779,
+            0.04509444360155612,
+            0.06040085425978759
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_0_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.0703156474372372,
+            0.0719858615193516,
+            0.07256879821885377
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_0_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.05991248289821669,
+            0.06522135974955745,
+            0.06949099199351622
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_1_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.06722527369856834,
+            0.07104905834421515,
+            0.07226091862656175
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_1_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.055853221956640484,
+            0.06228723676758818,
+            0.06753532081278536
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_2_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.06218207263853401,
+            0.0689027770422399,
+            0.07113346358761191
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_Feather_R_2_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 48,
+          "signed_distance_p01_p50_p99_m": [
+            0.05211015017470345,
+            0.058835314703173935,
+            0.06479880271595903
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Shoulders_CentralSeal_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 80,
+          "signed_distance_p01_p50_p99_m": [
+            0.06780789914221713,
+            0.07037399511318654,
+            0.07235418040771037
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Couter_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 1258,
+          "signed_distance_p01_p50_p99_m": [
+            0.04321378129767254,
+            0.05246814014390111,
+            0.06477103320183233
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Vambrace_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 2236,
+          "signed_distance_p01_p50_p99_m": [
+            0.022042773642220938,
+            0.03595531944301911,
+            0.046092255965049844
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Ridge_R": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 70,
+          "signed_distance_p01_p50_p99_m": [
+            0.039636969088096524,
+            0.046309332085797905,
+            0.047735773240783604
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Taper_R_-1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 76,
+          "signed_distance_p01_p50_p99_m": [
+            0.03776200362335658,
+            0.039225324392646144,
+            0.041795461904257536
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        },
+        "Armor_Arms_Taper_R_1": {
+          "body_cross_pairs": 0,
+          "body_face_regions": {},
+          "vertex_count": 76,
+          "signed_distance_p01_p50_p99_m": [
+            0.03705131000606343,
+            0.03974116069730371,
+            0.04192589517333545
+          ],
+          "signed_body_inside_gt2mm": 0,
+          "signed_body_inside_gt10mm": 0
+        }
+      },
+      "layer_layer_contacts": {
+        "Garment_Tunic <> Garment_Trousers": 87,
+        "Garment_Tunic <> Marshal_Regalia_Belt_Main": 64,
+        "Garment_Tunic <> Marshal_Regalia_Belt_Edge_Upper": 2,
+        "Garment_Tunic <> Marshal_Regalia_Mantle_DrapedWool": 107,
+        "Marshal_Regalia_Boots_Welt_R <> Marshal_Regalia_Boots_Sole_R": 283,
+        "Marshal_Regalia_Boots_Welt_L <> Marshal_Regalia_Boots_Sole_L": 283,
+        "Marshal_Regalia_Boots_Upper_R <> Marshal_Regalia_Boots_Sole_R": 258,
+        "Marshal_Regalia_Boots_Upper_R <> Marshal_Regalia_Boots_Cuff_R": 18,
+        "Marshal_Regalia_Boots_Upper_L <> Marshal_Regalia_Boots_Sole_L": 254,
+        "Marshal_Regalia_Boots_Upper_L <> Marshal_Regalia_Boots_Cuff_L": 23,
+        "Marshal_Regalia_Belt_Edge_Upper <> Marshal_Regalia_Belt_Clasp": 16,
+        "Marshal_Regalia_Mantle_ShoulderFold_R <> Marshal_Regalia_Mantle_OxbloodPanel": 36,
+        "Marshal_Regalia_Mantle_ShoulderFold_R <> Marshal_Regalia_Mantle_DrapedWool": 388,
+        "Marshal_Regalia_Mantle_ShoulderFold_R <> Armor_Torso_Gorget_Front": 596,
+        "Marshal_Regalia_Mantle_ShoulderFold_R <> Armor_Torso_Gorget_Back": 534,
+        "Marshal_Regalia_Mantle_ShoulderFold_L <> Marshal_Regalia_Mantle_DrapedWool": 369,
+        "Marshal_Regalia_Mantle_ShoulderFold_L <> Armor_Torso_Gorget_Front": 698,
+        "Marshal_Regalia_Mantle_ShoulderFold_L <> Armor_Torso_Gorget_Back": 474,
+        "Marshal_Regalia_Mantle_OxbloodPanel <> Marshal_Regalia_Mantle_DrapedWool": 284,
+        "Marshal_Regalia_Mantle_OxbloodPanel <> Armor_Torso_Backplate": 474,
+        "Marshal_Regalia_Mantle_DrapedWool <> Armor_Torso_Backplate": 1604,
+        "Armor_Torso_Gorget_Front <> Armor_Shoulders_Cap_R": 8,
+        "Armor_Torso_Fauld_F_0 <> Armor_Torso_Fauld_F_1": 259,
+        "Armor_Torso_Fauld_B_0 <> Armor_Torso_Fauld_B_1": 212,
+        "Armor_Torso_AxialInlay <> Armor_Torso_UpperInlay_-1": 2,
+        "Armor_Torso_AxialInlay <> Armor_Torso_UpperInlay_1": 1,
+        "Armor_Torso_AxialInlay <> Armor_Torso_SunDisc": 8,
+        "Armor_Torso_UpperInlay_-1 <> Armor_Torso_UpperInlay_1": 2,
+        "Armor_Shoulders_Cap_L <> Armor_Shoulders_Lame_L_1": 373,
+        "Armor_Shoulders_Lame_L_1 <> Armor_Shoulders_Lame_L_2": 255,
+        "Armor_Shoulders_Feather_L_0_-1 <> Armor_Shoulders_CentralSeal_L": 4,
+        "Armor_Shoulders_Feather_L_0_1 <> Armor_Shoulders_CentralSeal_L": 4,
+        "Armor_Shoulders_Cap_R <> Armor_Shoulders_Lame_R_1": 365,
+        "Armor_Shoulders_Lame_R_1 <> Armor_Shoulders_Lame_R_2": 252,
+        "Armor_Shoulders_Feather_R_0_-1 <> Armor_Shoulders_CentralSeal_R": 4,
+        "Armor_Shoulders_Feather_R_0_1 <> Armor_Shoulders_CentralSeal_R": 4
+      },
+      "visible_layer_intersection_face_rays": {
+        "Marshal_Regalia_Mantle_ShoulderFold_R visible <> Armor_Torso_Gorget_Front": 6,
+        "Garment_Trousers visible <> Garment_Tunic": 7,
+        "Armor_Torso_Fauld_F_0 visible <> Armor_Torso_Fauld_F_1": 5,
+        "Marshal_Regalia_Mantle_ShoulderFold_L visible <> Armor_Torso_Gorget_Front": 6,
+        "Garment_Tunic visible <> Marshal_Regalia_Belt_Main": 3,
+        "Marshal_Regalia_Boots_Sole_R visible <> Marshal_Regalia_Boots_Welt_R": 2,
+        "Armor_Torso_Gorget_Front visible <> Marshal_Regalia_Mantle_ShoulderFold_R": 6,
+        "Armor_Torso_Gorget_Back visible <> Marshal_Regalia_Mantle_ShoulderFold_R": 11,
+        "Armor_Torso_Gorget_Front visible <> Marshal_Regalia_Mantle_ShoulderFold_L": 8,
+        "Armor_Torso_Gorget_Back visible <> Marshal_Regalia_Mantle_ShoulderFold_L": 10,
+        "Marshal_Regalia_Boots_Sole_L visible <> Marshal_Regalia_Boots_Welt_L": 2,
+        "Armor_Torso_Fauld_F_1 visible <> Armor_Torso_Fauld_F_0": 2,
+        "Armor_Shoulders_Lame_L_1 visible <> Armor_Shoulders_Lame_L_2": 2,
+        "Marshal_Regalia_Boots_Upper_L visible <> Marshal_Regalia_Boots_Sole_L": 4,
+        "Marshal_Regalia_Belt_Main visible <> Garment_Tunic": 3,
+        "Armor_Shoulders_Lame_L_1 visible <> Armor_Shoulders_Cap_L": 3,
+        "Marshal_Regalia_Boots_Cuff_L visible <> Marshal_Regalia_Boots_Upper_L": 3,
+        "Marshal_Regalia_Boots_Welt_R visible <> Marshal_Regalia_Boots_Sole_R": 1,
+        "Marshal_Regalia_Mantle_ShoulderFold_L visible <> Armor_Torso_Gorget_Back": 1,
+        "Marshal_Regalia_Mantle_ShoulderFold_L visible <> Marshal_Regalia_Mantle_DrapedWool": 2,
+        "Armor_Torso_Backplate visible <> Marshal_Regalia_Mantle_DrapedWool": 11,
+        "Marshal_Regalia_Mantle_OxbloodPanel visible <> Marshal_Regalia_Mantle_DrapedWool": 2,
+        "Marshal_Regalia_Mantle_OxbloodPanel visible <> Armor_Torso_Backplate": 4,
+        "Marshal_Regalia_Boots_Upper_L visible <> Marshal_Regalia_Boots_Cuff_L": 1,
+        "Marshal_Regalia_Mantle_DrapedWool visible <> Armor_Torso_Backplate": 11,
+        "Marshal_Regalia_Boots_Cuff_R visible <> Marshal_Regalia_Boots_Upper_R": 3,
+        "Armor_Shoulders_Lame_R_1 visible <> Armor_Shoulders_Lame_R_2": 2,
+        "Armor_Shoulders_Lame_R_1 visible <> Armor_Shoulders_Cap_R": 3,
+        "Armor_Torso_Backplate visible <> Marshal_Regalia_Mantle_OxbloodPanel": 3,
+        "Marshal_Regalia_Boots_Upper_R visible <> Marshal_Regalia_Boots_Cuff_R": 1,
+        "Marshal_Regalia_Mantle_ShoulderFold_R visible <> Armor_Torso_Gorget_Back": 1,
+        "Marshal_Regalia_Boots_Upper_R visible <> Marshal_Regalia_Boots_Sole_R": 3,
+        "Marshal_Regalia_Boots_Welt_L visible <> Marshal_Regalia_Boots_Sole_L": 1
+      },
+      "world_bounds": {
+        "Body_Inspection": {
+          "min": [
+            -0.4713144898414612,
+            -0.19190102815628052,
+            1.7492606252389464e-09
+          ],
+          "max": [
+            0.4709685444831848,
+            0.11885416507720947,
+            1.8500001430511475
+          ]
+        },
+        "Marshal_ScanEyeFixed_R": {
+          "min": [
+            -0.04790772125124931,
+            -0.14282071590423584,
+            1.7189806699752808
+          ],
+          "max": [
+            -0.022281376644968987,
+            -0.11728725582361221,
+            1.744625449180603
+          ]
+        },
+        "Marshal_ScanEyeFixed_L": {
+          "min": [
+            0.022292321547865868,
+            -0.14280158281326294,
+            1.7189806699752808
+          ],
+          "max": [
+            0.04791128635406494,
+            -0.11729110032320023,
+            1.744625449180603
+          ]
+        },
+        "Garment_Tunic": {
+          "min": [
+            -0.4252949357032776,
+            -0.18249070644378662,
+            0.9494048357009888
+          ],
+          "max": [
+            0.4257369041442871,
+            0.13481079041957855,
+            1.6135458946228027
+          ]
+        },
+        "Garment_Trousers": {
+          "min": [
+            -0.2363496571779251,
+            -0.16253197193145752,
+            0.29130470752716064
+          ],
+          "max": [
+            0.23587709665298462,
+            0.1268739551305771,
+            1.1147185564041138
+          ]
+        },
+        "Marshal_Regalia_Boots_Welt_R": {
+          "min": [
+            -0.30385884642601013,
+            -0.15614312887191772,
+            0.01400000136345625
+          ],
+          "max": [
+            -0.15167857706546783,
+            0.12366490811109543,
+            0.020000005140900612
+          ]
+        },
+        "Marshal_Regalia_Boots_Welt_L": {
+          "min": [
+            0.151666060090065,
+            -0.15614289045333862,
+            0.01399999763816595
+          ],
+          "max": [
+            0.30386021733283997,
+            0.1236739531159401,
+            0.020000003278255463
+          ]
+        },
+        "Marshal_Regalia_Boots_Upper_R": {
+          "min": [
+            -0.3028123676776886,
+            -0.1548880636692047,
+            0.015000000596046448
+          ],
+          "max": [
+            -0.08446817100048065,
+            0.14112183451652527,
+            0.3819999694824219
+          ]
+        },
+        "Marshal_Regalia_Boots_Upper_L": {
+          "min": [
+            0.08500154316425323,
+            -0.154887855052948,
+            0.01499999687075615
+          ],
+          "max": [
+            0.30281364917755127,
+            0.1412045955657959,
+            0.38199999928474426
+          ]
+        },
+        "Marshal_Regalia_Boots_Strap_R": {
+          "min": [
+            -0.2477371096611023,
+            -0.009168906137347221,
+            0.22999998927116394
+          ],
+          "max": [
+            -0.10419293493032455,
+            0.13765642046928406,
+            0.25499996542930603
+          ]
+        },
+        "Marshal_Regalia_Boots_Strap_L": {
+          "min": [
+            0.10424277931451797,
+            -0.00915887113660574,
+            0.23000000417232513
+          ],
+          "max": [
+            0.24788710474967957,
+            0.13777244091033936,
+            0.2549999952316284
+          ]
+        },
+        "Marshal_Regalia_Boots_Sole_R": {
+          "min": [
+            -0.30472198128700256,
+            -0.1591305136680603,
+            1.6156044280180026e-09
+          ],
+          "max": [
+            -0.15022395551204681,
+            0.1268831491470337,
+            0.020000005140900612
+          ]
+        },
+        "Marshal_Regalia_Boots_Sole_L": {
+          "min": [
+            0.15021106600761414,
+            -0.1591295301914215,
+            -2.778425489680103e-09
+          ],
+          "max": [
+            0.3047235608100891,
+            0.12689334154129028,
+            0.020000003278255463
+          ]
+        },
+        "Marshal_Regalia_Boots_Cuff_R": {
+          "min": [
+            -0.25516241788864136,
+            -0.03451905399560928,
+            0.3699999749660492
+          ],
+          "max": [
+            -0.07847955077886581,
+            0.1464851349592209,
+            0.3819999694824219
+          ]
+        },
+        "Marshal_Regalia_Boots_Cuff_L": {
+          "min": [
+            0.07900691032409668,
+            -0.0344262532889843,
+            0.3700000047683716
+          ],
+          "max": [
+            0.254549503326416,
+            0.14659030735492706,
+            0.38199999928474426
+          ]
+        },
+        "Marshal_Regalia_Belt_Main": {
+          "min": [
+            -0.1908445805311203,
+            -0.17494693398475647,
+            1.034999966621399
+          ],
+          "max": [
+            0.18995781242847443,
+            0.11687108874320984,
+            1.090000033378601
+          ]
+        },
+        "Marshal_Regalia_Belt_Edge_Upper": {
+          "min": [
+            -0.18666742742061615,
+            -0.17844535410404205,
+            1.0829999446868896
+          ],
+          "max": [
+            0.18650484085083008,
+            0.1010478213429451,
+            1.0870000123977661
+          ]
+        },
+        "Marshal_Regalia_Belt_Edge_Lower": {
+          "min": [
+            -0.1943441480398178,
+            -0.17058363556861877,
+            1.0379999876022339
+          ],
+          "max": [
+            0.19345737993717194,
+            0.12037108838558197,
+            1.0420000553131104
+          ]
+        },
+        "Marshal_Regalia_Belt_ClaspTongue": {
+          "min": [
+            -0.035374317318201065,
+            -0.19098995625972748,
+            1.0598008632659912
+          ],
+          "max": [
+            0.03156344220042229,
+            -0.1799239069223404,
+            1.0681970119476318
+          ]
+        },
+        "Marshal_Regalia_Belt_Clasp": {
+          "min": [
+            -0.047600001096725464,
+            -0.18632179498672485,
+            1.0363999605178833
+          ],
+          "max": [
+            0.047600001096725464,
+            -0.1775720715522766,
+            1.0916000604629517
+          ]
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_R": {
+          "min": [
+            -0.18000000715255737,
+            -0.15346336364746094,
+            1.4055410623550415
+          ],
+          "max": [
+            -0.07999999821186066,
+            0.13965311646461487,
+            1.6083234548568726
+          ]
+        },
+        "Marshal_Regalia_Mantle_ShoulderFold_L": {
+          "min": [
+            0.07999999821186066,
+            -0.1534886360168457,
+            1.4055465459823608
+          ],
+          "max": [
+            0.18000000715255737,
+            0.13978716731071472,
+            1.6085506677627563
+          ]
+        },
+        "Marshal_Regalia_Mantle_OxbloodPanel": {
+          "min": [
+            -0.2141840010881424,
+            0.08514130860567093,
+            1.0173625946044922
+          ],
+          "max": [
+            -0.09264999628067017,
+            0.24165748059749603,
+            1.5572707653045654
+          ]
+        },
+        "Marshal_Regalia_Mantle_DrapedWool": {
+          "min": [
+            -0.25699999928474426,
+            0.07289132475852966,
+            0.7980444431304932
+          ],
+          "max": [
+            0.25699999928474426,
+            0.23851323127746582,
+            1.5649998188018799
+          ]
+        },
+        "Body_ClothedSkin": {
+          "min": [
+            -0.4713144898414612,
+            -0.19190102815628052,
+            1.7492606252389464e-09
+          ],
+          "max": [
+            0.4709685444831848,
+            0.11885416507720947,
+            1.8500001430511475
+          ]
+        },
+        "Armor_Torso_Breastplate": {
+          "min": [
+            -0.23820553719997406,
+            -0.24044248461723328,
+            1.1979997158050537
+          ],
+          "max": [
+            0.23820553719997406,
+            -0.10485093295574188,
+            1.5049997568130493
+          ]
+        },
+        "Armor_Torso_Backplate": {
+          "min": [
+            -0.22935627400875092,
+            0.12923580408096313,
+            1.217999815940857
+          ],
+          "max": [
+            0.23067925870418549,
+            0.21855458617210388,
+            1.5049997568130493
+          ]
+        },
+        "Armor_Torso_Gorget_Front": {
+          "min": [
+            -0.2701530456542969,
+            -0.13207551836967468,
+            1.5099997520446777
+          ],
+          "max": [
+            0.26862648129463196,
+            -0.011403379030525684,
+            1.5919959545135498
+          ]
+        },
+        "Armor_Torso_Gorget_Back": {
+          "min": [
+            -0.26907122135162354,
+            -0.00459228316321969,
+            1.5099997520446777
+          ],
+          "max": [
+            0.26673775911331177,
+            0.1351405680179596,
+            1.5919959545135498
+          ]
+        },
+        "Armor_Torso_Fauld_F_0": {
+          "min": [
+            -0.20269975066184998,
+            -0.21443389356136322,
+            1.1559998989105225
+          ],
+          "max": [
+            0.20284849405288696,
+            -0.05311371013522148,
+            1.2289998531341553
+          ]
+        },
+        "Armor_Torso_Fauld_B_0": {
+          "min": [
+            -0.19281220436096191,
+            0.04916418716311455,
+            1.1559998989105225
+          ],
+          "max": [
+            0.19320908188819885,
+            0.13779999315738678,
+            1.2289998531341553
+          ]
+        },
+        "Armor_Torso_Fauld_F_1": {
+          "min": [
+            -0.20522546768188477,
+            -0.21049487590789795,
+            1.0950000286102295
+          ],
+          "max": [
+            0.20427800714969635,
+            -0.05492173135280609,
+            1.1759999990463257
+          ]
+        },
+        "Armor_Torso_Fauld_B_1": {
+          "min": [
+            -0.18733401596546173,
+            0.05035882815718651,
+            1.0950000286102295
+          ],
+          "max": [
+            0.18733401596546173,
+            0.1318499892950058,
+            1.1759999990463257
+          ]
+        },
+        "Armor_Torso_RaisedChevron_1": {
+          "min": [
+            -0.22276857495307922,
+            -0.2449485957622528,
+            1.2655397653579712
+          ],
+          "max": [
+            0.22276857495307922,
+            -0.14289602637290955,
+            1.3492628335952759
+          ]
+        },
+        "Armor_Torso_ChevronEtch_1": {
+          "min": [
+            -0.2197883129119873,
+            -0.24563267827033997,
+            1.282841444015503
+          ],
+          "max": [
+            0.2197883129119873,
+            -0.1490333378314972,
+            1.3468533754348755
+          ]
+        },
+        "Armor_Torso_RaisedChevron_2": {
+          "min": [
+            -0.22263549268245697,
+            -0.24338194727897644,
+            1.3269397020339966
+          ],
+          "max": [
+            0.22263549268245697,
+            -0.1427687704563141,
+            1.3920178413391113
+          ]
+        },
+        "Armor_Torso_ChevronEtch_2": {
+          "min": [
+            -0.21874593198299408,
+            -0.24267098307609558,
+            1.3442413806915283
+          ],
+          "max": [
+            0.21874593198299408,
+            -0.14841428399085999,
+            1.3901318311691284
+          ]
+        },
+        "Armor_Torso_Sash_Main": {
+          "min": [
+            -0.14254534244537354,
+            -0.2523149847984314,
+            1.2244898080825806
+          ],
+          "max": [
+            0.1699267327785492,
+            -0.16673648357391357,
+            1.491171956062317
+          ]
+        },
+        "Armor_Torso_Sash_Tail": {
+          "min": [
+            0.08738084137439728,
+            -0.21516680717468262,
+            1.1047505140304565
+          ],
+          "max": [
+            0.1709568202495575,
+            -0.13840311765670776,
+            1.2276990413665771
+          ]
+        },
+        "Armor_Torso_Sash_Stitch_-1": {
+          "min": [
+            -0.13180780410766602,
+            -0.2528592348098755,
+            1.2315644025802612
+          ],
+          "max": [
+            0.09392916411161423,
+            -0.17529723048210144,
+            1.4737060070037842
+          ]
+        },
+        "Armor_Torso_Sash_Stitch_1": {
+          "min": [
+            -0.07279837131500244,
+            -0.24678978323936462,
+            1.2455010414123535
+          ],
+          "max": [
+            0.1588362753391266,
+            -0.18244612216949463,
+            1.483793020248413
+          ]
+        },
+        "Armor_Torso_Sash_ArchivistSeal": {
+          "min": [
+            -0.0376901812851429,
+            -0.252225399017334,
+            1.3424152135849
+          ],
+          "max": [
+            0.017406852915883064,
+            -0.23809775710105896,
+            1.3849557638168335
+          ]
+        },
+        "Armor_Torso_Sash_SealRay_0": {
+          "min": [
+            -0.006707395892590284,
+            -0.24943861365318298,
+            1.3621747493743896
+          ],
+          "max": [
+            0.005767274182289839,
+            -0.24900224804878235,
+            1.3638582229614258
+          ]
+        },
+        "Armor_Torso_Sash_SealRay_1": {
+          "min": [
+            -0.026745492592453957,
+            -0.24711766839027405,
+            1.36725652217865
+          ],
+          "max": [
+            -0.01420248206704855,
+            -0.24039006233215332,
+            1.381670355796814
+          ]
+        },
+        "Armor_Torso_Sash_SealRay_2": {
+          "min": [
+            -0.02721271850168705,
+            -0.24862134456634521,
+            1.3627482652664185
+          ],
+          "max": [
+            -0.01489541120827198,
+            -0.24632591009140015,
+            1.36497962474823
+          ]
+        },
+        "Armor_Torso_Sash_SealRay_3": {
+          "min": [
+            -0.007350332569330931,
+            -0.2519959509372711,
+            1.3454184532165527
+          ],
+          "max": [
+            0.005999756045639515,
+            -0.25061291456222534,
+            1.35934317111969
+          ]
+        },
+        "Armor_Torso_AxialInlay": {
+          "min": [
+            -0.0010000000474974513,
+            -0.2411433756351471,
+            1.2348397970199585
+          ],
+          "max": [
+            0.0010000000474974513,
+            -0.18706613779067993,
+            1.468159794807434
+          ]
+        },
+        "Armor_Torso_SweepInlay_-1": {
+          "min": [
+            -0.19377028942108154,
+            -0.24000456929206848,
+            1.2541265487670898
+          ],
+          "max": [
+            -0.015754470601677895,
+            -0.1597277820110321,
+            1.4039665460586548
+          ]
+        },
+        "Armor_Torso_UpperInlay_-1": {
+          "min": [
+            -0.17380978167057037,
+            -0.19512543082237244,
+            1.4338926076889038
+          ],
+          "max": [
+            0.0004088816058356315,
+            -0.1568627655506134,
+            1.4657773971557617
+          ]
+        },
+        "Armor_Torso_SweepInlay_1": {
+          "min": [
+            0.015754470601677895,
+            -0.24000456929206848,
+            1.2541265487670898
+          ],
+          "max": [
+            0.19377028942108154,
+            -0.1597277820110321,
+            1.4039665460586548
+          ]
+        },
+        "Armor_Torso_UpperInlay_1": {
+          "min": [
+            -0.0004088816058356315,
+            -0.19512543082237244,
+            1.4338926076889038
+          ],
+          "max": [
+            0.17380978167057037,
+            -0.1568627655506134,
+            1.4657773971557617
+          ]
+        },
+        "Armor_Torso_SealWing_-1_0": {
+          "min": [
+            -0.06732607632875443,
+            -0.21722480654716492,
+            1.3808690309524536
+          ],
+          "max": [
+            -0.027035897597670555,
+            -0.21414077281951904,
+            1.4055989980697632
+          ]
+        },
+        "Armor_Torso_SealWing_-1_1": {
+          "min": [
+            -0.06585551053285599,
+            -0.21241813898086548,
+            1.39408540725708
+          ],
+          "max": [
+            -0.0263244416564703,
+            -0.20873063802719116,
+            1.419223666191101
+          ]
+        },
+        "Armor_Torso_SealWing_-1_2": {
+          "min": [
+            -0.06433569639921188,
+            -0.20745128393173218,
+            1.4073022603988647
+          ],
+          "max": [
+            -0.02551090531051159,
+            -0.20261722803115845,
+            1.4328590631484985
+          ]
+        },
+        "Armor_Torso_SealWing_1_0": {
+          "min": [
+            0.027035897597670555,
+            -0.21722480654716492,
+            1.3808690309524536
+          ],
+          "max": [
+            0.06732607632875443,
+            -0.21414077281951904,
+            1.4055989980697632
+          ]
+        },
+        "Armor_Torso_SealWing_1_1": {
+          "min": [
+            0.0263244416564703,
+            -0.21241813898086548,
+            1.39408540725708
+          ],
+          "max": [
+            0.06585551053285599,
+            -0.20873063802719116,
+            1.419223666191101
+          ]
+        },
+        "Armor_Torso_SealWing_1_2": {
+          "min": [
+            0.02551090531051159,
+            -0.20745128393173218,
+            1.4073022603988647
+          ],
+          "max": [
+            0.06433569639921188,
+            -0.20261722803115845,
+            1.4328590631484985
+          ]
+        },
+        "Armor_Torso_SunDisc": {
+          "min": [
+            -0.024207720533013344,
+            -0.22667527198791504,
+            1.3855180740356445
+          ],
+          "max": [
+            0.0242051612585783,
+            -0.20877978205680847,
+            1.42802095413208
+          ]
+        },
+        "Armor_Shoulders_Cap_L": {
+          "min": [
+            0.19308671355247498,
+            -0.11237290501594543,
+            1.3947011232376099
+          ],
+          "max": [
+            0.3324010968208313,
+            0.12893569469451904,
+            1.54285728931427
+          ]
+        },
+        "Armor_Shoulders_Lame_L_1": {
+          "min": [
+            0.22475402057170868,
+            -0.1080695241689682,
+            1.3478082418441772
+          ],
+          "max": [
+            0.34489360451698303,
+            0.1320314258337021,
+            1.457889437675476
+          ]
+        },
+        "Armor_Shoulders_Lame_L_2": {
+          "min": [
+            0.24714238941669464,
+            -0.08812910318374634,
+            1.3067150115966797
+          ],
+          "max": [
+            0.36148929595947266,
+            0.1273193061351776,
+            1.4085909128189087
+          ]
+        },
+        "Armor_Shoulders_Feather_L_0_-1": {
+          "min": [
+            0.311721533536911,
+            0.03031698614358902,
+            1.473061203956604
+          ],
+          "max": [
+            0.316550612449646,
+            0.07181436568498611,
+            1.5050735473632812
+          ]
+        },
+        "Armor_Shoulders_Feather_L_0_1": {
+          "min": [
+            0.3117215633392334,
+            -0.0354870930314064,
+            1.4787362813949585
+          ],
+          "max": [
+            0.316550612449646,
+            0.008906589820981026,
+            1.5063252449035645
+          ]
+        },
+        "Armor_Shoulders_Feather_L_1_-1": {
+          "min": [
+            0.3095249533653259,
+            0.04012583941221237,
+            1.4602710008621216
+          ],
+          "max": [
+            0.3187767565250397,
+            0.07878489792346954,
+            1.493253469467163
+          ]
+        },
+        "Armor_Shoulders_Feather_L_1_1": {
+          "min": [
+            0.3095249533653259,
+            -0.043785594403743744,
+            1.4667736291885376
+          ],
+          "max": [
+            0.3187767565250397,
+            -0.002108702901750803,
+            1.4956189393997192
+          ]
+        },
+        "Armor_Shoulders_Feather_L_2_-1": {
+          "min": [
+            0.30587831139564514,
+            0.04946263134479523,
+            1.447484016418457
+          ],
+          "max": [
+            0.3205025792121887,
+            0.08428846299648285,
+            1.4809162616729736
+          ]
+        },
+        "Armor_Shoulders_Feather_L_2_1": {
+          "min": [
+            0.30587831139564514,
+            -0.05062556639313698,
+            1.4546564817428589
+          ],
+          "max": [
+            0.3205025792121887,
+            -0.012710781767964363,
+            1.4843462705612183
+          ]
+        },
+        "Armor_Shoulders_CentralSeal_L": {
+          "min": [
+            0.31008681654930115,
+            -0.0019606640562415123,
+            1.488243818283081
+          ],
+          "max": [
+            0.3227093815803528,
+            0.040718767791986465,
+            1.5133466720581055
+          ]
+        },
+        "Armor_Arms_Couter_L": {
+          "min": [
+            0.3041960895061493,
+            -0.09900332987308502,
+            1.1731765270233154
+          ],
+          "max": [
+            0.4110320806503296,
+            0.10487247258424759,
+            1.2834460735321045
+          ]
+        },
+        "Armor_Arms_Vambrace_L": {
+          "min": [
+            0.3087671995162964,
+            -0.11422478407621384,
+            1.022993564605713
+          ],
+          "max": [
+            0.44413188099861145,
+            0.08149369060993195,
+            1.2305045127868652
+          ]
+        },
+        "Armor_Arms_Ridge_L": {
+          "min": [
+            0.4078257381916046,
+            -0.03929535299539566,
+            1.092212200164795
+          ],
+          "max": [
+            0.4447934329509735,
+            -0.007586369756609201,
+            1.2030057907104492
+          ]
+        },
+        "Armor_Arms_Taper_L_-1": {
+          "min": [
+            0.40282881259918213,
+            -0.02851979061961174,
+            1.0886561870574951
+          ],
+          "max": [
+            0.4436543881893158,
+            0.037205979228019714,
+            1.1999530792236328
+          ]
+        },
+        "Armor_Arms_Taper_L_1": {
+          "min": [
+            0.3999064862728119,
+            -0.08346845209598541,
+            1.0939173698425293
+          ],
+          "max": [
+            0.4424923360347748,
+            -0.01919122412800789,
+            1.2067666053771973
+          ]
+        },
+        "Armor_Shoulders_Cap_R": {
+          "min": [
+            -0.3324011266231537,
+            -0.11079796403646469,
+            1.3946757316589355
+          ],
+          "max": [
+            -0.19308985769748688,
+            0.12893569469451904,
+            1.5428569316864014
+          ]
+        },
+        "Armor_Shoulders_Lame_R_1": {
+          "min": [
+            -0.3448936343193054,
+            -0.10797502845525742,
+            1.3478080034255981
+          ],
+          "max": [
+            -0.22475403547286987,
+            0.1316828578710556,
+            1.457889199256897
+          ]
+        },
+        "Armor_Shoulders_Lame_R_2": {
+          "min": [
+            -0.36148932576179504,
+            -0.08881611377000809,
+            1.3067365884780884
+          ],
+          "max": [
+            -0.24715666472911835,
+            0.12650276720523834,
+            1.4085906744003296
+          ]
+        },
+        "Armor_Shoulders_Feather_R_0_-1": {
+          "min": [
+            -0.3165506422519684,
+            0.03031698614358902,
+            1.473060965538025
+          ],
+          "max": [
+            -0.3117215633392334,
+            0.07181435823440552,
+            1.5050731897354126
+          ]
+        },
+        "Armor_Shoulders_Feather_R_0_1": {
+          "min": [
+            -0.3165506422519684,
+            -0.0354870930314064,
+            1.4787360429763794
+          ],
+          "max": [
+            -0.3117215931415558,
+            0.008906591683626175,
+            1.5063248872756958
+          ]
+        },
+        "Armor_Shoulders_Feather_R_1_-1": {
+          "min": [
+            -0.31877678632736206,
+            0.04012583941221237,
+            1.4602707624435425
+          ],
+          "max": [
+            -0.3095249831676483,
+            0.07878489047288895,
+            1.493253231048584
+          ]
+        },
+        "Armor_Shoulders_Feather_R_1_1": {
+          "min": [
+            -0.31877678632736206,
+            -0.043785594403743744,
+            1.4667733907699585
+          ],
+          "max": [
+            -0.3095249831676483,
+            -0.002108702203258872,
+            1.4956187009811401
+          ]
+        },
+        "Armor_Shoulders_Feather_R_2_-1": {
+          "min": [
+            -0.3205026090145111,
+            0.04946263134479523,
+            1.447483777999878
+          ],
+          "max": [
+            -0.30587834119796753,
+            0.08428845554590225,
+            1.4809160232543945
+          ]
+        },
+        "Armor_Shoulders_Feather_R_2_1": {
+          "min": [
+            -0.3205026090145111,
+            -0.05062556266784668,
+            1.4546562433242798
+          ],
+          "max": [
+            -0.30587834119796753,
+            -0.012710779905319214,
+            1.4843460321426392
+          ]
+        },
+        "Armor_Shoulders_CentralSeal_R": {
+          "min": [
+            -0.32270941138267517,
+            -0.0019606633577495813,
+            1.488243579864502
+          ],
+          "max": [
+            -0.31008681654930115,
+            0.040718771517276764,
+            1.5133463144302368
+          ]
+        },
+        "Armor_Arms_Couter_R": {
+          "min": [
+            -0.41103214025497437,
+            -0.09900331497192383,
+            1.1733108758926392
+          ],
+          "max": [
+            -0.304196298122406,
+            0.10457396507263184,
+            1.2834460735321045
+          ]
+        },
+        "Armor_Arms_Vambrace_R": {
+          "min": [
+            -0.44411954283714294,
+            -0.1140529066324234,
+            1.022993564605713
+          ],
+          "max": [
+            -0.30876725912094116,
+            0.08149367570877075,
+            1.2304872274398804
+          ]
+        },
+        "Armor_Arms_Ridge_R": {
+          "min": [
+            -0.444710373878479,
+            -0.03929551690816879,
+            1.0922116041183472
+          ],
+          "max": [
+            -0.40837550163269043,
+            -0.007533248979598284,
+            1.2032026052474976
+          ]
+        },
+        "Armor_Arms_Taper_R_-1": {
+          "min": [
+            -0.44373631477355957,
+            -0.028500039130449295,
+            1.0886821746826172
+          ],
+          "max": [
+            -0.403461754322052,
+            0.037872314453125,
+            1.2000515460968018
+          ]
+        },
+        "Armor_Arms_Taper_R_1": {
+          "min": [
+            -0.44245973229408264,
+            -0.083499476313591,
+            1.093904733657837
+          ],
+          "max": [
+            -0.400025337934494,
+            -0.019201764836907387,
+            1.2068496942520142
+          ]
+        }
+      },
+      "camera_hits": {
+        "0@0": {
+          "Body_ClothedSkin": 48,
+          "Garment_Tunic": 82,
+          "Armor_Arms_Vambrace_R": 12,
+          "Armor_Arms_Couter_R": 4,
+          "Armor_Shoulders_Lame_R_2": 6,
+          "Armor_Shoulders_Lame_R_1": 4,
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Marshal_Regalia_Boots_Upper_R": 31,
+          "Armor_Shoulders_Cap_R": 7,
+          "Marshal_Regalia_Mantle_DrapedWool": 17,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Garment_Trousers": 152,
+          "Armor_Torso_Breastplate": 76,
+          "Armor_Torso_ChevronEtch_2": 2,
+          "Armor_Torso_Gorget_Front": 18,
+          "Marshal_Regalia_Belt_Main": 18,
+          "Armor_Torso_Fauld_F_1": 18,
+          "Armor_Torso_Fauld_F_0": 13,
+          "Armor_Torso_RaisedChevron_1": 4,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 3,
+          "Armor_Torso_RaisedChevron_2": 4,
+          "Armor_Torso_Sash_Main": 16,
+          "Armor_Torso_ChevronEtch_1": 1,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Armor_Torso_SunDisc": 2,
+          "Armor_Torso_Sash_Stitch_1": 1,
+          "Marshal_Regalia_Boots_Upper_L": 31,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Armor_Torso_Sash_Tail": 5,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 3,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Boots_Sole_L": 4,
+          "Armor_Shoulders_Cap_L": 7,
+          "Armor_Shoulders_Lame_L_2": 6,
+          "Armor_Shoulders_Lame_L_1": 4,
+          "Armor_Arms_Vambrace_L": 12,
+          "Armor_Arms_Couter_L": 4
+        },
+        "0@40": {
+          "Body_ClothedSkin": 48,
+          "Garment_Tunic": 60,
+          "Armor_Arms_Vambrace_R": 12,
+          "Armor_Arms_Taper_R_1": 1,
+          "Armor_Arms_Couter_R": 4,
+          "Armor_Shoulders_Lame_R_2": 5,
+          "Armor_Shoulders_Lame_R_1": 4,
+          "Marshal_Regalia_Boots_Sole_R": 3,
+          "Marshal_Regalia_Boots_Upper_R": 34,
+          "Armor_Shoulders_Cap_R": 11,
+          "Armor_Torso_Gorget_Front": 27,
+          "Armor_Torso_Gorget_Back": 13,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Boots_Cuff_R": 3,
+          "Garment_Trousers": 96,
+          "Armor_Torso_Breastplate": 60,
+          "Armor_Torso_RaisedChevron_1": 7,
+          "Armor_Torso_RaisedChevron_2": 6,
+          "Marshal_Regalia_Belt_Edge_Lower": 3,
+          "Armor_Torso_Fauld_F_1": 16,
+          "Armor_Torso_UpperInlay_-1": 2,
+          "Armor_Torso_Sash_Main": 15,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 8,
+          "Marshal_Regalia_Belt_Main": 3,
+          "Armor_Torso_Fauld_F_0": 3,
+          "Armor_Torso_SweepInlay_1": 1,
+          "Armor_Torso_UpperInlay_1": 2,
+          "Marshal_Regalia_Boots_Upper_L": 34,
+          "Marshal_Regalia_Boots_Cuff_L": 3,
+          "Armor_Torso_Sash_Tail": 3,
+          "Armor_Torso_Sash_Stitch_1": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 7,
+          "Marshal_Regalia_Boots_Sole_L": 3,
+          "Marshal_Regalia_Boots_Strap_L": 2,
+          "Armor_Shoulders_Cap_L": 11,
+          "Armor_Shoulders_Lame_L_1": 4,
+          "Armor_Shoulders_Lame_L_2": 5,
+          "Armor_Arms_Vambrace_L": 12,
+          "Armor_Arms_Couter_L": 5,
+          "Armor_Arms_Taper_L_1": 1
+        },
+        "45@0": {
+          "Body_ClothedSkin": 56,
+          "Garment_Tunic": 81,
+          "Armor_Arms_Vambrace_R": 6,
+          "Armor_Arms_Couter_R": 2,
+          "Marshal_Regalia_Boots_Sole_R": 6,
+          "Marshal_Regalia_Boots_Upper_R": 40,
+          "Armor_Torso_RaisedChevron_1": 5,
+          "Armor_Shoulders_Lame_R_2": 1,
+          "Armor_Torso_ChevronEtch_2": 1,
+          "Armor_Torso_Breastplate": 47,
+          "Armor_Torso_RaisedChevron_2": 4,
+          "Armor_Shoulders_Cap_R": 2,
+          "Garment_Trousers": 158,
+          "Armor_Torso_Fauld_F_1": 13,
+          "Armor_Torso_Fauld_F_0": 10,
+          "Armor_Torso_Sash_Main": 12,
+          "Armor_Torso_Sash_Stitch_1": 2,
+          "Armor_Torso_Gorget_Front": 13,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Marshal_Regalia_Belt_Main": 14,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 2,
+          "Armor_Torso_Sash_Tail": 7,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 5,
+          "Marshal_Regalia_Boots_Sole_L": 5,
+          "Marshal_Regalia_Boots_Upper_L": 33,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Armor_Shoulders_Lame_L_1": 6,
+          "Armor_Shoulders_Cap_L": 14,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Armor_Torso_Fauld_B_1": 1,
+          "Armor_Shoulders_Lame_L_2": 8,
+          "Armor_Torso_Gorget_Back": 2,
+          "Marshal_Regalia_Mantle_DrapedWool": 17,
+          "Armor_Arms_Vambrace_L": 19,
+          "Armor_Arms_Couter_L": 7,
+          "Armor_Shoulders_Feather_L_2_1": 1,
+          "Armor_Arms_Taper_L_1": 1
+        },
+        "45@40": {
+          "Body_ClothedSkin": 54,
+          "Garment_Tunic": 54,
+          "Armor_Arms_Vambrace_R": 4,
+          "Armor_Arms_Taper_R_1": 1,
+          "Armor_Arms_Couter_R": 4,
+          "Marshal_Regalia_Boots_Upper_R": 38,
+          "Armor_Torso_RaisedChevron_1": 3,
+          "Armor_Torso_RaisedChevron_2": 7,
+          "Armor_Shoulders_Lame_R_2": 3,
+          "Armor_Torso_Breastplate": 41,
+          "Armor_Torso_ChevronEtch_1": 1,
+          "Armor_Torso_UpperInlay_-1": 1,
+          "Armor_Shoulders_Cap_R": 8,
+          "Marshal_Regalia_Boots_Welt_R": 2,
+          "Garment_Trousers": 102,
+          "Armor_Torso_Fauld_F_1": 12,
+          "Armor_Torso_Sash_Main": 12,
+          "Armor_Torso_Sash_Stitch_1": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 4,
+          "Armor_Torso_Gorget_Front": 19,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Armor_Torso_SunDisc": 1,
+          "Armor_Torso_Gorget_Back": 12,
+          "Armor_Torso_Sash_Tail": 5,
+          "Marshal_Regalia_Belt_Edge_Lower": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 9,
+          "Marshal_Regalia_Belt_Main": 5,
+          "Armor_Torso_Fauld_F_0": 3,
+          "Marshal_Regalia_Boots_Upper_L": 35,
+          "Marshal_Regalia_Mantle_DrapedWool": 10,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Boots_Cuff_L": 3,
+          "Armor_Shoulders_Lame_L_1": 5,
+          "Armor_Shoulders_Cap_L": 16,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Belt_Edge_Upper": 1,
+          "Armor_Shoulders_Lame_L_2": 8,
+          "Armor_Torso_Backplate": 4,
+          "Armor_Arms_Vambrace_L": 17,
+          "Armor_Arms_Couter_L": 8,
+          "Armor_Shoulders_Feather_L_0_1": 1,
+          "Armor_Arms_Taper_L_1": 1
+        },
+        "90@0": {
+          "Armor_Torso_Breastplate": 17,
+          "Armor_Torso_Sash_Main": 4,
+          "Armor_Torso_RaisedChevron_1": 2,
+          "Armor_Torso_RaisedChevron_2": 1,
+          "Body_ClothedSkin": 55,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Armor_Torso_Sash_Tail": 5,
+          "Marshal_Regalia_Boots_Sole_L": 7,
+          "Marshal_Regalia_Boots_Upper_L": 40,
+          "Garment_Tunic": 45,
+          "Marshal_Regalia_Belt_Main": 7,
+          "Armor_Torso_Fauld_F_1": 2,
+          "Armor_Torso_Fauld_F_0": 4,
+          "Garment_Trousers": 77,
+          "Armor_Arms_Vambrace_L": 20,
+          "Armor_Shoulders_Lame_L_1": 7,
+          "Armor_Shoulders_Cap_L": 17,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 5,
+          "Armor_Torso_Gorget_Front": 5,
+          "Armor_Arms_Couter_L": 7,
+          "Armor_Shoulders_Lame_L_2": 10,
+          "Marshal_Regalia_Boots_Cuff_L": 5,
+          "Armor_Arms_Taper_L_-1": 1,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Armor_Torso_Gorget_Back": 5,
+          "Armor_Shoulders_Feather_L_2_-1": 1,
+          "Armor_Torso_Fauld_B_1": 2,
+          "Armor_Torso_Fauld_B_0": 2,
+          "Armor_Torso_Backplate": 12,
+          "Marshal_Regalia_Mantle_DrapedWool": 22,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 1
+        },
+        "90@40": {
+          "Armor_Torso_Sash_Main": 2,
+          "Armor_Torso_Breastplate": 24,
+          "Armor_Torso_RaisedChevron_1": 2,
+          "Armor_Torso_RaisedChevron_2": 1,
+          "Body_ClothedSkin": 55,
+          "Armor_Torso_Sash_Tail": 2,
+          "Marshal_Regalia_Boots_Upper_L": 42,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Marshal_Regalia_Boots_Upper_R": 16,
+          "Garment_Trousers": 54,
+          "Garment_Tunic": 30,
+          "Armor_Torso_Fauld_F_1": 3,
+          "Armor_Torso_Fauld_F_0": 4,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 8,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Armor_Arms_Vambrace_L": 20,
+          "Marshal_Regalia_Belt_Main": 2,
+          "Armor_Shoulders_Lame_L_1": 6,
+          "Armor_Shoulders_Cap_L": 21,
+          "Armor_Torso_Gorget_Front": 12,
+          "Marshal_Regalia_Boots_Sole_R": 1,
+          "Armor_Arms_Couter_L": 9,
+          "Armor_Shoulders_Lame_L_2": 9,
+          "Marshal_Regalia_Boots_Cuff_L": 5,
+          "Marshal_Regalia_Boots_Sole_L": 1,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Armor_Torso_Gorget_Back": 20,
+          "Armor_Torso_Fauld_B_1": 1,
+          "Armor_Torso_Fauld_B_0": 3,
+          "Marshal_Regalia_Mantle_DrapedWool": 21,
+          "Armor_Shoulders_Cap_R": 1,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Armor_Torso_Backplate": 14,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 5
+        },
+        "135@0": {
+          "Body_ClothedSkin": 44,
+          "Garment_Tunic": 48,
+          "Armor_Arms_Vambrace_L": 20,
+          "Armor_Arms_Ridge_L": 1,
+          "Armor_Arms_Couter_L": 7,
+          "Marshal_Regalia_Boots_Sole_L": 6,
+          "Marshal_Regalia_Boots_Upper_L": 40,
+          "Armor_Shoulders_Lame_L_2": 9,
+          "Armor_Shoulders_Lame_L_1": 7,
+          "Armor_Shoulders_Cap_L": 14,
+          "Garment_Trousers": 148,
+          "Armor_Torso_Fauld_F_1": 1,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Marshal_Regalia_Belt_Main": 8,
+          "Armor_Torso_Gorget_Back": 16,
+          "Armor_Torso_Fauld_B_1": 4,
+          "Armor_Torso_Fauld_B_0": 4,
+          "Armor_Torso_Backplate": 61,
+          "Marshal_Regalia_Mantle_DrapedWool": 92,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 5,
+          "Marshal_Regalia_Boots_Sole_R": 5,
+          "Marshal_Regalia_Boots_Upper_R": 33,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 1,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 23,
+          "Armor_Shoulders_Cap_R": 4
+        },
+        "135@40": {
+          "Body_ClothedSkin": 44,
+          "Garment_Tunic": 34,
+          "Armor_Arms_Ridge_L": 1,
+          "Armor_Arms_Vambrace_L": 14,
+          "Armor_Arms_Couter_L": 8,
+          "Marshal_Regalia_Boots_Upper_L": 41,
+          "Armor_Shoulders_Lame_L_2": 9,
+          "Armor_Torso_RaisedChevron_1": 1,
+          "Armor_Torso_RaisedChevron_2": 1,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Armor_Shoulders_Cap_L": 16,
+          "Armor_Torso_Breastplate": 4,
+          "Garment_Trousers": 101,
+          "Armor_Shoulders_Lame_L_1": 5,
+          "Armor_Shoulders_Feather_L_0_-1": 1,
+          "Armor_Torso_Gorget_Front": 9,
+          "Marshal_Regalia_Belt_Main": 4,
+          "Marshal_Regalia_Belt_Edge_Upper": 1,
+          "Armor_Torso_Gorget_Back": 35,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 5,
+          "Marshal_Regalia_Boots_Sole_L": 2,
+          "Marshal_Regalia_Boots_Strap_L": 2,
+          "Marshal_Regalia_Belt_Edge_Lower": 2,
+          "Armor_Torso_Fauld_B_1": 4,
+          "Armor_Torso_Fauld_B_0": 1,
+          "Armor_Torso_Backplate": 47,
+          "Marshal_Regalia_Mantle_DrapedWool": 87,
+          "Marshal_Regalia_Boots_Upper_R": 29,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 1,
+          "Marshal_Regalia_Boots_Sole_R": 3,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Marshal_Regalia_Boots_Strap_R": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 21,
+          "Armor_Shoulders_Lame_R_1": 2,
+          "Armor_Shoulders_Cap_R": 5,
+          "Armor_Arms_Couter_R": 2,
+          "Armor_Arms_Vambrace_R": 2
+        },
+        "180@0": {
+          "Body_ClothedSkin": 44,
+          "Garment_Tunic": 45,
+          "Armor_Arms_Vambrace_L": 13,
+          "Armor_Arms_Couter_L": 5,
+          "Armor_Shoulders_Lame_L_2": 4,
+          "Armor_Shoulders_Lame_L_1": 6,
+          "Marshal_Regalia_Boots_Sole_L": 4,
+          "Marshal_Regalia_Boots_Upper_L": 31,
+          "Armor_Shoulders_Cap_L": 7,
+          "Marshal_Regalia_Mantle_DrapedWool": 147,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Garment_Trousers": 123,
+          "Armor_Torso_Backplate": 77,
+          "Armor_Torso_Gorget_Back": 20,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 3,
+          "Marshal_Regalia_Boots_Upper_R": 31,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 22,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Boots_Sole_R": 4,
+          "Armor_Shoulders_Cap_R": 7,
+          "Armor_Shoulders_Lame_R_1": 6,
+          "Armor_Shoulders_Lame_R_2": 4,
+          "Armor_Arms_Vambrace_R": 13,
+          "Armor_Arms_Couter_R": 5
+        },
+        "180@40": {
+          "Body_ClothedSkin": 42,
+          "Armor_Arms_Vambrace_L": 10,
+          "Armor_Arms_Couter_L": 5,
+          "Garment_Tunic": 32,
+          "Armor_Shoulders_Lame_L_2": 3,
+          "Armor_Shoulders_Lame_L_1": 6,
+          "Marshal_Regalia_Boots_Upper_L": 31,
+          "Armor_Shoulders_Cap_L": 10,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Marshal_Regalia_Boots_Cuff_L": 2,
+          "Marshal_Regalia_Mantle_DrapedWool": 123,
+          "Armor_Torso_Gorget_Back": 44,
+          "Marshal_Regalia_Boots_Strap_L": 2,
+          "Garment_Trousers": 73,
+          "Armor_Torso_Backplate": 65,
+          "Armor_Torso_Gorget_Front": 6,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 4,
+          "Armor_Torso_Breastplate": 2,
+          "Marshal_Regalia_Boots_Upper_R": 31,
+          "Marshal_Regalia_Boots_Cuff_R": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 20,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 1,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Armor_Shoulders_Cap_R": 10,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Armor_Shoulders_Lame_R_1": 6,
+          "Armor_Shoulders_Lame_R_2": 3,
+          "Armor_Arms_Couter_R": 5,
+          "Armor_Arms_Vambrace_R": 10
+        },
+        "225@0": {
+          "Marshal_Regalia_Mantle_DrapedWool": 112,
+          "Body_ClothedSkin": 48,
+          "Armor_Torso_Backplate": 58,
+          "Armor_Shoulders_Cap_L": 4,
+          "Marshal_Regalia_Boots_Sole_L": 5,
+          "Marshal_Regalia_Boots_Upper_L": 33,
+          "Marshal_Regalia_Boots_Strap_L": 3,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Garment_Trousers": 147,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 2,
+          "Armor_Torso_Gorget_Back": 16,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 15,
+          "Garment_Tunic": 45,
+          "Marshal_Regalia_Boots_Upper_R": 40,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Marshal_Regalia_Belt_Main": 7,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 2,
+          "Marshal_Regalia_Boots_Sole_R": 6,
+          "Armor_Torso_Fauld_B_1": 2,
+          "Armor_Torso_Fauld_B_0": 2,
+          "Armor_Shoulders_Cap_R": 14,
+          "Armor_Shoulders_Lame_R_1": 7,
+          "Armor_Shoulders_Lame_R_2": 9,
+          "Armor_Torso_Fauld_F_1": 1,
+          "Armor_Arms_Vambrace_R": 21,
+          "Armor_Arms_Couter_R": 7
+        },
+        "225@40": {
+          "Marshal_Regalia_Mantle_DrapedWool": 102,
+          "Armor_Arms_Vambrace_L": 2,
+          "Armor_Arms_Couter_L": 1,
+          "Armor_Torso_Backplate": 46,
+          "Armor_Shoulders_Cap_L": 6,
+          "Marshal_Regalia_Boots_Sole_L": 3,
+          "Marshal_Regalia_Boots_Upper_L": 29,
+          "Garment_Trousers": 98,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 4,
+          "Garment_Tunic": 32,
+          "Armor_Shoulders_Lame_L_1": 2,
+          "Marshal_Regalia_Boots_Strap_L": 1,
+          "Armor_Torso_Gorget_Back": 35,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Armor_Torso_Gorget_Front": 9,
+          "Marshal_Regalia_Boots_Cuff_L": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 17,
+          "Body_ClothedSkin": 43,
+          "Marshal_Regalia_Boots_Upper_R": 41,
+          "Marshal_Regalia_Boots_Sole_R": 2,
+          "Marshal_Regalia_Boots_Strap_R": 2,
+          "Marshal_Regalia_Belt_Edge_Lower": 1,
+          "Marshal_Regalia_Belt_Main": 3,
+          "Armor_Torso_Fauld_B_1": 2,
+          "Armor_Torso_Fauld_B_0": 1,
+          "Armor_Shoulders_Cap_R": 16,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 2,
+          "Armor_Shoulders_Lame_R_1": 5,
+          "Marshal_Regalia_Belt_Edge_Upper": 1,
+          "Armor_Shoulders_Lame_R_2": 9,
+          "Armor_Torso_Breastplate": 4,
+          "Armor_Arms_Couter_R": 8,
+          "Armor_Shoulders_Feather_R_0_-1": 1,
+          "Armor_Torso_Sash_Main": 1,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Armor_Arms_Vambrace_R": 14,
+          "Armor_Torso_RaisedChevron_1": 1,
+          "Armor_Torso_RaisedChevron_2": 1,
+          "Armor_Arms_Ridge_R": 1
+        },
+        "270@0": {
+          "Marshal_Regalia_Mantle_DrapedWool": 22,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 4,
+          "Armor_Torso_Backplate": 11,
+          "Marshal_Regalia_Boots_Upper_R": 40,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Cuff_R": 5,
+          "Garment_Tunic": 44,
+          "Armor_Torso_Fauld_B_0": 2,
+          "Marshal_Regalia_Boots_Sole_R": 7,
+          "Garment_Trousers": 77,
+          "Marshal_Regalia_Belt_Main": 7,
+          "Armor_Torso_Fauld_B_1": 2,
+          "Armor_Arms_Couter_R": 7,
+          "Armor_Shoulders_Lame_R_2": 10,
+          "Armor_Shoulders_Lame_R_1": 7,
+          "Armor_Shoulders_Cap_R": 17,
+          "Armor_Torso_Gorget_Back": 5,
+          "Armor_Arms_Vambrace_R": 20,
+          "Armor_Shoulders_Feather_R_2_-1": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 4,
+          "Body_ClothedSkin": 55,
+          "Armor_Arms_Taper_R_-1": 1,
+          "Armor_Torso_Gorget_Front": 5,
+          "Armor_Torso_Fauld_F_1": 5,
+          "Armor_Torso_Fauld_F_0": 6,
+          "Armor_Torso_Breastplate": 19,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Armor_Torso_RaisedChevron_1": 2,
+          "Armor_Torso_Sash_Main": 2,
+          "Armor_Torso_RaisedChevron_2": 1
+        },
+        "270@40": {
+          "Marshal_Regalia_Mantle_DrapedWool": 23,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 7,
+          "Armor_Torso_Backplate": 14,
+          "Marshal_Regalia_Boots_Strap_R": 4,
+          "Marshal_Regalia_Boots_Upper_R": 41,
+          "Marshal_Regalia_Boots_Cuff_R": 5,
+          "Marshal_Regalia_Boots_Upper_L": 16,
+          "Marshal_Regalia_Boots_Cuff_L": 1,
+          "Garment_Tunic": 30,
+          "Armor_Torso_Fauld_B_0": 3,
+          "Armor_Torso_Gorget_Back": 20,
+          "Garment_Trousers": 54,
+          "Armor_Arms_Couter_R": 9,
+          "Marshal_Regalia_Belt_Main": 2,
+          "Armor_Torso_Fauld_B_1": 1,
+          "Armor_Shoulders_Lame_R_2": 9,
+          "Armor_Shoulders_Lame_R_1": 5,
+          "Armor_Shoulders_Cap_R": 20,
+          "Armor_Shoulders_Cap_L": 1,
+          "Armor_Arms_Vambrace_R": 20,
+          "Armor_Shoulders_Feather_R_1_-1": 1,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 6,
+          "Body_ClothedSkin": 56,
+          "Marshal_Regalia_Boots_Sole_R": 1,
+          "Armor_Torso_Gorget_Front": 12,
+          "Marshal_Regalia_Boots_Sole_L": 1,
+          "Armor_Torso_Fauld_F_0": 4,
+          "Marshal_Regalia_Boots_Welt_R": 1,
+          "Armor_Torso_Fauld_F_1": 5,
+          "Marshal_Regalia_Boots_Welt_L": 1,
+          "Armor_Torso_Breastplate": 21,
+          "Armor_Torso_RaisedChevron_1": 2,
+          "Armor_Torso_Sash_Main": 4,
+          "Armor_Torso_RaisedChevron_2": 1
+        },
+        "315@0": {
+          "Marshal_Regalia_Mantle_DrapedWool": 14,
+          "Armor_Arms_Vambrace_R": 18,
+          "Armor_Arms_Couter_R": 9,
+          "Body_ClothedSkin": 56,
+          "Garment_Tunic": 76,
+          "Armor_Arms_Taper_R_1": 1,
+          "Armor_Shoulders_Lame_R_2": 8,
+          "Armor_Shoulders_Lame_R_1": 6,
+          "Armor_Shoulders_Cap_R": 14,
+          "Marshal_Regalia_Boots_Sole_R": 5,
+          "Marshal_Regalia_Boots_Upper_R": 33,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Marshal_Regalia_Boots_Cuff_R": 4,
+          "Garment_Trousers": 158,
+          "Armor_Shoulders_Feather_R_2_1": 1,
+          "Armor_Torso_Gorget_Back": 2,
+          "Marshal_Regalia_Belt_Main": 14,
+          "Armor_Torso_Fauld_B_1": 1,
+          "Armor_Torso_Gorget_Front": 13,
+          "Armor_Torso_Fauld_F_1": 16,
+          "Armor_Torso_Fauld_F_0": 14,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 5,
+          "Armor_Torso_Breastplate": 50,
+          "Armor_Torso_RaisedChevron_2": 4,
+          "Armor_Torso_RaisedChevron_1": 5,
+          "Marshal_Regalia_Boots_Upper_L": 40,
+          "Marshal_Regalia_Boots_Strap_L": 4,
+          "Marshal_Regalia_Boots_Cuff_L": 4,
+          "Marshal_Regalia_Boots_Sole_L": 6,
+          "Armor_Torso_Sash_Main": 12,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 2,
+          "Armor_Torso_Sash_Tail": 4,
+          "Armor_Shoulders_Cap_L": 2,
+          "Armor_Arms_Vambrace_L": 6,
+          "Armor_Shoulders_Lame_L_2": 1,
+          "Armor_Torso_ChevronEtch_2": 1,
+          "Armor_Arms_Couter_L": 2
+        },
+        "315@40": {
+          "Armor_Arms_Ridge_R": 1,
+          "Armor_Arms_Vambrace_R": 16,
+          "Armor_Arms_Couter_R": 8,
+          "Marshal_Regalia_Mantle_DrapedWool": 6,
+          "Body_ClothedSkin": 53,
+          "Garment_Tunic": 53,
+          "Armor_Arms_Taper_R_1": 1,
+          "Armor_Shoulders_Lame_R_2": 8,
+          "Armor_Shoulders_Cap_R": 16,
+          "Marshal_Regalia_Boots_Upper_R": 35,
+          "Marshal_Regalia_Boots_Strap_R": 3,
+          "Garment_Trousers": 101,
+          "Armor_Shoulders_Lame_R_1": 5,
+          "Armor_Shoulders_Feather_R_0_1": 1,
+          "Marshal_Regalia_Mantle_OxbloodPanel": 1,
+          "Armor_Torso_Backplate": 3,
+          "Marshal_Regalia_Boots_Cuff_R": 3,
+          "Armor_Torso_Gorget_Back": 12,
+          "Marshal_Regalia_Boots_Sole_R": 2,
+          "Marshal_Regalia_Belt_Main": 5,
+          "Marshal_Regalia_Belt_Edge_Upper": 1,
+          "Armor_Torso_Gorget_Front": 20,
+          "Armor_Torso_Fauld_F_1": 15,
+          "Armor_Torso_Fauld_F_0": 5,
+          "Marshal_Regalia_Mantle_ShoulderFold_R": 9,
+          "Armor_Torso_Breastplate": 44,
+          "Armor_Torso_RaisedChevron_2": 7,
+          "Marshal_Regalia_Boots_Upper_L": 39,
+          "Marshal_Regalia_Boots_Strap_L": 2,
+          "Marshal_Regalia_Belt_Edge_Lower": 1,
+          "Armor_Torso_Sash_Main": 12,
+          "Marshal_Regalia_Boots_Welt_L": 2,
+          "Marshal_Regalia_Belt_Clasp": 2,
+          "Marshal_Regalia_Mantle_ShoulderFold_L": 4,
+          "Armor_Shoulders_Cap_L": 8,
+          "Armor_Torso_RaisedChevron_1": 3,
+          "Armor_Torso_SealWing_1_2": 1,
+          "Armor_Torso_Sash_Tail": 1,
+          "Armor_Torso_UpperInlay_1": 1,
+          "Armor_Shoulders_Lame_L_2": 3,
+          "Armor_Arms_Vambrace_L": 4,
+          "Armor_Arms_Couter_L": 4,
+          "Armor_Arms_Taper_L_1": 1
+        }
+      }
+    }
+  ]
+}
