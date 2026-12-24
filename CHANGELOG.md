@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — B2 scan-first body silhouette approved
+
+- Owner selected **B2** ("Go with B it looks great") after comparing both bodies. Preserve this scan-derived silhouette, proportions and 53-bone canonical rig; A3 is archived as an engineering reference only. Selection is visual foundation approval, not full armor or production animation approval. Next: improve joint deformation and fit independent dark-fantasy undergarments, boots, belt and cloth layers. Live gameplay remains unchanged.
+
 ## 2026-12-24 UTC — Marshal continuous anatomy foundation (private A3/B2 review)
 
 - [Two complete skinned anatomical candidates, editable Blender sources, exact GLBs and independent audits](https://github.com/Juc3/iron-arena/tree/lab/marshal-body-foundation/art-tools/marshal-body-foundation). A3 is the 53-bone aged MPFB engineering candidate (26,756 body tris), B2 the 53-bone scan-derived anatomical comparator (84,680 body tris). Three revision rounds removed mannequin-like chest contours, jagged neckline and detached eyes; A3 bind self-pairs 40→0. Both retain known deep-flex collision failures; neither is production-combat-ready. Actual local WebKit verified two candidates, six views and five diagnostic presets, portrait and landscape, skin deformation and exact reset, plus shared Form light. Both are body-only foundations with inspection surface coloring; separate fitted clothes, armor, hair and full gameplay corrections remain next. Private character preview version 3 delivered. **No main gameplay/version changes.**
