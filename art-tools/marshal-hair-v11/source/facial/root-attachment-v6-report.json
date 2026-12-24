@@ -1,0 +1,23 @@
+{
+  "Character_Beard_V11_ArticulatedTufts_native": {
+    "curve_count": 5544,
+    "max_prior_root_distance_m": 0.0013076203176751733,
+    "average_prior_root_distance_m": 0.0008508426821481538,
+    "max_anchored_root_distance_m": 3.508818554109894e-05,
+    "surface_uv_map": "UVMap"
+  },
+  "Character_Beard_V11_MoustacheTufts_native": {
+    "curve_count": 2324,
+    "max_prior_root_distance_m": 0.0011938652023673058,
+    "average_prior_root_distance_m": 0.0008348535466493386,
+    "max_anchored_root_distance_m": 3.50514346791897e-05,
+    "surface_uv_map": "UVMap"
+  },
+  "Character_Hair_V11_BrowTufts_native": {
+    "curve_count": 1568,
+    "max_prior_root_distance_m": 0.0011139458511024714,
+    "average_prior_root_distance_m": 0.0008180937582771864,
+    "max_anchored_root_distance_m": 3.506719076540321e-05,
+    "surface_uv_map": "UVMap"
+  }
+}

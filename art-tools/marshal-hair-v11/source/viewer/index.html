@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iron Arena · Marshal Hair Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>IRON ARENA</strong><span>MARSHAL / GROOM STUDY</span></header>
+<main>
+<div class="intro"><span class="eyebrow">CHARACTER DEVELOPMENT</span><h1>The ancient Marshal</h1><p>Compare the hair at identical angles and under the same lighting. Standalone appearance review; not a replacement for the live game.</p></div>
+<div class="layout">
+<section class="panel viewer" aria-label="3D model comparison">
+<div class="comparebar"><span class="label">GROOM</span><div role="group" aria-label="Compare versions" class="controls" id="models"><button id="baseline" aria-pressed="true" disabled>V10 · Previous hair</button><button id="candidate" aria-pressed="false" disabled>New groom not available</button></div></div>
+<div class="stage" id="stage">
+<canvas id="canvas" aria-label="Real 3D head; drag to orbit" tabindex="0"></canvas>
+<div class="status" id="status" role="status" aria-live="polite">Preparing 3D review…</div>
+<div class="view-label" id="view-label">3/4 · Studio</div>
+<div id="fallback" hidden>
+  <img id="poster" src="assets/v10-hero.png" alt="Actual Blender render of the selected model">
+  <small id="fallback-caption">Static actual model render · hero view</small>
+  <div class="controls"><button id="retry">Retry 3D</button><button id="light3d">Light 3D</button></div>
+</div>
+</div>
+<div class="control-set"><span class="label">ANGLE</span><div class="controls" role="group" aria-label="View angle"><button data-view="hero" aria-pressed="true">3/4</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Profile</button><button data-view="back" aria-pressed="false">Back</button><button data-view="iso" aria-pressed="false">Isometric</button></div></div>
+<div class="control-set"><span class="label">LIGHT</span><div class="controls" role="group" aria-label="Lighting preset"><button data-light="studio" aria-pressed="true">Studio</button><button data-light="edge" aria-pressed="false">Crosslight</button><button data-light="moon" aria-pressed="false">Moonlight</button></div></div>
+<div class="control-set zoomrow"><span class="label">ZOOM</span><div class="controls"><button id="zoomout" aria-label="Zoom out">−</button><output id="zoom" aria-live="polite">100%</output><button id="zoomin" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+<p class="metric" id="metrics">Loading exact asset…</p>
+<p class="note">Drag to orbit; pinch or scroll to zoom. Angle, zoom and lighting stay fixed when switching. If graphics pause, a labeled model render remains available. Crosslight and moonlight apply to live 3D only.</p>
+</section>
+<section class="panel reference"><div class="ref-heading"><span class="eyebrow">VISUAL TARGET</span><h2>Reference concept</h2></div><img src="assets/reference.jpg" alt="Original concept-derived aged wizard hair and facial reference in three angles"><p class="note">Concept artwork, not a geometry render. Judge swept locks, hairline, temples and overall silhouette separately from the face.</p></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

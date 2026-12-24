@@ -1,0 +1,339 @@
+{
+  "portrait": {
+    "success": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "controls": 13,
+    "induced": "real-extension",
+    "meshPrimitives": 13,
+    "triangles": 356730
+  },
+  "landscape": {
+    "success": true,
+    "viewport": [
+      844,
+      390
+    ],
+    "controls": 13,
+    "induced": "real-extension",
+    "retry": {
+      "pixelRatio": 1,
+      "samples": 4,
+      "calls": 13,
+      "triangles": 356730
+    }
+  },
+  "r1Draft": {
+    "candidateHero": {
+      "active": "v11",
+      "candidateAvailable": true,
+      "drawn": true,
+      "busy": false,
+      "poster": false,
+      "posterView": "hero",
+      "failReason": null,
+      "view": "hero",
+      "lighting": "studio",
+      "zoom": 1,
+      "az": 0.55,
+      "el": 0.02,
+      "framing": {
+        "target": [
+          0.0026619620621204376,
+          1.6940357685089111,
+          0.02601936087012291
+        ],
+        "span": 0.32807159423828125
+      },
+      "camera": [
+        0.4484177604979935,
+        1.711094354117188,
+        0.7530655330030371
+      ],
+      "metrics": {
+        "meshes": 13,
+        "triangles": 206994,
+        "skinMeshes": 13,
+        "maskMeshes": 1,
+        "anisotropic": 1,
+        "bounds": {
+          "min": [
+            -0.1201666817068903,
+            1.5299994834104254,
+            -0.12992232159920292
+          ],
+          "max": [
+            0.12594060599805504,
+            1.8656953207980542,
+            0.16474918710804476
+          ]
+        }
+      },
+      "pixelMode": "high",
+      "errors": [],
+      "render": {
+        "pixelRatio": 1,
+        "calls": 13,
+        "triangles": 206994
+      },
+      "contextLost": false
+    },
+    "candidateSide": {
+      "active": "v11",
+      "candidateAvailable": true,
+      "drawn": true,
+      "busy": false,
+      "poster": false,
+      "posterView": "hero",
+      "failReason": null,
+      "view": "side",
+      "lighting": "edge",
+      "zoom": 1.15,
+      "az": 1.5707963267948966,
+      "el": 0.02,
+      "framing": {
+        "target": [
+          0.0026619620621204376,
+          1.6940357685089111,
+          0.02601936087012291
+        ],
+        "span": 0.32807159423828125
+      },
+      "camera": [
+        0.744240704216056,
+        1.7088693212117605,
+        0.026019360870122955
+      ],
+      "metrics": {
+        "meshes": 13,
+        "triangles": 206994,
+        "skinMeshes": 13,
+        "maskMeshes": 1,
+        "anisotropic": 1,
+        "bounds": {
+          "min": [
+            -0.1201666817068903,
+            1.5299994834104254,
+            -0.12992232159920292
+          ],
+          "max": [
+            0.12594060599805504,
+            1.8656953207980542,
+            0.16474918710804476
+          ]
+        }
+      },
+      "pixelMode": "high",
+      "errors": [],
+      "render": {
+        "pixelRatio": 1,
+        "calls": 13,
+        "triangles": 206994
+      },
+      "contextLost": false
+    },
+    "completedRoundTrip": false,
+    "note": "actual WebGL views rendered; process terminated mid extended capture loop under parallel work"
+  },
+  "r4V6": {
+    "technicalSuccess": true,
+    "sameCamera": true,
+    "actualBrowserMetrics": {
+      "meshes": 13,
+      "triangles": 161614,
+      "skinMeshes": 13,
+      "maskMeshes": 4,
+      "anisotropic": 4,
+      "directionalMaterials": [
+        {
+          "name": "Character_Beard_V11_ArticulatedTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.30000001192092896,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Beard_V11_MoustacheTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.30000001192092896,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Hair_V11_BrowTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.30000001192092896,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Hair_V11_CurvedLayeredCards",
+          "material": "V11 layered silver hair cards",
+          "strength": 0.4399999976158142,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.3199999928474426,
+          "transparent": false,
+          "depthWrite": true
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.11411359906195166,
+          1.5299994834104254,
+          -0.080675254975696
+        ],
+        "max": [
+          0.11712662875653826,
+          1.8558870221275443,
+          0.16474918710804476
+        ]
+      }
+    },
+    "visualPass": false,
+    "reasons": [
+      "Facial strands nearly invisible at normal inspection scale",
+      "Broad exposed rear scalp patches"
+    ]
+  },
+  "alphaProbe": {
+    "success": true,
+    "testedCutoffs": [
+      "0.3",
+      "0.15",
+      "0.08",
+      "0.02"
+    ],
+    "visualResults": {
+      ".30": "nearly bare",
+      ".15": "still almost bare",
+      ".08": "visible but brown-black",
+      ".02": "visible but brown-black"
+    },
+    "scope": "QA JS only, no asset changes"
+  },
+  "r8V9": {
+    "sha256": "e863a444e955a592db9c195de28caaad602c457607d9a809959e58c5dfc5b54b",
+    "success": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "heroMetrics": {
+      "meshes": 15,
+      "triangles": 175828,
+      "skinMeshes": 15,
+      "maskMeshes": 5,
+      "anisotropic": 5,
+      "directionalMaterials": [
+        {
+          "name": "Character_Beard_V11_ArticulatedTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.10000000149011612,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Beard_V11_MoustacheTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.10000000149011612,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Hair_V11_BrowTufts",
+          "material": "V11 facial tuft atlas | directional silver",
+          "strength": 0.3799999952316284,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.10000000149011612,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Hair_V11_CurvedLayeredCards",
+          "material": "V11 layered silver hair cards",
+          "strength": 0.4399999976158142,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.3199999928474426,
+          "transparent": false,
+          "depthWrite": true
+        },
+        {
+          "name": "Character_Hair_V11_RecessedCoverage",
+          "material": "V11 soft ash recessed strand coverage",
+          "strength": 0.3199999928474426,
+          "rotation": 0,
+          "flow": false,
+          "normal": true,
+          "tangents": true,
+          "uv": true,
+          "alphaTest": 0.30000001192092896,
+          "transparent": false,
+          "depthWrite": true
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.11410099267958167,
+          1.5299994834104254,
+          -0.08067227474422078
+        ],
+        "max": [
+          0.11711266636849962,
+          1.8460386673263491,
+          0.16474918710804476
+        ]
+      }
+    },
+    "render": {
+      "pixelRatio": 1,
+      "samples": 4,
+      "calls": 15,
+      "triangles": 175828
+    },
+    "visualGate": "qualified private review; facial hair restored, rear improved; darker beard, residual tiny rear pinholes and card stylization remain"
+  }
+}

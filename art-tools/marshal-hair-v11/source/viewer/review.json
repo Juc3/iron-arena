@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "id": "v10",
+    "label": "V10 \u00b7 Previous hair",
+    "file": "assets/v10.glb",
+    "posters": {
+      "front": "assets/v10-front.png",
+      "hero": "assets/v10-hero.png",
+      "side": "assets/v10-side.png",
+      "back": "assets/v10-back.png"
+    },
+    "sha256": "db423609b051112853cc6da2ba473ac46c51ec08d4e8a46a6a9a05f6e98ac0cf"
+  },
+  "candidate": {
+    "id": "v11",
+    "label": "V11 \u00b7 Layered groom review",
+    "file": "assets/v11.glb",
+    "posters": {
+      "front": "assets/v11-front.png",
+      "hero": "assets/v11-hero.png",
+      "side": "assets/v11-side.png",
+      "back": "assets/v11-back.png"
+    },
+    "sha256": "e863a444e955a592db9c195de28caaad602c457607d9a809959e58c5dfc5b54b"
+  },
+  "default": "v11",
+  "framing": {
+    "target": [
+      0.0026619620621204376,
+      1.6940357685089111,
+      0.02601936087012291
+    ],
+    "span": 0.32807159423828125
+  }
+}

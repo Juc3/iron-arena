@@ -1,0 +1,62 @@
+{
+  "face_and_rig_exact_match": true,
+  "fingerprints": {
+    "V10_HeadB_ElderDonor": "a54f0620b10fff7d993de4f0b7dee283a3775f662aee9aea1304e0796edf8d97",
+    "V10_HeadB_Eye_L": "1c2aec21113414ddcb54d36532c6b2ac27c2af0e28fd879186357e1b63efd215",
+    "V10_HeadB_Eye_R": "75629523adcce2f386e57f6d4ec9166bd9fd094ecaf37131d8137febbcd780cb",
+    "rig": "d9a33527788c31f285c8f42dea20524bbb57700b25a7446f4d979d0c8fc29dc1",
+    "joint_count": 53
+  },
+  "candidate": "complete",
+  "scope": "static native master; runtime cards independently skinned and audited",
+  "V11_PRIMARY_GUIDES_editable": {
+    "curves": 123,
+    "points": 2706,
+    "max_root_distance_m": 3.518051016726531e-05,
+    "mean_root_distance_m": 3.500664829109924e-05,
+    "inside_roots": 0,
+    "surface": "V10_HeadB_ElderDonor",
+    "surface_uv_map": "UVMap",
+    "uv_attachments": 123
+  },
+  "V11_NATIVE_CURVES_SILVER_GROOM": {
+    "curves": 20220,
+    "points": 393128,
+    "max_root_distance_m": 3.529739478835836e-05,
+    "mean_root_distance_m": 3.500645065022762e-05,
+    "inside_roots": 0,
+    "surface": "V10_HeadB_ElderDonor",
+    "surface_uv_map": "UVMap",
+    "uv_attachments": 20220
+  },
+  "Character_Beard_V11_ArticulatedTufts_native": {
+    "curves": 5544,
+    "points": 66528,
+    "max_root_distance_m": 3.510484748403542e-05,
+    "mean_root_distance_m": 3.50007420634114e-05,
+    "inside_roots": 0,
+    "surface": "V10_HeadB_ElderDonor",
+    "surface_uv_map": "UVMap",
+    "uv_attachments": 5544
+  },
+  "Character_Beard_V11_MoustacheTufts_native": {
+    "curves": 2324,
+    "points": 27888,
+    "max_root_distance_m": 3.5063520044786856e-05,
+    "mean_root_distance_m": 3.500072586627356e-05,
+    "inside_roots": 0,
+    "surface": "V10_HeadB_ElderDonor",
+    "surface_uv_map": "UVMap",
+    "uv_attachments": 2324
+  },
+  "Character_Hair_V11_BrowTufts_native": {
+    "curves": 1568,
+    "points": 18816,
+    "max_root_distance_m": 3.513914271024987e-05,
+    "mean_root_distance_m": 3.500311930677025e-05,
+    "inside_roots": 0,
+    "surface": "V10_HeadB_ElderDonor",
+    "surface_uv_map": "UVMap",
+    "uv_attachments": 1568
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "V10_HeadB_ElderDonor": {
+    "source_triangles": 114830,
+    "vertices": 57484,
+    "weight_error": 2.9802322387695312e-08,
+    "bone_groups": [
+      "head",
+      "neck_01"
+    ]
+  },
+  "V10_HeadB_Eye_L": {
+    "source_triangles": 3312,
+    "vertices": 1658,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  },
+  "V10_HeadB_Eye_R": {
+    "source_triangles": 3312,
+    "vertices": 1658,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  },
+  "Character_Hair_V11_CurvedLayeredCards": {
+    "source_triangles": 30632,
+    "vertices": 24735,
+    "weight_error": 2.9802322387695312e-08,
+    "bone_groups": [
+      "head",
+      "neck_01"
+    ]
+  },
+  "Character_Hair_V11_EdgeFringe": {
+    "source_triangles": 5526,
+    "vertices": 3399,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  },
+  "Character_Hair_V11_RecessedCoverage": {
+    "source_triangles": 6000,
+    "vertices": 3146,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  },
+  "Character_Beard_V11_ArticulatedTufts": {
+    "source_triangles": 5544,
+    "vertices": 4851,
+    "weight_error": 2.9802322387695312e-08,
+    "bone_groups": [
+      "head",
+      "neck_01"
+    ]
+  },
+  "Character_Beard_V11_MoustacheTufts": {
+    "source_triangles": 3984,
+    "vertices": 3486,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  },
+  "Character_Hair_V11_BrowTufts": {
+    "source_triangles": 2688,
+    "vertices": 2352,
+    "weight_error": 0.0,
+    "bone_groups": [
+      "head"
+    ]
+  }
+}

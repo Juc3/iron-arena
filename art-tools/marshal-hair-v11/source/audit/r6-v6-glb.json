@@ -1,0 +1,1332 @@
+{
+  "baseline_sha256": "db423609b051112853cc6da2ba473ac46c51ec08d4e8a46a6a9a05f6e98ac0cf",
+  "asset": {
+    "asset_sha256": "95fe312d09e9617f0f2ceaf6cd6d22f05a407650fa89a63fa91c6e85dd145a84",
+    "asset_bytes": 23412796,
+    "extensions_used": [
+      "KHR_materials_anisotropy",
+      "KHR_materials_specular"
+    ],
+    "skins_count": 1,
+    "mesh_count": 9,
+    "nodes": {
+      "Character_Beard_V11_ArticulatedTufts": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 facial tuft atlas | directional silver",
+            "material_semantic_sha256": "05d744b18bea753d7f448a9982312db030deadc9d44a9b621044ebce6e4c4f07",
+            "material": {
+              "alphaCutoff": 0.30000001192092896,
+              "alphaMode": "MASK",
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.2800000011920929
+                },
+                "KHR_materials_anisotropy": {
+                  "anisotropyStrength": 0.3799999952316284
+                }
+              },
+              "name": "V11 facial tuft atlas | directional silver",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1024,
+                      1024
+                    ],
+                    "pixels_rgba_sha256": "4b481c39235fb42bdbba97fd3c829736dbcadfc2338167c1c69ff5dac6c9224d"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                },
+                "scale": 0.20000000298023224
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1024,
+                        1024
+                      ],
+                      "pixels_rgba_sha256": "fa9667e63ec42052aedb448a6bec650bec4b8c4858a7bd207336f2a362699e30"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0.7799999713897705
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TANGENT",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 4851,
+            "triangles": 5544,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head",
+              "neck_01"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "377dc680a89b44d0e427a8770be341b75cd77f1c5ffd16184a3ef4e93e91bde7",
+            "oriented_triangle_signature_sha256": "ba2af9c525bf511aa20f8dd3fd77a5aa7f618f973cc433ad898d28c42664855d",
+            "alpha_mode": "MASK",
+            "alpha_cutoff": 0.30000001192092896,
+            "texture_alpha_range": [
+              0,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": {
+              "anisotropyStrength": 0.3799999952316284
+            },
+            "normal_texture": true,
+            "tangent_check": {
+              "xyz_length_range": [
+                0.9999253153800964,
+                1.0000762939453125
+              ],
+              "normal_dot_max": 0.00013124942779541016,
+              "handedness_values": [
+                -1.0
+              ]
+            },
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "Character_Beard_V11_MoustacheTufts": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 facial tuft atlas | directional silver",
+            "material_semantic_sha256": "05d744b18bea753d7f448a9982312db030deadc9d44a9b621044ebce6e4c4f07",
+            "material": {
+              "alphaCutoff": 0.30000001192092896,
+              "alphaMode": "MASK",
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.2800000011920929
+                },
+                "KHR_materials_anisotropy": {
+                  "anisotropyStrength": 0.3799999952316284
+                }
+              },
+              "name": "V11 facial tuft atlas | directional silver",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1024,
+                      1024
+                    ],
+                    "pixels_rgba_sha256": "4b481c39235fb42bdbba97fd3c829736dbcadfc2338167c1c69ff5dac6c9224d"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                },
+                "scale": 0.20000000298023224
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1024,
+                        1024
+                      ],
+                      "pixels_rgba_sha256": "fa9667e63ec42052aedb448a6bec650bec4b8c4858a7bd207336f2a362699e30"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0.7799999713897705
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TANGENT",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 3486,
+            "triangles": 3984,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "46256797c5189310137f7029073dae5af6ed833d12c2731dfd965fa054efbc2b",
+            "oriented_triangle_signature_sha256": "1e15fa5ef9d28362ce953b42ed4f4d097ac55254328a1f4abdf4e5d5771f8776",
+            "alpha_mode": "MASK",
+            "alpha_cutoff": 0.30000001192092896,
+            "texture_alpha_range": [
+              0,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": {
+              "anisotropyStrength": 0.3799999952316284
+            },
+            "normal_texture": true,
+            "tangent_check": {
+              "xyz_length_range": [
+                0.9999238848686218,
+                1.0000711679458618
+              ],
+              "normal_dot_max": 0.00012987852096557617,
+              "handedness_values": [
+                -1.0
+              ]
+            },
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "Character_Hair_V11_BrowTufts": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 facial tuft atlas | directional silver",
+            "material_semantic_sha256": "05d744b18bea753d7f448a9982312db030deadc9d44a9b621044ebce6e4c4f07",
+            "material": {
+              "alphaCutoff": 0.30000001192092896,
+              "alphaMode": "MASK",
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.2800000011920929
+                },
+                "KHR_materials_anisotropy": {
+                  "anisotropyStrength": 0.3799999952316284
+                }
+              },
+              "name": "V11 facial tuft atlas | directional silver",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1024,
+                      1024
+                    ],
+                    "pixels_rgba_sha256": "4b481c39235fb42bdbba97fd3c829736dbcadfc2338167c1c69ff5dac6c9224d"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                },
+                "scale": 0.20000000298023224
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1024,
+                        1024
+                      ],
+                      "pixels_rgba_sha256": "fa9667e63ec42052aedb448a6bec650bec4b8c4858a7bd207336f2a362699e30"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0.7799999713897705
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TANGENT",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 2352,
+            "triangles": 2688,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "e49fda57a58cc87717366e2b51ae321cfc6cbc09068aac49b3560e0badb7ac50",
+            "oriented_triangle_signature_sha256": "58a123cc756c915a5e4a6956eb525ef29d19e4d1c89efbde7352b0d6d38bc94d",
+            "alpha_mode": "MASK",
+            "alpha_cutoff": 0.30000001192092896,
+            "texture_alpha_range": [
+              0,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": {
+              "anisotropyStrength": 0.3799999952316284
+            },
+            "normal_texture": true,
+            "tangent_check": {
+              "xyz_length_range": [
+                0.9999390244483948,
+                1.0000635385513306
+              ],
+              "normal_dot_max": 0.0001252293586730957,
+              "handedness_values": [
+                -1.0
+              ]
+            },
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "Character_Hair_V11_CurvedLayeredCards": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 layered silver hair cards",
+            "material_semantic_sha256": "187d5b8717c36609527e4577248f89f4f64b19abe54c48fb5897ae70ef270107",
+            "material": {
+              "alphaCutoff": 0.3199999928474426,
+              "alphaMode": "MASK",
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.6000000238418579
+                },
+                "KHR_materials_anisotropy": {
+                  "anisotropyStrength": 0.4399999976158142
+                }
+              },
+              "name": "V11 layered silver hair cards",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1536,
+                      1536
+                    ],
+                    "pixels_rgba_sha256": "a8384ea223cea4fa087c7b75d50ec4474ca5bae794de18070e98192d0c809239"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                },
+                "scale": 0.3499999940395355
+              },
+              "occlusionTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1536,
+                      1536
+                    ],
+                    "pixels_rgba_sha256": "a12bbee37fa3524827c6a184ab11cb09e04db075c24a53e2cefe143c97d3c80a"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                }
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1536,
+                        1536
+                      ],
+                      "pixels_rgba_sha256": "2e147c04a4153dbe7e2ab6a97ce702728adaae4544a287e291b787aebdd5696b"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicRoughnessTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1536,
+                        1536
+                      ],
+                      "pixels_rgba_sha256": "a12bbee37fa3524827c6a184ab11cb09e04db075c24a53e2cefe143c97d3c80a"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                }
+              }
+            },
+            "attribute_names": [
+              "COLOR_0",
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TANGENT",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 22575,
+            "triangles": 27944,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head",
+              "neck_01"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "8df9c7038e85f8ceeec0aa002dce7c0ef21ec7c783c4097cc4563d92951df235",
+            "oriented_triangle_signature_sha256": "19f8c5b9afbf569e250e98520f0f23552a6476ebc89ba5138d7127999421ab98",
+            "alpha_mode": "MASK",
+            "alpha_cutoff": 0.3199999928474426,
+            "texture_alpha_range": [
+              0,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": {
+              "anisotropyStrength": 0.4399999976158142
+            },
+            "normal_texture": true,
+            "tangent_check": {
+              "xyz_length_range": [
+                0.9999249577522278,
+                1.0000797510147095
+              ],
+              "normal_dot_max": 0.00013544410467147827,
+              "handedness_values": [
+                -1.0
+              ]
+            },
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "Character_Hair_V11_EdgeFringe": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 subdued short fringe",
+            "material_semantic_sha256": "5d9aa50c546aaf2ff59cfd6b1741021e8552fbedfc0fd585dd77ae6ceb87a511",
+            "material": {
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.4399999976158142
+                }
+              },
+              "name": "V11 subdued short fringe",
+              "pbrMetallicRoughness": {
+                "metallicFactor": 0,
+                "roughnessFactor": 0.6399999856948853
+              }
+            },
+            "attribute_names": [
+              "COLOR_0",
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 3486,
+            "triangles": 5700,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "c641ced41edb41dd05e2b3199af08e39a3291e9a7475005289e0d11d3479948e",
+            "oriented_triangle_signature_sha256": "d04826be9f950d54341bd5acc43e4b7da85b5f2061915e26976b88ccce421339",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "Character_Hair_V11_RecessedCoverage": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "V11 soft ash recessed strand coverage",
+            "material_semantic_sha256": "90e1aa95146df1df9219f393f9bc9f2b22cf87edaaf648baa1f3bc1b33adb32a",
+            "material": {
+              "alphaCutoff": 0.30000001192092896,
+              "alphaMode": "MASK",
+              "doubleSided": true,
+              "extensions": {
+                "KHR_materials_specular": {
+                  "specularFactor": 0.4399999976158142
+                },
+                "KHR_materials_anisotropy": {
+                  "anisotropyStrength": 0.3199999928474426
+                }
+              },
+              "name": "V11 soft ash recessed strand coverage",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      1536,
+                      512
+                    ],
+                    "pixels_rgba_sha256": "6dc444e9426807740382a26d543e78b4b42c9c1e1805215c03b67bbc732374dc"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                },
+                "scale": 0.25
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        1536,
+                        512
+                      ],
+                      "pixels_rgba_sha256": "ba99d7ddd2df87b259025ed2b5b77e14750f9e0984fefff1fb879551dff9c3d7"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicFactor": 0,
+                "roughnessFactor": 0.699999988079071
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TANGENT",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 3146,
+            "triangles": 6000,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "f16e3eba268179842061c8f6418a95d9e8cb6729e4180d1947e63cfd403da19c",
+            "oriented_triangle_signature_sha256": "fb2569fad21380f3672b9ceb71334648563ca7f35e3539fcd1c019175a210180",
+            "alpha_mode": "MASK",
+            "alpha_cutoff": 0.30000001192092896,
+            "texture_alpha_range": [
+              0,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": {
+              "anisotropyStrength": 0.3199999928474426
+            },
+            "normal_texture": true,
+            "tangent_check": {
+              "xyz_length_range": [
+                0.9999334216117859,
+                1.0000698566436768
+              ],
+              "normal_dot_max": 0.00012698769569396973,
+              "handedness_values": [
+                -1.0
+              ]
+            },
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "V10_HeadB_ElderDonor": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "Mint CC0 weathered skin",
+            "material_semantic_sha256": "85fbf19db7d1acda45222aab107ea9a08a770a78c3056ce6da68c136f4993c81",
+            "material": {
+              "name": "Mint CC0 weathered skin",
+              "normalTexture": {
+                "index": {
+                  "image": {
+                    "size": [
+                      2048,
+                      2048
+                    ],
+                    "pixels_rgba_sha256": "fba8863e80d27f1c25387ee9e0ce1dba3cf32e51cca7028ea942d7e0c1406078"
+                  },
+                  "sampler": {
+                    "magFilter": 9729,
+                    "minFilter": 9987
+                  }
+                }
+              },
+              "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        2048,
+                        2048
+                      ],
+                      "pixels_rgba_sha256": "1237e50ff6730835f4b04b080f15bf0e944e9b8d026619f97f4d1c1bcb319111"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                },
+                "metallicRoughnessTexture": {
+                  "index": {
+                    "image": {
+                      "size": [
+                        2048,
+                        2048
+                      ],
+                      "pixels_rgba_sha256": "76bf0e0dfff904c8a5bca69e505e75381d0295233e0c6f428c50d0cc07cab9a5"
+                    },
+                    "sampler": {
+                      "magFilter": 9729,
+                      "minFilter": 9987
+                    }
+                  }
+                }
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 61636,
+            "triangles": 114830,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head",
+              "neck_01"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "927a65df6fc03da8b3a5e402fd8391a247e25675b0d0f25408a16425e351fded",
+            "oriented_triangle_signature_sha256": "cccdeba40965c63c19740ea7267cf51dc25225a76c93828fcb2a54b62609f9d4",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": [
+              255,
+              255
+            ],
+            "uv_present": true,
+            "anisotropy_extension": null,
+            "normal_texture": true,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "V10_HeadB_Eye_L": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "Bone muted sclera",
+            "material_semantic_sha256": "cb9c00821d1df5eddc1e0f9f9cd9fac78ba88cf8242bd1e4758c23778bd0e031",
+            "material": {
+              "doubleSided": true,
+              "name": "Bone muted sclera",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.07500000298023224,
+                  0.06300000101327896,
+                  0.04699999839067459,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.28999999165534973
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 1081,
+            "triangles": 2088,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "11402362c7c7383e29c6f9c019ca410f34634eab353fa10b0cb6119321330d55",
+            "oriented_triangle_signature_sha256": "98058d5948d98fb58d00e10af2c36b07bc56e38dcdddf5fb04e2c4e10f33749d",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Limbal ring",
+            "material_semantic_sha256": "473260a4f840af92503545b20e3fadd586deaa80737b8af7eafb163078c25c9a",
+            "material": {
+              "doubleSided": true,
+              "name": "Limbal ring",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.02500000037252903,
+                  0.01899999938905239,
+                  0.012000000104308128,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.3100000023841858
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 144,
+            "triangles": 144,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "f7d159a88554016e20413dee2911d26db62801d8570c5d89be2a376882301a6e",
+            "oriented_triangle_signature_sha256": "4db7319643fabfa18432987bfca804414f6a8b04479316db3d5c22fe15269fea",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Olive amber iris",
+            "material_semantic_sha256": "1d15d0bdf68dc1ec3e324e9c874118eb5ed6f6ce8398553729f315a0d38415c9",
+            "material": {
+              "doubleSided": true,
+              "name": "Olive amber iris",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.10499999672174454,
+                  0.057999998331069946,
+                  0.020999999716877937,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.25
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 360,
+            "triangles": 576,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "380a9a317538a63bb9557fa38f24eb1902f711049007b39e336f24ce5cf29832",
+            "oriented_triangle_signature_sha256": "7b378d3b9b67431f3a2a2bcc005b00cceb19216c16fe775b8fa3793cf39d4ad0",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Dark pupil",
+            "material_semantic_sha256": "2456d192df4fc418c326ed0eed60ba56509afca750f8ee3e506686dc92ee0598",
+            "material": {
+              "doubleSided": true,
+              "name": "Dark pupil",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.006000000052154064,
+                  0.007000000216066837,
+                  0.006000000052154064,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.2199999988079071
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 289,
+            "triangles": 504,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "2d1aa9e626c642abc74cf76d41aff7d276764336cf0a7735d8c36842b3233356",
+            "oriented_triangle_signature_sha256": "9c61fdf883d8cdef75cfbe4c9b49175713fe4d749b95f789c227b61f5629c2a2",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          }
+        ]
+      },
+      "V10_HeadB_Eye_R": {
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "skin": 0,
+        "primitives": [
+          {
+            "material_name": "Bone muted sclera",
+            "material_semantic_sha256": "cb9c00821d1df5eddc1e0f9f9cd9fac78ba88cf8242bd1e4758c23778bd0e031",
+            "material": {
+              "doubleSided": true,
+              "name": "Bone muted sclera",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.07500000298023224,
+                  0.06300000101327896,
+                  0.04699999839067459,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.28999999165534973
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 1081,
+            "triangles": 2088,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "1ed710f669d4327f5cfd34d02f076407a3fee4190910824c41c03ac35633e8b3",
+            "oriented_triangle_signature_sha256": "7d4a311302d98d4103260e11fbae9124ae73e95cf938bb218ce1e86ab5901f61",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Limbal ring",
+            "material_semantic_sha256": "473260a4f840af92503545b20e3fadd586deaa80737b8af7eafb163078c25c9a",
+            "material": {
+              "doubleSided": true,
+              "name": "Limbal ring",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.02500000037252903,
+                  0.01899999938905239,
+                  0.012000000104308128,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.3100000023841858
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 144,
+            "triangles": 144,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "cd6f18004cf577d365dba4472d88a3f9b5d6f7ed4dd1a3354f101369b514a275",
+            "oriented_triangle_signature_sha256": "f8e6507d08e4511f879c43358ac1d1634f14233d0a9544a055fcc1b34e014431",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Olive amber iris",
+            "material_semantic_sha256": "1d15d0bdf68dc1ec3e324e9c874118eb5ed6f6ce8398553729f315a0d38415c9",
+            "material": {
+              "doubleSided": true,
+              "name": "Olive amber iris",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.10499999672174454,
+                  0.057999998331069946,
+                  0.020999999716877937,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.25
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 360,
+            "triangles": 576,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "d2624a48cb09ee7d8ef4c59c221a291a63209c1495213d00d89c98e79032d797",
+            "oriented_triangle_signature_sha256": "d3a6017dfd12f006cf1ae400ba2b8ead05a584e6b9ef600959e93e30a81a291a",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          },
+          {
+            "material_name": "Dark pupil",
+            "material_semantic_sha256": "2456d192df4fc418c326ed0eed60ba56509afca750f8ee3e506686dc92ee0598",
+            "material": {
+              "doubleSided": true,
+              "name": "Dark pupil",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.006000000052154064,
+                  0.007000000216066837,
+                  0.006000000052154064,
+                  1
+                ],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.2199999988079071
+              }
+            },
+            "attribute_names": [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "WEIGHTS_0"
+            ],
+            "vertex_count": 289,
+            "triangles": 504,
+            "zero_area_triangles": 0,
+            "negative_weights": 0,
+            "weight_max_error": 0.0,
+            "invalid_joint_refs": 0,
+            "used_joint_names": [
+              "head"
+            ],
+            "finite": true,
+            "vertex_signature_sha256": "4187096fd3ec43e5b3318013863058563d7f79bbb5e70a0cd051dd91f69f023b",
+            "oriented_triangle_signature_sha256": "14fdbb685d88756f03993cd0ef1a4321e00d370919b4f247aad41ca840b1ae26",
+            "alpha_mode": "OPAQUE",
+            "alpha_cutoff": 0.5,
+            "texture_alpha_range": null,
+            "uv_present": false,
+            "anisotropy_extension": null,
+            "normal_texture": false,
+            "tangent_check": null,
+            "anisotropy_valid_basis": true
+          }
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "unchanged_face_eyes": {
+      "V10_HeadB_ElderDonor": {
+        "source_triangles": 114830,
+        "candidate_triangles": 114830,
+        "material_geometry_attributes_exact": true,
+        "canonical_material_geometry_attributes_exact": true,
+        "world_max_delta": 0.0
+      },
+      "V10_HeadB_Eye_L": {
+        "source_triangles": 3312,
+        "candidate_triangles": 3312,
+        "material_geometry_attributes_exact": true,
+        "canonical_material_geometry_attributes_exact": true,
+        "world_max_delta": 0.0
+      },
+      "V10_HeadB_Eye_R": {
+        "source_triangles": 3312,
+        "candidate_triangles": 3312,
+        "material_geometry_attributes_exact": true,
+        "canonical_material_geometry_attributes_exact": true,
+        "world_max_delta": 0.0
+      }
+    },
+    "rig": [
+      {
+        "joint_count": 53,
+        "missing": [],
+        "added": [],
+        "parents_exact": true,
+        "world_max_delta": 0.0,
+        "ibm_max_delta": 0.0
+      }
+    ],
+    "all_face_eyes_exact": true,
+    "all_face_eyes_canonical_exact": true,
+    "baseline_groom_triangles": 235276,
+    "candidate_groom_triangles": 51860,
+    "groom_primitives": 6,
+    "groom_zero_area_tris": 0,
+    "groom_modes": {
+      "MASK": 5,
+      "OPAQUE": 1
+    },
+    "groom_unskinned_primitives": 0,
+    "groom_max_weight_error": 0,
+    "groom_bad_joint_refs": 0,
+    "groom_invalid_anisotropic_basis": 0,
+    "groom_aniso_primitives": 5,
+    "groom_alpha_mask_without_alpha_texture": 0
+  }
+}

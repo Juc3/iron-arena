@@ -1,0 +1,10 @@
+{
+  "scalp_curves": 20220,
+  "facial_curves": {
+    "Character_Beard_V11_ArticulatedTufts_native": 5544,
+    "Character_Beard_V11_MoustacheTufts_native": 2324,
+    "Character_Hair_V11_BrowTufts_native": 1568
+  },
+  "source": "V3 scalp anchored + independent V6 facial native; exact B3 preserved",
+  "rig_bones": 53
+}

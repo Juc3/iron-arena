@@ -1,0 +1,99 @@
+{
+  "V10_HeadB_ElderDonor": [
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    }
+  ],
+  "V10_HeadB_Eye_L": [
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    }
+  ],
+  "V10_HeadB_Eye_R": [
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    },
+    {
+      "exact_attribute_accessor_bytes": {
+        "POSITION": true,
+        "NORMAL": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true
+      },
+      "exact_index_accessor_bytes": true,
+      "exact_material_including_encoded_pixel_hash": true
+    }
+  ]
+}
