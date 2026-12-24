@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "head_pairs": 23,
+    "total_pairs": 245
+  },
+  "after": {
+    "head_pairs": 23,
+    "total_pairs": 245
+  },
+  "added": {
+    "head_pairs": 0,
+    "total_pairs": 0
+  },
+  "removed": {
+    "head_pairs": 0,
+    "total_pairs": 0
+  },
+  "eye_overlaps": {
+    "Marshal_ScanEyeFixed_R": {
+      "before": 328,
+      "after": 326,
+      "added": 30,
+      "removed": 32
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "before": 336,
+      "after": 344,
+      "added": 37,
+      "removed": 29
+    }
+  },
+  "affected_edge_ratio_quantiles": [
+    0.7304792784257294,
+    0.8961382383782509,
+    1.000203830431436,
+    1.1952540601794603,
+    1.5764886429554636
+  ],
+  "finite": true,
+  "below_neck_exact": true
+}

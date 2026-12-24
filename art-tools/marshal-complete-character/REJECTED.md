@@ -1,0 +1,9 @@
+# V9 whole-character exploration — REJECTED FACE, NOT PUBLISHED
+
+The user explicitly rejected V9's face. Do not use this model as the approved head. V8 armor viewer remains the current private review deployment. The important completed new work (long cloak, pose-specific corrective morphs, historian regalia and render fallback) is retained as editable source for the next character stage, without silently accepting the rejected face.
+
+The full portable Blender assembly, reconstructable from the packed authoring parts, preserves all 141 V8 authoring meshes, 116 existing armor nodes exactly, 53 canonical bones, approved B2 below-neck point signatures and the original archived mantle. New artwork includes the V4 aged but rejected face, V6 hair, V3 long cloak and V3 historian. Separate source modules and audit are recorded. Material-only glTF patch resolved accidental head vertex color multiplication on the source export. The exact corrected runtime GLB SHA was 70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78; it is not deployed. The runtime monolith is retained in the working project rather than added to this rejected archive; the packed editable source, export script and audit document the iteration.
+
+Neutral visual anatomy is coherent but the head does not match the original ancient ghoul concept. Ten diagnostic pose audit exposed persistent inherited armor crouch gaps, new book stress contacts in real viewer crouch, and deep cloak-floor crossing; not certified for combat. Native portrait live model verified focused controls; actual WebGL loss fallback tested separately, not physical iPhone. See audit/README.md and material equivalence.
+
+Next: completely rebuild the head silhouette from actual geometry; evaluate multiple real rendered candidates against the approved conceptual direction before integrating. Do not publish V9.

@@ -1,0 +1,15 @@
+# Marshal V9 ceremonial historian cloak — frozen V3
+Exact source: marshal-body-v8-assembly/marshal-armored-v8.blend. New modules Character_Cloak_*. The V8 armor, anatomy, canonical 53-bone B2 rig and prior short mantle remain unchanged; prior short mantle hidden solely for this authoring preview. Final cloak source cloak-v3-morph.blend SHA256 5401b1d9c6f20c5965fbce0e8cf12a2215ace74a67cec7d62ccd5224f4488aef.
+
+The two asymmetrical charcoal long trains and oxblood overlay are true double-surface draped cloth meshes, separate lining and bound hems. Original 1024×2048 color, weave-normal and roughness maps, weathered gold border and original imperial eclipse/wing/archival embroidery, layered shoulder folds attached by bronze sun clasp geometry. No additional props. No simulated cloth claim. Material textures packed. V1 rejected for ray-generated spike near ears, abrupt horizontal back crease and trailing-leg penetration. V2 smooth rear contour and shoulder path removed spikes, 4,658 neutral intersections → 0, but stride still failed and neutral side swept too far rear. V3 tightens stationary drape by up to 0.149m lower and 0.028m waist with measured backplate clearance; shoulder arch lowered conservatively. Corrective morphs are geometry offsets derived from actual B2 viewer-equivalent chains and a stress-authored pose, not arbitrary visual displacement.
+
+## Morph contract
+Three train meshes export corrective targets, all default0:
+- CloakStride_R =1 when right leg trails in demonstrated viewer stride preset; maximum 0.276m localized posterior correction of affected lower panel. 
+- CloakStride_L =1 mirrored left-trailing stride; maximum ~0.267m.
+- CloakCrouch =1 for demonstrated crouch; deltas zero (no adjustment needed).
+- Neutral/guard all zero. Smooth blend of stride morph based on trailing foot condition could be implemented during actual animation integration, but do not claim all possible gait/camera/attack/floor combinations validated. Armor-specific shoulder clasp fit; old short mantle retained as clothing-only comparison, no generic unarmored fit target created.
+
+## Audit
+clearance-v3.json: exact evaluated body/armor/garment versus all new cloak mesh triangle contacts ZERO in six test conditions (neutral, viewer_stride_R/L, viewer_crouch, stress authored_stride_R/crouch) with named corrective activation as documented. Lowest hem above bind floor: 0.042m neutral/stride, >=0.081m tested crouch; whole rig ground projection in viewer still independent. These are raw external triangle contact checks against visible V8 source (not future V9 face, accessories, arbitrary dynamic motion). Internal cloak panel/layers can intentionally overlap at attachments; not a full continuous dynamics/self-collision test. Actual rendered evidence v3-neutral-side.png, v3-neutral-hero.png, v3-neutral-rear.png, v3-viewer-stride.png, v3-viewer-crouch.png. V3 neutral profile hangs closer/mostly vertical versus detached V2, collar spike gone. 
+No source edits to game, repo or deployment. 

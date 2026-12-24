@@ -1,0 +1,1041 @@
+{
+  "note": "Diagnostic only, no mesh modifies. Candidate offset rigid translation in local bind space; actual game activation and full cross-layer audit required.",
+  "viewer_crouch": {
+    "Armor_Torso_Breastplate": {
+      "baseline": {
+        "Body_Inspection": 274,
+        "Garment_Tunic": 377,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 0,
+        "Armor_Lower_Tasset_L": 0,
+        "Armor_Lower_Tasset_R": 0,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.005
+          ],
+          "body": 164,
+          "cloth": 242,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 164,
+            "Garment_Tunic": 242,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 2124
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.0
+          ],
+          "body": 168,
+          "cloth": 238,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 168,
+            "Garment_Tunic": 238,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 2156
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.01
+          ],
+          "body": 170,
+          "cloth": 242,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 170,
+            "Garment_Tunic": 242,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 2184
+        }
+      ]
+    },
+    "Armor_Lower_Fauld_Center": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 190,
+        "Armor_Lower_Tasset_L": 580,
+        "Armor_Lower_Tasset_R": 540,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 520,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 256,
+            "Armor_Lower_Tasset_R": 264,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 520
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 554,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 278,
+            "Armor_Lower_Tasset_R": 276,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 554
+        },
+        {
+          "delta": [
+            0.0,
+            -0.025,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 580,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 284,
+            "Armor_Lower_Tasset_R": 296,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 580
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_L": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 580,
+        "Armor_Lower_Tasset_R": 212,
+        "Armor_Lower_Cuisse_L": 54,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.015,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 352,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 98,
+            "Armor_Lower_Fauld_Center": 254,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 352
+        },
+        {
+          "delta": [
+            0.01,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 380,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 108,
+            "Armor_Lower_Fauld_Center": 272,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 380
+        },
+        {
+          "delta": [
+            0.005,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 397,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 114,
+            "Armor_Lower_Fauld_Center": 283,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 397
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_R": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 540,
+        "Armor_Lower_Tasset_L": 212,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 68
+      },
+      "best": [
+        {
+          "delta": [
+            -0.015,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 361,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 108,
+            "Armor_Lower_Fauld_Center": 253,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 361
+        },
+        {
+          "delta": [
+            -0.01,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 391,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 120,
+            "Armor_Lower_Fauld_Center": 271,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 391
+        },
+        {
+          "delta": [
+            -0.005,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 403,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 130,
+            "Armor_Lower_Fauld_Center": 273,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 403
+        }
+      ]
+    }
+  },
+  "crouch": {
+    "Armor_Torso_Breastplate": {
+      "baseline": {
+        "Body_Inspection": 139,
+        "Garment_Tunic": 269,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 0,
+        "Armor_Lower_Tasset_L": 0,
+        "Armor_Lower_Tasset_R": 0,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        }
+      ]
+    },
+    "Armor_Lower_Fauld_Center": {
+      "baseline": {
+        "Body_Inspection": 275,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 250,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Tasset_L": 156,
+        "Armor_Lower_Tasset_R": 152,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.01
+          ],
+          "body": 194,
+          "cloth": 216,
+          "hard": 810,
+          "overlaps": {
+            "Body_Inspection": 194,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 216,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 230,
+            "Armor_Lower_Tasset_R": 228,
+            "Armor_Lower_Cuisse_L": 172,
+            "Armor_Lower_Cuisse_R": 180
+          },
+          "cost": 3182
+        },
+        {
+          "delta": [
+            0.0,
+            -0.025,
+            0.01
+          ],
+          "body": 204,
+          "cloth": 234,
+          "hard": 722,
+          "overlaps": {
+            "Body_Inspection": 204,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 234,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 226,
+            "Armor_Lower_Tasset_R": 228,
+            "Armor_Lower_Cuisse_L": 132,
+            "Armor_Lower_Cuisse_R": 136
+          },
+          "cost": 3230
+        },
+        {
+          "delta": [
+            0.0,
+            -0.02,
+            0.01
+          ],
+          "body": 223,
+          "cloth": 238,
+          "hard": 642,
+          "overlaps": {
+            "Body_Inspection": 223,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 238,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 228,
+            "Armor_Lower_Tasset_R": 228,
+            "Armor_Lower_Cuisse_L": 90,
+            "Armor_Lower_Cuisse_R": 96
+          },
+          "cost": 3348
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_L": {
+      "baseline": {
+        "Body_Inspection": 134,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 167,
+        "Marshal_Regalia_Belt_Main": 146,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 156,
+        "Armor_Lower_Tasset_R": 410,
+        "Armor_Lower_Cuisse_L": 54,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.015,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 56,
+          "hard": 226,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 56,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 121,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 150,
+            "Armor_Lower_Fauld_Center": 76,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 338
+        },
+        {
+          "delta": [
+            0.01,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 55,
+          "hard": 280,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 55,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 128,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 160,
+            "Armor_Lower_Fauld_Center": 78,
+            "Armor_Lower_Tasset_R": 42,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 390
+        },
+        {
+          "delta": [
+            0.015,
+            -0.025,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 82,
+          "hard": 238,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 66,
+            "Garment_Trousers": 16,
+            "Marshal_Regalia_Belt_Main": 137,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 134,
+            "Armor_Lower_Fauld_Center": 68,
+            "Armor_Lower_Tasset_R": 36,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 402
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_R": {
+      "baseline": {
+        "Body_Inspection": 134,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 171,
+        "Marshal_Regalia_Belt_Main": 152,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 152,
+        "Armor_Lower_Tasset_L": 410,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 68
+      },
+      "best": [
+        {
+          "delta": [
+            -0.015,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 60,
+          "hard": 228,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 60,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 128,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 154,
+            "Armor_Lower_Fauld_Center": 74,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 348
+        },
+        {
+          "delta": [
+            -0.015,
+            -0.03,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 72,
+          "hard": 230,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 16,
+            "Garment_Trousers": 56,
+            "Marshal_Regalia_Belt_Main": 118,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 126,
+            "Armor_Lower_Fauld_Center": 104,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 374
+        },
+        {
+          "delta": [
+            -0.015,
+            -0.025,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 100,
+          "hard": 216,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 100,
+            "Marshal_Regalia_Belt_Main": 126,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 76,
+            "Armor_Lower_Fauld_Center": 114,
+            "Armor_Lower_Tasset_L": 26,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 416
+        }
+      ]
+    }
+  },
+  "viewer_stride": {
+    "Armor_Torso_Breastplate": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 0,
+        "Armor_Lower_Tasset_L": 0,
+        "Armor_Lower_Tasset_R": 0,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            -0.005,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        }
+      ]
+    },
+    "Armor_Lower_Fauld_Center": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Tasset_L": 382,
+        "Armor_Lower_Tasset_R": 0,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            -0.025,
+            0.01
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 24,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 24,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 24
+        },
+        {
+          "delta": [
+            0.0,
+            -0.03,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 56,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Tasset_L": 56,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 56
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_L": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 382,
+        "Armor_Lower_Tasset_R": 0,
+        "Armor_Lower_Cuisse_L": 54,
+        "Armor_Lower_Cuisse_R": 0
+      },
+      "best": [
+        {
+          "delta": [
+            0.015,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 154,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 154,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 154
+        },
+        {
+          "delta": [
+            0.01,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 178,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 178,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 178
+        },
+        {
+          "delta": [
+            0.005,
+            -0.03,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 190,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 190,
+            "Armor_Lower_Tasset_R": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 190
+        }
+      ]
+    },
+    "Armor_Lower_Tasset_R": {
+      "baseline": {
+        "Body_Inspection": 0,
+        "Garment_Tunic": 0,
+        "Garment_Trousers": 0,
+        "Marshal_Regalia_Belt_Main": 0,
+        "Armor_Torso_Fauld_F_0": 0,
+        "Armor_Torso_Fauld_F_1": 0,
+        "Armor_Lower_Fauld_Center": 0,
+        "Armor_Lower_Tasset_L": 0,
+        "Armor_Lower_Cuisse_L": 0,
+        "Armor_Lower_Cuisse_R": 68
+      },
+      "best": [
+        {
+          "delta": [
+            0.0,
+            -0.005,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            0.0,
+            -0.005,
+            0.005
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        },
+        {
+          "delta": [
+            -0.005,
+            -0.005,
+            0.0
+          ],
+          "body": 0,
+          "cloth": 0,
+          "hard": 0,
+          "overlaps": {
+            "Body_Inspection": 0,
+            "Garment_Tunic": 0,
+            "Garment_Trousers": 0,
+            "Marshal_Regalia_Belt_Main": 0,
+            "Armor_Torso_Fauld_F_0": 0,
+            "Armor_Torso_Fauld_F_1": 0,
+            "Armor_Lower_Fauld_Center": 0,
+            "Armor_Lower_Tasset_L": 0,
+            "Armor_Lower_Cuisse_L": 0,
+            "Armor_Lower_Cuisse_R": 0
+          },
+          "cost": 0
+        }
+      ]
+    }
+  }
+}

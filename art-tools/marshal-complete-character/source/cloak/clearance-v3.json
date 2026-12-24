@@ -1,0 +1,230 @@
+{
+  "neutral": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599203467369
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  },
+  "viewer_stride_R": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599575996399
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  },
+  "viewer_stride_L": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599203467369
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724648416042328
+    }
+  },
+  "viewer_crouch": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.3415427207946777
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.3415427207946777
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.3434734344482422
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.3434734344482422
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.14205244183540344
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.316828966140747
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.316828966140747
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.08248864114284515
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.1671448051929474
+    }
+  },
+  "authored_stride_R": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599575996399
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  },
+  "authored_crouch": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.3466269969940186
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.3466269969940186
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.3486405611038208
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.3486405611038208
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.14104115962982178
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.3219977617263794
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.3219977617263794
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.08148863911628723
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.16617992520332336
+    }
+  }
+}

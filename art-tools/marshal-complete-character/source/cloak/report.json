@@ -1,0 +1,100 @@
+{
+  "source": "marshal-armored-v8.blend",
+  "rig": "MarshalStudio53Rig",
+  "bones": 53,
+  "old_mantle_preserved_names": [
+    "Marshal_Regalia_Mantle_DrapedWool",
+    "Marshal_Regalia_Mantle_OxbloodPanel",
+    "Marshal_Regalia_Mantle_ShoulderFold_L",
+    "Marshal_Regalia_Mantle_ShoulderFold_R"
+  ],
+  "modules": [
+    {
+      "name": "Character_Cloak_Train_L",
+      "vertices": 12462,
+      "triangles": 24920,
+      "weights": [
+        "spine_02",
+        "spine_03",
+        "pelvis"
+      ],
+      "role": "cloak"
+    },
+    {
+      "name": "Character_Cloak_Train_R",
+      "vertices": 12462,
+      "triangles": 24920,
+      "weights": [
+        "spine_02",
+        "spine_03",
+        "pelvis"
+      ],
+      "role": "cloak"
+    },
+    {
+      "name": "Character_Cloak_OxbloodTrain",
+      "vertices": 6888,
+      "triangles": 13772,
+      "weights": [
+        "spine_02",
+        "spine_03",
+        "pelvis"
+      ],
+      "role": "cloak"
+    },
+    {
+      "name": "Character_Cloak_ShoulderFold_L",
+      "vertices": 2300,
+      "triangles": 4596,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "strap"
+    },
+    {
+      "name": "Character_Cloak_ShoulderFold_R",
+      "vertices": 2300,
+      "triangles": 4596,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "strap"
+    },
+    {
+      "name": "Character_Cloak_Clasp_L",
+      "vertices": 240,
+      "triangles": 400,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "clasp"
+    },
+    {
+      "name": "Character_Cloak_ClaspSun_L",
+      "vertices": 32,
+      "triangles": 16,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "clasp"
+    },
+    {
+      "name": "Character_Cloak_Clasp_R",
+      "vertices": 240,
+      "triangles": 400,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "clasp"
+    },
+    {
+      "name": "Character_Cloak_ClaspSun_R",
+      "vertices": 32,
+      "triangles": 16,
+      "weights": [
+        "spine_03"
+      ],
+      "role": "clasp"
+    }
+  ]
+}

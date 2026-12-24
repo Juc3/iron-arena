@@ -1,0 +1,48 @@
+{
+  "retire_groups": [
+    "mantle"
+  ],
+  "replacements": [
+    {
+      "path": "marshal-body-v9-head/marshal-v9-aged-head-v4.blend",
+      "replacements": {
+        "Body_Inspection": "Body_Inspection",
+        "Body_ClothedSkin": "Body_ClothedSkin",
+        "Marshal_ScanEyeFixed_L": "Marshal_ScanEyeFixed_L",
+        "Marshal_ScanEyeFixed_R": "Marshal_ScanEyeFixed_R"
+      },
+      "minimum_change_z": 1.585
+    }
+  ],
+  "sources": [
+    {
+      "path": "marshal-body-v9-hair/hair-v6.blend",
+      "groups": {
+        "character-hair": "Character_Hair_",
+        "character-beard": "Character_Beard_"
+      }
+    },
+    {
+      "path": "marshal-body-v9-cloak/cloak-v3-morph.blend",
+      "groups": {
+        "character-cloak": "Character_Cloak_"
+      }
+    },
+    {
+      "path": "marshal-body-v9-historian/historian-v3.blend",
+      "groups": {
+        "historian": "Character_Historian_"
+      }
+    }
+  ],
+  "cloak_pose_morphs": {
+    "group": "character-cloak",
+    "targets": {
+      "stride": "CloakStride_R",
+      "crouch": "CloakCrouch"
+    },
+    "unusedTargets": [
+      "CloakStride_L"
+    ]
+  }
+}

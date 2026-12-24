@@ -1,0 +1,234 @@
+{
+  "neutral": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4473459720611572
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.444332242012024
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.4523459672927856
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.4493322372436523
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 430,
+        "Armor_Torso_Gorget_Back": 32
+      },
+      "minZ": 0.06537726521492004
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 215,
+        "Armor_Torso_Breastplate": 228,
+        "Body_ClothedSkin": 210,
+        "Armor_Torso_Gorget_Back": 174
+      },
+      "minZ": 1.4284696578979492
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 254,
+        "Armor_Torso_Breastplate": 222,
+        "Body_ClothedSkin": 189,
+        "Armor_Torso_Gorget_Back": 206
+      },
+      "minZ": 1.4289004802703857
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 858,
+        "Armor_Torso_Gorget_Back": 194
+      },
+      "minZ": 0.05784899741411209
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 1128,
+        "Armor_Torso_Gorget_Back": 318
+      },
+      "minZ": 0.08482439815998077
+    }
+  },
+  "stride": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4473459720611572
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.444332242012024
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.4523459672927856
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.4493322372436523
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 444,
+        "Armor_Torso_Gorget_Back": 32
+      },
+      "minZ": 0.06537726521492004
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 215,
+        "Armor_Torso_Breastplate": 228,
+        "Body_ClothedSkin": 210,
+        "Armor_Torso_Gorget_Back": 174
+      },
+      "minZ": 1.4284696578979492
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 254,
+        "Armor_Torso_Breastplate": 222,
+        "Body_ClothedSkin": 189,
+        "Armor_Torso_Gorget_Back": 206
+      },
+      "minZ": 1.4289004802703857
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {
+        "Garment_Trousers": 507,
+        "Armor_Lower_Greave_Shield_R": 1192,
+        "Marshal_Regalia_Boots_Upper_R": 284,
+        "Marshal_Regalia_Boots_Cuff_R": 27,
+        "Armor_Torso_Backplate": 816,
+        "Armor_Torso_Gorget_Back": 194
+      },
+      "minZ": 0.05784899741411209
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 1124,
+        "Armor_Torso_Gorget_Back": 318
+      },
+      "minZ": 0.08482439815998077
+    }
+  },
+  "crouch": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.3619626760482788
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.362525463104248
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.3645548820495605
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.3651176691055298
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 328,
+        "Armor_Torso_Gorget_Back": 32
+      },
+      "minZ": 0.09498340636491776
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 215,
+        "Armor_Torso_Breastplate": 228,
+        "Armor_Torso_Gorget_Back": 174,
+        "Body_ClothedSkin": 210
+      },
+      "minZ": 1.3414992094039917
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 254,
+        "Armor_Torso_Breastplate": 222,
+        "Armor_Torso_Gorget_Back": 206,
+        "Body_ClothedSkin": 189
+      },
+      "minZ": 1.344213604927063
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 482,
+        "Armor_Torso_Gorget_Back": 194
+      },
+      "minZ": 0.08815479278564453
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 662,
+        "Armor_Torso_Gorget_Back": 318
+      },
+      "minZ": 0.11318837851285934
+    }
+  },
+  "guard": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4473459720611572
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.444332242012024
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.4523459672927856
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.4493322372436523
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 466,
+        "Armor_Torso_Gorget_Back": 32
+      },
+      "minZ": 0.06537726521492004
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 215,
+        "Armor_Torso_Breastplate": 228,
+        "Body_ClothedSkin": 210,
+        "Armor_Torso_Gorget_Back": 174
+      },
+      "minZ": 1.4284696578979492
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {
+        "Armor_Torso_Gorget_Front": 254,
+        "Armor_Torso_Breastplate": 222,
+        "Body_ClothedSkin": 189,
+        "Armor_Torso_Gorget_Back": 206
+      },
+      "minZ": 1.4289004802703857
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 832,
+        "Armor_Torso_Gorget_Back": 194
+      },
+      "minZ": 0.05784899741411209
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {
+        "Armor_Torso_Backplate": 1124,
+        "Armor_Torso_Gorget_Back": 318
+      },
+      "minZ": 0.08482439815998077
+    }
+  }
+}

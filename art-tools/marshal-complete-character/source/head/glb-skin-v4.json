@@ -1,0 +1,17 @@
+[
+  {
+    "file": "marshal-v9-aged-head-v4.glb",
+    "mesh_count": 3,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 3,
+    "skinned_primitives": 4,
+    "skinned_vertices": 67652,
+    "max_weight_sum_error": 1.3923272490501404e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  }
+]

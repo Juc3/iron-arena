@@ -1,0 +1,184 @@
+{
+  "sha256": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "meshNodes": {
+    "Character_Cloak_OxbloodTrain": {
+      "names": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "defaultWeights": [
+        0,
+        0,
+        0
+      ],
+      "primitives": 3,
+      "accessors": {
+        "CloakStride_R": [
+          {
+            "POSITION": 1611,
+            "NORMAL": 1612
+          },
+          {
+            "POSITION": 1623,
+            "NORMAL": 1624
+          },
+          {
+            "POSITION": 1635,
+            "NORMAL": 1636
+          }
+        ],
+        "CloakStride_L": [
+          {
+            "POSITION": 1613,
+            "NORMAL": 1614
+          },
+          {
+            "POSITION": 1625,
+            "NORMAL": 1626
+          },
+          {
+            "POSITION": 1637,
+            "NORMAL": 1638
+          }
+        ],
+        "CloakCrouch": [
+          {
+            "POSITION": 1615,
+            "NORMAL": 1616
+          },
+          {
+            "POSITION": 1627,
+            "NORMAL": 1628
+          },
+          {
+            "POSITION": 1639,
+            "NORMAL": 1640
+          }
+        ]
+      }
+    },
+    "Character_Cloak_Train_L": {
+      "names": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "defaultWeights": [
+        0,
+        0,
+        0
+      ],
+      "primitives": 3,
+      "accessors": {
+        "CloakStride_R": [
+          {
+            "POSITION": 1683,
+            "NORMAL": 1684
+          },
+          {
+            "POSITION": 1695,
+            "NORMAL": 1696
+          },
+          {
+            "POSITION": 1707,
+            "NORMAL": 1708
+          }
+        ],
+        "CloakStride_L": [
+          {
+            "POSITION": 1685,
+            "NORMAL": 1686
+          },
+          {
+            "POSITION": 1697,
+            "NORMAL": 1698
+          },
+          {
+            "POSITION": 1709,
+            "NORMAL": 1710
+          }
+        ],
+        "CloakCrouch": [
+          {
+            "POSITION": 1687,
+            "NORMAL": 1688
+          },
+          {
+            "POSITION": 1699,
+            "NORMAL": 1700
+          },
+          {
+            "POSITION": 1711,
+            "NORMAL": 1712
+          }
+        ]
+      }
+    },
+    "Character_Cloak_Train_R": {
+      "names": [
+        "CloakStride_R",
+        "CloakStride_L",
+        "CloakCrouch"
+      ],
+      "defaultWeights": [
+        0,
+        0,
+        0
+      ],
+      "primitives": 3,
+      "accessors": {
+        "CloakStride_R": [
+          {
+            "POSITION": 1719,
+            "NORMAL": 1720
+          },
+          {
+            "POSITION": 1731,
+            "NORMAL": 1732
+          },
+          {
+            "POSITION": 1743,
+            "NORMAL": 1744
+          }
+        ],
+        "CloakStride_L": [
+          {
+            "POSITION": 1721,
+            "NORMAL": 1722
+          },
+          {
+            "POSITION": 1733,
+            "NORMAL": 1734
+          },
+          {
+            "POSITION": 1745,
+            "NORMAL": 1746
+          }
+        ],
+        "CloakCrouch": [
+          {
+            "POSITION": 1723,
+            "NORMAL": 1724
+          },
+          {
+            "POSITION": 1735,
+            "NORMAL": 1736
+          },
+          {
+            "POSITION": 1747,
+            "NORMAL": 1748
+          }
+        ]
+      }
+    }
+  },
+  "allMappedTargetsPresentDefaultZero": true,
+  "viewerMapping": {
+    "stride": "CloakStride_R",
+    "crouch": "CloakCrouch"
+  },
+  "unusedTargets": [
+    "CloakStride_L"
+  ]
+}

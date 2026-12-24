@@ -1,0 +1,32 @@
+{
+  "source_sha256": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "bufferViews": 2231,
+  "exact_byte_equivalence": true,
+  "parts": [
+    {
+      "file": "marshal-complete-v9.gltf",
+      "size": 457327,
+      "sha256": "707e17ef2f4a39566678f42f082929479cd43164a00dbc9f219c993ed537c292"
+    },
+    {
+      "file": "complete-v9-0.bin",
+      "size": 12572208,
+      "sha256": "614c4017388d1205a1edbc09862356098a87efe1c8bfed7dc0a9fbfbfbf99f8c"
+    },
+    {
+      "file": "complete-v9-1.bin",
+      "size": 11939699,
+      "sha256": "427aee49ca4b851b74984be4d2e58bb852c452f721d0d02d6bcb22af21f9ea5b"
+    },
+    {
+      "file": "complete-v9-3.bin",
+      "size": 11127184,
+      "sha256": "3e24bd88ebabb60253d20dbc74166c36e93162377b30e5f8d103569aefa19bf0"
+    },
+    {
+      "file": "complete-v9-2.bin",
+      "size": 11626743,
+      "sha256": "08a32134c02146bf23239767382fecd480192b416e43d018b646b5a0896d3627"
+    }
+  ]
+}

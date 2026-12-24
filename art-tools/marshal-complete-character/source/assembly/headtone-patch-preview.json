@@ -1,0 +1,37 @@
+{
+  "parentSHA": "270f0ff935863f30cfdb16df6f46872ab4874039461e24fbdf2d67c9372d209d",
+  "previewSHA": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "changed": [
+    {
+      "node": "Body_ClothedSkin",
+      "material": "Marshal V9 / aged weathered human skin PBR",
+      "removed": [
+        "COLOR_0"
+      ]
+    },
+    {
+      "node": "Body_Inspection",
+      "material": "Marshal V9 / aged weathered human skin PBR",
+      "removed": [
+        "COLOR_0"
+      ]
+    },
+    {
+      "node": "Marshal_ScanEyeFixed_L",
+      "material": "Marshal V9 / amber grey sclera eyes",
+      "removed": [
+        "COLOR_0",
+        "COLOR_1"
+      ]
+    },
+    {
+      "node": "Marshal_ScanEyeFixed_R",
+      "material": "Marshal V9 / amber grey sclera eyes",
+      "removed": [
+        "COLOR_0",
+        "COLOR_1"
+      ]
+    }
+  ],
+  "binaryPayloadUnchanged": true
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "marshal-complete-v9.glb",
+    "mesh_count": 189,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 189,
+    "skinned_primitives": 357,
+    "skinned_vertices": 367978,
+    "max_weight_sum_error": 1.3923272490501404e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  }
+]

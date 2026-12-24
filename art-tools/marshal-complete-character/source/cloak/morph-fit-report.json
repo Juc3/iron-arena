@@ -1,0 +1,51 @@
+{
+  "neutral_fit_max_m": {
+    "Character_Cloak_OxbloodTrain": 0.0,
+    "Character_Cloak_Train_L": 0.0,
+    "Character_Cloak_Train_R": 0.0
+  },
+  "morphs": {
+    "CloakStride_R": {
+      "Character_Cloak_OxbloodTrain": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      },
+      "Character_Cloak_Train_L": {
+        "max_correction_m": 0.27584866360239974,
+        "affected_vertices": 4530
+      },
+      "Character_Cloak_Train_R": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      }
+    },
+    "CloakStride_L": {
+      "Character_Cloak_OxbloodTrain": {
+        "max_correction_m": 0.2547788816663474,
+        "affected_vertices": 2376
+      },
+      "Character_Cloak_Train_L": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      },
+      "Character_Cloak_Train_R": {
+        "max_correction_m": 0.26724123357686475,
+        "affected_vertices": 4544
+      }
+    },
+    "CloakCrouch": {
+      "Character_Cloak_OxbloodTrain": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      },
+      "Character_Cloak_Train_L": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      },
+      "Character_Cloak_Train_R": {
+        "max_correction_m": 0.0,
+        "affected_vertices": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "marshal-armored-v8.blend",
+  "rig": "MarshalStudio53Rig",
+  "bones": 53,
+  "objects": {
+    "Character_Hair_SweptLayers": {
+      "vertices": 18309,
+      "faces": 11488,
+      "card_count": 359,
+      "bone": "head",
+      "bounds": [
+        [
+          -0.12180876731872559,
+          -0.12977522611618042,
+          1.6455912590026855
+        ],
+        [
+          0.12305343151092529,
+          0.101315438747406,
+          1.8727535009384155
+        ]
+      ]
+    },
+    "Character_Beard_ChinAndSideburns": {
+      "vertices": 10620,
+      "faces": 6372,
+      "card_count": 354,
+      "bone": "head",
+      "bounds": [
+        [
+          -0.08251159638166428,
+          -0.17161975800991058,
+          1.6014071702957153
+        ],
+        [
+          0.08122672885656357,
+          -0.05927113816142082,
+          1.7386242151260376
+        ]
+      ]
+    },
+    "Character_Beard_Moustache": {
+      "vertices": 2784,
+      "faces": 1624,
+      "card_count": 116,
+      "bone": "head",
+      "bounds": [
+        [
+          -0.04781300947070122,
+          -0.1683092564344406,
+          1.6626354455947876
+        ],
+        [
+          0.04850161820650101,
+          -0.1234273687005043,
+          1.683756709098816
+        ]
+      ]
+    },
+    "Character_Hair_Brows": {
+      "vertices": 1764,
+      "faces": 1008,
+      "card_count": 84,
+      "bone": "head",
+      "bounds": [
+        [
+          -0.06757759302854538,
+          -0.1574600338935852,
+          1.749427318572998
+        ],
+        [
+          0.06708882749080658,
+          -0.1004076898097992,
+          1.7661248445510864
+        ]
+      ]
+    }
+  },
+  "maps": [
+    "V9 Silver root charcoal",
+    "V9 Ash silver layered strands",
+    "V9 Ivory silver highlights",
+    "V9 Brows smoky silver"
+  ]
+}

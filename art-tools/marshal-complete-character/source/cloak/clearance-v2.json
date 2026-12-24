@@ -1,0 +1,160 @@
+{
+  "neutral": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599575996399
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  },
+  "stride": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {
+        "Marshal_Regalia_Boots_Strap_R": 35,
+        "Marshal_Regalia_Boots_Upper_R": 421,
+        "Body_ClothedSkin": 493,
+        "Marshal_Regalia_Boots_Welt_R": 13,
+        "Marshal_Regalia_Boots_Sole_R": 110
+      },
+      "minZ": 0.04249599575996399
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  },
+  "crouch": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.3677294254302979
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.3677294254302979
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.3703217506408691
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.3703217506408691
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.14066334068775177
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.3437658548355103
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.3437658548355103
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.08129666745662689
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.16608639061450958
+    }
+  },
+  "guard": {
+    "Character_Cloak_Clasp_L": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_Clasp_R": {
+      "outer_contacts": {},
+      "minZ": 1.4505841732025146
+    },
+    "Character_Cloak_ClaspSun_L": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_ClaspSun_R": {
+      "outer_contacts": {},
+      "minZ": 1.455584168434143
+    },
+    "Character_Cloak_OxbloodTrain": {
+      "outer_contacts": {},
+      "minZ": 0.10057318210601807
+    },
+    "Character_Cloak_ShoulderFold_L": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_ShoulderFold_R": {
+      "outer_contacts": {},
+      "minZ": 1.430999755859375
+    },
+    "Character_Cloak_Train_L": {
+      "outer_contacts": {},
+      "minZ": 0.04249599575996399
+    },
+    "Character_Cloak_Train_R": {
+      "outer_contacts": {},
+      "minZ": 0.12724646925926208
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "retire_groups": [
+    "mantle"
+  ],
+  "replacements": [
+    {
+      "path": "marshal-body-v9-head/marshal-v9-aged-head.blend",
+      "replacements": {
+        "Body_Inspection": "Body_Inspection",
+        "Body_ClothedSkin": "Body_ClothedSkin",
+        "Marshal_ScanEyeFixed_L": "Marshal_ScanEyeFixed_L",
+        "Marshal_ScanEyeFixed_R": "Marshal_ScanEyeFixed_R"
+      },
+      "minimum_change_z": 1.585
+    }
+  ],
+  "sources": []
+}

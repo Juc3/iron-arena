@@ -1,0 +1,12 @@
+{
+  "original_size": 47723972,
+  "compacted_size": 47484864,
+  "original_sha256": "4f5bc3e30e2476cda2dbf0e702ce13bd8b5618e84a12ce8f0320e34f4a9844bf",
+  "compacted_sha256": "270f0ff935863f30cfdb16df6f46872ab4874039461e24fbdf2d67c9372d209d",
+  "duplicate_image_buffer_views": {
+    "727": 690
+  },
+  "every_buffer_view_byte_identical": true,
+  "postMaterialPatchSHA": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "postMaterialPatchBinaryIdentical": true
+}

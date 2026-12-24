@@ -1,0 +1,542 @@
+{
+  "source_sha256": "2e9db7504a25eb3adecfc7e435bc26e4d370d1f9ea57871b88c70deec2897207",
+  "candidate_sha256": "70edd0c4cf026cc171ce19767a46d26576bbba52c805584da088d77aa571bc78",
+  "preserved_nodes": 133,
+  "exact_accessors": 1758,
+  "checks": {
+    "Armor_Arms_Couter_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Arms_Couter_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Arms_Ridge_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Ridge_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Taper_L_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Taper_L_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Taper_R_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Taper_R_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Arms_Vambrace_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Arms_Vambrace_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Gauntlets_DorsalShield_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_DorsalShield_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Glove_L": {
+      "primitives": 1,
+      "exact_accessors": 7
+    },
+    "Armor_Gauntlets_Glove_R": {
+      "primitives": 1,
+      "exact_accessors": 7
+    },
+    "Armor_Gauntlets_Index_01_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Index_01_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Index_02_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Index_02_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Index_03_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Index_03_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_01_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_01_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_02_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_02_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_03_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Middle_03_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_01_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_01_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_02_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_02_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_03_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Pinky_03_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Ring_01_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Ring_01_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Ring_02_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Ring_02_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Thumb_02_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Thumb_02_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Thumb_03_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_Thumb_03_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_WristCuff_L": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Gauntlets_WristCuff_R": {
+      "primitives": 3,
+      "exact_accessors": 21
+    },
+    "Armor_Lower_Cuisse_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Cuisse_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Fauld_Center": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_AnkleLame_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_AnkleLame_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_KneeLame_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_KneeLame_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_Shield_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Greave_Shield_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Kneecop_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Kneecop_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Articulation_A_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Articulation_A_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Articulation_B_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Articulation_B_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Instep_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_Instep_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_RoundedToe_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Sabaton_RoundedToe_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Tasset_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Lower_Tasset_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_Cap_L": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_Cap_R": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_CentralSeal_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_CentralSeal_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_0_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_0_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_1_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_1_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_2_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_L_2_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_0_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_0_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_1_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_1_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_2_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Feather_R_2_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Shoulders_Lame_L_1": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_Lame_L_2": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_Lame_R_1": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Shoulders_Lame_R_2": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_AxialInlay": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Backplate": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Breastplate": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_ChevronEtch_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_ChevronEtch_2": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Fauld_B_0": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Fauld_B_1": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Fauld_F_0": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Fauld_F_1": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Gorget_Back": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_Gorget_Front": {
+      "primitives": 3,
+      "exact_accessors": 18
+    },
+    "Armor_Torso_RaisedChevron_1": {
+      "primitives": 2,
+      "exact_accessors": 12
+    },
+    "Armor_Torso_RaisedChevron_2": {
+      "primitives": 2,
+      "exact_accessors": 12
+    },
+    "Armor_Torso_Sash_ArchivistSeal": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_Main": {
+      "primitives": 2,
+      "exact_accessors": 12
+    },
+    "Armor_Torso_Sash_SealRay_0": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_SealRay_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_SealRay_2": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_SealRay_3": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_Stitch_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_Stitch_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_Sash_Tail": {
+      "primitives": 2,
+      "exact_accessors": 12
+    },
+    "Armor_Torso_SealWing_-1_0": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SealWing_-1_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SealWing_-1_2": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SealWing_1_0": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SealWing_1_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SealWing_1_2": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SunDisc": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SweepInlay_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_SweepInlay_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_UpperInlay_-1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Armor_Torso_UpperInlay_1": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Garment_Trousers": {
+      "primitives": 2,
+      "exact_accessors": 14
+    },
+    "Garment_Tunic": {
+      "primitives": 2,
+      "exact_accessors": 14
+    },
+    "Marshal_Regalia_Belt_Clasp": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_ClaspTongue": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Edge_Lower": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Edge_Upper": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Belt_Main": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Cuff_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Cuff_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Sole_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Sole_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Strap_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Strap_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Upper_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Upper_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Welt_L": {
+      "primitives": 1,
+      "exact_accessors": 6
+    },
+    "Marshal_Regalia_Boots_Welt_R": {
+      "primitives": 1,
+      "exact_accessors": 6
+    }
+  },
+  "mismatches": [],
+  "intentional_cloth_fit_changes": []
+}

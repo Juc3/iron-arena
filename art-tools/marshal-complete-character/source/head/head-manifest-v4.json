@@ -1,0 +1,54 @@
+{
+  "source": "Frozen V8 armored source, B2 body and V7 skinning preserved",
+  "objects": {
+    "Body_Inspection": {
+      "vertices": 42342,
+      "polygons": 42340,
+      "head_material_polygons": 14447,
+      "changed_vertices": 9478,
+      "unchanged_below_z_m": 1.585,
+      "max_displacement_m": 0.008955120295583763
+    },
+    "Body_ClothedSkin": {
+      "vertices": 42342,
+      "polygons": 30546,
+      "head_material_polygons": 14016,
+      "changed_vertices": 9478,
+      "unchanged_below_z_m": 1.585,
+      "max_displacement_m": 0.008955120295583763
+    },
+    "Marshal_ScanEyeFixed_R": {
+      "vertices": 546,
+      "center": [
+        -0.03509454894810915,
+        -0.13005398586392403,
+        1.7318029403686523
+      ],
+      "radius": 0.012822389602661133,
+      "geometry_changed": false
+    },
+    "Marshal_ScanEyeFixed_L": {
+      "vertices": 546,
+      "center": [
+        0.035101803950965405,
+        -0.13004634156823158,
+        1.7318029403686523
+      ],
+      "radius": 0.012822389602661133,
+      "geometry_changed": false
+    }
+  },
+  "materials": [
+    "Marshal V9 / aged weathered human skin PBR",
+    "Marshal V9 / amber grey sclera eyes"
+  ],
+  "textures": [
+    "marshal-age-color-v4-2048.jpg",
+    "marshal-age-roughness-v4-2048.png",
+    "marshal-age-normal-v4-2048.png",
+    "marshal-eye-muted-amber-v3-512.png"
+  ],
+  "region": "z1.5856\u20131.805, y<\u2212.055; crown/back/ears below bound exact",
+  "head_vertices_src": 42342,
+  "revision": "V4 targeted age: localized large/medium asymmetrical forehead furrows, under-eye/crow-foot folds, nasolabial/marionette creases, sparse dry temple/cheek pigmentation and physical tangent normal relief. V2 geometry and eye lock remain byte-exact; V3 muted irises unchanged."
+}
