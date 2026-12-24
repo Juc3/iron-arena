@@ -1,3 +1,7 @@
+## Body anatomy redo — CURRENT BRANCH (supersedes V4 body)
+
+Owner rejected V4's inflated armor. This branch replaces the body with a fitted anatomical base and angular formed plate. [New implementation and audit](BODY-REDO-NOTES.md) · [Same-camera visual evidence](body-redo-comparison.jpg). The old head and regalia remain. The V4 information below is historical, not the current model; `python reconstruct-model.py` now reconstructs the new exact model (SHA-256 `bbcce2b31531c21949c4301734738704ebee48beebc58834e1190f6e4c6d9712`). Follow existing host split instructions to reconstruct the exact 19-file runtime. No V4 cape patch needed on a rebuild; source has final cape orientation already. The model is a body-redesign preview only, not gameplay integration.
+
 # Iron Arena — The Eighth Century Marshal
 Editable character-authoring source • preview candidate
 

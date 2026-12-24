@@ -1,0 +1,43 @@
+{
+  "meshObjects": 267,
+  "triangles": 317952,
+  "segments": {
+    "torso": 46288,
+    "pelvis": 41810,
+    "upper_arm.R": 25800,
+    "forearm.R": 3380,
+    "hand.R": 4272,
+    "thigh.R": 7050,
+    "shin.R": 8586,
+    "foot.R": 3576,
+    "upper_arm.L": 25800,
+    "forearm.L": 3380,
+    "hand.L": 4272,
+    "thigh.L": 7050,
+    "shin.L": 8586,
+    "foot.L": 3576,
+    "head": 124526
+  },
+  "zBounds": [
+    0.0020500440150499344,
+    2.059227228164673
+  ],
+  "rigBones": [
+    "pelvis",
+    "torso",
+    "head",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "note": "Rigid bone parent prototype; no combat motion retarget validation."
+}

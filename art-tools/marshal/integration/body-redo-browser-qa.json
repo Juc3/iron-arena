@@ -1,0 +1,586 @@
+{
+  "success": true,
+  "views": {
+    "hero": {
+      "loaded": true,
+      "spin": false,
+      "view": "hero",
+      "yaw": -0.5410520681182421,
+      "pitch": 0.10471975511965977,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "perspective",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 123,
+      "renderedTriangles": 338390,
+      "webglErrors": [],
+      "renders": 4,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "front": {
+      "loaded": true,
+      "spin": false,
+      "view": "front",
+      "yaw": 0,
+      "pitch": 0,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "ortho",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 123,
+      "renderedTriangles": 338390,
+      "webglErrors": [],
+      "renders": 5,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "side": {
+      "loaded": true,
+      "spin": false,
+      "view": "side",
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "ortho",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 123,
+      "renderedTriangles": 338390,
+      "webglErrors": [],
+      "renders": 6,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "back": {
+      "loaded": true,
+      "spin": false,
+      "view": "back",
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "ortho",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 123,
+      "renderedTriangles": 338390,
+      "webglErrors": [],
+      "renders": 7,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "iso": {
+      "loaded": true,
+      "spin": false,
+      "view": "iso",
+      "yaw": -0.7853981633974483,
+      "pitch": 0.6154797089713754,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "ortho",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 123,
+      "renderedTriangles": 338390,
+      "webglErrors": [],
+      "renders": 8,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "face": {
+      "loaded": true,
+      "spin": false,
+      "view": "face",
+      "yaw": -0.22689280275926285,
+      "pitch": 0.03490658503988659,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "perspective",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 49,
+      "renderedTriangles": 197460,
+      "webglErrors": [],
+      "renders": 9,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    },
+    "book": {
+      "loaded": true,
+      "spin": false,
+      "view": "book",
+      "yaw": 0.41887902047863906,
+      "pitch": 0.13962634015954636,
+      "zoom": 1,
+      "mode": "model",
+      "projection": "perspective",
+      "dimensions": {
+        "x": 0.8916697113381671,
+        "y": 2.0571773854128494,
+        "z": 0.7299271244003058
+      },
+      "stats": {
+        "meshes": 115,
+        "triangles": 337156,
+        "vertices": 221532,
+        "materials": 33,
+        "textures": 43,
+        "mapAudit": {
+          "baseSRGB": 21,
+          "baseWrongColor": 0,
+          "dataLinear": 41,
+          "dataWrongColor": 0,
+          "imageReady": 43,
+          "imageMissing": 0,
+          "maxDims": [
+            1280,
+            1280
+          ]
+        }
+      },
+      "textures": 43,
+      "environmentReady": true,
+      "floorReady": true,
+      "gpuTextureCount": 50,
+      "meshDraws": 94,
+      "renderedTriangles": 201352,
+      "webglErrors": [],
+      "renders": 10,
+      "viewport": [
+        368,
+        403
+      ],
+      "conceptLoaded": true
+    }
+  },
+  "drag": {
+    "loaded": true,
+    "spin": false,
+    "view": "custom",
+    "yaw": -1.2747477202921553,
+    "pitch": 0.37940958142238923,
+    "zoom": 1,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 0.8916697113381671,
+      "y": 2.0571773854128494,
+      "z": 0.7299271244003058
+    },
+    "stats": {
+      "meshes": 115,
+      "triangles": 337156,
+      "vertices": 221532,
+      "materials": 33,
+      "textures": 43,
+      "mapAudit": {
+        "baseSRGB": 21,
+        "baseWrongColor": 0,
+        "dataLinear": 41,
+        "dataWrongColor": 0,
+        "imageReady": 43,
+        "imageMissing": 0,
+        "maxDims": [
+          1280,
+          1280
+        ]
+      }
+    },
+    "textures": 43,
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 50,
+    "meshDraws": 94,
+    "renderedTriangles": 201352,
+    "webglErrors": [],
+    "renders": 10,
+    "viewport": [
+      368,
+      403
+    ],
+    "conceptLoaded": true
+  },
+  "pinch": {
+    "loaded": true,
+    "spin": false,
+    "view": "hero",
+    "yaw": -0.5410520681182421,
+    "pitch": 0.10471975511965977,
+    "zoom": 2.1666666666666665,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 0.8916697113381671,
+      "y": 2.0571773854128494,
+      "z": 0.7299271244003058
+    },
+    "stats": {
+      "meshes": 115,
+      "triangles": 337156,
+      "vertices": 221532,
+      "materials": 33,
+      "textures": 43,
+      "mapAudit": {
+        "baseSRGB": 21,
+        "baseWrongColor": 0,
+        "dataLinear": 41,
+        "dataWrongColor": 0,
+        "imageReady": 43,
+        "imageMissing": 0,
+        "maxDims": [
+          1280,
+          1280
+        ]
+      }
+    },
+    "textures": 43,
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 50,
+    "meshDraws": 94,
+    "renderedTriangles": 201352,
+    "webglErrors": [],
+    "renders": 10,
+    "viewport": [
+      368,
+      403
+    ],
+    "conceptLoaded": true
+  },
+  "width": 390,
+  "height": 844,
+  "scrollWidth": 390,
+  "scrollHeight": 900,
+  "rects": [
+    {
+      "text": "3D model",
+      "x": 13,
+      "w": 119.328125,
+      "h": 44,
+      "right": 132.328125
+    },
+    {
+      "text": "Compare",
+      "x": 135.328125,
+      "w": 119.328125,
+      "h": 44,
+      "right": 254.65625
+    },
+    {
+      "text": "Concept art",
+      "x": 257.65625,
+      "w": 119.328125,
+      "h": 44,
+      "right": 376.984375
+    },
+    {
+      "text": "+",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "\u2212",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "\u27f2",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "Hero",
+      "x": 10,
+      "w": 89.5,
+      "h": 44,
+      "right": 99.5
+    },
+    {
+      "text": "Front",
+      "x": 103.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 193
+    },
+    {
+      "text": "Side",
+      "x": 197,
+      "w": 89.5,
+      "h": 44,
+      "right": 286.5
+    },
+    {
+      "text": "Back",
+      "x": 290.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 380
+    },
+    {
+      "text": "Game view",
+      "x": 10,
+      "w": 89.5,
+      "h": 44,
+      "right": 99.5
+    },
+    {
+      "text": "Face",
+      "x": 103.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 193
+    },
+    {
+      "text": "Grimoire",
+      "x": 197,
+      "w": 89.5,
+      "h": 44,
+      "right": 286.5
+    },
+    {
+      "text": "Moonlight",
+      "x": 10,
+      "w": 182.5,
+      "h": 44,
+      "right": 192.5
+    },
+    {
+      "text": "Rotate model",
+      "x": 197.5,
+      "w": 182.5,
+      "h": 44,
+      "right": 380
+    }
+  ],
+  "final": {
+    "loaded": true,
+    "spin": false,
+    "view": "hero",
+    "yaw": -0.5410520681182421,
+    "pitch": 0.10471975511965977,
+    "zoom": 1,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 0.8916697113381671,
+      "y": 2.0571773854128494,
+      "z": 0.7299271244003058
+    },
+    "stats": {
+      "meshes": 115,
+      "triangles": 337156,
+      "vertices": 221532,
+      "materials": 33,
+      "textures": 43,
+      "mapAudit": {
+        "baseSRGB": 21,
+        "baseWrongColor": 0,
+        "dataLinear": 41,
+        "dataWrongColor": 0,
+        "imageReady": 43,
+        "imageMissing": 0,
+        "maxDims": [
+          1280,
+          1280
+        ]
+      }
+    },
+    "textures": 43,
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 50,
+    "meshDraws": 123,
+    "renderedTriangles": 338390,
+    "webglErrors": [],
+    "renders": 14,
+    "viewport": [
+      368,
+      403
+    ],
+    "conceptLoaded": true
+  }
+}

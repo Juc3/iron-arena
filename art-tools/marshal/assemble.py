@@ -31,13 +31,13 @@ joints={
 'head':((0,0,1.73),(0,0,2.035),'torso'),
 }
 for side,s in [('L',1),('R',-1)]:
-    sh=(s*.25,0,1.62);el=(s*.35,-.022,1.34);wr=(s*.403,-.05,1.10)
-    hip=(s*.122,0,1.11);kn=(s*.135,-.025,.62);an=(s*.142,0,.13)
+    sh=(s*.225,0,1.625);el=(s*.305,-.020,1.347);wr=(s*.355,-.05,1.095)
+    hip=(s*.121,0,1.10);kn=(s*.129,-.026,.610);an=(s*.139,.009,.127)
     joints.update({
     'upper_arm.'+side:(sh,el,'torso'),'forearm.'+side:(el,wr,'upper_arm.'+side),
-    'hand.'+side:(wr,(s*.43,-.06,.94),'forearm.'+side),
+    'hand.'+side:(wr,(s*.367,-.067,.925),'forearm.'+side),
     'thigh.'+side:(hip,kn,'pelvis'),'shin.'+side:(kn,an,'thigh.'+side),
-    'foot.'+side:(an,(s*.142,-.18,.055),'shin.'+side)})
+    'foot.'+side:(an,(s*.139,-.18,.055),'shin.'+side)})
 # Bone names and geometry groups explicit; article is preview-only, not motion-retarget validated.
 arm=bpy.data.armatures.new('MarshalSkeleton');rig=bpy.data.objects.new('MarshalRig',arm);scene.collection.objects.link(rig)
 bpy.context.view_layer.objects.active=rig;rig.select_set(True);bpy.ops.object.mode_set(mode='EDIT')
@@ -115,6 +115,7 @@ bpy.context.view_layer.objects.active=rig
 bpy.ops.export_scene.gltf(filepath=str(HOME/'marshal.glb'),export_format='GLB',use_selection=True,export_apply=True,export_animations=False,export_yup=True,export_extras=True)
 views=[('hero',(3,-6,2.0),(0,0,1.04),2.3),('front',(0,-6,1.25),(0,0,1.04),2.3),('back',(0,6,1.4),(0,0,1.04),2.3),('iso',(4,-5,5),(0,0,1.05),2.65),('face',(1,-4,2.05),(0,-.025,1.88),.48)]
 if os.getenv('QUICK','')=='1':views=views[:1]
+if os.getenv('QUICK','')=='audit':views=[views[0],views[1],views[2],views[3]]
 for name,pos,target,scale in views:
     cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
     scene.render.filepath=str(HOME/f'render-{name}.png');bpy.ops.render.render(write_still=True)

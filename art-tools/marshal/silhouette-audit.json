@@ -1,0 +1,53 @@
+{
+  "body": {
+    "verts": 81285,
+    "bounds": [
+      [
+        -0.4458349347114563,
+        -0.22799989581108093,
+        0.002050047041848302
+      ],
+      [
+        0.4458349347114563,
+        0.14097516238689423,
+        1.784000039100647
+      ]
+    ]
+  },
+  "shoulders": {
+    "width": 0.659999668598175,
+    "depth": 0.3324653208255768,
+    "samples": 7588
+  },
+  "chest": {
+    "width": 0.39388957619667053,
+    "depth": 0.3376687914133072,
+    "samples": 3765
+  },
+  "waist": {
+    "width": 0.31200000643730164,
+    "depth": 0.2329876944422722,
+    "samples": 2550
+  },
+  "knee": {
+    "width": 0.40407809615135193,
+    "depth": 0.19207030534744263,
+    "samples": 1904
+  },
+  "foot": {
+    "width": 0.38399991393089294,
+    "depth": 0.29113348573446274,
+    "samples": 3482
+  },
+  "CC0AnatomicalMeshes": [
+    "MarshalII torso CC0 fitted human ribcage and waist with quilt",
+    "MarshalII hand.R CC0 fitted anatomical gloved hand",
+    "MarshalII thigh.R CC0 human anatomical thigh breeches",
+    "MarshalII shin.R CC0 human anatomical calf and ankle liner",
+    "MarshalII foot.R CC0 anatomical foot liner",
+    "MarshalII hand.L CC0 fitted anatomical gloved hand",
+    "MarshalII thigh.L CC0 human anatomical thigh breeches",
+    "MarshalII shin.L CC0 human anatomical calf and ankle liner",
+    "MarshalII foot.L CC0 anatomical foot liner"
+  ]
+}

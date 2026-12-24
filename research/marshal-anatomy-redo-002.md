@@ -15,4 +15,16 @@ The owner rejected V4's inflated mannequin/bubble-like body despite improved lig
 3. Match approved art shape, especially asymmetrical breastplate, pauldrons, overlapping tassets and greave central ridge, rather than relying on photo projections, gold outlines, or triangle counts.
 4. Compare actual front/side/rear/hero/isometric renders. Reject action-figure proportions until silhouette holds at game camera size. Real WebGL review before any delivery. No physical phone/combat motion claims until measured.
 
-Status: reference review complete; new body in development. Separate lab only.
+Status: body replacement candidate delivered as a private revision of the character viewer. Live gameplay remains unchanged.
+
+
+## Final validation
+
+
+
+Independent actual 390×844 native WebKit review of final GLB passed all seven cameras, 15 controls, touch orbit/pinch, zoom/reset and compare/moonlight. 337,156 triangles; 115 browser mesh primitives; 33 materials; all 43 images hydrated, correct map color spaces, zero WebGL errors. 123 draw calls. Same graphics and stage as V4, 16/19 runtime files unchanged. Width 0.984768m to 0.891670m (−9.45%) while height unchanged within 0.1%. Final source floor +2.05mm; renderer normalizes to floor. No exposed brown toe or waist liner clipping visible in final matching captures. Remaining simplifications include exposed brown fingers, comparatively flat plate ornament, and less complex shoulder joins than concept. No 1:1, combat retarget, or physical iPhone claim. The body geometry is replaced, old head and regalia identity intentionally preserved. Exact model reconstruction and split browser runtime verify all 472 buffer views.
+
+
+- [Actual before/after evidence](../art-tools/marshal/body-redo-comparison.jpg)
+- [Complete new body notes](../art-tools/marshal/BODY-REDO-NOTES.md)
+- [Exact browser QA](../art-tools/marshal/integration/body-redo-browser-qa.json)

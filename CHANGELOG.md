@@ -1,5 +1,9 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal anatomy-first replacement body
+
+- [Anatomy redesign report](research/marshal-anatomy-redo-002.md) · [Same-camera comparison](art-tools/marshal/body-redo-comparison.jpg). Former domed/tubular body discarded; fitted CC0 human anatomical surfaces, forged angular armor, sculpted waist, tapered limbs, closed steel footwear. New exact model SHA `bbcce2b3...9712`. Actual WebKit passed all seven views, 15 controls and 43 hydrated texture images with zero observed WebGL errors. Review-only; owner feedback pending, version 0.0.2 gameplay unchanged.
+
 ## 2026-12-24 UTC — The Eighth Century Marshal (isolated character preview)
 
 - [Character lab report](research/marshal-character-002.md) · [complete source, exact model reconstruction and visual audit](art-tools/marshal/README.md). Four audited assembly passes, 300,690 triangles, 32 PBR materials, exact V4 cape correction, real phone-width WebKit zero observed GL errors. Partial art fidelity, not literal 1:1; game and version unchanged.

@@ -168,3 +168,8 @@ The [historical test build log](CHANGELOG.md#december-21-2026-test-build-log) in
 ### Marshal character lab (2026-12-24 UTC)
 
 - [Independent preview evidence and source](art-tools/marshal/README.md) · [final report](research/marshal-character-002.md). Separate private visual review; not integrated into gameplay.
+
+
+### Anatomy-first Marshal replacement body
+
+[Complete new geometry, evidence and exact model](art-tools/marshal/README.md). Isolated private character preview; gameplay not swapped.
