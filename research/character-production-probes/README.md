@@ -32,3 +32,9 @@ Optional older skin and separate eyes material/fit probes: scripts read only the
     blender -b -t 4 -noaudio --python render_skin_eye_fit.py
 
 The results.json file is the exact summarized JSON output of the original experiment. It contains negative evidence as well as successful structural checks. No physical-device benchmark, underlayer/armor art or gameplay validation was performed. Synthetic bend angles are local bone rotations, not anatomical joint angles. The nearest-normal correction deliberately demonstrates failure in deep flexion; do not incorporate it as an automatic production fix.
+
+Final skin invariant regression (focused, not full Khronos validation):
+
+    python audit_glb_skin.py --require mpfb-body-rig-probe.glb mpfb-old-male-rig-probe.glb modular-body-probe.glb
+
+Historical V4/V5 fail required mode; no active skin node. See glb-skin-gate.json. This intentionally validates only actual referenced linear skin data and index/weight/bind invariants; visual/collision tests remain mandatory.

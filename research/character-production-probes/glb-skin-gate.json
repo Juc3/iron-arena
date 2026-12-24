@@ -1,0 +1,81 @@
+[
+  {
+    "file": "marshal-final.glb",
+    "mesh_count": 103,
+    "defined_skins": 1,
+    "used_skins": 0,
+    "active_skinned_nodes": 0,
+    "skinned_primitives": 0,
+    "skinned_vertices": 0,
+    "max_weight_sum_error": 0.0,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [
+      "no active skinned mesh node (orphan skin is not skinning)"
+    ],
+    "pass": false
+  },
+  {
+    "file": "marshal.glb",
+    "mesh_count": 81,
+    "defined_skins": 1,
+    "used_skins": 0,
+    "active_skinned_nodes": 0,
+    "skinned_primitives": 0,
+    "skinned_vertices": 0,
+    "max_weight_sum_error": 0.0,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [
+      "no active skinned mesh node (orphan skin is not skinning)"
+    ],
+    "pass": false
+  },
+  {
+    "file": "mpfb-body-rig-probe.glb",
+    "mesh_count": 1,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 1,
+    "skinned_primitives": 1,
+    "skinned_vertices": 14517,
+    "max_weight_sum_error": 1.2479722499847412e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "file": "mpfb-old-male-rig-probe.glb",
+    "mesh_count": 1,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 1,
+    "skinned_primitives": 1,
+    "skinned_vertices": 14517,
+    "max_weight_sum_error": 1.2479722499847412e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "file": "modular-body-probe.glb",
+    "mesh_count": 4,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 2,
+    "skinned_primitives": 2,
+    "skinned_vertices": 14883,
+    "max_weight_sum_error": 9.685754776000977e-08,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  }
+]
