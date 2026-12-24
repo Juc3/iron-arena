@@ -1,5 +1,10 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — Marshal V11 layered groom, private review
+
+- Owner approved hair rebuild. R8/V9 uses 123 sculpted guides, 29,656 anchored native authoring strands and a layered Three.js derivative. 54,374 groom triangles (76.9% fewer than V10) and 175,828 total; five masked anisotropic primitives and one opaque fringe. Original face and eye geometry, UVs, weights, textures, materials, and all 53 joint binds are byte/numerically exact. Real WebKit caught the earlier disappearing beard and exposed rear scalp; V9 alpha and color mip repair plus R8 rear coverage verified in actual browser. Four actual Blender angles and both versions in the [private head-review site](https://iron-arena-marshal-head-study.freshbunch13.chatgpt.site). Some stylized card edges and tiny rear pinholes remain; not a photoreal match.
+- Independent ten-pose audit: eight clear; full chin-down and right tilt still contact collar (125 and 10 alpha-confirmed pairs respectively), underlying head itself collides in extreme down. Gameplay integration and Ink & Brass alpha-mask gate deferred; physical iPhone not verified. [Exact editable native/runtime and frozen GLB archive](https://github.com/Juc3/iron-arena/tree/lab/marshal-hair-v11/art-tools/marshal-hair-v11), runtime commit `07dbadca5fa5607b34e2d0a92ab3f0dd5521e2bb`. V10 selectable unchanged, and V8 wardrobe/main gameplay unchanged. No version bump.
+
 ## 2026-12-24 UTC — Marshal hair research / V11 plan
 
 - Owner reports the new face and remaining features look better; requests better hair. Preserve V10 face and V8 armor. Read-only groom audit found 235,276 triangles, four primitives and 9,535,080 bytes; exported material lacks hair-direction anisotropy, UVs and tangents. Two parallel specialists recommend hand-shaped Blender guide locks, native curve grooming and a layered card/strand Three.js derivative. See [research and exact audit gates](research/marshal-hair-production-003.md). No asset, gameplay, version or hosted preview changes in this pass.
