@@ -1,5 +1,11 @@
 # Iron Arena changelog
 
+## 2026-12-24 UTC — V10 standalone head candidate review
+
+- Reset the rejected V9 face with an actual CC0 elderly donor-derived sculpt, two real eye aperture loops, separate eyeballs and editable silver strand groom. V3 localized skin refinement and V8 tapered beard. A2/C2 alternatives archived diagnostically; not selected. Original aged concept remains a separate turnaround reference.
+- Exact GLB 356,730 triangles, seven opaque meshes, 13 primitives, 53 original canonical joints, zero degenerate tris and normalized skinning. Actual front and 3/4 rendered. Neutral head and collar tested; extreme chin-down beard clearance and mobile LOD remain unresolved. Independent review finds the face more credible but less gaunt than concept. Owner-private standalone head viewer tested live front/profile/3/4 browser controls; awaiting owner visual verdict before integration.
+- [Editable Blender, exact GLB, source and independent review](https://github.com/Juc3/iron-arena/tree/lab/marshal-head-rebuild/art-tools/marshal-head-rebuild) commit `bad8c9b6655254236016e52677ca42f19d8fd0ad`. Main gameplay and approved V8 character review unchanged.
+
 ## 2026-12-24 UTC — V9 whole-character exploration rejected; head reset
 
 - Owner rejected the V9 face. The assembled V9 aged head and hair will not be released; prior V8 review remains live. Preserve new reversible long cloak, tome/pouch regalia, editable source and the tested render fallback. Prior body proportions and armor are unchanged.
