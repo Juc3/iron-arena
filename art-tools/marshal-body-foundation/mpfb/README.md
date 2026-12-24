@@ -1,0 +1,22 @@
+# Marshal anatomical base — research milestone, no game integration
+
+This is an intentionally armor-free anatomical foundation for the next modular garment fitting phase. It is not the final wizard/knight. The source body remains continuous and all 53 game-rig bones, weight groups, original UVs and separate source eyeballs are preserved. The 1.90m stature is a normalized art target; all endpoints use the same morphology and proportion transform as the connected body. The charcoal inspection layer is painted on the source UVs (not separately simulated clothing); toes remain anatomically separate under inspection coverage pending independent boots.
+
+## Provenance
+
+- [MPFB2 base body, a CC0 bundled asset](https://github.com/makehumancommunity/mpfb2/blob/master/src/mpfb/data/3dobjs/base.obj), blob `d26635e9326e3cca30778fd7b9c00062b03cce09`.
+- [53-bone game rig](https://github.com/makehumancommunity/mpfb2/blob/master/src/mpfb/data/rigs/standard/rig.game_engine.json), blob `e0903a1bc1ed7aae1516b1a8d0fe3085bbc6e5f0`; [matching weights](https://github.com/makehumancommunity/mpfb2/blob/master/src/mpfb/data/rigs/standard/weights.game_engine.json), blob `c9366e4bfe5d1af69c66ebdf4065874b996af6b1`.
+- Official old-male morph plus the old male muscle/weight variations, see `build.py` and `diagnostics.json` for exact target strengths. [MPFB licensing](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md) distinguishes the GPL tool code from CC0 bundled assets. This is independently authored Blender Python using previously downloaded assets, not copied tool code.
+- [CC0 skins02 pack](https://static.makehumancommunity.org/assets/assetpacks/skins02.html): OnlyTheGhosts old Eurasian male 2048 x 2048 diffuse; adapted into a charcoal opaque inspection atlas. Original source hash `923dee56ac9527886ab8b0498566bea15442a37ea4b4adaf88e40138ab38a0d4`.
+- [CC0 system high-poly eyes](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html): original fitting map and eye texture. Eye mesh SHA256 `da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1`; barycentric map `b183cfe37120ab726f9b3f2ea6cd3a64c44ce7b4bd91a77c841cf70c04f83a0d`.
+
+## Validation scope
+
+The source mesh's actual deformed triangles are checked against each other with Blender BVH and nonadjacent self-pairs counted; this is **not** clearance certification, and the stage is intentionally not armored. Bind/relaxed/guard/stride diagnostic poses are synthetic, not gameplay animations. Deep flexion stresses exposed independently in the first export remain review criteria. `v1/` archives the initial candidate and its visual evidence. `poses.json` (Blender-local wxyz quaternions) is diagnostic data, not game animation. Before garments and armor are attached, recheck deep elbow/knee/shoulder motion, correct weights or use localized corrective morphs, verify skin and garment surfaces separately, and perform real Three.js audits.
+
+## Frozen A3
+
+- GLB SHA256 `48a1347b408042d091c9c12c62d881e355887a5c282f9706eb06da6dfbd835f8` (4,054,392 bytes); Blender SHA256 `1f828ed30ce073018a11e35deea115f01254977d2abfb20623c82c8f33dac570` (5,984,936 bytes).
+- Body source 13,380 continuous vertices / 13,378 quads / 26,756 triangles. One active 53-bone skin with two exported skinned primitives (body + separate eye object), 15,593 active UV-split vertices; max weight normalization residual 1.25e−7, no unweighted/nonfinite or invalid joint indexes. See `export-audit.json`.
+- V1 rendered disproportionately pronounced lower pec bulges/rough neckline and had 40 internal mouth-region triangle pairs. V2 addressed source mouth collisions and UV neckline/cuffs; V3 fitted a smoothly curved anterior chest plane and blended it into the thorax, restricted specular response to a matte inspection surface, calculated the collar using interpolated spatial coordinates across triangles, and reviewed actual front/three-quarter renders. No rig changes after V2. The previous model evidence remains in `v1/` and `v2/`.
+- Exact named synthetic poses: zero nonadjacent self triangle pairs in bind, relaxed, guard, stride and raised-arm stress; one torso pair in synthetic crouch (actual relative knee angle ~38°). Zero pairs in these specific poses does not prove arbitrary motion clearance. Deep elbow/knee flexion and gameplay integration require independent audit. No armor or fantasy hair/scar design, no footwear shell, no actual gameplay animation, no production deployment.

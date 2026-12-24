@@ -1,0 +1,41 @@
+{
+  "size": 5360692,
+  "sha256": "e46a68070a72befe4ab9469f9ad5f3f3c559a0a30657f7b3a23b8ebd34104087",
+  "parts": [
+    {
+      "file": "candidate-b.glb.part00",
+      "bytes": 786432,
+      "sha256": "719bfc1803e939483a50d0479b1cadb0e299fe8096061adef7d72a1e19c4b248"
+    },
+    {
+      "file": "candidate-b.glb.part01",
+      "bytes": 786432,
+      "sha256": "9e6d8570f9c8fdae3e5d6ab1f86196b7b3a95c5cffdfa39121b8fd9a1315c934"
+    },
+    {
+      "file": "candidate-b.glb.part02",
+      "bytes": 786432,
+      "sha256": "b505404c5eeb5fe47571e1896b56309d293ce2ad8cae9c65b8d856162199d774"
+    },
+    {
+      "file": "candidate-b.glb.part03",
+      "bytes": 786432,
+      "sha256": "c22591e6c97ec71091e7c7b96cb66c1c214c9d7e9a53082bbca4d4fbeb82a70e"
+    },
+    {
+      "file": "candidate-b.glb.part04",
+      "bytes": 786432,
+      "sha256": "6e48855030ec276de0a7d343940b0a107c0cb580b3c4b535a17bc62b1143daa4"
+    },
+    {
+      "file": "candidate-b.glb.part05",
+      "bytes": 786432,
+      "sha256": "c27a6304a526620b45843c6a535a313b17b65099c69c6cc14a6e77e238d1e880"
+    },
+    {
+      "file": "candidate-b.glb.part06",
+      "bytes": 642100,
+      "sha256": "44e49af7d1ac0a6718966ee81cb315733c59f56052a5def84b155c5d4fb4303b"
+    }
+  ]
+}

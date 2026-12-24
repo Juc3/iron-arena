@@ -1,0 +1,90 @@
+{
+  "source_vertices": 13380,
+  "source_faces": 13378,
+  "source_triangles": 26756,
+  "bones": 53,
+  "body_height_m": 1.899999976158142,
+  "weights": 4,
+  "morphs": {
+    "caucasian-male-old.target.gz": 1.0,
+    "universal-male-old-maxmuscle-averageweight.target.gz": 0.45,
+    "universal-male-old-averagemuscle-minweight.target.gz": 0.25
+  },
+  "poses": {
+    "Bind": {
+      "nonadjacent_self_pairs": 0,
+      "regions": {},
+      "angles_deg": {
+        "lowerarm_l": 43.34773751087798,
+        "calf_l": 8.252952578845903,
+        "lowerarm_r": 43.347740925972566,
+        "calf_r": 8.252928673183808
+      },
+      "finite": true,
+      "min_floor": -2.598079307247758e-09
+    },
+    "Relaxed": {
+      "nonadjacent_self_pairs": 0,
+      "regions": {},
+      "angles_deg": {
+        "lowerarm_l": 8.51093906908104,
+        "calf_l": 8.252952578845903,
+        "lowerarm_r": 8.51093906908104,
+        "calf_r": 8.252928673183808
+      },
+      "finite": true,
+      "min_floor": -2.598079307247758e-09
+    },
+    "Guard": {
+      "nonadjacent_self_pairs": 0,
+      "regions": {},
+      "angles_deg": {
+        "lowerarm_l": 71.32707127598536,
+        "calf_l": 8.252952578845903,
+        "lowerarm_r": 71.32707810617454,
+        "calf_r": 8.252928673183808
+      },
+      "finite": true,
+      "min_floor": -2.598079307247758e-09
+    },
+    "Stride": {
+      "nonadjacent_self_pairs": 0,
+      "regions": {},
+      "angles_deg": {
+        "lowerarm_l": 8.51093906908104,
+        "calf_l": 7.479684664793957,
+        "lowerarm_r": 8.510962120969488,
+        "calf_r": 14.2663945580977
+      },
+      "finite": true,
+      "min_floor": 0.003587031504139304
+    },
+    "Crouch_stress": {
+      "nonadjacent_self_pairs": 1,
+      "regions": {
+        "torso": 1
+      },
+      "angles_deg": {
+        "lowerarm_l": 8.51093906908104,
+        "calf_l": 38.075528150923475,
+        "lowerarm_r": 8.51093906908104,
+        "calf_r": 38.07553498111265
+      },
+      "finite": true,
+      "min_floor": 0.1186797246336937
+    },
+    "Raised_arm_stress": {
+      "nonadjacent_self_pairs": 0,
+      "regions": {},
+      "angles_deg": {
+        "lowerarm_l": 8.51093906908104,
+        "calf_l": 8.252952578845903,
+        "lowerarm_r": 8.51093906908104,
+        "calf_r": 8.252928673183808
+      },
+      "finite": true,
+      "min_floor": -2.598079307247758e-09
+    }
+  },
+  "note": "Single continuous body with opaque cloth UV-mask, not final garment geometry. Source eyes fitted and weighted to head. All poses synthetic, collision pairs are not clearance certification."
+}

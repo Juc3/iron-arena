@@ -1,0 +1,127 @@
+{
+  "source": "Blender Studio Human Base Meshes v1.4.1 GEO-body_male_realistic, CC0; exact documented source archive from prior research. Level1 native scan multires baked, whole anatomy retained; custom refitted 53-bone rig and heat-skinning on actual scan rest pose. Opaque fabric-like material directly assigned to body faces as review layer; not actual separate garment yet.",
+  "verts": 42342,
+  "triangles": 84680,
+  "bones": 53,
+  "fixed_unweighted": 0,
+  "heat_more_than4": 1884,
+  "max_discarded_weight_fraction": 0.12131560601484037,
+  "height_m": 1.850000023841858,
+  "pose_tests": {
+    "rest": {
+      "max_displacement_m": 0.0,
+      "nan_vertices": 0,
+      "edge_stretch_p95": 1.0,
+      "edge_stretch_max": 1.0,
+      "edge_compress_min": 1.0
+    },
+    "stride": {
+      "max_displacement_m": 0.3588174597311295,
+      "nan_vertices": 0,
+      "edge_stretch_p95": 1.003803625526229,
+      "edge_stretch_max": 1.6521739378813407,
+      "edge_compress_min": 0.4128640915846443
+    },
+    "guard": {
+      "max_displacement_m": 0.5304799247736632,
+      "nan_vertices": 0,
+      "edge_stretch_p95": 1.0036811340366258,
+      "edge_stretch_max": 1.697774378544911,
+      "edge_compress_min": 0.4786893188837974
+    },
+    "crouch": {
+      "max_displacement_m": 0.2815630586154186,
+      "nan_vertices": 0,
+      "edge_stretch_p95": 1.0000368881994752,
+      "edge_stretch_max": 1.911936254346034,
+      "edge_compress_min": 0.18742132922477908
+    }
+  },
+  "revision": "v2: smoother vertex-colored modest review layer, age/pectoral correction on contiguous scan, fixed native eye transforms; no actual sewn cloth model or final skin texture, diagnostic only.",
+  "eye_bounds": {
+    "Marshal_ScanEyeFixed_R": [
+      [
+        -0.04790772125124931,
+        -0.14282071590423584,
+        1.7189806699752808
+      ],
+      [
+        -0.04790772125124931,
+        -0.14282071590423584,
+        1.744625449180603
+      ],
+      [
+        -0.04790772125124931,
+        -0.11728725582361221,
+        1.744625449180603
+      ],
+      [
+        -0.04790772125124931,
+        -0.11728725582361221,
+        1.7189806699752808
+      ],
+      [
+        -0.022281376644968987,
+        -0.14282071590423584,
+        1.7189806699752808
+      ],
+      [
+        -0.022281376644968987,
+        -0.14282071590423584,
+        1.744625449180603
+      ],
+      [
+        -0.022281376644968987,
+        -0.11728725582361221,
+        1.744625449180603
+      ],
+      [
+        -0.022281376644968987,
+        -0.11728725582361221,
+        1.7189806699752808
+      ]
+    ],
+    "Marshal_ScanEyeFixed_L": [
+      [
+        0.022292321547865868,
+        -0.14280158281326294,
+        1.7189806699752808
+      ],
+      [
+        0.022292321547865868,
+        -0.14280158281326294,
+        1.744625449180603
+      ],
+      [
+        0.022292321547865868,
+        -0.11729110032320023,
+        1.744625449180603
+      ],
+      [
+        0.022292321547865868,
+        -0.11729110032320023,
+        1.7189806699752808
+      ],
+      [
+        0.04791128635406494,
+        -0.14280158281326294,
+        1.7189806699752808
+      ],
+      [
+        0.04791128635406494,
+        -0.14280158281326294,
+        1.744625449180603
+      ],
+      [
+        0.04791128635406494,
+        -0.11729110032320023,
+        1.744625449180603
+      ],
+      [
+        0.04791128635406494,
+        -0.11729110032320023,
+        1.7189806699752808
+      ]
+    ]
+  }
+}

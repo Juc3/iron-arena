@@ -1,0 +1,1919 @@
+{
+  "success": true,
+  "results": {
+    "a": {
+      "views": {
+        "hero": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32080,
+          "webglErrors": [],
+          "renders": 1,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "front": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "front",
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 2,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "side": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "side",
+          "yaw": 1.5707963267948966,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 3,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "back": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "back",
+          "yaw": 3.141592653589793,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 4,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "iso": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "iso",
+          "yaw": -0.7853981633974483,
+          "pitch": 0.6154797089713754,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 5,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "face": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "face",
+          "yaw": -0.22689280275926285,
+          "pitch": 0.03490658503988659,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 7,
+          "renderedTriangles": 31302,
+          "webglErrors": [],
+          "renders": 6,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        }
+      },
+      "poses": {
+        "raise": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "raise",
+            "description": "Right arm abduction \u00b7 moderate extension",
+            "authored": false,
+            "elbows": [
+              43.3,
+              25
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0.27304482570938016,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "raise",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 7,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "elbow": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "elbow",
+            "description": "Right elbow flexion \u00b7 forward bend",
+            "authored": false,
+            "elbows": [
+              43.3,
+              65
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0.2627446816433097,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "elbow",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 8,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "crouch": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "crouch",
+            "description": "Two-leg knee and hip flexion",
+            "authored": false,
+            "elbows": [
+              47,
+              47
+            ],
+            "knees": [
+              56,
+              56
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0.2948016709639812,
+            "floorMin": -2.0668730477124697e-09
+          },
+          "poseID": "crouch",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 9,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "stride": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "stride",
+            "description": "Alternating hip and knee positions",
+            "authored": false,
+            "elbows": [
+              34,
+              40
+            ],
+            "knees": [
+              22,
+              22
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0.44785776872983935,
+            "floorMin": -3.589212191346114e-10
+          },
+          "poseID": "stride",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 10,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "neutral": {
+          "loaded": true,
+          "activeCandidate": "a",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              43.3,
+              43.3
+            ],
+            "knees": [
+              8.3,
+              8.3
+            ],
+            "sampledVertices": 1057,
+            "maxSampleDisplacement": 0,
+            "floorMin": 8.453012942727573e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 1.1156938124684441,
+            "y": 1.900000341718202,
+            "z": 0.47745344242695986
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 2,
+            "triangles": 28796,
+            "vertices": 15593,
+            "skinnedMeshes": 2,
+            "skinnedVertices": 15593,
+            "bones": 53,
+            "materials": 2,
+            "textures": 2,
+            "mapAudit": {
+              "baseSRGB": 2,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 2,
+              "imageMissing": 0,
+              "maxDims": [
+                2048,
+                2048
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 10,
+          "meshDraws": 11,
+          "renderedTriangles": 32070,
+          "webglErrors": [],
+          "renders": 11,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        }
+      }
+    },
+    "b": {
+      "views": {
+        "hero": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 15,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "front": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "front",
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 16,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "side": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "side",
+          "yaw": 1.5707963267948966,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 17,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "back": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "back",
+          "yaw": 3.141592653589793,
+          "pitch": 0,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 18,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "iso": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "iso",
+          "yaw": -0.7853981633974483,
+          "pitch": 0.6154797089713754,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "ortho",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 19,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "face": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "face",
+          "yaw": -0.22689280275926285,
+          "pitch": 0.03490658503988659,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 8,
+          "renderedTriangles": 87514,
+          "webglErrors": [],
+          "renders": 20,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        }
+      },
+      "poses": {
+        "raise": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "raise",
+            "description": "Right arm abduction \u00b7 moderate extension",
+            "authored": false,
+            "elbows": [
+              12,
+              25
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0.5673366334619854,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "raise",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 21,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "elbow": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "elbow",
+            "description": "Right elbow flexion \u00b7 forward bend",
+            "authored": false,
+            "elbows": [
+              12,
+              65
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0.49429701344258326,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "elbow",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 22,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "crouch": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "crouch",
+            "description": "Two-leg knee and hip flexion",
+            "authored": false,
+            "elbows": [
+              47,
+              47
+            ],
+            "knees": [
+              56,
+              56
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0.5867549708136092,
+            "floorMin": -3.0640940479331746e-09
+          },
+          "poseID": "crouch",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 23,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "stride": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "stride",
+            "description": "Alternating hip and knee positions",
+            "authored": false,
+            "elbows": [
+              34,
+              40
+            ],
+            "knees": [
+              22,
+              22
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0.412086966725929,
+            "floorMin": -5.463741022115887e-10
+          },
+          "poseID": "stride",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 24,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        },
+        "neutral": {
+          "loaded": true,
+          "activeCandidate": "b",
+          "pose": {
+            "id": "neutral",
+            "description": "Source bind pose",
+            "authored": false,
+            "elbows": [
+              12,
+              12
+            ],
+            "knees": [
+              8.1,
+              8.1
+            ],
+            "sampledVertices": 1670,
+            "maxSampleDisplacement": 0,
+            "floorMin": -4.114343427279556e-17
+          },
+          "poseID": "neutral",
+          "showBones": false,
+          "spin": false,
+          "view": "hero",
+          "yaw": -0.5410520681182421,
+          "pitch": 0.10471975511965977,
+          "zoom": 1,
+          "mode": "model",
+          "projection": "perspective",
+          "dimensions": {
+            "x": 0.9422828591423102,
+            "y": 1.8499993909216348,
+            "z": 0.31075500243467946
+          },
+          "displayStature": 1.85,
+          "stats": {
+            "meshes": 3,
+            "triangles": 86856,
+            "vertices": 67454,
+            "skinnedMeshes": 3,
+            "skinnedVertices": 67454,
+            "bones": 53,
+            "materials": 2,
+            "textures": 0,
+            "mapAudit": {
+              "baseSRGB": 0,
+              "baseWrongColor": 0,
+              "dataLinear": 0,
+              "dataWrongColor": 0,
+              "imageReady": 0,
+              "imageMissing": 0,
+              "maxDims": [
+                0,
+                0
+              ]
+            }
+          },
+          "missingBones": [],
+          "environmentReady": true,
+          "floorReady": true,
+          "gpuTextureCount": 11,
+          "meshDraws": 11,
+          "renderedTriangles": 88090,
+          "webglErrors": [],
+          "renders": 25,
+          "viewport": [
+            368,
+            360
+          ],
+          "conceptLoaded": true
+        }
+      }
+    }
+  },
+  "drag": {
+    "loaded": true,
+    "activeCandidate": "a",
+    "pose": {
+      "id": "neutral",
+      "description": "Source bind pose",
+      "authored": false,
+      "elbows": [
+        43.3,
+        43.3
+      ],
+      "knees": [
+        8.3,
+        8.3
+      ],
+      "sampledVertices": 1057,
+      "maxSampleDisplacement": 0,
+      "floorMin": 8.453012942727573e-17
+    },
+    "poseID": "neutral",
+    "showBones": false,
+    "spin": false,
+    "view": "custom",
+    "yaw": -1.2747477202921553,
+    "pitch": 0.41221975511965975,
+    "zoom": 1,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 1.1156938124684441,
+      "y": 1.900000341718202,
+      "z": 0.47745344242695986
+    },
+    "displayStature": 1.85,
+    "stats": {
+      "meshes": 2,
+      "triangles": 28796,
+      "vertices": 15593,
+      "skinnedMeshes": 2,
+      "skinnedVertices": 15593,
+      "bones": 53,
+      "materials": 2,
+      "textures": 2,
+      "mapAudit": {
+        "baseSRGB": 2,
+        "baseWrongColor": 0,
+        "dataLinear": 0,
+        "dataWrongColor": 0,
+        "imageReady": 2,
+        "imageMissing": 0,
+        "maxDims": [
+          2048,
+          2048
+        ]
+      }
+    },
+    "missingBones": [],
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 11,
+    "meshDraws": 12,
+    "renderedTriangles": 88090,
+    "webglErrors": [],
+    "renders": 26,
+    "viewport": [
+      368,
+      360
+    ],
+    "conceptLoaded": true
+  },
+  "pinch": {
+    "loaded": true,
+    "activeCandidate": "a",
+    "pose": {
+      "id": "neutral",
+      "description": "Source bind pose",
+      "authored": false,
+      "elbows": [
+        43.3,
+        43.3
+      ],
+      "knees": [
+        8.3,
+        8.3
+      ],
+      "sampledVertices": 1057,
+      "maxSampleDisplacement": 0,
+      "floorMin": 8.453012942727573e-17
+    },
+    "poseID": "neutral",
+    "showBones": false,
+    "spin": false,
+    "view": "hero",
+    "yaw": -0.5410520681182421,
+    "pitch": 0.10471975511965977,
+    "zoom": 2.1666666666666665,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 1.1156938124684441,
+      "y": 1.900000341718202,
+      "z": 0.47745344242695986
+    },
+    "displayStature": 1.85,
+    "stats": {
+      "meshes": 2,
+      "triangles": 28796,
+      "vertices": 15593,
+      "skinnedMeshes": 2,
+      "skinnedVertices": 15593,
+      "bones": 53,
+      "materials": 2,
+      "textures": 2,
+      "mapAudit": {
+        "baseSRGB": 2,
+        "baseWrongColor": 0,
+        "dataLinear": 0,
+        "dataWrongColor": 0,
+        "imageReady": 2,
+        "imageMissing": 0,
+        "maxDims": [
+          2048,
+          2048
+        ]
+      }
+    },
+    "missingBones": [],
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 11,
+    "meshDraws": 12,
+    "renderedTriangles": 88090,
+    "webglErrors": [],
+    "renders": 26,
+    "viewport": [
+      368,
+      360
+    ],
+    "conceptLoaded": true
+  },
+  "width": 390,
+  "height": 844,
+  "scrollWidth": 390,
+  "rects": [
+    {
+      "text": "Body study",
+      "x": 13,
+      "w": 180.5,
+      "h": 44,
+      "right": 193.5
+    },
+    {
+      "text": "Concept alongside",
+      "x": 196.5,
+      "w": 180.5,
+      "h": 44,
+      "right": 377
+    },
+    {
+      "text": "A \u00b7 Rig-first",
+      "x": 10,
+      "w": 183,
+      "h": 44,
+      "right": 193
+    },
+    {
+      "text": "B \u00b7 Scan-first",
+      "x": 197,
+      "w": 183,
+      "h": 44,
+      "right": 380
+    },
+    {
+      "text": "+",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "\u2212",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "\u27f2",
+      "x": 328,
+      "w": 44,
+      "h": 44,
+      "right": 372
+    },
+    {
+      "text": "Hero",
+      "x": 10,
+      "w": 89.5,
+      "h": 44,
+      "right": 99.5
+    },
+    {
+      "text": "Front",
+      "x": 103.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 193
+    },
+    {
+      "text": "Side",
+      "x": 197,
+      "w": 89.5,
+      "h": 44,
+      "right": 286.5
+    },
+    {
+      "text": "Back",
+      "x": 290.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 380
+    },
+    {
+      "text": "Game view",
+      "x": 10,
+      "w": 89.5,
+      "h": 44,
+      "right": 99.5
+    },
+    {
+      "text": "Face",
+      "x": 103.5,
+      "w": 89.5,
+      "h": 44,
+      "right": 193
+    },
+    {
+      "text": "Moonlight",
+      "x": 10,
+      "w": 120,
+      "h": 44,
+      "right": 130
+    },
+    {
+      "text": "Show bones",
+      "x": 135,
+      "w": 120,
+      "h": 44,
+      "right": 255
+    },
+    {
+      "text": "Rotate model",
+      "x": 260,
+      "w": 120,
+      "h": 44,
+      "right": 380
+    },
+    {
+      "text": "Neutral",
+      "x": 19,
+      "w": 114.65625,
+      "h": 44,
+      "right": 133.65625
+    },
+    {
+      "text": "Arm raise",
+      "x": 137.65625,
+      "w": 114.671875,
+      "h": 44,
+      "right": 252.328125
+    },
+    {
+      "text": "Elbow bend",
+      "x": 256.328125,
+      "w": 114.671875,
+      "h": 44,
+      "right": 371
+    },
+    {
+      "text": "Crouch",
+      "x": 19,
+      "w": 114.65625,
+      "h": 44,
+      "right": 133.65625
+    },
+    {
+      "text": "Stride",
+      "x": 137.65625,
+      "w": 114.671875,
+      "h": 44,
+      "right": 252.328125
+    }
+  ],
+  "final": {
+    "loaded": true,
+    "activeCandidate": "a",
+    "pose": {
+      "id": "neutral",
+      "description": "Source bind pose",
+      "authored": false,
+      "elbows": [
+        43.3,
+        43.3
+      ],
+      "knees": [
+        8.3,
+        8.3
+      ],
+      "sampledVertices": 1057,
+      "maxSampleDisplacement": 0,
+      "floorMin": 8.453012942727573e-17
+    },
+    "poseID": "neutral",
+    "showBones": false,
+    "spin": false,
+    "view": "hero",
+    "yaw": -0.5410520681182421,
+    "pitch": 0.10471975511965977,
+    "zoom": 1,
+    "mode": "model",
+    "projection": "perspective",
+    "dimensions": {
+      "x": 1.1156938124684441,
+      "y": 1.900000341718202,
+      "z": 0.47745344242695986
+    },
+    "displayStature": 1.85,
+    "stats": {
+      "meshes": 2,
+      "triangles": 28796,
+      "vertices": 15593,
+      "skinnedMeshes": 2,
+      "skinnedVertices": 15593,
+      "bones": 53,
+      "materials": 2,
+      "textures": 2,
+      "mapAudit": {
+        "baseSRGB": 2,
+        "baseWrongColor": 0,
+        "dataLinear": 0,
+        "dataWrongColor": 0,
+        "imageReady": 2,
+        "imageMissing": 0,
+        "maxDims": [
+          2048,
+          2048
+        ]
+      }
+    },
+    "missingBones": [],
+    "environmentReady": true,
+    "floorReady": true,
+    "gpuTextureCount": 11,
+    "meshDraws": 11,
+    "renderedTriangles": 32070,
+    "webglErrors": [],
+    "renders": 29,
+    "viewport": [
+      368,
+      360
+    ],
+    "conceptLoaded": true
+  }
+}

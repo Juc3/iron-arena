@@ -1,0 +1,17 @@
+[
+  {
+    "file": "marshal-body-v6.glb",
+    "mesh_count": 2,
+    "defined_skins": 1,
+    "used_skins": 1,
+    "active_skinned_nodes": 2,
+    "skinned_primitives": 2,
+    "skinned_vertices": 15593,
+    "max_weight_sum_error": 1.2479722499847412e-07,
+    "invalid_joint_indices": 0,
+    "unweighted": 0,
+    "nonfinite": 0,
+    "errors": [],
+    "pass": true
+  }
+]

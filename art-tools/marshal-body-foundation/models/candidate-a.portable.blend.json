@@ -1,0 +1,32 @@
+{
+  "size": 3909312,
+  "sha256": "117d98f57ac330bc0ffd5b28509464f267701b825b262737fdc94d3de0b6d122",
+  "parts": [
+    {
+      "file": "candidate-a.portable.blend.part00",
+      "bytes": 786432,
+      "sha256": "5cf32fe62c1ddaa5b065e5ee95a3cbabe800ca81692e36e81cae7e58969db227"
+    },
+    {
+      "file": "candidate-a.portable.blend.part01",
+      "bytes": 786432,
+      "sha256": "2b77105fe772160166964df7031e8306a4c0efccfe722b216c4e17285176d41d"
+    },
+    {
+      "file": "candidate-a.portable.blend.part02",
+      "bytes": 786432,
+      "sha256": "2c4a03a7a0a553507eacf5242f82aa7290e40795e6bd863634090eb85d73768a"
+    },
+    {
+      "file": "candidate-a.portable.blend.part03",
+      "bytes": 786432,
+      "sha256": "fea33da15059d00540408b9c00a31f554a3af60cf8c0a53917b7d5d551891563"
+    },
+    {
+      "file": "candidate-a.portable.blend.part04",
+      "bytes": 763584,
+      "sha256": "3650e73b910b1c9c7675f70b1a9c7f6fc9a7ac213f0079ebf76a6506d69c1e3a"
+    }
+  ],
+  "note": "Portable packed Blender save; original authoring data retained with local asset paths normalized. Not byte identical to original .blend."
+}

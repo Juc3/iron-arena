@@ -1,0 +1,44 @@
+{
+  "role": "floor",
+  "source": "large_floor_tiles_02",
+  "url": "https://polyhaven.com/a/large_floor_tiles_02",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "physicalSizeMm": [
+    3000,
+    3000
+  ],
+  "sourceMaps": {
+    "Diffuse": {
+      "size": 557814,
+      "md5": "929f604bfe0f38041afdcf4676a9f777",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.jpg"
+    },
+    "nor_gl": {
+      "size": 5316133,
+      "md5": "f8390bb15ef35ebcd41b8c633f01f1a8",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.png"
+    },
+    "arm": {
+      "size": 193823,
+      "md5": "d2ec5504a81e01ede73517c3a7c0155e",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.jpg"
+    }
+  },
+  "derivedFiles": {
+    "eclipse-photo-floor-arm.webp": {
+      "sha256": "8892a27879a6ba499c022b359253631661bfe178bfcb9de7ebead49f4c9a92e3",
+      "bytes": 318904
+    },
+    "eclipse-photo-floor-normal.webp": {
+      "sha256": "08f2262a5e652b77f0d4e099c9e30ded66f826bd261cefde35755e814b18d7fd",
+      "bytes": 161108
+    },
+    "eclipse-photo-floor-color.webp": {
+      "sha256": "5ab74764cd481b84bcee89a5875439dd3b4bf282129e55f5d8d0a6bbe9fad073",
+      "bytes": 381316
+    }
+  },
+  "processing": "1K author-remapped rectangular staggered courses from Large Floor Tiles 02 scan; matching color/normal/ARM remap at measured mortar lines, neutral charcoal-grade and per-slab variation, stronger matched grout depth/AO, bounded wetness roughness; no copied light blobs. Original CC0 source map hashes retained."
+}

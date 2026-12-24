@@ -1,0 +1,2610 @@
+{
+  "asset": "studio-body-v2.glb",
+  "sha256": "e46a68070a72befe4ab9469f9ad5f3f3c559a0a30657f7b3a23b8ebd34104087",
+  "body": "Marshal_Studio_ContinuousAnatomy",
+  "height_m": 1.849999399353834,
+  "forward_sign": -1,
+  "bones": 53,
+  "mesh_structural": [
+    {
+      "mesh": "Marshal_ScanEyeFixed_L",
+      "vertices": 578,
+      "triangles": 1088,
+      "welded_vertices": 546,
+      "components": [
+        546
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "skin": true,
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "mesh": "Marshal_ScanEyeFixed_R",
+      "vertices": 578,
+      "triangles": 1088,
+      "welded_vertices": 546,
+      "components": [
+        546
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "skin": true,
+      "unweighted": 0,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "mesh": "Marshal_Studio_ContinuousAnatomy",
+      "vertices": 66298,
+      "triangles": 84680,
+      "welded_vertices": 42342,
+      "components": [
+        42342
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "skin": true,
+      "unweighted": 0,
+      "max_weight_sum_error": 1.3923272490501404e-07
+    }
+  ],
+  "poses": [
+    {
+      "pose": "bind",
+      "actual_angles_deg": {
+        "elbow_l": 11.983786318614458,
+        "elbow_r": 11.98377009691518,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 245,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 3.8959127974592386e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999990397968091,
+            1.0,
+            1.000011519283954,
+            1.0000752187986406
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999859321619363,
+            1.0000158118786364
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.4713146,
+              -0.191901,
+              3e-07
+            ],
+            [
+              0.4709689,
+              0.118854,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "relaxed",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 340,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.13557929790409767,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9636320905865424,
+            1.0,
+            1.025520983895763,
+            1.2455567395798832
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9399069425562269,
+            1.03815355182024
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.1748147,
+              3e-07
+            ],
+            [
+              0.3698944,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 95,
+          "new_pair_regions": {
+            "armR/torso": 18,
+            "armL/armL": 38,
+            "armR/armR": 28,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "left_raise",
+      "actual_angles_deg": {
+        "elbow_l": 24.999996711411363,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 291,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.42444794682405984,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9527895607849827,
+            1.0,
+            1.0638593521578816,
+            1.7392592694058875
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9252362892795096,
+            1.1056292544411583
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 18,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.3973857,
+              3e-07
+            ],
+            [
+              0.6860238,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 46,
+          "new_pair_regions": {
+            "armR/armR": 28,
+            "armR/torso": 18
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "right_raise",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 24.999996711411363,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 294,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.4244399291510928,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9519290973188328,
+            1.0,
+            1.0638776032860335,
+            1.7112050930168372
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9249737239876505,
+            1.1054805254014308
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 19,
+          "finite": true,
+          "bounds": [
+            [
+              -0.6858966,
+              -0.3975597,
+              3e-07
+            ],
+            [
+              0.3698944,
+              0.1191936,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 49,
+          "new_pair_regions": {
+            "armL/armL": 38,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "left_flex_60",
+      "actual_angles_deg": {
+        "elbow_l": 59.99998800927377,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 291,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.6013201931527814,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9315888686322348,
+            1.0,
+            1.055834005368432,
+            1.6971619057044596
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.8941155537716258,
+            1.07875466900616
+          ],
+          "edge_count_below_half": 30,
+          "edge_count_above_1p5": 14,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.5725948,
+              3e-07
+            ],
+            [
+              0.3539392,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 46,
+          "new_pair_regions": {
+            "armR/armR": 28,
+            "armR/torso": 18
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "left_flex_90",
+      "actual_angles_deg": {
+        "elbow_l": 90.00000250447816,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 353,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 62,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.7862176695333741,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9247779738165354,
+            1.0,
+            1.0610324225310255,
+            1.8222865263743675
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.8877084620052165,
+            1.0870854558091199
+          ],
+          "edge_count_below_half": 70,
+          "edge_count_above_1p5": 32,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.5382386,
+              3e-07
+            ],
+            [
+              0.3336642,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 108,
+          "new_pair_regions": {
+            "armL/armL": 62,
+            "armR/torso": 18,
+            "armR/armR": 28
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "left_flex_120",
+      "actual_angles_deg": {
+        "elbow_l": 120.00000333930423,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 399,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 108,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.8994660315891834,
+          "edge_ratio_p01_p50_p99_max": [
+            0.928408571005732,
+            1.0,
+            1.076493502662968,
+            1.9261837983038916
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.8970638449409579,
+            1.101872393157778
+          ],
+          "edge_count_below_half": 30,
+          "edge_count_above_1p5": 36,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.4156895,
+              3e-07
+            ],
+            [
+              0.3666944,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 154,
+          "new_pair_regions": {
+            "armL/armL": 108,
+            "armR/torso": 18,
+            "armR/armR": 28
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "right_flex_90",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 89.99998201391065,
+        "knee_l": 8.141262764216917,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 359,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "armR/armR": 65,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.786059557421887,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9256994811597548,
+            1.0,
+            1.062944039162262,
+            1.8193928294028898
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.8869453293210189,
+            1.0874685291518276
+          ],
+          "edge_count_below_half": 70,
+          "edge_count_above_1p5": 34,
+          "finite": true,
+          "bounds": [
+            [
+              -0.3333322,
+              -0.5384812,
+              3e-07
+            ],
+            [
+              0.3698944,
+              0.1191936,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 114,
+          "new_pair_regions": {
+            "armR/armR": 65,
+            "armL/armL": 38,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "knee_45",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 44.99988172392861,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 340,
+          "pair_regions": {
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.1958709741398197,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9281478096699091,
+            1.0,
+            1.0677571886744703,
+            1.5941216100229019
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.8848310355014742,
+            1.0821425179679798
+          ],
+          "edge_count_below_half": 9,
+          "edge_count_above_1p5": 2,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.2504773,
+              4e-07
+            ],
+            [
+              0.3698944,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 95,
+          "new_pair_regions": {
+            "armR/torso": 18,
+            "armL/armL": 38,
+            "armR/armR": 28,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "knee_90",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 89.99984541012725,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 388,
+          "pair_regions": {
+            "legL/legL": 48,
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.3704455022768812,
+          "edge_ratio_p01_p50_p99_max": [
+            0.9036351511626204,
+            1.0,
+            1.1344720540479794,
+            2.148735470529943
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.827691187815529,
+            1.1390229551437252
+          ],
+          "edge_count_below_half": 55,
+          "edge_count_above_1p5": 91,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.3617153,
+              4e-07
+            ],
+            [
+              0.3698944,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 143,
+          "new_pair_regions": {
+            "legL/legL": 48,
+            "armR/torso": 18,
+            "armL/armL": 38,
+            "armR/armR": 28,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "knee_115",
+      "actual_angles_deg": {
+        "elbow_l": 12.000009725440531,
+        "elbow_r": 11.999992649967606,
+        "knee_l": 114.99994969701805,
+        "knee_r": 8.141262764216917
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.7189804
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 1.2013700229374393e-07,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.7189804
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7446252
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 410,
+          "pair_regions": {
+            "legL/legL": 70,
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "armL/armL": 38,
+            "armL/torso": 11,
+            "armR/armR": 28,
+            "armR/torso": 18,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.44488992082160533,
+          "edge_ratio_p01_p50_p99_max": [
+            0.8929760183486006,
+            1.0,
+            1.1814482397882482,
+            2.4524047967776768
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.7958913898643816,
+            1.188763780442346
+          ],
+          "edge_count_below_half": 70,
+          "edge_count_above_1p5": 125,
+          "finite": true,
+          "bounds": [
+            [
+              -0.369958,
+              -0.3848417,
+              4e-07
+            ],
+            [
+              0.3698944,
+              0.1198821,
+              1.8499999
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 165,
+          "new_pair_regions": {
+            "armR/torso": 18,
+            "armL/armL": 38,
+            "armR/armR": 28,
+            "legL/legL": 70,
+            "armL/torso": 11
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "crouch",
+      "actual_angles_deg": {
+        "elbow_l": 45.00000125223908,
+        "elbow_r": 44.999987591860744,
+        "knee_l": 94.99986490146757,
+        "knee_r": 94.99986490146757
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 0.28904831052440527,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.429932
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.4555768
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 0.28904831052440527,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.429932
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.4555768
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 361,
+          "pair_regions": {
+            "legL/legL": 55,
+            "legR/legR": 61,
+            "footL/footL": 109,
+            "footR/footR": 113,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.466976683418901,
+          "edge_ratio_p01_p50_p99_max": [
+            0.7701907800320349,
+            1.0,
+            1.2056666650832744,
+            2.8813547454277533
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.6158690155724811,
+            1.255057200093287
+          ],
+          "edge_count_below_half": 135,
+          "edge_count_above_1p5": 197,
+          "finite": true,
+          "bounds": [
+            [
+              -0.381899,
+              -0.5867193,
+              4e-07
+            ],
+            [
+              0.3820392,
+              0.1142295,
+              1.5609515
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 116,
+          "new_pair_regions": {
+            "legL/legL": 55,
+            "legR/legR": 61
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    },
+    {
+      "pose": "stride",
+      "actual_angles_deg": {
+        "elbow_l": 16.99999421206136,
+        "elbow_r": 34.99999983559887,
+        "knee_l": 16.999958353568218,
+        "knee_r": 34.99996226955844
+      },
+      "meshes": [
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 0.039824486498195005,
+          "edge_ratio_p01_p50_p99_max": [
+            0.99999241929159,
+            1.0,
+            1.0000067166281068,
+            1.0000113953377119
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999902987393666,
+            1.000010889232981
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              0.0222923,
+              -0.1428018,
+              1.6791558
+            ],
+            [
+              0.0479113,
+              -0.1172913,
+              1.7048006
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 0,
+          "pair_regions": {},
+          "max_motion_m": 0.039824486498195005,
+          "edge_ratio_p01_p50_p99_max": [
+            0.999992975496395,
+            1.0,
+            1.0000058336048154,
+            1.0000100227512951
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.9999894166713498,
+            1.0000092960005031
+          ],
+          "edge_count_below_half": 0,
+          "edge_count_above_1p5": 0,
+          "finite": true,
+          "bounds": [
+            [
+              -0.0479077,
+              -0.1428209,
+              1.6791558
+            ],
+            [
+              -0.0222814,
+              -0.1172874,
+              1.7048006
+            ]
+          ],
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "new_pairs_vs_bind": 0,
+          "new_pair_regions": {}
+        },
+        {
+          "self_nonadjacent_pairs": 279,
+          "pair_regions": {
+            "footR/footR": 113,
+            "footL/footL": 109,
+            "armL/armL": 34,
+            "headneck/headneck": 23
+          },
+          "max_motion_m": 0.5395677529336934,
+          "edge_ratio_p01_p50_p99_max": [
+            0.8448584674941277,
+            1.0,
+            1.166685422311065,
+            1.8320663720278199
+          ],
+          "triangle_area_ratio_p01_p99": [
+            0.7826215924000476,
+            1.1923172240515147
+          ],
+          "edge_count_below_half": 25,
+          "edge_count_above_1p5": 28,
+          "finite": true,
+          "bounds": [
+            [
+              -0.3544249,
+              -0.4964066,
+              4e-07
+            ],
+            [
+              0.4010864,
+              0.6020101,
+              1.8101753
+            ]
+          ],
+          "mesh": "Marshal_Studio_ContinuousAnatomy",
+          "new_pairs_vs_bind": 34,
+          "new_pair_regions": {
+            "armL/armL": 34
+          }
+        }
+      ],
+      "body_other_crossings": [
+        {
+          "mesh": "Marshal_ScanEyeFixed_L",
+          "body_cross_pairs": 336,
+          "regions": {
+            "headneck/headneck": 336
+          }
+        },
+        {
+          "mesh": "Marshal_ScanEyeFixed_R",
+          "body_cross_pairs": 328,
+          "regions": {
+            "headneck/headneck": 328
+          }
+        }
+      ]
+    }
+  ],
+  "bind_joint_landmarks": {
+    "Root": {
+      "head": [
+        0.0,
+        0.0,
+        0.0063273
+      ],
+      "tail": [
+        0.0,
+        0.99026,
+        0.0063273
+      ],
+      "length_m": 0.990260016656731,
+      "head_height_fraction": 0.003419972385689289
+    },
+    "pelvis": {
+      "head": [
+        -0.0,
+        0.0032027,
+        0.9965821
+      ],
+      "tail": [
+        0.0,
+        0.0170809,
+        1.0830538
+      ],
+      "length_m": 0.08757834438921573,
+      "head_height_fraction": 0.5386929882967989
+    },
+    "spine_01": {
+      "head": [
+        0.0,
+        0.0170809,
+        1.0830538
+      ],
+      "tail": [
+        0.0,
+        0.0330942,
+        1.1898096
+      ],
+      "length_m": 0.10795004919620284,
+      "head_height_fraction": 0.585434482624486
+    },
+    "spine_02": {
+      "head": [
+        0.0,
+        0.0330942,
+        1.1898094
+      ],
+      "tail": [
+        0.0,
+        0.0298915,
+        1.3008351
+      ],
+      "length_m": 0.11107187521972174,
+      "head_height_fraction": 0.6431402388090492
+    },
+    "spine_03": {
+      "head": [
+        0.0,
+        0.0298915,
+        1.300835
+      ],
+      "tail": [
+        0.0,
+        0.0166312,
+        1.5405403
+      ],
+      "length_m": 0.24007182072102592,
+      "head_height_fraction": 0.7031540809010516
+    },
+    "neck_01": {
+      "head": [
+        0.0,
+        0.0160133,
+        1.5517104
+      ],
+      "tail": [
+        0.0,
+        -0.0224186,
+        1.6381822
+      ],
+      "length_m": 0.09462760396874235,
+      "head_height_fraction": 0.8387624242879721
+    },
+    "head": {
+      "head": [
+        0.0,
+        -0.0224187,
+        1.6381823
+      ],
+      "tail": [
+        0.0,
+        -0.028389,
+        1.7326213
+      ],
+      "length_m": 0.09462755983362248,
+      "head_height_fraction": 0.8855040152718713
+    },
+    "clavicle_l": {
+      "head": [
+        0.0202836,
+        -0.009608,
+        1.5367647
+      ],
+      "tail": [
+        0.1974978,
+        0.0181484,
+        1.4769815
+      ],
+      "length_m": 0.18907500230124683,
+      "head_height_fraction": 0.8306837047683494
+    },
+    "upperarm_l": {
+      "head": [
+        0.1974977,
+        0.0181484,
+        1.4769815
+      ],
+      "tail": [
+        0.2989155,
+        0.0064053,
+        1.2581327
+      ],
+      "length_m": 0.24149177787529577,
+      "head_height_fraction": 0.7983684400650102
+    },
+    "lowerarm_l": {
+      "head": [
+        0.2989155,
+        0.0064053,
+        1.2581327
+      ],
+      "tail": [
+        0.396063,
+        -0.0619182,
+        1.0051221
+      ],
+      "length_m": 0.27949975971144847,
+      "head_height_fraction": 0.6800717397647414
+    },
+    "hand_l": {
+      "head": [
+        0.3960631,
+        -0.0619182,
+        1.0051219
+      ],
+      "tail": [
+        0.4152745,
+        -0.0843315,
+        0.9564531
+      ],
+      "length_m": 0.05692174941243316,
+      "head_height_fraction": 0.5433091278929398
+    },
+    "index_01_l": {
+      "head": [
+        0.4184817,
+        -0.1483902,
+        0.9239878
+      ],
+      "tail": [
+        0.4366302,
+        -0.1579982,
+        0.8769342
+      ],
+      "length_m": 0.0513393292420284,
+      "head_height_fraction": 0.499452821496395
+    },
+    "index_02_l": {
+      "head": [
+        0.4366302,
+        -0.1579982,
+        0.8769342
+      ],
+      "tail": [
+        0.4462382,
+        -0.1590658,
+        0.8442724
+      ],
+      "length_m": 0.03406244512028585,
+      "head_height_fraction": 0.4740184480948783
+    },
+    "index_03_l": {
+      "head": [
+        0.4462383,
+        -0.1590658,
+        0.8442724
+      ],
+      "tail": [
+        0.4555164,
+        -0.155973,
+        0.8116442
+      ],
+      "length_m": 0.03406239403660136,
+      "head_height_fraction": 0.45636338548664024
+    },
+    "middle_01_l": {
+      "head": [
+        0.4291573,
+        -0.1184986,
+        0.9229202
+      ],
+      "tail": [
+        0.4494409,
+        -0.124904,
+        0.8769342
+      ],
+      "length_m": 0.05066725335502944,
+      "head_height_fraction": 0.49887575169142917
+    },
+    "middle_02_l": {
+      "head": [
+        0.4494409,
+        -0.124904,
+        0.8769342
+      ],
+      "tail": [
+        0.4558463,
+        -0.1281067,
+        0.8397672
+      ],
+      "length_m": 0.03785065586418478,
+      "head_height_fraction": 0.4740184480948783
+    },
+    "middle_03_l": {
+      "head": [
+        0.4558462,
+        -0.1281066,
+        0.8397673
+      ],
+      "tail": [
+        0.4588175,
+        -0.1310779,
+        0.8021507
+      ],
+      "length_m": 0.03785064153117839,
+      "head_height_fraction": 0.4539282288790289
+    },
+    "ring_01_l": {
+      "head": [
+        0.4334275,
+        -0.0928773,
+        0.9239878
+      ],
+      "tail": [
+        0.4526435,
+        -0.0950124,
+        0.8791505
+      ],
+      "length_m": 0.04882823556183427,
+      "head_height_fraction": 0.499452821496395
+    },
+    "ring_02_l": {
+      "head": [
+        0.4526435,
+        -0.0950124,
+        0.8791505
+      ],
+      "tail": [
+        0.461184,
+        -0.0982151,
+        0.8476512
+      ],
+      "length_m": 0.03279336014656526,
+      "head_height_fraction": 0.4752164374063653
+    },
+    "ring_03_l": {
+      "head": [
+        0.4611841,
+        -0.0982151,
+        0.8476512
+      ],
+      "tail": [
+        0.4653536,
+        -0.1023847,
+        0.8153924
+      ],
+      "length_m": 0.0327933767454267,
+      "head_height_fraction": 0.45818980127045483
+    },
+    "pinky_01_l": {
+      "head": [
+        0.4291573,
+        -0.0661884,
+        0.9293257
+      ],
+      "tail": [
+        0.4473058,
+        -0.0651209,
+        0.8887585
+      ],
+      "length_m": 0.04445446404885755,
+      "head_height_fraction": 0.5023381705212242
+    },
+    "pinky_02_l": {
+      "head": [
+        0.4473057,
+        -0.0651209,
+        0.8887585
+      ],
+      "tail": [
+        0.4558461,
+        -0.0651209,
+        0.854409
+      ],
+      "length_m": 0.03539529724722179,
+      "head_height_fraction": 0.4804099689948457
+    },
+    "pinky_03_l": {
+      "head": [
+        0.4558462,
+        -0.0651209,
+        0.854409
+      ],
+      "tail": [
+        0.4589999,
+        -0.0698515,
+        0.8194734
+      ],
+      "length_m": 0.03539526394602701,
+      "head_height_fraction": 0.46184266505682137
+    },
+    "thumb_01_l": {
+      "head": [
+        0.3928604,
+        -0.1120933,
+        0.9784333
+      ],
+      "tail": [
+        0.3843199,
+        -0.1451875,
+        0.9474741
+      ],
+      "length_m": 0.0461154572159243,
+      "head_height_fraction": 0.5288828016123798
+    },
+    "thumb_02_l": {
+      "head": [
+        0.3843199,
+        -0.1451875,
+        0.9474741
+      ],
+      "tail": [
+        0.3875226,
+        -0.1633359,
+        0.9271905
+      ],
+      "length_m": 0.02740523787899256,
+      "head_height_fraction": 0.5121480994557444
+    },
+    "thumb_03_l": {
+      "head": [
+        0.3875225,
+        -0.1633359,
+        0.9271904
+      ],
+      "tail": [
+        0.3952143,
+        -0.1825654,
+        0.9092429
+      ],
+      "length_m": 0.027405255617381222,
+      "head_height_fraction": 0.5011839342550805
+    },
+    "clavicle_r": {
+      "head": [
+        -0.0202836,
+        -0.009608,
+        1.5367647
+      ],
+      "tail": [
+        -0.1974977,
+        0.0181484,
+        1.4769816
+      ],
+      "length_m": 0.18907480481224234,
+      "head_height_fraction": 0.8306837047683494
+    },
+    "upperarm_r": {
+      "head": [
+        -0.1974976,
+        0.0181485,
+        1.4769814
+      ],
+      "tail": [
+        -0.2989153,
+        0.0064053,
+        1.2581327
+      ],
+      "length_m": 0.24149162063087326,
+      "head_height_fraction": 0.7983683756275354
+    },
+    "lowerarm_r": {
+      "head": [
+        -0.2989154,
+        0.0064053,
+        1.2581326
+      ],
+      "tail": [
+        -0.3960629,
+        -0.0619182,
+        1.0051219
+      ],
+      "length_m": 0.27949979303249745,
+      "head_height_fraction": 0.6800716753272668
+    },
+    "hand_r": {
+      "head": [
+        -0.396063,
+        -0.0619182,
+        1.0051219
+      ],
+      "tail": [
+        -0.4152744,
+        -0.0843315,
+        0.9564531
+      ],
+      "length_m": 0.05692179900806846,
+      "head_height_fraction": 0.5433091278929398
+    },
+    "index_01_r": {
+      "head": [
+        -0.4184816,
+        -0.1483902,
+        0.9239879
+      ],
+      "tail": [
+        -0.4366301,
+        -0.1579982,
+        0.8769343
+      ],
+      "length_m": 0.051339196305794546,
+      "head_height_fraction": 0.49945285371513237
+    },
+    "index_02_r": {
+      "head": [
+        -0.4366302,
+        -0.1579982,
+        0.8769343
+      ],
+      "tail": [
+        -0.4462382,
+        -0.1590658,
+        0.8442726
+      ],
+      "length_m": 0.034062322189558236,
+      "head_height_fraction": 0.474018512532353
+    },
+    "index_03_r": {
+      "head": [
+        -0.4462382,
+        -0.1590658,
+        0.8442724
+      ],
+      "tail": [
+        -0.4555163,
+        -0.155973,
+        0.8116443
+      ],
+      "length_m": 0.03406231833962182,
+      "head_height_fraction": 0.45636341770537764
+    },
+    "middle_01_r": {
+      "head": [
+        -0.4291571,
+        -0.1184986,
+        0.9229202
+      ],
+      "tail": [
+        -0.4494407,
+        -0.124904,
+        0.8769342
+      ],
+      "length_m": 0.050667241579601445,
+      "head_height_fraction": 0.49887575169142917
+    },
+    "middle_02_r": {
+      "head": [
+        -0.4494406,
+        -0.1249039,
+        0.8769342
+      ],
+      "tail": [
+        -0.455846,
+        -0.1281066,
+        0.8397672
+      ],
+      "length_m": 0.03785065586418478,
+      "head_height_fraction": 0.4740184480948783
+    },
+    "middle_03_r": {
+      "head": [
+        -0.4558459,
+        -0.1281066,
+        0.8397673
+      ],
+      "tail": [
+        -0.4588172,
+        -0.1310779,
+        0.8021506
+      ],
+      "length_m": 0.03785064153117839,
+      "head_height_fraction": 0.4539281966602915
+    },
+    "ring_01_r": {
+      "head": [
+        -0.4334274,
+        -0.0928773,
+        0.9239878
+      ],
+      "tail": [
+        -0.4526434,
+        -0.0950124,
+        0.8791504
+      ],
+      "length_m": 0.04882836847971024,
+      "head_height_fraction": 0.499452821496395
+    },
+    "ring_02_r": {
+      "head": [
+        -0.4526434,
+        -0.0950124,
+        0.8791506
+      ],
+      "tail": [
+        -0.4611838,
+        -0.0982151,
+        0.8476513
+      ],
+      "length_m": 0.0327933026121008,
+      "head_height_fraction": 0.4752164696251027
+    },
+    "ring_03_r": {
+      "head": [
+        -0.4611838,
+        -0.0982151,
+        0.8476513
+      ],
+      "tail": [
+        -0.4653534,
+        -0.1023847,
+        0.8153925
+      ],
+      "length_m": 0.032793317227999864,
+      "head_height_fraction": 0.45818983348919223
+    },
+    "pinky_01_r": {
+      "head": [
+        -0.4291571,
+        -0.0661884,
+        0.9293256
+      ],
+      "tail": [
+        -0.4473055,
+        -0.0651208,
+        0.8887585
+      ],
+      "length_m": 0.04445439694322626,
+      "head_height_fraction": 0.5023381383024867
+    },
+    "pinky_02_r": {
+      "head": [
+        -0.4473055,
+        -0.0651208,
+        0.8887586
+      ],
+      "tail": [
+        -0.455846,
+        -0.0651208,
+        0.8544091
+      ],
+      "length_m": 0.035395297247222575,
+      "head_height_fraction": 0.48041000121358307
+    },
+    "pinky_03_r": {
+      "head": [
+        -0.455846,
+        -0.0651208,
+        0.8544091
+      ],
+      "tail": [
+        -0.4589997,
+        -0.0698515,
+        0.8194734
+      ],
+      "length_m": 0.03539526128655524,
+      "head_height_fraction": 0.46184269727555877
+    },
+    "thumb_01_r": {
+      "head": [
+        -0.3928603,
+        -0.1120933,
+        0.9784332
+      ],
+      "tail": [
+        -0.3843198,
+        -0.1451876,
+        0.947474
+      ],
+      "length_m": 0.04611554998869578,
+      "head_height_fraction": 0.5288827693936424
+    },
+    "thumb_02_r": {
+      "head": [
+        -0.3843198,
+        -0.1451875,
+        0.9474741
+      ],
+      "tail": [
+        -0.3875225,
+        -0.1633359,
+        0.9271906
+      ],
+      "length_m": 0.02740516460223448,
+      "head_height_fraction": 0.5121481316744817
+    },
+    "thumb_03_r": {
+      "head": [
+        -0.3875225,
+        -0.1633359,
+        0.9271905
+      ],
+      "tail": [
+        -0.3952143,
+        -0.1825654,
+        0.9092431
+      ],
+      "length_m": 0.027405184995627274,
+      "head_height_fraction": 0.5011840309112925
+    },
+    "thigh_l": {
+      "head": [
+        0.0992827,
+        0.0138782,
+        0.9762984
+      ],
+      "tail": [
+        0.1291743,
+        0.0010672,
+        0.5807254
+      ],
+      "length_m": 0.396907549863904,
+      "head_height_fraction": 0.527728823096135
+    },
+    "calf_l": {
+      "head": [
+        0.1291742,
+        0.0010672,
+        0.5807254
+      ],
+      "tail": [
+        0.1846875,
+        0.051242,
+        0.1031865
+      ],
+      "length_m": 0.48336593056242966,
+      "head_height_fraction": 0.3139054996293546
+    },
+    "foot_l": {
+      "head": [
+        0.1846875,
+        0.051242,
+        0.1031866
+      ],
+      "tail": [
+        0.2401998,
+        -0.0736618,
+        0.0367364
+      ],
+      "length_m": 0.15198095080364693,
+      "head_height_fraction": 0.055776337832927604
+    },
+    "ball_l": {
+      "head": [
+        0.2401998,
+        -0.0736618,
+        0.0367365
+      ],
+      "tail": [
+        0.3120922,
+        -0.2062143,
+        0.0177745
+      ],
+      "length_m": 0.15198112755487628,
+      "head_height_fraction": 0.019857340904034213
+    },
+    "thigh_r": {
+      "head": [
+        -0.0992827,
+        0.0138782,
+        0.9762984
+      ],
+      "tail": [
+        -0.1291742,
+        0.0010672,
+        0.5807254
+      ],
+      "length_m": 0.3969075479757473,
+      "head_height_fraction": 0.527728823096135
+    },
+    "calf_r": {
+      "head": [
+        -0.1291742,
+        0.0010672,
+        0.5807254
+      ],
+      "tail": [
+        -0.1846875,
+        0.051242,
+        0.1031866
+      ],
+      "length_m": 0.48336583735616284,
+      "head_height_fraction": 0.31390553184809195
+    },
+    "foot_r": {
+      "head": [
+        -0.1846875,
+        0.051242,
+        0.1031866
+      ],
+      "tail": [
+        -0.2401998,
+        -0.0736618,
+        0.0367365
+      ],
+      "length_m": 0.1519809102063691,
+      "head_height_fraction": 0.05577635796963846
+    },
+    "ball_r": {
+      "head": [
+        -0.2401998,
+        -0.0736618,
+        0.0367365
+      ],
+      "tail": [
+        -0.3120922,
+        -0.2062142,
+        0.0177745
+      ],
+      "length_m": 0.15198103764731563,
+      "head_height_fraction": 0.019857348958718556
+    }
+  },
+  "torso_width_depth_m": {
+    "0.49": [
+      0.3920813649892807,
+      0.2523632049560547
+    ],
+    "0.55": [
+      0.3413649797439575,
+      0.25131190568208694
+    ],
+    "0.6": [
+      0.31771886348724365,
+      0.22611986100673676
+    ],
+    "0.65": [
+      0.31487664580345154,
+      0.2366916760802269
+    ],
+    "0.7": [
+      0.4985954910516739,
+      0.2513207346200943
+    ],
+    "0.75": [
+      0.49936819076538086,
+      0.2633724734187126
+    ],
+    "0.8": [
+      0.4989173859357834,
+      0.21467465162277222
+    ]
+  },
+  "ratios": {
+    "shoulder_joint_span_over_height": 0.21351105930250566,
+    "hip_joint_span_over_height": 0.10733262924788683,
+    "left_arm_chain_over_height": 0.31238566196347434,
+    "left_leg_chain_over_height": 0.47582365742053473,
+    "forearm_upperarm_ratio": 1.15738830601421,
+    "calf_thigh_ratio": 1.2178300229566594
+  }
+}

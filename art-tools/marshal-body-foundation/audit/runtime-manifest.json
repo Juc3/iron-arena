@@ -1,0 +1,97 @@
+[
+  {
+    "path": "assets/HDR-SOURCES.md",
+    "sha256": "7f6eca6ea025e566b4fc5c7e03b74a0c1041f6e9af468416833db7525f1e9eca",
+    "size": 2093
+  },
+  {
+    "path": "assets/candidate-a.glb",
+    "sha256": "48a1347b408042d091c9c12c62d881e355887a5c282f9706eb06da6dfbd835f8",
+    "size": 4054392
+  },
+  {
+    "path": "assets/candidate-b.glb",
+    "sha256": "e46a68070a72befe4ab9469f9ad5f3f3c559a0a30657f7b3a23b8ebd34104087",
+    "size": 5360692
+  },
+  {
+    "path": "assets/candidates.json",
+    "sha256": "033cb83c1d90ce40a52ba8bd85312fd9fa4cfcdff5325040af852fad6f07de0b",
+    "size": 358
+  },
+  {
+    "path": "assets/concept.png",
+    "sha256": "0003a4f396f549f7d2fafdaa4d173bf81dec6bbe09f8d86a1b682fbf53734f96",
+    "size": 2947539
+  },
+  {
+    "path": "assets/studio-floor-color.webp",
+    "sha256": "5ab74764cd481b84bcee89a5875439dd3b4bf282129e55f5d8d0a6bbe9fad073",
+    "size": 381316
+  },
+  {
+    "path": "assets/studio-floor-normal.webp",
+    "sha256": "08f2262a5e652b77f0d4e099c9e30ded66f826bd261cefde35755e814b18d7fd",
+    "size": 161108
+  },
+  {
+    "path": "assets/studio-floor-source.json",
+    "sha256": "4a7222c2e163e71e39ddcfa6850ad1d01ca1b89bc2079135831c141c1c86e082",
+    "size": 1695
+  },
+  {
+    "path": "assets/studio.hdr",
+    "sha256": "ce8235e4b1b10b620120ceeb32eb3e80af15ea29b09a8625a4bdae647dff328d",
+    "size": 1158432
+  },
+  {
+    "path": "index.html",
+    "sha256": "62c5d22996a1f237c6bddf6eccff8b44979fd7d6c4307b5392c6cea5d980c365",
+    "size": 4881
+  },
+  {
+    "path": "poses.js",
+    "sha256": "79cf7fd7214f812d54a1989dfa7be3d4e5f6832edd46d3cb9e1c3f3053df5244",
+    "size": 4887
+  },
+  {
+    "path": "preview.js",
+    "sha256": "8329e1df5dc06060d3512a9af13ed02308b4de571d8476af7f7a192d51ad0412",
+    "size": 21160
+  },
+  {
+    "path": "style.css",
+    "sha256": "dbf4293824356119ef0ce83dc308d3bc29d22d00e8cb01d4c9a327d28607f067",
+    "size": 8874
+  },
+  {
+    "path": "vendor/LICENSE-three.txt",
+    "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "size": 1081
+  },
+  {
+    "path": "vendor/addons/loaders/GLTFLoader.js",
+    "sha256": "010a8c951743eb55c1e26e1c71e43162c5d49c571909fe8ea02ac7cb88c7a077",
+    "size": 114759
+  },
+  {
+    "path": "vendor/addons/loaders/HDRLoader.js",
+    "sha256": "c49efc9e6d26afecf9048c278e554106e080b01612399e98ac6dda8de8ffaa3b",
+    "size": 12476
+  },
+  {
+    "path": "vendor/addons/utils/BufferGeometryUtils.js",
+    "sha256": "a3c7f0ca98f311efc1909cb44268394ddc91ed7e026a2bf57e1e47b7f0c75e4a",
+    "size": 35559
+  },
+  {
+    "path": "vendor/three.core.min.js",
+    "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "size": 381124
+  },
+  {
+    "path": "vendor/three.module.min.js",
+    "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+    "size": 338908
+  }
+]
