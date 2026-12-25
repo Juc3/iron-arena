@@ -183,3 +183,7 @@ The [historical test build log](CHANGELOG.md#december-21-2026-test-build-log) in
 ### Marshal body remake after visual feedback
 
 [Anatomy-first new model, sources and same-camera comparison](https://github.com/Juc3/iron-arena/tree/lab/marshal-anatomy-redo/art-tools/marshal) — replaces the prior rounded character body in the isolated viewer only. No gameplay replacement or version bump.
+
+## Referenced Tools
+
+See [Referenced Tools](REFERENCED_TOOLS.md) for the license-aware rendering, character, asset and animation source index. Referenced does not mean installed or approved for release.
