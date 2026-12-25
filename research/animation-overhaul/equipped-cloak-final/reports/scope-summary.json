@@ -1,0 +1,45 @@
+{
+  "blend-phase-sunken-crown-forward-roll-all-audit.json": {
+    "samples": 79,
+    "propPairsBefore": 40173,
+    "propPairsAfter": 0,
+    "minClothFloorM": 0.026264064013957977,
+    "bodyOrAccessoryCountBefore": 21093,
+    "bodyOrAccessoryCountAfter": 21093,
+    "bodyOrAccessoryPerSampleCountExact": true
+  },
+  "blend-phase-yaw60-sunken-crown-forward-roll-all-audit.json": {
+    "samples": 79,
+    "propPairsBefore": 40171,
+    "propPairsAfter": 0,
+    "minClothFloorM": 0.02626384235918522,
+    "bodyOrAccessoryCountBefore": 21093,
+    "bodyOrAccessoryCountAfter": 21093,
+    "bodyOrAccessoryPerSampleCountExact": true
+  },
+  "blend-phase-accessory-sunken-crown-forward-roll-all-audit.json": {
+    "samples": 158,
+    "propPairsBefore": 80344,
+    "propPairsAfter": 0,
+    "minClothFloorM": 0.02626384235918522,
+    "bodyOrAccessoryCountBefore": 0,
+    "bodyOrAccessoryCountAfter": 0,
+    "bodyOrAccessoryPerSampleCountExact": true
+  },
+  "independentCritical": {
+    "samples": 4,
+    "propNoncollarBodyWithinPanelOffSeamOutOfJoinCollarPairs": 0,
+    "originalMountAuthority": true,
+    "collarPairsExactEachFrame": 267,
+    "pinHem": 0,
+    "minFloorM": 0.026264,
+    "maxUpperP95IncrementalStretch": 1.213,
+    "maxUpperEdgeFactor": 1.303,
+    "existingCenterSeamTotal": 2626,
+    "v2CenterSeamTotal": 2620,
+    "maxThicknessFactor": 1.68,
+    "maxLocalAdjacentDeltaM": 0.02188,
+    "releaseQualified": false,
+    "sourceSummarySHA256": "c3ae9935dcffb6f85e9feb857d0b6395c761d2ec7a670e78cfe1e5135173c62b"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "schema": "raw-qualified-shared-cloak-movement-v1",
+  "scope": "Private exact Sunken forward0 source-local inner cloak, 79 measured native/mid phase maps, anticipatory/recovery only outside actual contact, continuous common map interpolation. Not released pending exact independent/replay/material QA.",
+  "samples": 79,
+  "index": [
+    {
+      "fi": 0,
+      "sha256": "8254a795ba26834c046ecdb73c669a996c10ad3c645ebae242d4bb8c4cda75e1",
+      "rollU": 0.024509803921568624
+    },
+    {
+      "fi": 1,
+      "sha256": "7b887d7260e34cf75ecc6a71f8bdf4b6b152fdf5f2ba233111cf20b70efe53b0",
+      "rollU": 0.036764705882352935
+    },
+    {
+      "fi": 2,
+      "sha256": "5970e3e727c576a2cb28306a29760eaac06fd5d631b2b9768987fcd3786b9c83",
+      "rollU": 0.04901960784313725
+    },
+    {
+      "fi": 3,
+      "sha256": "32bb3b3660c0cb56ff2e815d6777c9bbea1bf00c5905b4ef9b2a13253e044ec6",
+      "rollU": 0.061274509803921566
+    },
+    {
+      "fi": 4,
+      "sha256": "436f15ddcd510c185af87301b9d4a547fd4c9ef182a4a93603f1197e9f058d8d",
+      "rollU": 0.07352941176470588
+    },
+    {
+      "fi": 5,
+      "sha256": "b18461327ff0f390f258900478121c8fbad2e756aca8b7bac29decceb18d46ca",
+      "rollU": 0.0857843137254902
+    },
+    {
+      "fi": 6,
+      "sha256": "8b73af1c7846160c5ad61b5b95c0b959cb21bc99e02c268da938041de15f117e",
+      "rollU": 0.0980392156862745
+    },
+    {
+      "fi": 7,
+      "sha256": "a81f357befbc38593dd8eba9b4160876947ed69999bd6bba10fdf7b1e9f47a8b",
+      "rollU": 0.1102941176470588
+    },
+    {
+      "fi": 8,
+      "sha256": "365d5d1b201100c635f895dbd8ecc568763b0be1bb66739c70019843133e6531",
+      "rollU": 0.12254901960784312
+    },
+    {
+      "fi": 9,
+      "sha256": "d2ae89029b0112b0c109d1467e24b7e46f6f16f3d07c5da06c6d1e77005db2f9",
+      "rollU": 0.13480392156862742
+    },
+    {
+      "fi": 10,
+      "sha256": "2094f777126f1a76de5643cba770c194a3bd39bfa96e5ded7f82c33098cc7cc1",
+      "rollU": 0.14705882352941174
+    },
+    {
+      "fi": 11,
+      "sha256": "fa7132a9af10c86c8225a2dabf83567afafb624b2a10ac110fcbeb653567139c",
+      "rollU": 0.15931372549019607
+    },
+    {
+      "fi": 12,
+      "sha256": "20e5ca6dc59af1d88549b0567efc72de5ce10cf1504d682a8be79216fd9dd62d",
+      "rollU": 0.17156862745098037
+    },
+    {
+      "fi": 13,
+      "sha256": "3b46e359ce746a3a41f13d2daa6e2ca2aaa24fd1026926ac1ee1a451046315ad",
+      "rollU": 0.18382352941176466
+    },
+    {
+      "fi": 14,
+      "sha256": "4142fbcd2688b89f472c3405a025782ed2e314c4eb03759060abc0b0bd9fef32",
+      "rollU": 0.196078431372549
+    },
+    {
+      "fi": 15,
+      "sha256": "c78fd2cc92ea1410244ad31547692efac934154e71b27475c85bc91754d46cb0",
+      "rollU": 0.20833333333333331
+    },
+    {
+      "fi": 16,
+      "sha256": "0b50599fb33a5fb86d313884756baf2e9e3b681d692945fa337c590878497726",
+      "rollU": 0.2205882352941176
+    },
+    {
+      "fi": 17,
+      "sha256": "1f646e47858a9054cbf6c82b84d2c380ea4571b2c96eeb52ade819b474218737",
+      "rollU": 0.2328431372549019
+    },
+    {
+      "fi": 18,
+      "sha256": "92323daafb0d21e4fc4b4e8e61fb01e57dc7773eebbdec0c0abe3b7f7968812a",
+      "rollU": 0.24509803921568624
+    },
+    {
+      "fi": 19,
+      "sha256": "8e2ffb623122ba8cb529526e9f1ba47b49f5c6b63361c33220121883834e15a7",
+      "rollU": 0.25735294117647056
+    },
+    {
+      "fi": 20,
+      "sha256": "7f2087d41a8ac40156d23242e9b8509efd912736d14846c07c32347cfcff9c38",
+      "rollU": 0.2696078431372549
+    },
+    {
+      "fi": 21,
+      "sha256": "65cb5ca4d298d9c8095aa03939c463865bd33f2360bb201c0dfa10fb84293246",
+      "rollU": 0.2818627450980392
+    },
+    {
+      "fi": 22,
+      "sha256": "4df988c67bb9e2f92d9ebec4d56584292ac8350c5829173e38e8ba3acd2efdaf",
+      "rollU": 0.2941176470588235
+    },
+    {
+      "fi": 23,
+      "sha256": "5746574bd4f57b534ba49e309ccc9b8bb1720f1ae30bc7aa95f51799de73b27a",
+      "rollU": 0.30637254901960775
+    },
+    {
+      "fi": 24,
+      "sha256": "7b71e6730c2a23e0bb3b88f1f77caae28d55d3c82e346218e6d273d29742132f",
+      "rollU": 0.3186274509803921
+    },
+    {
+      "fi": 25,
+      "sha256": "8f5a19939c09413be3dcd2006033361157648521cff5aebda28feab01e919006",
+      "rollU": 0.3308823529411764
+    },
+    {
+      "fi": 26,
+      "sha256": "ae44133add0651557ff85fd1b73a461e652b9eee47e0cf5bcb78ec78f18bc094",
+      "rollU": 0.34313725490196073
+    },
+    {
+      "fi": 27,
+      "sha256": "eedb0b6d21affe0b732985ccc23a6861c3778c2b8539d843290e88f57d6f53fc",
+      "rollU": 0.35539215686274506
+    },
+    {
+      "fi": 28,
+      "sha256": "2f648aa9ad480d7ab450a47c76d774d36dfa2883c29f978ae1d1527eaed6a3aa",
+      "rollU": 0.3676470588235293
+    },
+    {
+      "fi": 29,
+      "sha256": "21a5c86783fc4016c95b2ce80ba1deacd10df6f6cd8bd4f288780cfe8186332a",
+      "rollU": 0.37990196078431365
+    },
+    {
+      "fi": 30,
+      "sha256": "89c9154230992c78391b5f1f2b149d04d27b11c440486c50ffdb2047373e6de7",
+      "rollU": 0.392156862745098
+    },
+    {
+      "fi": 31,
+      "sha256": "e198e5728530fc06c17f456f1a2018b5fb6934522b45fa5601af3a91dc414885",
+      "rollU": 0.4044117647058823
+    },
+    {
+      "fi": 32,
+      "sha256": "50fee3a024b42a48e22ed61ced076c6ca6da2b3758d819b8b16135f36e561d58",
+      "rollU": 0.41666666666666663
+    },
+    {
+      "fi": 33,
+      "sha256": "3fcf50da2241aad93ccbb8817894441b4d2bf88c502b201d239721bbc693cb04",
+      "rollU": 0.4289215686274509
+    },
+    {
+      "fi": 34,
+      "sha256": "90bd4ff022531a725bc4a01859204588847531e2d4a6bca5eec3038a1260c0d9",
+      "rollU": 0.4411764705882352
+    },
+    {
+      "fi": 35,
+      "sha256": "560ce7546a8cd72744ae57257a6d2f4b0eefd74e1862a0efde9340dd7af570a5",
+      "rollU": 0.45343137254901955
+    },
+    {
+      "fi": 36,
+      "sha256": "498f6579d1f0c8146e1267a6a1d3b9ba817a0b37dfa3128376d0d6de38bb3628",
+      "rollU": 0.4656862745098039
+    },
+    {
+      "fi": 37,
+      "sha256": "06b16199bc0448b05e2a40366cac267de101de66e45aee28a16f6fbfec67cda5",
+      "rollU": 0.4779411764705882
+    },
+    {
+      "fi": 38,
+      "sha256": "0c1d6ee9930f75ecfb102ebd17bef5fe300dea33c9100b2ea336becc09451830",
+      "rollU": 0.4901960784313725
+    },
+    {
+      "fi": 39,
+      "sha256": "f55db0f90ddd021bf1a98ed40b8eee46d98d8ac1fd1beeb05a3db9214fe2abbe",
+      "rollU": 0.5024509803921569
+    },
+    {
+      "fi": 40,
+      "sha256": "d3f5d4d3b807778b224956b03f858f8abb7d0b6d08d04f81b5c7a79fdac24487",
+      "rollU": 0.5147058823529411
+    },
+    {
+      "fi": 41,
+      "sha256": "669cd08b0399b17b0960ed81d8bc7c2fd0ebcc5bf179659c162afb74fbf6bb44",
+      "rollU": 0.5269607843137254
+    },
+    {
+      "fi": 42,
+      "sha256": "ee18fc63944e9b59ad00e8aa68cab651a39c37627ae7bb9f18682d09861919d7",
+      "rollU": 0.5392156862745098
+    },
+    {
+      "fi": 43,
+      "sha256": "ce2d0812edf65642156f86e079d76ea8a2737df5494c0ade36cc92db5f09c807",
+      "rollU": 0.551470588235294
+    },
+    {
+      "fi": 44,
+      "sha256": "918b80ea325d46fb29c589742aaea842122f24083e4948f8b27f487b93fc3abc",
+      "rollU": 0.5637254901960783
+    },
+    {
+      "fi": 45,
+      "sha256": "f1fb3360fa4928c788a0b081ec810e0a914c8cabeeb72408e709c171340bea5e",
+      "rollU": 0.5759803921568627
+    },
+    {
+      "fi": 46,
+      "sha256": "a384ca04e048cc7952dfb443802fabd2d5a8223b0348a6ef0b31a99204c546e1",
+      "rollU": 0.588235294117647
+    },
+    {
+      "fi": 47,
+      "sha256": "545d070c71d9e09a08f14ca4d90408e1dc6a0243a93e5f3855225ff90efe1ad9",
+      "rollU": 0.6004901960784312
+    },
+    {
+      "fi": 48,
+      "sha256": "d508964ea88e4e2acaf80687b9f1aabd73e9728d621fe8e7f3b8da35d336a14c",
+      "rollU": 0.6127450980392156
+    },
+    {
+      "fi": 49,
+      "sha256": "c0d94787efe35ce26aae619481b5a2e30abdc634bea33117bbf769081d055ad6",
+      "rollU": 0.6249999999999999
+    },
+    {
+      "fi": 50,
+      "sha256": "cde73e0f3131db42dc48886224e0137a1b3ccb4163da459859b4bb830e6cfee6",
+      "rollU": 0.6372549019607842
+    },
+    {
+      "fi": 51,
+      "sha256": "4fe8b3ef9cdf1d0cfb51ecded1b649ab8e9630046d50b8c8053c920e5065b54c",
+      "rollU": 0.6495098039215685
+    },
+    {
+      "fi": 52,
+      "sha256": "df9751047d295babdd0ca230cba77cc035556d257b62c9f0cde10de7e28295d4",
+      "rollU": 0.6617647058823528
+    },
+    {
+      "fi": 53,
+      "sha256": "c2989753bec397dff0c671ba9bb7792db3854280eddcca93cb0a8cc86526fb69",
+      "rollU": 0.6740196078431371
+    },
+    {
+      "fi": 54,
+      "sha256": "6f0b3ddcb35aa980329d17fb66633221074d15026d63c01b4f6a143e7e006613",
+      "rollU": 0.6862745098039215
+    },
+    {
+      "fi": 55,
+      "sha256": "d1ec411dde31c529ac9e384bfb6e26d8aca205cb9a973a659b4153c7da3edabc",
+      "rollU": 0.6985294117647058
+    },
+    {
+      "fi": 56,
+      "sha256": "217108f60b0f6f91c004a6f55603d3197f3262905b931cf850179c1573102eb9",
+      "rollU": 0.7107843137254901
+    },
+    {
+      "fi": 57,
+      "sha256": "2f48fcf96a0e2e96bb0e04b4964e95d0285c0d005553bddbb3d214d3415a8d48",
+      "rollU": 0.7230392156862744
+    },
+    {
+      "fi": 58,
+      "sha256": "e33ac7df0a379ff15762e6cb733f817dd8fe568433fa5e2cdb68d432c1eece1a",
+      "rollU": 0.7352941176470587
+    },
+    {
+      "fi": 59,
+      "sha256": "b81953c12e2c65e1629bb52afa42dffbcc40f0fe2b9b822a8b289f578d7fd5f9",
+      "rollU": 0.7475490196078429
+    },
+    {
+      "fi": 60,
+      "sha256": "dc48ae9f4f3bb313ea4df3cfe28901e256c332ed16eec9315fb57e60ce22cf5c",
+      "rollU": 0.7598039215686273
+    },
+    {
+      "fi": 61,
+      "sha256": "ff7a05395cb20036a502477ecbbe2f653ceec7f09d3eb5f69de1ba7de754066e",
+      "rollU": 0.7720588235294117
+    },
+    {
+      "fi": 62,
+      "sha256": "b52a65a02ca7fe556c2f5c076691aa493b60e31918869fc094ba81921bb1ea17",
+      "rollU": 0.784313725490196
+    },
+    {
+      "fi": 63,
+      "sha256": "43a36914d356f9aec4e374be23a01c182f799347c8f0955c818f2e7c5d17fd6d",
+      "rollU": 0.7965686274509803
+    },
+    {
+      "fi": 64,
+      "sha256": "06d24f22eb2987c7c611fdc3fb9fd41a677a433f7659d704144243a5d29c3b31",
+      "rollU": 0.8088235294117647
+    },
+    {
+      "fi": 65,
+      "sha256": "a37d72171d242e7339d59ac3c8bd4a2c68e45a05c1d761e0d26edb81272ce062",
+      "rollU": 0.821078431372549
+    },
+    {
+      "fi": 66,
+      "sha256": "876afdf91964ee8b0f7a1d62bdee8f63a8fdcd3c9ecf52d7949c3a7316904409",
+      "rollU": 0.8333333333333334
+    },
+    {
+      "fi": 67,
+      "sha256": "b859e2412c8a20e106dc163a76c4e7187ef28c8367dac7bef4523571f0a78cbc",
+      "rollU": 0.8455882352941178
+    },
+    {
+      "fi": 68,
+      "sha256": "d255b0cdd3227c217406ec4b5d6ed9a4f5ccc3fee04fd4ffc535b6fc1c659b5d",
+      "rollU": 0.8578431372549021
+    },
+    {
+      "fi": 69,
+      "sha256": "9df00e3219217774b39b91dcadc51f6ca8abd2bb945d56951b8faea96964a517",
+      "rollU": 0.8700980392156865
+    },
+    {
+      "fi": 70,
+      "sha256": "c77f6e636c1310249ec0d1e862977b8b68b9a02c68a777b2ef82af5d26c906e1",
+      "rollU": 0.8823529411764708
+    },
+    {
+      "fi": 71,
+      "sha256": "83455680c4bd21dd465a4617701aa8b09f28ff3deafd8a0a37602e3a123db180",
+      "rollU": 0.8946078431372552
+    },
+    {
+      "fi": 72,
+      "sha256": "e7f25d37ba8186da4069d13f2e2a16123bf35f1211ecd24d7eb66aab663fca57",
+      "rollU": 0.9068627450980395
+    },
+    {
+      "fi": 73,
+      "sha256": "243fde9fd6bccdd879eabde7b8baa4870bd632cc93e20f354954279279b062ba",
+      "rollU": 0.9191176470588238
+    },
+    {
+      "fi": 74,
+      "sha256": "57a7be5e409625c83decdb293c3eed677fba3272257e2e14d328f246ef7af089",
+      "rollU": 0.9313725490196082
+    },
+    {
+      "fi": 75,
+      "sha256": "c76f6a05aaeaeaba36166fde5098e226fbd7be9e07e977a2045eb4264a3bab3e",
+      "rollU": 0.9436274509803926
+    },
+    {
+      "fi": 76,
+      "sha256": "1ae732252bf0d78211b2760bf6bb36bfabfc2327e4ea61c1d9f31566f8516004",
+      "rollU": 0.955882352941177
+    },
+    {
+      "fi": 77,
+      "sha256": "36046b7c4efe05b1066fa36b492feb4c37de14c384e1c3705721e1efeae79068",
+      "rollU": 0.9681372549019613
+    },
+    {
+      "fi": 78,
+      "sha256": "549ac719b2206e7cf1860d8fe12f4af9e98dbfcadd643446adffc89fe256aa75",
+      "rollU": 0.9803921568627456
+    }
+  ]
+}

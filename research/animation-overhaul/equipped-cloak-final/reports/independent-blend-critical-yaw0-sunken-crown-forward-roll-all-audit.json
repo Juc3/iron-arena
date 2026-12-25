@@ -1,0 +1,4126 @@
+{
+  "solverSHA": "7251249f2580d26b21704943504c753ba227dcd15ae2bbba7684dab49e0bec8e",
+  "solverPath": "../equipped-upper-cloak-rebuild/blend-phase-replay.mjs",
+  "scope": "independent candidate cloth shape; actual source compact roll and original untouched prop/mesh/state; source body and props exact; rest/anchor/hem/cloth-self/body/prop comparison; no game release",
+  "id": "sunken-crown",
+  "direction": "forward",
+  "cases": [
+    {
+      "variant": 0,
+      "yaw": 0
+    }
+  ],
+  "rows": [
+    {
+      "variant": 0,
+      "yaw": 0,
+      "i": 19,
+      "kind": "native",
+      "rollU": 0.4901960784313725,
+      "frameIndex": 38,
+      "planarSHA": null,
+      "nativeAuthorityUnchanged": true,
+      "auditScope": "full cloth body/prop/self/material/authority",
+      "hardGeometryFailed": true,
+      "metrics": {
+        "nativeWorldScale": [
+          1.17,
+          1.1699999999999997,
+          1.1699999999999997
+        ],
+        "overallAnchor": 0,
+        "overallSeamError": 0,
+        "overallFloor": 0.035385265946388245,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "localWorldScale": [
+              1.17,
+              1.1699999999999997,
+              1.1699999999999997
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.06239224970340729,
+            "deltaMax": 0.09633614618417301,
+            "thickness": {
+              "n": 3444,
+              "min": 0.002294976275482808,
+              "p01": 0.0026097349202127474,
+              "p05": 0.0028360951745979406,
+              "p50": 0.003207763074932801,
+              "p95": 0.003924321860290134,
+              "p99": 0.00457763330899246,
+              "max": 0.004789026396192053
+            },
+            "baseThickness": {
+              "n": 3444,
+              "min": 0.0030449768257847236,
+              "p01": 0.0030666203714787357,
+              "p05": 0.003093319713220703,
+              "p50": 0.003199524696533369,
+              "p95": 0.003346099959831018,
+              "p99": 0.003407031376941571,
+              "max": 0.0034095316458756476
+            },
+            "thicknessVsBase": {
+              "n": 3444,
+              "min": 0.7328456131737677,
+              "p01": 0.8217528020745022,
+              "p05": 0.8842071557688814,
+              "p50": 1,
+              "p95": 1.229294286733639,
+              "p99": 1.4140585580067502,
+              "max": 1.5064287361037914
+            },
+            "edgeStretchRest": {
+              "n": 10083,
+              "min": 0.2744607751800671,
+              "p01": 0.3244118994129749,
+              "p05": 0.40442140760806233,
+              "p50": 0.9443069535846509,
+              "p95": 1.3301553116274367,
+              "p99": 1.5069762553462993,
+              "max": 1.6870684490145837
+            },
+            "baseEdgeStretchRest": {
+              "n": 10083,
+              "min": 0.2744607751800671,
+              "p01": 0.3244118994129749,
+              "p05": 0.40442140760806233,
+              "p50": 0.9411995499158031,
+              "p95": 1.3323431263513104,
+              "p99": 1.3919697301653235,
+              "max": 1.4147345889434177
+            },
+            "edgeStretchVsBase": {
+              "n": 10083,
+              "min": 0.70478699777682,
+              "p01": 0.7861449700303574,
+              "p05": 0.9001618711647005,
+              "p50": 1,
+              "p95": 1.1106639451098597,
+              "p99": 1.1537692095631111,
+              "max": 1.2719491871439679
+            },
+            "upperEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.8172526716476214,
+              "p01": 0.9094780215465421,
+              "p05": 0.9494921165431142,
+              "p50": 1.034255169260788,
+              "p95": 1.4770311275519048,
+              "p99": 1.5598078968692035,
+              "max": 1.6870684490145837
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.9627841611673066,
+              "p01": 0.9743708270751741,
+              "p05": 0.9943444858682519,
+              "p50": 1.1119868232028847,
+              "p95": 1.3850393185229852,
+              "p99": 1.4020528556441894,
+              "max": 1.4147345889434177
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 2956,
+              "min": 0.70478699777682,
+              "p01": 0.7457334342595081,
+              "p05": 0.8222086138616289,
+              "p50": 1,
+              "p95": 1.1410903361199451,
+              "p99": 1.19090050913425,
+              "max": 1.2719491871439679
+            },
+            "areaVsRest": {
+              "n": 6640,
+              "min": 0.21127379672113275,
+              "p01": 0.25016496884426176,
+              "p05": 0.30343419853085046,
+              "p50": 0.8302123692404813,
+              "p95": 1.4005487173880387,
+              "p99": 1.5375177628576717,
+              "max": 1.8227741741295167
+            },
+            "baseAreaVsRest": {
+              "n": 6640,
+              "min": 0.21127379672113275,
+              "p01": 0.25016496884426176,
+              "p05": 0.30343419853085046,
+              "p50": 0.8302123692404813,
+              "p95": 1.385876062878841,
+              "p99": 1.4075509994047384,
+              "max": 1.4201035648154223
+            },
+            "areaVsBase": {
+              "n": 6640,
+              "min": 0.6786730572827678,
+              "p01": 0.7656825283275864,
+              "p05": 0.8545807955038325,
+              "p50": 1,
+              "p95": 1.109926542274104,
+              "p99": 1.1565550382718839,
+              "max": 1.3410264791008284
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "localWorldScale": [
+              1.17,
+              1.1699999999999997,
+              1.1699999999999997
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.035385265946388245,
+            "deltaMax": 0.06393135120659216,
+            "thickness": {
+              "n": 6231,
+              "min": 0.0027526771022675935,
+              "p01": 0.002881892727680757,
+              "p05": 0.002972028435365489,
+              "p50": 0.003208744192433998,
+              "p95": 0.0035403550054224553,
+              "p99": 0.004096430948190101,
+              "max": 0.004608077377625802
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030484631318462045,
+              "p01": 0.0030691333524732393,
+              "p05": 0.0030954851314375837,
+              "p50": 0.003209081893406783,
+              "p95": 0.003354664374428409,
+              "p99": 0.003407190043568841,
+              "max": 0.0034095753744386075
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.8601968555439731,
+              "p01": 0.8937448335706722,
+              "p05": 0.9349841050858376,
+              "p50": 1,
+              "p95": 1.0970431549015986,
+              "p99": 1.2632997686644274,
+              "max": 1.4226195057001543
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.24031460135229044,
+              "p01": 0.3259945166664348,
+              "p05": 0.4116057238821002,
+              "p50": 0.9483757735460556,
+              "p95": 1.3523224057306882,
+              "p99": 1.4265754665020323,
+              "max": 1.5097949239905266
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.24031460135229044,
+              "p01": 0.3259945166664348,
+              "p05": 0.4116057238821002,
+              "p50": 0.9414381164583241,
+              "p95": 1.351570827773812,
+              "p99": 1.3939936936021882,
+              "max": 1.416307574540028
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7653524825720044,
+              "p01": 0.8603173764334213,
+              "p05": 0.9544846518875216,
+              "p50": 1,
+              "p95": 1.0540243794555386,
+              "p99": 1.081579658330029,
+              "max": 1.1443138730989684
+            },
+            "upperEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.9384286729682807,
+              "p01": 0.9657895920265358,
+              "p05": 0.994208868460757,
+              "p50": 1.0860553822489942,
+              "p95": 1.4176954268130642,
+              "p99": 1.4522053083180768,
+              "max": 1.5097949239905266
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.9760987120013394,
+              "p01": 0.9878262652594811,
+              "p05": 0.998950273120682,
+              "p50": 1.1242679445587629,
+              "p95": 1.3888131931275072,
+              "p99": 1.40305575226815,
+              "max": 1.416307574540028
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5415,
+              "min": 0.7653524825720044,
+              "p01": 0.8218283042127739,
+              "p05": 0.8818538085506571,
+              "p50": 1,
+              "p95": 1.0654513314552392,
+              "p99": 1.0948772552210784,
+              "max": 1.1443138730989684
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.1519211736315723,
+              "p01": 0.23988031680885483,
+              "p05": 0.30638371144034293,
+              "p50": 0.8247706195120836,
+              "p95": 1.3861388245783486,
+              "p99": 1.4505401673096825,
+              "max": 1.520028023611146
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.1519211736315723,
+              "p01": 0.23988031680885483,
+              "p05": 0.30638371144034293,
+              "p50": 0.8247706195120836,
+              "p95": 1.3718528509431835,
+              "p99": 1.3933079245472337,
+              "max": 1.4072660368445231
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.7948872309811718,
+              "p01": 0.8476430375994346,
+              "p05": 0.9286621980034379,
+              "p50": 1,
+              "p95": 1.0589279359099126,
+              "p99": 1.0929912113097449,
+              "max": 1.1555134599748325
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "localWorldScale": [
+              1.17,
+              1.1699999999999997,
+              1.1699999999999997
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.05927775055170059,
+            "deltaMax": 0.09726681504322755,
+            "thickness": {
+              "n": 6231,
+              "min": 0.0023904513525317183,
+              "p01": 0.0026379859325254065,
+              "p05": 0.00284443172938757,
+              "p50": 0.003202332039121561,
+              "p95": 0.003856552238277005,
+              "p99": 0.004525241872075822,
+              "max": 0.0047813428578285305
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030479271319078746,
+              "p01": 0.0030657658563032495,
+              "p05": 0.0030926081110778055,
+              "p50": 0.003199850301232788,
+              "p95": 0.00335315150057069,
+              "p99": 0.0034074209295729386,
+              "max": 0.0034097177864931636
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.7623660807452884,
+              "p01": 0.8284486678742256,
+              "p05": 0.8906726692962541,
+              "p50": 1,
+              "p95": 1.2025894674429003,
+              "p99": 1.3919197224118367,
+              "max": 1.5017267250936728
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.29202068533701964,
+              "p01": 0.34126753014027245,
+              "p05": 0.42166014688758385,
+              "p50": 0.9457663088883412,
+              "p95": 1.3246360798204386,
+              "p99": 1.4722303340463667,
+              "max": 1.6527811569350992
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.29202068533701964,
+              "p01": 0.34126753014027245,
+              "p05": 0.42166014688758385,
+              "p50": 0.9478501758799548,
+              "p95": 1.323281267942586,
+              "p99": 1.380798543838166,
+              "max": 1.4063263986190513
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7022736832512734,
+              "p01": 0.8042476931504081,
+              "p05": 0.9038873695271087,
+              "p50": 1,
+              "p95": 1.1035757852723906,
+              "p99": 1.1449497844475975,
+              "max": 1.251340714770024
+            },
+            "upperEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.8239309682982583,
+              "p01": 0.911771784363391,
+              "p05": 0.9389562875469722,
+              "p50": 1.0317631523202382,
+              "p95": 1.442464007091873,
+              "p99": 1.5335202205607643,
+              "max": 1.6527811569350992
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.9630622729690558,
+              "p01": 0.9766124502179874,
+              "p05": 0.9912364384743604,
+              "p50": 1.093186855156426,
+              "p95": 1.3734283860865253,
+              "p99": 1.392995116226929,
+              "max": 1.4063263986190513
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5535,
+              "min": 0.7022736832512734,
+              "p01": 0.7432738791225905,
+              "p05": 0.8259318862900135,
+              "p50": 1,
+              "p95": 1.133286665194285,
+              "p99": 1.180837816217443,
+              "max": 1.251340714770024
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.2279112461235815,
+              "p01": 0.27315949448137,
+              "p05": 0.3276164365798792,
+              "p50": 0.8419908286613424,
+              "p95": 1.4114974185816753,
+              "p99": 1.5323212124519978,
+              "max": 1.745652191988284
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.2279112461235815,
+              "p01": 0.27315949448137,
+              "p05": 0.3276164365798792,
+              "p50": 0.8419908286613424,
+              "p95": 1.3707612900371657,
+              "p99": 1.3907929240294956,
+              "max": 1.4043036190777296
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.6603538561013829,
+              "p01": 0.7753796656516471,
+              "p05": 0.8686962035112994,
+              "p50": 1,
+              "p95": 1.1118585986141694,
+              "p99": 1.1566412681030345,
+              "max": 1.3019216389488084
+            }
+          }
+        ]
+      },
+      "collisions": {
+        "baseline": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 1835,
+          "clothSelf": 588,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 588,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_1|arsenal-sunken-crown-faces": 28,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothProps|Character_Cloak_Train_LMesh_1|arsenal-sunken-crown-faces": 163,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-faces": 516,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-raised-medallion-rims": 158,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-faces": 803,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-edges": 5,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-wrap": 54,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-raised-medallion-rims": 108,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 117,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 64,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 11,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 73,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 129,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 103,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 51,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "candidate": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 0,
+          "clothSelf": 630,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 630,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 133,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 65,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 30,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 80,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 128,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 101,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 53,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "newPairs": {
+          "clothBody": 0,
+          "clothCollar": 0,
+          "clothProps": 0,
+          "clothSelf": 60
+        },
+        "newPairRegions": {
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": {
+            "added": 18,
+            "old": 117,
+            "oldRegionA": {
+              "triangles": 54,
+              "lo": [
+                -0.006195069756358862,
+                0.8787784576416016,
+                -0.286734402179718
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.289905071258545,
+                -0.2577444911003113
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 62,
+              "lo": [
+                -0.005686505697667599,
+                0.8808580040931702,
+                -0.2875699996948242
+              ],
+              "hi": [
+                0.009078329429030418,
+                1.2892259359359741,
+                -0.2569796144962311
+              ]
+            },
+            "newRegionA": {
+              "triangles": 11,
+              "lo": [
+                -0.005315195303410292,
+                1.1751856803894043,
+                -0.2670142650604248
+              ],
+              "hi": [
+                0.007200940977782011,
+                1.3063485622406006,
+                -0.257463663816452
+              ]
+            },
+            "newRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.005871070083230734,
+                1.1877135038375854,
+                -0.2646288573741913
+              ],
+              "hi": [
+                0.008432405069470406,
+                1.3038725852966309,
+                -0.25648313760757446
+              ]
+            },
+            "newTriangleA": 9,
+            "newTriangleB": 5
+          },
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": {
+            "added": 1,
+            "old": 64,
+            "oldRegionA": {
+              "triangles": 31,
+              "lo": [
+                -0.002289928961545229,
+                0.8458960056304932,
+                -0.2908666729927063
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 34,
+              "lo": [
+                -0.0026611012872308493,
+                0.8520441651344299,
+                -0.28651612997055054
+              ],
+              "hi": [
+                0.0073546734638512135,
+                1.1112604141235352,
+                -0.2633238732814789
+              ]
+            },
+            "newRegionA": {
+              "triangles": 1,
+              "lo": [
+                0.0010516190668568015,
+                1.0925363302230835,
+                -0.2683801054954529
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "newRegionB": {
+              "triangles": 1,
+              "lo": [
+                0.0032770815305411816,
+                1.0981558561325073,
+                -0.26620960235595703
+              ],
+              "hi": [
+                0.007036604918539524,
+                1.1128045320510864,
+                -0.2633238732814789
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 1
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": {
+            "added": 19,
+            "old": 11,
+            "oldRegionA": {
+              "triangles": 5,
+              "lo": [
+                -0.008792650885879993,
+                1.4057830572128296,
+                -0.26188546419143677
+              ],
+              "hi": [
+                -0.005504643078893423,
+                1.454148769378662,
+                -0.2599387764930725
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.008260388858616352,
+                1.3922512531280518,
+                -0.26170143485069275
+              ],
+              "hi": [
+                -0.004236009903252125,
+                1.4508757591247559,
+                -0.2609615623950958
+              ]
+            },
+            "newRegionA": {
+              "triangles": 12,
+              "lo": [
+                -0.009864487685263157,
+                1.3230935335159302,
+                -0.26124751567840576
+              ],
+              "hi": [
+                -0.0035418567713350058,
+                1.4063605070114136,
+                -0.2590385675430298
+              ]
+            },
+            "newRegionB": {
+              "triangles": 8,
+              "lo": [
+                -0.007893768139183521,
+                1.3338119983673096,
+                -0.2612062096595764
+              ],
+              "hi": [
+                -0.0034743095748126507,
+                1.407108187675476,
+                -0.260250449180603
+              ]
+            },
+            "newTriangleA": 12,
+            "newTriangleB": 6
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": {
+            "added": 12,
+            "old": 73,
+            "oldRegionA": {
+              "triangles": 34,
+              "lo": [
+                -0.004705251194536686,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                0.005652894265949726,
+                1.2894991636276245,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 39,
+              "lo": [
+                -0.005717832129448652,
+                1.012527585029602,
+                -0.2719867527484894
+              ],
+              "hi": [
+                0.007447194308042526,
+                1.287825107574463,
+                -0.2542206346988678
+              ]
+            },
+            "newRegionA": {
+              "triangles": 7,
+              "lo": [
+                -0.0024901805445551872,
+                1.190673589706421,
+                -0.26119357347488403
+              ],
+              "hi": [
+                0.006043754983693361,
+                1.3059922456741333,
+                -0.25489315390586853
+              ]
+            },
+            "newRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.005717832129448652,
+                1.201781988143921,
+                -0.26103687286376953
+              ],
+              "hi": [
+                0.007148282136768103,
+                1.3025202751159668,
+                -0.2539637088775635
+              ]
+            },
+            "newTriangleA": 3,
+            "newTriangleB": 3
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": {
+            "added": 3,
+            "old": 129,
+            "oldRegionA": {
+              "triangles": 62,
+              "lo": [
+                -0.011550257913768291,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                -0.0006975659634917974,
+                1.5499683618545532,
+                -0.17812038958072662
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 69,
+              "lo": [
+                -0.008999999612569809,
+                1.012527585029602,
+                -0.2748121917247772
+              ],
+              "hi": [
+                -0.0026611012872308493,
+                1.5529999732971191,
+                -0.17438332736492157
+              ]
+            },
+            "newRegionA": {
+              "triangles": 2,
+              "lo": [
+                -0.008792650885879993,
+                1.2084026336669922,
+                -0.2630814015865326
+              ],
+              "hi": [
+                -0.005698579363524914,
+                1.4225796461105347,
+                -0.26100480556488037
+              ]
+            },
+            "newRegionB": {
+              "triangles": 3,
+              "lo": [
+                -0.00801987387239933,
+                1.2023259401321411,
+                -0.2638329267501831
+              ],
+              "hi": [
+                -0.005686505697667599,
+                1.4216973781585693,
+                -0.25838807225227356
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": {
+            "added": 4,
+            "old": 103,
+            "oldRegionA": {
+              "triangles": 48,
+              "lo": [
+                -0.010832500644028187,
+                1.2570183277130127,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008999999612569809,
+                1.5529999732971191,
+                -0.17390114068984985
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 54,
+              "lo": [
+                -0.008999999612569809,
+                1.2575699090957642,
+                -0.258996844291687
+              ],
+              "hi": [
+                0.012035408057272434,
+                1.5529999732971191,
+                -0.17315277457237244
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                0.006592671852558851,
+                1.3392354249954224,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008260388858616352,
+                1.4378960132598877,
+                -0.2547401487827301
+              ]
+            },
+            "newRegionB": {
+              "triangles": 4,
+              "lo": [
+                0.005316723138093948,
+                1.330291509628296,
+                -0.25841188430786133
+              ],
+              "hi": [
+                0.011065630242228508,
+                1.4345622062683105,
+                -0.25433802604675293
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": {
+            "added": 3,
+            "old": 51,
+            "oldRegionA": {
+              "triangles": 24,
+              "lo": [
+                -0.0002153479726985097,
+                0.8289589881896973,
+                -0.28986307978630066
+              ],
+              "hi": [
+                0.006733847316354513,
+                1.2731088399887085,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 29,
+              "lo": [
+                0.00008153187809512019,
+                0.8228605389595032,
+                -0.28996285796165466
+              ],
+              "hi": [
+                0.009015664458274841,
+                1.273129940032959,
+                -0.25448399782180786
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                0.005652894265949726,
+                1.2731088399887085,
+                -0.25803765654563904
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.3059922456741333,
+                -0.25489315390586853
+              ]
+            },
+            "newRegionB": {
+              "triangles": 1,
+              "lo": [
+                0.0034864391200244427,
+                1.2866833209991455,
+                -0.25615763664245605
+              ],
+              "hi": [
+                0.007148282136768103,
+                1.3014326095581055,
+                -0.2539637088775635
+              ]
+            },
+            "newTriangleA": 3,
+            "newTriangleB": 1
+          }
+        },
+        "seamClassification": {
+          "originalCenterSeamMaxAbsX": 0.012035408057272434,
+          "newOffSeam": 0,
+          "newTrainSeamPairIDs": 60,
+          "newCollarOutOfJoin": 0,
+          "newCollarJoinPairIDs": 0
+        }
+      },
+      "gap": null,
+      "elapsedMs": 14065.107635999999,
+      "solverMetrics": {
+        "frameIndex": 38,
+        "w": 0.6000000238418579,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "maxChange": 0.09615212535280795,
+            "pinDrift": 0,
+            "minRatio": 0.70478699777682,
+            "maxRatio": 1.2719491871439679
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_1",
+            "maxChange": 0.09633614618417301,
+            "pinDrift": 0,
+            "minRatio": 0.7036382978581786,
+            "maxRatio": 1.2508111998212827
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_2",
+            "maxChange": 0.08415896393971821,
+            "pinDrift": 0,
+            "minRatio": 0.7553107155678699,
+            "maxRatio": 1.4191218852265535
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "maxChange": 0.06393135120659216,
+            "pinDrift": 0,
+            "minRatio": 0.7653524825720044,
+            "maxRatio": 1.1443138730989684
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_1",
+            "maxChange": 0.06372093980237727,
+            "pinDrift": 0,
+            "minRatio": 0.7674959380185818,
+            "maxRatio": 1.1254117885650299
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_2",
+            "maxChange": 0.06393135120659216,
+            "pinDrift": 0,
+            "minRatio": 0.7662651234433357,
+            "maxRatio": 1.3130847308167661
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "maxChange": 0.09715554151654916,
+            "pinDrift": 0,
+            "minRatio": 0.7022736832512734,
+            "maxRatio": 1.251340714770024
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_1",
+            "maxChange": 0.09726681504322755,
+            "pinDrift": 0,
+            "minRatio": 0.7032619217355954,
+            "maxRatio": 1.24724579224367
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_2",
+            "maxChange": 0.07795535620598236,
+            "pinDrift": 0,
+            "minRatio": 0.7599809368284959,
+            "maxRatio": 1.4629730554891538
+          }
+        ],
+        "maxChange": 0.09726681504322755
+      }
+    },
+    {
+      "variant": 0,
+      "yaw": 0,
+      "i": 20,
+      "kind": "native",
+      "rollU": 0.5147058823529411,
+      "frameIndex": 40,
+      "planarSHA": null,
+      "nativeAuthorityUnchanged": true,
+      "auditScope": "full cloth body/prop/self/material/authority",
+      "hardGeometryFailed": true,
+      "metrics": {
+        "nativeWorldScale": [
+          1.17,
+          1.1700000000000002,
+          1.1700000000000002
+        ],
+        "overallAnchor": 0,
+        "overallSeamError": 0,
+        "overallFloor": 0.026264064013957977,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000002,
+              1.1700000000000002
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.026264064013957977,
+            "deltaMax": 0.11391005634649728,
+            "thickness": {
+              "n": 3444,
+              "min": 0.0022634781028744817,
+              "p01": 0.0024602823620714018,
+              "p05": 0.0027509738347604386,
+              "p50": 0.0032111015700272793,
+              "p95": 0.004252732399501793,
+              "p99": 0.004671148072971999,
+              "max": 0.0053739250846049835
+            },
+            "baseThickness": {
+              "n": 3444,
+              "min": 0.0030484045863690204,
+              "p01": 0.00306994553346685,
+              "p05": 0.0030970934378999446,
+              "p50": 0.0032025634372814227,
+              "p95": 0.0033496762603852596,
+              "p99": 0.0034069694373229254,
+              "max": 0.003409653971278869
+            },
+            "thicknessVsBase": {
+              "n": 3444,
+              "min": 0.713650511072381,
+              "p01": 0.7666603945137507,
+              "p05": 0.8547362843825212,
+              "p50": 1,
+              "p95": 1.3353787584608006,
+              "p99": 1.4419700740612624,
+              "max": 1.6803526086394494
+            },
+            "edgeStretchRest": {
+              "n": 10083,
+              "min": 0.2745470419436501,
+              "p01": 0.3247374403965249,
+              "p05": 0.4047040941279607,
+              "p50": 0.9425394157883648,
+              "p95": 1.3517370032230385,
+              "p99": 1.5303478742139098,
+              "max": 1.6439424873543487
+            },
+            "baseEdgeStretchRest": {
+              "n": 10083,
+              "min": 0.2745470419436501,
+              "p01": 0.3247374403965249,
+              "p05": 0.4047040941279607,
+              "p50": 0.9428449867778531,
+              "p95": 1.3209457505442033,
+              "p99": 1.3783801289047204,
+              "max": 1.4017146288343059
+            },
+            "edgeStretchVsBase": {
+              "n": 10083,
+              "min": 0.6787486610876432,
+              "p01": 0.7505148114672664,
+              "p05": 0.9047350163028961,
+              "p50": 1,
+              "p95": 1.1309664983309509,
+              "p99": 1.1903143263883866,
+              "max": 1.2407732756961642
+            },
+            "upperEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.79967237952944,
+              "p01": 0.8903398256812827,
+              "p05": 0.9421035047786854,
+              "p50": 1.0303845949034827,
+              "p95": 1.5028917824735948,
+              "p99": 1.5810633460065955,
+              "max": 1.6439424873543487
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.9644880550445631,
+              "p01": 0.9759446444786875,
+              "p05": 0.9948752005614324,
+              "p50": 1.1087895449757197,
+              "p95": 1.3718162367704656,
+              "p99": 1.389312145927225,
+              "max": 1.4017146288343059
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 2956,
+              "min": 0.6787486610876432,
+              "p01": 0.7114582169384831,
+              "p05": 0.8123316720961974,
+              "p50": 1,
+              "p95": 1.1765046140177575,
+              "p99": 1.211304699641747,
+              "max": 1.2407732756961642
+            },
+            "areaVsRest": {
+              "n": 6640,
+              "min": 0.2136835723088562,
+              "p01": 0.252012476192552,
+              "p05": 0.3023115985992289,
+              "p50": 0.8313839296088299,
+              "p95": 1.4404182153004657,
+              "p99": 1.5798220784853099,
+              "max": 1.8472227953735036
+            },
+            "baseAreaVsRest": {
+              "n": 6640,
+              "min": 0.2136835723088562,
+              "p01": 0.252012476192552,
+              "p05": 0.3023115985992289,
+              "p50": 0.8313839296088299,
+              "p95": 1.3734765217694447,
+              "p99": 1.3942283164076519,
+              "max": 1.4070492970489517
+            },
+            "areaVsBase": {
+              "n": 6640,
+              "min": 0.6362712927682442,
+              "p01": 0.7231550963311814,
+              "p05": 0.8608869166667318,
+              "p50": 1,
+              "p95": 1.129203330460168,
+              "p99": 1.2027877033440602,
+              "max": 1.3739900041430884
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000002,
+              1.1700000000000002
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.031084788963198662,
+            "deltaMax": 0.08219382294799155,
+            "thickness": {
+              "n": 6231,
+              "min": 0.0022466803852677973,
+              "p01": 0.002574178877423344,
+              "p05": 0.002905582776591516,
+              "p50": 0.0032119306995683746,
+              "p95": 0.003798030686550272,
+              "p99": 0.004251349877147743,
+              "max": 0.004767651697684186
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030516510748840433,
+              "p01": 0.003072625533956137,
+              "p05": 0.0030985490509550313,
+              "p50": 0.0032119528093332524,
+              "p95": 0.0033548347446210438,
+              "p99": 0.0034071241665844256,
+              "max": 0.00340963384341377
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.7013114024902726,
+              "p01": 0.8065108968364808,
+              "p05": 0.9008831130269606,
+              "p50": 1,
+              "p95": 1.1737797332057598,
+              "p99": 1.320665807582611,
+              "max": 1.471111148741517
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.24058872695296757,
+              "p01": 0.32638173507581114,
+              "p05": 0.41208930069706246,
+              "p50": 0.9476543581253107,
+              "p95": 1.3418225342559755,
+              "p99": 1.535487822443847,
+              "max": 1.6624341387823154
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.24058872695296757,
+              "p01": 0.32638173507581114,
+              "p05": 0.41208930069706246,
+              "p50": 0.9420766663151171,
+              "p95": 1.3438290604953071,
+              "p99": 1.3851446890640773,
+              "max": 1.4051109974102995
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7255525213680704,
+              "p01": 0.8514627405143513,
+              "p05": 0.9490473673398154,
+              "p50": 1,
+              "p95": 1.0727389141902364,
+              "p99": 1.1473919640427916,
+              "max": 1.284610156942729
+            },
+            "upperEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.921035690793316,
+              "p01": 0.9584921737328503,
+              "p05": 0.9864758008444208,
+              "p50": 1.082146520358373,
+              "p95": 1.5017212457297442,
+              "p99": 1.5791530625493406,
+              "max": 1.6624341387823154
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.9771998694008386,
+              "p01": 0.9886166329186538,
+              "p05": 0.9992770551015666,
+              "p50": 1.1212311745867911,
+              "p95": 1.3804528349336593,
+              "p99": 1.3932985388667594,
+              "max": 1.4051109974102995
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5415,
+              "min": 0.7255525213680704,
+              "p01": 0.7777840927609104,
+              "p05": 0.8701681056007999,
+              "p50": 1,
+              "p95": 1.1301358923838931,
+              "p99": 1.1772848902251036,
+              "max": 1.284610156942729
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.1521776314067348,
+              "p01": 0.24021645011270315,
+              "p05": 0.30691335263741215,
+              "p50": 0.8257357858238661,
+              "p95": 1.4100145004061624,
+              "p99": 1.543960293839876,
+              "max": 1.9262925781216167
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.1521776314067348,
+              "p01": 0.24021645011270315,
+              "p05": 0.30691335263741215,
+              "p50": 0.8257357858238661,
+              "p95": 1.3647398547710365,
+              "p99": 1.3857085531846756,
+              "max": 1.4002724384882121
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.7341589995957194,
+              "p01": 0.8279198545889214,
+              "p05": 0.9279234007275206,
+              "p50": 1,
+              "p95": 1.078519576460018,
+              "p99": 1.1523348491822425,
+              "max": 1.4166286379251085
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000002,
+              1.1700000000000002
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.03802720457315445,
+            "deltaMax": 0.1129412574476195,
+            "thickness": {
+              "n": 6231,
+              "min": 0.002267886742202358,
+              "p01": 0.0024825878779834716,
+              "p05": 0.00277406282405651,
+              "p50": 0.0032051203416115412,
+              "p95": 0.004132157675037263,
+              "p99": 0.004576914632465788,
+              "max": 0.005350504455035065
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030512251231745884,
+              "p01": 0.0030691145580862356,
+              "p05": 0.0030958366406850513,
+              "p50": 0.0032024999579984,
+              "p95": 0.00335395561132398,
+              "p99": 0.0034073590171149874,
+              "max": 0.003409665483853748
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.7145748268782918,
+              "p01": 0.7723926998216349,
+              "p05": 0.8614236782881461,
+              "p50": 1,
+              "p95": 1.2869837864144753,
+              "p99": 1.4158685935789688,
+              "max": 1.6776616877834212
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.29209983563683395,
+              "p01": 0.3412032730733567,
+              "p05": 0.42225719179115223,
+              "p50": 0.9483246231152418,
+              "p95": 1.3449447985749072,
+              "p99": 1.5058198150972772,
+              "max": 1.6393788331906773
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.29209983563683395,
+              "p01": 0.3412032730733567,
+              "p05": 0.42225719179115223,
+              "p50": 0.9486842841778631,
+              "p95": 1.3128190702783102,
+              "p99": 1.3682615112136236,
+              "max": 1.3957123642002822
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.6769861234078401,
+              "p01": 0.7726377227668577,
+              "p05": 0.9096230878966802,
+              "p50": 1,
+              "p95": 1.1221926949675645,
+              "p99": 1.1826921805794515,
+              "max": 1.2605931578281764
+            },
+            "upperEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.810003623713187,
+              "p01": 0.8914874435396178,
+              "p05": 0.950350226586954,
+              "p50": 1.0294570634382003,
+              "p95": 1.4766569804260676,
+              "p99": 1.5629598612800897,
+              "max": 1.6393788331906773
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.9647263043509854,
+              "p01": 0.9777226755214051,
+              "p05": 0.9917880567347898,
+              "p50": 1.0906119752285064,
+              "p95": 1.361379958672353,
+              "p99": 1.3815844890613325,
+              "max": 1.3957123642002822
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5535,
+              "min": 0.6769861234078401,
+              "p01": 0.7102859354175035,
+              "p05": 0.8170079438592796,
+              "p50": 1,
+              "p95": 1.1691830885410017,
+              "p99": 1.207745382288164,
+              "max": 1.2605931578281764
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.22946300454330998,
+              "p01": 0.2742281106936873,
+              "p05": 0.3282950128164478,
+              "p50": 0.8427803502962783,
+              "p95": 1.4433744478937327,
+              "p99": 1.5788325222983224,
+              "max": 1.935417348166635
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.22946300454330998,
+              "p01": 0.2742281106936873,
+              "p05": 0.3282950128164478,
+              "p50": 0.8429345768841472,
+              "p95": 1.359517957141226,
+              "p99": 1.3785144151216573,
+              "max": 1.3923333732041483
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.6385440817803062,
+              "p01": 0.7405023820579821,
+              "p05": 0.8696573994629848,
+              "p50": 1,
+              "p95": 1.1304210561930297,
+              "p99": 1.2100431123001407,
+              "max": 1.4463388997021978
+            }
+          }
+        ]
+      },
+      "collisions": {
+        "baseline": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 0,
+          "clothSelf": 602,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 602,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 14,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 117,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 64,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 11,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 73,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 129,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 103,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 51,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "candidate": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 0,
+          "clothSelf": 706,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 706,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 14,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 154,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 65,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 37,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 115,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 125,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 100,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 56,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "newPairs": {
+          "clothBody": 0,
+          "clothCollar": 0,
+          "clothProps": 0,
+          "clothSelf": 136
+        },
+        "newPairRegions": {
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": {
+            "added": 46,
+            "old": 117,
+            "oldRegionA": {
+              "triangles": 54,
+              "lo": [
+                -0.006195069756358862,
+                0.8787784576416016,
+                -0.286734402179718
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.289905071258545,
+                -0.2577444911003113
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 62,
+              "lo": [
+                -0.005686505697667599,
+                0.8808580040931702,
+                -0.2875699996948242
+              ],
+              "hi": [
+                0.009078329429030418,
+                1.2892259359359741,
+                -0.2569796144962311
+              ]
+            },
+            "newRegionA": {
+              "triangles": 20,
+              "lo": [
+                -0.005315195303410292,
+                1.1751856803894043,
+                -0.2670142650604248
+              ],
+              "hi": [
+                0.007629308383911848,
+                1.3556787967681885,
+                -0.25693678855895996
+              ]
+            },
+            "newRegionB": {
+              "triangles": 27,
+              "lo": [
+                -0.005686505697667599,
+                1.1866991519927979,
+                -0.2646288573741913
+              ],
+              "hi": [
+                0.010723698884248734,
+                1.3624591827392578,
+                -0.25436943769454956
+              ]
+            },
+            "newTriangleA": 11,
+            "newTriangleB": 20
+          },
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": {
+            "added": 1,
+            "old": 64,
+            "oldRegionA": {
+              "triangles": 31,
+              "lo": [
+                -0.002289928961545229,
+                0.8458960056304932,
+                -0.2908666729927063
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 34,
+              "lo": [
+                -0.0026611012872308493,
+                0.8520441651344299,
+                -0.28651612997055054
+              ],
+              "hi": [
+                0.0073546734638512135,
+                1.1112604141235352,
+                -0.2633238732814789
+              ]
+            },
+            "newRegionA": {
+              "triangles": 1,
+              "lo": [
+                0.0010516190668568015,
+                1.0925363302230835,
+                -0.2683801054954529
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "newRegionB": {
+              "triangles": 1,
+              "lo": [
+                0.0032770815305411816,
+                1.0981558561325073,
+                -0.26620960235595703
+              ],
+              "hi": [
+                0.007036604918539524,
+                1.1128045320510864,
+                -0.2633238732814789
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 1
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": {
+            "added": 26,
+            "old": 11,
+            "oldRegionA": {
+              "triangles": 5,
+              "lo": [
+                -0.008792650885879993,
+                1.4057830572128296,
+                -0.26188546419143677
+              ],
+              "hi": [
+                -0.005504643078893423,
+                1.454148769378662,
+                -0.2599387764930725
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.008260388858616352,
+                1.3922512531280518,
+                -0.26170143485069275
+              ],
+              "hi": [
+                -0.004236009903252125,
+                1.4508757591247559,
+                -0.2609615623950958
+              ]
+            },
+            "newRegionA": {
+              "triangles": 15,
+              "lo": [
+                -0.009864487685263157,
+                1.2412116527557373,
+                -0.2622743248939514
+              ],
+              "hi": [
+                -0.003775660414248705,
+                1.4063605070114136,
+                -0.2590385675430298
+              ]
+            },
+            "newRegionB": {
+              "triangles": 14,
+              "lo": [
+                -0.007893768139183521,
+                1.2315431833267212,
+                -0.26304614543914795
+              ],
+              "hi": [
+                -0.001970384269952774,
+                1.407108187675476,
+                -0.260250449180603
+              ]
+            },
+            "newTriangleA": 15,
+            "newTriangleB": 12
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": {
+            "added": 48,
+            "old": 73,
+            "oldRegionA": {
+              "triangles": 34,
+              "lo": [
+                -0.004705251194536686,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                0.005652894265949726,
+                1.2894991636276245,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 39,
+              "lo": [
+                -0.005717832129448652,
+                1.012527585029602,
+                -0.2719867527484894
+              ],
+              "hi": [
+                0.007447194308042526,
+                1.287825107574463,
+                -0.2542206346988678
+              ]
+            },
+            "newRegionA": {
+              "triangles": 22,
+              "lo": [
+                -0.0026789146941155195,
+                1.1741820573806763,
+                -0.2619139850139618
+              ],
+              "hi": [
+                0.006592671852558851,
+                1.3557989597320557,
+                -0.2543361186981201
+              ]
+            },
+            "newRegionB": {
+              "triangles": 25,
+              "lo": [
+                -0.005717832129448652,
+                1.1870477199554443,
+                -0.26180991530418396
+              ],
+              "hi": [
+                0.00962161272764206,
+                1.3616617918014526,
+                -0.2517954111099243
+              ]
+            },
+            "newTriangleA": 14,
+            "newTriangleB": 21
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": {
+            "added": 4,
+            "old": 129,
+            "oldRegionA": {
+              "triangles": 62,
+              "lo": [
+                -0.011550257913768291,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                -0.0006975659634917974,
+                1.5499683618545532,
+                -0.17812038958072662
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 69,
+              "lo": [
+                -0.008999999612569809,
+                1.012527585029602,
+                -0.2748121917247772
+              ],
+              "hi": [
+                -0.0026611012872308493,
+                1.5529999732971191,
+                -0.17438332736492157
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                -0.008792650885879993,
+                1.2084026336669922,
+                -0.2630814015865326
+              ],
+              "hi": [
+                -0.004443335346877575,
+                1.4225796461105347,
+                -0.25989794731140137
+              ]
+            },
+            "newRegionB": {
+              "triangles": 4,
+              "lo": [
+                -0.00801987387239933,
+                1.2023259401321411,
+                -0.2638329267501831
+              ],
+              "hi": [
+                -0.005686505697667599,
+                1.4216973781585693,
+                -0.25787845253944397
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": {
+            "added": 4,
+            "old": 103,
+            "oldRegionA": {
+              "triangles": 48,
+              "lo": [
+                -0.010832500644028187,
+                1.2570183277130127,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008999999612569809,
+                1.5529999732971191,
+                -0.17390114068984985
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 54,
+              "lo": [
+                -0.008999999612569809,
+                1.2575699090957642,
+                -0.258996844291687
+              ],
+              "hi": [
+                0.012035408057272434,
+                1.5529999732971191,
+                -0.17315277457237244
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                0.005452275276184082,
+                1.240574836730957,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008260388858616352,
+                1.4378960132598877,
+                -0.2556093633174896
+              ]
+            },
+            "newRegionB": {
+              "triangles": 4,
+              "lo": [
+                0.005316060967743397,
+                1.2280710935592651,
+                -0.25963515043258667
+              ],
+              "hi": [
+                0.009733841754496098,
+                1.4345622062683105,
+                -0.2556944489479065
+              ]
+            },
+            "newTriangleA": 1,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": {
+            "added": 7,
+            "old": 51,
+            "oldRegionA": {
+              "triangles": 24,
+              "lo": [
+                -0.0002153479726985097,
+                0.8289589881896973,
+                -0.28986307978630066
+              ],
+              "hi": [
+                0.006733847316354513,
+                1.2731088399887085,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 29,
+              "lo": [
+                0.00008153187809512019,
+                0.8228605389595032,
+                -0.28996285796165466
+              ],
+              "hi": [
+                0.009015664458274841,
+                1.273129940032959,
+                -0.25448399782180786
+              ]
+            },
+            "newRegionA": {
+              "triangles": 5,
+              "lo": [
+                0.005452275276184082,
+                1.2566672563552856,
+                -0.2583436667919159
+              ],
+              "hi": [
+                0.007490794640034437,
+                1.355677604675293,
+                -0.2543361186981201
+              ]
+            },
+            "newRegionB": {
+              "triangles": 5,
+              "lo": [
+                0.0034864391200244427,
+                1.271933913230896,
+                -0.25647708773612976
+              ],
+              "hi": [
+                0.00962161272764206,
+                1.360788345336914,
+                -0.2517954111099243
+              ]
+            },
+            "newTriangleA": 4,
+            "newTriangleB": 5
+          }
+        },
+        "seamClassification": {
+          "originalCenterSeamMaxAbsX": 0.012035408057272434,
+          "newOffSeam": 0,
+          "newTrainSeamPairIDs": 136,
+          "newCollarOutOfJoin": 0,
+          "newCollarJoinPairIDs": 0
+        }
+      },
+      "gap": null,
+      "elapsedMs": 7989.645347999998,
+      "solverMetrics": {
+        "frameIndex": 40,
+        "w": 0.20000000298023224,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "maxChange": 0.11387776036045598,
+            "pinDrift": 0,
+            "minRatio": 0.6787486610876432,
+            "maxRatio": 1.2407732756961642
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_1",
+            "maxChange": 0.11391005634649728,
+            "pinDrift": 0,
+            "minRatio": 0.6688045665581622,
+            "maxRatio": 1.2368183559432546
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_2",
+            "maxChange": 0.09952440183135362,
+            "pinDrift": 0,
+            "minRatio": 0.6916336736626463,
+            "maxRatio": 1.660109116837566
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "maxChange": 0.08219382294799155,
+            "pinDrift": 0,
+            "minRatio": 0.7255525213680704,
+            "maxRatio": 1.284610156942729
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_1",
+            "maxChange": 0.08183253250472418,
+            "pinDrift": 0,
+            "minRatio": 0.7280593570560889,
+            "maxRatio": 1.2956299808122607
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_2",
+            "maxChange": 0.08054797218840402,
+            "pinDrift": 0,
+            "minRatio": 0.7111591532573824,
+            "maxRatio": 1.350984803088058
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "maxChange": 0.1129412574476195,
+            "pinDrift": 0,
+            "minRatio": 0.6769861234078401,
+            "maxRatio": 1.2605931578281764
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_1",
+            "maxChange": 0.11276485629944469,
+            "pinDrift": 0,
+            "minRatio": 0.6414023894102374,
+            "maxRatio": 1.2499105864939835
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_2",
+            "maxChange": 0.0990817735887583,
+            "pinDrift": 0,
+            "minRatio": 0.7169309168748814,
+            "maxRatio": 1.6541112499503614
+          }
+        ],
+        "maxChange": 0.11391005634649728
+      }
+    },
+    {
+      "variant": 0,
+      "yaw": 0,
+      "i": 19,
+      "kind": "mid",
+      "rollU": 0.5024509803921569,
+      "frameIndex": 39,
+      "planarSHA": null,
+      "nativeAuthorityUnchanged": true,
+      "auditScope": "full cloth body/prop/self/material/authority",
+      "hardGeometryFailed": true,
+      "metrics": {
+        "nativeWorldScale": [
+          1.17,
+          1.17,
+          1.17
+        ],
+        "overallAnchor": 0,
+        "overallSeamError": 0,
+        "overallFloor": 0.043775539845228195,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "localWorldScale": [
+              1.17,
+              1.17,
+              1.17
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.07009346783161163,
+            "deltaMax": 0.10770191283234,
+            "thickness": {
+              "n": 3444,
+              "min": 0.002344085935879797,
+              "p01": 0.0026417195373826655,
+              "p05": 0.002795627507571951,
+              "p50": 0.003208880704910892,
+              "p95": 0.003991799516716941,
+              "p99": 0.004732859101334958,
+              "max": 0.004905293325418631
+            },
+            "baseThickness": {
+              "n": 3444,
+              "min": 0.0030468053821884147,
+              "p01": 0.0030682330852571118,
+              "p05": 0.003095403422923007,
+              "p50": 0.00320129412890939,
+              "p95": 0.0033477357721269758,
+              "p99": 0.0034069982589323778,
+              "max": 0.003409639432598561
+            },
+            "thicknessVsBase": {
+              "n": 3444,
+              "min": 0.7457558338649548,
+              "p01": 0.8275714615815927,
+              "p05": 0.8795834480864753,
+              "p50": 1,
+              "p95": 1.251593478557004,
+              "p99": 1.4541249498674675,
+              "max": 1.5135863980506528
+            },
+            "edgeStretchRest": {
+              "n": 10083,
+              "min": 0.27450240511373897,
+              "p01": 0.32456876137430474,
+              "p05": 0.40463470666166873,
+              "p50": 0.941030840838143,
+              "p95": 1.3253841790993308,
+              "p99": 1.480712154725338,
+              "max": 1.683432043525535
+            },
+            "baseEdgeStretchRest": {
+              "n": 10083,
+              "min": 0.27450240511373897,
+              "p01": 0.32456876137430474,
+              "p05": 0.40463470666166873,
+              "p50": 0.9422872727102354,
+              "p95": 1.3266172181606968,
+              "p99": 1.3851727515462142,
+              "max": 1.4081957166134687
+            },
+            "edgeStretchVsBase": {
+              "n": 10083,
+              "min": 0.6845016107674601,
+              "p01": 0.7715921286397096,
+              "p05": 0.8958517002404841,
+              "p50": 1,
+              "p95": 1.1289677982638022,
+              "p99": 1.1807694123915904,
+              "max": 1.2806835710087399
+            },
+            "upperEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.8168854113185378,
+              "p01": 0.9045116073981793,
+              "p05": 0.9348361480209832,
+              "p50": 1.0299930913269026,
+              "p95": 1.4615567162028393,
+              "p99": 1.5457959275613076,
+              "max": 1.683432043525535
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.9636279373756769,
+              "p01": 0.975154290261885,
+              "p05": 0.9946375769419655,
+              "p50": 1.11039098998157,
+              "p95": 1.378428093311946,
+              "p99": 1.3958303072337035,
+              "max": 1.4081957166134687
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 2956,
+              "min": 0.6845016107674601,
+              "p01": 0.7306897484839848,
+              "p05": 0.8095340477279848,
+              "p50": 1,
+              "p95": 1.1363376376467174,
+              "p99": 1.1930073029974635,
+              "max": 1.2806835710087399
+            },
+            "areaVsRest": {
+              "n": 6640,
+              "min": 0.2124796345629768,
+              "p01": 0.2511133223809972,
+              "p05": 0.3029800299379565,
+              "p50": 0.8308324454516898,
+              "p95": 1.3917005405217564,
+              "p99": 1.5209254754763182,
+              "max": 1.8288504975325441
+            },
+            "baseAreaVsRest": {
+              "n": 6640,
+              "min": 0.2124796345629768,
+              "p01": 0.2511133223809972,
+              "p05": 0.3029800299379565,
+              "p50": 0.8308324454516898,
+              "p95": 1.379823503869886,
+              "p99": 1.4009363639531092,
+              "max": 1.4135867100561617
+            },
+            "areaVsBase": {
+              "n": 6640,
+              "min": 0.6529894591811487,
+              "p01": 0.7518431131245592,
+              "p05": 0.8483805811961548,
+              "p50": 1,
+              "p95": 1.13471210398664,
+              "p99": 1.181101685273762,
+              "max": 1.3540948510059763
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "localWorldScale": [
+              1.17,
+              1.17,
+              1.17
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.043775539845228195,
+            "deltaMax": 0.07496663572557909,
+            "thickness": {
+              "n": 6231,
+              "min": 0.0027145817394793603,
+              "p01": 0.0028282404940947613,
+              "p05": 0.0029283165196634293,
+              "p50": 0.003210533778920903,
+              "p95": 0.0036197776087972824,
+              "p99": 0.004355314313000372,
+              "max": 0.004824893659564088
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030501713510992434,
+              "p01": 0.0030709555617974933,
+              "p05": 0.003097038595465337,
+              "p50": 0.003210604148362325,
+              "p95": 0.0033546566979465297,
+              "p99": 0.0034071241550756907,
+              "max": 0.00340963772093998
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.8477709741908732,
+              "p01": 0.8888888575145811,
+              "p05": 0.9206451231003739,
+              "p50": 1,
+              "p95": 1.1218727129284491,
+              "p99": 1.3443708697452341,
+              "max": 1.4891901045871707
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.24045248167762673,
+              "p01": 0.3261913191228118,
+              "p05": 0.4118494444324059,
+              "p50": 0.9501639607376471,
+              "p95": 1.3514452770375134,
+              "p99": 1.4321113844045843,
+              "max": 1.5035770049028958
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.24045248167762673,
+              "p01": 0.3261913191228118,
+              "p05": 0.4118494444324059,
+              "p50": 0.9416296761062912,
+              "p95": 1.3476028503639377,
+              "p99": 1.3894814323706224,
+              "max": 1.410726669398386
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7431828964291124,
+              "p01": 0.8355808224791071,
+              "p05": 0.9480735545268476,
+              "p50": 1,
+              "p95": 1.0688852891300604,
+              "p99": 1.1132793961995953,
+              "max": 1.1668466737870187
+            },
+            "upperEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.911868748591305,
+              "p01": 0.9458372346031283,
+              "p05": 0.9866924704694818,
+              "p50": 1.0716645244734972,
+              "p95": 1.4209158989039652,
+              "p99": 1.4627414973349566,
+              "max": 1.5035770049028958
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.9766490136663615,
+              "p01": 0.9882106109963934,
+              "p05": 0.9991336199299795,
+              "p50": 1.1227619305182959,
+              "p95": 1.3846114278307886,
+              "p99": 1.3986079971060208,
+              "max": 1.410726669398386
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5415,
+              "min": 0.7431828964291124,
+              "p01": 0.801617100682161,
+              "p05": 0.8542109576656249,
+              "p50": 1,
+              "p95": 1.0697261187610223,
+              "p99": 1.097873691625242,
+              "max": 1.1470538198630857
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.15205765147976202,
+              "p01": 0.2400466361550303,
+              "p05": 0.30665322317816235,
+              "p50": 0.8252255615828048,
+              "p95": 1.3865213097172375,
+              "p99": 1.4550614524828023,
+              "max": 1.5500962869750583
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.15205765147976202,
+              "p01": 0.2400466361550303,
+              "p05": 0.30665322317816235,
+              "p50": 0.8252255615828048,
+              "p95": 1.3683636121484846,
+              "p99": 1.3896428634196751,
+              "max": 1.4033941311261344
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.759712197166267,
+              "p01": 0.8240245629031198,
+              "p05": 0.9098756015137481,
+              "p50": 1,
+              "p95": 1.077238036732888,
+              "p99": 1.1162675594397728,
+              "max": 1.1765270642160457
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "localWorldScale": [
+              1.17,
+              1.17,
+              1.17
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.06688536703586578,
+            "deltaMax": 0.10851502481263993,
+            "thickness": {
+              "n": 6231,
+              "min": 0.00241124358317358,
+              "p01": 0.0026660157869367596,
+              "p05": 0.002796924874810362,
+              "p50": 0.0032039362947304125,
+              "p95": 0.00393600259376931,
+              "p99": 0.004696070298431203,
+              "max": 0.004922150842874484
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030495612044884575,
+              "p01": 0.0030674808991018364,
+              "p05": 0.0030943062309863128,
+              "p50": 0.003201241564993211,
+              "p95": 0.00335304794612448,
+              "p99": 0.003407262816099591,
+              "max": 0.0034096316056582443
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.7678027836428499,
+              "p01": 0.8316178591130065,
+              "p05": 0.8829179883840982,
+              "p50": 1,
+              "p95": 1.2286717143100296,
+              "p99": 1.440831480289084,
+              "max": 1.5391398286327527
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.29206068724326834,
+              "p01": 0.34123111279487384,
+              "p05": 0.42191582950959866,
+              "p50": 0.9446690707418062,
+              "p95": 1.3222749047315583,
+              "p99": 1.4564280543110861,
+              "max": 1.6419442839721512
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.29206068724326834,
+              "p01": 0.34123111279487384,
+              "p05": 0.42191582950959866,
+              "p50": 0.9483117813154168,
+              "p95": 1.3179857222084654,
+              "p99": 1.3744164353034733,
+              "max": 1.4010058026525274
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.686916453968869,
+              "p01": 0.7926694355306331,
+              "p05": 0.8998961932771772,
+              "p50": 1,
+              "p95": 1.1241018743653046,
+              "p99": 1.1755719663302462,
+              "max": 1.2466095997408786
+            },
+            "upperEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.8239125482459512,
+              "p01": 0.8955403430265559,
+              "p05": 0.9244989161536391,
+              "p50": 1.0291183890480797,
+              "p95": 1.4295137160190317,
+              "p99": 1.5106140514850497,
+              "max": 1.6419442839721512
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.963897351829785,
+              "p01": 0.9771569417213829,
+              "p05": 0.9915129844786743,
+              "p50": 1.091946481417439,
+              "p95": 1.3673155368886827,
+              "p99": 1.3874046155189501,
+              "max": 1.4010058026525274
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5535,
+              "min": 0.686916453968869,
+              "p01": 0.7261864516417045,
+              "p05": 0.8157145237095148,
+              "p50": 1,
+              "p95": 1.125791600401185,
+              "p99": 1.1828351407793658,
+              "max": 1.2466095997408786
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.22867894680074488,
+              "p01": 0.27428637954778157,
+              "p05": 0.3276918085265901,
+              "p50": 0.842411978632126,
+              "p95": 1.4055277051948933,
+              "p99": 1.5162712490953023,
+              "max": 1.744815490769664
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.22867894680074488,
+              "p01": 0.27428637954778157,
+              "p05": 0.3276918085265901,
+              "p50": 0.8424515545229148,
+              "p95": 1.3651187572900816,
+              "p99": 1.3846461198194329,
+              "max": 1.3979200112289116
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.6433827910227821,
+              "p01": 0.763002228567017,
+              "p05": 0.8591072121188579,
+              "p50": 1,
+              "p95": 1.136997763034469,
+              "p99": 1.1791627692398412,
+              "max": 1.2992372110710513
+            }
+          }
+        ]
+      },
+      "collisions": {
+        "baseline": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 252,
+          "clothSelf": 594,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 594,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-faces": 50,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-raised-medallion-rims": 16,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-faces": 124,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-raised-medallion-rims": 62,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 6,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 117,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 64,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 11,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 73,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 129,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 103,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 51,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "candidate": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 0,
+          "clothSelf": 626,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 626,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 6,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 130,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 65,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 27,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 77,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 129,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 102,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 50,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "newPairs": {
+          "clothBody": 0,
+          "clothCollar": 0,
+          "clothProps": 0,
+          "clothSelf": 51
+        },
+        "newPairRegions": {
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": {
+            "added": 15,
+            "old": 117,
+            "oldRegionA": {
+              "triangles": 54,
+              "lo": [
+                -0.006195069756358862,
+                0.8787784576416016,
+                -0.286734402179718
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.289905071258545,
+                -0.2577444911003113
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 62,
+              "lo": [
+                -0.005686505697667599,
+                0.8808580040931702,
+                -0.2875699996948242
+              ],
+              "hi": [
+                0.009078329429030418,
+                1.2892259359359741,
+                -0.2569796144962311
+              ]
+            },
+            "newRegionA": {
+              "triangles": 9,
+              "lo": [
+                -0.005315195303410292,
+                1.1751856803894043,
+                -0.2670142650604248
+              ],
+              "hi": [
+                0.007200940977782011,
+                1.3063485622406006,
+                -0.257463663816452
+              ]
+            },
+            "newRegionB": {
+              "triangles": 6,
+              "lo": [
+                -0.005686505697667599,
+                1.1877135038375854,
+                -0.2646288573741913
+              ],
+              "hi": [
+                0.008432405069470406,
+                1.3038725852966309,
+                -0.25672832131385803
+              ]
+            },
+            "newTriangleA": 6,
+            "newTriangleB": 3
+          },
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": {
+            "added": 2,
+            "old": 64,
+            "oldRegionA": {
+              "triangles": 31,
+              "lo": [
+                -0.002289928961545229,
+                0.8458960056304932,
+                -0.2908666729927063
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 34,
+              "lo": [
+                -0.0026611012872308493,
+                0.8520441651344299,
+                -0.28651612997055054
+              ],
+              "hi": [
+                0.0073546734638512135,
+                1.1112604141235352,
+                -0.2633238732814789
+              ]
+            },
+            "newRegionA": {
+              "triangles": 2,
+              "lo": [
+                0.0006219378556124866,
+                1.0596493482589722,
+                -0.27051132917404175
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "newRegionB": {
+              "triangles": 2,
+              "lo": [
+                0.0005256811855360866,
+                1.0688575506210327,
+                -0.2689913213253021
+              ],
+              "hi": [
+                0.007036604918539524,
+                1.1128045320510864,
+                -0.2633238732814789
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 1
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": {
+            "added": 17,
+            "old": 11,
+            "oldRegionA": {
+              "triangles": 5,
+              "lo": [
+                -0.008792650885879993,
+                1.4057830572128296,
+                -0.26188546419143677
+              ],
+              "hi": [
+                -0.005504643078893423,
+                1.454148769378662,
+                -0.2599387764930725
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.008260388858616352,
+                1.3922512531280518,
+                -0.26170143485069275
+              ],
+              "hi": [
+                -0.004236009903252125,
+                1.4508757591247559,
+                -0.2609615623950958
+              ]
+            },
+            "newRegionA": {
+              "triangles": 12,
+              "lo": [
+                -0.009864487685263157,
+                1.3230935335159302,
+                -0.26124751567840576
+              ],
+              "hi": [
+                -0.0035418567713350058,
+                1.4063605070114136,
+                -0.2590385675430298
+              ]
+            },
+            "newRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.007893768139183521,
+                1.3338119983673096,
+                -0.2612062096595764
+              ],
+              "hi": [
+                -0.0034743095748126507,
+                1.407108187675476,
+                -0.260250449180603
+              ]
+            },
+            "newTriangleA": 12,
+            "newTriangleB": 5
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": {
+            "added": 9,
+            "old": 73,
+            "oldRegionA": {
+              "triangles": 34,
+              "lo": [
+                -0.004705251194536686,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                0.005652894265949726,
+                1.2894991636276245,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 39,
+              "lo": [
+                -0.005717832129448652,
+                1.012527585029602,
+                -0.2719867527484894
+              ],
+              "hi": [
+                0.007447194308042526,
+                1.287825107574463,
+                -0.2542206346988678
+              ]
+            },
+            "newRegionA": {
+              "triangles": 6,
+              "lo": [
+                -0.0024901805445551872,
+                1.190673589706421,
+                -0.26119357347488403
+              ],
+              "hi": [
+                0.005850127432495356,
+                1.3059418201446533,
+                -0.2551937699317932
+              ]
+            },
+            "newRegionB": {
+              "triangles": 6,
+              "lo": [
+                -0.005717832129448652,
+                1.201781988143921,
+                -0.26103687286376953
+              ],
+              "hi": [
+                0.006851587910205126,
+                1.3025202751159668,
+                -0.2539637088775635
+              ]
+            },
+            "newTriangleA": 2,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": {
+            "added": 4,
+            "old": 129,
+            "oldRegionA": {
+              "triangles": 62,
+              "lo": [
+                -0.011550257913768291,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                -0.0006975659634917974,
+                1.5499683618545532,
+                -0.17812038958072662
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 69,
+              "lo": [
+                -0.008999999612569809,
+                1.012527585029602,
+                -0.2748121917247772
+              ],
+              "hi": [
+                -0.0026611012872308493,
+                1.5529999732971191,
+                -0.17438332736492157
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                -0.008792650885879993,
+                1.2084026336669922,
+                -0.2630814015865326
+              ],
+              "hi": [
+                -0.005698579363524914,
+                1.4225796461105347,
+                -0.26100480556488037
+              ]
+            },
+            "newRegionB": {
+              "triangles": 3,
+              "lo": [
+                -0.00801987387239933,
+                1.2023259401321411,
+                -0.2638329267501831
+              ],
+              "hi": [
+                -0.005686505697667599,
+                1.4216973781585693,
+                -0.25838807225227356
+              ]
+            },
+            "newTriangleA": 1,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": {
+            "added": 4,
+            "old": 103,
+            "oldRegionA": {
+              "triangles": 48,
+              "lo": [
+                -0.010832500644028187,
+                1.2570183277130127,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008999999612569809,
+                1.5529999732971191,
+                -0.17390114068984985
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 54,
+              "lo": [
+                -0.008999999612569809,
+                1.2575699090957642,
+                -0.258996844291687
+              ],
+              "hi": [
+                0.012035408057272434,
+                1.5529999732971191,
+                -0.17315277457237244
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                0.006592671852558851,
+                1.3392354249954224,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008260388858616352,
+                1.4378960132598877,
+                -0.2547401487827301
+              ]
+            },
+            "newRegionB": {
+              "triangles": 4,
+              "lo": [
+                0.005316723138093948,
+                1.330291509628296,
+                -0.25841188430786133
+              ],
+              "hi": [
+                0.011065630242228508,
+                1.4345622062683105,
+                -0.25433802604675293
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          }
+        },
+        "seamClassification": {
+          "originalCenterSeamMaxAbsX": 0.012035408057272434,
+          "newOffSeam": 0,
+          "newTrainSeamPairIDs": 51,
+          "newCollarOutOfJoin": 0,
+          "newCollarJoinPairIDs": 0
+        }
+      },
+      "gap": null,
+      "elapsedMs": 10176.345960999999,
+      "solverMetrics": {
+        "frameIndex": 39,
+        "w": 0.6000000238418579,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "maxChange": 0.1074988179190994,
+            "pinDrift": 0,
+            "minRatio": 0.6845016107674601,
+            "maxRatio": 1.2806835710087399
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_1",
+            "maxChange": 0.10770191283234,
+            "pinDrift": 0,
+            "minRatio": 0.6854760206258882,
+            "maxRatio": 1.2586881673603594
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_2",
+            "maxChange": 0.09557363690142176,
+            "pinDrift": 0,
+            "minRatio": 0.7189800401153758,
+            "maxRatio": 1.4667202100637549
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "maxChange": 0.07496663572557909,
+            "pinDrift": 0,
+            "minRatio": 0.7431828964291124,
+            "maxRatio": 1.1668466737870187
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_1",
+            "maxChange": 0.07489250723603175,
+            "pinDrift": 0,
+            "minRatio": 0.7442036642518156,
+            "maxRatio": 1.15349806520794
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_2",
+            "maxChange": 0.07496663572557909,
+            "pinDrift": 0,
+            "minRatio": 0.742454443925878,
+            "maxRatio": 1.3765450492497004
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "maxChange": 0.1085090183191389,
+            "pinDrift": 0,
+            "minRatio": 0.686916453968869,
+            "maxRatio": 1.2466095997408786
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_1",
+            "maxChange": 0.10851502481263993,
+            "pinDrift": 0,
+            "minRatio": 0.6842006323070686,
+            "maxRatio": 1.2464885286113743
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_2",
+            "maxChange": 0.08893799031347646,
+            "pinDrift": 0,
+            "minRatio": 0.7385522979426239,
+            "maxRatio": 1.495834756779764
+          }
+        ],
+        "maxChange": 0.10851502481263993
+      }
+    },
+    {
+      "variant": 0,
+      "yaw": 0,
+      "i": 20,
+      "kind": "mid",
+      "rollU": 0.5269607843137254,
+      "frameIndex": 41,
+      "planarSHA": null,
+      "nativeAuthorityUnchanged": true,
+      "auditScope": "full cloth body/prop/self/material/authority",
+      "hardGeometryFailed": true,
+      "metrics": {
+        "nativeWorldScale": [
+          1.17,
+          1.1700000000000004,
+          1.1700000000000004
+        ],
+        "overallAnchor": 0,
+        "overallSeamError": 0,
+        "overallFloor": 0.03242151439189911,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000004,
+              1.1700000000000004
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.03242151439189911,
+            "deltaMax": 0.09629130057792924,
+            "thickness": {
+              "n": 3444,
+              "min": 0.002368453614501602,
+              "p01": 0.0025739358356094678,
+              "p05": 0.002819331515810416,
+              "p50": 0.003209867103271458,
+              "p95": 0.0040026911773377105,
+              "p99": 0.00433820921711938,
+              "max": 0.0046820471174682
+            },
+            "baseThickness": {
+              "n": 3444,
+              "min": 0.00305054254454229,
+              "p01": 0.0030720529743633513,
+              "p05": 0.0030991209852245815,
+              "p50": 0.0032046938032495374,
+              "p95": 0.003352255431700399,
+              "p99": 0.003406863408414932,
+              "max": 0.0034095011419975354
+            },
+            "thicknessVsBase": {
+              "n": 3444,
+              "min": 0.7459613637956731,
+              "p01": 0.7981770630093582,
+              "p05": 0.8734009998241218,
+              "p50": 1,
+              "p95": 1.2447109001559824,
+              "p99": 1.3534725091218542,
+              "max": 1.4621155404375334
+            },
+            "edgeStretchRest": {
+              "n": 10083,
+              "min": 0.2746040697890406,
+              "p01": 0.32430700519274014,
+              "p05": 0.4050262115803924,
+              "p50": 0.9446639642141025,
+              "p95": 1.3545279054242672,
+              "p99": 1.562741736161941,
+              "max": 1.6717237785760797
+            },
+            "baseEdgeStretchRest": {
+              "n": 10083,
+              "min": 0.2746040697890406,
+              "p01": 0.32430700519274014,
+              "p05": 0.4050262115803924,
+              "p50": 0.9432983941645183,
+              "p95": 1.3132841808244633,
+              "p99": 1.3691959026576481,
+              "max": 1.393047876121568
+            },
+            "edgeStretchVsBase": {
+              "n": 10083,
+              "min": 0.7076521529492101,
+              "p01": 0.8044454035894426,
+              "p05": 0.8802775268975963,
+              "p50": 1,
+              "p95": 1.1381980534223721,
+              "p99": 1.2217931492665395,
+              "max": 1.3030436860979226
+            },
+            "upperEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.819096498029242,
+              "p01": 0.9043307787468148,
+              "p05": 0.9724558939602607,
+              "p50": 1.0316457686417828,
+              "p95": 1.5403408370089293,
+              "p99": 1.5997989688342216,
+              "max": 1.6717237785760797
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 2956,
+              "min": 0.9652620050581063,
+              "p01": 0.976733541386606,
+              "p05": 0.9950004619950771,
+              "p50": 1.1064063021267685,
+              "p95": 1.3633856711729935,
+              "p99": 1.3800914356718776,
+              "max": 1.393047876121568
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 2956,
+              "min": 0.7076521529492101,
+              "p01": 0.7566064727607851,
+              "p05": 0.8290469996110549,
+              "p50": 1,
+              "p95": 1.2130287937771074,
+              "p99": 1.2548288202893583,
+              "max": 1.3030436860979226
+            },
+            "areaVsRest": {
+              "n": 6640,
+              "min": 0.21477494866621746,
+              "p01": 0.25241501380778925,
+              "p05": 0.30191161374570963,
+              "p50": 0.8319111375320577,
+              "p95": 1.431740192032618,
+              "p99": 1.5904744665191652,
+              "max": 1.7495191227250726
+            },
+            "baseAreaVsRest": {
+              "n": 6640,
+              "min": 0.21477494866621746,
+              "p01": 0.25241501380778925,
+              "p05": 0.30191161374570963,
+              "p50": 0.8319111375320577,
+              "p95": 1.3647926849152112,
+              "p99": 1.3852307173297067,
+              "max": 1.3983787734247666
+            },
+            "areaVsBase": {
+              "n": 6640,
+              "min": 0.6898378222449593,
+              "p01": 0.7575448154647227,
+              "p05": 0.8525653325647007,
+              "p50": 1,
+              "p95": 1.139248839488015,
+              "p99": 1.2250218210526909,
+              "max": 1.3316702485528802
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000004,
+              1.1700000000000004
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.04310965910553932,
+            "deltaMax": 0.06412685635971829,
+            "thickness": {
+              "n": 6231,
+              "min": 0.00244005399480303,
+              "p01": 0.0026868811440494997,
+              "p05": 0.003018275022328386,
+              "p50": 0.0032187886993635543,
+              "p95": 0.003587650875201857,
+              "p99": 0.003885812610133493,
+              "max": 0.0041832176977485746
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030535448268388344,
+              "p01": 0.0030745291716043864,
+              "p05": 0.0031005756330425398,
+              "p50": 0.0032139628315489086,
+              "p95": 0.0033550133157260642,
+              "p99": 0.0034072423624492256,
+              "max": 0.003409618778958538
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.762010955378023,
+              "p01": 0.8331575400226794,
+              "p05": 0.936462976420693,
+              "p50": 1,
+              "p95": 1.111166357161414,
+              "p99": 1.2159562715252712,
+              "max": 1.3200523976329717
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.24076411082347102,
+              "p01": 0.32661337316684214,
+              "p05": 0.4123686086698943,
+              "p50": 0.9456428436489434,
+              "p95": 1.3208352065549878,
+              "p99": 1.5737760918745292,
+              "max": 1.7357146747201653
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.24076411082347102,
+              "p01": 0.32661337316684214,
+              "p05": 0.4123686086698943,
+              "p50": 0.9425629106594355,
+              "p95": 1.3390376140500369,
+              "p99": 1.3797653818868405,
+              "max": 1.3980219397631302
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7991374816845908,
+              "p01": 0.8606178449914259,
+              "p05": 0.9425592463599312,
+              "p50": 1,
+              "p95": 1.0503633072899565,
+              "p99": 1.1928769083866368,
+              "max": 1.2847896112171153
+            },
+            "upperEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.9055959265544716,
+              "p01": 0.965585747983809,
+              "p05": 0.9994482721433563,
+              "p50": 1.0977419659268024,
+              "p95": 1.53746707756586,
+              "p99": 1.6410736377525563,
+              "max": 1.7357146747201653
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5415,
+              "min": 0.977669928514045,
+              "p01": 0.9889488571915716,
+              "p05": 0.9993264637345715,
+              "p50": 1.1191705964159264,
+              "p95": 1.3752637338741525,
+              "p99": 1.387355311356676,
+              "max": 1.3980219397631302
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5415,
+              "min": 0.7991374816845908,
+              "p01": 0.8435049660293811,
+              "p05": 0.8690253038671175,
+              "p50": 1,
+              "p95": 1.1702806029311366,
+              "p99": 1.2304563518285156,
+              "max": 1.2847896112171153
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.15235599614757273,
+              "p01": 0.24048993731928728,
+              "p05": 0.3072232451185775,
+              "p50": 0.8264485689689317,
+              "p95": 1.3968368176590866,
+              "p99": 1.589153928757168,
+              "max": 1.7577970731715211
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.15235599614757273,
+              "p01": 0.24048993731928728,
+              "p05": 0.3072232451185775,
+              "p50": 0.8264485689689317,
+              "p95": 1.3602126288607927,
+              "p99": 1.3808056235105837,
+              "max": 1.3967016947251367
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.7741810344612853,
+              "p01": 0.8490130788669119,
+              "p05": 0.9185614313435749,
+              "p50": 1,
+              "p95": 1.0650350061968714,
+              "p99": 1.1867716164171132,
+              "max": 1.2923187768434705
+            }
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "localWorldScale": [
+              1.17,
+              1.1700000000000004,
+              1.1700000000000004
+            ],
+            "anchor": 0,
+            "hemSeam": 0,
+            "floor": 0.044261153787374496,
+            "deltaMax": 0.09641734729136216,
+            "thickness": {
+              "n": 6231,
+              "min": 0.002330686427986317,
+              "p01": 0.002598233375905895,
+              "p05": 0.0028412216562702804,
+              "p50": 0.0032062991485437425,
+              "p95": 0.0038888300055858306,
+              "p99": 0.004210155744499686,
+              "max": 0.004698310740769358
+            },
+            "baseThickness": {
+              "n": 6231,
+              "min": 0.0030533230285300587,
+              "p01": 0.0030712630514950065,
+              "p05": 0.003097951957250809,
+              "p50": 0.0032046683087101225,
+              "p95": 0.003355165232544344,
+              "p99": 0.0034073541406929213,
+              "max": 0.003409894129864748
+            },
+            "thicknessVsBase": {
+              "n": 6231,
+              "min": 0.7317613212841235,
+              "p01": 0.8004412629950535,
+              "p05": 0.8785535502091789,
+              "p50": 1,
+              "p95": 1.2088461115845475,
+              "p99": 1.3081589443374182,
+              "max": 1.4711360840796175
+            },
+            "edgeStretchRest": {
+              "n": 18374,
+              "min": 0.2921546528208218,
+              "p01": 0.34122292891265626,
+              "p05": 0.42270381376654814,
+              "p50": 0.95041798779265,
+              "p95": 1.3357399867382775,
+              "p99": 1.5357324932927838,
+              "max": 1.6507561415049299
+            },
+            "baseEdgeStretchRest": {
+              "n": 18374,
+              "min": 0.2921546528208218,
+              "p01": 0.34122292891265626,
+              "p05": 0.42270381376654814,
+              "p50": 0.9489506460347858,
+              "p95": 1.3054750707819602,
+              "p99": 1.3601012695303138,
+              "max": 1.388808390963613
+            },
+            "edgeStretchVsBase": {
+              "n": 18374,
+              "min": 0.7100308938560326,
+              "p01": 0.8178882657125204,
+              "p05": 0.8850578346031446,
+              "p50": 1,
+              "p95": 1.1176322922028947,
+              "p99": 1.2130289067639273,
+              "max": 1.2989067132440222
+            },
+            "upperEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.8256866087143502,
+              "p01": 0.9250103762089794,
+              "p05": 0.9656643449898691,
+              "p50": 1.0291448315785852,
+              "p95": 1.5046123288985596,
+              "p99": 1.5793815044277346,
+              "max": 1.6507561415049299
+            },
+            "upperBaseEdgeStretchRest": {
+              "n": 5535,
+              "min": 0.9655130264677306,
+              "p01": 0.9781435473109099,
+              "p05": 0.9920138269644987,
+              "p50": 1.0883788897629485,
+              "p95": 1.3534277322886192,
+              "p99": 1.3733034670206883,
+              "max": 1.388808390963613
+            },
+            "upperEdgeStretchVsBase": {
+              "n": 5535,
+              "min": 0.7100308938560326,
+              "p01": 0.7663410418900688,
+              "p05": 0.8374677460114257,
+              "p50": 1,
+              "p95": 1.1981914146698849,
+              "p99": 1.2434311182667042,
+              "max": 1.2989067132440222
+            },
+            "areaVsRest": {
+              "n": 12144,
+              "min": 0.23019856857531193,
+              "p01": 0.2739177077092286,
+              "p05": 0.3285301040678997,
+              "p50": 0.8434879359549446,
+              "p95": 1.4281659114955063,
+              "p99": 1.5733868407755165,
+              "max": 1.7826063243048487
+            },
+            "baseAreaVsRest": {
+              "n": 12144,
+              "min": 0.23019856857531193,
+              "p01": 0.2739177077092286,
+              "p05": 0.3285301040678997,
+              "p50": 0.8434879359549446,
+              "p95": 1.3517271011412706,
+              "p99": 1.3705578004814234,
+              "max": 1.3856907328196648
+            },
+            "areaVsBase": {
+              "n": 12144,
+              "min": 0.6955466053102105,
+              "p01": 0.7830351157647846,
+              "p05": 0.8694492646360793,
+              "p50": 1,
+              "p95": 1.1374094214755592,
+              "p99": 1.2209682162643822,
+              "max": 1.354353749017954
+            }
+          }
+        ]
+      },
+      "collisions": {
+        "baseline": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 5854,
+          "clothSelf": 604,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 604,
+          "byPair": {
+            "clothProps|Character_Cloak_OxbloodTrainMesh|arsenal-sunken-crown-faces": 252,
+            "clothProps|Character_Cloak_OxbloodTrainMesh|arsenal-sunken-crown-edges": 74,
+            "clothProps|Character_Cloak_OxbloodTrainMesh|arsenal-sunken-crown-wrap": 319,
+            "clothProps|Character_Cloak_OxbloodTrainMesh|arsenal-sunken-crown-apertures": 5,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_1|arsenal-sunken-crown-faces": 216,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_1|arsenal-sunken-crown-edges": 92,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_1|arsenal-sunken-crown-wrap": 368,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_1|arsenal-sunken-crown-apertures": 8,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_2|arsenal-sunken-crown-faces": 10,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_2|arsenal-sunken-crown-edges": 3,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_2|arsenal-sunken-crown-wrap": 23,
+            "clothProps|Character_Cloak_OxbloodTrainMesh_2|arsenal-sunken-crown-apertures": 7,
+            "clothProps|Character_Cloak_Train_LMesh|arsenal-sunken-crown-faces": 665,
+            "clothProps|Character_Cloak_Train_LMesh|arsenal-sunken-crown-edges": 81,
+            "clothProps|Character_Cloak_Train_LMesh|arsenal-sunken-crown-apertures": 113,
+            "clothProps|Character_Cloak_Train_LMesh_1|arsenal-sunken-crown-faces": 556,
+            "clothProps|Character_Cloak_Train_LMesh_1|arsenal-sunken-crown-edges": 42,
+            "clothProps|Character_Cloak_Train_LMesh_1|arsenal-sunken-crown-apertures": 112,
+            "clothProps|Character_Cloak_Train_LMesh_2|arsenal-sunken-crown-faces": 14,
+            "clothProps|Character_Cloak_Train_LMesh_2|arsenal-sunken-crown-edges": 4,
+            "clothProps|Character_Cloak_Train_LMesh_2|arsenal-sunken-crown-apertures": 13,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-faces": 567,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-edges": 244,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-wrap": 353,
+            "clothProps|Character_Cloak_Train_RMesh|arsenal-sunken-crown-apertures": 222,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-faces": 714,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-edges": 215,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-wrap": 342,
+            "clothProps|Character_Cloak_Train_RMesh_1|arsenal-sunken-crown-apertures": 140,
+            "clothProps|Character_Cloak_Train_RMesh_2|arsenal-sunken-crown-faces": 13,
+            "clothProps|Character_Cloak_Train_RMesh_2|arsenal-sunken-crown-edges": 9,
+            "clothProps|Character_Cloak_Train_RMesh_2|arsenal-sunken-crown-wrap": 46,
+            "clothProps|Character_Cloak_Train_RMesh_2|arsenal-sunken-crown-apertures": 12,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 16,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 117,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 64,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 11,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 73,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 129,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 103,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 51,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "candidate": {
+          "clothBody": 0,
+          "clothCollar": 267,
+          "clothProps": 0,
+          "clothSelf": 664,
+          "clothSamePanelSelf": 0,
+          "clothCrossPanelSelf": 664,
+          "byPair": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": 49,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": 41,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": 64,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": 71,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": 38,
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": 4,
+            "clothSelf|Character_Cloak_OxbloodTrainMesh_1|Character_Cloak_Train_RMesh": 16,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": 145,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": 65,
+            "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_2": 28,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": 24,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": 89,
+            "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": 130,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": 101,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": 54,
+            "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_2": 12
+          },
+          "collarRestY": {
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_19_19": [
+              1.4841852188110352,
+              1.5217700004577637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_20_20": [
+              1.4954575300216675,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_1|MarshalBatch_21_21": [
+              1.4805610179901123,
+              1.5242114067077637
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_19_19": [
+              1.506711721420288,
+              1.5250253677368164
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_20_20": [
+              1.5105130672454834,
+              1.5261735916137695
+            ],
+            "clothCollar|Character_Cloak_OxbloodTrainMesh_2|MarshalBatch_21_21": [
+              1.5217700004577637,
+              1.5261735916137695
+            ]
+          }
+        },
+        "newPairs": {
+          "clothBody": 0,
+          "clothCollar": 0,
+          "clothProps": 0,
+          "clothSelf": 83
+        },
+        "newPairRegions": {
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh": {
+            "added": 33,
+            "old": 117,
+            "oldRegionA": {
+              "triangles": 54,
+              "lo": [
+                -0.006195069756358862,
+                0.8787784576416016,
+                -0.286734402179718
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.289905071258545,
+                -0.2577444911003113
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 62,
+              "lo": [
+                -0.005686505697667599,
+                0.8808580040931702,
+                -0.2875699996948242
+              ],
+              "hi": [
+                0.009078329429030418,
+                1.2892259359359741,
+                -0.2569796144962311
+              ]
+            },
+            "newRegionA": {
+              "triangles": 21,
+              "lo": [
+                -0.005975945387035608,
+                1.1259231567382812,
+                -0.2700086832046509
+              ],
+              "hi": [
+                0.007200940977782011,
+                1.3063485622406006,
+                -0.257463663816452
+              ]
+            },
+            "newRegionB": {
+              "triangles": 16,
+              "lo": [
+                -0.006228468380868435,
+                1.1292732954025269,
+                -0.26819998025894165
+              ],
+              "hi": [
+                0.009078329429030418,
+                1.3038725852966309,
+                -0.25648313760757446
+              ]
+            },
+            "newTriangleA": 13,
+            "newTriangleB": 7
+          },
+          "clothSelf|Character_Cloak_Train_LMesh|Character_Cloak_Train_RMesh_1": {
+            "added": 1,
+            "old": 64,
+            "oldRegionA": {
+              "triangles": 31,
+              "lo": [
+                -0.002289928961545229,
+                0.8458960056304932,
+                -0.2908666729927063
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 34,
+              "lo": [
+                -0.0026611012872308493,
+                0.8520441651344299,
+                -0.28651612997055054
+              ],
+              "hi": [
+                0.0073546734638512135,
+                1.1112604141235352,
+                -0.2633238732814789
+              ]
+            },
+            "newRegionA": {
+              "triangles": 1,
+              "lo": [
+                0.0010516190668568015,
+                1.0925363302230835,
+                -0.2683801054954529
+              ],
+              "hi": [
+                0.0051108417101204395,
+                1.1090279817581177,
+                -0.2646610736846924
+              ]
+            },
+            "newRegionB": {
+              "triangles": 1,
+              "lo": [
+                0.0032770815305411816,
+                1.0981558561325073,
+                -0.26620960235595703
+              ],
+              "hi": [
+                0.007036604918539524,
+                1.1128045320510864,
+                -0.2633238732814789
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 1
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh": {
+            "added": 13,
+            "old": 11,
+            "oldRegionA": {
+              "triangles": 5,
+              "lo": [
+                -0.008792650885879993,
+                1.4057830572128296,
+                -0.26188546419143677
+              ],
+              "hi": [
+                -0.005504643078893423,
+                1.454148769378662,
+                -0.2599387764930725
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 7,
+              "lo": [
+                -0.008260388858616352,
+                1.3922512531280518,
+                -0.26170143485069275
+              ],
+              "hi": [
+                -0.004236009903252125,
+                1.4508757591247559,
+                -0.2609615623950958
+              ]
+            },
+            "newRegionA": {
+              "triangles": 9,
+              "lo": [
+                -0.009864487685263157,
+                1.3230935335159302,
+                -0.26124751567840576
+              ],
+              "hi": [
+                -0.003775660414248705,
+                1.4063605070114136,
+                -0.2590385675430298
+              ]
+            },
+            "newRegionB": {
+              "triangles": 6,
+              "lo": [
+                -0.007893768139183521,
+                1.3338119983673096,
+                -0.2612062096595764
+              ],
+              "hi": [
+                -0.0034743095748126507,
+                1.407108187675476,
+                -0.260250449180603
+              ]
+            },
+            "newTriangleA": 9,
+            "newTriangleB": 4
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_1": {
+            "added": 23,
+            "old": 73,
+            "oldRegionA": {
+              "triangles": 34,
+              "lo": [
+                -0.004705251194536686,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                0.005652894265949726,
+                1.2894991636276245,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 39,
+              "lo": [
+                -0.005717832129448652,
+                1.012527585029602,
+                -0.2719867527484894
+              ],
+              "hi": [
+                0.007447194308042526,
+                1.287825107574463,
+                -0.2542206346988678
+              ]
+            },
+            "newRegionA": {
+              "triangles": 16,
+              "lo": [
+                -0.005698579363524914,
+                1.1910594701766968,
+                -0.26261043548583984
+              ],
+              "hi": [
+                0.006043754983693361,
+                1.306182622909546,
+                -0.25489315390586853
+              ]
+            },
+            "newRegionB": {
+              "triangles": 8,
+              "lo": [
+                -0.006088025867938995,
+                1.201781988143921,
+                -0.26103687286376953
+              ],
+              "hi": [
+                0.007148282136768103,
+                1.3025202751159668,
+                -0.2539637088775635
+              ]
+            },
+            "newTriangleA": 12,
+            "newTriangleB": 4
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_1|Character_Cloak_Train_RMesh_2": {
+            "added": 4,
+            "old": 129,
+            "oldRegionA": {
+              "triangles": 62,
+              "lo": [
+                -0.011550257913768291,
+                1.0097559690475464,
+                -0.2723427414894104
+              ],
+              "hi": [
+                -0.0006975659634917974,
+                1.5499683618545532,
+                -0.17812038958072662
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 69,
+              "lo": [
+                -0.008999999612569809,
+                1.012527585029602,
+                -0.2748121917247772
+              ],
+              "hi": [
+                -0.0026611012872308493,
+                1.5529999732971191,
+                -0.17438332736492157
+              ]
+            },
+            "newRegionA": {
+              "triangles": 3,
+              "lo": [
+                -0.008792650885879993,
+                1.2084026336669922,
+                -0.2630814015865326
+              ],
+              "hi": [
+                -0.005489976145327091,
+                1.4225796461105347,
+                -0.26100480556488037
+              ]
+            },
+            "newRegionB": {
+              "triangles": 3,
+              "lo": [
+                -0.00801987387239933,
+                1.2023259401321411,
+                -0.2638329267501831
+              ],
+              "hi": [
+                -0.005686505697667599,
+                1.4216973781585693,
+                -0.25838807225227356
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh": {
+            "added": 5,
+            "old": 103,
+            "oldRegionA": {
+              "triangles": 48,
+              "lo": [
+                -0.010832500644028187,
+                1.2570183277130127,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008999999612569809,
+                1.5529999732971191,
+                -0.17390114068984985
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 54,
+              "lo": [
+                -0.008999999612569809,
+                1.2575699090957642,
+                -0.258996844291687
+              ],
+              "hi": [
+                0.012035408057272434,
+                1.5529999732971191,
+                -0.17315277457237244
+              ]
+            },
+            "newRegionA": {
+              "triangles": 4,
+              "lo": [
+                0.006411053240299225,
+                1.3390493392944336,
+                -0.2596594989299774
+              ],
+              "hi": [
+                0.008260388858616352,
+                1.4378960132598877,
+                -0.2543361186981201
+              ]
+            },
+            "newRegionB": {
+              "triangles": 4,
+              "lo": [
+                0.005316723138093948,
+                1.330291509628296,
+                -0.25841188430786133
+              ],
+              "hi": [
+                0.011065630242228508,
+                1.4345622062683105,
+                -0.25433802604675293
+              ]
+            },
+            "newTriangleA": 0,
+            "newTriangleB": 2
+          },
+          "clothSelf|Character_Cloak_Train_LMesh_2|Character_Cloak_Train_RMesh_1": {
+            "added": 4,
+            "old": 51,
+            "oldRegionA": {
+              "triangles": 24,
+              "lo": [
+                -0.0002153479726985097,
+                0.8289589881896973,
+                -0.28986307978630066
+              ],
+              "hi": [
+                0.006733847316354513,
+                1.2731088399887085,
+                -0.255507230758667
+              ]
+            },
+            "oldRegionB": {
+              "triangles": 29,
+              "lo": [
+                0.00008153187809512019,
+                0.8228605389595032,
+                -0.28996285796165466
+              ],
+              "hi": [
+                0.009015664458274841,
+                1.273129940032959,
+                -0.25448399782180786
+              ]
+            },
+            "newRegionA": {
+              "triangles": 4,
+              "lo": [
+                0.005452275276184082,
+                1.2566672563552856,
+                -0.2583436667919159
+              ],
+              "hi": [
+                0.007049551233649254,
+                1.3059922456741333,
+                -0.25489315390586853
+              ]
+            },
+            "newRegionB": {
+              "triangles": 2,
+              "lo": [
+                0.0034864391200244427,
+                1.271933913230896,
+                -0.25647708773612976
+              ],
+              "hi": [
+                0.007447194308042526,
+                1.3014326095581055,
+                -0.2539637088775635
+              ]
+            },
+            "newTriangleA": 3,
+            "newTriangleB": 2
+          }
+        },
+        "seamClassification": {
+          "originalCenterSeamMaxAbsX": 0.012035408057272434,
+          "newOffSeam": 0,
+          "newTrainSeamPairIDs": 83,
+          "newCollarOutOfJoin": 0,
+          "newCollarJoinPairIDs": 0
+        }
+      },
+      "gap": null,
+      "elapsedMs": 11908.532220000001,
+      "solverMetrics": {
+        "frameIndex": 41,
+        "w": 0.800000011920929,
+        "panels": [
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh",
+            "maxChange": 0.09629130057792924,
+            "pinDrift": 0,
+            "minRatio": 0.7076521529492101,
+            "maxRatio": 1.3030436860979226
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_1",
+            "maxChange": 0.09591586163568516,
+            "pinDrift": 0,
+            "minRatio": 0.7085749777117315,
+            "maxRatio": 1.2665283429045215
+          },
+          {
+            "name": "Character_Cloak_OxbloodTrainMesh_2",
+            "maxChange": 0.08314297951361836,
+            "pinDrift": 0,
+            "minRatio": 0.756441532194628,
+            "maxRatio": 1.4525556833805289
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh",
+            "maxChange": 0.06400697390671693,
+            "pinDrift": 0,
+            "minRatio": 0.7991374816845908,
+            "maxRatio": 1.2847896112171153
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_1",
+            "maxChange": 0.06412685635971829,
+            "pinDrift": 0,
+            "minRatio": 0.7995636272734026,
+            "maxRatio": 1.2895276930231732
+          },
+          {
+            "name": "Character_Cloak_Train_LMesh_2",
+            "maxChange": 0.0632325552590251,
+            "pinDrift": 0,
+            "minRatio": 0.7889425729627009,
+            "maxRatio": 1.2781707650126806
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh",
+            "maxChange": 0.0961875540088781,
+            "pinDrift": 0,
+            "minRatio": 0.7100308938560326,
+            "maxRatio": 1.2989067132440222
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_1",
+            "maxChange": 0.09641734729136216,
+            "pinDrift": 0,
+            "minRatio": 0.6934994793811463,
+            "maxRatio": 1.2755006631696013
+          },
+          {
+            "name": "Character_Cloak_Train_RMesh_2",
+            "maxChange": 0.0784293845786888,
+            "pinDrift": 0,
+            "minRatio": 0.7883170195759459,
+            "maxRatio": 1.4561455147606632
+          }
+        ],
+        "maxChange": 0.09641734729136216
+      }
+    }
+  ],
+  "total": 4,
+  "hardGeometryFailedSamples": 4,
+  "temporalLocalDelta": [
+    {
+      "key": "0:0",
+      "from": [
+        19,
+        "native",
+        0.4901960784313725
+      ],
+      "to": [
+        19,
+        "mid",
+        0.5024509803921569
+      ],
+      "maxDelta": 0.011932310601770604,
+      "maxCurrent": 0.0927478818163474
+    },
+    {
+      "key": "0:0",
+      "from": [
+        19,
+        "mid",
+        0.5024509803921569
+      ],
+      "to": [
+        20,
+        "native",
+        0.5147058823529411
+      ],
+      "maxDelta": 0.013130961872309988,
+      "maxCurrent": 0.09735902020385276
+    },
+    {
+      "key": "0:0",
+      "from": [
+        20,
+        "native",
+        0.5147058823529411
+      ],
+      "to": [
+        20,
+        "mid",
+        0.5269607843137254
+      ],
+      "maxDelta": 0.021880527078383064,
+      "maxCurrent": 0.08240799051187543
+    }
+  ],
+  "releaseQualification": "none; inspect geometry/strain/continuity/visual independently"
+}
