@@ -83,8 +83,8 @@ export function makeCharacterInkOutline(T,heroRoot,casterList=null){
  const stamp=new T.Mesh(mesh.geometry,stampMaterial);stamp.frustumCulled=false;
  const maskScene=new T.Scene();maskScene.add(stamp);
  const savedColor=new T.Color();
- let target=null,enabled=false,buffers=[],triangles=0;
- function update(on,width,height,stroke=1.05){
+ let target=null,enabled=false,buffers=[],triangles=0,maskEdge=MASK_EDGE,maskScale=1;
+ function update(on,width,height,stroke=1.05,detail=false){
   mesh.visible=false;enabled=false;
   if(!on||!valid||!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return;
   if(buffers.length!==parts.length||parts.some((m,i)=>m.geometry!==buffers[i])){
@@ -98,13 +98,13 @@ export function makeCharacterInkOutline(T,heroRoot,casterList=null){
   }
   palette.needsUpdate=true;uniforms.cssViewport.value.set(width,height);
   uniforms.cssWidth.value=Number.isFinite(stroke)?Math.max(.65,Math.min(1.3,stroke)):1.05;
-  enabled=true;
+  maskEdge=detail?1536:MASK_EDGE;maskScale=detail?2:1;enabled=true;
  }
  function renderMask(renderer,camera){
   if(!enabled||!renderer.isWebGLRenderer||!renderer.getDrawingBufferSize)return;
   const draw=renderer.getDrawingBufferSize(uniforms.drawViewport.value);
   const css=uniforms.cssViewport.value;
-  const scale=Math.min(1,MASK_EDGE/Math.max(css.x,css.y),draw.x/css.x,draw.y/css.y);
+  const scale=Math.min(maskScale,maskEdge/Math.max(css.x,css.y),draw.x/css.x,draw.y/css.y);
   const w=Math.max(1,Math.round(css.x*scale)),h=Math.max(1,Math.round(css.y*scale));
   if(!target)target=new T.WebGLRenderTarget(w,h,{depthBuffer:false,stencilBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
   else if(target.width!==w||target.height!==h)target.setSize(w,h);

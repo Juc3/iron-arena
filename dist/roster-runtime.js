@@ -189,9 +189,10 @@ function makeFootSolver(T,subject,chains){
  animate.resetCombat=()=>{initialized=false;signatureWasActive=false;};
  return animate;
 }
-export function makeFoundryMobs(T,scene,assets){
+export function makeFoundryMobs(T,scene,assets,{patrolOrigins=null}={}){
  const targets=[],runtime=[];
- for(const m of MACHINES){
+ for(const original of MACHINES){
+  const origin=patrolOrigins?.[original.id],m=origin?{...original,x:origin.x,z:origin.z}:original;
   const {id,name,x,z,height,radius}=m, asset=assets[id];if(!asset)throw Error('Missing '+id);
   const group=new T.Group();group.name='foundry:'+id;group.add(asset);const casters=shade(asset);group.updateMatrixWorld(true);
   const bounds=new T.Box3().setFromObject(group);if(bounds.isEmpty())throw Error('Empty mesh '+id);

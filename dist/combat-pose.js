@@ -91,7 +91,7 @@ export function combatPosePhase(frame){
  return phase==='windup'?[0,1,u]:phase==='active'?u<.76?[1,2,ease(u/.76)]:[2,3,ease((u-.76)/.24)]:[3,0,u];
 }
 
-export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
+export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null,initialEquipment=null){
  const viewmodel=new T.Group();viewmodel.name='first-person-combat';viewmodel.visible=false;
  // The first-person presentation uses the same authored contact stations
  // as world IK, including an outboard cuff anchored to each articulated glove.
@@ -536,7 +536,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
  }
  const pairedEyeLane=x=>x+Math.max(0,.44-x)*.87;
  function eye(n,x,y,z,rx,ry,rz,s){n.pivot.position.set(x,y,z);n.pivot.rotation.set(rx,ry,rz);n.pivot.scale.setScalar(s);}
- function draw({frame,first=false,rolling=false,rollArt=null,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null,idleLeanY=0,armedIdle=null,chargeArt=null}={}){
+ function draw({frame,first=false,rolling=false,rollArt=null,visible=true,time=0,move=0,staged=false,preview=false,reduced=false,variant=0,weight=0,reaction=0,leanX=0,leanZ=0,stanceX=0,stanceY=0,stanceZ=0,stanceTurn=0,authoredMotion=true,castArt=null,hitArt=null,carryPhase=null,carrySupport=0,carryLoad=0,carryLateral=null,carryForward=null,carryPace=null,carryThreat=null,carrySprint=0,idleLeanY=0,armedIdle=null,chargeArt=null}={}){
   const stow=rolling&&visible&&!first&&!staged?rollStowPhase(rollArt,stowPhase):null;
   // Curved new relic faces hit the detailed glove during radial
   // retraction. They use the already audited middle-only phase stow,
@@ -559,7 +559,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    carryLateral=Number.isFinite(carryLateral)?carryLateral*stow.carry:null;
    carryForward=Number.isFinite(carryForward)?carryForward*stow.carry:null;
    carryPace=Number.isFinite(carryPace)?carryPace*stow.carry:null;
-   carryThreat=Number.isFinite(carryThreat)?carryThreat*stow.carry:null;
+   carryThreat=Number.isFinite(carryThreat)?carryThreat*stow.carry:null;carrySprint=0;
   }
   const poseFrame=staged&&!preview?null:frame;poleFrame=authoredMotion?poseFrame:null;
   const phase=forgeSwingBlend(equipped,poseFrame,variant,false,leadPhase)??combatPosePhase(poseFrame);
@@ -613,7 +613,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   }
   const variationAllowed=authoredMotion&&!reduced&&(!staged||preview);
   sampleRequested(heroPoses[equipped],phase,v,poseFrame,variant,false,false,variationAllowed);
-  if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
+  if((!staged||preview)&&authoredMotion)applyWeaponReady(v,equipped,poseFrame,time,move,reduced,false,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat,(!rolling&&!castArt?.active&&!hitArt?.active&&!chargeArt?.active)?carrySprint:0);
   if(variationAllowed&&!first){applyArmedIdleGrip(v,armedIdle);applyForgeChargeGrip(v,equipped,chargeArt);}
   const animateCast=!poseFrame&&(!staged||preview)&&authoredMotion&&!reduced&&castArt?.active;
   if(animateCast)applyForgeCastGrip(v,equipped,castArt);
@@ -676,7 +676,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
   if(!twoHands&&equipped==='weavers'){
    const secondary=forgeSwingBlend(equipped,poseFrame,variant,true,pairedPhase)??phase;
    sampleRequested(heroPoses[equipped],secondary,vo,poseFrame,variant,false,true,variationAllowed);
-   if((!staged||preview)&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat);
+   if((!staged||preview)&&authoredMotion)applyWeaponReady(vo,equipped,poseFrame,time,move,reduced,true,carryPhase,carrySupport,carryLoad,carryLateral,carryForward,carryPace,carryThreat,(!rolling&&!castArt?.active&&!hitArt?.active&&!chargeArt?.active)?carrySprint:0);
    if(variationAllowed&&!first){applyArmedIdleGrip(vo,armedIdle,true);applyForgeChargeGrip(vo,equipped,chargeArt,true);}
    if(animateCast)applyForgeCastGrip(vo,equipped,castArt,true);
    mounts[1].rotation.set(vo[3]-.10+impact*.033,-vo[4],-vo[5],'YXZ');
@@ -700,7 +700,7 @@ export function makeCombatPose(T,rig,createArmament,poseArmamentDetail=null){
    }
   }
  }
- equip(equipped);
+ if(initialEquipment) equip(initialEquipment.family,initialEquipment.id);else equip(equipped);
  return {viewmodel,equip,draw,residencyStats:residency.stats,assetRoot(lane=0){return mounts[lane]?.children[0]??null;},traceProp(lane=0){
   const holder=mounts[lane];return holder?.visible?holder.children[0]??null:null;
  }};

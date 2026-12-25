@@ -375,3 +375,10 @@ Historical main-only index of test snapshots and publication status at the time.
 ## December 22, 2026: animation mega-swarm lab
 
 - **Animation Lab (separate 0.0.2 test):** successive verified checkpoints refine full-body attack performances, planted locomotion, ready and idle motion, combo handoffs, casting and damage reactions, enemy articulation, and an Armory replay with visual variants and playback speeds. At that milestone, the existing public game was unchanged. [Lab source and full changelog](https://github.com/Juc3/iron-arena/tree/lab/animation-mega-swarm) · [Research and alternatives](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm.md) · [Implementation metrics and limitations](https://github.com/Juc3/iron-arena/blob/lab/animation-mega-swarm/research/animation-megaswarm-implementation.md).
+
+
+## 0.0.2 — Ironroot March animation checkpoint (2026-12-25)
+
+- Synchronized the exact deployed Ironroot March runtime and assets. Scoped single-rig Free Floor source motion, natural acceleration/braking, existing top speeds and original combat physics preserved.
+- Mobile launch uses one character rig and a temporary lighter graphics path; physical iPhone retesting remains required.
+- Added Codex handoff, source notices, referenced tools, and checksums. Experimental native hands, generalized braking, direct turning and equipped cloak remain outside live.

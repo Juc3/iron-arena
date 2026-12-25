@@ -40,7 +40,7 @@ export function readyWeight(frame){
  * No allocation; active windows and strike orientation remain exactly original.
  * When gait phase is supplied, arm counter-motion follows physical step distance.
  */
-export function applyWeaponReady(out,id,frame,time,move,reduced=false,offhand=false,phase=null,support=0,plant=0,lateral=null,forward=null,carryPace=null,carryThreat=null){
+export function applyWeaponReady(out,id,frame,time,move,reduced=false,offhand=false,phase=null,support=0,plant=0,lateral=null,forward=null,carryPace=null,carryThreat=null,carrySprint=0){
  const p=Object.hasOwn(WEAPON_READY_ART,id)?WEAPON_READY_ART[id]:null,w=readyWeight(frame);
  if(!p||w<=0)return false;
  const t=finite(time),m=clamp(finite(move),0,1), mirror=offhand?-1:1;
@@ -79,5 +79,17 @@ export function applyWeaponReady(out,id,frame,time,move,reduced=false,offhand=fa
  out[3]+=(v[3]+hover*2.2+a[3]*stride+a[7]*settle+park[1]*travelGuard)*w;
  out[4]+=(v[4]+mirror*(a[4]*sideWave+a[6]*side*.80+a[11]*sideBias))*w;
  out[5]+=(v[5]+mirror*(a[5]*sideWave+a[6]*side*.60+a[12]*sideBias))*w;
+ // Sprint holds the prop just behind the regular carry, tighter to the
+ // flank. Modify the grip target BEFORE the ordinary solver so the hand
+ // remains attached. No active/idle/roll/reduced-motion pose is changed.
+ const sprint=!frame&&!reduced?clamp(finite(carrySprint),0,1)*Math.max(0,along):0;
+ if(sprint>0){
+  const paired=id==='anvil'||id==='survey',shield=id==='aegis';
+  out[0]-=(paired?.010:shield?.012:.025)*sprint;
+  out[1]-=(paired?.025:.045)*sprint;
+  out[2]-=(id==='survey'?.100:paired?.030:shield?.035:.075)*sprint;
+  out[3]-=(id==='survey'?0:paired?.055:shield?.060:.155)*sprint;
+  out[5]+=mirror*(paired?.018:.055)*sprint;
+ }
  return true;
 }

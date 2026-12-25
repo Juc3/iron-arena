@@ -84,7 +84,9 @@ void main() {
   float r=dot(q,q);
   if (r>=1.0) discard;
   float edge=1.0-smoothstep(0.28,1.0,r);
-  float grain=0.94+0.06*sin(vWorld.x*17.8)*sin(vWorld.z*21.1);
+  // Subtle broad patchiness only: the real PBR normal/roughness atlas owns
+  // tile joints and aggregate. A second hard procedural grid reads as plastic.
+  float grain=0.88+0.12*sin(vWorld.x*2.1+vWorld.z*1.7)*sin(vWorld.z*2.8-vWorld.x*1.3);
   vec2 view=isOrthographic?vec2(viewMatrix[0].z,viewMatrix[2].z):cameraPosition.xz-vCenter.xz;
   view*=inversesqrt(max(dot(view,view),0.0001));
   vec2 toward=vec2(view.x,-view.y);
@@ -92,10 +94,8 @@ void main() {
   float across=dot(q,vec2(-toward.y,toward.x));
   // Tall elongated glints with narrow dry seams, not a mirror of the scene.
   float lobe=exp(-5.6*along*along-51.0*across*across);
-  float seams=0.76+0.12*sin(vWorld.x*38.0+vWorld.z*53.0)
-                    +0.10*sin(vWorld.x*29.0-vWorld.z*49.0);
-  float detail=smoothstep(0.14,0.92,lobe)*seams+0.24*lobe;
-  outLight((0.15*edge*(1.0-0.68*r)+0.48*detail*edge*sheen)*grain);
+  float detail=smoothstep(0.23,0.95,lobe)*0.85+0.16*lobe;
+  outLight((0.08*edge*(1.0-0.74*r)+0.28*detail*edge*sheen)*grain);
 }`;
 const beamFragment = common + /* glsl */`
 void main() {

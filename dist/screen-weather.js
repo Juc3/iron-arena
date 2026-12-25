@@ -13,13 +13,14 @@ export const SCREEN_WEATHER_OPTIONS=Object.freeze([
 export const SCREEN_WEATHER_INTENSITY=Object.freeze({min:0,max:200,default:100});
 const options=new Map(SCREEN_WEATHER_OPTIONS.map(option=>[option.id,option]));
 const effectCounts={rain:105,mist:8,snow:61,embers:33};
-const scaleFor={steady:.52,auto:.66,detail:.79};
-const rateFor={steady:24,auto:30,detail:40};
+const scaleFor={steady:.52,auto:.66,detail:1};
+const rateFor={steady:24,auto:30,detail:60};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mod=(n,d)=>((n%d)+d)%d;
 export function screenWeatherBudget(width,height,quality='auto'){
  const w=Number.isFinite(width)?Math.max(1,width):1,h=Number.isFinite(height)?Math.max(1,height):1;
- const scale=Math.min(scaleFor[quality]??scaleFor.auto,960/Math.max(w,h),Math.sqrt(400000/w/h));
+ const pixels=quality==='detail'?600000:400000,edge=quality==='detail'?1280:960;
+ const scale=Math.min(scaleFor[quality]??scaleFor.auto,edge/Math.max(w,h),Math.sqrt(pixels/w/h));
  return {width:Math.max(1,Math.floor(w*scale)),height:Math.max(1,Math.floor(h*scale)),rate:rateFor[quality]??rateFor.auto};
 }
 // Use a radial 2D margin rather than layering a bright veil across combat.

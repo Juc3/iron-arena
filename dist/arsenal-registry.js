@@ -1,8 +1,7 @@
 // Original fictional inventory records. The equipment id is separate from its
-// existing motion/physics family so the five verified originals stay untouched.
+// existing motion/physics family; retired starter art is no longer selectable.
 import {WEAPONS} from './combat-core.js';
 import {FORGE_MOVES,forgeMoveFor} from './forge-moves.js';
-import {ARMORY_RECORDS} from './armory-records.js';
 const row=(id,name,family,role,affinity,story,parts,cost,damage,spells=null)=>Object.freeze({id,name,family,role,affinity,story,parts:Object.freeze(parts.map(Object.freeze)),cost,damage,spells:spells?Object.freeze(spells):null,concept:'./arsenal/concepts/'+id+'.webp'});
 export const NEW_ARSENAL=Object.freeze([
  row('sunken-crown','Sunken Crown','rivet','Compact relic greatblade','waltz','Dredged from beneath the silent western gate, this scarlet crown was carried back upright by the forge apprentices.',[['Pierced bronze lattice','Four open voids distinguish the crown from a solid slab.'],['Scarlet armor cheeks','Weathered overlapping plates flank its pale tapered silhouette.'],['Circular crown seal','A bronze halo marks the recovered relic.']],1.13,1.10),
@@ -22,8 +21,13 @@ export const NEW_ARSENAL=Object.freeze([
  row('thunder-reliquary','Thunder Reliquary','weavers','Paired storm orbs · cast-only focus','sparks','The two cobalt reliquaries carry a remembered storm inside their orbiting bronze ribs.',[['Asymmetric cobalt orbs','A large and smaller sphere distinguish the paired silhouettes.'],['Bronze curved ribs','Warm surrounding channels frame the luminous dark blue surfaces.'],['Cyan seals','Bright circular accents and branching cyan fissures signal their stored fictional magic.']],1,1,['sparks','arc','shell']),
 ]);
 const newById=Object.fromEntries(NEW_ARSENAL.map(x=>[x.id,x]));
-const originals=Object.keys(WEAPONS).map(id=>Object.freeze({id,name:WEAPONS[id].name,family:id,role:ARMORY_RECORDS[id].handling,archive:ARMORY_RECORDS[id].archive,affinity:null,concept:null,spells:null,cost:1,damage:1,story:ARMORY_RECORDS[id].story,parts:ARMORY_RECORDS[id].parts}));
-export const ARSENAL=Object.freeze([...originals,...NEW_ARSENAL]);
+// These five ids remain internal motion/physics families, not equipment.
+// Map old saved choices at the preference boundary only; live selection
+// and the Armory operate exclusively on the fifteen authored relics.
+export const ARSENAL=NEW_ARSENAL;
+export const DEFAULT_EQUIPMENT='sunken-crown';
+const retired=Object.freeze({rivet:'sunken-crown',anvil:'carillon-maul',survey:'lantern-glaive',weavers:'eclipse-talon',aegis:'gateward'});
+export const normalizeEquipmentChoice=id=>typeof id==='string'?(Object.hasOwn(newById,id)?id:Object.hasOwn(retired,id)?retired[id]:DEFAULT_EQUIPMENT):DEFAULT_EQUIPMENT;
 const byId=new Map(ARSENAL.map(x=>[x.id,x]));
 export const arsenalEntry=id=>byId.get(id)??null;
 export const arsenalFamily=id=>arsenalEntry(id)?.family??id;

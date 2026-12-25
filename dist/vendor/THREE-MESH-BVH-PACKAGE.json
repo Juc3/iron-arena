@@ -1,0 +1,13 @@
+{
+  "package": "three-mesh-bvh",
+  "version": "0.10.1",
+  "license": "MIT",
+  "peerDependencyThree": ">= 0.159.0",
+  "localThree": "0.180.0 (r180)",
+  "source": "https://registry.npmjs.org/three-mesh-bvh/-/three-mesh-bvh-0.10.1.tgz",
+  "repository": "https://github.com/gkjohnson/three-mesh-bvh",
+  "integrity": "sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==",
+  "upstreamBuildSha256": "d73ee333c35f625a6bc1b13148feadc6c562225fac3e0986d818b5c63d6e01f4",
+  "vendoredBuildSha256": "8688555f46d19fe068203ad9701d5c690fb348eebaf36ca6572a93e37b08ba72",
+  "localChange": "Only runtime import specifier 'three' changed to './three.module.min.js' and omitted upstream source-map directive (map not shipped). No scripts/dependencies installed."
+}

@@ -187,3 +187,13 @@ The [historical test build log](CHANGELOG.md#december-21-2026-test-build-log) in
 ## Referenced Tools
 
 See [Referenced Tools](REFERENCED_TOOLS.md) for the license-aware rendering, character, asset and animation source index. Referenced does not mean installed or approved for release.
+
+
+## Current Codex handoff (0.0.2)
+
+- [Codex handoff and validation gates](CODEX-HANDOFF.md)
+- [Referenced tools and libraries](REFERENCED_TOOLS.md)
+- [Source and license notices](SOURCE-NOTICES.md)
+- [Live source integrity checksums](LIVE-SHA256SUMS.txt)
+
+`dist/` is the exact Ironroot March checkpoint source. The animation overhaul remains underway; experiments are not production-qualified.

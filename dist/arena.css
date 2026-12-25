@@ -6,12 +6,12 @@
 #help,#touchHint{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;color:#eac38e;white-space:nowrap;font-size:10px}#help span{color:#ead7bc}#reticle{position:absolute;left:50%;top:45%;opacity:.66;font:14px Georgia;pointer-events:none;transform:translate(-50%,-50%)}#controls,#touchHint{display:none}
 #loading{display:grid;place-content:center;text-align:center;background:#100e11;position:absolute;inset:0;z-index:4;color:var(--gold);pointer-events:none;padding:24px}#loading[hidden]{display:none}#loading p{margin:0 0 10px;font:600 32px Georgia;letter-spacing:.2em}#loading small{font-size:11px;letter-spacing:.12em}
 #report{background:#1e1722;color:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:18px;width:min(90%,438px);max-height:86%;overflow:auto;user-select:text;touch-action:pan-y}#report::backdrop{background:#090710bb}.report-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.report-head small,.note{color:var(--muted)}.report-head h2{font:25px Georgia;margin:4px 0}#close{width:44px;height:44px;font-size:22px}#results{padding-bottom:10px}.result{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c5a6752b;padding:8px 0}.result b{white-space:nowrap;color:#afdfc3}.result .warn{color:#edc382}#reset{display:block;min-height:44px;margin-top:14px;padding:0 14px}
-@media(pointer:coarse),(max-width:670px){#controls{display:block;position:absolute;inset:0;pointer-events:none}#help{display:none}#touchHint{display:block;letter-spacing:.09em;color:#dfc698}#stick,#roll{position:absolute;bottom:max(45px,calc(env(safe-area-inset-bottom) + 20px));width:clamp(72px,19vw,105px);height:clamp(72px,19vw,105px);border:1px solid #e7bd7b84;border-radius:50%;display:grid;place-items:center;background:#130e1a78;pointer-events:auto;touch-action:none;box-shadow:inset 0 0 22px #08060ecc,0 5px 16px #08060e99}#stick{left:max(15px,env(safe-area-inset-left));position:absolute}#stick span{position:absolute;bottom:11px;color:#dbbb90;font-size:7px}#knob{width:39%;height:39%;border-radius:99px;border:1px solid #e8b874ba;background:#aa775863;pointer-events:none}#roll{right:max(15px,env(safe-area-inset-right));color:var(--gold);align-content:center;gap:4px}#roll b{font:24px Georgia}#roll:active{background:#80533fad}#objective{bottom:max(96px,calc(env(safe-area-inset-bottom) + 80px))}#metrics{display:none}#stamina{bottom:max(51px,calc(env(safe-area-inset-bottom) + 33px))}}
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){#controls{display:block;position:absolute;inset:0;pointer-events:none}#help{display:none}#touchHint{display:block;letter-spacing:.09em;color:#dfc698}#stick,#roll{position:absolute;bottom:max(45px,calc(env(safe-area-inset-bottom) + 20px));width:clamp(72px,19vw,105px);height:clamp(72px,19vw,105px);border:1px solid #e7bd7b84;border-radius:50%;display:grid;place-items:center;background:#130e1a78;pointer-events:auto;touch-action:none;box-shadow:inset 0 0 22px #08060ecc,0 5px 16px #08060e99}#stick{left:max(15px,env(safe-area-inset-left));position:absolute}#stick span{position:absolute;bottom:11px;color:#dbbb90;font-size:7px}#knob{width:39%;height:39%;border-radius:99px;border:1px solid #e8b874ba;background:#aa775863;pointer-events:none}#roll{right:max(15px,env(safe-area-inset-right));color:var(--gold);align-content:center;gap:4px}#roll b{font:24px Georgia}#roll:active{background:#80533fad}#objective{bottom:max(96px,calc(env(safe-area-inset-bottom) + 80px))}#metrics{display:none}#stamina{bottom:max(51px,calc(env(safe-area-inset-bottom) + 33px))}}
 @media(max-height:460px){#objective{bottom:44px}#stamina{bottom:22px}#help,#touchHint{display:none}#hud{top:max(8px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 /* Keep the game surface direct, but let diagnostics scroll and buttons tap normally. */
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #stick {left:max(20px,calc(env(safe-area-inset-left) + 10px));}
  #roll {right:max(20px,calc(env(safe-area-inset-right) + 10px));}
  #stick.held {border-color:#ffd697; background:#30202bd4;}
@@ -23,12 +23,12 @@
 #game{--touch-lock-bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 12px)}
 #lock[aria-pressed=true]{border-color:#74d6cc;color:#adf3e8;box-shadow:inset 0 0 15px #47acaa44}
 @media(max-width:410px){#tools button{padding:0 5px;min-width:44px;font-size:9px}.brand small{font-size:8px;letter-spacing:.11em}.brand{gap:5px}.crest{width:30px;height:34px}}
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #lock{position:fixed;z-index:2;right:max(17px,env(safe-area-inset-right));bottom:var(--touch-lock-bottom);min-width:70px;min-height:48px;border-radius:999px;pointer-events:auto;touch-action:manipulation}
 }
 #cycle[hidden]{display:none}
 #cycle{color:#a9dbc9}
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #cycle{position:fixed;z-index:2;right:calc(max(17px,env(safe-area-inset-right)) + 76px);bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 12px);min-width:58px;min-height:48px;border-radius:999px;pointer-events:auto;touch-action:manipulation}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -92,13 +92,13 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 .practiceMenu small{font:500 12px/1.3 system-ui;letter-spacing:.01em;color:#d5ddcb}
 #dock{min-height:44px;padding:0 13px}
 .inspecting #practice{visibility:hidden}
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #tools :is(#lock,#cycle){min-height:48px}
  #tools #lock{min-width:68px}
  #tools #cycle{min-width:58px}
  #roll{gap:2px}
 }
-@media (pointer:coarse) and (orientation:portrait),(max-width:670px) and (orientation:portrait){
+@media (pointer:coarse) and (orientation:portrait),(any-pointer:coarse) and (orientation:portrait),(max-width:670px) and (orientation:portrait){
  #objective{bottom:calc(max(45px,env(safe-area-inset-bottom) + 20px) + clamp(72px,19vw,105px) + 69px)}
 }
 @media(max-height:460px){
@@ -145,7 +145,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #controls:not([hidden]):has(#attack:not([hidden])){display:block;position:absolute;inset:0;pointer-events:none}
 #combatTitle~.debugActions{margin:0}
 #clearEnemy:disabled{opacity:.48;cursor:default}
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #attack{right:calc(max(20px,calc(env(safe-area-inset-right) + 10px)) + clamp(72px,19vw,105px) + 9px);bottom:max(54px,calc(env(safe-area-inset-bottom) + 29px));width:62px;min-width:62px;min-height:53px;border-radius:12px}
  #game:has(#attack:not([hidden])) #stamina{width:clamp(58px,24vw,180px)}
 }
@@ -157,7 +157,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
  #combatHud{top:calc(max(8px,env(safe-area-inset-top)) + 3px);width:min(33vw,260px)}
 }
 /* Keep the small reserve rail below the thumb row, never behind Attack. */
-@media (pointer:coarse),(max-width:670px){
+@media (pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #game:has(#attack:not([hidden])) #stamina{bottom:max(7px,env(safe-area-inset-bottom));width:clamp(82px,26vw,175px)}
  #game:has(#attack:not([hidden])) #stamina .track{margin-top:3px}
 }
@@ -166,10 +166,10 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 }
 /* Combat uses the same gestures; leave the footer to the reserve readout. */
 #game:has(#attack:not([hidden])) #touchHint{display:none}
-/* Quiet reserve notch marks the 25-point dodge gate. */
+/* Quiet reserve notch marks the 25-point dodge gate of the 200-point capacity. */
 #stamina .track{position:relative}
-#stamina .track:after{content:"";position:absolute;left:25%;top:-2px;width:1px;height:6px;background:#f4e5b6;opacity:.78}
-@media (pointer:coarse),(max-width:670px){
+#stamina .track:after{content:"";position:absolute;left:12.5%;top:-2px;width:1px;height:6px;background:#f4e5b6;opacity:.78}
+@media (pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #game:has(#attack:not([hidden])) #stamina .reserve-long{display:none}
  #game:has(#attack:not([hidden])) #stamina>span{white-space:nowrap}
 }
@@ -250,7 +250,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #attackChoices button span{font-size:9px;letter-spacing:.045em}
 #attackChoices button[data-ready=false]{background:#25312bea;border-color:#a0a18985;color:#d2d4bc}
 #attackChoices button:active{background:#4e6244}
-@media(pointer:coarse),(max-width:670px){
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #attackChoices{right:calc(max(20px,calc(env(safe-area-inset-right) + 10px)) + clamp(72px,19vw,105px) + 9px);bottom:calc(max(54px,calc(env(safe-area-inset-bottom) + 29px)) + 58px)}
 }
 
@@ -287,7 +287,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 
 /* Touch layout overrides are opt-in per control and per orientation. */
 #touchLayoutSafe{position:fixed;inset:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));visibility:hidden;pointer-events:none}
-@media (pointer:coarse),(max-width:670px){
+@media (pointer:coarse),(any-pointer:coarse),(max-width:670px){
  #game .touch-relocated{position:fixed!important;left:var(--touch-x)!important;top:var(--touch-y)!important;right:auto!important;bottom:auto!important;width:var(--touch-size)!important;height:var(--touch-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;transform:translate(-50%,-50%)!important;margin:0!important;padding-inline:3px!important;line-height:1!important;letter-spacing:normal;z-index:4}
  #game .touch-relocated[hidden]{display:none!important}
  #modelControls:has(.touch-relocated){left:0;right:0;margin-inline:auto;transform:none}
@@ -297,7 +297,7 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 #touchLayoutEditor .report-head{margin-bottom:8px}
 #touchLayoutEditor button,#touchLayoutEditor select{min-height:44px}
 #touchLayoutMap{position:relative;width:min(100%,180px);max-width:100%;margin:0 auto 9px;background:radial-gradient(ellipse,#66513d,#3d322d);border:1px solid #a38e74;border-radius:9px;touch-action:none;user-select:none;overflow:hidden}
-@media (orientation:landscape){#touchLayoutMap{width:min(100%,300px)}}
+@media (orientation:landscape){#touchLayoutMap{width:min(100%,360px)}}
 #touchLayoutMap button{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;font-size:clamp(5px,1.8vw,9px);border-radius:8px;touch-action:none;background:#221b26}
 #touchLayoutMap button[hidden]{display:none}
 #touchLayoutMap button[aria-pressed=true]{z-index:2;background:#ffca7b;color:#1c1614;outline:2px solid #fff}
@@ -332,3 +332,101 @@ button:active{background:#375146d9}#tools button{padding-inline:9px}#objective{g
 /* HDR compositing already gives a soft photographic shoulder. Keep the HUD
    framing but avoid muddying every corner with twice the old vignette. */
 #view[data-cinematic="true"]~.grade{background:radial-gradient(ellipse at 50% 45%,transparent 48%,#0f13183d 100%),linear-gradient(180deg,#0b13165e,transparent 21%,transparent 78%,#0a12155c)}
+
+/* Forge Arc: thumb-scale dark brass controls, one coherent contrast plate.
+   Fixed positions derive from the same safe-screen geometry as the editor. */
+#controls button small{font:650 9px/1.1 system-ui;letter-spacing:.015em;white-space:nowrap;color:#d8dcd0}
+#controls button b{pointer-events:none}
+#controls :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b{font:700 18px/1 Georgia;color:#e9d5a5}
+#controls button[data-cooldown-step]:not([data-cooldown-step="0"])::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(#eac98fa0 var(--cooldown-angle),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+#reserveValue{font-variant-numeric:tabular-nums;color:#dbe8c0;margin-left:.25rem}
+#touchLayoutMap button:not([aria-pressed=true]){background:rgb(22 29 24 / var(--preview-opacity,1));color:#f4e7d3}
+#touchLayoutEditor .touch-layout-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+#touchLayoutEditor .touch-layout-tools label{line-height:1.2}
+#touchLayoutEditor :is(#touchLayoutPreset,#touchLayoutMovement){font-size:12px}
+
+@media(pointer:coarse),(any-pointer:coarse),(max-width:670px){
+ #game .touch-anchored{position:fixed!important;left:var(--touch-x)!important;top:var(--touch-y)!important;right:auto!important;bottom:auto!important;width:var(--touch-size)!important;height:var(--touch-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3}
+ #game .touch-anchored[hidden]{display:none!important}
+ #game #stick{border:1px solid #bfa06d;border-radius:50%;background:rgb(16 23 23 / var(--touch-opacity,1));box-shadow:inset 0 0 0 5px #98734d38,inset 0 0 0 7px #131b1a,0 2px 10px #0009;touch-action:none;isolation:isolate}
+ #game #stick::after{content:"";position:absolute;inset:14%;border:1px dashed #c7c3a64a;border-radius:50%;pointer-events:none}
+ #game #stick span{font:750 8px/1 system-ui;color:#f6e7c2;bottom:8px;letter-spacing:.08em;z-index:1}
+ #game #knob{width:42%;height:42%;border:1px solid #f3ddab;background:radial-gradient(circle at 34% 26%,#cfb98b,#826645 57%,#39312c 94%);box-shadow:0 2px 7px #000c,inset 0 0 0 3px #bba37e3f;z-index:1}
+ #game #stick.held{border-color:#e8dcb5;box-shadow:inset 0 0 0 6px #a3c9aa50,0 0 0 3px #c3dfc7,0 0 0 5px #101713,0 4px 12px #0009}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle){display:grid;align-content:center;justify-items:center;gap:1px;padding:3px;line-height:1.08;letter-spacing:0;border:1px solid #c8ad78;border-radius:50%;color:#f9efd8;background:rgb(19 25 24 / var(--touch-opacity,1));box-shadow:inset 0 0 0 3px #c0a57b20,0 3px 8px #030706ba;touch-action:none}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle)[hidden]{display:none!important}
+ #game :is(#attack,#roll){border-width:2px}
+ #game #attack{background:rgb(47 36 26 / var(--touch-opacity,1));border-color:#e0bd81;box-shadow:inset 0 0 0 3px #d5a96b30,0 3px 8px #030706ba}
+ #game #roll{background:rgb(25 42 39 / var(--touch-opacity,1));border-color:#9cccb5;box-shadow:inset 0 0 0 3px #abc9b22b,0 3px 8px #030706ba}
+ #game #roll>b{font:700 22px/.9 Georgia;color:#cbe7c8}
+ #game :is(#protocolCast,#cast){background:rgb(19 37 42 / var(--touch-opacity,1));border-color:#a2c9da}
+ #game :is(#orbit,#lock,#cycle){border-color:#a0aba0;border-radius:14px;background:rgb(15 24 24 / var(--touch-opacity,1));font:750 10px/1 system-ui;letter-spacing:.01em}
+ #game #lock[aria-pressed=true]{border-color:#f0ad9a;color:#ffe0ca;box-shadow:inset 0 0 0 3px #da7f5f52,0 0 0 1px #f1b4a5}
+ #game #controls button :is(span,small){max-width:100%;text-align:center;font:700 10px/1.02 system-ui;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere;pointer-events:none}
+ #game #controls button small{font-size:9px;font-weight:650;color:#ecebdd}
+ #game :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b{font-size:15px}
+ #game #controls button[data-compact=true]>b{display:none}
+ #game :is(#attack,#attackAlt1,#attackAlt2,#roll,#orbit,#cast,#protocolCast,#lock,#cycle):is(:active,.held){background:#465d4c;border-color:#f5dfac;box-shadow:0 0 0 3px #e0c18c,0 0 0 5px #132016,0 2px 8px #000b}
+ #game #controls button[data-ready=false]:not(.held):not([data-link=true]){background:rgb(27 30 29 / var(--touch-opacity,1));border-style:dashed;color:#e5e7d7}
+ #game #controls button[data-link=true]{outline:2px solid #9ce9cd;outline-offset:2px}
+ #game #roll[data-go=true]:not(.held){border-color:#e0f6c8;box-shadow:0 0 0 3px #d8efc7,0 0 0 5px #101916;background:#234637}
+ #game #attackAlt2[data-charge=release]{outline:2px solid #ffca76;outline-offset:3px}
+ #game #attackAlt2[data-charge=holding]{border-color:#e8bc80}
+ #game #controls button:focus-visible,#game :is(#lock,#cycle):focus-visible{outline:3px solid #ffe3aa;outline-offset:3px}
+ #game #combatHud{top:calc(max(8px,env(safe-area-inset-top)) + 55px);right:max(10px,env(safe-area-inset-right));left:auto;transform:none;width:min(49vw,220px);gap:3px}
+ #game #combatVitals{background:#131b1ae6;border:1px solid #b7b3a16b;border-radius:6px;padding:5px 6px;gap:4px;text-shadow:none}
+ #game #combatVitals>div{grid-template-columns:minmax(0,1fr) minmax(22px,.85fr) 3ch;gap:4px}
+ #game #combatVitals span{font-size:10px;letter-spacing:.025em}
+ #game #combatVitals meter{height:9px}
+ #game #stamina,#game:has(#attack:not([hidden])) #stamina{top:calc(max(8px,env(safe-area-inset-top)) + 106px);bottom:auto;left:auto;right:max(10px,env(safe-area-inset-right));transform:none;width:min(46vw,202px);height:27px;padding:3px 6px;background:#131d19e6;border:1px solid #b8c3aa5c;border-radius:5px;text-align:right}
+ #game #stamina span{font:700 9px/1.1 system-ui;letter-spacing:.07em;color:#eee6ce}
+ #game #stamina .track{height:5px;margin-top:2px}
+ #game #stamina .reserve-long{display:none}
+ #game :is(#lock,#cycle){font-size:8px;white-space:nowrap}
+ #game #attackAlt2:is([data-charge=holding],[data-charge=release])>span{font-size:8px;white-space:nowrap}
+ #game #controls #orbit span{font-size:8px;white-space:nowrap;overflow-wrap:normal;text-wrap:nowrap}
+}
+@media(pointer:coarse) and (orientation:landscape),(any-pointer:coarse) and (orientation:landscape),(max-width:670px) and (orientation:landscape){
+ #game #combatHud{top:max(6px,env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(31vw,255px)}
+ #game #stamina,#game:has(#attack:not([hidden])) #stamina{top:calc(max(6px,env(safe-area-inset-top)) + 49px);left:50%;right:auto;transform:translateX(-50%);width:min(23vw,180px)}
+ #game .brand strong{font-size:clamp(12px,2.5vw,22px);letter-spacing:.08em}
+ #game .brand small{font-size:8px;letter-spacing:.055em}
+ #game .brand .crest{display:none}
+}
+@media(prefers-reduced-motion:reduce){#game #controls button{transition:none;animation:none}}
+
+@media(pointer:coarse) and (orientation:portrait),(any-pointer:coarse) and (orientation:portrait),(max-width:670px) and (orientation:portrait){
+ #game #fieldTools:has(#retryRail:not([hidden])){flex-direction:column;align-items:flex-start;gap:4px}
+}
+
+/* Desktop keeps the recognizable compact keyboard HUD. */
+@media(pointer:fine) and (min-width:671px){
+ #controls :is(#attackAlt1,#attackAlt2,#cast,#protocolCast)>b,#controls :is(#attackCost,#attackAltCost1,#attackAltCost2){display:none}
+}
+
+/* Keep Safari's page recognizers out of play, including taps between controls.
+   Unlike a locked viewport, modal readers retain scroll and pinch accessibility. */
+html:has(#game),#game{touch-action:manipulation}
+html:has(#game):not(:has(#game dialog[open])),#game:not(:has(dialog[open])){touch-action:none}
+#game > :is(#view,#hud,#fieldTools,#controls,#combatHud,#stamina,#modelControls,#motionCompareControls){touch-action:none}
+#game :is(#hud,#fieldTools,#controls,#modelControls,#motionCompareControls) button{touch-action:none}
+#game dialog{touch-action:manipulation}
+
+/* Touch capability is latched once observed. Keep mobile geometry/visibility
+   when Safari's primary-pointer media state changes mid-rotation. */
+@media (min-width:671px) and (pointer:fine),(min-width:671px) and (pointer:none){
+#game[data-touch-ui=true] #controls{display:block;position:absolute;inset:0;pointer-events:none}
+#game[data-touch-ui=true] #controls #stick{display:grid;position:absolute;place-items:center;left:max(20px,calc(env(safe-area-inset-left) + 10px));bottom:max(45px,calc(env(safe-area-inset-bottom) + 20px));width:clamp(72px,19vw,105px);height:clamp(72px,19vw,105px);border:1px solid #bfa06d;border-radius:50%;background:rgb(16 23 23 / var(--touch-opacity,1));pointer-events:auto;touch-action:none}
+#game[data-touch-ui=true] #controls #stick span{position:absolute;bottom:8px;color:#f6e7c2;font-size:8px}
+#game[data-touch-ui=true] #controls #knob{width:42%;height:42%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#cfb98b,#826645 57%,#39312c 94%);pointer-events:none}
+#game[data-touch-ui=true] :is(.touch-relocated,.touch-anchored){position:fixed!important;left:var(--touch-x)!important;top:var(--touch-y)!important;right:auto!important;bottom:auto!important;width:var(--touch-size)!important;height:var(--touch-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3}
+#game[data-touch-ui=true] .touch-relocated{z-index:4}
+#game[data-touch-ui=true] :is(.touch-relocated,.touch-anchored)[hidden]{display:none!important}
+#game[data-touch-ui=true] #help{display:none}
+}
+
+#marshalLoadNotice{position:absolute;z-index:10;top:calc(env(safe-area-inset-top) + 65px);left:50%;transform:translateX(-50%);background:#17131c;color:#f5bf76;padding:6px 12px;font-size:11px;border:1px solid #9d6a36;pointer-events:none}#marshalLoadNotice[hidden]{display:none}
+
+#marshalFitControls{display:grid;gap:8px;padding:10px 0;border-top:1px solid #50505b}#marshalFitControls[hidden]{display:none}#marshalFitControls label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#marshalFitControls input[type=range]{width:100%}#marshalFitControls select{width:100%;min-width:0}#marshalFitControls output{font-size:.8rem;color:#d2ab7a}
+
+#marshalLoadNotice button{pointer-events:auto;min-height:38px;margin-left:5px}

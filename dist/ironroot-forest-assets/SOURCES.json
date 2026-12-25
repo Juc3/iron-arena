@@ -1,0 +1,96 @@
+[
+  {
+    "id": "tree_bark_03",
+    "source": "https://polyhaven.com/a/tree_bark_03",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "physicalSizeMm": [
+      1000,
+      1000
+    ],
+    "maps": [
+      {
+        "role": "Diffuse",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_diff_1k.jpg",
+        "md5": "7f09750a7529c52977f79dae90f1d713",
+        "size": 1046404,
+        "sourceFilename": "tree_bark_03-Diffuse.jpg",
+        "dest": "bark-color.webp",
+        "destSha256": "116fad45b0d3b0fa5e2f6dd4d473ffa5fbad977f08603b095075b3ebc5e86f8a",
+        "destBytes": 431556,
+        "processing": "1024x1024 high-quality WebP color, unchanged dimensions"
+      },
+      {
+        "role": "nor_gl",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/tree_bark_03/tree_bark_03_nor_gl_1k.png",
+        "md5": "e2840ad52a7a7e27656d33e259327be3",
+        "size": 6815649,
+        "sourceFilename": "tree_bark_03-nor_gl.png",
+        "dest": "bark-normal.webp",
+        "destSha256": "f3d9308cf1a88746aeebe1e557b17e5b32b4b999ec468b594694bdf9d5b1df4e",
+        "destBytes": 2274614,
+        "processing": "1024x1024 RGB8 lossless WebP; decoded RGB identical to source RGB8 conversion"
+      },
+      {
+        "role": "arm",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_arm_1k.jpg",
+        "md5": "42613990add60786e45585911ace5fba",
+        "size": 858201,
+        "sourceFilename": "tree_bark_03-arm.jpg",
+        "dest": "bark-arm.webp",
+        "destSha256": "9abd72c434fb23fc943e24f4be44465191eff4cf06636ed8113444b631168034",
+        "destBytes": 1383738,
+        "processing": "1024x1024 RGB8 lossless WebP; decoded RGB identical to source RGB8 conversion"
+      }
+    ]
+  },
+  {
+    "id": "mossy_rock",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "physicalSizeMm": [
+      3000,
+      3000
+    ],
+    "maps": [
+      {
+        "role": "Diffuse",
+        "size": 1124438,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg",
+        "md5": "a57fbbf55269eb64f8d40708fe3af26c",
+        "sourceFilename": "mossy_rock-Diffuse.jpg",
+        "dest": "rock-color.webp",
+        "destSha256": "1f13d761f6bb592f9b2981d5402f9b7ec8e9a3d87bf5e4e442fdd411d7d9c7c5",
+        "destBytes": 455274,
+        "processing": "1024x1024 high-quality WebP color, unchanged dimensions"
+      },
+      {
+        "role": "nor_gl",
+        "size": 2154481,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mossy_rock/mossy_rock_nor_gl_1k.png",
+        "md5": "3c7573a44d3523eb6a210a47ba76d453",
+        "sourceFilename": "mossy_rock-nor_gl.png",
+        "dest": "rock-normal.webp",
+        "destSha256": "1a9cb9e93b7b8f565e321bbec5fea782449932be9e2c33253214381a5aa158b0",
+        "destBytes": 1879738,
+        "processing": "1024x1024 RGB8 lossless WebP; decoded RGB identical to source RGB8 conversion"
+      },
+      {
+        "role": "arm",
+        "size": 926941,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_arm_1k.jpg",
+        "md5": "aa606bf7dda9c12bfea7702ea0507d7b",
+        "sourceFilename": "mossy_rock-arm.jpg",
+        "dest": "rock-arm.webp",
+        "destSha256": "4291b96db570e45e0a58d22eda54ae3c35c1c6e9a0d05a8c4635ce0502229dcf",
+        "destBytes": 1486704,
+        "processing": "1024x1024 RGB8 lossless WebP; decoded RGB identical to source RGB8 conversion"
+      }
+    ]
+  }
+]

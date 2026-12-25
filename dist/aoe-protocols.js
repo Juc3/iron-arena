@@ -27,7 +27,7 @@ export function requestAllSpell(s,id,p,m,locked,busy,options=null){
  if(busy||s.pending)return 'Wait for the current action';
  if(s.cooldown>0||s.aoe)return 'Protocol recharging';
  if(p.stamina<spec.cost)return 'Not enough reserve';
- s.pending={id,target:null,left:spec.windup,palette:typeof options?.equipment==='string'?options.equipment:null,visual:{id:spec.gesture,left:SPELLS[spec.gesture].windup}};return null;
+ s.pending={id,target:null,left:spec.windup,palette:typeof options?.equipment==='string'?options.equipment:null,...(Number.isFinite(options?.arenaBound)&&options.arenaBound>0?{bound:options.arenaBound}:{}),visual:{id:spec.gesture,left:SPELLS[spec.gesture].windup}};return null;
 }
 // Deterministic virtual glyph tracks: same path in simulation and rendering.
 // Mirror any beyond-ring sample radially at the arena visual boundary.
@@ -35,7 +35,8 @@ export function sparkAt(a,i,t,out){
  const r=.24+clamp(t,0,a.duration)*3.3;
  const angle=a.phase+i*PI2/AOE_SPARKS+(i%2?-1:1)*.29*Math.sin(t*6+i*1.4);
  let x=a.x+r*Math.sin(angle),z=a.z+r*Math.cos(angle);
- const d=Math.hypot(x,z);if(d>AOE_BOUND){const q=Math.max(0,2*AOE_BOUND-d)/d;x*=q;z*=q;}
+ const bound=Number.isFinite(a.bound)&&a.bound>0?a.bound:AOE_BOUND;
+ const d=Math.hypot(x,z);if(d>bound){const q=Math.max(0,2*bound-d)/d;x*=q;z*=q;}
  out.x=x;out.z=z;return out;
 }
 export const waltzAngle=(a,t)=>a.phase+PI2*2*clamp(t/a.duration,0,1);
@@ -89,6 +90,6 @@ export function stepAllSpell(s,p,m,dt,locked=m?.target){
  s.pending=null;const spec=AOE_SPELLS[c.id];
  if(p.stamina<spec.cost)return {kind:'lost'};
  p.stamina-=spec.cost;s.cooldown=spec.cooldown;s.aoeSerial++;
- s.aoe={id:c.id,palette:c.palette,target:live(m)?m:null,age:0,duration:spec.duration,x:p.x,z:p.z,phase:(Number.isFinite(p.heading)?p.heading:0)+s.aoeSerial*.381966,hits:0,nextHit:0,epsilon:1e-9};
+ s.aoe={id:c.id,palette:c.palette,target:live(m)?m:null,age:0,duration:spec.duration,x:p.x,z:p.z,...(Number.isFinite(c.bound)?{bound:c.bound}:{}),phase:(Number.isFinite(p.heading)?p.heading:0)+s.aoeSerial*.381966,hits:0,nextHit:0,epsilon:1e-9};
  return {kind:'cast',id:c.id};
 }

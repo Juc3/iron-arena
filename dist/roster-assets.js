@@ -1,7 +1,14 @@
 import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js';
 export const ROSTER_IDS=Object.freeze(['praetor','kilnback','loomstalker','trunnion','bellrook','lanternray']);
 export const ROOT_PARTS=Object.freeze(['hips','torso','head','shoulder_L','elbow_L','thigh_L','knee_L','ankle_L','shoulder_R','elbow_R','thigh_R','knee_R','ankle_R']);
-export async function readRosterAsset(loader,id,reader=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();},detail=false){
+// Avoid indefinite loading on a stalled asset transfer, including default
+// Ultra startup. The caller can retain Standard and retry the detail tier.
+async function fetchRosterAsset(url){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+ try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.arrayBuffer();}
+ finally{clearTimeout(timeout);}
+}
+export async function readRosterAsset(loader,id,reader=fetchRosterAsset,detail=false){
  const folder=detail==='ultra'?'ultra/':detail===true||detail==='standard'||detail==='high'?'detail/':'';
  const file=new URL('./roster/'+folder+id+'.glb',import.meta.url);
  try{

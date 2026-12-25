@@ -1,4 +1,7 @@
 export const TOP_SPEED=2.85;
+// Sprint changes locomotion target only; all roll curves/clocks are untouched.
+export const SPRINT_SPEED=TOP_SPEED*1.25;
+export const MAX_STAMINA=200;
 export const ROLL = Object.freeze({duration:.68, activeStart:.07, activeEnd:.49, iframeStart:.13, iframeEnd:.31, distance:3.15})
 const PI=Math.PI, TAU=PI*2;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -28,8 +31,8 @@ export function classifyRollDirection(x,z,facingYaw=0){
  return Math.abs(f)+1e-10>=Math.abs(left)?(f>=0?'forward':'back'):(left>0?'left':'right');
 }
 export function createState(){
- return {x:0,z:7,vx:0,vz:0,heading:0,phase:0,rollTime:null,rollX:0,rollZ:1,rolls:0,stamina:100,iFrames:false,move:0,
-  rollDirection:null,rollVariant:0,rollSpec:null,rollPattern:0};
+ return {x:0,z:7,vx:0,vz:0,heading:0,phase:0,rollTime:null,rollX:0,rollZ:1,rolls:0,stamina:MAX_STAMINA,iFrames:false,move:0,
+  rollDirection:null,rollVariant:0,rollSpec:null,rollPattern:0,sprinting:false};
 }
 export function rollPose(t,plan){
  const u=clamp(t/ROLL.duration);
@@ -78,14 +81,17 @@ export function step(s,input,dt,radius=17){
   const next=Math.min(ROLL.duration,time+dt),d=rollTravel(next,plan)-rollTravel(time,plan);
   s.x+=d*s.rollX;s.z+=d*s.rollZ;s.rollTime=next>=ROLL.duration?null:next;
   s.iFrames=next>=ROLL.iframeStart&&next<ROLL.iframeEnd;
-  s.move=0;
+  s.move=0;s.sprinting=false;
  }else{
   const blend=1-Math.exp(-dt*(norm>.09?10:15));
-  s.vx+=(x*TOP_SPEED-s.vx)*blend;s.vz+=(z*TOP_SPEED-s.vz)*blend;
+  const sprint=input.sprint===true&&norm>.13,top=sprint?SPRINT_SPEED:TOP_SPEED;
+  // An action commitment never inherits above-run velocity from a sprint.
+  if(input.commitRegular){const v=Math.hypot(s.vx,s.vz);if(v>TOP_SPEED){s.vx*=TOP_SPEED/v;s.vz*=TOP_SPEED/v;}}
+  s.vx+=(x*top-s.vx)*blend;s.vz+=(z*top-s.vz)*blend;s.sprinting=sprint;
   let speed=Math.hypot(s.vx,s.vz);
   if(!Number.isFinite(input.faceYaw)&&norm>.13)s.heading+=angleDiff(s.heading,Math.atan2(x,z))*(1-Math.exp(-16*dt));
   s.x+=s.vx*dt;s.z+=s.vz*dt;s.move=clamp(speed/TOP_SPEED);
-  s.phase+=speed*dt*(TAU/1.72);s.stamina=Math.min(100,s.stamina+29*dt);s.iFrames=false;
+  s.phase+=speed*dt*(TAU/1.72);s.stamina=Math.min(MAX_STAMINA,s.stamina+29*dt);s.iFrames=false;
  }
  if(Number.isFinite(input.faceYaw))s.heading=input.faceYaw;
  let d=Math.hypot(s.x,s.z);

@@ -34,7 +34,7 @@ export function makeComicHero(T,hero){
    if(v.length===3)face(...v,color);
   }
   probe.material.dispose();
-  geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('color',new T.Float32BufferAttribute(c,3));geo.computeVertexNormals();if(tilt)geo.rotateX(tilt);geo.computeBoundingSphere();
+  geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('color',new T.Float32BufferAttribute(c,3));geo.deleteAttribute('normal');geo.computeVertexNormals();if(tilt)geo.rotateX(tilt);geo.computeBoundingSphere();
   const mesh=new T.Mesh(geo,material);mesh.name=label;mesh.visible=false;mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData.comicHeroPanel=true;mesh.userData.inkHullVertexCount=inkHullVertexCount;
   joint.add(mesh);groups.push(mesh);
  }

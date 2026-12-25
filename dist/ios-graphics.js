@@ -2,7 +2,7 @@ import {HDRLoader} from './vendor/addons/loaders/HDRLoader.js';
 /** Budgeted forward lighting. A measured HDR panorama hydrates only on an idle
  * frame. Procedural ambient persists for dark/storm presets or GPU fallback.
  * Reflections are distant IBL, not local ray tracing or dynamic GI. */
-export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false} = {}) {
+export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false, localGateBounce = true, shadowSpan = 38.9} = {}) {
   let probe = null, measured = null, pendingHDR = null, measuredKey=null;
   let ibl = 'hemisphere', hdrStatus = 'waiting', hdrEpoch=0, weather='golden-dawn';
   let quality = 'auto';
@@ -27,7 +27,8 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
       sun.shadow.intensity = .96;
       // Keep the complete 18 m training disk in view, not the empty world.
       // With the weather direction above y=9 this still leaves margin for feet.
-      Object.assign(sun.shadow.camera,{left:-19.45,right:19.45,bottom:-19.15,top:20.75,near:.65,far:56});
+      const f=Math.max(1,Number.isFinite(shadowSpan)?shadowSpan/38.9:1);
+      Object.assign(sun.shadow.camera,{left:-19.45*f,right:19.45*f,bottom:-19.15*f,top:20.75*f,near:.65,far:56*f});
       sun.shadow.camera.updateProjectionMatrix();
       // One power-of-two allocation, independent of DPR. No second shadow pass.
       if (!sun.shadow.map) sun.shadow.mapSize.setScalar(touch ? 1024 : 2048);
@@ -53,7 +54,7 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
   // Local bounce from the gate's pale stone, angled across the spawn instead
   // of another global fill. Its bounded cone is a deliberate art light, not
   // dynamic GI; it stays still and never allocates a shadow or light cookie.
-  if (T.SpotLight) {
+  if (localGateBounce && T.SpotLight) {
     gateBounce = new T.SpotLight(0xbcd8fc, touch ? 37 : 43, 15.2, .70, .78, 2);
     gateBounce.name = 'Pale stone return at training gate';
     gateBounce.position.set(-5.1, 5.1, 9.5);
@@ -162,7 +163,10 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
     setQuality(mode){
       quality=mode;
       const sh=sun?.shadow;if(!sh)return;
-      const edge=touch&&mode!=='detail'?1024:2048;
+      const requested=mode==='detail'?4096:touch?1024:2048;
+      // A single shadow map, never larger than the renderer can address.
+      const maximum=renderer.capabilities?.maxTextureSize??4096;
+      const edge=Math.min(requested,2**Math.floor(Math.log2(Math.max(1,maximum))));
       if(sh.mapSize.x===edge&&sh.mapSize.y===edge)return;
       sh.map?.dispose();sh.map=null;sh.mapSize.setScalar(edge);sh.needsUpdate=true;
     },
@@ -171,7 +175,7 @@ export function installIOSGraphics(T, world, renderer, {sun, rim, touch = false}
       probeFace: measured&&measuredKey===weatherKey()||probe ? 256 : 0,
       hdrStatus, quality,
       shadowSize: sun?.shadow?.mapSize.x ?? 0,
-      shadowSpan: sun ? 38.9 : 0,
+      shadowSpan: sun ? Math.abs(sun.shadow.camera.right-sun.shadow.camera.left) : 0,
       localBounce: gateBounce !== null,
       postPasses: 0
     }),

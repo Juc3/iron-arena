@@ -9,7 +9,7 @@ const mod3=x=>Number.isFinite(x)?((Math.trunc(x)%3)+3)%3:0;
 // anatomical: lateral directions are exact mirrors, independent of camera yaw.
 export function applyForgeDodgeRig(rig,pose){
  if(!rig||!pose||!Number.isFinite(pose.u))return false;
- const u=pose.u,id=pose.direction,variant=mod3(pose.variant);
+ const u=pose.u,id=pose.direction??'forward',variant=pose.direction?mod3(pose.variant):2;
  if(u<=0||u>=1||(id!=='forward'&&id!=='back'&&id!=='left'&&id!=='right'))return false;
  const lateral=id==='left'||id==='right',back=id==='back';
  const side=lateral?(id==='left'?1:-1):variant===0?-1:variant===1?1:0;
@@ -24,8 +24,13 @@ export function applyForgeDodgeRig(rig,pose){
  // late catch has its own lobe and settles before the standing endpoint.
  const catchStep=lobe(u,.64,lateral?.82:back?.86:.79,.976);
  const coil=lobe(u,.024,back?.33:.27,.59);
+ // Human-readable dive -> shoulder/back tuck -> feet-under-body recovery.
+ // Stronger fold is limited to the unheld/stowed interval; exact standing
+ // endpoints and the roll travel/commitment curve remain unmodified.
+ const compact=ramp((u-.095)/.27)*(1-ramp((u-.59)/.235));
+ const shoulderLead=lobe(u,.065,.205,.425);
  if(rig.hips){
-  rig.hips.rotation.x+=power*(back?-.065:.047)*coil-power*.029*catchStep;
+  rig.hips.rotation.x+=power*(back?-.065:.047)*coil-power*.029*catchStep+(back?-.075:.095)*compact;
   rig.hips.rotation.y+=signed*.086*(coil-.47*catchStep);
   rig.hips.rotation.z-=signed*(lateral?.082:.028)*coil;
  }
@@ -35,21 +40,21 @@ export function applyForgeDodgeRig(rig,pose){
  }
  const torso=rig.torso.rotation,head=rig.head.rotation;
  if(lateral){
-  torso.x+=.080*gather-.037*trail;
+  torso.x+=.080*gather-.037*trail+.14*compact;
   torso.y+=signed*(.17*tuck-.038*trail);
-  torso.z+=signed*(-.20*gather-.094*tuck+.092*trail);
+  torso.z+=signed*(-.20*gather-.094*tuck+.092*trail)-side*.16*shoulderLead;
   head.y-=signed*.072*tuck;
   head.z+=signed*.13*gather;
  }else if(back){
-  torso.x-=power*(.15*gather+.065*tuck-.092*trail);
+  torso.x-=power*(.15*gather+.065*tuck-.092*trail)+.10*compact;
   torso.y+=signed*.10*tuck;
   torso.z-=signed*.072*gather;
   head.x+=power*(.13*gather-.041*trail);
   head.y-=signed*.057*tuck;
  }else{
-  torso.x+=power*(.10*gather+.067*tuck-.060*trail);
+  torso.x+=power*(.10*gather+.067*tuck-.060*trail)+.20*compact;
   torso.y+=signed*.135*tuck;
-  torso.z+=signed*(-.105*gather+.046*trail);
+  torso.z+=signed*(-.105*gather+.046*trail)-side*.10*shoulderLead;
   head.x+=.083*tuck-.053*trail;
   head.y-=signed*.073*tuck;
  }
@@ -61,6 +66,17 @@ export function applyForgeDodgeRig(rig,pose){
    limb.ankle.rotation.x+=power*((back?.106:.081)*coil-.121*catchStep+favored*.043*coil);
    limb.ankle.rotation.z+=s*(.045*coil+favored*.037*catchStep);
   }
+  // Gather knees toward the core, heel toward the seat, and forearms
+  // protect the head instead of extending away from a rotating straight body.
+  // Keep lateral separation of armor pieces; the wrist bore remains solved
+  // by the normal weapon-stow/hold adapter at the edges.
+  limb.thigh.rotation.x-=compact*(.48+favored*.045);
+  limb.knee.rotation.x+=compact*(.54-favored*.04);
+  limb.thigh.rotation.z+=s*compact*.04;
+  limb.ankle.rotation.x-=compact*.10;
+  upper.x+=compact*(.10-favored*.08);
+  upper.z-=s*compact*.14;
+  lower.x-=compact*.36;
   if(lateral){
    upper.x+=power*(-.13*tuck+favored*(.19*gather-.097*trail));
    upper.z+=s*(.076*gather+.062*tuck+favored*.078*trail);

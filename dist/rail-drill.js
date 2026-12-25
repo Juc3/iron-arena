@@ -3,7 +3,7 @@ import {ENEMY_MOVES} from './combat-core.js';
 
 const rail=ENEMY_MOVES.trunnion.find(m=>m.id==='trunnion-rail'), cue=.65;
 export const RAIL_DRILL=Object.freeze({
-  move:rail,enemy:'trunnion',weapon:'survey',gap:3,cue,clear:rail.width+.02,
+  move:rail,enemy:'trunnion',weapon:'survey',equipment:'lantern-glaive',gap:3,cue,clear:rail.width+.02,
   limit:cue+rail.duration+.15
 });
 const EPS=1e-8;
@@ -19,7 +19,7 @@ function finish(state,result){
 
 // Tick once at the fixed simulation rate, after collision. active is the
 // scripted rail frame's canHit; offset is signed perpendicular distance. Hit
-// must be a confirmed Survey Pike contact on this Trunnion, not button input.
+// must be a confirmed Lantern Glaive contact on this Trunnion, not button input.
 export function stepRailDrill(state,{dt,offset=0,active=false,threat=null,hit=false,recovering=false}={}){
   if(!Number.isFinite(dt)||dt<0)throw new RangeError('Expected a finite nonnegative timestep');
   state.attack=false;
@@ -53,13 +53,13 @@ export function stepRailDrill(state,{dt,offset=0,active=false,threat=null,hit=fa
 
 export function railDrillText(state){
   if(state.phase==='done')return ({
-    pass:'Clean sidestep and Pike hit in recovery. Try again?',
+    pass:'Clean sidestep and Glaive hit in recovery. Try again?',
     'would-hit':'Guide Rail would have hit. No health lost. Try again?',
     'timing-dodge':'Timing dodge. Try clearing the rail with a sidestep.',
     'not-a-sidestep':'No hit, but you did not clear the side of the rail. Try again?',
-    'no-return-hit':'Clean sidestep. The Pike did not connect before recovery ended. Try again?',
+    'no-return-hit':'Clean sidestep. The Glaive did not connect before recovery ended. Try again?',
     interrupted:'Drill interrupted. Try again?'
   })[state.result];
-  if(state.phase==='return')return 'Rail clear. Land the Pike before Trunnion recovers.';
-  return state.phase==='cue'?'Guide Rail winding up. Step left or right, then return with the Pike.':'Guide Rail vs Survey Pike · 3 m · Practice: no health loss.';
+  if(state.phase==='return')return 'Rail clear. Land the Glaive before Trunnion recovers.';
+  return state.phase==='cue'?'Guide Rail winding up. Step left or right, then return with the Glaive.':'Guide Rail vs Lantern Glaive · 3 m · Practice: no health loss.';
 }

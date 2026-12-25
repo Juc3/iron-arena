@@ -1,0 +1,34 @@
+{
+  "bytes": 51270888,
+  "sha256": "7f3dd07c97df193b9ac5104cf9bdfee7e89a0f1dd258e24428d6887bd79d0ddc",
+  "parts": [
+    {
+      "file": "v12-00.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-01.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-02.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-03.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-04.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-05.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "v12-06.bin",
+      "bytes": 939240
+    }
+  ]
+}

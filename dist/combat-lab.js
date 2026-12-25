@@ -26,17 +26,17 @@ const probes=Array.from({length:16},(_,i)=>[Math.sin(i*TAU/16)*.75,Math.cos(i*TA
 // Check a no-reserve, analog walk out before the machine commits. Hold the
 // origin/yaw throughout the attack. This is a bounded gameplay safeguard, not
 // a promise that every input, device latency, or choice dodges every move.
-export function canWalkClear(move,facing,mob,player,boundary){
+export function canWalkClear(move,facing,mob,player,boundary,resolveMotion=null){
  const hit=p=>inAttackFootprint(move,facing,mob,p);
  const draft={...player,rollTime:null,iFrames:false,stamina:24};
  const drift=Math.min(REACTION_TICKS,Math.floor(move.windup/DT));
- for(let i=0;i<drift;i++)step(draft,{x:0,z:0},DT,boundary);
+ for(let i=0;i<drift;i++){const ox=draft.x,oz=draft.z;step(draft,{x:0,z:0},DT,boundary);resolveMotion?.(draft,ox,oz);}
  const ticks=Math.max(0,Math.floor(move.windup/DT)-drift);
  const through=Math.ceil(move.active/DT);
  for(const [x,z] of probes){
   const probe={...draft};let safe=true;
   for(let i=0;i<ticks+through;i++){
-   step(probe,{x,z},DT,boundary);
+   const ox=probe.x,oz=probe.z;step(probe,{x,z},DT,boundary);resolveMotion?.(probe,ox,oz);
    // Against the overlapping chassis, a probe through the body isn't an
    // admissible escape route. Start separation includes a small margin.
    if(Math.hypot(probe.x-mob.x,probe.z-mob.z)<mob.radius-.015||(i>=ticks-1&&hit(probe))){safe=false;break;}

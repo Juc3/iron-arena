@@ -46,17 +46,17 @@ const OUTPUT = `
  uniform vec2 texel;
  uniform float bloomStrength,blurStrength,orthographic,nearPlane,farPlane;
  uniform mat4 previousClipFromCurrent;
- float luminance(vec3 c){
+ float ironPostLuma(vec3 c){
    c=max(c,vec3(0.));
    // Compress radiance for the edge test so bright emissives don't dominate it.
    return dot(c/(vec3(1.)+c),vec3(.2126,.7152,.0722));
  }
  vec3 spatialAA(vec2 uv,vec3 c){
-   float l=luminance(c);
-   float n=luminance(texture2D(source,uv+vec2(0.,texel.y)).rgb);
-   float s=luminance(texture2D(source,uv-vec2(0.,texel.y)).rgb);
-   float e=luminance(texture2D(source,uv+vec2(texel.x,0.)).rgb);
-   float w=luminance(texture2D(source,uv-vec2(texel.x,0.)).rgb);
+   float l=ironPostLuma(c);
+   float n=ironPostLuma(texture2D(source,uv+vec2(0.,texel.y)).rgb);
+   float s=ironPostLuma(texture2D(source,uv-vec2(0.,texel.y)).rgb);
+   float e=ironPostLuma(texture2D(source,uv+vec2(texel.x,0.)).rgb);
+   float w=ironPostLuma(texture2D(source,uv-vec2(texel.x,0.)).rgb);
    float low=min(l,min(min(n,s),min(e,w)));
    float high=max(l,max(max(n,s),max(e,w)));
    if(high-low<max(.045,high*.13))return c;
@@ -183,7 +183,7 @@ export function makeCinematicPost(T,renderer){
    if(w<8||h<8)return direct(scene,camera,'surface unavailable');
    // Memory remains bounded on high DPR desktop/phone rendering; when a
    // framebuffer is unusually large, retain the direct antialiased path.
-   if(w*h>2600000)return direct(scene,camera,'framebuffer budget');
+   if(w*h>(mode==='detail'?3600000:2600000))return direct(scene,camera,'framebuffer budget');
    const useDepth=mode==='detail'&&motionBlur&&!reduced;
    const old=renderer.getRenderTarget();
    const oldFace=renderer.getActiveCubeFace(),oldMip=renderer.getActiveMipmapLevel();
@@ -205,7 +205,7 @@ export function makeCinematicPost(T,renderer){
      output.uniforms.nearPlane.value=camera.near;output.uniforms.farPlane.value=camera.far;
      // Threshold compensates exposure so high exposure doesn't make every stone glow.
      bright.uniforms.threshold.value=Math.max(.9,1.35/Math.max(.55,renderer.toneMappingExposure||1));
-     output.uniforms.bloomStrength.value=mode==='detail'?.17:.105;
+     output.uniforms.bloomStrength.value=mode==='detail'?.205:.105;
      bright.uniforms.source.value=target.texture;
      quad.material=bright;renderer.setRenderTarget(bloomA);renderer.render(fullScreen,screenCamera);
      quad.material=filter;filter.uniforms.source.value=bloomA.texture;

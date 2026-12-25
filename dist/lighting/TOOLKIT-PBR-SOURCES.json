@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "variant": "toolkit",
+  "roles": [
+    {
+      "source": "slab_tiles",
+      "provider": "Poly Haven",
+      "license": "CC0 1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/slab_tiles",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "publishedUnix": 1666051200,
+      "sourceRevision": "7ff1c0a5b9538fa9feaada26c38e88448de789d4",
+      "physicalSizeMm": [
+        2369.999885559082,
+        2370.000123977661
+      ],
+      "sourceMaps": [
+        {
+          "kind": "Diffuse",
+          "resolution": "2k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/slab_tiles/slab_tiles_diff_2k.jpg",
+          "sourceName": "slab_tiles-Diffuse-2k.jpg",
+          "bytes": 1982779,
+          "md5": "fe2442b3b43bfeb7f93579e4727e85ca",
+          "sha256": "4d783b04cbe612f292871cd98514e9d13db1892cb0378e65aeefddff47524d1e"
+        },
+        {
+          "kind": "nor_gl",
+          "resolution": "2k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/slab_tiles/slab_tiles_nor_gl_2k.png",
+          "sourceName": "slab_tiles-nor_gl-2k.png",
+          "bytes": 20696790,
+          "md5": "f6fc5828e3d2c9944704afc72a9429ae",
+          "sha256": "1e2eb0ba72c9883622cc71be3e971a5cbb94785a60d52d66563a65c6211af66f"
+        },
+        {
+          "kind": "arm",
+          "resolution": "2k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/slab_tiles/slab_tiles_arm_2k.jpg",
+          "sourceName": "slab_tiles-arm-2k.jpg",
+          "bytes": 3361882,
+          "md5": "dfb2a8dee8a7514beeab455e14bf5dbf",
+          "sha256": "f99d11a392cd8efedb3aaec52b48f8ac0466a1e8b91c196b162e7672bef58de8"
+        }
+      ],
+      "role": "floor",
+      "runtimeTileMetres": 2.37,
+      "processing": "Original 2K sRGB diffuse cool-slate/muted mortar grade (source chroma mask, own tonal curve and detail gain); original matching OpenGL normal downconverted to RGB8 and vector-normalized at 2K; source packed ARM resampled to aligned 1K, B=0 because slate dielectric; no baked directional lighting. WebP color lossy q90, data maps lossless. Old atlas retained.",
+      "derivedFiles": [
+        {
+          "file": "toolkit-floor-color.webp",
+          "sha256": "17a5f97ce3135d9b0b4697ad259874c056dd6798f9b16351530e7d00c4728e5a",
+          "bytes": 975568,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "file": "toolkit-floor-normal.webp",
+          "sha256": "3921db79e21a546c5265e487381302e53390c3e895b19f9f947988d6d679b4d9",
+          "bytes": 4503386,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "file": "toolkit-floor-arm.webp",
+          "sha256": "67d5b364d9057a3efc3845a80fb78e104f17f65a352b2f1f100810588d9cacdf",
+          "bytes": 1043264,
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "source": "stone_brick_wall_001",
+      "provider": "Poly Haven",
+      "license": "CC0 1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "url": "https://polyhaven.com/a/stone_brick_wall_001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "publishedUnix": 1627344000,
+      "sourceRevision": "47f7ec5ea40d1c4a247f45adf2e0c83cca72eee6",
+      "physicalSizeMm": [
+        2500,
+        2500
+      ],
+      "sourceMaps": [
+        {
+          "kind": "Diffuse",
+          "resolution": "2k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg",
+          "sourceName": "stone_brick_wall_001-Diffuse-2k.jpg",
+          "bytes": 1066112,
+          "md5": "d0ae8ede03545ce2e7d25e10ec02e789",
+          "sha256": "2374d49b7de8046226f67ff97eecc4f558ebe3372ec5b854f0211816af87c050"
+        },
+        {
+          "kind": "nor_gl",
+          "resolution": "1k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/stone_brick_wall_001/stone_brick_wall_001_nor_gl_1k.png",
+          "sourceName": "stone_brick_wall_001-nor_gl-1k.png",
+          "bytes": 5836781,
+          "md5": "8dc3b7d60e64c5d6599daa7a46a7c081",
+          "sha256": "7cc0c1c20a1410037ea54fca46936918fa65b19f179e04966eb085f35de32379"
+        },
+        {
+          "kind": "arm",
+          "resolution": "1k",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_brick_wall_001/stone_brick_wall_001_arm_1k.jpg",
+          "sourceName": "stone_brick_wall_001-arm-1k.jpg",
+          "bytes": 176151,
+          "md5": "431eade59e94c5900d52aed5898b0444",
+          "sha256": "eaa147df2bd23cd8dd128476668ca7f0409189296cacecfb5f91f62224ab3d35"
+        }
+      ],
+      "role": "masonry",
+      "runtimeTileMetres": 2.5,
+      "processing": "2K color graded around previous neutral median, preserved warmer residual hue/chips/microdetail; original verified, aligned 1K RGB8 normal and ARM assets from identical scan retained byte-for-byte. No geometry change.",
+      "derivedFiles": [
+        {
+          "file": "toolkit-masonry-color.webp",
+          "sha256": "3ccfd428b01c93a8683d0b23a3dc676a595ebc79dfd3388feb11e13bd602c9d0",
+          "bytes": 1460902,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "file": "eclipse-photo-masonry-normal.webp",
+          "sha256": "4bd2fa973f7f0460f48e6ccb157bba6bf897e0a6f15602e9bc8cac0d95b32b04",
+          "bytes": 2095272,
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "eclipse-photo-masonry-arm.jpg",
+          "sha256": "eaa147df2bd23cd8dd128476668ca7f0409189296cacecfb5f91f62224ab3d35",
+          "bytes": 176151,
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "role": "inlay",
+      "provider": "ambientCG",
+      "source": "Metal015",
+      "license": "CC0 1.0",
+      "licenseURL": "https://docs.ambientcg.com/license/",
+      "url": "https://ambientcg.com/a/Metal015",
+      "authors": "ambientCG (no individual creator listed on official asset page/API)",
+      "published": "2018-11-19 00:00:00",
+      "sourceRevision": "1K-JPG release ZIP, SHA-pinned",
+      "physicalSizeSource": null,
+      "runtimeTileMetres": 1,
+      "scaleBasis": "authored decorative inlay microtexture; no measured source dimensions (API dimensionX/Y=0)",
+      "sourceZip": {
+        "url": "https://ambientcg.com/get?file=Metal015_1K-JPG.zip",
+        "size": 6964328,
+        "sha256": "76fec89bb8e04d97b90bbf9b47caf27476b7d226645e81bff9d8c8087f27f0db",
+        "crcVerified": true
+      },
+      "sourceMaps": [
+        {
+          "file": "Metal015_1K-JPG_Color.jpg",
+          "sha256": "bb89add79fa883a1b4efd77df5bdf04b27e86a5b9139c330afb58ce1d0c7c605",
+          "bytes": 765160,
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "Metal015_1K-JPG_NormalGL.jpg",
+          "sha256": "279cb9ec4ac9d6c418282a47221d4fb770655ba1a0b29277adb8ca40d0a1345d",
+          "bytes": 1484987,
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "Metal015_1K-JPG_Roughness.jpg",
+          "sha256": "4ced4d405c4fd10563354b90c021ec956c31bc900187ccaa31de7059ac57bdb1",
+          "bytes": 525514,
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "Metal015_1K-JPG_Metalness.jpg",
+          "sha256": "20e1b6eac7d71a95a54a281b7f07836da4c75576c6c455c685d35b09fb7e8a93",
+          "bytes": 564898,
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "processing": "Source Color grade for aged bronze/iron sharing; source 1K GL normal vector-normalized after 512 resample, aligned source roughness + metalness channel packed G/B; AO=1 neutral because none supplied. 512 shipped due narrow inlay spans; no claimed AO photogrammetry. Original old metal map retained.",
+      "derivedFiles": [
+        {
+          "file": "toolkit-inlay-color.webp",
+          "sha256": "51b946ca4be98c29f088a0c3766cb3d58ec07f3c865df0db5996979d83afc4a5",
+          "bytes": 51470,
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "toolkit-inlay-normal.webp",
+          "sha256": "24245028e9b9ee0d0f3a3ad50ea7930c52798f6cc3a157e0f49dc59cde77c7d9",
+          "bytes": 255762,
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "toolkit-inlay-arm.webp",
+          "sha256": "6394ebdaa4018ce422eca18f0d68c7482e4a484983931e39d50d6d3fb140e64a",
+          "bytes": 288800,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  ],
+  "licenseNote": "Source assets CC0. This manifest identifies exact sources and derivation; legacy manifests retained. Existing cutstone/iron atlas untouched."
+}
