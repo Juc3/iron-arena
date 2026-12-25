@@ -1,0 +1,36 @@
+{
+  "scope": "finite unarmed UI inspection; prior independent native proofs only; no arbitrary runtime or physical iPhone proof",
+  "motionSHA256": "6dc6922c5f69aec73f3cff53edff401607e0cca4891554d3a47f1f3a4d7ecc6a",
+  "results": {
+    "run": {
+      "referenceFileSha256": "b79c95f1e2fc3f460a88cd3db288c6e0c736770cd0255cc3941b8e73c9251328",
+      "rootModeReplayEqual": 285,
+      "nativeFramesRetained": 269,
+      "sampledExactMeshProofs": 242,
+      "sourceStartTicks": 204,
+      "maxRootError": 2.3092638912203256e-14,
+      "durationSim": 4.466666666666667,
+      "duration125": 3.5733333333333333
+    },
+    "sprint": {
+      "referenceFileSha256": "3ee5742a1d6e658da3c93552d2926882ac5efaf9468b2567fd8ed39731631dc3",
+      "rootModeReplayEqual": 157,
+      "nativeFramesRetained": 141,
+      "sampledExactMeshProofs": 121,
+      "sourceStartTicks": 76,
+      "maxRootError": 3.863576125695545e-14,
+      "durationSim": 2.3333333333333335,
+      "duration125": 1.8666666666666667
+    }
+  },
+  "nativeMorphMatch": {
+    "rowsMatched": 3690,
+    "trimmedSlot": "runtime-only CloakRollFold",
+    "everyTrimmedValue": 0,
+    "originalNativeSlots": [
+      "CloakStride_R",
+      "CloakStride_L",
+      "CloakCrouch"
+    ]
+  }
+}

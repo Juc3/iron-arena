@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "actualSourceLoader": {
+    "images": 43,
+    "textures": 46,
+    "meshes": 63,
+    "bones": 53
+  },
+  "actualNativePrepare": {
+    "newDecode": 4,
+    "bones": 115,
+    "eightWeightMeshCount": 2,
+    "drawCount": 1,
+    "sourceUnchanged": true
+  },
+  "normalDispose": "4 unique images only",
+  "mountDigestFailure": "4 unique images only",
+  "nativeChunkAbort": "0 decodes/close",
+  "limits": "Exact loader/GLBs/adapter/mount and CPU draw transaction; fake bitmap decode and no actual GPU/device"
+}

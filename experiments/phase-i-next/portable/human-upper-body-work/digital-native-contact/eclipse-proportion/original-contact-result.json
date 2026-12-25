@@ -1,0 +1,376 @@
+{
+  "scope": "fictional digital prop existing visual geometry, exact original size/shape, isolated source-held skin at fixed actual wrist; no qualified full equipped character or game release. Coordinates are project geometry only.",
+  "sourceSHA": "71db5b58636482f80a3fbc73e1bd5ba088b9fb69c16d684049e723270a8b13a7",
+  "baseSHA": "c5593512342172d732c1ac76fd5ac458db3b00ed33fce502965b802b068329f9",
+  "modelScale": 1.17,
+  "rows": [
+    {
+      "id": "eclipse-talon",
+      "s": "l",
+      "gripFrame": {
+        "g": [
+          -0.1601800732043811,
+          0.9747289995411731,
+          0.15571037730897347,
+          0,
+          0.9795779986521679,
+          0.1375495086318734,
+          0.14665291416041987,
+          0,
+          0.12152896241165069,
+          0.17602133429955005,
+          -0.9768557729606524,
+          0,
+          0.010289407453564159,
+          0.08216182383129547,
+          -0.03743025456887056,
+          1
+        ],
+        "legacyCenter": [
+          0.0042423036262169145,
+          0.10292554569406542,
+          -0.05796368947246222
+        ],
+        "legacyAxis": [
+          1.0000000200555432,
+          2.004931876076199e-8,
+          -2.608843437529318e-7
+        ],
+        "legacyCenterError": 0.029821494919490956,
+        "legacyAxisErrorDeg": 11.599221168371981,
+        "measuredCenter": [
+          0.010289407453564159,
+          0.08216182383129547,
+          -0.03743025456887056
+        ],
+        "measuredAxis": [
+          0.9795779986521679,
+          0.1375495086318734,
+          0.14665291416041987
+        ],
+        "rotationPolicy": "preserve projected existing authored front while aligning to actual native aperture axis and center; no fit sweep"
+      },
+      "sourcePropTriangles": 6174,
+      "propWorldScale": [
+        1,
+        1,
+        0.9999999999999999
+      ],
+      "handWorldScale": [
+        1.1699998334241402,
+        1.1699995612731549,
+        1.1700001365227892
+      ],
+      "relativeScale": 0.8547009763867949,
+      "anchorResidual": 0,
+      "legacy": {
+        "phase": "hold",
+        "pairs": 274,
+        "triangleGroups": {
+          "thumb": 62,
+          "pinky": 56,
+          "ring": 61,
+          "middle": 46,
+          "index": 49
+        },
+        "propMeshHits": {
+          "arsenal-eclipse-talon-wrap": 176,
+          "arsenal-eclipse-talon-faces": 98
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.007775768556400182,
+            "p10": 0.02693585618740103,
+            "near2mm": 0,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.00014816068632848687,
+            "p10": 0.0037713968456501096,
+            "near2mm": 11,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.0006087357260326677,
+            "p10": 0.005676936875983932,
+            "near2mm": 8,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.00005987963348093575,
+            "p10": 0.00332976152436851,
+            "near2mm": 16,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.00013918140833403382,
+            "p10": 0.00536162503959168,
+            "near2mm": 12,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.00021546800791546501,
+            "p10": 0.0023565754621340147,
+            "near2mm": 22,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_L": 0,
+          "Armor_Arms_Ridge_L": 0,
+          "Armor_Arms_Taper_L_-1": 0,
+          "Armor_Arms_Taper_L_1": 0,
+          "Armor_Arms_Vambrace_L": 0,
+          "Armor_Gauntlets_WristCuff_L": 0
+        }
+      },
+      "aligned": {
+        "phase": "hold",
+        "pairs": 1018,
+        "triangleGroups": {
+          "palm": 90,
+          "thumb": 251,
+          "ring": 179,
+          "pinky": 74,
+          "middle": 206,
+          "index": 218
+        },
+        "propMeshHits": {
+          "arsenal-eclipse-talon-wrap": 486,
+          "arsenal-eclipse-talon-edges": 32,
+          "arsenal-eclipse-talon-faces": 500
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.00005325540160862414,
+            "p10": 0.007850354421371135,
+            "near2mm": 15,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.00010105553443709298,
+            "p10": 0.0014589374111193799,
+            "near2mm": 42,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.000007608969209125003,
+            "p10": 0.0008817141420496819,
+            "near2mm": 49,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.000017148119886593036,
+            "p10": 0.0014448531389100868,
+            "near2mm": 40,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.00015612615020684558,
+            "p10": 0.001490110468602804,
+            "near2mm": 37,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.00010044882249776247,
+            "p10": 0.002208846328350332,
+            "near2mm": 26,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_L": 0,
+          "Armor_Arms_Ridge_L": 0,
+          "Armor_Arms_Taper_L_-1": 0,
+          "Armor_Arms_Taper_L_1": 0,
+          "Armor_Arms_Vambrace_L": 0,
+          "Armor_Gauntlets_WristCuff_L": 0
+        }
+      }
+    },
+    {
+      "id": "eclipse-talon",
+      "s": "r",
+      "gripFrame": {
+        "g": [
+          0.15559704987483472,
+          -0.9805487747141569,
+          0.11963970276130663,
+          0,
+          0.9795780162326173,
+          0.1375494513804602,
+          -0.14665285042816031,
+          0,
+          0.127343897317532,
+          0.14001517357593785,
+          0.981926312400519,
+          0,
+          0.010364815145657076,
+          0.08231287732251162,
+          0.03763110683003034,
+          1
+        ],
+        "legacyCenter": [
+          0.004242344562393807,
+          0.10292534533340204,
+          0.05796384670847615
+        ],
+        "legacyAxis": [
+          1.0000000008653227,
+          5.37355648020689e-8,
+          1.4282399964093972e-8
+        ],
+        "legacyCenterError": 0.029593560017467407,
+        "legacyAxisErrorDeg": 11.59920988941248,
+        "measuredCenter": [
+          0.010364815145657076,
+          0.08231287732251162,
+          0.03763110683003034
+        ],
+        "measuredAxis": [
+          0.9795780162326173,
+          0.1375494513804602,
+          -0.14665285042816031
+        ],
+        "rotationPolicy": "preserve projected existing authored front while aligning to actual native aperture axis and center; no fit sweep"
+      },
+      "sourcePropTriangles": 6174,
+      "propWorldScale": [
+        0.9999999999999999,
+        1,
+        1
+      ],
+      "handWorldScale": [
+        1.1699998691187332,
+        1.170000263390243,
+        1.16999994144093
+      ],
+      "relativeScale": 0.8547009503114043,
+      "anchorResidual": 0,
+      "legacy": {
+        "phase": "hold",
+        "pairs": 277,
+        "triangleGroups": {
+          "thumb": 63,
+          "pinky": 56,
+          "ring": 61,
+          "middle": 48,
+          "index": 49
+        },
+        "propMeshHits": {
+          "arsenal-eclipse-talon-wrap": 184,
+          "arsenal-eclipse-talon-faces": 93
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.007290819613638927,
+            "p10": 0.027098256985759243,
+            "near2mm": 0,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.000006685998822749602,
+            "p10": 0.003969724851974045,
+            "near2mm": 11,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.00021820577526782183,
+            "p10": 0.0056181966996284105,
+            "near2mm": 12,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.00022600893487807682,
+            "p10": 0.0032532599473407203,
+            "near2mm": 16,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.00032756338276863716,
+            "p10": 0.0047324620243383705,
+            "near2mm": 12,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.000020691828254508427,
+            "p10": 0.002464644748587785,
+            "near2mm": 22,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_R": 0,
+          "Armor_Arms_Ridge_R": 0,
+          "Armor_Arms_Taper_R_-1": 0,
+          "Armor_Arms_Taper_R_1": 0,
+          "Armor_Arms_Vambrace_R": 0,
+          "Armor_Gauntlets_WristCuff_R": 0
+        }
+      },
+      "aligned": {
+        "phase": "hold",
+        "pairs": 985,
+        "triangleGroups": {
+          "palm": 87,
+          "thumb": 232,
+          "pinky": 71,
+          "ring": 175,
+          "middle": 205,
+          "index": 215
+        },
+        "propMeshHits": {
+          "arsenal-eclipse-talon-wrap": 462,
+          "arsenal-eclipse-talon-edges": 33,
+          "arsenal-eclipse-talon-faces": 490
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.000016391928372829512,
+            "p10": 0.007893738694893243,
+            "near2mm": 14,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.000010519391949526909,
+            "p10": 0.001081606363950394,
+            "near2mm": 41,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.0000013542751514993647,
+            "p10": 0.0009500562265057516,
+            "near2mm": 52,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.000016865005776488424,
+            "p10": 0.0015965155603977343,
+            "near2mm": 41,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.00008690677868161414,
+            "p10": 0.001419590592435569,
+            "near2mm": 38,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.00002086530484984493,
+            "p10": 0.002134999152550163,
+            "near2mm": 27,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_R": 0,
+          "Armor_Arms_Ridge_R": 0,
+          "Armor_Arms_Taper_R_-1": 0,
+          "Armor_Arms_Taper_R_1": 0,
+          "Armor_Arms_Vambrace_R": 0,
+          "Armor_Gauntlets_WristCuff_R": 0
+        }
+      }
+    }
+  ]
+}

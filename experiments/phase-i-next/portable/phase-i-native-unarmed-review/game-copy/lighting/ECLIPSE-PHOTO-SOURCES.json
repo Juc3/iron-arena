@@ -1,0 +1,180 @@
+[
+  {
+    "role": "masonry",
+    "source": "stone_brick_wall_001",
+    "url": "https://polyhaven.com/a/stone_brick_wall_001",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "physicalSizeMm": [
+      2500,
+      2500
+    ],
+    "sourceMaps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_brick_wall_001/stone_brick_wall_001_diff_1k.jpg",
+        "size": 259947,
+        "md5": "fe05d5a4be3e01e7d922e7e935d8dfd9"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/stone_brick_wall_001/stone_brick_wall_001_nor_gl_1k.png",
+        "size": 5836781,
+        "md5": "8dc3b7d60e64c5d6599daa7a46a7c081"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_brick_wall_001/stone_brick_wall_001_arm_1k.jpg",
+        "size": 176151,
+        "md5": "431eade59e94c5900d52aed5898b0444"
+      }
+    },
+    "derivedFiles": {
+      "eclipse-photo-masonry-arm.jpg": {
+        "sha256": "eaa147df2bd23cd8dd128476668ca7f0409189296cacecfb5f91f62224ab3d35",
+        "bytes": 176151
+      },
+      "eclipse-photo-masonry-normal.webp": {
+        "sha256": "4bd2fa973f7f0460f48e6ccb157bba6bf897e0a6f15602e9bc8cac0d95b32b04",
+        "bytes": 2095272
+      },
+      "eclipse-photo-masonry-color.webp": {
+        "sha256": "3741962507430ff981eef02a3e063d2e531d967d0230389c605c9b7344e5bf0b",
+        "bytes": 417462
+      }
+    },
+    "processing": "1K cool-neutral graded albedo, 8-bit RGB GL normal, aligned AO/rough/metal channels. Normal map lossless WebP after 8-bit conversion; original hash-verified ARM JPEG retained without transcode. V3 neutral charcoal albedo grade; original matched normal/ARM unchanged."
+  },
+  {
+    "role": "floor",
+    "source": "large_floor_tiles_02",
+    "url": "https://polyhaven.com/a/large_floor_tiles_02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "physicalSizeMm": [
+      3000,
+      3000
+    ],
+    "sourceMaps": {
+      "Diffuse": {
+        "size": 557814,
+        "md5": "929f604bfe0f38041afdcf4676a9f777",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.jpg"
+      },
+      "nor_gl": {
+        "size": 5316133,
+        "md5": "f8390bb15ef35ebcd41b8c633f01f1a8",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.png"
+      },
+      "arm": {
+        "size": 193823,
+        "md5": "d2ec5504a81e01ede73517c3a7c0155e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.jpg"
+      }
+    },
+    "derivedFiles": {
+      "eclipse-photo-floor-arm.webp": {
+        "sha256": "8892a27879a6ba499c022b359253631661bfe178bfcb9de7ebead49f4c9a92e3",
+        "bytes": 318904
+      },
+      "eclipse-photo-floor-normal.webp": {
+        "sha256": "08f2262a5e652b77f0d4e099c9e30ded66f826bd261cefde35755e814b18d7fd",
+        "bytes": 161108
+      },
+      "eclipse-photo-floor-color.webp": {
+        "sha256": "5ab74764cd481b84bcee89a5875439dd3b4bf282129e55f5d8d0a6bbe9fad073",
+        "bytes": 381316
+      }
+    },
+    "processing": "1K author-remapped rectangular staggered courses from Large Floor Tiles 02 scan; matching color/normal/ARM remap at measured mortar lines, neutral charcoal-grade and per-slab variation, stronger matched grout depth/AO, bounded wetness roughness; no copied light blobs. Original CC0 source map hashes retained."
+  },
+  {
+    "role": "cutstone",
+    "source": "rock_boulder_dry",
+    "url": "https://polyhaven.com/a/rock_boulder_dry",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "physicalSizeMm": [
+      1799.9999523162842,
+      1800.0001907348633
+    ],
+    "sourceMaps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_diff_1k.jpg",
+        "size": 859211,
+        "md5": "da794cd9be3db91e3160cf081109f322"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_boulder_dry/rock_boulder_dry_nor_gl_1k.png",
+        "size": 5462248,
+        "md5": "90a2f0d635e2216aa6ce4ac927459c7f"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_arm_1k.jpg",
+        "size": 784728,
+        "md5": "b5d698f5f09c32c87473bb5849520a1b"
+      }
+    },
+    "derivedFiles": {
+      "eclipse-photo-cutstone-arm.jpg": {
+        "sha256": "350d01c63afc01cd9bcb9bc47afdd24292198ff1c5fcef1c49281c1b85dc2872",
+        "bytes": 784728
+      },
+      "eclipse-photo-cutstone-normal.webp": {
+        "sha256": "b3f55521aa87c00a29a903ef69907b847981d5ec4744010c9af2f0a25fb87820",
+        "bytes": 1511332
+      },
+      "eclipse-photo-cutstone-color.webp": {
+        "sha256": "efd1937dfb5261486957e2a1ea7447fa63195c4614f55a3c87366cf805343887",
+        "bytes": 361950
+      }
+    },
+    "processing": "1K cool-neutral graded albedo, 8-bit RGB GL normal, aligned AO/rough/metal channels. Normal map lossless WebP after 8-bit conversion; original hash-verified ARM JPEG retained without transcode. V3 neutral charcoal albedo grade; original matched normal/ARM unchanged."
+  },
+  {
+    "role": "iron",
+    "source": "rusty_metal_04",
+    "url": "https://polyhaven.com/a/rusty_metal_04",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "physicalSizeMm": [
+      2000,
+      2000
+    ],
+    "sourceMaps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_diff_1k.jpg",
+        "md5": "91832efd8e5896387e2af18a5b49b895",
+        "size": 938338
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_04/rusty_metal_04_nor_gl_1k.png",
+        "md5": "f0e4e191d6470caa81834431f6a013dd",
+        "size": 5544456
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_arm_1k.jpg",
+        "md5": "279a6d62861e32e4ee43cce84b932e43",
+        "size": 787679
+      }
+    },
+    "derivedFiles": {
+      "eclipse-photo-iron-arm.jpg": {
+        "sha256": "b040e35ed5e885d04b465761782a5d0ebd241175f562821f8fba35a12dccb789",
+        "bytes": 787679
+      },
+      "eclipse-photo-iron-normal.webp": {
+        "sha256": "3ef60279352363a3b4aed5cac35ade12845411e5f7c35e90d3a7fe6863cf3c69",
+        "bytes": 1705368
+      },
+      "eclipse-photo-iron-color.webp": {
+        "sha256": "7f5323005b0e56f4594a25f292373d03d2ae61f0e4a439a8b5f7fd9e09f17d62",
+        "bytes": 449128
+      }
+    },
+    "processing": "1K cool-neutral graded albedo, 8-bit RGB GL normal, aligned AO/rough/metal channels. Normal map lossless WebP after 8-bit conversion; original hash-verified ARM JPEG retained without transcode."
+  }
+]

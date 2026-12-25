@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121510">
+  <title>Iron Arena · Marshal Motion Test</title>
+  <link rel="stylesheet" href="./animation-test.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="brand">
+      <span class="eyebrow">IRON ARENA / CHARACTER LAB</span>
+      <h1>Marshal Motion Test</h1>
+    </div>
+    <nav aria-label="Other character tests">
+      <a href="./grip-lab.html">Grip lab</a>
+      <a href="./">Lab home</a>
+    </nav>
+  </header>
+  <main class="lab">
+    <section class="stage" id="stage" aria-label="Interactive 3D character stage">
+      <canvas id="view" aria-label="Equipped Marshal 3D animation preview"></canvas>
+      <div class="stage-top">
+        <span id="viewTag" class="stage-tag">Full body · motion preview</span>
+        <span class="stage-badge">PRIVATE TEST</span>
+      </div>
+      <div class="stage-hint">Drag to orbit <span>·</span> Adjust zoom below</div>
+      <div class="busy" id="busy" role="status">Loading the actual Marshal model and relic rig…</div>
+    </section>
+    <section class="panel" aria-label="Animation test settings">
+      <div class="section selection">
+        <div class="section-head"><h2>Relic</h2><span class="index-label">15 equipped models</span></div>
+        <label class="sr-only" for="relic">Choose relic</label>
+        <div class="selector">
+          <button type="button" id="prior" aria-label="Previous relic" class="arrow">‹</button>
+          <select id="relic" aria-describedby="equipStatus">
+            <option value="sunken-crown">Sunken Crown</option>
+            <option value="ashglass-crescent">Ashglass Crescent</option>
+            <option value="oathglass-rapier">Oathglass Rapier</option>
+            <option value="eclipse-talon">Eclipse Talon</option>
+            <option value="thornwheel">Thornwheel</option>
+            <option value="carillon-maul">Carillon Maul</option>
+            <option value="caldera-axe">Caldera Axe</option>
+            <option value="lantern-glaive">Lantern Glaive</option>
+            <option value="gateward">Gateward</option>
+            <option value="rift-talons">Rift Talons</option>
+            <option value="glass-choir">Glass Choir</option>
+            <option value="cinder-orrery">Cinder Orrery</option>
+            <option value="null-canticle">Null Canticle</option>
+            <option value="sable-codex">Sable Codex</option>
+            <option value="thunder-reliquary">Thunder Reliquary</option>
+          </select>
+          <button type="button" id="next" class="arrow" aria-label="Next relic">›</button>
+        </div>
+        <p class="readout" id="equipStatus" aria-live="polite">Preparing production relic assets…</p>
+      </div>
+      <div class="section motion">
+        <div class="section-head"><h2>Motion &amp; effects</h2><span id="coverage" class="index-label"></span></div>
+        <label for="pose">Animation clip</label>
+        <select id="pose"><option value="idle">Idle hold</option></select>
+        <p id="clipInfo" class="clip-info"></p>
+        <div class="two">
+          <div><label for="variant">Variation</label><select id="variant"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
+          <div><label for="speed">Playback speed</label><select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>
+        </div>
+        <div class="timeline-head">
+          <label for="progress">Timeline</label>
+          <output class="phase" id="phaseLabel">Ready</output>
+          <output class="time" id="timeLabel" for="progress">0.00 s</output>
+        </div>
+        <input id="progress" type="range" min="0" max="1" value="0" step="0.001" aria-label="Animation timeline">
+        <div class="transport">
+          <button type="button" class="primary" id="play">Play</button>
+          <button type="button" id="replay">Replay</button>
+        </div>
+        <div class="switches">
+          <label class="switch"><input id="loop" type="checkbox" checked><span>Loop clip</span></label>
+          <label class="switch"><input id="effects" type="checkbox" checked><span>Effects</span></label>
+        </div>
+      </div>
+      <div class="section camera">
+        <div class="section-head"><h2>Inspection camera</h2><button id="reset" type="button" class="quiet">Reset view</button></div>
+        <div class="focus" id="focus" role="group" aria-label="Camera focus">
+          <button type="button" class="active" data-focus="full" aria-pressed="true">Full body</button>
+          <button type="button" data-focus="lead" aria-pressed="false">Lead hand</button>
+          <button type="button" data-focus="support" aria-pressed="false">Support</button>
+        </div>
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="0.45" max="3" value="1" step="0.02" aria-label="Inspection zoom">
+      </div>
+      <div class="section build-info">
+        <h2>Build status</h2>
+        <p class="status" id="status" role="status" aria-live="polite">Initializing the animation test…</p>
+        <details class="reference">
+          <summary>Reference and known issue</summary>
+          <p>This is an inspection environment for the actual game model, motions and effects. The existing wrist and armor contact problems can still appear. It is not a release of the wrist correction. The original Ironroot and other playtests remain unchanged.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./animation-test.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "decodeCalls": {
+    "source": 43,
+    "nativeBaseline": 47,
+    "nativeShared": 4
+  },
+  "sourceIdentityShared": 46,
+  "protectedSources": 43,
+  "stats": {
+    "sharedImageCount": 43,
+    "sharedTextureRecords": 46,
+    "compressedBytes": 33958802,
+    "decodedRGBA": 262668288
+  },
+  "textureRecordParity": 50,
+  "unusedColorSpaceOnly": [],
+  "meshSemantics": 64,
+  "uniqueNativeClose": 4,
+  "activeGPUKeys": 40,
+  "activeGPUMatch": 40,
+  "activeGPUFormerlyUnused": 0,
+  "estimatedActiveSharedGPUBytes": 305135564,
+  "activeSharedUniqueGPUKeys": 40,
+  "parseFailureCleanup": "PASS",
+  "limits": "Actual GLTFLoader & GLBs; image decode mocked at bitmap boundary, no browser/GPU/iPhone proof"
+}

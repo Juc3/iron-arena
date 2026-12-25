@@ -1,0 +1,38 @@
+{
+  "original": "Generated for Ironroot March with seeded periodic statistical soil, grit and corresponding geometric-normal/AO/roughness maps; no external source or captured lighting.",
+  "tileMetres": 1.55,
+  "seed": 360214,
+  "files": [
+    {
+      "file": "ironroot-dirt-color.webp",
+      "bytes": 280370,
+      "sha256": "b713df368fd4556824fe44dae1e212ace95a8fbb67cedf08966e18880f439a66",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "role": "color"
+    },
+    {
+      "file": "ironroot-dirt-normal.webp",
+      "bytes": 2580364,
+      "sha256": "8b2ec3bc4a065725d11816c31828146dd790c83e596dbf23d00964700fc365c7",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "role": "normal"
+    },
+    {
+      "file": "ironroot-dirt-arm.webp",
+      "bytes": 700824,
+      "sha256": "7deabb1a314a8e27fc140f22c50e66d97be9789af4703f66bb3bdb27b4c7f1b4",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "role": "arm"
+    }
+  ],
+  "scannedStone": "Existing licensed Poly Haven CC0 slab_tiles and rock_boulder_dry derivatives documented in TOOLKIT-PBR-SOURCES.json and ECLIPSE-PHOTO-SOURCES.json."
+}

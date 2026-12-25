@@ -1,0 +1,193 @@
+{
+  "scope": "fictional digital prop existing visual geometry, exact original size/shape, isolated source-held skin at fixed actual wrist; no qualified full equipped character or game release. Coordinates are project geometry only.",
+  "sourceSHA": "71db5b58636482f80a3fbc73e1bd5ba088b9fb69c16d684049e723270a8b13a7",
+  "baseSHA": "c5593512342172d732c1ac76fd5ac458db3b00ed33fce502965b802b068329f9",
+  "modelScale": 1.17,
+  "rows": [
+    {
+      "id": "sunken-crown",
+      "s": "l",
+      "gripFrame": {
+        "g": [
+          -0.15890167201806296,
+          0.9765147651853745,
+          0.14549629550204038,
+          0,
+          0.9795779986521679,
+          0.1375495086318734,
+          0.14665291416041987,
+          0,
+          0.1231957920810498,
+          0.16582836322560532,
+          -0.9784292262414486,
+          0,
+          0.010289407453564159,
+          0.08216182383129547,
+          -0.03743025456887056,
+          1
+        ],
+        "legacyCenter": [
+          0.004242299441158837,
+          0.10292554434840118,
+          -0.05796368675041608
+        ],
+        "legacyAxis": [
+          1.0000000145518313,
+          2.881322913594886e-8,
+          -2.9531536067939346e-7
+        ],
+        "legacyCenterError": 0.029821492956931286,
+        "legacyAxisErrorDeg": 11.599223800068035,
+        "measuredCenter": [
+          0.010289407453564159,
+          0.08216182383129547,
+          -0.03743025456887056
+        ],
+        "measuredAxis": [
+          0.9795779986521679,
+          0.1375495086318734,
+          0.14665291416041987
+        ],
+        "rotationPolicy": "preserve projected existing authored front while aligning to actual native aperture axis and center; no fit sweep"
+      },
+      "sourcePropTriangles": 11452,
+      "propWorldScale": [
+        1,
+        1,
+        1
+      ],
+      "handWorldScale": [
+        1.169999788764653,
+        1.1699995814240023,
+        1.1700001503228783
+      ],
+      "relativeScale": 0.8547010090111661,
+      "anchorResidual": 0,
+      "legacy": {
+        "phase": "hold",
+        "pairs": 414,
+        "triangleGroups": {
+          "ring": 88,
+          "pinky": 59,
+          "middle": 100,
+          "thumb": 95,
+          "index": 72
+        },
+        "propMeshHits": {
+          "arsenal-sunken-crown-wrap": 395,
+          "arsenal-sunken-crown-edges": 8,
+          "arsenal-sunken-crown-faces": 11
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.00661763668618363,
+            "p10": 0.023831211259195878,
+            "near2mm": 0,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.00008254472656546834,
+            "p10": 0.0030226775677732014,
+            "near2mm": 20,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.00013911845813039333,
+            "p10": 0.0037093366462002514,
+            "near2mm": 20,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.000009064912493003575,
+            "p10": 0.002472481411421502,
+            "near2mm": 26,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.00018272450449337464,
+            "p10": 0.0028018358884301007,
+            "near2mm": 22,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.00017090966195751548,
+            "p10": 0.002498593475869955,
+            "near2mm": 22,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_L": 0,
+          "Armor_Arms_Ridge_L": 0,
+          "Armor_Arms_Taper_L_-1": 0,
+          "Armor_Arms_Taper_L_1": 0,
+          "Armor_Arms_Vambrace_L": 0,
+          "Armor_Gauntlets_WristCuff_L": 0
+        }
+      },
+      "aligned": {
+        "phase": "hold",
+        "pairs": 823,
+        "triangleGroups": {
+          "palm": 64,
+          "pinky": 113,
+          "ring": 153,
+          "middle": 172,
+          "thumb": 156,
+          "index": 165
+        },
+        "propMeshHits": {
+          "arsenal-sunken-crown-wrap": 770,
+          "arsenal-sunken-crown-edges": 34,
+          "arsenal-sunken-crown-faces": 19
+        },
+        "nearest": {
+          "palm": {
+            "min": 0.00006461104475887805,
+            "p10": 0.008251217530076859,
+            "near2mm": 11,
+            "vertices": 592
+          },
+          "thumb": {
+            "min": 0.00009557720872696454,
+            "p10": 0.0014545050367915633,
+            "near2mm": 35,
+            "vertices": 260
+          },
+          "index": {
+            "min": 0.00002827144049181679,
+            "p10": 0.0013974612857604884,
+            "near2mm": 46,
+            "vertices": 313
+          },
+          "ring": {
+            "min": 0.000010763672967022085,
+            "p10": 0.0015612911390479032,
+            "near2mm": 36,
+            "vertices": 298
+          },
+          "middle": {
+            "min": 0.000013287675707814193,
+            "p10": 0.0012454532420045216,
+            "near2mm": 49,
+            "vertices": 283
+          },
+          "pinky": {
+            "min": 0.00002358916826215554,
+            "p10": 0.0014761369990779142,
+            "near2mm": 42,
+            "vertices": 280
+          }
+        },
+        "retainedBindArmorPairs": {
+          "Armor_Arms_Couter_L": 0,
+          "Armor_Arms_Ridge_L": 0,
+          "Armor_Arms_Taper_L_-1": 0,
+          "Armor_Arms_Taper_L_1": 0,
+          "Armor_Arms_Vambrace_L": 0,
+          "Armor_Gauntlets_WristCuff_L": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "sha256": "c5593512342172d732c1ac76fd5ac458db3b00ed33fce502965b802b068329f9",
+  "bytes": 58847764,
+  "parts": [
+    {
+      "file": "marshal-00.bin",
+      "bytes": 8388608,
+      "sha256": "2dba33d55dd219740dc05c7e8ba98afc24031bcec370eaeb71b1d217180e1065"
+    },
+    {
+      "file": "marshal-01.bin",
+      "bytes": 8388608,
+      "sha256": "e0ba5426fcd4dc45297cea7b0bd485883594047709f2e1f941c8b5c93ddc797b"
+    },
+    {
+      "file": "marshal-02.bin",
+      "bytes": 8388608,
+      "sha256": "f21a8923eb96c168ef029af5aae9e9bae55748220ca9082aa69c61195e808a71"
+    },
+    {
+      "file": "marshal-03.bin",
+      "bytes": 8388608,
+      "sha256": "ef1d12fa9a51c70857d8a03498640d18c10975ae7498b0ef88461e7f95058d02"
+    },
+    {
+      "file": "marshal-04.bin",
+      "bytes": 8388608,
+      "sha256": "c43ff87b321cbcd80f59d91bc2d3b2d756f2acdb2d5622de31b42a22bdf9cf08"
+    },
+    {
+      "file": "marshal-05.bin",
+      "bytes": 8388608,
+      "sha256": "19c24560600b193404d0872e49fb4a037c5ea01fc79e3de244e13cc22802746c"
+    },
+    {
+      "file": "marshal-06.bin",
+      "bytes": 8388608,
+      "sha256": "77e8a64e98da44d19bcbace32a796ed7152c4fdcf827c242df462be643928e86"
+    },
+    {
+      "file": "marshal-07.bin",
+      "bytes": 127508,
+      "sha256": "8169a936abd19f82f00d88a7757d0ef33ed79b0ce511bb87c1f2a974f9e171f3"
+    }
+  ],
+  "textures": 46,
+  "joints": 53,
+  "skinnedPrimitives": 63
+}
